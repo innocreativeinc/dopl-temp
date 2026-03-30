@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Utah Bid Scopes — Plaster &amp; Specialty Finishes (K04) Field Data Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--copper:#3b82b6;--copper-glow:rgba(59,130,182,0.08);--charcoal:#4d5d6b;--cream:#f5f7f9;--warm-white:#ffffff;--sand:#e8ecf0;--sand-light:#f0f3f6;--stone:#b8c4ce;--text-primary:#2c3338;--text-secondary:#5f6b73;--text-helper:#8b959e;--field-bg:#ffffff;--field-border:#d1d7dd;--section-divider:#e8ecf0;--alert-bg:#f0f6fc;}
+@media print{.no-print{display:none!important;}.helper-text{display:block!important;font-size:8pt;color:#666;}.document-header,.field-group-header,.ai-note,.warn-note,.photo-item,.document-footer{-webkit-print-color-adjust:exact;print-color-adjust:exact;}.add-item-btn,.remove-item-btn{display:none!important;}.toast,.export-overlay{display:none!important;}input::placeholder,textarea::placeholder{color:transparent!important;}}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'IBM Plex Sans',sans-serif;font-size:14px;line-height:1.55;color:var(--text-primary);background:var(--sand-light);}
+.document-container{max-width:900px;margin:0 auto;background:var(--warm-white);box-shadow:0 2px 40px rgba(0,0,0,0.08);}
+.document-header{background:var(--warm-white);padding:40px 48px 36px;border-bottom:3px solid var(--copper);position:relative;overflow:hidden;}
+.document-header::before{content:'';position:absolute;top:0;right:0;width:260px;height:100%;background:linear-gradient(135deg,transparent 40%,rgba(59,130,182,0.04));pointer-events:none;}
+.brand-line{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--copper);margin-bottom:14px;}
+.document-title{font-family:'DM Serif Display',serif;font-size:32px;color:var(--copper);margin-bottom:8px;}
+.document-subtitle{font-size:14px;font-weight:300;color:var(--text-secondary);max-width:560px;}
+.doc-id-strip{display:flex;gap:24px;margin-top:20px;padding-top:16px;border-top:1px solid var(--section-divider);flex-wrap:wrap;}
+.doc-id-item{font-family:'IBM Plex Mono',monospace;font-size:11px;flex-shrink:0;}
+.doc-id-item:last-child{flex:1;}
+.doc-id-item label{color:var(--text-secondary);display:block;margin-bottom:2px;}
+.doc-id-item input{color:var(--text-primary);background:transparent;border:none;border-bottom:1px solid var(--field-border);font-family:inherit;font-size:inherit;padding:2px 0;width:140px;outline:none;}
+.doc-id-item:last-child input{width:100%;}
+.doc-id-item input:focus{border-bottom-color:var(--copper);}
+.toolbar{position:sticky;top:0;z-index:100;background:var(--warm-white);border-bottom:1px solid var(--section-divider);padding:8px 24px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.tb{font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;padding:6px 14px;border:1px solid var(--field-border);border-radius:4px;background:var(--warm-white);color:var(--text-secondary);cursor:pointer;transition:all 0.15s;white-space:nowrap;}
+.tb:hover{border-color:var(--copper);color:var(--copper);}
+.tb.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.tb-save{background:var(--copper);color:#fff;border-color:var(--copper);}
+.tb-save:hover{background:#2d6da0;}
+.progress-bar{display:flex;gap:3px;align-items:center;margin-left:auto;}
+.progress-pip{width:8px;height:8px;border-radius:50%;background:var(--sand);transition:background 0.3s;}
+.progress-pip.filled{background:var(--copper);}
+.progress-text{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--stone);margin-left:6px;}
+.section-nav{position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:4px;}
+.section-nav a{display:block;width:28px;height:28px;border-radius:50%;background:var(--warm-white);border:1px solid var(--section-divider);color:var(--text-secondary);font-size:10px;font-weight:600;text-align:center;line-height:28px;text-decoration:none;transition:all 0.15s;}
+.section-nav a:hover,.section-nav a.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.content-area{padding:0 48px 48px;}
+.section-block{padding-top:32px;}
+.section-header{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--copper);margin-bottom:20px;}
+.section-number{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--copper);background:var(--copper-glow);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.section-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--charcoal);}
+.field-group{margin-bottom:24px;border:1px solid var(--section-divider);border-radius:6px;overflow:hidden;}
+.field-group-header{background:var(--copper);color:#fff;padding:10px 16px;font-weight:600;font-size:13px;}
+.field-group-body{padding:16px;}
+.field-row{display:flex;gap:16px;margin-bottom:12px;}
+.field-unit{flex:1;min-width:140px;}
+.field-label{font-size:12px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:4px;}
+.helper-text{display:none;font-size:11px;color:var(--text-helper);margin-top:2px;font-style:italic;line-height:1.45;}
+.helpers-visible .helper-text{display:block;}
+input,select,textarea{width:100%;padding:8px 10px;font-family:'IBM Plex Sans',sans-serif;font-size:13px;border:1px solid var(--field-border);border-radius:4px;background:var(--field-bg);color:var(--text-primary);transition:border-color 0.15s;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--copper);box-shadow:0 0 0 3px rgba(59,130,182,0.1);}
+textarea{resize:vertical;overflow:auto;}
+.option-grid{display:flex;flex-wrap:wrap;gap:8px;}
+.option-grid label{display:flex;align-items:center;gap:6px;font-size:13px;padding:7px 14px;border:1px solid var(--field-border);border-radius:4px;cursor:pointer;background:var(--field-bg);}
+.option-grid label:hover{border-color:var(--copper);background:var(--copper-glow);}
+.option-grid input[type=checkbox]{accent-color:var(--copper);width:auto;}
+.photo-checklist{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.photo-item{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;background:var(--cream);border-radius:5px;border:1px solid var(--section-divider);}
+.photo-item input[type=checkbox]{accent-color:var(--copper);margin-top:3px;width:auto;}
+.ai-note{background:var(--alert-bg);border-left:3px solid var(--copper);padding:10px 14px;margin:12px 0;border-radius:0 5px 5px 0;font-size:12px;color:var(--text-secondary);}
+.ai-note strong{color:var(--copper);font-size:11px;text-transform:uppercase;letter-spacing:0.5px;}
+.warn-note{background:#fff8e1;border-left:3px solid #f59e0b;padding:10px 14px;margin:12px 0;border-radius:0 5px 5px 0;font-size:12px;color:#78350f;}
+.warn-note strong{color:#b45309;font-size:11px;text-transform:uppercase;letter-spacing:0.5px;}
+.scope-table{width:100%;border-collapse:collapse;font-size:13px;}
+.scope-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.scope-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.scope-table tr:hover{background:var(--copper-glow);}
+.scope-table input[type=checkbox]{accent-color:var(--copper);width:auto;}
+.scope-table td:first-child{width:36px;min-width:36px;}
+.scope-table td:nth-child(2){min-width:240px;}
+.scope-table td:nth-child(3){min-width:220px;}
+.scope-table td textarea{overflow:auto;resize:vertical;white-space:pre-wrap;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-width:0;}
+.scope-table td textarea::placeholder{white-space:normal;overflow:visible;word-wrap:break-word;}
+.resp-table{width:100%;border-collapse:collapse;font-size:13px;}
+.resp-table th{text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;color:#fff;padding:8px 10px;background:var(--copper);}
+.resp-table th:first-child{text-align:left;}
+.resp-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:middle;}
+.resp-table td:first-child{min-width:260px;}
+.resp-table td:not(:first-child){text-align:center;}
+.resp-table input[type=radio]{accent-color:var(--copper);width:auto;}
+.clarity-table{width:100%;border-collapse:collapse;font-size:12px;}
+.clarity-table th{text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;color:#fff;padding:8px 10px;background:var(--copper);}
+.clarity-table th:first-child{text-align:left;}
+.clarity-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:middle;}
+.clarity-table td:first-child{min-width:230px;}
+.clarity-table td:not(:first-child){text-align:center;}
+.clarity-table input[type=checkbox]{accent-color:var(--copper);width:auto;}
+.bid-table{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed;}
+.bid-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;color:#fff;padding:8px 10px;background:var(--copper);}
+.bid-table td{padding:6px 8px;border-bottom:1px solid var(--section-divider);vertical-align:top;word-wrap:break-word;overflow-wrap:break-word;}
+.bid-table td:first-child{width:26%;font-weight:500;color:var(--charcoal);}
+.bid-table td:not(:first-child){width:24.6%;}
+.bid-table td textarea{overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;}
+.bid-table td textarea::placeholder{white-space:normal;word-wrap:break-word;}
+.compliance-table{width:100%;border-collapse:collapse;font-size:12px;}
+.compliance-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;color:#fff;padding:8px 10px;background:var(--copper);}
+.compliance-table td{padding:10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.compliance-table td:first-child{font-weight:600;color:var(--charcoal);width:22%;min-width:150px;}
+.compliance-table td textarea{overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;}
+.add-item-btn{display:flex;align-items:center;gap:6px;margin-top:12px;padding:8px 16px;font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;color:var(--copper);background:transparent;border:1px dashed var(--copper);border-radius:5px;cursor:pointer;transition:all 0.15s;width:100%;justify-content:center;}
+.add-item-btn:hover{background:var(--copper-glow);border-style:solid;}
+.add-item-btn svg{width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2;}
+.remove-item-btn{background:none;border:none;color:#c0392b;cursor:pointer;font-size:16px;padding:2px 6px;opacity:0.4;transition:opacity 0.15s;line-height:1;}
+.remove-item-btn:hover{opacity:1;}
+.added-item{border:1px solid var(--section-divider);border-radius:5px;padding:14px 16px;margin-top:10px;background:var(--cream);animation:fadeIn 0.2s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+.sig-line{border-bottom:1px solid var(--charcoal);min-height:36px;margin:8px 0 4px;width:100%;}
+.sig-label{font-size:10px;color:var(--text-helper);text-transform:uppercase;letter-spacing:0.5px;}
+.export-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;justify-content:center;align-items:center;}
+.export-overlay.show{display:flex;}
+.export-panel{background:#fff;border-radius:10px;padding:32px;max-width:480px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.3);max-height:90vh;overflow-y:auto;}
+.export-title{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:8px;}
+.export-subtitle{font-size:13px;color:var(--text-secondary);margin-bottom:20px;}
+.gap-list{max-height:180px;overflow-y:auto;font-size:12px;color:#c0392b;margin:8px 0 16px;padding:8px;background:#fef6f6;border-radius:5px;}
+.export-option{display:flex;gap:14px;padding:14px;border:1px solid var(--section-divider);border-radius:8px;cursor:pointer;margin-bottom:10px;}
+.export-option:hover{border-color:var(--copper);background:var(--copper-glow);}
+.export-icon{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0;}
+.export-icon.json{background:#e8f5e9;color:#2e7d32;}
+.export-icon.pdf{background:#fce4ec;color:#c62828;}
+.export-text h3{font-size:14px;margin-bottom:2px;}
+.export-text p{font-size:12px;color:var(--text-secondary);}
+.export-cancel{width:100%;padding:10px;border:1px solid var(--section-divider);border-radius:6px;background:transparent;color:var(--text-secondary);cursor:pointer;font-size:13px;margin-top:6px;}
+.toast{position:fixed;bottom:24px;right:24px;padding:12px 20px;border-radius:6px;color:#fff;font-size:13px;font-weight:500;z-index:300;display:none;}
+.toast.success{background:#2e7d32;display:block;}
+.toast.error{background:#c62828;display:block;}
+.document-footer{padding:24px 48px;background:var(--cream);color:var(--text-secondary);font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:2px solid var(--copper);}
+@media(max-width:768px){.field-unit{min-width:100%;}.document-header{padding:28px 24px 24px;}.document-title{font-size:24px;}.content-area{padding:0 16px 32px;}.field-row{flex-direction:column;}.photo-checklist{grid-template-columns:1fr;}.section-nav{display:none;}.document-footer{flex-direction:column;padding:20px 24px;}.bid-table{font-size:11px;}}
+</style></head>
+<body><div class="document-container" id="docContainer">
+<header class="document-header">
+  <div class="brand-line">UtahBidScopes&#x2122; by UtahHomeAndGarden.com</div>
+  <h1 class="document-title">Plaster &amp; Specialty Finishes &#x2014; Field Data Collection</h1>
+  <p class="document-subtitle">Category K04&nbsp;&nbsp;|&nbsp;&nbsp;Utah License: S270 / S300&nbsp;&nbsp;|&nbsp;&nbsp;Historic repair, three-coat systems, Venetian plaster, lime plaster, and decorative finishes in Utah&#x2019;s dry climate</p>
+  <div class="doc-id-strip">
+    <div class="doc-id-item"><label>DOC ID</label><input type="text" data-field="doc_id" placeholder="UBS-K04-XXXX"></div>
+    <div class="doc-id-item"><label>DATE</label><input type="date" data-field="doc_date"></div>
+    <div class="doc-id-item"><label>COLLECTOR</label><input type="text" data-field="collector_name" placeholder="Full name of data collector"></div>
+  </div>
+</header>
+<div class="toolbar no-print">
+  <button class="tb" onclick="toggleHelpers()" id="helperBtn">Show Helpers</button>
+  <button class="tb" onclick="document.getElementById('loadInput').click()">Load File</button>
+  <input type="file" id="loadInput" accept=".ubsfield" style="display:none" onchange="loadFromFile(event)">
+  <button class="tb tb-save" onclick="openExport()">&#x1F4BE; Save &amp; Export</button>
+  <button class="tb" onclick="clearAll()">Clear All</button>
+  <div class="progress-bar" id="progressBar"></div>
+  <span class="progress-text" id="progressText">0%</span>
+</div>
+<nav class="section-nav no-print">
+  <a href="#s01" title="Homeowner &amp; Contact">1</a>
+  <a href="#s02" title="Property &amp; Project Details">2</a>
+  <a href="#s03" title="A: Historic Repair">3</a>
+  <a href="#s04" title="B: Three-Coat System">4</a>
+  <a href="#s05" title="C: Decorative Plaster">5</a>
+  <a href="#s06" title="D: Completion">6</a>
+  <a href="#s07" title="Responsibility Matrix">7</a>
+  <a href="#s08" title="Scope Clarity">8</a>
+  <a href="#s09" title="Utah Compliance">9</a>
+  <a href="#s10" title="Bid Comparison">10</a>
+  <a href="#s11" title="Utah Conditions">11</a>
+  <a href="#s12" title="Photos">12</a>
+  <a href="#s13" title="Signatures">13</a>
+</nav>
+<div class="content-area">
+
+<div class="section-block" id="s01" data-section="s01">
+<div class="section-header"><div class="section-number">1</div><h2 class="section-title">Homeowner &amp; Contact</h2></div>
+<div class="field-group"><div class="field-group-header">Homeowner / Client</div><div class="field-group-body">
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Homeowner / Client Name(s)</div>
+    <div class="helper-text">All decision-makers on plaster type, finish selection, and color approval. For decorative plaster, both decision-makers must be present for sample approval &mdash; changes after application begin are extremely costly.</div>
+    <textarea data-field="ho_name" style="min-height:32px;overflow:auto;" placeholder="e.g. Robert &amp; Claire Ashworth"></textarea>
+  </div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Phone</div><textarea data-field="ho_phone" style="min-height:32px;overflow:auto;" placeholder="e.g. (801) 555-0147"></textarea></div>
+  <div class="field-unit"><div class="field-label">Email</div><textarea data-field="ho_email" style="min-height:32px;overflow:auto;" placeholder="e.g. cashworth@email.com"></textarea></div>
+</div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Preferred Contact Method</div>
+  <select data-field="ho_contact"><option value="">-- Select --</option><option>Phone</option><option>Text</option><option>Email</option><option>No Preference</option></select></div></div>
+<div id="s01_extras"></div>
+<button class="add-item-btn no-print" onclick="addItem('s01_extras','Contact')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Contact</button>
+</div></div>
+<div class="field-group"><div class="field-group-header">Contractor / Collector Credentials</div><div class="field-group-body">
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Company Name</div>
+    <textarea data-field="coll_company" style="min-height:42px;overflow:auto;" placeholder="e.g. Wasatch Artisan Plaster LLC, Heritage Plaster &amp; Restore"></textarea>
+  </div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">DOPL License # (S270 / S300)</div>
+    <div class="helper-text">S270 (Drywall/Plastering) required for plaster work. Decorative specialty finishes may also require S300. Verify at dopl.utah.gov. Unlicensed plaster contractors cannot legally pull permits.</div>
+    <textarea data-field="coll_dopl" style="min-height:32px;overflow:auto;" placeholder="e.g. S270-1843 / S300-0092"></textarea>
+  </div>
+  <div class="field-unit"><div class="field-label">Role / Title</div>
+    <textarea data-field="coll_role" style="min-height:42px;overflow:auto;" placeholder="e.g. Master Plasterer, Lead Applicator, Estimator"></textarea>
+  </div>
+</div>
+</div></div>
+</div>
+
+<div class="section-block" id="s02" data-section="s02">
+<div class="section-header"><div class="section-number">2</div><h2 class="section-title">Property &amp; Project Details</h2></div>
+<div class="field-group"><div class="field-group-header">Property &amp; Scope Overview</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit"><div class="field-label">Property Address</div>
+  <textarea data-field="property_address" style="min-height:42px;overflow:auto;" placeholder="e.g. 412 E 200 S, Salt Lake City, UT 84111"></textarea>
+</div></div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">City / Zip</div><textarea data-field="city_zip" style="min-height:32px;overflow:auto;" placeholder="e.g. Salt Lake City, UT 84111"></textarea></div>
+  <div class="field-unit"><div class="field-label">County</div>
+    <select data-field="county"><option value="">-- Select --</option><option>Salt Lake</option><option>Utah</option><option>Davis</option><option>Weber</option><option>Cache</option><option>Washington</option><option>Iron</option><option>Summit</option><option>Wasatch</option><option>Tooele</option><option>Box Elder</option><option>Other</option></select>
+  </div>
+</div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Project Type</div>
+  <div class="option-grid">
+    <label><input type="checkbox" data-field="pt_historic"> Historic Repair</label>
+    <label><input type="checkbox" data-field="pt_3coat"> New Three-Coat System</label>
+    <label><input type="checkbox" data-field="pt_venetian"> Venetian Plaster</label>
+    <label><input type="checkbox" data-field="pt_lime"> Lime Plaster</label>
+    <label><input type="checkbox" data-field="pt_clay"> Clay Plaster</label>
+    <label><input type="checkbox" data-field="pt_tadelakt"> Tadelakt</label>
+    <label><input type="checkbox" data-field="pt_decorative"> Other Decorative</label>
+  </div>
+</div></div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Total Area (sq ft)</div>
+    <div class="helper-text">Walls and ceilings combined. Decorative plasters are priced per sq ft installed &mdash; Venetian plaster typically $8&ndash;$20+ sq ft.</div>
+    <input type="number" data-field="total_sqft" placeholder="e.g. 680">
+  </div>
+  <div class="field-unit"><div class="field-label">Number of Rooms</div>
+    <input type="number" data-field="num_rooms" placeholder="e.g. 4">
+  </div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Home Age</div>
+    <div class="helper-text">Pre-1960 homes likely have original lime plaster on wood or rock lath. Pre-1978 requires lead paint testing before any disturbance. Pre-1980 may have asbestos in plaster compounds.</div>
+    <select data-field="home_age"><option value="">-- Select --</option><option>Pre-1940 (likely original 3-coat lime plaster on wood lath)</option><option>1940&ndash;1960 (plaster on metal or rock lath)</option><option>1960&ndash;1978 (may have lead paint)</option><option>1978&ndash;1990 (modern)</option><option>Post-1990 (modern construction)</option></select>
+  </div>
+  <div class="field-unit"><div class="field-label">Substrate</div>
+    <select data-field="substrate"><option value="">-- Select --</option><option>Existing plaster (repair)</option><option>Wood lath (original historic)</option><option>Metal lath (new or repair base)</option><option>Rock lath (gypsum board lath)</option><option>Drywall (skim or veneer)</option><option>Mixed &mdash; specify in notes</option></select>
+  </div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Desired Finish</div>
+    <select data-field="desired_finish"><option value="">-- Select --</option><option>Smooth (polished &mdash; Venetian)</option><option>Smooth matte (lime or gypsum)</option><option>Sand float texture</option><option>Swirl texture</option><option>Skip trowel / hand texture</option><option>Natural rustic (clay or lime)</option><option>Match existing (repair)</option></select>
+  </div>
+  <div class="field-unit"><div class="field-label">Color / Integral Pigment</div>
+    <textarea data-field="color_spec" style="min-height:58px;overflow:auto;" placeholder="e.g. Benjamin Moore Pale Oak integral pigment or painted over -- confirm with applicator"></textarea>
+  </div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Historic District / Register?</div>
+    <div class="helper-text">Homes on the National Register or in local historic districts may have material restrictions &mdash; drywall replacement of plaster may violate preservation standards.</div>
+    <select data-field="historic_district"><option value="">-- Select --</option><option>Yes &mdash; National Register (confirm material requirements)</option><option>Yes &mdash; Local historic district (verify local restrictions)</option><option>No &mdash; not designated</option><option>Unknown &mdash; research needed</option></select>
+  </div>
+  <div class="field-unit"><div class="field-label">Budget Range</div>
+    <select data-field="budget_range"><option value="">-- Select --</option><option>Under $2,000 (small repair)</option><option>$2,000&ndash;$8,000</option><option>$8,000&ndash;$20,000</option><option>$20,000&ndash;$50,000</option><option>$50,000+ (historic restoration or full decorative)</option><option>Open / insurance pays</option></select>
+  </div>
+</div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Project Notes</div>
+  <textarea data-field="proj_notes" style="min-height:138px;overflow:auto;" placeholder="e.g. 1928 bungalow SLC -- original lime plaster on wood lath, ~60% in good condition, 40% hollow/delaminated. Owner wants repair not replacement to preserve historic character. Pre-1978 lead paint test required before work. Two rooms Venetian plaster new application on drywall substrate."></textarea>
+</div></div>
+</div></div>
+<div class="ai-note"><strong>&#x1F916; AI Note:</strong> Home age drives lead paint and asbestos testing requirements. Project type drives applicator skill requirement (Venetian plaster = high skill, request portfolio). Historic district flag triggers material restriction review. Substrate determines system: drywall base = veneer or skim; original lath = three-coat or repair.</div>
+</div>
+
+<div class="section-block" id="s03" data-section="s03">
+<div class="section-header"><div class="section-number">3</div><h2 class="section-title">A &#x2014; Historic Plaster Repair &amp; Stabilization</h2></div>
+<div class="field-group"><div class="field-group-header">Scope: Assessment, Stabilization, Crack Repair &amp; Patching</div><div class="field-group-body">
+<div class="warn-note"><strong>&#x26A0; Lead Paint &amp; Asbestos:</strong> Plaster in pre-1978 homes likely has lead paint. Sanding, scraping, or demolishing plaster creates lead dust &mdash; EPA RRP rules apply. Some pre-1980 plaster compounds contained asbestos. Test before disturbing any existing plaster. Neither lead abatement nor asbestos abatement should be attempted by unlicensed contractors.</div>
+<div class="warn-note"><strong>&#x26A0; Sagging Ceiling Plaster:</strong> Sagging plaster ceiling sections are a safety hazard. Do not disturb or walk beneath severely sagging plaster until a qualified plasterer has assessed structural integrity. Emergency stabilization or removal may be required before repair work begins.</div>
+<table class="scope-table">
+<thead><tr><th style="width:36px;">&#10003;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sA_taptest"></td>
+<td>Tap-test assessment of entire repair area &mdash; knock gently across all surfaces; hollow sound indicates key failure (plaster separated from lath); map all hollow sections before quoting; hollow areas that aren&#x2019;t stabilized will continue to fail</td>
+<td><textarea data-field="sA_taptest_n" style="min-height:122px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-width:0;" placeholder="e.g. Tap-test completed 6/12 -- south wall 60% solid, 40% hollow across upper third; dining room ceiling 80% solid; hollow sections mapped on photo plan; stabilization required before any surface repair"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_failmode"></td>
+<td>Failure mode determination &mdash; key failure (plaster separated from lath), delamination (coat separation), settlement cracking, moisture damage; failure mode determines repair method; patching without addressing failure mode guarantees recurrence</td>
+<td><textarea data-field="sA_failmode_n" style="min-height:122px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-width:0;" placeholder="e.g. Primary failure: key failure at lath (keys broken) -- historic wood lath, 95-year-old plaster; secondary: moisture crack pattern at window surround from past leak; moisture source now corrected per owner"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_structural"></td>
+<td>Structural evaluation of sagging sections &mdash; sagging plaster ceiling is a safety hazard; evaluate extent of lath failure; partial or full ceiling replacement may be required; do not attempt repair on severely sagging plaster without structural review</td>
+<td><textarea data-field="sA_structural_n" style="min-height:122px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-width:0;" placeholder="e.g. Sagging section in master bedroom ceiling approx 8 sq ft -- lath failure confirmed; section must be removed and replaced with new lath and 3-coat; remainder of ceiling solid and sound"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_lead"></td>
+<td>Lead paint testing before any disturbance &mdash; pre-1978 home requires XRF or swab test; if positive, EPA RRP rules apply; licensed RRP contractor required for disturbance of lead-painted surfaces; document test results</td>
+<td><textarea data-field="sA_lead_n" style="min-height:122px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-width:0;" placeholder="e.g. XRF test completed by EnviroCheck 6/8 -- positive for lead on all plaster surfaces (painted 1940s-1960s); RRP protocol required; contractor holds EPA RRP cert; owners informed and signed acknowledgment"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_asbestos"></td>
+<td>Asbestos testing &mdash; some pre-1980 plaster compounds (finish coats, texture compounds) contained asbestos; test before sanding, grinding, or demolition; DEQ-certified testing lab required; results document before any work</td>
+<td><textarea data-field="sA_asbestos_n" style="min-height:106px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-width:0;" placeholder="e.g. Plaster sample sent to Pace Analytical 6/5 -- negative for asbestos; test report on file; safe to proceed with sanding and repair without asbestos abatement protocols"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_stabilize"></td>
+<td>Stabilization of delaminated sections &mdash; inject consolidant adhesive (Big Wally&#x2019;s PlasterFix, PVA) behind hollow areas; secure with plaster washers and screws; allow adhesive to cure before surface repair; preferred over removal when original material is historic</td>
+<td><textarea data-field="sA_stabilize_n" style="min-height:138px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-width:0;" placeholder="e.g. Stabilization with Big Wally's PlasterFix -- 23 injection points mapped on photo plan; plaster washers installed at all injection points; 48-hr cure before surface work begins; original plaster preserved in place"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_crack"></td>
+<td>Crack repair &mdash; open cracks to clean edges (V-groove or kerf); remove all loose material; apply bonding agent; fill with lime putty or setting compound in layers; feather edges flush; hairline cracks: flexible patching compound</td>
+<td><textarea data-field="sA_crack_n" style="min-height:138px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-width:0;" placeholder="e.g. 14 linear ft of settlement cracks -- opened with oscillating tool, cleaned, bonded with Weld-Crete; filled with Big Wally's patching plaster in 2 passes; 24-hr between passes; feathered to match surrounding surface"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_patch"></td>
+<td>Hole patching &mdash; small (under 4 in.): patching compound; medium (4&ndash;12 in.): lath repair + 2-coat patch; large (over 12 in.): section replacement with new lath and full 3-coat system; match substrate and coat system to existing</td>
+<td><textarea data-field="sA_patch_n" style="min-height:138px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-width:0;" placeholder="e.g. 3 medium holes (6-8 in.) -- metal lath secured over existing wood lath; scratch coat and brown coat match original coat thickness; 1 large section (24x18 in.) -- full lath replacement and 3-coat system to match existing profile"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_skimc"></td>
+<td>Skim coat for uniform surface &mdash; after repairs, skim coat entire wall or ceiling section to unify texture and sheen before painting; skim coat hides repair boundaries; critical when painting over multiple repair patches</td>
+<td><textarea data-field="sA_skimc_n" style="min-height:122px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-width:0;" placeholder="e.g. Full skim coat on south bedroom wall after patching -- joint compound skim applied in 2 thin passes; sanded and primed before painting; unifies 6 patch areas so paint finish is consistent"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_texture"></td>
+<td>Texture matching &mdash; match existing plaster texture in repaired areas; apply test patch on inconspicuous area first; honest discussion about visible repair boundaries in aged plaster (UV-aged surfaces always show some patch line)</td>
+<td><textarea data-field="sA_texture_n" style="min-height:122px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-width:0;" placeholder="e.g. Texture match attempted on all repair areas -- original sand-float texture replicated; owner informed minor patch visibility is expected on 95-year-old plaster surface; written acknowledgment signed"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_photos"></td>
+<td>Photo documentation of all damage before repair begins &mdash; document every crack, hollow section, hole, and moisture stain; photos protect against scope disputes and provide record for insurance or historic preservation documentation</td>
+<td><textarea data-field="sA_photos_n" style="min-height:122px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-width:0;" placeholder="e.g. 47 pre-repair photos taken 6/12 -- all hollow sections, cracks, and holes documented; tap-test map photo included; moisture stain locations noted; full set provided to owner before work begins"></textarea></td></tr>
+</tbody></table>
+<div id="s03_extras"></div>
+<button class="add-item-btn no-print" onclick="addScopeRow('s03_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Repair Item</button>
+</div></div>
+</div>
+
+<div class="section-block" id="s04" data-section="s04">
+<div class="section-header"><div class="section-number">4</div><h2 class="section-title">B &#x2014; New Three-Coat Plaster System</h2></div>
+<div class="field-group"><div class="field-group-header">Scope: Lath, Scratch, Brown &amp; Finish Coats &mdash; Utah Curing Requirements</div><div class="field-group-body">
+<div class="warn-note"><strong>&#x26A0; Utah Dry Climate Curing:</strong> Traditional lime plaster requires moisture for the carbonation curing process. Utah&#x2019;s average winter RH of 10&ndash;20% will cause premature drying, cracking, and weak, chalky finish if curing is not actively managed. Experienced Utah plasterers mist-cure each coat and maintain 50&ndash;60% RH during curing periods. Plasterers from humid climates often fail to manage curing in Utah conditions &mdash; verify Utah experience before hiring.</div>
+<table class="scope-table">
+<thead><tr><th style="width:36px;">&#10003;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sB_lath"></td>
+<td>Lath installation &mdash; expanded metal lath (new construction or repair base) or wood lath (historic match); metal lath: minimum 2.5 lb diamond mesh secured to framing at 6-in. OC; wood lath: 1&frac14;&times;1&frac12;-in. strips with &frac14;-in. gaps for key formation</td>
+<td><textarea data-field="sB_lath_n" style="min-height:106px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-width:0;" placeholder="e.g. Metal lath throughout -- 2.5 lb diamond mesh; wood lath used only in historic repair area to match original; all lath inspected for tight fastening before scratch coat"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sB_scratch"></td>
+<td>Scratch coat &mdash; first coat of three; forced through lath to form keys; scratch (score) surface for mechanical bond; lime putty or gypsum base; minimum &frac38;-in. thickness; do not apply second coat until scratch coat is firm but not completely dry</td>
+<td><textarea data-field="sB_scratch_n" style="min-height:138px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-width:0;" placeholder="e.g. Scratch coat: lime putty + masonry sand 1:3 ratio; forced through metal lath; scored with devil float immediately; minimum 3/8 in. thickness confirmed with depth gauge; first mist cure applied 4 hrs after application"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sB_scratch_cure"></td>
+<td>Scratch coat cure time &mdash; minimum 24&ndash;48 hours before brown coat; in Utah dry conditions, mist surface 2&ndash;3 times daily; do not allow scratch coat to dry too fast (chalky, powdery surface); document misting schedule and RH during cure period</td>
+<td><textarea data-field="sB_scratch_cure_n" style="min-height:122px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-width:0;" placeholder="e.g. Scratch coat cured 72 hrs -- misted 3x daily; RH maintained 52% with portable humidifier; surface firm and sound before brown coat; no chalking or powder noted; cure log maintained"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sB_brown"></td>
+<td>Brown coat &mdash; leveling coat; straighten walls and ceilings to plumb and flat; this is the only opportunity to true the surface; apply to still-damp scratch coat; screed and rod to level; minimum &frac38;-in. thickness; float surface smooth</td>
+<td><textarea data-field="sB_brown_n" style="min-height:122px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-width:0;" placeholder="e.g. Brown coat: lime putty + coarse sand; applied in 2 passes to achieve level; all walls checked with 8-ft straightedge; maximum 3/16 in. variation in 8 ft achieved; surface floated smooth with wood float"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sB_brown_cure"></td>
+<td>Brown coat cure time &mdash; minimum 7 days (ideal) before finish coat; 3 days minimum with active humidity management; rushing brown coat cure is the most common cause of finish coat cracking; document RH and temperature during cure</td>
+<td><textarea data-field="sB_brown_cure_n" style="min-height:122px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-width:0;" placeholder="e.g. Brown coat cured 10 days -- misted 2x daily days 1-5, 1x daily days 6-10; RH 50-55% throughout; temperature maintained above 55F; surface checked at day 7 and day 10 -- fully set; no movement noted"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sB_finish"></td>
+<td>Finish coat &mdash; final coat; lime putty (traditional, requires polishing), gauging plaster (faster set, common repair), or veneer plaster (gypsum-based, fast); trowel to specified finish (smooth, sand float, swirl); two-pass application for uniform surface</td>
+<td><textarea data-field="sB_finish_n" style="min-height:138px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-width:0;" placeholder="e.g. Lime putty finish coat -- 1:3 lime:fine silica sand; applied in 2 passes; first pass filled; second pass troweled smooth while still workable; final troweling produced smooth matte surface matching adjacent original plaster"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sB_humid_mgmt"></td>
+<td>Humidity management plan &mdash; HVAC system turned off or redirected during application and initial cure (forced air desiccates fresh plaster); minimum 50% RH maintained throughout curing period; humidifier rental included or owner-provided; document equipment used</td>
+<td><textarea data-field="sB_humid_mgmt_n" style="min-height:138px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-width:0;" placeholder="e.g. HVAC supply vents covered during application and 72-hr initial cure; 2x Venta LW25 humidifiers maintaining 52-56% RH; digital hygrometer readings logged twice daily; owner provided separate space heater per agreement"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sB_temp"></td>
+<td>Temperature management &mdash; minimum 55&deg;F during application and curing; plaster will not cure properly below 40&deg;F; do not apply plaster in freezing conditions; in Utah winters, ensure heated interior before application; document temperature at application and during cure</td>
+<td><textarea data-field="sB_temp_n" style="min-height:138px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-width:0;" placeholder="e.g. Interior temperature maintained 62-68F throughout -- electric baseboard heat supplemented with 2x portable heaters; temperature logged with humidity readings; no application on days when forecast below 55F overnight"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sB_corner"></td>
+<td>Corner reinforcement &mdash; metal corner bead at all outside corners; traditional technique (no bead) on historic preservation projects; specify which approach; plaster built up around corner bead using multiple passes</td>
+<td><textarea data-field="sB_corner_n" style="min-height:138px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-width:0;" placeholder="e.g. Traditional no-bead technique on all historic repair corners to match original -- corner built with float in 3 passes; metal corner bead used only on 2 new construction sections where historic match not required"></textarea></td></tr>
+</tbody></table>
+<div id="s04_extras"></div>
+<button class="add-item-btn no-print" onclick="addScopeRow('s04_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Three-Coat Item</button>
+</div></div>
+</div>
+
+<div class="section-block" id="s05" data-section="s05">
+<div class="section-header"><div class="section-number">5</div><h2 class="section-title">C &#x2014; Decorative Plaster &amp; Specialty Finishes</h2></div>
+<div class="field-group"><div class="field-group-header">Scope: Venetian, Lime, Tadelakt, Clay &amp; Specialty Applications</div><div class="field-group-body">
+<div class="warn-note"><strong>&#x26A0; Skill Requirement:</strong> True Venetian plaster is a high-skill application. The difference between an experienced applicator and a novice is dramatic and immediately visible. Request a minimum of 3 references for Venetian plaster specifically, a portfolio, and a sample application on your actual substrate before any contract is signed. This is not a commodity service &mdash; Venetian plaster typically costs $8&ndash;$20+ per sq ft installed.</div>
+<table class="scope-table">
+<thead><tr><th style="width:36px;">&#10003;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sC_substrate_prep"></td>
+<td>Substrate preparation &mdash; must be smooth, clean, structurally sound, and primed; all imperfections in substrate telegraph through decorative finishes; drywall joints must be Level 4 or 5 before decorative plaster application; prime with appropriate primer for plaster adhesion</td>
+<td><textarea data-field="sC_substrate_prep_n" style="min-height:138px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-width:0;" placeholder="e.g. Drywall substrate Level 5 skimmed and sanded before Venetian application; PVA bonding agent applied and dried; all imperfections corrected at substrate level; contractor confirmed surface meets application standard before proceeding"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sC_sample"></td>
+<td>Color sample approval before full application &mdash; apply 2 sq ft sample on actual wall substrate (not a board); evaluate under multiple lighting conditions (natural, artificial, raking); owner approves in person and signs color/finish approval form; no full application until approved</td>
+<td><textarea data-field="sC_sample_n" style="min-height:138px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-width:0;" placeholder="e.g. 2 sq ft sample applied in guest room corner 6/18 -- evaluated under natural light, overhead light, and portable lamp; owner and designer both approved; written color/finish approval signed before full application scheduled"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sC_lighting"></td>
+<td>Lighting conditions evaluation &mdash; decorative plasters change dramatically under different light; raking light (low-angle) reveals texture and burnishing marks; strong directional light exaggerates variation; evaluate with the actual lighting the finished room will have</td>
+<td><textarea data-field="sC_lighting_n" style="min-height:138px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-width:0;" placeholder="e.g. Room evaluated with installed recessed lighting and south-facing window light -- both present during sample approval; owner approved visual in actual room lighting conditions; no surprises after installation"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sC_venetian"></td>
+<td>Venetian plaster &mdash; multiple thin coats (typically 2&ndash;4); burnish between coats while plaster is workable; integral pigment mixed per formula and documented; final burnish produces characteristic depth and sheen; wax or sealer topcoat optional</td>
+<td><textarea data-field="sC_venetian_n" style="min-height:154px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-width:0;" placeholder="e.g. Venetian plaster: 3 coats applied -- base coat, texture coat, finish coat; burnished with steel trowel between each coat; custom pigment formula documented (Marmorino VX, 8% Ochre + 2% Raw Umber integral); final wax topcoat Giulio Barbieri Cera Neutra"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sC_lime"></td>
+<td>Lime plaster &mdash; traditional hydraulic or air-lime; multiple coats; requires misting for proper carbonation curing; in Utah&#x2019;s dry climate, active humidification is required for proper lime carbonation; minimum 50% RH during cure; do not rush or heat-dry</td>
+<td><textarea data-field="sC_lime_n" style="min-height:138px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-width:0;" placeholder="e.g. Hydraulic lime plaster (NHL 2) -- 2 coats on metal lath base; each coat misted 3x daily for 7 days; humidifier maintained 52% RH; final finish coat troweled smooth matte; sealer not applied -- owner prefers breathable natural finish"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sC_tadelakt"></td>
+<td>Tadelakt &mdash; traditional Moroccan lime plaster; made water-resistant by polishing with river stone and treating with black soap (savon beldi); process: apply, burnish, soap, final polish; substrate must be completely dry and stable; not a beginner application</td>
+<td><textarea data-field="sC_tadelakt_n" style="min-height:154px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-width:0;" placeholder="e.g. Tadelakt in master bathroom shower -- full walls and ceiling; NHL 5 lime applied in 2 coats; burnished with river stone; savon beldi soap treatment applied; second burnish for water resistance; sealing confirmed before tile contractor returns"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sC_clay"></td>
+<td>Clay plaster &mdash; natural clay, sand, and fiber; applied in 1&ndash;2 coats; no chemical curing process; lower skill barrier than lime or Venetian but still requires experience for uniform finish; humidity-regulating properties; not water-resistant without sealer</td>
+<td><textarea data-field="sC_clay_n" style="min-height:154px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-width:0;" placeholder="e.g. American Clay Loma fine finish applied in 2 coats -- base coat 1/4 in., finish coat 1/8 in.; color: Sedona integral; burnished with plastic float for smooth matte; no sealer per owner preference; humidity-regulating benefit discussed with owner"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sC_sealer"></td>
+<td>Wax or sealer topcoat &mdash; wax polishes increase sheen on Venetian plaster; penetrating sealers protect lime and clay finishes; sealer compatibility must be verified with plaster manufacturer; some sealers destroy the breathability of lime and clay finishes</td>
+<td><textarea data-field="sC_sealer_n" style="min-height:154px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-width:0;" placeholder="e.g. Wax topcoat on Venetian plaster only -- Giulio Barbieri Cera Neutra applied with cheesecloth and buffed; no sealer on clay plaster per American Clay recommendation; sealer compatibility confirmed with both manufacturers before application"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sC_transition"></td>
+<td>Transition detail to adjacent surfaces &mdash; where plaster meets paint, wood trim, tile, or flooring; plaster must terminate cleanly at all transitions; masking and scribing required; specify detail at each transition type in advance</td>
+<td><textarea data-field="sC_transition_n" style="min-height:138px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-width:0;" placeholder="e.g. Plaster terminates at base of door casing with 1/8 in. caulk joint; at floor with base molding hiding termination; ceiling: plaster taken to crown molding rabbeted edge; no raw plaster edges exposed anywhere"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sC_maintenance"></td>
+<td>Maintenance documentation &mdash; applicator provides written maintenance guide; Venetian plaster: periodic wax renewal; lime plaster: breathable paint only, no vinyl; clay plaster: protect from sustained moisture; touch-up methodology for future damage</td>
+<td><textarea data-field="sC_maintenance_n" style="min-height:154px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-width:0;" placeholder="e.g. Maintenance guide provided -- Venetian plaster re-wax every 2-3 years; clay plaster avoid sustained moisture contact; lime plaster repaint with limewash or breathable mineral paint only; sample chips stored in labeled container with owner for future touch-up"></textarea></td></tr>
+</tbody></table>
+<div id="s05_extras"></div>
+<button class="add-item-btn no-print" onclick="addScopeRow('s05_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Decorative Item</button>
+</div></div>
+</div>
+
+<div class="section-block" id="s06" data-section="s06">
+<div class="section-header"><div class="section-number">6</div><h2 class="section-title">D &#x2014; Completion &amp; Closeout</h2></div>
+<div class="field-group"><div class="field-group-header">Scope: Final Inspection, Cure Verification, Documentation &amp; Warranty</div><div class="field-group-body">
+<div class="ai-note"><strong>&#x1F916; AI Note:</strong> Plaster curing is a chemical process, not just drying. Lime plaster carbonation can take weeks to months for full strength. Document curing completion, RH readings at sign-off, and any 30-day crack inspection findings before final payment. First-thermal-cycle cracking (hairlines from first heating season) is common in Utah and should be addressed in the warranty language.</div>
+<table class="scope-table">
+<thead><tr><th style="width:36px;">&#10003;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sD_raking"></td>
+<td>Final raking light inspection &mdash; hold work light at low angle across all finished surfaces; reveals any trowel marks, bumps, texture variations, or unfilled voids; must be done before calling work complete; document findings and corrections</td>
+<td><textarea data-field="sD_raking_n" style="min-height:138px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-width:0;" placeholder="e.g. Raking light inspection completed with owner present 7/2 -- 4 minor trowel marks found in Venetian area; corrected and re-inspected same day; owner signed raking light acceptance form; no further issues noted"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sD_cure_verify"></td>
+<td>Curing completion verification &mdash; lime and traditional plasters must be chemically set (carbonated) before sealing or painting; white efflorescence or chalking indicates incomplete cure; test by pressing fingernail &mdash; no indentation on fully cured lime; document RH at sign-off</td>
+<td><textarea data-field="sD_cure_verify_n" style="min-height:138px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-width:0;" placeholder="e.g. Cure verification at day 21 -- nail test passed all surfaces; no efflorescence; RH maintained 50-55% throughout; plaster sound on tap-test; readings documented and provided to painting contractor; ready for paint per applicator"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sD_crack30"></td>
+<td>30-day crack inspection &mdash; thermal cycling in Utah&#x2019;s climate (40&deg;F+ daily swings) commonly produces hairline cracks in the first 30 days after application; schedule and document a crack inspection at 30 days; minor hairlines are normal and can be filled at callback visit</td>
+<td><textarea data-field="sD_crack30_n" style="min-height:154px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-width:0;" placeholder="e.g. 30-day crack inspection scheduled 8/3 -- 3 hairline cracks noted (all under 1mm); normal for Utah thermal cycling; filled with lime putty at callback visit; no structural or delamination cracks found; owner notified this is normal behavior"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sD_cleanup"></td>
+<td>Cleanup &mdash; plaster dust and debris are heavy and abrasive; sweep, vacuum with HEPA, and damp mop all floors; wipe all sills, trim, and surfaces; remove all plaster scraps and empty containers; protect wood floors from plaster debris during cleanup</td>
+<td><textarea data-field="sD_cleanup_n" style="min-height:138px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-width:0;" placeholder="e.g. Full cleanup 7/3 -- hardwood floors mopped 3x to remove plaster residue; all trim wiped with damp cloth; plaster scraps bagged; 2 dumpsters of debris removed same day; owner walked and approved cleanup before final payment"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sD_samples"></td>
+<td>Sample chips and touch-up materials left with homeowner &mdash; save a 4&times;4-in. sample chip of each plaster applied; store in labeled container; if pigmented, document exact formula; touch-up instructions included; critical for future repair matching</td>
+<td><textarea data-field="sD_samples_n" style="min-height:154px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-width:0;" placeholder="e.g. Sample chips stored in labeled zip bags: 2 Venetian samples (front and back showing burnish); 1 lime finish sample; pigment formula documentation (Marmorino VX batch 6/22, 8% Ochre + 2% Raw Umber); stored in owner's closet shelf with maintenance guide"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sD_historic_docs"></td>
+<td>Historic preservation documentation &mdash; if historic preservation project: document original plaster composition, repair methodology, materials used, and any deviations from original; required for National Register properties; may be required for grant reimbursement</td>
+<td><textarea data-field="sD_historic_docs_n" style="min-height:154px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-width:0;" placeholder="e.g. Historic documentation report prepared -- original plaster: lime putty finish on gypsum brown coat on wood lath; repair materials: matching lime putty finish, gauging plaster brown coat patch; full report submitted to SHPO 7/15 per grant requirements"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sD_warranty"></td>
+<td>Warranty documentation &mdash; workmanship warranty period and scope; lime and natural plasters: hairline cracks from thermal cycling are excluded (normal behavior); water damage excluded; changes caused by substrate movement excluded; document all exclusions</td>
+<td><textarea data-field="sD_warranty_n" style="min-height:170px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-width:0;" placeholder="e.g. 1-year workmanship warranty -- covers delamination, key failure, application defects; excludes hairline thermal cracks (normal), moisture damage from leaks or condensation, and cracks from building settlement exceeding 1/16 in.; written warranty provided at closeout"></textarea></td></tr>
+</tbody></table>
+<div id="s06_extras"></div>
+<button class="add-item-btn no-print" onclick="addScopeRow('s06_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Completion Item</button>
+</div></div>
+</div>
+
+<!-- S7: RESPONSIBILITY MATRIX -->
+<div class="section-block" id="s07" data-section="s07">
+<div class="section-header"><div class="section-number">7</div><h2 class="section-title">Responsibility Allocation Matrix</h2></div>
+<div class="field-group"><div class="field-group-header">Who Is Responsible for Each Item?</div><div class="field-group-body">
+<table class="resp-table">
+<thead><tr><th>Responsibility Item</th><th>Contractor</th><th>Owner</th><th>Shared</th></tr></thead>
+<tbody>
+<tr><td>Plaster type and finish selection</td><td><input type="radio" name="resp_type" data-field="resp_type" value="contractor"></td><td><input type="radio" name="resp_type" value="owner"></td><td><input type="radio" name="resp_type" value="shared"></td></tr>
+<tr><td>Color selection and integral pigment formula</td><td><input type="radio" name="resp_color" data-field="resp_color" value="contractor"></td><td><input type="radio" name="resp_color" value="owner"></td><td><input type="radio" name="resp_color" value="shared"></td></tr>
+<tr><td>Sample approval before full application</td><td><input type="radio" name="resp_sample" data-field="resp_sample" value="contractor"></td><td><input type="radio" name="resp_sample" value="owner"></td><td><input type="radio" name="resp_sample" value="shared"></td></tr>
+<tr><td>Humidity management equipment (humidifier)</td><td><input type="radio" name="resp_humid" data-field="resp_humid" value="contractor"></td><td><input type="radio" name="resp_humid" value="owner"></td><td><input type="radio" name="resp_humid" value="shared"></td></tr>
+<tr><td>Room temperature maintenance during cure (min 55&deg;F)</td><td><input type="radio" name="resp_temp" data-field="resp_temp" value="contractor"></td><td><input type="radio" name="resp_temp" value="owner"></td><td><input type="radio" name="resp_temp" value="shared"></td></tr>
+<tr><td>Lead paint testing (pre-1978 homes)</td><td><input type="radio" name="resp_lead" data-field="resp_lead" value="contractor"></td><td><input type="radio" name="resp_lead" value="owner"></td><td><input type="radio" name="resp_lead" value="shared"></td></tr>
+<tr><td>Historic preservation compliance / committee coordination</td><td><input type="radio" name="resp_historic" data-field="resp_historic" value="contractor"></td><td><input type="radio" name="resp_historic" value="owner"></td><td><input type="radio" name="resp_historic" value="shared"></td></tr>
+<tr><td>Furniture and floor protection</td><td><input type="radio" name="resp_protect" data-field="resp_protect" value="contractor"></td><td><input type="radio" name="resp_protect" value="owner"></td><td><input type="radio" name="resp_protect" value="shared"></td></tr>
+<tr><td>Adjacent surface protection (plaster is messy)</td><td><input type="radio" name="resp_adjacent" data-field="resp_adjacent" value="contractor"></td><td><input type="radio" name="resp_adjacent" value="owner"></td><td><input type="radio" name="resp_adjacent" value="shared"></td></tr>
+<tr><td>Ongoing plaster maintenance (annual crack inspection)</td><td><input type="radio" name="resp_maint" data-field="resp_maint" value="contractor"></td><td><input type="radio" name="resp_maint" value="owner"></td><td><input type="radio" name="resp_maint" value="shared"></td></tr>
+<tr><td>Scaffolding (tall ceilings or stairwells)</td><td><input type="radio" name="resp_scaffold" data-field="resp_scaffold" value="contractor"></td><td><input type="radio" name="resp_scaffold" value="owner"></td><td><input type="radio" name="resp_scaffold" value="shared"></td></tr>
+<tr><td>30-day crack inspection and callback</td><td><input type="radio" name="resp_callback" data-field="resp_callback" value="contractor"></td><td><input type="radio" name="resp_callback" value="owner"></td><td><input type="radio" name="resp_callback" value="shared"></td></tr>
+</tbody></table>
+<div id="s07_extras"></div>
+<button class="add-item-btn no-print" onclick="addRespRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Responsibility Item</button>
+</div></div>
+</div>
+
+<!-- S8: SCOPE CLARITY -->
+<div class="section-block" id="s08" data-section="s08">
+<div class="section-header"><div class="section-number">8</div><h2 class="section-title">Scope Clarity Grid</h2></div>
+<div class="field-group"><div class="field-group-header">Included / Excluded / Owner / Change-Order</div><div class="field-group-body">
+<div class="helper-text" style="display:block;margin-bottom:10px;">Humidification equipment, lead-safe practices, and 30-day crack callback are the most frequently unassigned items in plaster bids. Mark every row before work begins.</div>
+<table class="clarity-table">
+<thead><tr><th>Line Item</th><th>Incl.</th><th>Excl.</th><th>Owner</th><th>C.O.</th></tr></thead>
+<tbody>
+<tr><td>Assessment / diagnosis (tap-test, failure mapping)</td><td><input type="checkbox" data-field="cl_assess_i"></td><td><input type="checkbox" data-field="cl_assess_e"></td><td><input type="checkbox" data-field="cl_assess_o"></td><td><input type="checkbox" data-field="cl_assess_co"></td></tr>
+<tr><td>Stabilization of existing plaster (plaster washers)</td><td><input type="checkbox" data-field="cl_stab_i"></td><td><input type="checkbox" data-field="cl_stab_e"></td><td><input type="checkbox" data-field="cl_stab_o"></td><td><input type="checkbox" data-field="cl_stab_co"></td></tr>
+<tr><td>Crack and hole repair</td><td><input type="checkbox" data-field="cl_repair_i"></td><td><input type="checkbox" data-field="cl_repair_e"></td><td><input type="checkbox" data-field="cl_repair_o"></td><td><input type="checkbox" data-field="cl_repair_co"></td></tr>
+<tr><td>Lath repair or new installation</td><td><input type="checkbox" data-field="cl_lath_i"></td><td><input type="checkbox" data-field="cl_lath_e"></td><td><input type="checkbox" data-field="cl_lath_o"></td><td><input type="checkbox" data-field="cl_lath_co"></td></tr>
+<tr><td>Three-coat plaster system (labor)</td><td><input type="checkbox" data-field="cl_3coat_i"></td><td><input type="checkbox" data-field="cl_3coat_e"></td><td><input type="checkbox" data-field="cl_3coat_o"></td><td><input type="checkbox" data-field="cl_3coat_co"></td></tr>
+<tr><td>Plaster materials (lime, gypsum, sand)</td><td><input type="checkbox" data-field="cl_mats_i"></td><td><input type="checkbox" data-field="cl_mats_e"></td><td><input type="checkbox" data-field="cl_mats_o"></td><td><input type="checkbox" data-field="cl_mats_co"></td></tr>
+<tr><td>Decorative plaster: base + finish coats</td><td><input type="checkbox" data-field="cl_dec_i"></td><td><input type="checkbox" data-field="cl_dec_e"></td><td><input type="checkbox" data-field="cl_dec_o"></td><td><input type="checkbox" data-field="cl_dec_co"></td></tr>
+<tr><td>Burnishing / polishing labor</td><td><input type="checkbox" data-field="cl_burnish_i"></td><td><input type="checkbox" data-field="cl_burnish_e"></td><td><input type="checkbox" data-field="cl_burnish_o"></td><td><input type="checkbox" data-field="cl_burnish_co"></td></tr>
+<tr><td>Sealer or wax topcoat</td><td><input type="checkbox" data-field="cl_sealer_i"></td><td><input type="checkbox" data-field="cl_sealer_e"></td><td><input type="checkbox" data-field="cl_sealer_o"></td><td><input type="checkbox" data-field="cl_sealer_co"></td></tr>
+<tr><td>Color matching (pigment formula)</td><td><input type="checkbox" data-field="cl_color_i"></td><td><input type="checkbox" data-field="cl_color_e"></td><td><input type="checkbox" data-field="cl_color_o"></td><td><input type="checkbox" data-field="cl_color_co"></td></tr>
+<tr><td>Lead-safe practices (EPA RRP protocol)</td><td><input type="checkbox" data-field="cl_lead_i"></td><td><input type="checkbox" data-field="cl_lead_e"></td><td><input type="checkbox" data-field="cl_lead_o"></td><td><input type="checkbox" data-field="cl_lead_co"></td></tr>
+<tr><td>Humidification equipment and monitoring</td><td><input type="checkbox" data-field="cl_humid_i"></td><td><input type="checkbox" data-field="cl_humid_e"></td><td><input type="checkbox" data-field="cl_humid_o"></td><td><input type="checkbox" data-field="cl_humid_co"></td></tr>
+<tr><td>Scaffolding (tall ceilings or stairwells)</td><td><input type="checkbox" data-field="cl_scaffold_i"></td><td><input type="checkbox" data-field="cl_scaffold_e"></td><td><input type="checkbox" data-field="cl_scaffold_o"></td><td><input type="checkbox" data-field="cl_scaffold_co"></td></tr>
+<tr><td>Debris removal and cleanup</td><td><input type="checkbox" data-field="cl_cleanup_i"></td><td><input type="checkbox" data-field="cl_cleanup_e"></td><td><input type="checkbox" data-field="cl_cleanup_o"></td><td><input type="checkbox" data-field="cl_cleanup_co"></td></tr>
+<tr><td>30-day crack callback visit</td><td><input type="checkbox" data-field="cl_callback_i"></td><td><input type="checkbox" data-field="cl_callback_e"></td><td><input type="checkbox" data-field="cl_callback_o"></td><td><input type="checkbox" data-field="cl_callback_co"></td></tr>
+<tr><td>Historic preservation documentation</td><td><input type="checkbox" data-field="cl_historic_i"></td><td><input type="checkbox" data-field="cl_historic_e"></td><td><input type="checkbox" data-field="cl_historic_o"></td><td><input type="checkbox" data-field="cl_historic_co"></td></tr>
+</tbody></table>
+<div id="s08_extras"></div>
+<button class="add-item-btn no-print" onclick="addClarityRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Line Item</button>
+</div></div>
+</div>
+
+<!-- S9: UTAH COMPLIANCE -->
+<div class="section-block" id="s09" data-section="s09">
+<div class="section-header"><div class="section-number">9</div><h2 class="section-title">Utah Compliance Awareness</h2></div>
+<div class="field-group"><div class="field-group-header">Code, Regulatory &amp; Utah Climate Reference</div><div class="field-group-body">
+<table class="compliance-table">
+<thead><tr><th>Topic</th><th>Notes for This Project</th></tr></thead>
+<tbody>
+<tr><td>S270 / S300 License</td><td>Plaster work in Utah requires S270 (Drywall/Plastering) license. Decorative specialty finishes may also require S300 (Specialty Contractor). Verify the contractor holds the appropriate license at dopl.utah.gov before signing any contract.
+  <textarea data-field="comp_license" style="min-height:106px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;" placeholder="e.g. S270-1843 confirmed current at dopl.utah.gov; S300-0092 also held for decorative work; expiration 12/31/2026; GL and workers comp certificates on file"></textarea></td></tr>
+<tr><td>Utah Dry Climate Curing</td><td>Utah&#x2019;s average indoor winter RH is 10&ndash;20% &mdash; among the driest in the continental US. Traditional lime plaster and Venetian plaster cure through carbonation, which requires moisture. In Utah&#x2019;s dry air, plaster desiccates before carbonating, producing weak, chalky, and cracked results. Experienced Utah plasterers mist-cure each coat and maintain 50&ndash;60% RH with humidifiers during the entire curing period. Verify Utah experience explicitly before hiring.
+  <textarea data-field="comp_climate" style="min-height:122px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;" placeholder="e.g. Contractor confirmed Utah experience (14 yrs); humidification plan documented: 2x portable humidifiers maintaining 52% RH; misting schedule 3x daily scratch and brown; HVAC covered during cure"></textarea></td></tr>
+<tr><td>Historic Plaster Preservation</td><td>Original lime plaster in good condition is generally superior to modern drywall: thicker (1 in. vs 5/8 in.), harder, better sound isolation, and longer-lasting. For homes on the National Register or in local historic districts, replacing plaster with drywall may violate preservation standards and invalidate grant funding. Repair should always be evaluated before replacement. Consult the Utah SHPO for designated properties.
+  <textarea data-field="comp_historic" style="min-height:138px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;" placeholder="e.g. Owner informed of preservation value of original plaster; repair-first approach selected; historic district coordinator confirmed repair with matching materials is appropriate; no replacement with drywall; SHPO documentation filed"></textarea></td></tr>
+<tr><td>Lead Paint &mdash; EPA RRP</td><td>Plaster in pre-1978 homes almost certainly has lead paint. Sanding, scraping, or demolishing plaster creates lead dust. EPA Renovation, Repair and Painting (RRP) rules require: (1) lead test before disturbing, (2) licensed RRP-certified contractor, (3) containment, (4) proper cleanup and verification. Fines for RRP violations can exceed $37,500 per day. Test before any disturbance.
+  <textarea data-field="comp_lead" style="min-height:122px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;" placeholder="e.g. XRF lead test completed 6/8 by EnviroCheck -- positive; contractor holds EPA RRP cert #NAT-F247823-2; containment plan filed; post-work clearance wipe test passed; documentation on file with owner"></textarea></td></tr>
+<tr><td>Venetian Plaster Skill Level</td><td>True Venetian plaster (marmorino, stucco veneziano) is a trade skill that takes years to master. The visual difference between an experienced applicator and a novice is immediately visible and extremely costly to correct (full removal and reapplication required). Request minimum 3 references for Venetian plaster specifically, portfolio photos, and a sample application on your actual substrate. Do not hire based on price alone for decorative plaster.
+  <textarea data-field="comp_venetian" style="min-height:154px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;" placeholder="e.g. Contractor provided 6 Venetian plaster references (all verified); portfolio reviewed with owner; sample applied on master bedroom wall -- owner and designer approved; contract requires raking light approval at each coat before proceeding"></textarea></td></tr>
+<tr><td>Cost Expectations</td><td>Decorative plaster finishes cost significantly more than paint. Venetian plaster: $8&ndash;$20+ per sq ft installed. Tadelakt: $15&ndash;$30+ per sq ft. Lime plaster 3-coat: $12&ndash;$22 per sq ft. Historic repair: highly variable by condition and extent. Bids significantly below market typically indicate inexperienced applicators, wrong materials, or scope omissions. Compare itemized bids, not just total numbers.
+  <textarea data-field="comp_cost" style="min-height:154px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;" placeholder="e.g. Venetian plaster scope 340 sq ft at $16/sq ft = $5,440; lime repair 180 sq ft at $14/sq ft = $2,520; total $7,960 -- within market range; 2 low bids at $4,200 total investigated and found to omit humidification, cure monitoring, and sample approval"></textarea></td></tr>
+</tbody></table>
+<div id="s09_extras"></div>
+<button class="add-item-btn no-print" onclick="addItem('s09_extras','Compliance Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Compliance Note</button>
+</div></div>
+</div>
+
+<!-- S10: BID COMPARISON -->
+<div class="section-block" id="s10" data-section="s10">
+<div class="section-header"><div class="section-number">10</div><h2 class="section-title">Bid Comparison Worksheet</h2></div>
+<div class="field-group"><div class="field-group-header">Compare Up to Three Plaster Bids Side by Side</div><div class="field-group-body">
+<div class="helper-text" style="display:block;margin-bottom:10px;">Key differentiators: Does the bid include assessment? Does it specify the cure management approach? Is humidification included? For decorative plaster, does the contractor have a portfolio specifically for this finish type? Bids without cure management are incomplete.</div>
+<table class="bid-table">
+<thead><tr><th>Item</th><th>Bid 1</th><th>Bid 2</th><th>Bid 3</th></tr></thead>
+<tbody>
+<tr><td>Company Name</td><td><textarea data-field="b1_co" style="min-height:32px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;" placeholder="Company name"></textarea></td><td><textarea data-field="b2_co" style="min-height:32px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;" placeholder="Company name"></textarea></td><td><textarea data-field="b3_co" style="min-height:32px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;" placeholder="Company name"></textarea></td></tr>
+<tr><td>License # (S270/S300)</td><td><textarea data-field="b1_lic" style="min-height:32px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;" placeholder="e.g. S270-1843"></textarea></td><td><textarea data-field="b2_lic" style="min-height:32px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;" placeholder="e.g. S270-XXXX"></textarea></td><td><textarea data-field="b3_lic" style="min-height:32px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;" placeholder="e.g. S270-XXXX"></textarea></td></tr>
+<tr><td>Years in Plaster (Utah)</td><td><textarea data-field="b1_yrs" style="min-height:32px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;" placeholder="e.g. 14 yrs Utah"></textarea></td><td><textarea data-field="b2_yrs" style="min-height:32px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;" placeholder="e.g. 3 yrs"></textarea></td><td><textarea data-field="b3_yrs" style="min-height:32px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;" placeholder="e.g. 22 yrs Utah"></textarea></td></tr>
+<tr><td>Total Bid</td><td><textarea data-field="b1_total" style="min-height:32px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;" placeholder="e.g. $7,960"></textarea></td><td><textarea data-field="b2_total" style="min-height:32px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;" placeholder="e.g. $4,200"></textarea></td><td><textarea data-field="b3_total" style="min-height:32px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;" placeholder="e.g. $9,400"></textarea></td></tr>
+<tr><td>Assessment Included?</td><td><textarea data-field="b1_assess" style="min-height:42px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;" placeholder="e.g. Yes -- tap-test and failure map included"></textarea></td><td><textarea data-field="b2_assess" style="min-height:32px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;" placeholder="e.g. Not mentioned"></textarea></td><td><textarea data-field="b3_assess" style="min-height:32px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;" placeholder="e.g. Yes included in bid"></textarea></td></tr>
+<tr><td>Plaster Type &amp; System</td><td><textarea data-field="b1_system" style="min-height:42px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;" placeholder="e.g. Marmorino Venetian + NHL lime repair"></textarea></td><td><textarea data-field="b2_system" style="min-height:42px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;" placeholder="e.g. Venetian and repair unspecified"></textarea></td><td><textarea data-field="b3_system" style="min-height:42px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;" placeholder="e.g. Stucco veneziano + lime 3-coat"></textarea></td></tr>
+<tr><td>Number of Coats</td><td><textarea data-field="b1_coats" style="min-height:42px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;" placeholder="e.g. 3 coats Venetian, 3-coat repair"></textarea></td><td><textarea data-field="b2_coats" style="min-height:32px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;" placeholder="e.g. 2 coats only"></textarea></td><td><textarea data-field="b3_coats" style="min-height:32px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;" placeholder="e.g. 3-4 coats Venetian"></textarea></td></tr>
+<tr><td>Cure Management Specified?</td><td><textarea data-field="b1_cure" style="min-height:42px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;" placeholder="e.g. Yes -- humidifier + misting schedule included"></textarea></td><td><textarea data-field="b2_cure" style="min-height:32px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;" placeholder="e.g. Not mentioned"></textarea></td><td><textarea data-field="b3_cure" style="min-height:42px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;" placeholder="e.g. Yes -- detailed cure plan provided"></textarea></td></tr>
+<tr><td>Sample Provided?</td><td><textarea data-field="b1_sample" style="min-height:42px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;" placeholder="e.g. Yes -- sample on actual wall substrate"></textarea></td><td><textarea data-field="b2_sample" style="min-height:32px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;" placeholder="e.g. Board sample only"></textarea></td><td><textarea data-field="b3_sample" style="min-height:42px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;" placeholder="e.g. Yes -- on-wall sample included"></textarea></td></tr>
+<tr><td>Historic Restoration Exp.?</td><td><textarea data-field="b1_historic" style="min-height:42px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;" placeholder="e.g. Yes -- 8 historic restoration projects"></textarea></td><td><textarea data-field="b2_historic" style="min-height:32px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;" placeholder="e.g. Not stated"></textarea></td><td><textarea data-field="b3_historic" style="min-height:42px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;" placeholder="e.g. Yes -- SHPO-documented projects"></textarea></td></tr>
+<tr><td>Venetian Portfolio?</td><td><textarea data-field="b1_venetian" style="min-height:42px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;" placeholder="e.g. Yes -- 6 references provided"></textarea></td><td><textarea data-field="b2_venetian" style="min-height:32px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;" placeholder="e.g. 1 reference only"></textarea></td><td><textarea data-field="b3_venetian" style="min-height:42px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;" placeholder="e.g. Yes -- extensive portfolio"></textarea></td></tr>
+<tr><td>Timeline (incl. cure)</td><td><textarea data-field="b1_timeline" style="min-height:42px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;" placeholder="e.g. 3 weeks including full cure"></textarea></td><td><textarea data-field="b2_timeline" style="min-height:32px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;" placeholder="e.g. 1 week"></textarea></td><td><textarea data-field="b3_timeline" style="min-height:32px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;" placeholder="e.g. 4 weeks"></textarea></td></tr>
+<tr><td>Workmanship Warranty</td><td><textarea data-field="b1_warr" style="min-height:42px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;" placeholder="e.g. 1 yr workmanship + 30-day crack callback"></textarea></td><td><textarea data-field="b2_warr" style="min-height:32px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;" placeholder="e.g. None stated"></textarea></td><td><textarea data-field="b3_warr" style="min-height:42px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;" placeholder="e.g. 2 yr with 30-day and 90-day callbacks"></textarea></td></tr>
+<tr><td>Notes / Preference</td><td><textarea data-field="b1_notes" style="min-height:32px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;" placeholder="Preference or concerns"></textarea></td><td><textarea data-field="b2_notes" style="min-height:32px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;" placeholder="Preference or concerns"></textarea></td><td><textarea data-field="b3_notes" style="min-height:32px;overflow:auto;resize:vertical;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;" placeholder="Preference or concerns"></textarea></td></tr>
+</tbody></table>
+<div id="s10_extras"></div>
+<button class="add-item-btn no-print" onclick="addBidRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Comparison Row</button>
+</div></div>
+</div>
+
+<!-- S11: UTAH CONDITIONS -->
+<div class="section-block" id="s11" data-section="s11">
+<div class="section-header"><div class="section-number">11</div><h2 class="section-title">Utah-Specific Site Conditions</h2></div>
+<div class="field-group"><div class="field-group-header">Humidity, Temperature, Season &amp; Historic Conditions</div><div class="field-group-body">
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Current Indoor RH (%)</div>
+    <div class="helper-text">Utah homes without humidification often run 10&ndash;18% RH in winter. Plaster curing requires 50&ndash;60% RH. Humidification plan must be in place before plaster application begins.</div>
+    <input type="number" data-field="current_rh" placeholder="e.g. 16">
+  </div>
+  <div class="field-unit"><div class="field-label">Humidification Plan</div>
+    <select data-field="humid_plan"><option value="">-- Select --</option><option>Whole-house humidifier running (adequate)</option><option>Portable humidifiers -- contractor provides</option><option>Portable humidifiers -- owner provides</option><option>No plan yet -- must establish before start</option></select>
+  </div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Season of Work</div>
+    <select data-field="season"><option value="">-- Select --</option><option>Winter (Nov&ndash;Mar) -- forced-air heat, extreme desiccation risk</option><option>Spring (Apr&ndash;May) -- moderate, good conditions</option><option>Summer (Jun&ndash;Aug) -- swamp cooler adds humidity, better for plaster</option><option>Fall (Sep&ndash;Oct) -- good conditions</option></select>
+  </div>
+  <div class="field-unit"><div class="field-label">HVAC During Application</div>
+    <select data-field="hvac_during"><option value="">-- Select --</option><option>HVAC turned off during application and initial cure</option><option>HVAC redirected away from work areas</option><option>HVAC running &mdash; risk of desiccation (must manage)</option><option>No HVAC in space</option></select>
+  </div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Seismic Consideration (SDC-D)</div>
+    <div class="helper-text">Utah is in Seismic Design Category D. Plaster detachment risk at lath connections is elevated in seismic zones. Control joints in long plaster runs reduce cracking from minor seismic movement.</div>
+    <select data-field="seismic"><option value="">-- Select --</option><option>Long runs present &mdash; control joints specified</option><option>No long runs requiring control joints</option><option>Historic structure &mdash; seismic assessment completed</option><option>Unknown &mdash; contractor to assess</option></select>
+  </div>
+  <div class="field-unit"><div class="field-label">Home Age / Historic Status</div>
+    <select data-field="historic_status"><option value="">-- Select --</option><option>Pre-1940 original plaster (historic preservation priority)</option><option>1940&ndash;1960 plaster</option><option>National Register listed</option><option>Local historic district</option><option>Non-designated but owner wants preservation approach</option><option>Modern construction</option></select>
+  </div>
+</div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Additional Site Notes</div>
+  <textarea data-field="site_notes" style="min-height:186px;overflow:auto;" placeholder="e.g. 1928 bungalow, Salt Lake City, 4,290 ft elevation. Winter project January start. Current RH 14% -- 2x portable humidifiers on order. Forced-air furnace will be shut off in work rooms during application and 72-hr initial cure. Lead test positive -- RRP contractor confirmed. Original wood lath in good condition on 60% of surfaces -- repair first, 3-coat new only where lath is failed."></textarea>
+</div></div>
+</div></div>
+</div>
+
+<!-- S12: PHOTO CHECKLIST -->
+<div class="section-block" id="s12" data-section="s12">
+<div class="section-header"><div class="section-number">12</div><h2 class="section-title">Photo Documentation Checklist</h2></div>
+<div class="field-group"><div class="field-group-header">Required Photos for AI Processing &amp; Project Record</div><div class="field-group-body">
+<div class="photo-checklist">
+  <div class="photo-item"><input type="checkbox" data-field="ph_01"><span>Tap-test map &mdash; all hollow and delaminated areas marked and photographed before any work</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_02"><span>Lead paint test results &mdash; XRF readout or swab test result, positive or negative</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_03"><span>Asbestos test results (if tested) &mdash; lab report documentation</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_04"><span>All damage before repair begins &mdash; cracks, holes, sagging sections, moisture staining</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_05"><span>Stabilization in progress &mdash; injection points marked, plaster washers installed</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_06"><span>Lath condition before coating &mdash; lath type, spacing, fastening confirmed</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_07"><span>Scratch coat applied and scored &mdash; keys formed through lath</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_08"><span>Humidification setup &mdash; equipment in place, hygrometer reading showing RH during cure</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_09"><span>Sample panel approval &mdash; owner present with approved sample, written sign-off documented</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_10"><span>Venetian / decorative plaster coats in progress &mdash; each coat before burnishing</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_11"><span>Raking light inspection &mdash; work light at low angle showing finished surface quality</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_12"><span>30-day crack inspection results &mdash; any cracks found, measured, and documented</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_13"><span>Final completed surfaces &mdash; each room at completion</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_14"><span>Sample chips and pigment formula stored with homeowner</span></div>
+</div>
+<div id="s12_photo_extras"></div>
+<button class="add-item-btn no-print" onclick="addPhotoItem()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Photo Item</button>
+</div></div>
+</div>
+
+<!-- S13: SIGNATURES -->
+<div class="section-block" id="s13" data-section="s13">
+<div class="section-header"><div class="section-number">13</div><h2 class="section-title">Signatures &amp; Verification</h2></div>
+<div class="field-group"><div class="field-group-header">Data Collector</div><div class="field-group-body">
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Collector Name</div>
+    <textarea data-field="sig_coll_name" style="min-height:32px;overflow:auto;" placeholder="Full legal name of data collector"></textarea>
+  </div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Company</div>
+    <textarea data-field="sig_coll_co" style="min-height:32px;overflow:auto;" placeholder="e.g. Wasatch Artisan Plaster LLC"></textarea>
+  </div>
+  <div class="field-unit"><div class="field-label">S270 / S300 License #</div>
+    <textarea data-field="sig_coll_dopl2" style="min-height:32px;overflow:auto;" placeholder="e.g. S270-1843"></textarea>
+  </div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Data Collector Signature</div></div>
+  <div class="field-unit"><div class="field-label">Date</div><input type="date" data-field="sig_coll_date"></div>
+</div>
+</div></div>
+<div class="field-group"><div class="field-group-header">Homeowner / Client Acknowledgment</div><div class="field-group-body">
+<div class="helper-text" style="display:block;margin-bottom:10px;">Client acknowledges: plaster type and system as documented, sample approval requirement, humidity management plan, lead paint test status, 30-day crack inspection provision, and cost expectations for specialty finishes.</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Homeowner / Client Name</div>
+    <textarea data-field="sig_ho_name" style="min-height:42px;overflow:auto;" placeholder="Full legal name of homeowner or authorized agent"></textarea>
+  </div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Homeowner / Client Signature</div></div>
+  <div class="field-unit"><div class="field-label">Date</div><input type="date" data-field="sig_ho_date"></div>
+</div>
+</div></div>
+<div class="ai-note"><strong>&#x1F916; AI Note:</strong> GPS and ISO timestamp confirm on-site collection. Plaster type, cure management plan, and lead paint test status are the three most critical scope items for AI bid scope generation &mdash; verify all three are captured before export.</div>
+</div>
+
+</div><!-- end content-area -->
+<footer class="document-footer">
+  <span>Plaster &amp; Specialty Finishes (K04) Field Data Collection v1.0</span>
+  <span>UtahBidScopes.com</span>
+  <span>&copy; 2026 Utah Home and Garden Ltd Co. All rights reserved.</span>
+</footer>
+<div class="export-overlay" id="exportOverlay">
+  <div class="export-panel">
+    <div class="export-title">Save &amp; Export</div>
+    <div class="export-subtitle" id="exportSummary">Checking completeness...</div>
+    <div class="gap-list" id="gapList" style="display:none"></div>
+    <div class="export-option" onclick="saveJSON()"><div class="export-icon json">{ }</div><div class="export-text"><h3>Save Project Data (.ubsfield)</h3><p>Structured JSON &mdash; reload anytime to continue or re-submit.</p></div></div>
+    <div class="export-option" onclick="window.print()"><div class="export-icon pdf">PDF</div><div class="export-text"><h3>Export as PDF</h3><p>Print-ready &mdash; placeholder text does not print.</p></div></div>
+    <button class="export-cancel" onclick="closeExport()">Cancel</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+function autoGrow(e){var t=e.target||e;t.style.height='auto';t.style.height=t.scrollHeight+'px';}
+document.addEventListener('input',function(e){if(e.target.tagName==='TEXTAREA')autoGrow(e);});
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('textarea').forEach(function(t){if(t.value)autoGrow({target:t});});
+  updateProgress();
+  var dd=document.querySelector('[data-field="doc_date"]');
+  if(dd&&!dd.value){dd.value=new Date().toISOString().slice(0,10);}
+});
+var helpersOn=false;
+function toggleHelpers(){helpersOn=!helpersOn;document.body.classList.toggle('helpers-visible',helpersOn);var b=document.getElementById('helperBtn');b.textContent=helpersOn?'Hide Helpers':'Show Helpers';b.classList.toggle('active',helpersOn);}
+function updateProgress(){var secs=document.querySelectorAll('.section-block');var bar=document.getElementById('progressBar');bar.innerHTML='';var total=0,filled=0;secs.forEach(function(sec){var inp=sec.querySelectorAll('input[data-field],select[data-field],textarea[data-field]');var secFilled=false;inp.forEach(function(i){if(i.type==='checkbox'||i.type==='radio'){total++;if(i.checked){secFilled=true;filled++;}}else if(i.tagName==='SELECT'){total++;if(i.selectedIndex>0){secFilled=true;filled++;}}else{total++;if(i.value&&i.value.trim()){secFilled=true;filled++;}}});var pip=document.createElement('div');pip.className='progress-pip'+(secFilled?' filled':'');pip.title=sec.querySelector('.section-title')?sec.querySelector('.section-title').textContent:'';bar.appendChild(pip);});document.getElementById('progressText').textContent=total?Math.round(filled/total*100)+'%':'0%';}
+document.addEventListener('input',updateProgress);document.addEventListener('change',updateProgress);
+function showToast(msg,type){var t=document.getElementById('toast');t.textContent=msg;t.className='toast '+type;setTimeout(function(){t.className='toast';},3500);}
+function getFilename(){var a=(document.querySelector('[data-field="property_address"]')||{}).value||'property';var d=(document.querySelector('[data-field="doc_date"]')||{}).value||new Date().toISOString().slice(0,10);return 'UBS_K04_Plaster_'+a.replace(/[^a-zA-Z0-9]/g,'_').substring(0,28)+'_'+d;}
+function buildGaps(){var gaps=[];function chk(f,m){var e=document.querySelector('[data-field="'+f+'"]');if(!e)return;if(e.tagName==='SELECT'){if(e.selectedIndex<=0)gaps.push(m);}else if(!e.value||!e.value.trim())gaps.push(m);}chk('property_address','Property address not captured.');chk('home_age','Home age not specified -- required for lead/asbestos determination.');chk('humid_plan','Humidification plan not specified -- critical for plaster curing in Utah.');return gaps;}
+function openExport(){var gaps=buildGaps();var el=document.getElementById('exportSummary');var gl=document.getElementById('gapList');if(gaps.length===0){el.textContent='All key sections complete. Ready to export.';gl.style.display='none';}else{el.textContent=gaps.length+' gap(s) detected \u2014 AI will flag these TBD.';gl.innerHTML=gaps.map(function(g){return '<div>&#9888; '+g+'</div>';}).join('');gl.style.display='block';}document.getElementById('exportOverlay').classList.add('show');}
+function closeExport(){document.getElementById('exportOverlay').classList.remove('show');}
+function saveJSON(){var data={version:'1.0',trade:'K04 Plaster & Specialty Finishes',timestamp:new Date().toISOString(),gps:null,fields:{},radioGroups:{}};if(navigator.geolocation){try{navigator.geolocation.getCurrentPosition(function(p){data.gps={lat:p.coords.latitude,lng:p.coords.longitude,accuracy:p.coords.accuracy};});}catch(e){}}document.querySelectorAll('input[data-field],select[data-field],textarea[data-field]').forEach(function(el){var f=el.getAttribute('data-field');if(el.type==='checkbox')data.fields[f]=el.checked;else if(el.type==='radio'){if(el.checked)data.fields[f]=el.value;}else if(el.tagName==='SELECT')data.fields[f]={selectedIndex:el.selectedIndex,value:el.value};else data.fields[f]=el.value;});document.querySelectorAll('input[type="radio"]:checked').forEach(function(el){if(el.name)data.radioGroups[el.name]=el.value;});var fn=getFilename()+'.ubsfield';var js=JSON.stringify(data,null,2);closeExport();var mob=/Android|iPhone|iPad|Samsung|Mobile/i.test(navigator.userAgent)||window.innerWidth<768;if(!mob){try{var b=new Blob([js],{type:'application/json'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(u);},1200);showToast('Saved: '+fn,'success');return;}catch(e){}}mobileSave(js,fn);}
+function mobileSave(js,fn){var w=window.open('','_blank');if(w){var css=['body{font-family:-apple-system,sans-serif;padding:20px;background:#f5f7f9;}','.hdr{background:#3b82b6;color:#fff;padding:16px;border-radius:8px 8px 0 0;font-weight:600;font-size:15px;}','.acts{background:#fff;padding:14px 16px;border-bottom:1px solid #e0e0e0;display:flex;gap:10px;}','.btn{padding:12px 20px;border:none;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;flex:1;text-align:center;}','.bc{background:#3b82b6;color:#fff;}.be{background:#4d5d6b;color:#fff;}','.msg{padding:10px 16px;background:#e8f5e9;color:#2e7d32;font-size:13px;display:none;margin:0;}','.inst{background:#fff;padding:12px 16px;font-size:12px;color:#666;border-bottom:1px solid #e0e0e0;line-height:1.5;}','.dat{background:#fff;padding:16px;border-radius:0 0 8px 8px;overflow:auto;max-height:55vh;}','pre{font-size:10px;white-space:pre-wrap;word-break:break-all;user-select:all;-webkit-user-select:all;margin:0;}'].join('');var safe=js.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');var html=['<!DOCTYPE html><html><head>','<meta charset="UTF-8">','<meta name="viewport" content="width=device-width,initial-scale=1">','<title>',fn,'</title><style>',css,'</style>','</head><body>','<div class="hdr">',fn,'</div>','<div class="acts"><button class="btn bc" onclick="doCopy()">&#x1F4CB; Copy All</button>','<button class="btn be" onclick="doEmail()">&#x1F4E7; Email</button></div>','<div class="msg" id="msg">&#x2713; Copied!</div>','<div class="inst"><strong>Samsung / Android:</strong> Tap Copy All, paste into Samsung Notes, save as <em>',fn,'</em></div>','<div class="dat"><pre id="d">',safe,'</pre></div>','<script>','function doCopy(){var pre=document.getElementById("d");if(navigator.clipboard){navigator.clipboard.writeText(pre.textContent).then(function(){var m=document.getElementById("msg");m.style.display="block";setTimeout(function(){m.style.display="none";},3500);});}else{var r=document.createRange();r.selectNode(pre);window.getSelection().removeAllRanges();window.getSelection().addRange(r);document.execCommand("copy");}}','function doEmail(){var subj=encodeURIComponent("UBS Field Data - ',fn,'");var body=encodeURIComponent(document.getElementById("d").textContent);window.location.href="mailto:?subject="+subj+"&body="+body;}','<\/script></body></html>'].join('');w.document.write(html);w.document.close();showToast('Save page opened','success');}else{navigator.clipboard.writeText(js).then(function(){showToast('Copied','success');}).catch(function(){showToast('Allow popups and try again','error');});}}
+function loadFromFile(ev){var f=ev.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(e){try{var d=JSON.parse(e.target.result);if(d.fields){Object.keys(d.fields).forEach(function(fid){var el=document.querySelector('[data-field="'+fid+'"]');if(!el)return;var v=d.fields[fid];if(el.type==='checkbox')el.checked=!!v;else if(el.type==='radio')el.checked=(el.value===v);else if(el.tagName==='SELECT'){if(typeof v==='object'&&v.selectedIndex!==undefined)el.selectedIndex=v.selectedIndex;else el.value=v||'';}else{el.value=v||'';}});}if(d.radioGroups){Object.keys(d.radioGroups).forEach(function(n){var rb=document.querySelector('input[type="radio"][name="'+n+'"][value="'+d.radioGroups[n]+'"]');if(rb)rb.checked=true;});}document.querySelectorAll('textarea').forEach(function(t){if(t.value)autoGrow({target:t});});updateProgress();showToast('Loaded: '+f.name,'success');}catch(err){showToast('Load error: '+err.message,'error');}};r.readAsText(f);ev.target.value='';}
+function clearAll(){if(!confirm('Clear ALL data? This cannot be undone.'))return;document.querySelectorAll('input[data-field],textarea[data-field]').forEach(function(el){if(el.type==='checkbox'||el.type==='radio')el.checked=false;else el.value='';});document.querySelectorAll('select[data-field]').forEach(function(el){el.selectedIndex=0;});document.querySelectorAll('input[type="radio"]').forEach(function(el){el.checked=false;});document.querySelectorAll('[id$="_extras"]').forEach(function(c){c.innerHTML='';});updateProgress();showToast('All data cleared','success');}
+window.addEventListener('scroll',function(){var secs=document.querySelectorAll('.section-block');var links=document.querySelectorAll('.section-nav a');var cur='';secs.forEach(function(s){if(window.scrollY>=s.offsetTop-130)cur=s.id;});links.forEach(function(l){l.classList.toggle('active',l.getAttribute('href')==='#'+cur);});});
+var _ac=0;
+function addItem(cid,lbl){_ac++;var c=document.getElementById(cid);if(!c)return;var div=document.createElement('div');div.className='added-item';var hdr=document.createElement('div');hdr.style.cssText='display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;';var l=document.createElement('span');l.className='field-label';l.textContent=lbl+' (Added)';var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.onclick=function(){div.remove();updateProgress();};hdr.appendChild(l);hdr.appendChild(rm);var ta=document.createElement('textarea');ta.setAttribute('data-field','ai_'+cid+'_'+_ac);ta.placeholder='Enter details';ta.rows=2;ta.style.cssText='resize:vertical;min-height:44px;width:100%;overflow:auto;';ta.addEventListener('input',function(e){autoGrow(e);});div.appendChild(hdr);div.appendChild(ta);c.appendChild(div);updateProgress();}
+function addScopeRow(cid){_ac++;var id=_ac;var c=document.getElementById(cid);if(!c)return;var div=document.createElement('div');div.className='added-item';var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:10px;align-items:flex-start;';var chk=document.createElement('input');chk.type='checkbox';chk.setAttribute('data-field','asc_'+id+'_chk');chk.style.cssText='width:auto;accent-color:var(--copper);margin-top:10px;flex-shrink:0;';var mid=document.createElement('div');mid.style.cssText='flex:1;';var lbl=document.createElement('div');lbl.className='field-label';lbl.textContent='Custom Scope Item';var ta1=document.createElement('textarea');ta1.setAttribute('data-field','asc_'+id+'_item');ta1.placeholder='Scope item description';ta1.rows=1;ta1.style.cssText='margin-bottom:6px;resize:vertical;min-height:30px;width:100%;overflow:auto;';ta1.addEventListener('input',function(e){autoGrow(e);});var ta2=document.createElement('textarea');ta2.setAttribute('data-field','asc_'+id+'_note');ta2.placeholder='Notes / specifications';ta2.rows=4;ta2.style.cssText='resize:vertical;min-height:80px;width:100%;overflow:auto;';ta2.addEventListener('input',function(e){autoGrow(e);});var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};mid.appendChild(lbl);mid.appendChild(ta1);mid.appendChild(ta2);wrap.appendChild(chk);wrap.appendChild(mid);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();}
+function addRespRow(){_ac++;var n='ar_'+_ac;var c=document.getElementById('s07_extras');if(!c)return;var div=document.createElement('div');div.className='added-item';var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:10px;align-items:center;flex-wrap:wrap;';var ta=document.createElement('textarea');ta.setAttribute('data-field',n+'_item');ta.placeholder='Responsibility item description';ta.rows=1;ta.style.cssText='flex:1;min-width:180px;resize:vertical;min-height:30px;overflow:auto;';ta.addEventListener('input',function(e){autoGrow(e);});var bw=document.createElement('div');bw.style.cssText='display:flex;gap:10px;align-items:center;flex-wrap:wrap;flex-shrink:0;';['contractor','owner','shared'].forEach(function(v){var lbl=document.createElement('label');lbl.style.cssText='font-size:12px;white-space:nowrap;display:flex;align-items:center;gap:5px;';var rb=document.createElement('input');rb.type='radio';rb.name=n;rb.value=v;rb.style.cssText='width:auto;accent-color:var(--copper);';lbl.appendChild(rb);lbl.appendChild(document.createTextNode(v.charAt(0).toUpperCase()+v.slice(1)));bw.appendChild(lbl);});var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};wrap.appendChild(ta);wrap.appendChild(bw);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();}
+function addClarityRow(){_ac++;var id=_ac;var c=document.getElementById('s08_extras');if(!c)return;var div=document.createElement('div');div.className='added-item';var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:10px;align-items:center;flex-wrap:wrap;';var ta=document.createElement('textarea');ta.setAttribute('data-field','acl_'+id+'_item');ta.placeholder='Line item description';ta.rows=1;ta.style.cssText='flex:1;min-width:160px;resize:vertical;min-height:30px;overflow:auto;';ta.addEventListener('input',function(e){autoGrow(e);});var bw=document.createElement('div');bw.style.cssText='display:flex;gap:12px;align-items:center;flex-wrap:wrap;flex-shrink:0;';[{v:'i',l:'Incl.'},{v:'e',l:'Excl.'},{v:'o',l:'Owner'},{v:'co',l:'C.O.'}].forEach(function(t){var lbl=document.createElement('label');lbl.style.cssText='font-size:11px;white-space:nowrap;display:flex;align-items:center;gap:5px;';var chk=document.createElement('input');chk.type='checkbox';chk.setAttribute('data-field','acl_'+id+'_'+t.v);chk.style.cssText='width:auto;accent-color:var(--copper);';lbl.appendChild(chk);lbl.appendChild(document.createTextNode(t.l));bw.appendChild(lbl);});var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};wrap.appendChild(ta);wrap.appendChild(bw);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();}
+function addBidRow(){_ac++;var id=_ac;var c=document.getElementById('s10_extras');if(!c)return;var div=document.createElement('div');div.className='added-item';var lbl=document.createElement('div');lbl.className='field-label';lbl.textContent='Custom Comparison Row';lbl.style.marginBottom='8px';var row=document.createElement('div');row.style.cssText='display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start;';function mkTA(f,ph){var t=document.createElement('textarea');t.setAttribute('data-field',f);t.placeholder=ph||'';t.rows=2;t.style.cssText='flex:1;min-width:120px;resize:vertical;min-height:44px;overflow:auto;';t.addEventListener('input',function(e){autoGrow(e);});return t;}row.appendChild(mkTA('abd_'+id+'_item','Item label'));row.appendChild(mkTA('abd_'+id+'_b1','Bid 1'));row.appendChild(mkTA('abd_'+id+'_b2','Bid 2'));row.appendChild(mkTA('abd_'+id+'_b3','Bid 3'));var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};row.appendChild(rm);div.appendChild(lbl);div.appendChild(row);c.appendChild(div);updateProgress();}
+function addPhotoItem(){_ac++;var id=_ac;var c=document.getElementById('s12_photo_extras');if(!c)return;var div=document.createElement('div');div.className='added-item';var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:10px;align-items:flex-start;';var chk=document.createElement('input');chk.type='checkbox';chk.setAttribute('data-field','aph_'+id+'_chk');chk.style.cssText='width:auto;accent-color:var(--copper);margin-top:8px;flex-shrink:0;';var ta=document.createElement('textarea');ta.setAttribute('data-field','aph_'+id+'_desc');ta.placeholder='Photo description';ta.rows=1;ta.style.cssText='flex:1;resize:vertical;min-height:34px;overflow:auto;';ta.addEventListener('input',function(e){autoGrow(e);});var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};wrap.appendChild(chk);wrap.appendChild(ta);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();}
+</script></body></html>

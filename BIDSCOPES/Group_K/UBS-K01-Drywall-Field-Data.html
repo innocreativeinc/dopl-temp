@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Utah Bid Scopes — Drywall (K01) Field Data Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--copper:#3b82b6;--copper-glow:rgba(59,130,182,0.08);--charcoal:#4d5d6b;--cream:#f5f7f9;--warm-white:#ffffff;--sand:#e8ecf0;--sand-light:#f0f3f6;--stone:#b8c4ce;--text-primary:#2c3338;--text-secondary:#5f6b73;--text-helper:#8b959e;--field-bg:#ffffff;--field-border:#d1d7dd;--section-divider:#e8ecf0;--alert-bg:#f0f6fc;}
+@media print{.no-print{display:none!important;}.helper-text{display:block!important;font-size:8pt;color:#666;}.document-header,.field-group-header,.ai-note,.warn-note,.photo-item,.document-footer{-webkit-print-color-adjust:exact;print-color-adjust:exact;}.add-item-btn,.remove-item-btn{display:none!important;}.toast,.export-overlay{display:none!important;}input::placeholder,textarea::placeholder{color:transparent!important;}}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'IBM Plex Sans',sans-serif;font-size:14px;line-height:1.55;color:var(--text-primary);background:var(--sand-light);}
+.document-container{max-width:900px;margin:0 auto;background:var(--warm-white);box-shadow:0 2px 40px rgba(0,0,0,0.08);}
+.document-header{background:var(--warm-white);padding:40px 48px 36px;border-bottom:3px solid var(--copper);position:relative;overflow:hidden;}
+.document-header::before{content:'';position:absolute;top:0;right:0;width:260px;height:100%;background:linear-gradient(135deg,transparent 40%,rgba(59,130,182,0.04));pointer-events:none;}
+.brand-line{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--copper);margin-bottom:14px;}
+.document-title{font-family:'DM Serif Display',serif;font-size:32px;color:var(--copper);margin-bottom:8px;}
+.document-subtitle{font-size:14px;font-weight:300;color:var(--text-secondary);max-width:560px;}
+.doc-id-strip{display:flex;gap:24px;margin-top:20px;padding-top:16px;border-top:1px solid var(--section-divider);flex-wrap:wrap;}
+.doc-id-item{font-family:'IBM Plex Mono',monospace;font-size:11px;flex-shrink:0;}
+.doc-id-item:last-child{flex:1;}
+.doc-id-item label{color:var(--text-secondary);display:block;margin-bottom:2px;}
+.doc-id-item input{color:var(--text-primary);background:transparent;border:none;border-bottom:1px solid var(--field-border);font-family:inherit;font-size:inherit;padding:2px 0;width:140px;outline:none;}
+.doc-id-item:last-child input{width:100%;}
+.doc-id-item input:focus{border-bottom-color:var(--copper);}
+.toolbar{position:sticky;top:0;z-index:100;background:var(--warm-white);border-bottom:1px solid var(--section-divider);padding:8px 24px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.tb{font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;padding:6px 14px;border:1px solid var(--field-border);border-radius:4px;background:var(--warm-white);color:var(--text-secondary);cursor:pointer;transition:all 0.15s;white-space:nowrap;}
+.tb:hover{border-color:var(--copper);color:var(--copper);}
+.tb.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.tb-save{background:var(--copper);color:#fff;border-color:var(--copper);}
+.tb-save:hover{background:#2d6da0;}
+.progress-bar{display:flex;gap:3px;align-items:center;margin-left:auto;}
+.progress-pip{width:8px;height:8px;border-radius:50%;background:var(--sand);transition:background 0.3s;}
+.progress-pip.filled{background:var(--copper);}
+.progress-text{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--stone);margin-left:6px;}
+.section-nav{position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:4px;}
+.section-nav a{display:block;width:28px;height:28px;border-radius:50%;background:var(--warm-white);border:1px solid var(--section-divider);color:var(--text-secondary);font-size:10px;font-weight:600;text-align:center;line-height:28px;text-decoration:none;transition:all 0.15s;}
+.section-nav a:hover,.section-nav a.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.content-area{padding:0 48px 48px;}
+.section-block{padding-top:32px;}
+.section-header{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--copper);margin-bottom:20px;}
+.section-number{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--copper);background:var(--copper-glow);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.section-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--charcoal);}
+.field-group{margin-bottom:24px;border:1px solid var(--section-divider);border-radius:6px;overflow:hidden;}
+.field-group-header{background:var(--copper);color:#fff;padding:10px 16px;font-weight:600;font-size:13px;}
+.field-group-body{padding:16px;}
+.field-row{display:flex;gap:16px;margin-bottom:12px;}
+.field-unit{flex:1;min-width:140px;}
+.field-label{font-size:12px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:4px;}
+.helper-text{display:none;font-size:11px;color:var(--text-helper);margin-top:2px;font-style:italic;line-height:1.45;}
+.helpers-visible .helper-text{display:block;}
+input,select,textarea{width:100%;padding:8px 10px;font-family:'IBM Plex Sans',sans-serif;font-size:13px;border:1px solid var(--field-border);border-radius:4px;background:var(--field-bg);color:var(--text-primary);transition:border-color 0.15s;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--copper);box-shadow:0 0 0 3px rgba(59,130,182,0.1);}
+textarea{resize:vertical;min-height:60px;overflow:auto;}
+.option-grid{display:flex;flex-wrap:wrap;gap:8px;}
+.option-grid label{display:flex;align-items:center;gap:6px;font-size:13px;padding:7px 14px;border:1px solid var(--field-border);border-radius:4px;cursor:pointer;background:var(--field-bg);}
+.option-grid label:hover{border-color:var(--copper);background:var(--copper-glow);}
+.option-grid input[type=checkbox]{accent-color:var(--copper);width:auto;}
+.photo-checklist{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.photo-item{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;background:var(--cream);border-radius:5px;border:1px solid var(--section-divider);}
+.photo-item input[type=checkbox]{accent-color:var(--copper);margin-top:3px;width:auto;}
+.ai-note{background:var(--alert-bg);border-left:3px solid var(--copper);padding:10px 14px;margin:12px 0;border-radius:0 5px 5px 0;font-size:12px;color:var(--text-secondary);}
+.ai-note strong{color:var(--copper);font-size:11px;text-transform:uppercase;letter-spacing:0.5px;}
+.warn-note{background:#fff8e1;border-left:3px solid #f59e0b;padding:10px 14px;margin:12px 0;border-radius:0 5px 5px 0;font-size:12px;color:#78350f;}
+.warn-note strong{color:#b45309;font-size:11px;text-transform:uppercase;letter-spacing:0.5px;}
+.scope-table{width:100%;border-collapse:collapse;font-size:13px;}
+.scope-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.scope-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.scope-table tr:hover{background:var(--copper-glow);}
+.scope-table input[type=checkbox]{accent-color:var(--copper);width:auto;}
+.scope-table td:first-child{width:36px;min-width:36px;}
+.scope-table td:nth-child(2){min-width:240px;}
+.scope-table td:nth-child(3){min-width:220px;}
+.scope-table td textarea,.bid-table td textarea,.compliance-table td textarea{min-height:100px;overflow:auto;resize:vertical;white-space:pre-wrap;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-width:0;}
+.scope-table td textarea::placeholder,.bid-table td textarea::placeholder,.compliance-table td textarea::placeholder{white-space:normal;overflow:visible;word-wrap:break-word;}
+.resp-table{width:100%;border-collapse:collapse;font-size:13px;}
+.resp-table th{text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;color:#fff;padding:8px 10px;background:var(--copper);}
+.resp-table th:first-child{text-align:left;}
+.resp-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:middle;}
+.resp-table td:first-child{min-width:260px;}
+.resp-table td:not(:first-child){text-align:center;}
+.resp-table input[type=radio]{accent-color:var(--copper);width:auto;}
+.clarity-table{width:100%;border-collapse:collapse;font-size:12px;}
+.clarity-table th{text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;color:#fff;padding:8px 10px;background:var(--copper);}
+.clarity-table th:first-child{text-align:left;}
+.clarity-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:middle;}
+.clarity-table td:first-child{min-width:230px;}
+.clarity-table td:not(:first-child){text-align:center;}
+.clarity-table input[type=checkbox]{accent-color:var(--copper);width:auto;}
+.bid-table{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed;}
+.bid-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;color:#fff;padding:8px 10px;background:var(--copper);}
+.bid-table td{padding:6px 8px;border-bottom:1px solid var(--section-divider);vertical-align:top;word-wrap:break-word;overflow-wrap:break-word;}
+.bid-table td:first-child{width:26%;font-weight:500;color:var(--charcoal);}
+.bid-table td:not(:first-child){width:24.6%;}
+.compliance-table{width:100%;border-collapse:collapse;font-size:12px;}
+.compliance-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;color:#fff;padding:8px 10px;background:var(--copper);}
+.compliance-table td{padding:10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.compliance-table td:first-child{font-weight:600;color:var(--charcoal);width:22%;min-width:150px;}
+.add-item-btn{display:flex;align-items:center;gap:6px;margin-top:12px;padding:8px 16px;font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;color:var(--copper);background:transparent;border:1px dashed var(--copper);border-radius:5px;cursor:pointer;transition:all 0.15s;width:100%;justify-content:center;}
+.add-item-btn:hover{background:var(--copper-glow);border-style:solid;}
+.add-item-btn svg{width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2;}
+.remove-item-btn{background:none;border:none;color:#c0392b;cursor:pointer;font-size:16px;padding:2px 6px;opacity:0.4;transition:opacity 0.15s;line-height:1;}
+.remove-item-btn:hover{opacity:1;}
+.added-item{border:1px solid var(--section-divider);border-radius:5px;padding:14px 16px;margin-top:10px;background:var(--cream);animation:fadeIn 0.2s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+.sig-line{border-bottom:1px solid var(--charcoal);min-height:36px;margin:8px 0 4px;width:100%;}
+.sig-label{font-size:10px;color:var(--text-helper);text-transform:uppercase;letter-spacing:0.5px;}
+.export-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;justify-content:center;align-items:center;}
+.export-overlay.show{display:flex;}
+.export-panel{background:#fff;border-radius:10px;padding:32px;max-width:480px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.3);max-height:90vh;overflow-y:auto;}
+.export-title{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:8px;}
+.export-subtitle{font-size:13px;color:var(--text-secondary);margin-bottom:20px;}
+.gap-list{max-height:180px;overflow-y:auto;font-size:12px;color:#c0392b;margin:8px 0 16px;padding:8px;background:#fef6f6;border-radius:5px;}
+.export-option{display:flex;gap:14px;padding:14px;border:1px solid var(--section-divider);border-radius:8px;cursor:pointer;margin-bottom:10px;}
+.export-option:hover{border-color:var(--copper);background:var(--copper-glow);}
+.export-icon{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0;}
+.export-icon.json{background:#e8f5e9;color:#2e7d32;}
+.export-icon.pdf{background:#fce4ec;color:#c62828;}
+.export-text h3{font-size:14px;margin-bottom:2px;}
+.export-text p{font-size:12px;color:var(--text-secondary);}
+.export-cancel{width:100%;padding:10px;border:1px solid var(--section-divider);border-radius:6px;background:transparent;color:var(--text-secondary);cursor:pointer;font-size:13px;margin-top:6px;}
+.toast{position:fixed;bottom:24px;right:24px;padding:12px 20px;border-radius:6px;color:#fff;font-size:13px;font-weight:500;z-index:300;display:none;}
+.toast.success{background:#2e7d32;display:block;}
+.toast.error{background:#c62828;display:block;}
+.document-footer{padding:24px 48px;background:var(--cream);color:var(--text-secondary);font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:2px solid var(--copper);}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.finish-level-box{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:8px 0;}
+.finish-level-card{border:1px solid var(--field-border);border-radius:5px;padding:10px 12px;background:var(--cream);}
+.finish-level-card h4{font-size:12px;font-weight:600;color:var(--copper);margin-bottom:4px;}
+.finish-level-card p{font-size:11px;color:var(--text-secondary);line-height:1.4;}
+@media(max-width:768px){.field-unit{min-width:100%;}.document-header{padding:28px 24px 24px;}.document-title{font-size:24px;}.content-area{padding:0 16px 32px;}.field-row{flex-direction:column;}.photo-checklist{grid-template-columns:1fr;}.section-nav{display:none;}.document-footer{flex-direction:column;padding:20px 24px;}.bid-table{font-size:11px;}.bid-table td:first-child{width:30%;}.bid-table td:not(:first-child){width:23.3%;}.finish-level-box{grid-template-columns:1fr;}}
+</style></head>
+<body><div class="document-container" id="docContainer">
+<header class="document-header">
+  <div class="brand-line">UtahBidScopes&#x2122; by UtahHomeAndGarden.com</div>
+  <h1 class="document-title">Drywall &#x2014; Field Data Collection</h1>
+  <p class="document-subtitle">Category K01&nbsp;&nbsp;|&nbsp;&nbsp;Utah License: S270&nbsp;&nbsp;|&nbsp;&nbsp;Board selection, hanging, taping, finishing, texture, and soundproofing for Utah&#x2019;s dry-climate drywall environment</p>
+  <div class="doc-id-strip">
+    <div class="doc-id-item"><label>DOC ID</label><input type="text" data-field="doc_id" placeholder="UBS-K01-XXXX"></div>
+    <div class="doc-id-item"><label>DATE</label><input type="date" data-field="doc_date"></div>
+    <div class="doc-id-item"><label>COLLECTOR</label><input type="text" data-field="collector_name" placeholder="Full name of data collector"></div>
+  </div>
+</header>
+<div class="toolbar no-print">
+  <button class="tb" onclick="toggleHelpers()" id="helperBtn">Show Helpers</button>
+  <button class="tb" onclick="document.getElementById('loadInput').click()">Load File</button>
+  <input type="file" id="loadInput" accept=".ubsfield" style="display:none" onchange="loadFromFile(event)">
+  <button class="tb tb-save" onclick="openExport()">&#x1F4BE; Save &amp; Export</button>
+  <button class="tb" onclick="clearAll()">Clear All</button>
+  <div class="progress-bar" id="progressBar"></div>
+  <span class="progress-text" id="progressText">0%</span>
+</div>
+<nav class="section-nav no-print">
+  <a href="#s01" title="Homeowner &amp; Contact">1</a>
+  <a href="#s02" title="Property &amp; Project Details">2</a>
+  <a href="#s03" title="A: Board &amp; Hanging">3</a>
+  <a href="#s04" title="B: Taping &amp; Finishing">4</a>
+  <a href="#s05" title="C: Texture">5</a>
+  <a href="#s06" title="D: Soundproofing">6</a>
+  <a href="#s07" title="E: Completion">7</a>
+  <a href="#s08" title="Responsibility Matrix">8</a>
+  <a href="#s09" title="Scope Clarity">9</a>
+  <a href="#s10" title="Utah Compliance">10</a>
+  <a href="#s11" title="Bid Comparison">11</a>
+  <a href="#s12" title="Utah Conditions">12</a>
+  <a href="#s13" title="Photos">13</a>
+  <a href="#s14" title="Signatures">14</a>
+</nav>
+<div class="content-area">
+<!-- S1: HOMEOWNER & CONTACT -->
+<div class="section-block" id="s01" data-section="s01">
+<div class="section-header"><div class="section-number">1</div><h2 class="section-title">Homeowner &amp; Contact</h2></div>
+<div class="field-group"><div class="field-group-header">Homeowner / Client</div><div class="field-group-body">
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Homeowner / Client Name(s)</div>
+    <div class="helper-text">All decision-makers on finish level, texture type, and soundproofing scope. Texture approval and finish level selection must be confirmed in writing before work begins to prevent the most common drywall disputes.</div>
+    <textarea data-field="ho_name" rows="2" style="min-height:32px;overflow:auto;" placeholder="e.g. Brandon &amp; Sara Kimball"></textarea></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Phone</div>
+    <textarea data-field="ho_phone" rows="1" style="min-height:32px;overflow:auto;" placeholder="e.g. (801) 555-0193"></textarea></div>
+  <div class="field-unit"><div class="field-label">Email</div>
+    <textarea data-field="ho_email" rows="1" style="min-height:32px;overflow:auto;" placeholder="e.g. bkimball@email.com"></textarea></div>
+</div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Preferred Contact Method</div>
+  <select data-field="ho_contact"><option value="">-- Select --</option><option>Phone</option><option>Text</option><option>Email</option><option>No Preference</option></select></div></div>
+<div id="s01_extras"></div>
+<button class="add-item-btn no-print" onclick="addItem('s01_extras','Contact')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Contact</button>
+</div></div>
+<div class="field-group"><div class="field-group-header">Contractor / Collector Credentials</div><div class="field-group-body">
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Company Name</div>
+    <textarea data-field="coll_company" rows="1" style="min-height:42px;overflow:auto;" placeholder="e.g. Precision Drywall &amp; Finish LLC, Wasatch Drywall Co."></textarea></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">DOPL License # (S270)</div>
+    <div class="helper-text">S270 (Drywall/Plastering) license required for drywall work in Utah. Verify at dopl.utah.gov. Unlicensed drywall contractors cannot legally pull permits or perform fire-rated assemblies per code.</div>
+    <textarea data-field="coll_dopl" rows="1" style="min-height:32px;overflow:auto;" placeholder="e.g. S270-2241"></textarea></div>
+  <div class="field-unit"><div class="field-label">Role / Title</div>
+    <textarea data-field="coll_role" rows="1" style="min-height:42px;overflow:auto;" placeholder="e.g. Lead Finisher, Project Estimator, Superintendent"></textarea></div>
+</div>
+</div></div>
+</div>
+
+<!-- S2: PROPERTY & PROJECT -->
+<div class="section-block" id="s02" data-section="s02">
+<div class="section-header"><div class="section-number">2</div><h2 class="section-title">Property &amp; Project Details</h2></div>
+<div class="field-group"><div class="field-group-header">Property &amp; Scope Overview</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit"><div class="field-label">Property Address</div>
+  <textarea data-field="property_address" rows="1" style="min-height:42px;overflow:auto;" placeholder="e.g. 1847 N Ridgeline Pkwy, Lehi, UT 84043"></textarea></div></div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">City / Zip</div>
+    <textarea data-field="city_zip" rows="1" style="min-height:32px;overflow:auto;" placeholder="e.g. Lehi, UT 84043"></textarea></div>
+  <div class="field-unit"><div class="field-label">County</div>
+    <select data-field="county"><option value="">-- Select --</option><option>Salt Lake</option><option>Utah</option><option>Davis</option><option>Weber</option><option>Cache</option><option>Washington</option><option>Iron</option><option>Summit</option><option>Wasatch</option><option>Tooele</option><option>Box Elder</option><option>Other</option></select></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Project Type</div>
+    <div class="option-grid">
+      <label><input type="checkbox" data-field="pt_newconst"> New Construction</label>
+      <label><input type="checkbox" data-field="pt_remodel"> Remodel</label>
+      <label><input type="checkbox" data-field="pt_repair"> Repair / Patch</label>
+      <label><input type="checkbox" data-field="pt_addition"> Addition</label>
+      <label><input type="checkbox" data-field="pt_basement"> Basement Finish</label>
+    </div></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Total Drywall Area (sq ft)</div>
+    <div class="helper-text">Walls and ceilings combined. Drives board quantity, crew size, and timeline estimate.</div>
+    <input type="number" data-field="total_sqft" placeholder="e.g. 4200"></div>
+  <div class="field-unit"><div class="field-label">Number of Rooms</div>
+    <input type="number" data-field="num_rooms" placeholder="e.g. 14"></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Ceiling Heights</div>
+    <div class="option-grid">
+      <label><input type="checkbox" data-field="ch_8"> 8 ft standard</label>
+      <label><input type="checkbox" data-field="ch_9"> 9 ft</label>
+      <label><input type="checkbox" data-field="ch_10"> 10 ft</label>
+      <label><input type="checkbox" data-field="ch_vaulted"> Vaulted / Cathedral</label>
+      <label><input type="checkbox" data-field="ch_mixed"> Mixed heights</label>
+    </div></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Finish Level Required</div>
+    <div class="helper-text">Specifying the finish level eliminates the most common drywall dispute. Level 3 for heavy texture; Level 4 for flat/matte paint with light texture; Level 5 for gloss paint, smooth walls, or critical lighting. See compliance section.</div>
+    <select data-field="finish_level"><option value="">-- Select --</option><option>Level 3 -- for heavy texture (minimum acceptable)</option><option>Level 4 -- for flat/matte paint, light texture (standard)</option><option>Level 5 -- for gloss/semi-gloss, smooth walls, critical lighting</option><option>Mixed -- specify per room</option><option>Unknown -- contractor recommendation needed</option></select></div>
+  <div class="field-unit"><div class="field-label">Texture Type</div>
+    <select data-field="texture_type"><option value="">-- Select --</option><option>Smooth (no texture -- Level 4 or 5 required)</option><option>Orange Peel (most common Utah new construction)</option><option>Knockdown (sprayed then flattened)</option><option>Skip Trowel (hand-applied)</option><option>Stomp (heavy, rustic)</option><option>Popcorn / Acoustic (matching existing only)</option><option>Mixed -- specify per room</option><option>Match existing (remodel)</option></select></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Soundproofing Required?</div>
+    <select data-field="soundproofing"><option value="">-- Select --</option><option>Yes -- specify rooms below</option><option>No</option><option>Possibly -- contractor input needed</option></select></div>
+  <div class="field-unit"><div class="field-label">Garage Included in Scope?</div>
+    <div class="helper-text">Garage walls and ceilings adjacent to living space require 5/8" Type X fire-rated drywall per code. Garage is often separately scoped.</div>
+    <select data-field="garage_scope"><option value="">-- Select --</option><option>Yes -- garage walls and ceiling in scope</option><option>Yes -- garage only (living-space wall/ceiling)</option><option>No -- garage excluded</option></select></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Budget Range</div>
+    <select data-field="budget_range"><option value="">-- Select --</option><option>Under $5,000</option><option>$5,000 -- $15,000</option><option>$15,000 -- $30,000</option><option>$30,000 -- $60,000</option><option>$60,000+ (large new construction)</option><option>Open / Insurance pays</option></select></div>
+  <div class="field-unit"><div class="field-label">Desired Start Date</div>
+    <input type="date" data-field="start_date"></div>
+</div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Additional Project Notes</div>
+  <textarea data-field="proj_notes" rows="3" style="min-height:138px;overflow:auto;" placeholder="e.g. New construction 3,800 sq ft two-story. Level 4 finish throughout except Level 5 in master bedroom (critical lighting). Orange peel texture all rooms. Garage requires 5/8 Type X. Basement media room needs soundproofing. Owner wants nail pop callback at 12 months."></textarea></div></div>
+</div></div>
+<div class="ai-note"><strong>&#x1F916; AI Note:</strong> Project type drives boarding spec (new construction vs. repair vs. basement). Finish level drives taping coats and prep requirements. Vaulted ceilings trigger cathedral joint strategy scope item. Garage flag triggers Type X fire-rated assembly. Soundproofing flag activates Section D. Texture type drives primer and level requirements.</div>
+</div>
+
+<!-- S3: BOARD & HANGING -->
+<div class="section-block" id="s03" data-section="s03">
+<div class="section-header"><div class="section-number">3</div><h2 class="section-title">A &#x2014; Board Selection &amp; Hanging</h2></div>
+<div class="field-group"><div class="field-group-header">Scope: Board Types, Delivery, Hanging &amp; Fastening</div><div class="field-group-body">
+<div class="warn-note"><strong>&#x26A0; Fire-Rated Assembly:</strong> 5/8" Type X is required on garage-to-living-space walls and ceilings, furnace rooms, and other fire-rated assemblies per code. Substituting standard 1/2" board in these locations is a code violation. Verify board type before hanging begins.</div>
+<div class="warn-note"><strong>&#x26A0; Green Board in Wet Areas:</strong> Moisture-resistant (green) drywall is acceptable ABOVE the tile line in bathrooms. It is NOT acceptable as tile backer in showers or tub surrounds. Cement board, Kerdi board, or equivalent waterproof backer is required behind all shower and tub tile.</div>
+<table class="scope-table">
+<thead><tr><th style="width:36px;">&#10003;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sA_std"></td>
+<td>Standard drywall -- 1/2" for walls (16" OC framing), 5/8" for ceilings (sag-resistant); specify thickness per location; verify framing spacing matches board thickness spec</td>
+<td><textarea data-field="sA_std_n" style="min-height:90px;overflow:auto;" placeholder="e.g. 1/2 in. walls throughout, 5/8 in. all ceilings -- framing at 16 in. OC verified; no 1/2 in. on ceilings per contract"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_typex"></td>
+<td>5/8" Type X fire-rated drywall -- required on garage-to-living-space walls and ceilings, furnace room walls and ceilings, other fire-rated assemblies per code; document all locations</td>
+<td><textarea data-field="sA_typex_n" style="min-height:90px;overflow:auto;" placeholder="e.g. 5/8 in. Type X -- attached garage wall and ceiling to living space (code required), furnace room all 4 walls; locations marked on plan"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_mr"></td>
+<td>Moisture-resistant board (green board) -- above tile line only in bathrooms, kitchens, and laundry; NOT to be used as tile backer in wet areas; document all MR locations</td>
+<td><textarea data-field="sA_mr_n" style="min-height:106px;overflow:auto;" placeholder="e.g. Green board above tile line in 3 bathrooms and laundry -- confirmed NOT used as backer in shower surround areas; cement board in all shower/tub areas"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_mold"></td>
+<td>Mold-resistant board (purple board / DensArmor) -- for high-moisture areas where green board is insufficient; bathrooms without ventilation, basement walls below grade</td>
+<td><textarea data-field="sA_mold_n" style="min-height:90px;overflow:auto;" placeholder="e.g. DensArmor Plus in basement bathroom and utility room -- below-grade moisture risk; standard green board insufficient per owner's moisture history"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_cement"></td>
+<td>Cement board / Kerdi board -- required behind ALL shower tile, tub surrounds, and wet area tile; NOT green board; specify brand and thickness for each wet area</td>
+<td><textarea data-field="sA_cement_n" style="min-height:106px;overflow:auto;" placeholder="e.g. Schluter Kerdi board in master shower, hall bath tub surround, and basement shower -- 1/2 in.; secondary bath has prefab unit no cement board needed"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_delivery"></td>
+<td>Board delivered and stacked properly -- boards stored flat or on edge against wall (never leaning at sharp angle), off floor on spacers, in conditioned space; damage from improper storage is contractor responsibility</td>
+<td><textarea data-field="sA_delivery_n" style="min-height:106px;overflow:auto;" placeholder="e.g. Delivery 3 days before hang date -- boards stacked flat on 2x4 sleepers, stored in garage (conditioned); damaged boards sorted and returned before crew starts"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_hang"></td>
+<td>Hanging sequence -- walls first, ceilings second (typical); or ceilings first if crew preference and layout requires; specify sequence; horizontal orientation preferred for walls over 8 ft</td>
+<td><textarea data-field="sA_hang_n" style="min-height:106px;overflow:auto;" placeholder="e.g. Ceilings first then walls -- crew preference for 9 ft ceilings; horizontal orientation on all walls; drywall lift used on all ceilings per contract"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_screw"></td>
+<td>Screw spacing per code -- maximum 12" OC at edges, 16" OC in field for walls; 12" OC edges, 12" OC field for ceilings; glue-and-screw on all ceilings to prevent nail pops and sag</td>
+<td><textarea data-field="sA_screw_n" style="min-height:90px;overflow:auto;" placeholder="e.g. PL Premium construction adhesive + screws on all ceilings -- 12 in. OC field; walls 12 in. edges / 16 in. field; no nails in contract"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_cutout"></td>
+<td>Cutouts for electrical boxes, plumbing, HVAC registers, and light fixtures -- tight to box (gap not to exceed 1/8" per fire code for electrical); cuts made before board is hung</td>
+<td><textarea data-field="sA_cutout_n" style="min-height:106px;overflow:auto;" placeholder="e.g. All electrical and HVAC cutouts marked by electrician before hang; rotozip used for accuracy; HVAC registers oversized by 1/4 in. per owner request for trim coverage"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_stagger"></td>
+<td>Board joints staggered and offset -- vertical joints offset minimum 16" from adjacent boards; butt joints minimized (factory tapered edges at joints wherever possible); back-blocking at butt joints</td>
+<td><textarea data-field="sA_stagger_n" style="min-height:106px;overflow:auto;" placeholder="e.g. All vertical joints staggered 16 in. minimum; factory edges at all field joints; back-blocking installed at all butt joints in Level 4 and 5 areas"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_inspect_pre"></td>
+<td>Pre-tape inspection -- verify all backing and blocking is installed for fixtures, cabinets, and accessories; all fire-stopping in wall cavities; framing defects corrected before boarding</td>
+<td><textarea data-field="sA_inspect_pre_n" style="min-height:122px;overflow:auto;" placeholder="e.g. Pre-tape inspection completed -- backing confirmed for all TV mounts, towel bars, and cabinets; fire-stopping at all floor and ceiling penetrations; 3 framing defects corrected before hang"></textarea></td></tr>
+</tbody></table>
+<div id="s03_extras"></div>
+<button class="add-item-btn no-print" onclick="addScopeRow('s03_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Board / Hanging Item</button>
+</div></div>
+</div>
+<!-- S4: TAPING & FINISHING -->
+<div class="section-block" id="s04" data-section="s04">
+<div class="section-header"><div class="section-number">4</div><h2 class="section-title">B &#x2014; Taping &amp; Finishing</h2></div>
+<div class="field-group"><div class="field-group-header">Scope: Coats, Corner Bead, Sanding &amp; Finish Level Delivery</div><div class="field-group-body">
+<div class="warn-note"><strong>&#x26A0; Utah Dry Climate &amp; Drying:</strong> Joint compound dries significantly faster in Utah's dry air (10-20% RH common in winter). Rushing drying time causes cracking, poor adhesion, and visible seam telegraphing. Experienced Utah crews apply thinner coats, maintain proper compound hydration, and control drying. Crews from humid climates may apply too thick and crack.</div>
+<table class="scope-table">
+<thead><tr><th style="width:36px;">&#10003;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sB_firstcoat"></td>
+<td>First coat -- embed tape in compound at all joints (tape and bed); paper tape preferred for butt joints and inside corners; mesh tape acceptable for small repairs; hot mud (setting compound) recommended for first coat in Utah to resist shrinkage cracking</td>
+<td><textarea data-field="sB_firstcoat_n" style="min-height:122px;overflow:auto;" placeholder="e.g. First coat with 45-minute hot mud -- tape embedded at all joints; paper tape throughout; mesh only at electrical patch repairs; hot mud resists Utah dry-air cracking on first coat"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sB_cornerbead"></td>
+<td>Metal corner bead on all outside corners -- standard 90-degree metal bead for square corners; vinyl or paper-faced bead for arches, bullnose, and curved returns; specify bead type per location</td>
+<td><textarea data-field="sB_cornerbead_n" style="min-height:90px;overflow:auto;" placeholder="e.g. Galvanized metal bead all square outside corners; paper-faced bullnose on master bedroom arched opening; vinyl flex bead on 3 curved soffits"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sB_secondcoat"></td>
+<td>Second coat -- fill and smooth; thinned all-purpose compound for better flow; feather 6-8 inches beyond first coat edges; second coat on inside corners and bead; allow full drying before third coat (24-48 hours in Utah winter conditions)</td>
+<td><textarea data-field="sB_secondcoat_n" style="min-height:106px;overflow:auto;" placeholder="e.g. Second coat with thinned all-purpose -- feathered to 8 in. on all field joints; full dry time 36 hrs in heated conditions; second coat on all corners and bead; no rush-drying"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sB_thirdcoat"></td>
+<td>Third coat (skim/finish coat) -- thin skim to fill any remaining imperfections; extend edges beyond second coat; Level 4 minimum requires three coats total; Level 5 requires skim coat over entire surface</td>
+<td><textarea data-field="sB_thirdcoat_n" style="min-height:122px;overflow:auto;" placeholder="e.g. Third coat thin skim on all field joints and corners; master bedroom full Level 5 skim coat over entire surface including between joints; all other rooms Level 4 three-coat finish"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sB_buttjoint"></td>
+<td>Butt joint treatment -- butt joints (non-tapered edges meeting) are highest risk for telegraphing; flat box or wide skim to minimize hump profile; back-blocking recommended; mark all butt joint locations for raking light inspection</td>
+<td><textarea data-field="sB_buttjoint_n" style="min-height:122px;overflow:auto;" placeholder="e.g. All butt joints back-blocked before boarding; flat box treatment 12 in. wide on all butt joints; Level 4 areas -- all butt joints re-inspected with raking light after third coat"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sB_dimples"></td>
+<td>Nail / screw dimple fill -- minimum two passes on all fastener dimples; first pass fills to board surface, second pass feathers flush; dimples missed at final inspection are a common punch list failure</td>
+<td><textarea data-field="sB_dimples_n" style="min-height:90px;overflow:auto;" placeholder="e.g. Two-pass dimple fill on all screws -- first pass at taping coat, second pass at finish coat; spot check 10% of all screws before final inspection"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sB_sand"></td>
+<td>Sanding -- sand between coats as needed; final sanding with 120-150 grit (walls) and 150-220 grit (Level 4/5 and ceilings); machine sanding with HEPA vacuum preferred; wet sanding for Level 5 smooth areas</td>
+<td><textarea data-field="sB_sand_n" style="min-height:122px;overflow:auto;" placeholder="e.g. Machine sanding with HEPA vacuum throughout -- 150 grit walls, 220 grit Level 5 master bedroom; wet sand after machine sand on all Level 5 areas; no dry-only sanding in occupied areas"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sB_dust"></td>
+<td>Dust management -- seal all doorways with plastic before sanding; HEPA vacuum on all sanding equipment; damp wipe walls and ceilings after sanding; protect HVAC registers to prevent compound dust in system</td>
+<td><textarea data-field="sB_dust_n" style="min-height:122px;overflow:auto;" placeholder="e.g. All openings sealed with poly sheeting and tape before sanding; HEPA vacuum on all sanders; HVAC registers covered throughout; damp wipe all surfaces after final sand; floors vacuumed and mopped"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sB_cathedral"></td>
+<td>Cathedral / vaulted ceiling joint strategy -- long diagonal runs are the highest visibility joint area; use setting compound, minimize butt joints, consider fiber tape, plan sequence to avoid joints at peak; raking light test required</td>
+<td><textarea data-field="sB_cathedral_n" style="min-height:122px;overflow:auto;" placeholder="e.g. Cathedral ceiling in great room -- setting compound first coat on all cathedral joints; fiber tape at ridge; 12 in. feathering on all cathedral seams; raking light test at 48 hrs before texture"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sB_returns"></td>
+<td>Window and door returns -- all window and door jamb returns finished to same level as adjacent walls; outlet and switch mud rings cleaned flush with board face; inspect all returns before texture</td>
+<td><textarea data-field="sB_returns_n" style="min-height:122px;overflow:auto;" placeholder="e.g. All window and door returns finished to Level 4 matching adjacent walls; 42 electrical boxes cleaned flush; 6 switches with mud rings required deeper cleaning -- completed before texture coat"></textarea></td></tr>
+</tbody></table>
+<div id="s04_extras"></div>
+<button class="add-item-btn no-print" onclick="addScopeRow('s04_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Taping / Finishing Item</button>
+</div></div>
+</div>
+
+<!-- S5: TEXTURE -->
+<div class="section-block" id="s05" data-section="s05">
+<div class="section-header"><div class="section-number">5</div><h2 class="section-title">C &#x2014; Texture</h2></div>
+<div class="field-group"><div class="field-group-header">Scope: Texture Type, Sample Approval &amp; Application</div><div class="field-group-body">
+<div class="warn-note"><strong>&#x26A0; Popcorn Texture Pre-1980:</strong> Popcorn (acoustic) ceiling texture applied before 1980 in Utah homes may contain asbestos. Before scraping, sanding, or disturbing any popcorn texture in homes built before 1980, have the texture tested. Asbestos abatement requires DEQ-certified contractors in Utah.</div>
+<table class="scope-table">
+<thead><tr><th style="width:36px;">&#10003;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sC_primer"></td>
+<td>Primer before texture -- primer coat over all finished drywall before texture application; critical in Utah's dry climate where unprimed drywall absorbs texture spray unevenly; PVA drywall primer recommended</td>
+<td><textarea data-field="sC_primer_n" style="min-height:106px;overflow:auto;" placeholder="e.g. PVA drywall sealer applied before texture -- rolled at even coverage; 4-hour dry time in Utah conditions; resolves uneven absorption on patched areas and butt joints"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sC_sample"></td>
+<td>Texture sample approval before full application -- apply 2 sq ft sample on an inconspicuous wall or scrap board; owner approves in person before any full room application; written approval documented</td>
+<td><textarea data-field="sC_sample_n" style="min-height:106px;overflow:auto;" placeholder="e.g. Texture sample applied in hall closet -- owner approved knockdown pattern and pressure 6/15; written approval signed; no application started until approval on file"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sC_orangepeel"></td>
+<td>Orange peel texture -- sprayed with hopper gun; light-medium splatter pattern; most common Utah new construction; specify pressure and nozzle size for consistency across all rooms</td>
+<td><textarea data-field="sC_orangepeel_n" style="min-height:106px;overflow:auto;" placeholder="e.g. Orange peel all rooms except master -- 25 PSI, 4mm nozzle; consistent pattern verified room to room; second pass on ceiling for consistent density"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sC_knockdown"></td>
+<td>Knockdown texture -- sprayed then flattened with knife; timing critical in Utah dry air (flattens faster than in humid climates); experienced crew required for consistent knockdown in low humidity</td>
+<td><textarea data-field="sC_knockdown_n" style="min-height:122px;overflow:auto;" placeholder="e.g. Knockdown in master suite -- crew experienced with Utah dry conditions; lightly misted walls before application to slow flash time; sample panel approved by owner before full rooms"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sC_skiptrowel"></td>
+<td>Skip trowel texture -- hand-applied; Mediterranean feel; most labor-intensive; must match existing in remodel situations; test panel required; specify coverage density (light, medium, heavy)</td>
+<td><textarea data-field="sC_skiptrowel_n" style="min-height:106px;overflow:auto;" placeholder="e.g. Skip trowel in formal dining room -- medium coverage matching existing family room; test panel completed and approved; 1 experienced finisher assigned to all skip trowel areas"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sC_smooth"></td>
+<td>Smooth finish (no texture) -- requires Level 4 minimum, Level 5 recommended; highest skill and time requirement; raking light inspection critical before calling smooth work complete</td>
+<td><textarea data-field="sC_smooth_n" style="min-height:106px;overflow:auto;" placeholder="e.g. Smooth finish master bedroom and office -- Level 5 skim coat; raking light test from 3 directions before sign-off; no texture applied to these rooms under any circumstances"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sC_match"></td>
+<td>Texture match to existing rooms (remodel) -- apply test panel on inconspicuous area; attempt to match spray pressure, nozzle, and compound mix; honest discussion about mismatch risk in repaired areas</td>
+<td><textarea data-field="sC_match_n" style="min-height:138px;overflow:auto;" placeholder="e.g. Texture match required in kitchen remodel area -- test panel applied and reviewed; minor mismatch expected in repaired area; owner acknowledged in writing that exact match is not guaranteed after 8-year aging"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sC_overspray"></td>
+<td>Texture overspray containment -- all floors, cabinets, fixtures, and openings fully masked before texture spray; doors and windows covered; HVAC registers covered; no overspray cleanup included unless specified</td>
+<td><textarea data-field="sC_overspray_n" style="min-height:106px;overflow:auto;" placeholder="e.g. All floors covered with rosin paper and plastic; all openings masked with poly; cabinet boxes masked; HVAC covered; overspray cleanup included for accessible surfaces only"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sC_roomspec"></td>
+<td>Per-room texture specification -- document texture type for every room including garage, bathrooms, closets, and utility areas; do not assume consistent texture throughout without confirmation</td>
+<td><textarea data-field="sC_roomspec_n" style="min-height:138px;overflow:auto;" placeholder="e.g. Per-room spec: main floor orange peel walls/ceilings; master suite knockdown ceilings / orange peel walls; bathrooms orange peel; garage Level 3 orange peel; closets orange peel; utility rooms Level 3 no texture ceilings"></textarea></td></tr>
+</tbody></table>
+<div id="s05_extras"></div>
+<button class="add-item-btn no-print" onclick="addScopeRow('s05_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Texture Item</button>
+</div></div>
+</div>
+
+<!-- S6: SOUNDPROOFING -->
+<div class="section-block" id="s06" data-section="s06">
+<div class="section-header"><div class="section-number">6</div><h2 class="section-title">D &#x2014; Soundproofing (If Applicable)</h2></div>
+<div class="field-group"><div class="field-group-header">Scope: Resilient Channel, QuietRock, Green Glue &amp; Penetration Sealing</div><div class="field-group-body">
+<div class="helper-text" style="display:block;margin-bottom:10px;">Complete this section only if soundproofing is required. True soundproofing requires a systems approach -- every single penetration must be sealed, or the performance of the entire assembly is compromised.</div>
+<table class="scope-table">
+<thead><tr><th style="width:36px;">&#10003;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sD_channel"></td>
+<td>Resilient channel or sound isolation clips on framing -- decouples drywall from framing to break sound transmission path; resilient channel is less expensive; sound isolation clips (Whisper Clip, IsoMax) provide better performance; specify which and per what rooms</td>
+<td><textarea data-field="sD_channel_n" style="min-height:106px;overflow:auto;" placeholder="e.g. IsoMax isolation clips on all media room walls and ceiling -- better performance than hat channel; channel specified for master bedroom shared wall with garage only"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sD_double"></td>
+<td>Double-layer drywall -- two layers of 5/8" drywall; second layer provides mass for STC improvement; stagger joints between layers; specify rooms requiring double-layer treatment</td>
+<td><textarea data-field="sD_double_n" style="min-height:106px;overflow:auto;" placeholder="e.g. Double-layer 5/8 in. on media room all 4 walls and ceiling -- joints staggered between layers; Green Glue between layers; total assembly STC target 55+"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sD_glue"></td>
+<td>Green Glue compound between drywall layers -- viscoelastic compound applied to second layer before fastening; must be applied to full board surface; specify coverage rate per manufacturer</td>
+<td><textarea data-field="sD_glue_n" style="min-height:106px;overflow:auto;" placeholder="e.g. Green Glue applied at 2 tubes per board on all media room double-layer boards -- full coverage per manufacturer spec; applied immediately before hanging second layer"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sD_acoustic_sealant"></td>
+<td>Acoustic sealant at all perimeter edges, electrical boxes, and penetrations -- every air gap transmits sound; acoustical sealant (non-hardening) at all wall-to-floor, wall-to-ceiling, and wall-to-wall transitions in soundproofed assemblies</td>
+<td><textarea data-field="sD_acoustic_sealant_n" style="min-height:122px;overflow:auto;" placeholder="e.g. OSI Pro-Series acoustic sealant at all perimeter edges before baseboards; all electrical boxes back-filled with sealant; every stud-bay penetration sealed before drywall closed"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sD_quietrock"></td>
+<td>QuietRock or equivalent high-STC drywall -- single-layer solution for STC improvement; QuietRock 530 and 545 provide STC 45-52 as single layer; specify product and rooms</td>
+<td><textarea data-field="sD_quietrock_n" style="min-height:106px;overflow:auto;" placeholder="e.g. QuietRock 530 (STC 45) specified for bedroom shared walls with common hallway -- single layer; more cost-effective than double-layer for owner's moderate noise reduction goal"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sD_insulation"></td>
+<td>Insulation in sound wall cavity -- mineral wool (Rockwool Safe'n'Sound) preferred over fiberglass for sound; must be specified separately from thermal insulation contractor scope</td>
+<td><textarea data-field="sD_insulation_n" style="min-height:106px;overflow:auto;" placeholder="e.g. Rockwool Safe'n'Sound in media room cavity -- confirmed in scope, installed by insulation contractor before drywall; mineral wool vs. fiberglass confirmed by owner"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sD_penetrations"></td>
+<td>Penetration sealing plan -- every pipe, wire, and duct penetrating a soundproofed assembly must be sealed; a single unsealed penetration can eliminate most of the STC gain from the assembly; document every penetration location</td>
+<td><textarea data-field="sD_penetrations_n" style="min-height:122px;overflow:auto;" placeholder="e.g. Penetration sealing plan completed for media room -- 4 electrical boxes, 2 data conduits, 1 HVAC supply all documented; all sealed with acoustical sealant before drywall closed; photos taken for record"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sD_stc_target"></td>
+<td>STC rating target specified in contract -- what STC rating is the assembly designed to achieve; STC 45 (typical partition), STC 50-55 (media room / bedroom), STC 60+ (recording studio); document basis for target</td>
+<td><textarea data-field="sD_stc_target_n" style="min-height:122px;overflow:auto;" placeholder="e.g. Media room STC 55 target -- double-layer 5/8 on isolation clips with Green Glue and Rockwool; owner informed STC is theoretical assembly rating; real-world flanking paths reduce actual performance"></textarea></td></tr>
+</tbody></table>
+<div id="s06_extras"></div>
+<button class="add-item-btn no-print" onclick="addScopeRow('s06_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Soundproofing Item</button>
+</div></div>
+</div>
+<!-- S7: COMPLETION -->
+<div class="section-block" id="s07" data-section="s07">
+<div class="section-header"><div class="section-number">7</div><h2 class="section-title">E &#x2014; Completion &amp; Closeout</h2></div>
+<div class="field-group"><div class="field-group-header">Scope: Final Inspection, Nail Pop Callback &amp; Documentation</div><div class="field-group-body">
+<div class="ai-note"><strong>&#x1F916; AI Note:</strong> First-year nail pops and hairline seam cracks are NORMAL in new Utah construction -- they result from lumber drying and house settling, not contractor error. A responsible contractor includes a callback provision (typically one visit at 6-12 months) to touch up nail pops and minor cracks. This should be in every new construction contract.</div>
+<table class="scope-table">
+<thead><tr><th style="width:36px;">&#10003;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sE_raking"></td>
+<td>Raking light inspection in every room -- hold work light at low angle across all surfaces before calling work complete; catch imperfections, humps, and seam telegraphing before paint; document any findings and corrections</td>
+<td><textarea data-field="sE_raking_n" style="min-height:122px;overflow:auto;" placeholder="e.g. Raking light inspection completed room by room with contractor and owner -- 12 minor imperfections found and corrected; all corrected areas re-inspected before sign-off; photos provided"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sE_touchup"></td>
+<td>Touch-up any imperfections found at final inspection -- all imperfections flagged during raking light test must be corrected before final payment; re-sand and skim as needed; re-prime touched areas before paint</td>
+<td><textarea data-field="sE_touchup_n" style="min-height:122px;overflow:auto;" placeholder="e.g. All 12 imperfections from raking light inspection corrected -- spot-skimmed and sanded; touched areas re-primed; final re-inspection completed 2 days after repairs; owner signed off"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sE_humidity"></td>
+<td>Humidity level documented at sign-off -- joint compound must be fully cured (not just dry) before paint; in Utah's dry conditions, compound may appear dry while still curing; moisture meter reading recommended before painter arrives</td>
+<td><textarea data-field="sE_humidity_n" style="min-height:122px;overflow:auto;" placeholder="e.g. Moisture readings at sign-off: 8-11% across all surfaces -- fully cured; RH in home 22% at sign-off; contractor documented readings and provided to owner for painter coordination"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sE_fireinspect"></td>
+<td>Fire-rated assembly documentation -- if fire-rated assemblies (garage, furnace room) are in scope, document board type and location before covering; take photos; note any inspection requirements per permit</td>
+<td><textarea data-field="sE_fireinspect_n" style="min-height:106px;overflow:auto;" placeholder="e.g. 5/8 in. Type X documented in garage and furnace room before texture -- photos taken; permit inspection scheduled before texture; inspector confirmed compliance 6/20"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sE_cleanup"></td>
+<td>Dust cleanup -- sweep, vacuum, and damp mop all floors; wipe all window sills, ledges, and surfaces; remove all drywall scraps, compound buckets, and packaging; debris removed within 24 hours of completion</td>
+<td><textarea data-field="sE_cleanup_n" style="min-height:106px;overflow:auto;" placeholder="e.g. Full cleanup completed 6/22 -- all floors swept and damp mopped; window sills wiped; all compound buckets and board scraps removed; dumpster off-site same day"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sE_leftover"></td>
+<td>Leftover board and compound for future repairs -- label and store at least 3-4 board pieces and one bucket of compound with the homeowner; match board type and thickness; stored in dry conditioned space</td>
+<td><textarea data-field="sE_leftover_n" style="min-height:106px;overflow:auto;" placeholder="e.g. 4 pieces 1/2 in. standard board and 1 piece 5/8 in. Type X stored in owner's garage; 1 gallon all-purpose compound labeled; owner instructed on storage conditions (no freeze)"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sE_callback"></td>
+<td>Nail pop / seam crack callback -- first-year nail pops and seam cracks are normal in new Utah construction from lumber drying; contractor documents callback schedule (typically 6-12 months after completion) for one touch-up visit</td>
+<td><textarea data-field="sE_callback_n" style="min-height:138px;overflow:auto;" placeholder="e.g. 12-month callback included in contract -- contractor returns December 2026; covers nail pop touch-up and hairline seam cracks from lumber drying; owner notified this is normal new construction behavior not a defect"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sE_warranty"></td>
+<td>Warranty documentation -- workmanship warranty period and what it covers; clarify that first-year nail pops from lumber drying are a material/framing issue, not a drywall defect; document in writing</td>
+<td><textarea data-field="sE_warranty_n" style="min-height:138px;overflow:auto;" placeholder="e.g. 1-year workmanship warranty on taping and finishing; nail pop callback at 12 months as separate provision; warranty excludes damage from moisture, structural movement beyond normal settling, and owner-caused damage"></textarea></td></tr>
+</tbody></table>
+<div id="s07_extras"></div>
+<button class="add-item-btn no-print" onclick="addScopeRow('s07_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Completion Item</button>
+</div></div>
+</div>
+
+<!-- S8: RESPONSIBILITY MATRIX -->
+<div class="section-block" id="s08" data-section="s08">
+<div class="section-header"><div class="section-number">8</div><h2 class="section-title">Responsibility Allocation Matrix</h2></div>
+<div class="field-group"><div class="field-group-header">Who Is Responsible for Each Item?</div><div class="field-group-body">
+<table class="resp-table">
+<thead><tr><th>Responsibility Item</th><th>Contractor</th><th>Owner</th><th>Shared</th></tr></thead>
+<tbody>
+<tr><td>Finish level selection (per room)</td><td><input type="radio" name="resp_finishlevel" data-field="resp_finishlevel" value="contractor"></td><td><input type="radio" name="resp_finishlevel" value="owner"></td><td><input type="radio" name="resp_finishlevel" value="shared"></td></tr>
+<tr><td>Texture type selection and sample approval</td><td><input type="radio" name="resp_texture" data-field="resp_texture" value="contractor"></td><td><input type="radio" name="resp_texture" value="owner"></td><td><input type="radio" name="resp_texture" value="shared"></td></tr>
+<tr><td>Board type selection for specialty areas</td><td><input type="radio" name="resp_board" data-field="resp_board" value="contractor"></td><td><input type="radio" name="resp_board" value="owner"></td><td><input type="radio" name="resp_board" value="shared"></td></tr>
+<tr><td>Soundproofing scope and product decisions</td><td><input type="radio" name="resp_sound" data-field="resp_sound" value="contractor"></td><td><input type="radio" name="resp_sound" value="owner"></td><td><input type="radio" name="resp_sound" value="shared"></td></tr>
+<tr><td>Primer and paint (typically separate trade)</td><td><input type="radio" name="resp_paint" data-field="resp_paint" value="contractor"></td><td><input type="radio" name="resp_paint" value="owner"></td><td><input type="radio" name="resp_paint" value="shared"></td></tr>
+<tr><td>Humidity management during compound curing</td><td><input type="radio" name="resp_humidity" data-field="resp_humidity" value="contractor"></td><td><input type="radio" name="resp_humidity" value="owner"></td><td><input type="radio" name="resp_humidity" value="shared"></td></tr>
+<tr><td>Room temperature maintenance during drying (min 55&deg;F)</td><td><input type="radio" name="resp_temp" data-field="resp_temp" value="contractor"></td><td><input type="radio" name="resp_temp" value="owner"></td><td><input type="radio" name="resp_temp" value="shared"></td></tr>
+<tr><td>First-year nail pop touch-up callback</td><td><input type="radio" name="resp_nailpop" data-field="resp_nailpop" value="contractor"></td><td><input type="radio" name="resp_nailpop" value="owner"></td><td><input type="radio" name="resp_nailpop" value="shared"></td></tr>
+<tr><td>Furniture and floor protection during texture spray</td><td><input type="radio" name="resp_protection" data-field="resp_protection" value="contractor"></td><td><input type="radio" name="resp_protection" value="owner"></td><td><input type="radio" name="resp_protection" value="shared"></td></tr>
+<tr><td>Electrical and plumbing trim-out removal before boarding</td><td><input type="radio" name="resp_trim" data-field="resp_trim" value="contractor"></td><td><input type="radio" name="resp_trim" value="owner"></td><td><input type="radio" name="resp_trim" value="shared"></td></tr>
+<tr><td>Backing / blocking installation (or by framer?)</td><td><input type="radio" name="resp_blocking" data-field="resp_blocking" value="contractor"></td><td><input type="radio" name="resp_blocking" value="owner"></td><td><input type="radio" name="resp_blocking" value="shared"></td></tr>
+<tr><td>Insulation batt installation (or by insulator?)</td><td><input type="radio" name="resp_insul" data-field="resp_insul" value="contractor"></td><td><input type="radio" name="resp_insul" value="owner"></td><td><input type="radio" name="resp_insul" value="shared"></td></tr>
+<tr><td>Permit fees (if required for remodel)</td><td><input type="radio" name="resp_permit" data-field="resp_permit" value="contractor"></td><td><input type="radio" name="resp_permit" value="owner"></td><td><input type="radio" name="resp_permit" value="shared"></td></tr>
+<tr><td>Primer before texture (confirm included or excluded)</td><td><input type="radio" name="resp_primer" data-field="resp_primer" value="contractor"></td><td><input type="radio" name="resp_primer" value="owner"></td><td><input type="radio" name="resp_primer" value="shared"></td></tr>
+</tbody></table>
+<div id="s08_resp_extras"></div>
+<button class="add-item-btn no-print" onclick="addRespRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Responsibility Item</button>
+</div></div>
+</div>
+
+<!-- S9: SCOPE CLARITY -->
+<div class="section-block" id="s09" data-section="s09">
+<div class="section-header"><div class="section-number">9</div><h2 class="section-title">Scope Clarity Grid</h2></div>
+<div class="field-group"><div class="field-group-header">Included / Excluded / Owner / Change-Order</div><div class="field-group-body">
+<div class="helper-text" style="display:block;margin-bottom:10px;">Finish level per room, texture type per room, primer, and nail pop callback are the most frequently unassigned items in drywall bids. Mark every row before work begins.</div>
+<table class="clarity-table">
+<thead><tr><th>Line Item</th><th>Incl.</th><th>Excl.</th><th>Owner</th><th>C.O.</th></tr></thead>
+<tbody>
+<tr><td>All drywall board (type, thickness, and sq ft)</td><td><input type="checkbox" data-field="cl_board_i"></td><td><input type="checkbox" data-field="cl_board_e"></td><td><input type="checkbox" data-field="cl_board_o"></td><td><input type="checkbox" data-field="cl_board_co"></td></tr>
+<tr><td>5/8" Type X fire-rated board (all required locations)</td><td><input type="checkbox" data-field="cl_typex_i"></td><td><input type="checkbox" data-field="cl_typex_e"></td><td><input type="checkbox" data-field="cl_typex_o"></td><td><input type="checkbox" data-field="cl_typex_co"></td></tr>
+<tr><td>Moisture-resistant board (locations specified)</td><td><input type="checkbox" data-field="cl_mr_i"></td><td><input type="checkbox" data-field="cl_mr_e"></td><td><input type="checkbox" data-field="cl_mr_o"></td><td><input type="checkbox" data-field="cl_mr_co"></td></tr>
+<tr><td>Cement board (all wet area tile backing)</td><td><input type="checkbox" data-field="cl_cement_i"></td><td><input type="checkbox" data-field="cl_cement_e"></td><td><input type="checkbox" data-field="cl_cement_o"></td><td><input type="checkbox" data-field="cl_cement_co"></td></tr>
+<tr><td>Hanging labor</td><td><input type="checkbox" data-field="cl_hang_i"></td><td><input type="checkbox" data-field="cl_hang_e"></td><td><input type="checkbox" data-field="cl_hang_o"></td><td><input type="checkbox" data-field="cl_hang_co"></td></tr>
+<tr><td>All taping and finishing (number of coats)</td><td><input type="checkbox" data-field="cl_tape_i"></td><td><input type="checkbox" data-field="cl_tape_e"></td><td><input type="checkbox" data-field="cl_tape_o"></td><td><input type="checkbox" data-field="cl_tape_co"></td></tr>
+<tr><td>Finish level specified per room</td><td><input type="checkbox" data-field="cl_level_i"></td><td><input type="checkbox" data-field="cl_level_e"></td><td><input type="checkbox" data-field="cl_level_o"></td><td><input type="checkbox" data-field="cl_level_co"></td></tr>
+<tr><td>All texturing (type per room specified)</td><td><input type="checkbox" data-field="cl_texture_i"></td><td><input type="checkbox" data-field="cl_texture_e"></td><td><input type="checkbox" data-field="cl_texture_o"></td><td><input type="checkbox" data-field="cl_texture_co"></td></tr>
+<tr><td>Corner bead (all outside corners)</td><td><input type="checkbox" data-field="cl_bead_i"></td><td><input type="checkbox" data-field="cl_bead_e"></td><td><input type="checkbox" data-field="cl_bead_o"></td><td><input type="checkbox" data-field="cl_bead_co"></td></tr>
+<tr><td>Sanding (between coats and final)</td><td><input type="checkbox" data-field="cl_sand_i"></td><td><input type="checkbox" data-field="cl_sand_e"></td><td><input type="checkbox" data-field="cl_sand_o"></td><td><input type="checkbox" data-field="cl_sand_co"></td></tr>
+<tr><td>Dust management</td><td><input type="checkbox" data-field="cl_dust_i"></td><td><input type="checkbox" data-field="cl_dust_e"></td><td><input type="checkbox" data-field="cl_dust_o"></td><td><input type="checkbox" data-field="cl_dust_co"></td></tr>
+<tr><td>Primer before texture</td><td><input type="checkbox" data-field="cl_primer_i"></td><td><input type="checkbox" data-field="cl_primer_e"></td><td><input type="checkbox" data-field="cl_primer_o"></td><td><input type="checkbox" data-field="cl_primer_co"></td></tr>
+<tr><td>Soundproofing materials (if applicable)</td><td><input type="checkbox" data-field="cl_sound_i"></td><td><input type="checkbox" data-field="cl_sound_e"></td><td><input type="checkbox" data-field="cl_sound_o"></td><td><input type="checkbox" data-field="cl_sound_co"></td></tr>
+<tr><td>Resilient channel or sound isolation clips</td><td><input type="checkbox" data-field="cl_channel_i"></td><td><input type="checkbox" data-field="cl_channel_e"></td><td><input type="checkbox" data-field="cl_channel_o"></td><td><input type="checkbox" data-field="cl_channel_co"></td></tr>
+<tr><td>Scaffold or lifts (for vaulted / tall ceilings)</td><td><input type="checkbox" data-field="cl_scaffold_i"></td><td><input type="checkbox" data-field="cl_scaffold_e"></td><td><input type="checkbox" data-field="cl_scaffold_o"></td><td><input type="checkbox" data-field="cl_scaffold_co"></td></tr>
+<tr><td>Backing / blocking installation (confirm with framer)</td><td><input type="checkbox" data-field="cl_blocking_i"></td><td><input type="checkbox" data-field="cl_blocking_e"></td><td><input type="checkbox" data-field="cl_blocking_o"></td><td><input type="checkbox" data-field="cl_blocking_co"></td></tr>
+<tr><td>Debris removal and cleanup</td><td><input type="checkbox" data-field="cl_debris_i"></td><td><input type="checkbox" data-field="cl_debris_e"></td><td><input type="checkbox" data-field="cl_debris_o"></td><td><input type="checkbox" data-field="cl_debris_co"></td></tr>
+<tr><td>Nail pop callback (timeframe and number of visits)</td><td><input type="checkbox" data-field="cl_callback_i"></td><td><input type="checkbox" data-field="cl_callback_e"></td><td><input type="checkbox" data-field="cl_callback_o"></td><td><input type="checkbox" data-field="cl_callback_co"></td></tr>
+<tr><td>Board delivery and stacking</td><td><input type="checkbox" data-field="cl_delivery_i"></td><td><input type="checkbox" data-field="cl_delivery_e"></td><td><input type="checkbox" data-field="cl_delivery_o"></td><td><input type="checkbox" data-field="cl_delivery_co"></td></tr>
+<tr><td>Permit (if required for remodel)</td><td><input type="checkbox" data-field="cl_permit_i"></td><td><input type="checkbox" data-field="cl_permit_e"></td><td><input type="checkbox" data-field="cl_permit_o"></td><td><input type="checkbox" data-field="cl_permit_co"></td></tr>
+<tr><td>Joint compound type (pre-mixed, setting, or both)</td><td><input type="checkbox" data-field="cl_compound_i"></td><td><input type="checkbox" data-field="cl_compound_e"></td><td><input type="checkbox" data-field="cl_compound_o"></td><td><input type="checkbox" data-field="cl_compound_co"></td></tr>
+</tbody></table>
+<div id="s09_extras"></div>
+<button class="add-item-btn no-print" onclick="addClarityRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Line Item</button>
+</div></div>
+</div>
+<!-- S10: UTAH COMPLIANCE -->
+<div class="section-block" id="s10" data-section="s10">
+<div class="section-header"><div class="section-number">10</div><h2 class="section-title">Utah Compliance Awareness</h2></div>
+<div class="field-group"><div class="field-group-header">Code, Regulatory &amp; Utah Climate Reference</div><div class="field-group-body">
+<table class="compliance-table">
+<thead><tr><th>Topic</th><th>Notes for This Project</th></tr></thead>
+<tbody>
+<tr><td>S270 License</td><td>Drywall and plastering work in Utah requires S270 (Drywall/Plastering) license through DOPL. Verify at dopl.utah.gov. Unlicensed contractors cannot legally pull permits or perform fire-rated assemblies. Always verify before signing.
+  <textarea data-field="comp_license" style="min-height:90px;overflow:auto;" placeholder="e.g. S270-2241 confirmed current at dopl.utah.gov; expiration 12/31/2026; GL and workers comp certificates on file with owner"></textarea></td></tr>
+<tr><td>Finish Levels Defined</td><td><strong>Level 3:</strong> tape embedded, one additional coat -- for areas receiving heavy texture only. <strong>Level 4:</strong> tape plus two additional coats, sanded smooth -- for flat or matte paint with standard texture (most common Utah residential standard). <strong>Level 5:</strong> Level 4 plus a full skim coat over the entire surface -- for gloss or semi-gloss paint, smooth walls, or any room with critical lighting. Specifying the finish level in the contract eliminates the most common drywall dispute.
+  <textarea data-field="comp_levels" style="min-height:90px;overflow:auto;" placeholder="e.g. Level 4 throughout except master bedroom Level 5; confirmed in writing with owner before mobilization; per-room spec attached to contract"></textarea></td></tr>
+<tr><td>Utah Dry Climate &amp; Drying</td><td>Utah's average winter RH is 10-25% -- among the driest in the continental US. Joint compound dries much faster than in humid climates, which causes cracking, poor adhesion, and visible seam telegraphing if the applicator doesn't adjust technique. Experienced Utah drywall crews use: (1) thinner coats, (2) proper compound hydration, (3) controlled drying without forced air on fresh coats, (4) hot mud for first coat. Crews from humid climates often apply too thick and crack. Verify crew's Utah experience before signing.
+  <textarea data-field="comp_climate" style="min-height:106px;overflow:auto;" placeholder="e.g. Crew has 12 years Utah experience -- familiar with dry-air compound management; first coat hot mud specified; no forced-air heaters directly on fresh coats per contract"></textarea></td></tr>
+<tr><td>Nail Pops &amp; Seam Cracks</td><td>First-year nail pops and hairline seam cracks are NORMAL and EXPECTED in new Utah construction. They result from construction lumber drying from green (18-25% MC) to equilibrium moisture content (~8% in Utah's dry climate), causing framing to shrink and fasteners to telegraph. This is a lumber and framing issue, not a drywall defect. A responsible contractor includes a callback provision (typically one visit at 6-12 months) to touch up. Owner should understand this before project starts.
+  <textarea data-field="comp_nailpops" style="min-height:122px;overflow:auto;" placeholder="e.g. Owner informed of nail pop expectation before contract signed; 12-month callback provision included; lumber MC tested at 19% during framing -- above ideal, moderate nail pop risk expected"></textarea></td></tr>
+<tr><td>Fire-Rated Assemblies</td><td>5/8" Type X drywall is required by Utah Building Code on: (1) attached garage-to-living-space walls and ceilings, (2) furnace and mechanical room walls, (3) other fire-rated assemblies per project permit. Substituting standard 1/2" board in these locations is a code violation and a life-safety hazard. Document every fire-rated location with photos before texture covers the board type markings.
+  <textarea data-field="comp_fire" style="min-height:122px;overflow:auto;" placeholder="e.g. 5/8 in. Type X confirmed in garage wall/ceiling and furnace room -- photos taken before texture; permit inspection passed 6/20; inspector confirmed compliance; photos in project file"></textarea></td></tr>
+<tr><td>Green Board Limitation</td><td>Moisture-resistant (green) drywall is acceptable ABOVE the tile line in bathrooms and in low-splash kitchen areas. It is NOT acceptable as a backer for tile in wet areas including showers, tub surrounds, or any surface directly contacted by water. Cement board, Kerdi board, or equivalent waterproof backer must be used behind all shower tile, tub surrounds, and wet area tile. Using green board as shower backer is a common and costly mistake.
+  <textarea data-field="comp_greenboard" style="min-height:122px;overflow:auto;" placeholder="e.g. Green board used above tile line only in 3 baths and laundry; Kerdi board in all 3 shower surround areas and master tub surround; confirmed with tile contractor before boarding"></textarea></td></tr>
+<tr><td>Popcorn Texture &amp; Asbestos</td><td>Popcorn (acoustic) ceiling texture applied before 1980 in Utah homes may contain asbestos. Before scraping, sanding, or disturbing any popcorn texture in homes built before 1978-1985, have a sample tested by a Utah DEQ-certified asbestos inspector. If positive, asbestos abatement must be performed by a DEQ-certified abatement contractor before any drywall work proceeds. Do not disturb suspected popcorn texture without testing.
+  <textarea data-field="comp_asbestos" style="min-height:122px;overflow:auto;" placeholder="e.g. Home built 1973 -- popcorn texture tested before project start; negative for asbestos confirmed by Wasatch Environmental Services; test report on file; safe to proceed with scraping and new texture"></textarea></td></tr>
+</tbody></table>
+<div id="s10_extras"></div>
+<button class="add-item-btn no-print" onclick="addItem('s10_extras','Compliance Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Compliance Note</button>
+</div></div>
+</div>
+
+<!-- S11: BID COMPARISON -->
+<div class="section-block" id="s11" data-section="s11">
+<div class="section-header"><div class="section-number">11</div><h2 class="section-title">Bid Comparison Worksheet</h2></div>
+<div class="field-group"><div class="field-group-header">Compare Up to Three Drywall Bids Side by Side</div><div class="field-group-body">
+<div class="helper-text" style="display:block;margin-bottom:10px;">Key differentiators: Does the bid specify finish level per room? Does it include nail pop callback? Is primer before texture included? Does the contractor have Utah experience (dry-climate technique)? Vague bids almost always produce Level 3 unless you specify Level 4 or 5 in writing.</div>
+<table class="bid-table">
+<thead><tr><th>Item</th><th>Bid 1</th><th>Bid 2</th><th>Bid 3</th></tr></thead>
+<tbody>
+<tr><td>Company Name</td><td><textarea data-field="b1_co" style="min-height:32px;overflow:auto;" placeholder="Company name"></textarea></td><td><textarea data-field="b2_co" style="min-height:32px;overflow:auto;" placeholder="Company name"></textarea></td><td><textarea data-field="b3_co" style="min-height:32px;overflow:auto;" placeholder="Company name"></textarea></td></tr>
+<tr><td>License # (S270)</td><td><textarea data-field="b1_lic" style="min-height:32px;overflow:auto;" placeholder="e.g. S270-2241"></textarea></td><td><textarea data-field="b2_lic" style="min-height:32px;overflow:auto;" placeholder="e.g. S270-XXXX"></textarea></td><td><textarea data-field="b3_lic" style="min-height:32px;overflow:auto;" placeholder="e.g. S270-XXXX"></textarea></td></tr>
+<tr><td>Years in Utah</td><td><textarea data-field="b1_yrs" style="min-height:32px;overflow:auto;" placeholder="e.g. 14 years Utah"></textarea></td><td><textarea data-field="b2_yrs" style="min-height:32px;overflow:auto;" placeholder="e.g. 3 years"></textarea></td><td><textarea data-field="b3_yrs" style="min-height:32px;overflow:auto;" placeholder="e.g. 20 years Utah"></textarea></td></tr>
+<tr><td>Total Bid</td><td><textarea data-field="b1_total" style="min-height:32px;overflow:auto;" placeholder="e.g. $18,400"></textarea></td><td><textarea data-field="b2_total" style="min-height:32px;overflow:auto;" placeholder="e.g. $14,200"></textarea></td><td><textarea data-field="b3_total" style="min-height:32px;overflow:auto;" placeholder="e.g. $21,000"></textarea></td></tr>
+<tr><td>Finish Level Per Room Specified?</td><td><textarea data-field="b1_level" style="min-height:42px;overflow:auto;" placeholder="e.g. Yes -- Level 4 throughout, Level 5 master"></textarea></td><td><textarea data-field="b2_level" style="min-height:42px;overflow:auto;" placeholder="e.g. No -- 'standard finish' only"></textarea></td><td><textarea data-field="b3_level" style="min-height:42px;overflow:auto;" placeholder="e.g. Yes -- per-room spec attached"></textarea></td></tr>
+<tr><td>Texture Type Per Room?</td><td><textarea data-field="b1_texture" style="min-height:42px;overflow:auto;" placeholder="e.g. Yes -- orange peel per plan"></textarea></td><td><textarea data-field="b2_texture" style="min-height:32px;overflow:auto;" placeholder="e.g. Orange peel standard"></textarea></td><td><textarea data-field="b3_texture" style="min-height:32px;overflow:auto;" placeholder="e.g. Yes per-room spec"></textarea></td></tr>
+<tr><td>Fire-Rated Board Where Required?</td><td><textarea data-field="b1_typex" style="min-height:42px;overflow:auto;" placeholder="e.g. Yes -- 5/8 Type X garage and furnace room"></textarea></td><td><textarea data-field="b2_typex" style="min-height:32px;overflow:auto;" placeholder="e.g. Not mentioned"></textarea></td><td><textarea data-field="b3_typex" style="min-height:32px;overflow:auto;" placeholder="e.g. Yes per code"></textarea></td></tr>
+<tr><td>Nail Pop Callback Included?</td><td><textarea data-field="b1_callback" style="min-height:42px;overflow:auto;" placeholder="e.g. Yes -- 12-month callback included"></textarea></td><td><textarea data-field="b2_callback" style="min-height:32px;overflow:auto;" placeholder="e.g. No callback mentioned"></textarea></td><td><textarea data-field="b3_callback" style="min-height:42px;overflow:auto;" placeholder="e.g. 6-month callback 1 visit"></textarea></td></tr>
+<tr><td>Primer Before Texture?</td><td><textarea data-field="b1_primer" style="min-height:42px;overflow:auto;" placeholder="e.g. Yes -- PVA primer included"></textarea></td><td><textarea data-field="b2_primer" style="min-height:32px;overflow:auto;" placeholder="e.g. Not included (separate)"></textarea></td><td><textarea data-field="b3_primer" style="min-height:32px;overflow:auto;" placeholder="e.g. Yes included"></textarea></td></tr>
+<tr><td>Dust Management?</td><td><textarea data-field="b1_dust" style="min-height:42px;overflow:auto;" placeholder="e.g. Yes -- HEPA vacuum and poly containment"></textarea></td><td><textarea data-field="b2_dust" style="min-height:32px;overflow:auto;" placeholder="e.g. Basic cleanup only"></textarea></td><td><textarea data-field="b3_dust" style="min-height:42px;overflow:auto;" placeholder="e.g. Full HEPA dust management"></textarea></td></tr>
+<tr><td>Utah Dry Climate Experience?</td><td><textarea data-field="b1_utah" style="min-height:42px;overflow:auto;" placeholder="e.g. 14 yrs Utah -- familiar with dry-air technique"></textarea></td><td><textarea data-field="b2_utah" style="min-height:32px;overflow:auto;" placeholder="e.g. Out-of-state crew"></textarea></td><td><textarea data-field="b3_utah" style="min-height:32px;overflow:auto;" placeholder="e.g. 20 yrs Utah"></textarea></td></tr>
+<tr><td>Level 5 Finish Experience?</td><td><textarea data-field="b1_level5" style="min-height:42px;overflow:auto;" placeholder="e.g. Yes -- have photos of past Level 5 work"></textarea></td><td><textarea data-field="b2_level5" style="min-height:32px;overflow:auto;" placeholder="e.g. Not offered"></textarea></td><td><textarea data-field="b3_level5" style="min-height:42px;overflow:auto;" placeholder="e.g. Yes specialty finisher on crew"></textarea></td></tr>
+<tr><td>Workmanship Warranty</td><td><textarea data-field="b1_warr" style="min-height:32px;overflow:auto;" placeholder="e.g. 1 year workmanship"></textarea></td><td><textarea data-field="b2_warr" style="min-height:32px;overflow:auto;" placeholder="e.g. None stated"></textarea></td><td><textarea data-field="b3_warr" style="min-height:32px;overflow:auto;" placeholder="e.g. 2 year workmanship"></textarea></td></tr>
+<tr><td>Timeline</td><td><textarea data-field="b1_timeline" style="min-height:32px;overflow:auto;" placeholder="e.g. 3 weeks hang to texture"></textarea></td><td><textarea data-field="b2_timeline" style="min-height:32px;overflow:auto;" placeholder="e.g. 10 days"></textarea></td><td><textarea data-field="b3_timeline" style="min-height:42px;overflow:auto;" placeholder="e.g. 4 weeks including Level 5"></textarea></td></tr>
+<tr><td>Notes / Owner Preference</td><td><textarea data-field="b1_notes" style="min-height:42px;overflow:auto;" placeholder="Preference or concerns about this bid"></textarea></td><td><textarea data-field="b2_notes" style="min-height:32px;overflow:auto;" placeholder="Preference or concerns"></textarea></td><td><textarea data-field="b3_notes" style="min-height:32px;overflow:auto;" placeholder="Preference or concerns"></textarea></td></tr>
+</tbody></table>
+<div id="s11_extras"></div>
+<button class="add-item-btn no-print" onclick="addBidRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Comparison Row</button>
+</div></div>
+</div>
+<!-- S12: UTAH SITE CONDITIONS -->
+<div class="section-block" id="s12" data-section="s12">
+<div class="section-header"><div class="section-number">12</div><h2 class="section-title">Utah-Specific Site Conditions</h2></div>
+<div class="field-group"><div class="field-group-header">Humidity, Temperature, Lumber Moisture &amp; Seasonal Risk</div><div class="field-group-body">
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Estimated Home Humidity During Work (% RH)</div>
+    <div class="helper-text">Utah average winter indoor RH without humidification: 10-20%. Below 20% RH, joint compound dries too fast -- cracking risk high. Recommend humidifier during winter drywall projects.</div>
+    <input type="number" data-field="humidity_rh" placeholder="e.g. 18"></div>
+  <div class="field-unit"><div class="field-label">Humidifier Installed?</div>
+    <select data-field="humidifier"><option value="">-- Select --</option><option>Yes -- whole-house humidifier running</option><option>Yes -- portable humidifiers in use</option><option>No -- dry conditions likely</option><option>Not yet -- will add before drywalling</option></select></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Heating System Running During Installation?</div>
+    <div class="helper-text">Forced-air furnaces running during Utah winter drywall projects dramatically accelerate compound drying -- cracking risk. Contractor must manage coat thickness and drying sequencing.</div>
+    <select data-field="heating_running"><option value="">-- Select --</option><option>Yes -- forced-air furnace (high crack risk)</option><option>Yes -- radiant heat (lower risk)</option><option>No -- no heat during install</option><option>Partial -- space heaters only</option></select></div>
+  <div class="field-unit"><div class="field-label">Season of Work</div>
+    <select data-field="season"><option value="">-- Select --</option><option>Winter (Nov-Mar) -- forced-air dry, fast drying, cracking risk</option><option>Spring (Apr-May) -- moderate conditions, good</option><option>Summer (Jun-Aug) -- swamp cooler adds humidity, slower drying</option><option>Fall (Sep-Oct) -- good conditions</option></select></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">New Construction Lumber Moisture Content</div>
+    <div class="helper-text">Green lumber (above 15% MC) causes nail pops and seam cracks as it dries. Utah's dry climate dries framing faster than humid climates, but first-year movement is still expected. MC should be measured and documented.</div>
+    <select data-field="lumber_mc"><option value="">-- Select --</option><option>Tested -- under 15% (low nail pop risk)</option><option>Tested -- 15-19% (moderate risk, inform owner)</option><option>Tested -- 19%+ (high risk, nail pops likely)</option><option>Not tested -- unknown</option><option>Not applicable (remodel / repair)</option></select></div>
+  <div class="field-unit"><div class="field-label">Basement? (moisture consideration)</div>
+    <div class="helper-text">Utah basements can have moisture infiltration from expansive clay soils and irrigation. Below-grade walls may need mold-resistant board regardless of apparent dryness at time of installation.</div>
+    <select data-field="basement"><option value="">-- Select --</option><option>Yes -- below-grade, moisture-resistant board required</option><option>Yes -- walkout, standard board OK</option><option>No basement</option></select></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Radiant Floor Heat?</div>
+    <div class="helper-text">Radiant floor heat creates a warm-floor/cool-wall temperature gradient that can affect compound curing at base of wall. Recommend not running radiant heat during drying period.</div>
+    <select data-field="radiant"><option value="">-- Select --</option><option>Yes -- radiant floor heat present</option><option>No</option></select></div>
+  <div class="field-unit"><div class="field-label">Seismic / Structural Consideration</div>
+    <div class="helper-text">Utah is in SDC-D (Seismic Design Category D). Control joints in long drywall runs help accommodate minor seismic movement without cracking. Discuss with contractor for runs exceeding 30 ft.</div>
+    <select data-field="seismic"><option value="">-- Select --</option><option>Yes -- long runs present, control joints specified</option><option>No long runs requiring control joints</option><option>Unknown -- contractor to assess</option></select></div>
+</div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Additional Site Notes</div>
+  <textarea data-field="site_notes" rows="3" style="min-height:138px;overflow:auto;" placeholder="e.g. New construction, Saratoga Springs, 4,600 ft. Winter project starting November. Forced-air furnace installed and running. Home RH estimated 15% -- portable humidifiers ordered. Framing MC tested at 17% -- moderate nail pop risk communicated to owner. 12-month callback confirmed in contract."></textarea></div></div>
+</div></div>
+</div>
+
+<!-- S13: PHOTO DOCUMENTATION -->
+<div class="section-block" id="s13" data-section="s13">
+<div class="section-header"><div class="section-number">13</div><h2 class="section-title">Photo Documentation Checklist</h2></div>
+<div class="field-group"><div class="field-group-header">Required Photos for AI Processing &amp; Project Record</div><div class="field-group-body">
+<div class="helper-text" style="display:block;margin-bottom:10px;">Fire-rated assembly photos are critical for permit compliance. Finish level and texture sample approval photos protect against scope disputes. Raking light photos document quality standard achieved.</div>
+<div class="photo-checklist">
+  <div class="photo-item"><input type="checkbox" data-field="ph_01"><span>All rooms before boarding -- framing, blocking, and backing in place, fire-stopping visible</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_02"><span>Fire-rated board (5/8" Type X) in place in garage and furnace room -- before texture covers board type markings</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_03"><span>Cement board / Kerdi board in all wet areas -- before tile backer is covered</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_04"><span>Board delivery and storage conditions -- stacked flat, off floor, in conditioned space</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_05"><span>Screw spacing at edges and field -- compliance with code schedule</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_06"><span>Glue-and-screw on ceilings -- construction adhesive visible before boarding</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_07"><span>First coat tape and bed in progress -- tape embedded in compound, no bubbles or dry spots</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_08"><span>Texture sample approval -- sample on wall, owner present, written sign-off documented</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_09"><span>Texture in progress -- spray pattern consistency, masking and overspray containment visible</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_10"><span>Raking light inspection -- work light at low angle across finished surface showing quality level</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_11"><span>Level 5 rooms -- before and after skim coat (proof of level achieved)</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_12"><span>Soundproofing assembly -- channel/clips installed, penetrations sealed before board goes on</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_13"><span>Final completed rooms -- all four walls and ceiling of each room at completion</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_14"><span>Moisture meter readings at sign-off -- screen showing readings on representative surfaces</span></div>
+</div>
+<div id="s13_photo_extras"></div>
+<button class="add-item-btn no-print" onclick="addPhotoItem()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Photo Item</button>
+</div></div>
+</div>
+
+<!-- S14: SIGNATURES -->
+<div class="section-block" id="s14" data-section="s14">
+<div class="section-header"><div class="section-number">14</div><h2 class="section-title">Signatures &amp; Verification</h2></div>
+<div class="field-group"><div class="field-group-header">Data Collector</div><div class="field-group-body">
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Collector Name</div>
+    <textarea data-field="sig_coll_name" rows="1" style="min-height:32px;overflow:auto;" placeholder="Full legal name of data collector"></textarea></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Company</div>
+    <textarea data-field="sig_coll_co" rows="1" style="min-height:32px;overflow:auto;" placeholder="e.g. Precision Drywall &amp; Finish LLC"></textarea></div>
+  <div class="field-unit"><div class="field-label">S270 License #</div>
+    <textarea data-field="sig_coll_dopl2" rows="1" style="min-height:32px;overflow:auto;" placeholder="e.g. S270-2241"></textarea></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Data Collector Signature</div></div>
+  <div class="field-unit"><div class="field-label">Date</div><input type="date" data-field="sig_coll_date"></div>
+</div>
+</div></div>
+<div class="field-group"><div class="field-group-header">Homeowner / Client Acknowledgment</div><div class="field-group-body">
+<div class="helper-text" style="display:block;margin-bottom:10px;">Client acknowledges: finish level per room as documented, texture type and sample approval, first-year nail pop expectation, fire-rated assembly requirements, and any soundproofing scope decisions recorded in this instrument.</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Homeowner / Client Name</div>
+    <textarea data-field="sig_ho_name" rows="1" style="min-height:42px;overflow:auto;" placeholder="Full legal name of homeowner or authorized agent"></textarea></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Homeowner / Client Signature</div></div>
+  <div class="field-unit"><div class="field-label">Date</div><input type="date" data-field="sig_ho_date"></div>
+</div>
+</div></div>
+<div class="ai-note"><strong>&#x1F916; AI Note:</strong> GPS and ISO timestamp confirm on-site collection. Finish level, texture type, and nail pop callback provision are the three most critical scope items for AI bid scope generation -- verify all three are captured before export.</div>
+</div>
+
+</div><!-- end content-area -->
+<footer class="document-footer">
+  <span>Drywall (K01) Field Data Collection v1.0</span>
+  <span>UtahBidScopes.com</span>
+  <span>&copy; 2026 Utah Home and Garden Ltd Co. All rights reserved.</span>
+</footer>
+<div class="export-overlay" id="exportOverlay">
+  <div class="export-panel">
+    <div class="export-title">Save &amp; Export</div>
+    <div class="export-subtitle" id="exportSummary">Checking completeness...</div>
+    <div class="gap-list" id="gapList" style="display:none"></div>
+    <div class="export-option" onclick="saveJSON()"><div class="export-icon json">{ }</div><div class="export-text"><h3>Save Project Data (.ubsfield)</h3><p>Structured JSON -- reload anytime to continue or re-submit.</p></div></div>
+    <div class="export-option" onclick="window.print()"><div class="export-icon pdf">PDF</div><div class="export-text"><h3>Export as PDF</h3><p>Print-ready -- placeholder text does not print.</p></div></div>
+    <button class="export-cancel" onclick="closeExport()">Cancel</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+function autoGrow(e){var t=e.target||e;t.style.height='auto';t.style.height=t.scrollHeight+'px';}
+document.addEventListener('input',function(e){if(e.target.tagName==='TEXTAREA')autoGrow(e);});
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('textarea').forEach(function(t){if(t.value)autoGrow({target:t});});
+  updateProgress();
+  var dd=document.querySelector('[data-field="doc_date"]');
+  if(dd&&!dd.value){dd.value=new Date().toISOString().slice(0,10);}
+});
+var helpersOn=false;
+function toggleHelpers(){
+  helpersOn=!helpersOn;
+  document.body.classList.toggle('helpers-visible',helpersOn);
+  var b=document.getElementById('helperBtn');
+  b.textContent=helpersOn?'Hide Helpers':'Show Helpers';
+  b.classList.toggle('active',helpersOn);
+}
+function updateProgress(){
+  var secs=document.querySelectorAll('.section-block');
+  var bar=document.getElementById('progressBar');
+  bar.innerHTML='';
+  var total=0,filled=0;
+  secs.forEach(function(sec){
+    var inp=sec.querySelectorAll('input[data-field],select[data-field],textarea[data-field]');
+    var secFilled=false;
+    inp.forEach(function(i){
+      if(i.type==='checkbox'||i.type==='radio'){total++;if(i.checked){secFilled=true;filled++;}}
+      else if(i.tagName==='SELECT'){total++;if(i.selectedIndex>0){secFilled=true;filled++;}}
+      else{total++;if(i.value&&i.value.trim()){secFilled=true;filled++;}}
+    });
+    var pip=document.createElement('div');
+    pip.className='progress-pip'+(secFilled?' filled':'');
+    pip.title=sec.querySelector('.section-title')?sec.querySelector('.section-title').textContent:'';
+    bar.appendChild(pip);
+  });
+  document.getElementById('progressText').textContent=total?Math.round(filled/total*100)+'%':'0%';
+}
+document.addEventListener('input',updateProgress);
+document.addEventListener('change',updateProgress);
+function showToast(msg,type){var t=document.getElementById('toast');t.textContent=msg;t.className='toast '+type;setTimeout(function(){t.className='toast';},3500);}
+function getFilename(){
+  var a=(document.querySelector('[data-field="property_address"]')||{}).value||'property';
+  var d=(document.querySelector('[data-field="doc_date"]')||{}).value||new Date().toISOString().slice(0,10);
+  return 'UBS_K01_Drywall_'+a.replace(/[^a-zA-Z0-9]/g,'_').substring(0,28)+'_'+d;
+}
+function buildGaps(){
+  var gaps=[];
+  function chk(f,m){var e=document.querySelector('[data-field="'+f+'"]');if(!e)return;if(e.tagName==='SELECT'){if(e.selectedIndex<=0)gaps.push(m);}else if(!e.value||!e.value.trim())gaps.push(m);}
+  chk('property_address','Property address not captured.');
+  chk('finish_level','Finish level not specified \u2014 most common drywall dispute source.');
+  chk('texture_type','Texture type not specified per room.');
+  return gaps;
+}
+function openExport(){
+  var gaps=buildGaps();
+  var el=document.getElementById('exportSummary');
+  var gl=document.getElementById('gapList');
+  if(gaps.length===0){el.textContent='All key sections complete. Ready to export.';gl.style.display='none';}
+  else{el.textContent=gaps.length+' gap(s) detected \u2014 AI will flag these TBD.';gl.innerHTML=gaps.map(function(g){return '<div>&#9888; '+g+'</div>';}).join('');gl.style.display='block';}
+  document.getElementById('exportOverlay').classList.add('show');
+}
+function closeExport(){document.getElementById('exportOverlay').classList.remove('show');}
+function saveJSON(){
+  var data={version:'1.0',trade:'K01 Drywall',timestamp:new Date().toISOString(),gps:null,fields:{},radioGroups:{}};
+  if(navigator.geolocation){try{navigator.geolocation.getCurrentPosition(function(p){data.gps={lat:p.coords.latitude,lng:p.coords.longitude,accuracy:p.coords.accuracy};});}catch(e){}}
+  document.querySelectorAll('input[data-field],select[data-field],textarea[data-field]').forEach(function(el){
+    var f=el.getAttribute('data-field');
+    if(el.type==='checkbox')data.fields[f]=el.checked;
+    else if(el.type==='radio'){if(el.checked)data.fields[f]=el.value;}
+    else if(el.tagName==='SELECT')data.fields[f]={selectedIndex:el.selectedIndex,value:el.value};
+    else data.fields[f]=el.value;
+  });
+  document.querySelectorAll('input[type="radio"]:checked').forEach(function(el){if(el.name)data.radioGroups[el.name]=el.value;});
+  var fn=getFilename()+'.ubsfield';
+  var js=JSON.stringify(data,null,2);
+  closeExport();
+  var mob=/Android|iPhone|iPad|Samsung|Mobile/i.test(navigator.userAgent)||window.innerWidth<768;
+  if(!mob){try{var b=new Blob([js],{type:'application/json'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(u);},1200);showToast('Saved: '+fn,'success');return;}catch(e){}}
+  mobileSave(js,fn);
+}
+function mobileSave(js,fn){
+  var w=window.open('','_blank');
+  if(w){
+    var css=[
+      'body{font-family:-apple-system,sans-serif;padding:20px;background:#f5f7f9;}',
+      '.hdr{background:#3b82b6;color:#fff;padding:16px;border-radius:8px 8px 0 0;font-weight:600;font-size:15px;}',
+      '.acts{background:#fff;padding:14px 16px;border-bottom:1px solid #e0e0e0;display:flex;gap:10px;}',
+      '.btn{padding:12px 20px;border:none;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;flex:1;text-align:center;}',
+      '.bc{background:#3b82b6;color:#fff;}.be{background:#4d5d6b;color:#fff;}',
+      '.msg{padding:10px 16px;background:#e8f5e9;color:#2e7d32;font-size:13px;display:none;margin:0;}',
+      '.inst{background:#fff;padding:12px 16px;font-size:12px;color:#666;border-bottom:1px solid #e0e0e0;line-height:1.5;}',
+      '.dat{background:#fff;padding:16px;border-radius:0 0 8px 8px;overflow:auto;max-height:55vh;}',
+      'pre{font-size:10px;white-space:pre-wrap;word-break:break-all;user-select:all;-webkit-user-select:all;margin:0;}'
+    ].join('');
+    var safe=js.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    var html=[
+      '<!DOCTYPE html><html><head>',
+      '<meta charset="UTF-8">',
+      '<meta name="viewport" content="width=device-width,initial-scale=1">',
+      '<title>',fn,'</title><style>',css,'</style>',
+      '</head><body>',
+      '<div class="hdr">',fn,'</div>',
+      '<div class="acts"><button class="btn bc" onclick="doCopy()">&#x1F4CB; Copy All</button>',
+      '<button class="btn be" onclick="doEmail()">&#x1F4E7; Email</button></div>',
+      '<div class="msg" id="msg">&#x2713; Copied! Paste into a text file and save as .ubsfield</div>',
+      '<div class="inst"><strong>Samsung / Android:</strong> Tap Copy All, open Samsung Notes or email, paste, save as <em>',fn,'</em></div>',
+      '<div class="dat"><pre id="d">',safe,'</pre></div>',
+      '<script>',
+      'function doCopy(){var pre=document.getElementById("d");',
+      'if(navigator.clipboard){navigator.clipboard.writeText(pre.textContent).then(function(){',
+      'var m=document.getElementById("msg");m.style.display="block";',
+      'setTimeout(function(){m.style.display="none";},3500);});}',
+      'else{var r=document.createRange();r.selectNode(pre);',
+      'window.getSelection().removeAllRanges();window.getSelection().addRange(r);document.execCommand("copy");}}',
+      'function doEmail(){var subj=encodeURIComponent("UBS Field Data - ',fn,'");',
+      'var body=encodeURIComponent(document.getElementById("d").textContent);',
+      'window.location.href="mailto:?subject="+subj+"&body="+body;}',
+      '<\/script></body></html>'
+    ].join('');
+    w.document.write(html);w.document.close();showToast('Save page opened','success');
+  }else{navigator.clipboard.writeText(js).then(function(){showToast('Copied \u2014 paste into file and save as .ubsfield','success');}).catch(function(){showToast('Allow popups and try again','error');});}
+}
+function loadFromFile(ev){
+  var f=ev.target.files[0];if(!f)return;
+  var r=new FileReader();
+  r.onload=function(e){
+    try{
+      var d=JSON.parse(e.target.result);
+      if(d.fields){Object.keys(d.fields).forEach(function(fid){
+        var el=document.querySelector('[data-field="'+fid+'"]');if(!el)return;
+        var v=d.fields[fid];
+        if(el.type==='checkbox')el.checked=!!v;
+        else if(el.type==='radio')el.checked=(el.value===v);
+        else if(el.tagName==='SELECT'){if(typeof v==='object'&&v.selectedIndex!==undefined)el.selectedIndex=v.selectedIndex;else el.value=v||'';}
+        else{el.value=v||'';}
+      });}
+      if(d.radioGroups){Object.keys(d.radioGroups).forEach(function(n){var rb=document.querySelector('input[type="radio"][name="'+n+'"][value="'+d.radioGroups[n]+'"]');if(rb)rb.checked=true;});}
+      document.querySelectorAll('textarea').forEach(function(t){if(t.value)autoGrow({target:t});});
+      updateProgress();showToast('Loaded: '+f.name,'success');
+    }catch(err){showToast('Load error: '+err.message,'error');}
+  };
+  r.readAsText(f);ev.target.value='';
+}
+function clearAll(){
+  if(!confirm('Clear ALL data from this form? This cannot be undone.'))return;
+  document.querySelectorAll('input[data-field],textarea[data-field]').forEach(function(el){if(el.type==='checkbox'||el.type==='radio')el.checked=false;else el.value='';});
+  document.querySelectorAll('select[data-field]').forEach(function(el){el.selectedIndex=0;});
+  document.querySelectorAll('input[type="radio"]').forEach(function(el){el.checked=false;});
+  document.querySelectorAll('[id$="_extras"]').forEach(function(c){c.innerHTML='';});
+  updateProgress();showToast('All data cleared','success');
+}
+window.addEventListener('scroll',function(){
+  var secs=document.querySelectorAll('.section-block');var links=document.querySelectorAll('.section-nav a');var cur='';
+  secs.forEach(function(s){if(window.scrollY>=s.offsetTop-130)cur=s.id;});
+  links.forEach(function(l){l.classList.toggle('active',l.getAttribute('href')==='#'+cur);});
+});
+var _ac=0;
+function addItem(cid,lbl){
+  _ac++;var c=document.getElementById(cid);if(!c)return;
+  var div=document.createElement('div');div.className='added-item';
+  var hdr=document.createElement('div');hdr.style.cssText='display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;';
+  var l=document.createElement('span');l.className='field-label';l.textContent=lbl+' (Added)';
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.onclick=function(){div.remove();updateProgress();};
+  hdr.appendChild(l);hdr.appendChild(rm);
+  var ta=document.createElement('textarea');ta.setAttribute('data-field','ai_'+cid+'_'+_ac);ta.placeholder='Enter details';ta.rows=2;ta.style.cssText='resize:vertical;min-height:44px;width:100%;overflow:auto;';ta.addEventListener('input',function(e){autoGrow(e);});
+  div.appendChild(hdr);div.appendChild(ta);c.appendChild(div);updateProgress();
+}
+function addScopeRow(cid){
+  _ac++;var id=_ac;var c=document.getElementById(cid);if(!c)return;
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:10px;align-items:flex-start;';
+  var chk=document.createElement('input');chk.type='checkbox';chk.setAttribute('data-field','asc_'+id+'_chk');chk.style.cssText='width:auto;accent-color:var(--copper);margin-top:10px;flex-shrink:0;';
+  var mid=document.createElement('div');mid.style.cssText='flex:1;';
+  var lbl=document.createElement('div');lbl.className='field-label';lbl.textContent='Custom Scope Item';
+  var ta1=document.createElement('textarea');ta1.setAttribute('data-field','asc_'+id+'_item');ta1.placeholder='Scope item description';ta1.rows=1;ta1.style.cssText='margin-bottom:6px;resize:vertical;min-height:30px;width:100%;overflow:auto;';ta1.addEventListener('input',function(e){autoGrow(e);});
+  var ta2=document.createElement('textarea');ta2.setAttribute('data-field','asc_'+id+'_note');ta2.placeholder='Notes / specifications for this item';ta2.rows=4;ta2.style.cssText='resize:vertical;min-height:100px;width:100%;overflow:auto;';ta2.addEventListener('input',function(e){autoGrow(e);});
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};
+  mid.appendChild(lbl);mid.appendChild(ta1);mid.appendChild(ta2);
+  wrap.appendChild(chk);wrap.appendChild(mid);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+function addRespRow(){
+  _ac++;var n='ar_'+_ac;var c=document.getElementById('s08_resp_extras');if(!c)return;
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:10px;align-items:center;flex-wrap:wrap;';
+  var ta=document.createElement('textarea');ta.setAttribute('data-field',n+'_item');ta.placeholder='Responsibility item description';ta.rows=1;ta.style.cssText='flex:1;min-width:180px;resize:vertical;min-height:30px;overflow:auto;';ta.addEventListener('input',function(e){autoGrow(e);});
+  var bw=document.createElement('div');bw.style.cssText='display:flex;gap:10px;align-items:center;flex-wrap:wrap;flex-shrink:0;';
+  ['contractor','owner','shared'].forEach(function(v){var lbl=document.createElement('label');lbl.style.cssText='font-size:12px;white-space:nowrap;display:flex;align-items:center;gap:5px;';var rb=document.createElement('input');rb.type='radio';rb.name=n;rb.value=v;rb.style.cssText='width:auto;accent-color:var(--copper);';lbl.appendChild(rb);lbl.appendChild(document.createTextNode(v.charAt(0).toUpperCase()+v.slice(1)));bw.appendChild(lbl);});
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(ta);wrap.appendChild(bw);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+function addClarityRow(){
+  _ac++;var id=_ac;var c=document.getElementById('s09_extras');if(!c)return;
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:10px;align-items:center;flex-wrap:wrap;';
+  var ta=document.createElement('textarea');ta.setAttribute('data-field','acl_'+id+'_item');ta.placeholder='Line item description';ta.rows=1;ta.style.cssText='flex:1;min-width:160px;resize:vertical;min-height:30px;overflow:auto;';ta.addEventListener('input',function(e){autoGrow(e);});
+  var bw=document.createElement('div');bw.style.cssText='display:flex;gap:12px;align-items:center;flex-wrap:wrap;flex-shrink:0;';
+  [{v:'i',l:'Incl.'},{v:'e',l:'Excl.'},{v:'o',l:'Owner'},{v:'co',l:'C.O.'}].forEach(function(t){var lbl=document.createElement('label');lbl.style.cssText='font-size:11px;white-space:nowrap;display:flex;align-items:center;gap:5px;';var chk=document.createElement('input');chk.type='checkbox';chk.setAttribute('data-field','acl_'+id+'_'+t.v);chk.style.cssText='width:auto;accent-color:var(--copper);';lbl.appendChild(chk);lbl.appendChild(document.createTextNode(t.l));bw.appendChild(lbl);});
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(ta);wrap.appendChild(bw);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+function addBidRow(){
+  _ac++;var id=_ac;var c=document.getElementById('s11_extras');if(!c)return;
+  var div=document.createElement('div');div.className='added-item';
+  var lbl=document.createElement('div');lbl.className='field-label';lbl.textContent='Custom Comparison Row';lbl.style.marginBottom='8px';
+  var row=document.createElement('div');row.style.cssText='display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start;';
+  function mkTA(f,ph){var t=document.createElement('textarea');t.setAttribute('data-field',f);t.placeholder=ph||'';t.rows=3;t.style.cssText='flex:1;min-width:120px;resize:vertical;min-height:60px;overflow:auto;';t.addEventListener('input',function(e){autoGrow(e);});return t;}
+  row.appendChild(mkTA('abd_'+id+'_item','Item label'));row.appendChild(mkTA('abd_'+id+'_b1','Bid 1'));row.appendChild(mkTA('abd_'+id+'_b2','Bid 2'));row.appendChild(mkTA('abd_'+id+'_b3','Bid 3'));
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};
+  row.appendChild(rm);div.appendChild(lbl);div.appendChild(row);c.appendChild(div);updateProgress();
+}
+function addPhotoItem(){
+  _ac++;var id=_ac;var c=document.getElementById('s13_photo_extras');if(!c)return;
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:10px;align-items:flex-start;';
+  var chk=document.createElement('input');chk.type='checkbox';chk.setAttribute('data-field','aph_'+id+'_chk');chk.style.cssText='width:auto;accent-color:var(--copper);margin-top:8px;flex-shrink:0;';
+  var ta=document.createElement('textarea');ta.setAttribute('data-field','aph_'+id+'_desc');ta.placeholder='Photo description -- what to capture and why';ta.rows=1;ta.style.cssText='flex:1;resize:vertical;min-height:34px;overflow:auto;';ta.addEventListener('input',function(e){autoGrow(e);});
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(chk);wrap.appendChild(ta);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+</script></body></html>

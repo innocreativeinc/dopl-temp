@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Utah Bid Scopes &mdash; Hardwood Floor Refinishing (L-06) Field Data Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--copper:#3b82b6;--copper-light:#5a9fd4;--copper-glow:rgba(59,130,182,0.08);--charcoal:#4d5d6b;--cream:#f5f7f9;--warm-white:#ffffff;--sand:#e8ecf0;--sand-light:#f0f3f6;--stone:#b8c4ce;--text-primary:#2c3338;--text-secondary:#5f6b73;--text-helper:#8b959e;--field-bg:#ffffff;--field-border:#d1d7dd;--section-divider:#e8ecf0;--alert-bg:#f0f6fc;--alert-border:#3b82b6;}
+@media print{.no-print{display:none!important;}.helper-text{display:block!important;font-size:8pt;color:#666;}.document-header,.field-group-header,.ai-note,.photo-item,.document-footer{-webkit-print-color-adjust:exact;print-color-adjust:exact;}.add-item-btn,.remove-row-btn,.remove-item-btn{display:none!important;}.toast,.export-overlay{display:none!important;}input::placeholder,textarea::placeholder{color:transparent!important;}}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'IBM Plex Sans',sans-serif;font-weight:400;font-size:14px;line-height:1.55;color:var(--text-primary);background:var(--sand-light);}
+.document-container{max-width:900px;margin:0 auto;background:var(--warm-white);box-shadow:0 2px 40px rgba(0,0,0,0.08);}
+.document-header{background:var(--warm-white);padding:40px 48px 36px;position:relative;overflow:hidden;border-bottom:3px solid var(--copper);}
+.document-header::before{content:'';position:absolute;top:0;right:0;width:260px;height:100%;background:linear-gradient(135deg,transparent 40%,rgba(59,130,182,0.04));pointer-events:none;}
+.brand-line{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--copper);margin-bottom:14px;}
+.document-title{font-family:'DM Serif Display',serif;font-size:32px;font-weight:400;line-height:1.2;color:var(--copper);margin-bottom:8px;}
+.document-subtitle{font-size:14px;font-weight:300;color:var(--text-secondary);max-width:520px;}
+.doc-id-strip{display:flex;gap:24px;margin-top:20px;padding-top:16px;border-top:1px solid var(--section-divider);flex-wrap:wrap;}
+.doc-id-item{font-family:'IBM Plex Mono',monospace;font-size:11px;flex-shrink:0;}.doc-id-item:last-child{flex:1;}
+.doc-id-item label{color:var(--text-secondary);display:block;margin-bottom:2px;}
+.doc-id-item input{color:var(--text-primary);background:transparent;border:none;border-bottom:1px solid var(--field-border);font-family:inherit;font-size:inherit;padding:2px 0;width:140px;outline:none;}
+.doc-id-item:last-child input{width:100%;}.doc-id-item input::placeholder{color:var(--text-helper);}.doc-id-item input:focus{border-bottom-color:var(--copper);}
+.toolbar{position:sticky;top:0;z-index:100;background:var(--warm-white);border-bottom:1px solid var(--section-divider);padding:8px 24px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.tb{font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;padding:6px 14px;border:1px solid var(--field-border);border-radius:4px;background:var(--warm-white);color:var(--text-secondary);cursor:pointer;transition:all 0.15s;white-space:nowrap;}
+.tb:hover{border-color:var(--copper);color:var(--copper);}.tb.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.tb-save{background:var(--copper);color:#fff;border-color:var(--copper);}.tb-save:hover{background:#2d6da0;}
+.progress-bar{display:flex;gap:3px;align-items:center;margin-left:auto;}
+.progress-pip{width:8px;height:8px;border-radius:50%;background:var(--sand);transition:background 0.3s;}.progress-pip.filled{background:var(--copper);}
+.progress-text{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--stone);margin-left:6px;}
+.section-nav{position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:4px;max-height:80vh;overflow-y:auto;}
+.section-nav a{display:block;width:28px;height:28px;border-radius:50%;background:var(--warm-white);border:1px solid var(--section-divider);color:var(--text-secondary);font-size:10px;font-weight:600;text-align:center;line-height:28px;text-decoration:none;transition:all 0.15s;}
+.section-nav a:hover,.section-nav a.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.content-area{padding:0 48px 48px;}
+.section-block{padding-top:32px;}
+.section-header{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--copper);margin-bottom:20px;}
+.section-number{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--copper);background:var(--copper-glow);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.section-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--charcoal);}
+.field-group{margin-bottom:24px;border:1px solid var(--section-divider);border-radius:6px;overflow:hidden;}
+.field-group-header{background:var(--copper);color:#fff;padding:10px 16px;font-weight:600;font-size:13px;letter-spacing:0.3px;}
+.field-group-body{padding:16px;}
+.field-row{display:flex;gap:16px;margin-bottom:12px;}
+.field-unit{flex:1;min-width:140px;}
+.field-label{font-size:12px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:4px;}
+.helper-text{display:none;font-size:11px;color:var(--text-helper);margin-top:2px;font-style:italic;margin-bottom:4px;}
+.helpers-visible .helper-text{display:block;}
+input,select,textarea{width:100%;padding:8px 10px;font-family:'IBM Plex Sans',sans-serif;font-size:13px;border:1px solid var(--field-border);border-radius:4px;background:var(--field-bg);color:var(--text-primary);transition:border-color 0.15s,box-shadow 0.15s;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--copper);box-shadow:0 0 0 3px rgba(59,130,182,0.1);}
+textarea{resize:vertical;min-height:60px;overflow:auto;}
+.photo-checklist{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.photo-item{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;background:var(--cream);border-radius:5px;border:1px solid var(--section-divider);}
+.photo-item input[type=checkbox]{accent-color:var(--copper);margin-top:3px;width:auto;}
+.ai-note{background:var(--alert-bg);border-left:3px solid var(--alert-border);padding:10px 14px;margin:12px 0;border-radius:0 5px 5px 0;font-size:12px;color:var(--text-secondary);}
+.ai-note strong{color:var(--copper);font-size:11px;text-transform:uppercase;letter-spacing:0.5px;}
+.warn-box{background:#fff8e1;border-left:3px solid #f59e0b;padding:12px 16px;border-radius:0 6px 6px 0;font-size:12px;color:#78350f;margin:12px 0;}
+.warn-box strong{display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;color:#d97706;}
+.scope-table{width:100%;border-collapse:collapse;font-size:13px;}
+.scope-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.scope-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.scope-table tr:hover{background:var(--copper-glow);}
+.scope-table input[type=checkbox]{accent-color:var(--copper);width:auto;}
+.scope-table textarea{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-height:60px;resize:vertical;overflow:auto;}
+.scope-table td:first-child{min-width:34px;width:34px;}.scope-table td:nth-child(2){min-width:240px;}.scope-table td:nth-child(3){min-width:220px;}
+.resp-table{width:100%;border-collapse:collapse;font-size:13px;}
+.resp-table th{text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.resp-table th:first-child{text-align:left;}.resp-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:middle;}
+.resp-table td:not(:first-child){text-align:center;}.resp-table input[type=radio]{accent-color:var(--copper);width:auto;}
+.clarity-card{border:1px solid var(--section-divider);border-radius:6px;margin-bottom:10px;overflow:hidden;}
+.clarity-card-title{background:var(--cream);padding:9px 14px;font-size:13px;font-weight:500;color:var(--charcoal);border-bottom:1px solid var(--section-divider);}
+.clarity-row{display:flex;flex-wrap:wrap;}
+.clarity-cell{flex:1;min-width:80px;padding:10px 14px;display:flex;flex-direction:column;align-items:center;gap:5px;border-right:1px solid var(--section-divider);}
+.clarity-cell:last-child{border-right:none;}
+.clarity-cell span{font-size:10px;color:var(--text-secondary);font-weight:600;text-transform:uppercase;letter-spacing:0.4px;}
+.clarity-cell input[type=checkbox]{accent-color:var(--copper);width:18px;height:18px;}
+.measure-table{width:100%;border-collapse:collapse;font-size:13px;}
+.measure-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.measure-table td{padding:6px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.measure-table td:first-child{min-width:130px;}
+.measure-table td:nth-child(2),.measure-table td:nth-child(3),.measure-table td:nth-child(4){min-width:70px;}
+.measure-table td:nth-child(5){min-width:140px;}.measure-table td:last-child{min-width:180px;}
+.measure-table input[type=number]{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;}
+.measure-table select{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;}
+.measure-table textarea{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;min-height:60px;resize:vertical;overflow:auto;}
+.add-item-btn{display:flex;align-items:center;gap:6px;margin-top:12px;padding:8px 16px;font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;color:var(--copper);background:transparent;border:1px dashed var(--copper);border-radius:5px;cursor:pointer;transition:all 0.15s;width:100%;justify-content:center;}
+.add-item-btn:hover{background:var(--copper-glow);border-style:solid;}
+.add-item-btn svg{width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2;}
+.remove-row-btn,.remove-item-btn{background:none;border:none;color:#c0392b;cursor:pointer;font-size:16px;padding:2px 6px;opacity:0.4;transition:opacity 0.15s;line-height:1;}
+.remove-row-btn:hover,.remove-item-btn:hover{opacity:1;}
+.added-item{border:1px solid var(--section-divider);border-radius:5px;padding:14px 16px;margin-top:10px;background:var(--cream);animation:slideIn 0.2s ease;}
+@keyframes slideIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+.sig-line{border-bottom:1px solid var(--charcoal);min-height:36px;margin:8px 0 4px;width:100%;}
+.sig-label{font-size:10px;color:var(--text-helper);text-transform:uppercase;letter-spacing:0.5px;}
+.export-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;justify-content:center;align-items:center;}
+.export-overlay.show{display:flex;}
+.export-panel{background:#fff;border-radius:10px;padding:32px;max-width:480px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.3);max-height:90vh;overflow-y:auto;}
+.export-title{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:8px;}
+.export-subtitle{font-size:13px;color:var(--text-secondary);margin-bottom:20px;}
+.gap-list{max-height:200px;overflow-y:auto;font-size:12px;color:#c0392b;margin:8px 0 16px;padding:8px;background:#fef6f6;border-radius:5px;line-height:1.6;}
+.export-option{display:flex;gap:14px;padding:14px;border:1px solid var(--section-divider);border-radius:8px;cursor:pointer;transition:all 0.15s;margin-bottom:10px;}
+.export-option:hover{border-color:var(--copper);background:var(--copper-glow);}
+.export-icon{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0;}
+.export-icon.json{background:#e8f5e9;color:#2e7d32;}.export-icon.pdf{background:#fce4ec;color:#c62828;}
+.export-text h3{font-size:14px;margin-bottom:2px;}.export-text p{font-size:12px;color:var(--text-secondary);}
+.export-cancel{width:100%;padding:10px;border:1px solid var(--section-divider);border-radius:6px;background:transparent;color:var(--text-secondary);cursor:pointer;font-size:13px;margin-top:6px;}
+.toast{position:fixed;bottom:24px;right:24px;padding:12px 20px;border-radius:6px;color:#fff;font-size:13px;font-weight:500;z-index:300;animation:slideIn 0.3s ease;display:none;}
+.toast.success{background:#2e7d32;display:block;}.toast.error{background:#c62828;display:block;}
+.document-footer{padding:24px 48px;background:var(--cream);color:var(--text-secondary);font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:2px solid var(--copper);}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px;}
+select{min-width:0;max-width:100%;}td select,td input,td textarea{min-width:60px;}
+@media(max-width:768px){.document-header{padding:28px 24px 24px;}.document-title{font-size:24px;}.content-area{padding:0 16px 32px;}.field-row{flex-direction:column;}.photo-checklist{grid-template-columns:1fr;}.section-nav{display:none;}.document-footer{flex-direction:column;padding:20px 24px;}.doc-id-strip{gap:16px;}.doc-id-item input{width:120px;}.clarity-row{flex-direction:column;}.clarity-cell{flex-direction:row;justify-content:space-between;border-right:none;border-bottom:1px solid var(--section-divider);}}
+</style></head>
+<body><div class="document-container" id="docContainer">
+<header class="document-header">
+  <div class="brand-line">UtahBidScopes&trade; by UtahHomeandGarden.com</div>
+  <h1 class="document-title">Hardwood Floor Refinishing &mdash; Field Data Collection</h1>
+  <p class="document-subtitle">Category L-06 | Utah License: S490 / R100. Full sand &amp; refinish, screen-and-recoat, spot repair, and board replacement.</p>
+  <div class="doc-id-strip">
+    <div class="doc-id-item"><label>DOC ID</label><div class="helper-text">Auto-assigned or enter your tracking ID.</div><input type="text" data-field="doc_id" placeholder="UBS-L06-XXXX"></div>
+    <div class="doc-id-item"><label>DATE</label><div class="helper-text">Date of on-site data collection.</div><input type="date" data-field="doc_date"></div>
+    <div class="doc-id-item"><label>COLLECTOR</label><div class="helper-text">Full name of person collecting data on-site.</div><input type="text" data-field="collector_name" placeholder="Full name"></div>
+  </div>
+</header>
+<div class="toolbar no-print">
+  <button class="tb" onclick="toggleHelpers()" id="helperBtn">Show Helpers</button>
+  <button class="tb" onclick="document.getElementById('loadInput').click()">Load File</button>
+  <input type="file" id="loadInput" accept=".ubsfield" style="display:none" onchange="loadFromFile(event)">
+  <button class="tb tb-save" onclick="openExport()">&#x1F4BE; Save &amp; Export</button>
+  <button class="tb" onclick="clearAll()">Clear All</button>
+  <div class="progress-bar" id="progressBar"></div>
+  <span class="progress-text" id="progressText">0%</span>
+</div>
+<nav class="section-nav no-print">
+  <a href="#s01" title="1: Property">1</a>
+  <a href="#s02" title="2: Contact">2</a>
+  <a href="#s03" title="3: Utah Conditions">3</a>
+  <a href="#sA" title="A: Preparation">A</a>
+  <a href="#sB" title="B: Full Sand">B</a>
+  <a href="#sC" title="C: Screen &amp; Recoat">C</a>
+  <a href="#sD" title="D: Staining &amp; Finishing">D</a>
+  <a href="#sE" title="E: Completion">E</a>
+  <a href="#s04" title="4: Responsibility">4</a>
+  <a href="#s05" title="5: Scope Clarity">5</a>
+  <a href="#s06" title="6: Measurements">6</a>
+  <a href="#s07" title="7: Photos">7</a>
+  <a href="#s08" title="8: Signatures">8</a>
+</nav>
+<div class="content-area">
+
+<!-- SECTION 1 -->
+<div class="section-block" id="s01" data-section="s01">
+<div class="section-header"><div class="section-number">1</div><h2 class="section-title">Property &amp; Project Overview</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Project type (full sand vs. screen-and-recoat vs. spot repair), wood species, current floor condition, and desired finish system are the four foundational data points. Project type routes the AI to the correct section scope. Missing wood species = stain behavior and water-pop recommendation cannot be generated. Missing floor condition = board replacement and pet urine scope cannot be determined.</div>
+
+<div class="field-group"><div class="field-group-header">Property Information</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Property Address</div><div class="helper-text">Full street address. Used to flag elevation (UV fading intensity increases significantly above 5,000 ft) and regional humidity baseline for finish cure recommendations.</div><textarea data-field="property_address" placeholder="Street address" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">City / Zip</div><div class="helper-text">City and ZIP. Elevation and regional humidity affect both the finishing process and the long-term performance of the refinished floor.</div><textarea data-field="property_city_zip" placeholder="City, UT  XXXXX" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Project Type</div><div class="helper-text">Full Sand &amp; Refinish: removes old finish, stain, and surface layer -- complete transformation. Screen-and-Recoat: light abrasion + fresh topcoat only (no stain change, no wood removal) -- maintenance coat at fraction of full refinish cost. Spot Repair: targeted board replacement, stain touch-up, or small area refinish. Board Replacement Only: remove and replace damaged boards, weave in new. The AI uses this to determine which sections apply.</div>
+<select data-field="project_type"><option value="">-- Select --</option><option>Full Sand &amp; Refinish (complete sand, stain, finish)</option><option>Screen-and-Recoat (maintenance coat -- no stain change)</option><option>Spot Repair / Partial Refinish</option><option>Board Replacement Only</option><option>Full Sand + Screen-and-Recoat hybrid</option></select></div>
+<div class="field-unit"><div class="field-label">Rooms to be Refinished</div><div class="helper-text">List every room included. Note which rooms are adjacent and will be done continuously (consistent sheen and grain direction). Note rooms that transition to other flooring types -- transitions must be planned. Note closets -- often excluded and must be specified.</div>
+<textarea data-field="rooms_list" placeholder="e.g. Living room, dining room, hallway, 3 bedrooms. Closets: YES. Kitchen: NO (tile)." rows="2" oninput="autoGrow(this)"></textarea></div>
+</div>
+<div id="s01_prop_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_prop_extras','Property Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Property Detail</button>
+</div></div>
+
+<div class="field-group"><div class="field-group-header">Wood Species, Condition &amp; Floor Details</div><div class="field-group-body">
+<div class="warn-box"><strong>&#x26A0; Wood Species Determines Everything About Staining</strong>The same stain color looks completely different on red oak vs. white oak vs. maple vs. hickory. Red oak has a pronounced pink/red grain that fights gray and white-wash stains. White oak has tighter grain that accepts modern gray and white tones beautifully. Maple is very dense -- it resists stain penetration and often blotches. Pine is soft and absorbs stain unevenly. Always require a stain sample applied to YOUR actual floor before approving color -- never approve from a store sample board.</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Wood Species</div><div class="helper-text">Species identification is critical for stain prediction. Red oak: most common in Utah homes built 1980-2005, pink/orange undertone in grain, limited gray/white stain options. White oak: tight grain, excellent for modern tones, increasingly popular. Maple: very hard, blotches easily, limited stain options. Hickory: dramatic grain variation, best left natural or lightly stained. Pine: soft, wide grain, uneven stain absorption. Fir / Doug Fir: common in older Utah homes, similar challenges to pine.</div>
+<select data-field="wood_species"><option value="">-- Select Species --</option><option>Red Oak (most common -- pink/orange undertone)</option><option>White Oak (tight grain -- excellent for gray/modern tones)</option><option>Maple (very hard -- blotches, limited stain options)</option><option>Hickory (dramatic grain -- best natural or light stain)</option><option>Pine (soft -- uneven stain absorption)</option><option>Douglas Fir (common in older Utah homes)</option><option>Walnut</option><option>Cherry</option><option>Mixed / Unknown (species identification needed on-site)</option></select></div>
+<div class="field-unit"><div class="field-label">Board Width</div><div class="helper-text">Board width affects the sanding approach and expansion/contraction characteristics. Narrow strip (2.25" standard): very stable, minimal seasonal gap. Wide plank (4"+): more seasonal movement, gaps are normal in Utah winters. Plank floors may need special gap assessment before deciding on filler.</div>
+<select data-field="board_width"><option value="">-- Select --</option><option>Narrow strip (2.25" -- standard)</option><option>Mid-width (3.25")</option><option>Wide plank (4-5")</option><option>Very wide plank (6"+)</option><option>Mixed widths</option><option>Unknown</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Current Finish Type</div><div class="helper-text">Current finish affects sanding approach and screen-and-recoat eligibility. Oil-based polyurethane: amber/warm tone, can be screened and recoated with compatible product. Water-based polyurethane: clear/cool tone, screen-and-recoat requires same finish family. Wax finish: cannot be coated over with polyurethane -- must be fully sanded. Hardwax oil (Rubio Monocoat, Bona Oil): can be maintained with same product. No finish / bare wood: unusual but occasionally found in older homes.</div>
+<select data-field="current_finish"><option value="">-- Select --</option><option>Oil-based polyurethane (amber/warm)</option><option>Water-based polyurethane (clear/cool)</option><option>Wax finish (must fully sand -- cannot recoat over wax)</option><option>Hardwax oil (Rubio Monocoat, Bona Oil, etc.)</option><option>Unknown / unsure</option><option>No finish / bare wood</option></select></div>
+<div class="field-unit"><div class="field-label">Approximate Floor Age</div><div class="helper-text">Age helps estimate sanding thickness remaining above the tongue. Solid hardwood (3/4" thick) can typically be sanded 3-5 times. Engineered hardwood has a thin veneer (1-6mm) -- may have 0-2 sandings remaining. Document age to help determine whether full sanding is possible or whether screen-and-recoat is the only viable option.</div>
+<select data-field="floor_age"><option value="">-- Select --</option><option>New / original install (never refinished)</option><option>Refinished once (moderate remaining thickness)</option><option>Refinished 2-3 times (limited remaining thickness)</option><option>Refinished 3+ times (may not be sandable again)</option><option>Engineered (verify veneer thickness before sanding)</option><option>Unknown</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Total Area (sq ft)</div><div class="helper-text">Measure all rooms included. Include closets if included in scope. Stairs are typically bid separately per tread -- note stair count separately below. Document measured vs. estimated. Contractors bid per sq ft plus per-tread for stairs.</div>
+<textarea data-field="total_sqft" placeholder="Approximate total sq ft (all rooms)" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Stairs Included?</div><div class="helper-text">Stair refinishing is specialty work priced per tread/riser, not per sq ft. Each tread requires individual sanding (typically by hand or orbital sander -- drum sander cannot reach stairs). Matching the floor stain on stairs is critical. Open-riser vs. closed-riser affects scope. Note tread count.</div>
+<select data-field="stairs_included"><option value="">-- Select --</option><option>Yes - Include stairs (note tread count)</option><option>No</option><option>TBD</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Stair Tread Count (if applicable)</div><div class="helper-text">Each stair tread and riser is priced separately from the floor square footage. Count all treads including any landing areas. Note whether risers are being finished to match or painted.</div>
+<textarea data-field="stair_tread_count" placeholder="e.g. 14 treads, closed risers, painted white" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Budget Range</div><div class="helper-text">Screen-and-recoat: $1-2/sq ft installed. Full sand-and-refinish: $4-8/sq ft (water-based) or $3-7/sq ft (oil-based). Board replacement: $10-25 per board additional. Stair refinishing: $20-50 per tread/riser. Dustless sanding upgrade: typically adds $0.50-1.00/sq ft. Premium hardwax oil finish (Rubio Monocoat): adds $1-3/sq ft vs. standard polyurethane.</div>
+<select data-field="budget_range"><option value="">-- Select --</option><option>Under $1,500</option><option>$1,500 - $3,000</option><option>$3,000 - $6,000</option><option>$6,000 - $12,000</option><option>$12,000+</option><option>TBD</option></select></div>
+</div>
+<div id="s01_floor_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_floor_extras','Floor Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Floor Detail</button>
+</div></div>
+
+<div class="field-group"><div class="field-group-header">Current Floor Condition</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Overall Condition</div><div class="helper-text">Surface scratches: sanding removes finish layer, new finish applied. Deep scratches through finish to raw wood: sanding required (screen-and-recoat insufficient). Water damage / cupping / crowning: boards may need replacement. Pet urine black stains: board replacement typically required -- sanding does not remove deep urine staining. UV fading: sanding removes surface layer, reveals fresh wood, new stain restores color. Worn finish only: screen-and-recoat may be sufficient.</div>
+<select data-field="floor_condition"><option value="">-- Select --</option><option>Surface scratches and wear only (screen-and-recoat eligible)</option><option>Deep scratches through to raw wood (full sand required)</option><option>UV fading / color change</option><option>Water damage: staining or minor cupping</option><option>Water damage: significant cupping / warping (board replacement needed)</option><option>Pet scratches and staining</option><option>Pet urine black stains (board replacement likely required)</option><option>Multiple issues (describe in notes)</option></select></div>
+<div class="field-unit"><div class="field-label">Pet Urine Damage?</div><div class="helper-text">Pet urine is the hardest floor damage to repair. Urine penetrates through finish into wood -- often into the subfloor. Light surface staining: hydrogen peroxide bleaching may lighten but rarely eliminates. Black/dark stains extending through the board: board replacement is the only reliable fix. Option: enzyme treatment before sanding can help but does not guarantee elimination. Always disclose extent of urine damage clearly before bidding -- hidden urine staining discovered during sanding changes the scope.</div>
+<select data-field="pet_urine"><option value="">-- Select --</option><option>Yes - Surface staining (bleach treatment may help)</option><option>Yes - Deep black stains (board replacement required)</option><option>Unknown (will be revealed during sanding)</option><option>No pet urine damage</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Board Replacement Estimated Count</div><div class="helper-text">Boards requiring replacement: those with black pet urine stains through to subfloor, split or broken boards, severely cupped boards that cannot be sanded flat, boards with irreparable water damage. Replacement boards must match species, width, and thickness. Weaving in new boards (cutting the old out and nailing new boards in) is more labor-intensive than simple replacement. Pricing is typically per board.</div>
+<textarea data-field="board_replace_est" placeholder="e.g. 3-5 boards in master bedroom (pet stains). Exact count TBD during sanding." rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">UV / Sun Fading?</div><div class="helper-text">Utah altitude (4,000-9,000 ft) creates more intense UV exposure than most US cities. South and west-facing rooms with large windows show significant fading -- the finish breaks down and the wood color changes. The floor often shows dramatic color difference between furniture-covered areas and exposed areas. Full sanding reveals fresh wood throughout, restoring uniform color. Note which rooms are affected.</div>
+<select data-field="uv_fading"><option value="">-- Select --</option><option>Yes - Significant UV fading / color variation</option><option>Yes - Minor fading</option><option>No UV fading</option><option>Unknown</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Condition Notes</div><div class="helper-text">Describe any specific damage, location of problem areas, previous repair attempts, or special concerns not captured above.</div>
+<textarea data-field="condition_notes" placeholder="e.g. Large pet stain in master bedroom NW corner. Water damage at kitchen entry (minor cupping, 4 boards). Orange finish owner wants updated to gray." rows="2" oninput="autoGrow(this)"></textarea></div></div>
+<div id="s01_condition_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_condition_extras','Condition Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Condition Detail</button>
+</div></div>
+
+<div class="field-group"><div class="field-group-header">Desired Stain &amp; Finish</div><div class="field-group-body">
+<div class="warn-box"><strong>&#x26A0; Always Sample on Your Actual Floor</strong>Stain color must be approved from a sample applied directly to your sanded floor -- never from a store display board. The same stain looks completely different on red oak vs. white oak vs. maple, on old growth vs. new growth wood, and in different light conditions. Require the contractor to apply 2-3 color samples in the actual room and view them in both daylight and evening artificial light before making a final selection.</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Desired Stain Direction</div><div class="helper-text">Natural / clear: no pigment added, reveals the wood's natural color. Light / blonde: subtle wash, keeps natural tone. Mid-tone: classic golden or walnut tones. Gray / greige: modern neutral, very popular currently. Dark: espresso, ebony, midnight tones. White wash / ceruse: bright, Scandinavian or coastal look (difficult on red oak -- works best on white oak). Two-tone: combination stain technique (complex, requires experienced contractor).</div>
+<select data-field="stain_color"><option value="">-- Select Direction --</option><option>Natural / clear (no stain)</option><option>Light / blonde</option><option>Mid-tone (golden, honey, walnut)</option><option>Gray / greige (modern neutral)</option><option>Dark (espresso, ebony)</option><option>White wash / ceruse (works best on white oak)</option><option>Two-tone / combination</option><option>TBD (want to see samples on floor)</option></select></div>
+<div class="field-unit"><div class="field-label">Desired Finish System</div><div class="helper-text">Oil-based polyurethane: warm amber tone enhances wood grain, extremely durable, 24-hour dry between coats (3 coats = 3+ days), strong fumes (may need to vacate home 3-5 days), 14-30 day full cure. Water-based polyurethane: crystal clear (no amberizing over time), very hard finish, 2-4 hour dry between coats (3 coats in 1-2 days), low odor, stays true to stain color. Hardwax oil (Rubio Monocoat, Bona Oil): natural matte look, spot-repairable without refinishing entire floor, periodic maintenance recoating required (every 1-3 years in traffic areas).</div>
+<select data-field="finish_system"><option value="">-- Select --</option><option>Oil-based polyurethane (warm amber, durable, strong fumes)</option><option>Water-based polyurethane (crystal clear, fast dry, low odor)</option><option>Hardwax oil (Rubio Monocoat, Bona Oil -- natural matte, spot-repairable)</option><option>TBD (discuss with contractor)</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Sheen Level</div><div class="helper-text">Matte / satin (25-40% sheen): most popular currently, hides scratches and dust better, very forgiving. Semi-gloss (55% sheen): classic traditional look, shows scratches more. Gloss (65%+ sheen): high impact but high maintenance visibility. For Utah families with kids and pets, satin is strongly recommended. Sheen is a property of the topcoat product selection.</div>
+<select data-field="sheen_level"><option value="">-- Select --</option><option>Matte (under 25% -- trendy, very forgiving)</option><option>Satin (35-40% -- most popular, forgiving)</option><option>Semi-gloss (55% -- traditional)</option><option>Gloss (65%+ -- high impact, high maintenance visibility)</option><option>TBD</option></select></div>
+<div class="field-unit"><div class="field-label">Desired Start Date</div><div class="helper-text">Refinishing requires HVAC running to maintain 35-55% RH. Winter projects on floors require humidifier. Oil-based poly requires 3-5 day vacate for fumes. Water-based poly allows same-day return. Full sand-and-refinish typically takes 3-5 work days. Screen-and-recoat is typically 1 day. Furniture must be out during work and cure period.</div>
+<input type="date" data-field="desired_start"></div>
+</div>
+<div id="s01_finish_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_finish_extras','Stain / Finish Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Stain / Finish Detail</button>
+</div></div>
+</div>
+
+<!-- SECTION 2 -->
+<div class="section-block" id="s02" data-section="s02">
+<div class="section-header"><div class="section-number">2</div><h2 class="section-title">Homeowner Contact &amp; Preferences</h2></div>
+<div class="field-group"><div class="field-group-header">Contact Information</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Homeowner Name</div><textarea data-field="ho_name" placeholder="Full name" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Phone</div><div class="helper-text">Best number for stain sample approvals and scheduling. Stain color approval typically happens day 1-2 of the project -- owner must be reachable quickly.</div><textarea data-field="ho_phone" placeholder="(801) 555-0000" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Email</div><div class="helper-text">Email for sending stain sample photos for remote approval if owner is not present.</div><textarea data-field="ho_email" placeholder="email@example.com" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Preferred Contact</div>
+<select data-field="ho_contact_pref"><option value="">-- Select --</option><option>Phone call</option><option>Text message</option><option>Email</option><option>No preference</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Occupancy During Work &amp; Cure</div><div class="helper-text">Sanding creates significant dust even with dustless systems. Oil-based polyurethane creates strong fumes -- home typically uninhabitable for 3-5 days during application and initial cure. Water-based poly: low odor, can often remain in home. If pets will be present during any phase, note this -- wet finish and pet hair are incompatible, and fumes are hazardous to birds.</div>
+<select data-field="ho_occupancy"><option value="">-- Select --</option><option>Vacating during sanding and finishing (oil-based)</option><option>Remaining home (water-based, separate wing)</option><option>Vacating during finishing only</option><option>Pets require boarding during work</option><option>TBD based on finish choice</option></select></div>
+<div class="field-unit"><div class="field-label">Pets in Home?</div><div class="helper-text">Pets must be removed during sanding (dust hazard) and finishing (fume hazard, wet finish). Pet hair landing in wet finish is a major quality issue. Birds are extremely sensitive to polyurethane fumes -- they must be removed well before application. Dogs and cats must be boarded until floors are fully dry (minimum 24-48 hrs for water-based, 72+ hrs for oil-based). Document pet situation for scheduling planning.</div>
+<select data-field="ho_pets"><option value="">-- Select --</option><option>Yes - Dogs and/or cats (boarding needed during finish)</option><option>Yes - Birds (must be removed well before any finish application)</option><option>Yes - Multiple pets</option><option>No pets</option></select></div>
+</div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Contact / Project Notes</div><div class="helper-text">Alternative housing arrangement, coordination with other trades, move-in deadline, HOA constraints on work hours.</div>
+<textarea data-field="ho_contact_notes" placeholder="Staying at in-laws during oil-based cure. Moving in by X date. Other trades: painters finishing same week." rows="2" oninput="autoGrow(this)"></textarea></div></div>
+<div id="s02_extras"></div>
+<button class="add-item-btn" onclick="addItem('s02_extras','Contact Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Contact Detail</button>
+</div></div>
+</div>
+
+<!-- SECTION 3: UTAH CONDITIONS -->
+<div class="section-block" id="s03" data-section="s03">
+<div class="section-header"><div class="section-number">3</div><h2 class="section-title">Utah-Specific Site Conditions</h2></div>
+<div class="warn-box"><strong>&#x26A0; Utah Dry Air Directly Attacks the Finishing Process</strong>Utah winter indoor humidity drops to 8-15% RH without humidification. Finish applied in this range dries too fast: oil-based poly shows lap marks and brush drag; water-based poly bubbles and fisheyes. Screen-and-recoat adhesion fails when humidity is under 30% at application. The HVAC must be running and a humidifier must be maintaining 35-55% RH throughout the entire finishing process -- from first coat to final coat. This is the single most important Utah-specific requirement for hardwood floor refinishing.</div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Indoor humidity during the project, UV fading presence, pet urine extent, and lead paint risk are the four Utah-specific conditions that most affect prep scope and finishing process. Humidity under 30% RH = finishing cannot proceed without humidification. Missing humidity data = AI cannot confirm the finishing process is safe to schedule.</div>
+
+<div class="field-group"><div class="field-group-header">Humidity &amp; Climate Conditions</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Current Indoor Humidity (RH)</div><div class="helper-text">Measure on-site or ask the homeowner. Under 20% RH: finishing is not viable without humidification -- finish will fail. 20-35% RH: marginal, humidifier strongly recommended. 35-55% RH: ideal range for finishing and cure. Over 55% RH: finish may take longer to dry, watch for blush and cloudiness. For winter projects, always assume low humidity unless confirmed otherwise.</div>
+<select data-field="indoor_humidity"><option value="">-- Select --</option><option>35-55% RH (ideal -- finishing can proceed)</option><option>20-35% RH (marginal -- humidifier required before finishing)</option><option>Under 20% RH (too dry -- finishing must wait for humidification)</option><option>Unknown (measure before scheduling finish coats)</option></select></div>
+<div class="field-unit"><div class="field-label">Whole-House Humidifier?</div><div class="helper-text">Humidifier maintenance during finishing is non-negotiable for winter Utah projects. A whole-house humidifier maintaining 35-50% RH is ideal. Without it, portable humidifiers must be staged in each room being finished 24+ hours before application and maintained during the cure period. Document current humidifier status and capacity.</div>
+<select data-field="humidifier_present"><option value="">-- Select --</option><option>Yes - Whole-house humidifier (bypass or fan-powered)</option><option>Yes - Portable units (may be insufficient for large project)</option><option>No humidifier (must be addressed before finishing)</option><option>Unknown</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">HVAC Running During Project?</div><div class="helper-text">HVAC must run continuously during finishing and cure. Temperature must be maintained at 60-80F throughout. Shutting down HVAC at night during an oil-based finish project causes temperature swings that create finish problems. Document whether HVAC will be operational and confirm thermostat will not be adjusted during the finishing and cure window.</div>
+<select data-field="hvac_running"><option value="">-- Select --</option><option>Yes - HVAC operational and will run continuously</option><option>Yes - But thermostat is shared with other tenants</option><option>No - HVAC offline or seasonal shutdown</option><option>Unknown</option></select></div>
+<div class="field-unit"><div class="field-label">Winter Project?</div><div class="helper-text">Winter refinishing projects (November-March in most of Utah) require specific planning: humidifier running 48+ hrs before finishing begins, HVAC confirmed operational, alternative housing confirmed for oil-based projects. Water-based poly is significantly better for winter projects -- faster dry time reduces humidity exposure window. Document season for AI scheduling recommendations.</div>
+<select data-field="winter_project"><option value="">-- Select --</option><option>Yes - Winter project (Nov-Mar humidity management critical)</option><option>No - Spring / summer / fall</option><option>Unknown / Flexible timing</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Site Elevation (ft)</div><div class="helper-text">Finish cure and dry times are affected by elevation. At 4,000-5,500 ft (Salt Lake valley): moderate effect. At 5,500-7,000 ft (Wasatch Front foothills, Logan): noticeable effect on evaporation rate. At 7,000+ ft (Park City, Cedar City, St. George at lower elevation but dry): significant adjustment needed. Higher elevation + dry air = oil-based poly dries faster and harder to maintain wet edge.</div>
+<textarea data-field="altitude" placeholder="e.g. 4,400 ft (Salt Lake City), 6,800 ft (Park City)" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">South / West-Facing Rooms with Fading?</div><div class="helper-text">Utah altitude UV exposure is significantly more intense than lower-elevation climates. South and west-facing rooms with large windows often show dramatic floor color variation -- furniture-covered areas retain original color while exposed areas fade to gray or pink. This is the primary driver for many Utah refinishing projects. Sanding removes the faded surface layer. New UV-resistant finish formulas reduce future fading.</div>
+<select data-field="uv_rooms"><option value="">-- Select --</option><option>Yes - Significant UV fading in south/west rooms</option><option>Yes - Minor fading</option><option>No UV fading noted</option><option>Unknown</option></select></div>
+</div>
+<div id="s03_humidity_extras"></div>
+<button class="add-item-btn" onclick="addItem('s03_humidity_extras','Humidity / Climate Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Climate Detail</button>
+</div></div>
+
+<div class="field-group"><div class="field-group-header">Hazards &amp; Special Conditions</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Lead Paint on Baseboards? (Pre-1978 Home)</div><div class="helper-text">CRITICAL: Homes built before 1978 may have lead paint on baseboards and trim. Floor sanding equipment running adjacent to lead-painted baseboards can disturb lead paint and create lead dust contamination. Federal law (EPA RRP Rule) requires lead-safe work practices for homes built before 1978 if the contractor is paid to do the work and paint will be disturbed. Document home age and baseboard paint condition.</div>
+<select data-field="lead_paint_risk"><option value="">-- Select --</option><option>Yes - Pre-1978 home (lead-safe work practices required)</option><option>Baseboards repainted after 1978 (lower risk)</option><option>No (post-1978 home)</option><option>Unknown home age (assume pre-1978 protocol if unsure)</option></select></div>
+<div class="field-unit"><div class="field-label">Engineered vs. Solid Hardwood?</div><div class="helper-text">Engineered hardwood has a thin veneer (typically 1-6mm) on top of plywood. It can be sanded, but only a limited number of times -- and only if enough veneer remains. Some engineered floors cannot be sanded at all (under 2mm veneer). Always verify with the contractor before committing to full sanding. Screen-and-recoat removes much less material and is safe for thinner veneers.</div>
+<select data-field="engineered_vs_solid"><option value="">-- Select --</option><option>Solid hardwood (3/4" -- can be sanded multiple times)</option><option>Engineered hardwood (verify veneer thickness before sanding)</option><option>Unknown (contractor to verify on-site)</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Pre-Existing Damage Beyond Normal Wear</div><div class="helper-text">Document any conditions that may affect the refinishing outcome and should be disclosed to all bidding contractors: severe cupping or crowning, significant gaps, previous water flooding, glue residue from removed carpet, paint splatter, or any other conditions that will require special treatment or affect final appearance.</div>
+<textarea data-field="special_conditions" placeholder="e.g. Glue residue from previous carpet edge strips. Large gap at fireplace hearth transition. Minor cupping in front entry from past water exposure." rows="2" oninput="autoGrow(this)"></textarea></div></div>
+<div id="s03_hazard_extras"></div>
+<button class="add-item-btn" onclick="addItem('s03_hazard_extras','Hazard / Special Condition Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Hazard / Special Condition</button>
+</div></div>
+</div>
+
+<!-- SECTION A: PREPARATION -->
+<div class="section-block" id="sA" data-section="sA">
+<div class="section-header"><div class="section-number">A</div><h2 class="section-title">A. Preparation</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Board replacement count, dust containment method, and furniture responsibility are the three preparation items most commonly underspecified in refinishing bids. AI uses board replacement count to generate per-board pricing language. Missing dust containment method = no way to confirm dustless vs. traditional sanding was used.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; A. Preparation</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_a">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sa_0_c"></td><td>Move all furniture from rooms (or homeowner-cleared before contractor arrives)</td><td><textarea data-field="sa_0_n" placeholder="Who moves furniture, heavy specialty items (piano, gun safe), where stored, return after cure" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_1_c"></td><td>Remove shoe molding / quarter round (baseboard typically stays -- only shoe molding removed)</td><td><textarea data-field="sa_1_n" placeholder="Remove shoe molding only, store for reinstallation, or replace with new at owner's option" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_2_c"></td><td>Remove floor vent covers (protect during sanding and finishing)</td><td><textarea data-field="sa_2_n" placeholder="Vent covers removed, opening protected during sanding, reinstalled after finishing" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_3_c"></td><td>Dust containment: plastic barriers at all doorways to unfinished rooms</td><td><textarea data-field="sa_3_n" placeholder="Plastic sheeting at doorways, tape seal, HEPA air scrubber in room, HVAC intake covered" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_4_c"></td><td>Floor inspection: identify damaged boards, pet urine stains, cupping, splits</td><td><textarea data-field="sa_4_n" placeholder="All boards flagged for replacement documented with location, urine stains marked, cupping measured" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_5_c"></td><td>Board replacement: remove damaged boards, weave in new boards matched to species and width</td><td><textarea data-field="sa_5_n" placeholder="Board count, species match confirmed, weaving method, glue and nail, blend to adjacent boards" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_6_c"></td><td>Pet urine treatment: enzyme treatment on affected areas before sanding (surface preparation)</td><td><textarea data-field="sa_6_n" placeholder="Enzyme product applied to urine-stained areas, dwell time, confirm board replacement where black staining is through to subfloor" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_7_c"></td><td>Nail set: counter-sink any raised nails or staples before drum sanding (protects sandpaper)</td><td><textarea data-field="sa_7_n" placeholder="All nails below surface confirmed, staples from previous carpet removed or set" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_8_c"></td><td>Gap assessment: document gaps -- seasonal gaps normal in Utah, filling vs. leaving as-is decision</td><td><textarea data-field="sa_8_n" placeholder="Gap width and location documented, seasonal gap explanation given to owner, filler decision documented" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_9_c"></td><td>Adjacent room protection: tape doorway thresholds, protect adjacent carpet or hard flooring</td><td><textarea data-field="sa_9_n" placeholder="Adjacent flooring protected at transitions, tape edge at carpet, hard floor adjacent covered" rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sA_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sA_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION B: FULL SANDING -->
+<div class="section-block" id="sB" data-section="sB">
+<div class="section-header"><div class="section-number">B</div><h2 class="section-title">B. Sanding &mdash; Full Sand &amp; Refinish</h2></div>
+<div class="warn-box"><strong>&#x26A0; Dustless Sanding is the Professional Standard</strong>Modern dustless sanding systems attach industrial HEPA vacuums directly to the drum sander, capturing 95%+ of wood dust at the source. Traditional sanding fills the entire home with fine wood dust that takes weeks to fully settle and infiltrates HVAC systems. In occupied or recently furnished homes, dustless sanding plus a HEPA air scrubber running in the room is the professional standard. Ask every bidding contractor specifically: do you use a dustless sanding system? The answer must be yes.</div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Sanding grit sequence, dustless system confirmation, edger swirl management, and water pop application are the four sanding items that most directly affect finish quality. The AI generates a complete sanding specification for the bid scope from these fields. Missing dustless confirmation = AI flags this as a quality risk in the bid scope narrative.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; B. Sanding (Full Sand &amp; Refinish)</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_b">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sb_0_c"></td><td>Dustless sanding system: industrial HEPA vacuum attached to drum sander (not traditional open sanding)</td><td><textarea data-field="sb_0_n" placeholder="Dustless system brand/type, HEPA air scrubber also running in room, dust containment confirmed" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_1_c"></td><td>First pass: 36 or 40 grit (cuts through old finish and surface layer)</td><td><textarea data-field="sb_1_n" placeholder="Starting grit selected based on finish hardness and depth, direction (diagonal for problem floors)" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_2_c"></td><td>Second pass: 60 grit (removes scratch marks from first pass)</td><td><textarea data-field="sb_2_n" placeholder="60 grit confirmed, vacuum between grits, direction change if needed" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_3_c"></td><td>Third pass: 80 or 100 grit (final drum pass -- establishes smooth surface)</td><td><textarea data-field="sb_3_n" placeholder="Final grit confirmed, no deeper scratches remaining, ready for edge sanding" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_4_c"></td><td>Edge sanding: same grit sequence around all perimeters and closets (matching center of room)</td><td><textarea data-field="sb_4_n" placeholder="Edge sander grit sequence matches field, no deeper edge scratches than center, closets included" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_5_c"></td><td>Detail sanding: hand or oscillating tool in corners, under radiators, tight closet areas</td><td><textarea data-field="sb_5_n" placeholder="All corners done by hand or oscillating sander, matching surrounding grit, no finish remaining" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_6_c"></td><td>Screen and buffer: 120-150 grit screen with orbital buffer (final smooth before finish)</td><td><textarea data-field="sb_6_n" placeholder="Screening grit, buffer type (orbital or random orbital), screen covers entire field evenly" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_7_c"></td><td>Vacuum between every grit change (no contamination of finer grit by coarser grit debris)</td><td><textarea data-field="sb_7_n" placeholder="Vacuum after each grit pass, tack cloth after final sand, no debris on floor before finish" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_8_c"></td><td>Floor flatness check: no drum sander waves, no edger swirl marks visible in raking light</td><td><textarea data-field="sb_8_n" placeholder="Raking light inspection after sanding, waves or swirls corrected before proceeding to stain" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_9_c"></td><td>Water pop (if applicable): dampen floor to raise grain for deeper, more uniform stain penetration</td><td><textarea data-field="sb_9_n" placeholder="Water pop applied to entire sanded floor, allowed to dry fully, especially recommended for white oak staining" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_10_c"></td><td>Final tack with microfiber cloth before stain or first finish coat</td><td><textarea data-field="sb_10_n" placeholder="Microfiber tack after final vacuum, floor inspected in raking light for any remaining debris" rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sB_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sB_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION C: SCREEN AND RECOAT -->
+<div class="section-block" id="sC" data-section="sC">
+<div class="section-header"><div class="section-number">C</div><h2 class="section-title">C. Sanding &mdash; Screen &amp; Recoat (Maintenance Coat)</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Screen-and-recoat is only viable if existing finish is intact -- no bare wood exposure, no deep scratches through to raw wood. Adhesion test between existing and new finish is mandatory. Wrong finish family combination (e.g., oil-based over water-based without testing) causes delamination. If project_type = Full Sand, this section is N/A in the generated bid scope.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; C. Screen &amp; Recoat</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_c">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sc_0_c"></td><td>Eligibility check: existing finish must be intact -- no bare wood, no deep scratches through to raw wood</td><td><textarea data-field="sc_0_n" placeholder="Floor inspected and confirmed no bare wood exposure, screen-and-recoat eligible" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_1_c"></td><td>Clean floor thoroughly before screening (no wax, no oil, no cleaning product residue)</td><td><textarea data-field="sc_1_n" placeholder="Floor cleaned with manufacturer-approved cleaner, no silicone or wax residue, confirmed ready" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_2_c"></td><td>Screen entire floor with buffer and 120-150 grit screen (abrades existing finish for adhesion)</td><td><textarea data-field="sc_2_n" placeholder="Screening grit, buffer coverage pattern, edge screening included, uniform scuff throughout" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_3_c"></td><td>Adhesion test: verify new finish is compatible with existing (same finish family strongly recommended)</td><td><textarea data-field="sc_3_n" placeholder="Existing finish type confirmed, new finish compatibility verified, cross-hatch adhesion test if mixing types" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_4_c"></td><td>Vacuum and tack thoroughly after screening (debris in screened finish is the most common recoat complaint)</td><td><textarea data-field="sc_4_n" placeholder="Full vacuum after screen, tack cloth passes, no screen dust remaining before finish application" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_5_c"></td><td>Apply 1-2 coats of compatible finish (same chemistry as existing strongly recommended)</td><td><textarea data-field="sc_5_n" placeholder="Finish product, number of coats, application method, dry time between coats, Utah humidity confirmed adequate" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_6_c"></td><td>Humidity verified at 35-55% RH before and during finish application</td><td><textarea data-field="sc_6_n" placeholder="Humidity reading at time of application, humidifier running if needed, within required range confirmed" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_7_c"></td><td>Chemical abrasion alternative (if floor finish does not respond well to mechanical screening)</td><td><textarea data-field="sc_7_n" placeholder="Chemical abrasion product, application method, compatibility with new finish confirmed" rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sC_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sC_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION D: STAINING AND FINISHING -->
+<div class="section-block" id="sD" data-section="sD">
+<div class="section-header"><div class="section-number">D</div><h2 class="section-title">D. Staining &amp; Finishing</h2></div>
+<div class="warn-box"><strong>&#x26A0; Humidity 35-55% RH Required Throughout the Entire Finishing Process</strong>Every coat of finish -- primer, stain, finish coats 1, 2, and 3 -- must be applied with indoor humidity at 35-55% RH. In Utah winters without humidification, applying finish at 10-15% RH causes oil-based poly to dry too fast (lap marks, drag lines) and water-based poly to bubble and fisheye. There are no shortcuts: the humidifier must be running and the HVAC maintaining temperature before the first coat goes down. Confirm humidity on the day of each coat application.</div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Stain sample approval on actual floor, finish system type, number of coats, and humidity maintenance during application are the four items that determine finished floor quality. Stain sample approval step is required before any material is ordered -- missing this step is the most common cause of owner dissatisfaction with the final color.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; D. Staining &amp; Finishing</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_d">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sd_0_c"></td><td>Humidity verified at 35-55% RH before stain or first finish coat application</td><td><textarea data-field="sd_0_n" placeholder="Humidity reading at time of application documented for each coat day, humidifier confirmed running" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_1_c"></td><td>Stain sample applied to actual sanded floor in the room -- 2-3 color options for owner approval</td><td><textarea data-field="sd_1_n" placeholder="Sample patch locations (multiple rooms if applicable), viewed in daylight AND artificial light, owner approval documented before proceeding" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_2_c"></td><td>Water pop: dampen floor to raise grain for deeper, more uniform stain penetration (especially recommended for white oak)</td><td><textarea data-field="sd_2_n" placeholder="Water pop applied, floor fully dry before stain (typically 30-60 min), grain open and ready" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_3_c"></td><td>Stain application: brand and color documented, applied evenly, excess wiped, wet edge maintained</td><td><textarea data-field="sd_3_n" placeholder="Stain brand, color name/number, application method (wipe-on, brush, ragging), wipe-off timing" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_4_c"></td><td>Stain dry time: 8-24 hours (Utah dry air shortens dry time -- verify complete cure before finish coat)</td><td><textarea data-field="sd_4_n" placeholder="Stain dry time given, no solvent smell before first finish coat, sandpaper test confirms full dry" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_5_c"></td><td>Finish coat 1: product specified, application method (T-bar applicator, roller, brush), mil thickness target</td><td><textarea data-field="sd_5_n" placeholder="Finish product (brand, product line), application method, full coverage, no holidays" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_6_c"></td><td>Screen between coats: 220 grit screen or abrasive pad between coat 1 and coat 2 (adhesion and smoothness)</td><td><textarea data-field="sd_6_n" placeholder="Screening grit, orbital buffer or hand screen, vacuum and tack before next coat" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_7_c"></td><td>Finish coat 2 (minimum): apply after intercoat cure and screening</td><td><textarea data-field="sd_7_n" placeholder="Second coat product, dry time since first coat, humidity confirmed, no contamination from first coat screening" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_8_c"></td><td>Finish coat 3 (for full sand-and-refinish -- minimum 3 coats): final topcoat, no screening after</td><td><textarea data-field="sd_8_n" placeholder="Third coat product (same or different sheen), no screening after final coat, careful application to avoid contamination" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_9_c"></td><td>Final coat inspection: smooth and even sheen, no debris embedded, no lap marks, no bubbles</td><td><textarea data-field="sd_9_n" placeholder="Raking light inspection of final coat, any imperfections addressed (light sand and recoat if needed)" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_10_c"></td><td>Temperature maintained 60-80F throughout all finish coats and cure (no thermostat adjustments)</td><td><textarea data-field="sd_10_n" placeholder="Temperature range documented, homeowner instructed not to adjust thermostat during finishing and cure" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_11_c"></td><td>Ventilation plan (oil-based): exhaust fans and fresh air to manage fumes during and after application</td><td><textarea data-field="sd_11_n" placeholder="Fan placement for fume exhaust, fresh air source, carbon monoxide detection if gas appliances nearby" rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sD_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sD_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION E: COMPLETION -->
+<div class="section-block" id="sE" data-section="sE">
+<div class="section-header"><div class="section-number">E</div><h2 class="section-title">E. Completion &amp; Cure Schedule</h2></div>
+<div class="warn-box"><strong>&#x26A0; The Floor Is NOT Cured When It Feels Dry</strong>Full polyurethane cure takes 14-30 days. During this period: NO area rugs (trap moisture, leave permanent marks), NO furniture without felt pads, NO wet mopping, NO high heels, NO dragging anything. Light foot traffic in socks: 24-48 hours. Regular foot traffic with shoes: 3-5 days. Furniture with felt pads: 7-14 days. Area rugs: 30 days minimum. Violating the cure schedule causes permanent marks and finish damage that requires resanding. The contractor must provide a written cure schedule and the owner must acknowledge it.</div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Cure schedule documentation, humidity management during cure, HVAC filter replacement, and screen-and-recoat maintenance schedule are the four completion items most often omitted from refinishing scopes. The AI generates a complete cure timeline and maintenance schedule from these fields.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; E. Completion</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_e">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="se_0_c"></td><td>Final inspection under raking light (natural and artificial): sheen uniformity, debris, missed areas</td><td><textarea data-field="se_0_n" placeholder="Raking light inspection all rooms, any thin spots or debris addressed, owner walkthrough" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_1_c"></td><td>Reinstall shoe molding / quarter round (or install new if old is damaged)</td><td><textarea data-field="se_1_n" placeholder="Same shoe molding reinstalled vs. new, color match to baseboard and floor stain, nail and caulk" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_2_c"></td><td>Replace all floor vent covers (after final coat is dry)</td><td><textarea data-field="se_2_n" placeholder="Vent covers cleaned and reinstalled, any damaged covers replaced, flush with floor surface" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_3_c"></td><td>Felt pads installed on ALL furniture legs before any furniture is placed on floor</td><td><textarea data-field="se_3_n" placeholder="Felt pads on every furniture leg confirmed, heavy items get larger pads or furniture cups" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_4_c"></td><td>Cure schedule written and provided to owner: foot traffic, shoes, furniture, rugs, wet mopping timeline</td><td><textarea data-field="se_4_n" placeholder="Written schedule: socks only XX days, shoes XX days, furniture XX days, area rugs XX days, wet mop XX days" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_5_c"></td><td>Alternative housing confirmed for oil-based poly: 3-5 days minimum, pets boarded separately</td><td><textarea data-field="se_5_n" placeholder="Owner confirmed vacating, return date (min 3 days for water-based, 5 days for oil-based), pets confirmed boarded" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_6_c"></td><td>HVAC filter replacement after sanding: fine wood dust circulates through HVAC and deposits on surfaces</td><td><textarea data-field="se_6_n" placeholder="HVAC filter changed after sanding is complete, before finishing begins" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_7_c"></td><td>Humidity management during cure: maintain 35-50% RH for full 30-day cure period</td><td><textarea data-field="se_7_n" placeholder="Humidifier to run during cure period, humidity targets provided to owner, no shutting off HVAC" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_8_c"></td><td>Entry mat placement at all exterior doors (permanent habit -- grit is primary floor wear cause)</td><td><textarea data-field="se_8_n" placeholder="Mats placed before furniture return, owner instructed to maintain entry mats year-round" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_9_c"></td><td>Leftover stain and finish labeled with room name and product information for future touch-ups</td><td><textarea data-field="se_9_n" placeholder="Stain: brand, color, dye lot. Finish: brand, product. Stored in conditioned space, not garage." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_10_c"></td><td>Care instructions provided: approved cleaners, no wax, no steam mop, no wet mopping in first 30 days</td><td><textarea data-field="se_10_n" placeholder="Approved cleaner (Bona, manufacturer-specific). No steam mop ever. No wax. Vacuum or dry mop preferred." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_11_c"></td><td>Screen-and-recoat maintenance schedule provided: every 5-7 years extends refinish life dramatically</td><td><textarea data-field="se_11_n" placeholder="Owner informed of $1-2/sq ft screen-and-recoat timeline, extends floor life 10+ years vs. waiting for full refinish" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_12_c"></td><td>Photo documentation of completed refinish (pre-work, during, and final for each room)</td><td><textarea data-field="se_12_n" placeholder="Pre-work condition, board replacements, and final finish documented for warranty and future reference" rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sE_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sE_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION 4: RESPONSIBILITY -->
+<div class="section-block" id="s04" data-section="s04">
+<div class="section-header"><div class="section-number">4</div><h2 class="section-title">Responsibility Allocation Matrix</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Refinishing responsibility gaps most commonly arise around alternative housing cost (oil-based projects), stain color selection ownership, humidity management during cure, and furniture moving scope. All four must be explicit before bidding to prevent disputes.</div>
+<div class="field-group"><div class="field-group-header">Who Is Responsible?</div><div class="field-group-body">
+<div class="table-scroll"><table class="resp-table" id="resp_table">
+<thead><tr><th style="min-width:260px;">Responsibility</th><th style="min-width:100px;">Contractor</th><th style="min-width:100px;">Owner</th><th style="min-width:100px;">Shared</th></tr></thead>
+<tbody>
+<tr><td>Furniture removal before work</td><td><input type="radio" name="resp_0" value="contractor"></td><td><input type="radio" name="resp_0" value="owner"></td><td><input type="radio" name="resp_0" value="shared"></td></tr>
+<tr><td>Heavy specialty items (piano, gun safe, antiques)</td><td><input type="radio" name="resp_1" value="contractor"></td><td><input type="radio" name="resp_1" value="owner"></td><td><input type="radio" name="resp_1" value="shared"></td></tr>
+<tr><td>Furniture replacement after cure period</td><td><input type="radio" name="resp_2" value="contractor"></td><td><input type="radio" name="resp_2" value="owner"></td><td><input type="radio" name="resp_2" value="shared"></td></tr>
+<tr><td>Stain color selection (sample approval on actual floor)</td><td><input type="radio" name="resp_3" value="contractor"></td><td><input type="radio" name="resp_3" value="owner"></td><td><input type="radio" name="resp_3" value="shared"></td></tr>
+<tr><td>Finish system selection (oil-based vs. water-based)</td><td><input type="radio" name="resp_4" value="contractor"></td><td><input type="radio" name="resp_4" value="owner"></td><td><input type="radio" name="resp_4" value="shared"></td></tr>
+<tr><td>Alternative housing during oil-based poly cure (3-5 days)</td><td><input type="radio" name="resp_5" value="contractor"></td><td><input type="radio" name="resp_5" value="owner"></td><td><input type="radio" name="resp_5" value="shared"></td></tr>
+<tr><td>Pet boarding during refinishing and initial cure</td><td><input type="radio" name="resp_6" value="contractor"></td><td><input type="radio" name="resp_6" value="owner"></td><td><input type="radio" name="resp_6" value="shared"></td></tr>
+<tr><td>Humidity management during finishing and cure (35-50% RH)</td><td><input type="radio" name="resp_7" value="contractor"></td><td><input type="radio" name="resp_7" value="owner"></td><td><input type="radio" name="resp_7" value="shared"></td></tr>
+<tr><td>Cure time compliance (no shoes, no rugs, felt pads per schedule)</td><td><input type="radio" name="resp_8" value="contractor"></td><td><input type="radio" name="resp_8" value="owner"></td><td><input type="radio" name="resp_8" value="shared"></td></tr>
+<tr><td>Felt pads on all furniture legs</td><td><input type="radio" name="resp_9" value="contractor"></td><td><input type="radio" name="resp_9" value="owner"></td><td><input type="radio" name="resp_9" value="shared"></td></tr>
+<tr><td>HVAC filter replacement after sanding</td><td><input type="radio" name="resp_10" value="contractor"></td><td><input type="radio" name="resp_10" value="owner"></td><td><input type="radio" name="resp_10" value="shared"></td></tr>
+<tr><td>Ongoing humidity management year-round (30-50% RH)</td><td><input type="radio" name="resp_11" value="contractor"></td><td><input type="radio" name="resp_11" value="owner"></td><td><input type="radio" name="resp_11" value="shared"></td></tr>
+</tbody></table></div>
+<div id="s04_resp_extras"></div>
+<button class="add-item-btn" onclick="addRespRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Responsibility Item</button>
+</div></div>
+</div>
+
+<!-- SECTION 5: SCOPE CLARITY -->
+<div class="section-block" id="s05" data-section="s05">
+<div class="section-header"><div class="section-number">5</div><h2 class="section-title">Scope Clarity Grid</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Refinishing bids have six commonly excluded items in low bids: (1) dustless sanding system, (2) board replacement (often per-board pricing surprise), (3) stain sample application on actual floor, (4) HVAC filter replacement, (5) alternative housing coordination for oil-based, and (6) screen-and-recoat maintenance schedule. This grid forces explicit decisions on all 25 items.</div>
+<div class="field-group"><div class="field-group-header">Item-by-Item Scope Clarification</div><div class="field-group-body">
+<div class="clarity-card"><div class="clarity-card-title">Furniture moving (who moves what -- heavy items, pianos, specialty)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_furniture_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_furniture_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_furniture_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_furniture_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Floor inspection and board identification (damaged, cupped, pet-stained)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_inspection_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_inspection_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_inspection_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_inspection_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Board replacement (count, species match, weaving in, pricing per board)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_board_replace_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_board_replace_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_board_replace_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_board_replace_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Gap filling (filler type, color match to species, method)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_gap_fill_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_gap_fill_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_gap_fill_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_gap_fill_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Dustless sanding system (vacuum-attached -- not traditional open sanding)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_dustless_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_dustless_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_dustless_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_dustless_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Dust containment (plastic barriers at doorways, HEPA air scrubber)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_dust_contain_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_dust_contain_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_dust_contain_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_dust_contain_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Full sanding sequence (36/60/80/100 grit progression documented)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_sand_sequence_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_sand_sequence_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_sand_sequence_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_sand_sequence_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Edge sanding (perimeter, closets, same grit sequence as field)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_edge_sand_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_edge_sand_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_edge_sand_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_edge_sand_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Detail sanding in corners, under radiators, tight areas</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_detail_sand_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_detail_sand_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_detail_sand_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_detail_sand_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Screening / buffing (120-150 grit screen before finish)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_screen_buff_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_screen_buff_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_screen_buff_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_screen_buff_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Water pop application (if applicable -- opens grain for stain)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_water_pop_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_water_pop_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_water_pop_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_water_pop_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Stain (brand, color, sample applied to actual floor and approved)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_stain_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_stain_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_stain_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_stain_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Finish system (type specified: oil-based poly / water-based poly / hardwax oil)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_finish_system_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_finish_system_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_finish_system_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_finish_system_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Number of finish coats (minimum 3 for full sand-and-refinish)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_finish_coats_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_finish_coats_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_finish_coats_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_finish_coats_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Screen between finish coats (220 grit between coats 1 and 2)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_intercoat_screen_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_intercoat_screen_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_intercoat_screen_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_intercoat_screen_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Shoe molding removal and reinstallation (or new -- color match?)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_shoe_molding_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_shoe_molding_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_shoe_molding_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_shoe_molding_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Vent cover removal and reinstallation</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_vent_covers_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_vent_covers_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_vent_covers_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_vent_covers_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Stair refinishing (tread count, riser treatment, separate pricing?)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_stairs_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_stairs_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_stairs_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_stairs_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Felt pads on all furniture before placement</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_felt_pads_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_felt_pads_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_felt_pads_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_felt_pads_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">HVAC filter replacement after sanding</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_hvac_filter_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_hvac_filter_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_hvac_filter_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_hvac_filter_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Cleanup (vacuuming, dust removal from surfaces)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_cleanup_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_cleanup_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_cleanup_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_cleanup_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Leftover stain and finish labeled for future touch-ups</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_leftover_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_leftover_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_leftover_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_leftover_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Screen-and-recoat maintenance schedule documentation</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_recoat_schedule_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_recoat_schedule_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_recoat_schedule_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_recoat_schedule_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Alternative housing coordination (oil-based poly -- 3-5 day fume period)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_alt_housing_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_alt_housing_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_alt_housing_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_alt_housing_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Cure time schedule and compliance instructions provided to owner</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_cure_schedule_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_cure_schedule_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_cure_schedule_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_cure_schedule_co"></div></div></div>
+
+<div id="s05_clarity_extras"></div>
+<button class="add-item-btn" onclick="addClarityItem()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Clarity Item</button>
+</div></div>
+</div>
+
+<!-- SECTION 6: ROOM MEASUREMENTS -->
+<div class="section-block" id="s06" data-section="s06">
+<div class="section-header"><div class="section-number">6</div><h2 class="section-title">Room-by-Room Measurements</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Room measurements allow the AI to calculate total sq ft for material quantities and bid comparison. The per-room condition field captures which rooms have pet urine, UV fading, or board replacement needs -- critical for generating accurate repair scope and pricing language per room.</div>
+<div class="field-group"><div class="field-group-header">Room Measurement Log</div><div class="field-group-body">
+<div class="table-scroll"><table class="measure-table" id="room_table">
+<thead><tr><th style="min-width:130px;">Room / Area</th><th style="min-width:70px;">Length (ft)</th><th style="min-width:70px;">Width (ft)</th><th style="min-width:70px;">Sq Ft</th><th style="min-width:140px;">Condition / Issues</th><th style="min-width:190px;">Notes</th></tr></thead>
+<tbody id="room_tbody">
+<tr><td><textarea data-field="room_0_name" placeholder="Living Room" rows="1" oninput="autoGrow(this)"></textarea></td><td><input type="number" data-field="room_0_len" placeholder="0"></td><td><input type="number" data-field="room_0_wid" placeholder="0"></td><td><input type="number" data-field="room_0_sqft" placeholder="0"></td><td><select data-field="room_0_cond"><option value="">--</option><option>Normal wear</option><option>UV fading</option><option>Pet scratches</option><option>Pet urine stains</option><option>Water damage</option><option>Board replacement needed</option></select></td><td><textarea data-field="room_0_notes" placeholder="Significant UV fading, 2-3 boards near fireplace need replacement" rows="3" oninput="autoGrow(this)"></textarea></td></tr>
+<tr><td><textarea data-field="room_1_name" placeholder="Dining Room" rows="1" oninput="autoGrow(this)"></textarea></td><td><input type="number" data-field="room_1_len" placeholder="0"></td><td><input type="number" data-field="room_1_wid" placeholder="0"></td><td><input type="number" data-field="room_1_sqft" placeholder="0"></td><td><select data-field="room_1_cond"><option value="">--</option><option>Normal wear</option><option>UV fading</option><option>Pet scratches</option><option>Pet urine stains</option><option>Water damage</option><option>Board replacement needed</option></select></td><td><textarea data-field="room_1_notes" placeholder="Normal wear, update stain color" rows="3" oninput="autoGrow(this)"></textarea></td></tr>
+<tr><td><textarea data-field="room_2_name" placeholder="Master Bedroom" rows="1" oninput="autoGrow(this)"></textarea></td><td><input type="number" data-field="room_2_len" placeholder="0"></td><td><input type="number" data-field="room_2_wid" placeholder="0"></td><td><input type="number" data-field="room_2_sqft" placeholder="0"></td><td><select data-field="room_2_cond"><option value="">--</option><option>Normal wear</option><option>UV fading</option><option>Pet scratches</option><option>Pet urine stains</option><option>Water damage</option><option>Board replacement needed</option></select></td><td><textarea data-field="room_2_notes" placeholder="Pet urine stains NW corner -- board replacement required" rows="3" oninput="autoGrow(this)"></textarea></td></tr>
+<tr><td><textarea data-field="room_3_name" placeholder="Hallway" rows="1" oninput="autoGrow(this)"></textarea></td><td><input type="number" data-field="room_3_len" placeholder="0"></td><td><input type="number" data-field="room_3_wid" placeholder="0"></td><td><input type="number" data-field="room_3_sqft" placeholder="0"></td><td><select data-field="room_3_cond"><option value="">--</option><option>Normal wear</option><option>UV fading</option><option>Pet scratches</option><option>Pet urine stains</option><option>Water damage</option><option>Board replacement needed</option></select></td><td><textarea data-field="room_3_notes" placeholder="High traffic wear patterns, deep scratches through finish" rows="3" oninput="autoGrow(this)"></textarea></td></tr>
+<tr><td><textarea data-field="room_4_name" placeholder="Bedroom 2" rows="1" oninput="autoGrow(this)"></textarea></td><td><input type="number" data-field="room_4_len" placeholder="0"></td><td><input type="number" data-field="room_4_wid" placeholder="0"></td><td><input type="number" data-field="room_4_sqft" placeholder="0"></td><td><select data-field="room_4_cond"><option value="">--</option><option>Normal wear</option><option>UV fading</option><option>Pet scratches</option><option>Pet urine stains</option><option>Water damage</option><option>Board replacement needed</option></select></td><td><textarea data-field="room_4_notes" placeholder="Good condition, same stain as rest of house" rows="3" oninput="autoGrow(this)"></textarea></td></tr>
+</tbody></table></div>
+<div id="room_extras"></div>
+<button class="add-item-btn" onclick="addRoomRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Room</button>
+<div class="field-row" style="margin-top:16px;">
+<div class="field-unit"><div class="field-label">Total Measured Sq Ft</div><div class="helper-text">Sum of all rooms. Contractors typically bid per sq ft plus per-board for replacements and per-tread for stairs.</div><textarea data-field="total_measured_sqft" placeholder="Sum of all rooms (sq ft)" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Board Replacement Total Estimate</div><div class="helper-text">Running tally of boards identified across all rooms needing replacement. Priced per board -- estimate allows accurate bid comparison.</div><textarea data-field="total_board_replace" placeholder="e.g. 6-8 boards total (4 master bedroom, 2-4 living room -- exact count TBD during sanding)" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+</div></div>
+</div>
+
+<!-- SECTION 7: PHOTOS -->
+<div class="section-block" id="s07" data-section="s07">
+<div class="section-header"><div class="section-number">7</div><h2 class="section-title">Photo Documentation</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Pre-work condition photos showing pet urine stains, UV fading, board damage, and existing finish condition are essential for warranty and scope change documentation. Stain sample approval photos are the key dispute prevention tool. Final floor photos under raking light confirm no sanding swirls or finish defects before the contractor leaves.</div>
+<div class="field-group"><div class="field-group-header">Required Photos</div><div class="field-group-body">
+<div class="photo-checklist">
+<div class="photo-item"><input type="checkbox" data-field="photo_0"><span>Pre-work: entire floor in each room before furniture removal</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_1"><span>Pre-work: UV fading -- color variation between furniture-covered and exposed areas</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_2"><span>Pre-work: pet urine stains -- extent and location labeled</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_3"><span>Pre-work: damaged boards flagged for replacement</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_4"><span>Pre-work: existing finish condition (scratches, wear, peeling)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_5"><span>Dustless sanding system in use on floor</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_6"><span>Sanded floor -- raking light showing no swirls or drum marks</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_7"><span>Board replacements completed and blended</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_8"><span>Stain sample patches on actual floor -- options presented to owner</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_9"><span>Owner-approved stain sample (document approval)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_10"><span>Stain coat applied and wiped -- even penetration across floor</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_11"><span>Finish coats in progress (each coat application documented)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_12"><span>Final floor: full overview each room under raking light</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_13"><span>Final floor: sheen uniformity, no debris embedded</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_14"><span>Shoe molding reinstalled</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_15"><span>Leftover stain and finish labeled and stored</span></div>
+</div>
+<div id="s07_photo_extras"></div>
+<button class="add-item-btn" onclick="addPhotoItem()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Photo Item</button>
+<div class="field-row" style="margin-top:16px;"><div class="field-unit"><div class="field-label">Photo Notes</div>
+<textarea data-field="photo_notes" placeholder="Significant UV fading in living room documented. Pet urine stains in master bedroom photographed before sanding." rows="2" oninput="autoGrow(this)"></textarea></div></div>
+</div></div>
+</div>
+
+<!-- SECTION 8: SIGNATURES -->
+<div class="section-block" id="s08" data-section="s08">
+<div class="section-header"><div class="section-number">8</div><h2 class="section-title">Signatures &amp; Verification</h2></div>
+<div class="field-group"><div class="field-group-header">Data Collector</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Collector Name</div><textarea data-field="sig_collector_name" placeholder="Full name" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Company</div><textarea data-field="sig_collector_company" placeholder="Company name" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Utah DOPL License # (S490 / R100)</div><div class="helper-text">Floor refinishing falls under S490 (Wood Flooring specialty) or R100. S490 indicates a flooring specialist. Verify at dopl.utah.gov. Ask whether the contractor uses a dustless sanding system -- this is the single best indicator of professional vs. budget operation.</div><textarea data-field="sig_collector_dopl" placeholder="e.g. S490-XXXXXX or R100-XXXXXX" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Dustless Sanding System?</div><div class="helper-text">Dustless sanding with industrial HEPA vacuum is the professional standard. Ask every bidding contractor: do you use a dustless sanding system? A yes answer confirms professional-grade equipment. A no answer means traditional open sanding -- the entire home fills with fine wood dust for days.</div>
+<select data-field="sig_dustless"><option value="">-- Select --</option><option>Yes - Dustless sanding system with HEPA vacuum</option><option>No - Traditional open sanding</option><option>Unknown</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Data Collector Signature</div></div>
+<div class="field-unit"><div class="field-label">Date</div><input type="date" data-field="sig_collector_date"></div>
+</div>
+<div id="s08_coll_extras"></div>
+<button class="add-item-btn" onclick="addItem('s08_coll_extras','Collector Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Collector Note</button>
+</div></div>
+<div class="field-group"><div class="field-group-header">Homeowner Acknowledgment</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit"><div class="field-label">Homeowner Name</div><textarea data-field="sig_ho_name" placeholder="Homeowner full name" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div></div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Homeowner Signature</div></div>
+<div class="field-unit"><div class="field-label">Date</div><input type="date" data-field="sig_ho_date"></div>
+</div>
+<div id="s08_ho_extras"></div>
+<button class="add-item-btn" onclick="addItem('s08_ho_extras','Acknowledgment Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Acknowledgment Note</button>
+</div></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> GPS and timestamp auto-captured on Save. Stain sample approval date, indoor humidity at time of finishing, and dustless sanding confirmation are the three most critical data points for refinishing warranty protection and owner satisfaction.</div>
+</div>
+
+</div><!-- /content-area -->
+<footer class="document-footer">
+  <span>Hardwood Floor Refinishing (L-06) Field Data Collection v1.0</span>
+  <span>UtahBidScopes.com</span>
+  <span>&copy; 2026 Utah Home and Garden Ltd Co. All rights reserved.</span>
+</footer>
+<div class="export-overlay" id="exportOverlay">
+  <div class="export-panel">
+    <div class="export-title">Save &amp; Export</div>
+    <div class="export-subtitle" id="exportSummary">Completeness summary loading...</div>
+    <div class="gap-list" id="gapList" style="display:none"></div>
+    <div class="export-option" onclick="saveJSON()"><div class="export-icon json">{ }</div><div class="export-text"><h3>Save Project Data (.ubsfield)</h3><p>Structured data file. Reload anytime to continue or send to AI processing.</p></div></div>
+    <div class="export-option" onclick="exportPDF()"><div class="export-icon pdf">PDF</div><div class="export-text"><h3>Export as PDF</h3><p>Clean, print-ready PDF with all fields and helper text visible.</p></div></div>
+    <button class="export-cancel" onclick="closeExport()">Cancel</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+function autoGrow(el){if(el&&el.style){el.style.height="auto";el.style.height=el.scrollHeight+"px";}}
+document.addEventListener("input",function(e){if(e.target.tagName==="TEXTAREA")autoGrow(e.target);});
+document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll("textarea").forEach(function(ta){if(ta.value){autoGrow(ta);}else if(ta.placeholder){ta.value=ta.placeholder;autoGrow(ta);ta.value="";}});});
+var helpersOn=false;
+function toggleHelpers(){helpersOn=!helpersOn;document.body.classList.toggle("helpers-visible",helpersOn);var b=document.getElementById("helperBtn");b.textContent=helpersOn?"Hide Helpers":"Show Helpers";b.classList.toggle("active",helpersOn);}
+function updateProgress(){
+  var sections=document.querySelectorAll(".section-block");var bar=document.getElementById("progressBar");bar.innerHTML="";
+  var total=0,filled=0;
+  sections.forEach(function(sec){
+    var inputs=sec.querySelectorAll("input[data-field],select[data-field],textarea[data-field]");var secFilled=false;
+    inputs.forEach(function(i){
+      if(i.type==="checkbox"||i.type==="radio"){if(i.checked){secFilled=true;filled++;}total++;}
+      else if(i.tagName==="SELECT"){total++;if(i.selectedIndex>0){secFilled=true;filled++;}}
+      else{total++;if(i.value&&i.value.trim()){secFilled=true;filled++;}}
+    });
+    var pip=document.createElement("div");pip.className="progress-pip"+(secFilled?" filled":"");bar.appendChild(pip);
+  });
+  var pct=total?Math.round(filled/total*100):0;document.getElementById("progressText").textContent=pct+"%";
+}
+document.addEventListener("input",updateProgress);document.addEventListener("change",updateProgress);setTimeout(updateProgress,500);
+function showToast(msg,type){var t=document.getElementById("toast");t.textContent=msg;t.className="toast "+type;setTimeout(function(){t.className="toast";},4000);}
+function openExport(){
+  var gaps=[];
+  function chk(field,msg){var el=document.querySelector("[data-field="+JSON.stringify(field)+"]");if(!el||!(el.tagName==="SELECT"?el.selectedIndex>0:el.value.trim()))gaps.push(msg);}
+  chk("project_type","Project type not captured -- correct sanding sections cannot be determined. Marked TBD.");
+  chk("wood_species","Wood species not captured -- stain behavior and water-pop recommendation cannot be generated. Marked TBD.");
+  chk("floor_condition","Floor condition not captured -- board replacement scope cannot be determined. Marked TBD.");
+  chk("finish_system","Finish system not captured -- cure schedule and fume/housing plan cannot be generated. Marked TBD.");
+  chk("indoor_humidity","Indoor humidity not captured -- finishing viability cannot be confirmed. Marked TBD.");
+  chk("stain_color","Desired stain direction not captured -- stain sample scope cannot be specified. Marked TBD.");
+  chk("total_sqft","Total square footage not captured -- material quantities cannot be calculated. Marked TBD.");
+  var allInputs=document.querySelectorAll("input[data-field],select[data-field],textarea[data-field]");
+  var total=allInputs.length,filled=0;
+  allInputs.forEach(function(el){if(el.type==="checkbox"||el.type==="radio"){if(el.checked)filled++;}else if(el.tagName==="SELECT"){if(el.selectedIndex>0)filled++;}else{if(el.value&&el.value.trim())filled++;}});
+  var pct=total?Math.round(filled/total*100):0;
+  var summary=pct+"% complete -- "+filled+" of "+total+" fields captured.";
+  if(gaps.length)summary+=" "+gaps.length+" critical gap"+(gaps.length>1?"s":"")+" identified.";
+  document.getElementById("exportSummary").textContent=summary;
+  var gl=document.getElementById("gapList");
+  if(gaps.length){gl.innerHTML=gaps.map(function(g){return "<div style='margin-bottom:5px;'>"+g+"</div>";}).join("");gl.style.display="block";}
+  else{gl.innerHTML="";gl.style.display="none";}
+  document.getElementById("exportOverlay").classList.add("show");
+}
+function closeExport(){document.getElementById("exportOverlay").classList.remove("show");}
+function collectData(){
+  var fields={},radioGroups={};
+  document.querySelectorAll("[data-field]").forEach(function(el){
+    var f=el.getAttribute("data-field");
+    if(el.type==="checkbox")fields[f]=el.checked;
+    else if(el.type==="radio"){if(el.checked)radioGroups[el.name]=el.value;}
+    else if(el.tagName==="SELECT")fields[f]={value:el.value,selectedIndex:el.selectedIndex};
+    else fields[f]=el.value;
+  });
+  return{meta:{doc:"UBS-L06 Floor Refinishing Field Data",version:"1.0",timestamp:new Date().toISOString(),gps:{lat:null,lon:null}},fields:fields,radioGroups:radioGroups};
+}
+function saveJSON(){
+  closeExport();var data=collectData();
+  var addr=document.querySelector("[data-field=property_address]");
+  var slug=addr&&addr.value.trim()?addr.value.trim().replace(/[^a-zA-Z0-9]/g,"-").substring(0,30):"L06";
+  var fn="UBS-L06-"+slug+"-"+new Date().toISOString().slice(0,10)+".ubsfield";
+  var str=JSON.stringify(data,null,2);
+  if(navigator.geolocation){navigator.geolocation.getCurrentPosition(function(pos){data.meta.gps={lat:pos.coords.latitude,lon:pos.coords.longitude};str=JSON.stringify(data,null,2);doSave(str,fn);},function(){doSave(str,fn);},{timeout:5000});}
+  else{doSave(str,fn);}
+}
+function doSave(str,fn){
+  if(navigator.share&&navigator.canShare){try{var file=new File([str],fn,{type:"application/json"});if(navigator.canShare({files:[file]})){navigator.share({files:[file],title:fn});showToast("Share menu opened","success");return;}}catch(e){}}
+  if(!(/Android|iPhone|iPad/i.test(navigator.userAgent))||window.innerWidth>=768){
+    try{var blob=new Blob([str],{type:"application/json"});var url=URL.createObjectURL(blob);var a=document.createElement("a");a.href=url;a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url);},1000);showToast("Saved: "+fn,"success");return;}catch(e){}
+  }
+  mobileSave(str,fn);
+}
+function mobileSave(str,fn){
+  var escaped=str.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  var content="<!DOCTYPE html><html><head><meta charset=UTF-8><meta name=viewport content=width=device-width,initial-scale=1><title>"+fn+"</title>"
+    +"<style>*{margin:0;padding:0;box-sizing:border-box;}body{font-family:-apple-system,sans-serif;padding:20px;background:#f5f7f9;}"
+    +".hdr{background:#3b82b6;color:#fff;padding:16px 20px;border-radius:8px 8px 0 0;font-weight:600;}"
+    +".acts{background:#fff;padding:16px;display:flex;gap:10px;flex-wrap:wrap;border-bottom:1px solid #e0e0e0;}"
+    +".btn{padding:12px 20px;border:none;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer;flex:1;min-width:130px;}"
+    +".bc{background:#3b82b6;color:#fff;}.be{background:#4d5d6b;color:#fff;}"
+    +".msg{padding:12px 16px;background:#e8f5e9;color:#2e7d32;font-size:14px;display:none;}"
+    +".inst{background:#fff;padding:12px 16px;font-size:13px;color:#666;border-bottom:1px solid #e0e0e0;}"
+    +".data{background:#fff;padding:16px;border-radius:0 0 8px 8px;overflow:auto;max-height:50vh;}"
+    +"pre{font-size:11px;white-space:pre-wrap;word-break:break-all;user-select:all;-webkit-user-select:all;}"
+    +"</style></head><body>"
+    +"<div class=hdr>"+fn+"</div>"
+    +"<div class=acts><button class='btn bc' id=cbtn>Copy</button><button class='btn be' id=ebtn>Email</button></div>"
+    +"<div class=msg id=cmsg>Copied! Save as .ubsfield</div>"
+    +"<div class=inst><b>Samsung:</b> Tap Copy, paste into Drive or email. Save with .ubsfield extension.</div>"
+    +"<div class=data><pre id=dta>"+escaped+"</pre></div>"
+    +"</body></html>";
+  var w=window.open("","_blank");
+  if(w){
+    w.document.open();w.document.write(content);w.document.close();
+    setTimeout(function(){
+      try{
+        w.document.getElementById("cbtn").onclick=function(){
+          w.navigator.clipboard.writeText(w.document.getElementById("dta").textContent).then(function(){var m=w.document.getElementById("cmsg");m.style.display="block";setTimeout(function(){m.style.display="none";},3000);}).catch(function(){var r=w.document.createRange();r.selectNode(w.document.getElementById("dta"));w.getSelection().removeAllRanges();w.getSelection().addRange(r);w.document.execCommand("copy");});
+        };
+        w.document.getElementById("ebtn").onclick=function(){w.location.href="mailto:?subject="+encodeURIComponent("UBS-L06 Floor Refinishing Field Data")+"&body="+encodeURIComponent(w.document.getElementById("dta").textContent);};
+      }catch(e){}
+    },300);
+    showToast("Save page opened","success");
+  }else{
+    navigator.clipboard.writeText(str).then(function(){showToast("Copied to clipboard","success");}).catch(function(){showToast("Allow popups and try again","error");});
+  }
+}
+function exportPDF(){closeExport();document.body.classList.add("helpers-visible");setTimeout(function(){try{window.print();}catch(e){showToast("Use browser Print to save as PDF","error");}},500);}
+function loadFromFile(ev){
+  var f=ev.target.files[0];if(!f)return;
+  var r=new FileReader();r.onload=function(e){
+    try{
+      var d=JSON.parse(e.target.result);
+      if(d.fields)Object.keys(d.fields).forEach(function(fid){var el=document.querySelector("[data-field="+JSON.stringify(fid)+"]");if(!el)return;var v=d.fields[fid];if(el.type==="checkbox")el.checked=!!v;else if(el.type==="radio")el.checked=(el.value===v);else if(el.tagName==="SELECT"){if(typeof v==="object"&&v.selectedIndex!==undefined)el.selectedIndex=v.selectedIndex;else el.value=v;}else el.value=v||"";});
+      if(d.radioGroups)Object.keys(d.radioGroups).forEach(function(name){var radio=document.querySelector("input[type=radio][name="+JSON.stringify(name)+"][value="+JSON.stringify(d.radioGroups[name])+"]");if(radio)radio.checked=true;});
+      document.querySelectorAll("textarea").forEach(function(ta){if(ta.value)autoGrow(ta);});
+      updateProgress();showToast("Loaded: "+f.name,"success");
+    }catch(err){showToast("Error: "+err.message,"error");}
+  };r.readAsText(f);ev.target.value="";
+}
+function clearAll(){
+  if(!confirm("Clear ALL data? This cannot be undone."))return;
+  document.querySelectorAll("input[data-field],textarea[data-field]").forEach(function(el){if(el.type==="checkbox"||el.type==="radio")el.checked=false;else el.value="";});
+  document.querySelectorAll("select[data-field]").forEach(function(el){el.selectedIndex=0;});
+  document.querySelectorAll("input[type=radio]").forEach(function(el){el.checked=false;});
+  document.querySelectorAll("[id$=_extras]").forEach(function(c){c.innerHTML="";});
+  updateProgress();showToast("All data cleared","success");
+}
+var addedCount=0;
+function addItem(cId,label){
+  addedCount++;var c=document.getElementById(cId);if(!c)return;
+  var div=document.createElement("div");div.className="added-item";
+  var hdr=document.createElement("div");hdr.style.cssText="display:flex;justify-content:space-between;align-items:start;gap:8px;margin-bottom:8px;";
+  var lbl=document.createElement("div");lbl.className="field-label";lbl.textContent=label+" (Added)";
+  var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.onclick=function(){div.remove();updateProgress();};
+  hdr.appendChild(lbl);hdr.appendChild(rm);
+  var ta=document.createElement("textarea");ta.setAttribute("data-field","added_item_"+addedCount);ta.placeholder="Enter details";ta.rows=2;ta.style.cssText="resize:vertical;min-height:40px;width:100%;";ta.addEventListener("input",function(){autoGrow(ta);});
+  div.appendChild(hdr);div.appendChild(ta);c.appendChild(div);updateProgress();
+}
+function addScopeRow(extrasId){
+  addedCount++;var id=addedCount;var c=document.getElementById(extrasId);if(!c)return;
+  var div=document.createElement("div");div.className="added-item";
+  var wrap=document.createElement("div");wrap.style.cssText="display:flex;gap:8px;align-items:start;";
+  var chk=document.createElement("input");chk.type="checkbox";chk.setAttribute("data-field","added_scope_"+id+"_chk");chk.style.cssText="width:auto;margin-top:10px;accent-color:var(--copper);flex-shrink:0;";
+  var mid=document.createElement("div");mid.style.flex="1";
+  var lbl=document.createElement("div");lbl.className="field-label";lbl.textContent="Custom Scope Item";
+  var ta1=document.createElement("textarea");ta1.setAttribute("data-field","added_scope_"+id+"_item");ta1.placeholder="Scope item description";ta1.rows=2;ta1.style.cssText="margin-bottom:6px;resize:vertical;min-height:40px;width:100%;";ta1.addEventListener("input",function(){autoGrow(ta1);});
+  var ta2=document.createElement("textarea");ta2.setAttribute("data-field","added_scope_"+id+"_note");ta2.placeholder="Notes / specifications";ta2.rows=3;ta2.style.cssText="resize:vertical;min-height:60px;width:100%;overflow:auto;";ta2.addEventListener("input",function(){autoGrow(ta2);});
+  var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.style.flexShrink="0";rm.onclick=function(){div.remove();updateProgress();};
+  mid.appendChild(lbl);mid.appendChild(ta1);mid.appendChild(ta2);wrap.appendChild(chk);wrap.appendChild(mid);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+function addRespRow(){
+  addedCount++;var name="added_resp_"+addedCount;var c=document.getElementById("s04_resp_extras");if(!c)return;
+  var div=document.createElement("div");div.className="added-item";
+  var wrap=document.createElement("div");wrap.style.cssText="display:flex;gap:8px;align-items:start;flex-wrap:wrap;";
+  var ta=document.createElement("textarea");ta.setAttribute("data-field",name+"_item");ta.placeholder="Responsibility item";ta.rows=1;ta.style.cssText="flex:1;min-width:200px;resize:vertical;min-height:34px;";ta.addEventListener("input",function(){autoGrow(ta);});
+  var rw=document.createElement("div");rw.style.cssText="display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-top:4px;";
+  ["contractor","owner","shared"].forEach(function(v){
+    var lbl=document.createElement("label");lbl.style.cssText="font-size:12px;white-space:nowrap;display:flex;align-items:center;gap:3px;";
+    var rb=document.createElement("input");rb.type="radio";rb.name=name;rb.value=v;rb.style.cssText="width:auto;accent-color:var(--copper);";
+    lbl.appendChild(rb);lbl.appendChild(document.createTextNode(v.charAt(0).toUpperCase()+v.slice(1)));rw.appendChild(lbl);
+  });
+  var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(ta);wrap.appendChild(rw);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+function addClarityItem(){
+  addedCount++;var id=addedCount;var c=document.getElementById("s05_clarity_extras");if(!c)return;
+  var div=document.createElement("div");div.className="clarity-card added-item";div.style.marginTop="10px";
+  var hdr=document.createElement("div");hdr.style.cssText="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 14px;background:var(--cream);border-bottom:1px solid var(--section-divider);";
+  var ta=document.createElement("textarea");ta.setAttribute("data-field","added_clar_"+id+"_title");ta.placeholder="Scope item to clarify";ta.rows=1;ta.style.cssText="flex:1;resize:vertical;min-height:30px;border:none;background:transparent;font-size:13px;";ta.addEventListener("input",function(){autoGrow(ta);});
+  var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.onclick=function(){div.remove();updateProgress();};
+  hdr.appendChild(ta);hdr.appendChild(rm);
+  var row=document.createElement("div");row.className="clarity-row";
+  ["Included","Excluded","Owner Furnished","Change Order"].forEach(function(lbl,i){
+    var cell=document.createElement("div");cell.className="clarity-cell";
+    var sp=document.createElement("span");sp.textContent=lbl;
+    var ck=document.createElement("input");ck.type="checkbox";ck.setAttribute("data-field","added_clar_"+id+"_"+i);ck.style.cssText="accent-color:var(--copper);width:18px;height:18px;";
+    cell.appendChild(sp);cell.appendChild(ck);row.appendChild(cell);
+  });
+  div.appendChild(hdr);div.appendChild(row);c.appendChild(div);updateProgress();
+}
+function addRoomRow(){
+  addedCount++;var id=addedCount;var tb=document.getElementById("room_tbody");if(!tb)return;var tr=document.createElement("tr");
+  var defs=[["room_"+id+"_name","Room name",true],["room_"+id+"_len","0",false],["room_"+id+"_wid","0",false],["room_"+id+"_sqft","0",false]];
+  defs.forEach(function(d){
+    var td=document.createElement("td");
+    if(d[2]){var ta=document.createElement("textarea");ta.setAttribute("data-field",d[0]);ta.placeholder=d[1];ta.rows=1;ta.oninput=function(){autoGrow(this);};td.appendChild(ta);}
+    else{var inp=document.createElement("input");inp.type="number";inp.setAttribute("data-field",d[0]);inp.placeholder=d[1];td.appendChild(inp);}
+    tr.appendChild(td);
+  });
+  var td5=document.createElement("td");var sel=document.createElement("select");sel.setAttribute("data-field","room_"+id+"_cond");
+  [["","--"],["Normal wear","Normal wear"],["UV fading","UV fading"],["Pet scratches","Pet scratches"],["Pet urine stains","Pet urine stains"],["Water damage","Water damage"],["Board replacement needed","Board replacement needed"]].forEach(function(o){var op=document.createElement("option");op.value=o[0];op.textContent=o[1];sel.appendChild(op);});
+  td5.appendChild(sel);tr.appendChild(td5);
+  var td6=document.createElement("td");var ta2=document.createElement("textarea");ta2.setAttribute("data-field","room_"+id+"_notes");ta2.placeholder="Conditions, notes";ta2.rows=3;ta2.oninput=function(){autoGrow(this);};td6.appendChild(ta2);tr.appendChild(td6);
+  var tdr=document.createElement("td");var rm=document.createElement("button");rm.className="remove-row-btn";rm.innerHTML="&times;";rm.onclick=function(){tr.remove();updateProgress();};tdr.appendChild(rm);tr.appendChild(tdr);
+  tb.appendChild(tr);updateProgress();
+}
+function addPhotoItem(){
+  addedCount++;var id=addedCount;var c=document.getElementById("s07_photo_extras");if(!c)return;
+  var div=document.createElement("div");div.className="added-item";
+  var wrap=document.createElement("div");wrap.style.cssText="display:flex;gap:8px;align-items:start;";
+  var chk=document.createElement("input");chk.type="checkbox";chk.setAttribute("data-field","added_photo_"+id+"_chk");chk.style.cssText="width:auto;accent-color:var(--copper);margin-top:8px;flex-shrink:0;";
+  var ta=document.createElement("textarea");ta.setAttribute("data-field","added_photo_"+id+"_desc");ta.placeholder="Photo description";ta.rows=1;ta.style.cssText="flex:1;resize:vertical;min-height:34px;";ta.addEventListener("input",function(){autoGrow(ta);});
+  var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.style.flexShrink="0";rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(chk);wrap.appendChild(ta);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+window.addEventListener("scroll",function(){
+  var sections=document.querySelectorAll(".section-block");var links=document.querySelectorAll(".section-nav a");var current="";
+  sections.forEach(function(s){if(window.scrollY>=s.offsetTop-120)current=s.id;});
+  links.forEach(function(l){l.classList.toggle("active",l.getAttribute("href")==="#"+current);});
+});
+</script>
+</body></html>

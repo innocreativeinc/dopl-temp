@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Utah Bid Scopes — Siding Repair (J05) Field Data Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--copper:#3b82b6;--copper-glow:rgba(59,130,182,0.08);--charcoal:#4d5d6b;--cream:#f5f7f9;--warm-white:#ffffff;--sand:#e8ecf0;--sand-light:#f0f3f6;--stone:#b8c4ce;--text-primary:#2c3338;--text-secondary:#5f6b73;--text-helper:#8b959e;--field-bg:#ffffff;--field-border:#d1d7dd;--section-divider:#e8ecf0;--alert-bg:#f0f6fc;}
+@media print{.no-print{display:none!important;}.helper-text{display:block!important;font-size:8pt;color:#666;}.document-header,.field-group-header,.ai-note,.warn-note,.photo-item,.document-footer{-webkit-print-color-adjust:exact;print-color-adjust:exact;}.add-item-btn,.remove-item-btn{display:none!important;}.toast,.export-overlay{display:none!important;}input::placeholder,textarea::placeholder{color:transparent!important;}}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'IBM Plex Sans',sans-serif;font-size:14px;line-height:1.55;color:var(--text-primary);background:var(--sand-light);}
+.document-container{max-width:900px;margin:0 auto;background:var(--warm-white);box-shadow:0 2px 40px rgba(0,0,0,0.08);}
+.document-header{background:var(--warm-white);padding:40px 48px 36px;border-bottom:3px solid var(--copper);position:relative;overflow:hidden;}
+.document-header::before{content:'';position:absolute;top:0;right:0;width:260px;height:100%;background:linear-gradient(135deg,transparent 40%,rgba(59,130,182,0.04));pointer-events:none;}
+.brand-line{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--copper);margin-bottom:14px;}
+.document-title{font-family:'DM Serif Display',serif;font-size:32px;color:var(--copper);margin-bottom:8px;}
+.document-subtitle{font-size:14px;font-weight:300;color:var(--text-secondary);max-width:560px;}
+.doc-id-strip{display:flex;gap:24px;margin-top:20px;padding-top:16px;border-top:1px solid var(--section-divider);flex-wrap:wrap;}
+.doc-id-item{font-family:'IBM Plex Mono',monospace;font-size:11px;flex-shrink:0;}
+.doc-id-item:last-child{flex:1;}
+.doc-id-item label{color:var(--text-secondary);display:block;margin-bottom:2px;}
+.doc-id-item input{color:var(--text-primary);background:transparent;border:none;border-bottom:1px solid var(--field-border);font-family:inherit;font-size:inherit;padding:2px 0;width:140px;outline:none;}
+.doc-id-item:last-child input{width:100%;}
+.doc-id-item input:focus{border-bottom-color:var(--copper);}
+.toolbar{position:sticky;top:0;z-index:100;background:var(--warm-white);border-bottom:1px solid var(--section-divider);padding:8px 24px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.tb{font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;padding:6px 14px;border:1px solid var(--field-border);border-radius:4px;background:var(--warm-white);color:var(--text-secondary);cursor:pointer;transition:all 0.15s;white-space:nowrap;}
+.tb:hover{border-color:var(--copper);color:var(--copper);}
+.tb.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.tb-save{background:var(--copper);color:#fff;border-color:var(--copper);}
+.tb-save:hover{background:#2d6da0;}
+.progress-bar{display:flex;gap:3px;align-items:center;margin-left:auto;}
+.progress-pip{width:8px;height:8px;border-radius:50%;background:var(--sand);transition:background 0.3s;}
+.progress-pip.filled{background:var(--copper);}
+.progress-text{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--stone);margin-left:6px;}
+.section-nav{position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:4px;}
+.section-nav a{display:block;width:28px;height:28px;border-radius:50%;background:var(--warm-white);border:1px solid var(--section-divider);color:var(--text-secondary);font-size:10px;font-weight:600;text-align:center;line-height:28px;text-decoration:none;transition:all 0.15s;}
+.section-nav a:hover,.section-nav a.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.content-area{padding:0 48px 48px;}
+.section-block{padding-top:32px;}
+.section-header{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--copper);margin-bottom:20px;}
+.section-number{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--copper);background:var(--copper-glow);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.section-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--charcoal);}
+.field-group{margin-bottom:24px;border:1px solid var(--section-divider);border-radius:6px;overflow:hidden;}
+.field-group-header{background:var(--copper);color:#fff;padding:10px 16px;font-weight:600;font-size:13px;}
+.field-group-body{padding:16px;}
+.field-row{display:flex;gap:16px;margin-bottom:12px;}
+.field-unit{flex:1;min-width:140px;}
+.field-label{font-size:12px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:4px;}
+.helper-text{display:none;font-size:11px;color:var(--text-helper);margin-top:2px;font-style:italic;line-height:1.45;}
+.helpers-visible .helper-text{display:block;}
+input,select,textarea{width:100%;padding:8px 10px;font-family:'IBM Plex Sans',sans-serif;font-size:13px;border:1px solid var(--field-border);border-radius:4px;background:var(--field-bg);color:var(--text-primary);transition:border-color 0.15s;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--copper);box-shadow:0 0 0 3px rgba(59,130,182,0.1);}
+textarea{resize:vertical;min-height:60px;overflow:auto;}
+.option-grid{display:flex;flex-wrap:wrap;gap:8px;}
+.option-grid label{display:flex;align-items:center;gap:6px;font-size:13px;padding:7px 14px;border:1px solid var(--field-border);border-radius:4px;cursor:pointer;background:var(--field-bg);}
+.option-grid label:hover{border-color:var(--copper);background:var(--copper-glow);}
+.option-grid input[type=checkbox]{accent-color:var(--copper);width:auto;}
+.photo-checklist{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.photo-item{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;background:var(--cream);border-radius:5px;border:1px solid var(--section-divider);}
+.photo-item input[type=checkbox]{accent-color:var(--copper);margin-top:3px;width:auto;}
+.ai-note{background:var(--alert-bg);border-left:3px solid var(--copper);padding:10px 14px;margin:12px 0;border-radius:0 5px 5px 0;font-size:12px;color:var(--text-secondary);}
+.ai-note strong{color:var(--copper);font-size:11px;text-transform:uppercase;letter-spacing:0.5px;}
+.warn-note{background:#fff8e1;border-left:3px solid #f59e0b;padding:10px 14px;margin:12px 0;border-radius:0 5px 5px 0;font-size:12px;color:#78350f;}
+.warn-note strong{color:#b45309;font-size:11px;text-transform:uppercase;letter-spacing:0.5px;}
+.scope-table{width:100%;border-collapse:collapse;font-size:13px;}
+.scope-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.scope-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.scope-table tr:hover{background:var(--copper-glow);}
+.scope-table input[type=checkbox]{accent-color:var(--copper);width:auto;}
+.scope-table td:first-child{width:36px;min-width:36px;}
+.scope-table td:nth-child(2){min-width:240px;}
+.scope-table td:nth-child(3){min-width:220px;}
+.scope-table td textarea,.bid-table td textarea,.compliance-table td textarea{min-height:100px;overflow:auto;resize:vertical;white-space:pre-wrap;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-width:0;}
+.scope-table td textarea::placeholder,.bid-table td textarea::placeholder,.compliance-table td textarea::placeholder{white-space:normal;overflow:visible;word-wrap:break-word;}
+.resp-table{width:100%;border-collapse:collapse;font-size:13px;}
+.resp-table th{text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;color:#fff;padding:8px 10px;background:var(--copper);}
+.resp-table th:first-child{text-align:left;}
+.resp-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:middle;}
+.resp-table td:first-child{min-width:260px;}
+.resp-table td:not(:first-child){text-align:center;}
+.resp-table input[type=radio]{accent-color:var(--copper);width:auto;}
+.clarity-table{width:100%;border-collapse:collapse;font-size:12px;}
+.clarity-table th{text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;color:#fff;padding:8px 10px;background:var(--copper);}
+.clarity-table th:first-child{text-align:left;}
+.clarity-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:middle;}
+.clarity-table td:first-child{min-width:230px;}
+.clarity-table td:not(:first-child){text-align:center;}
+.clarity-table input[type=checkbox]{accent-color:var(--copper);width:auto;}
+.bid-table{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed;}
+.bid-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;color:#fff;padding:8px 10px;background:var(--copper);}
+.bid-table td{padding:6px 8px;border-bottom:1px solid var(--section-divider);vertical-align:top;word-wrap:break-word;overflow-wrap:break-word;}
+.bid-table td:first-child{width:26%;font-weight:500;color:var(--charcoal);}
+.bid-table td:not(:first-child){width:24.6%;}
+.compliance-table{width:100%;border-collapse:collapse;font-size:12px;}
+.compliance-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;color:#fff;padding:8px 10px;background:var(--copper);}
+.compliance-table td{padding:10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.compliance-table td:first-child{font-weight:600;color:var(--charcoal);width:22%;min-width:150px;}
+.add-item-btn{display:flex;align-items:center;gap:6px;margin-top:12px;padding:8px 16px;font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;color:var(--copper);background:transparent;border:1px dashed var(--copper);border-radius:5px;cursor:pointer;transition:all 0.15s;width:100%;justify-content:center;}
+.add-item-btn:hover{background:var(--copper-glow);border-style:solid;}
+.add-item-btn svg{width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2;}
+.remove-item-btn{background:none;border:none;color:#c0392b;cursor:pointer;font-size:16px;padding:2px 6px;opacity:0.4;transition:opacity 0.15s;line-height:1;}
+.remove-item-btn:hover{opacity:1;}
+.added-item{border:1px solid var(--section-divider);border-radius:5px;padding:14px 16px;margin-top:10px;background:var(--cream);animation:fadeIn 0.2s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+.sig-line{border-bottom:1px solid var(--charcoal);min-height:36px;margin:8px 0 4px;width:100%;}
+.sig-label{font-size:10px;color:var(--text-helper);text-transform:uppercase;letter-spacing:0.5px;}
+.export-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;justify-content:center;align-items:center;}
+.export-overlay.show{display:flex;}
+.export-panel{background:#fff;border-radius:10px;padding:32px;max-width:480px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.3);max-height:90vh;overflow-y:auto;}
+.export-title{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:8px;}
+.export-subtitle{font-size:13px;color:var(--text-secondary);margin-bottom:20px;}
+.gap-list{max-height:180px;overflow-y:auto;font-size:12px;color:#c0392b;margin:8px 0 16px;padding:8px;background:#fef6f6;border-radius:5px;}
+.export-option{display:flex;gap:14px;padding:14px;border:1px solid var(--section-divider);border-radius:8px;cursor:pointer;margin-bottom:10px;}
+.export-option:hover{border-color:var(--copper);background:var(--copper-glow);}
+.export-icon{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0;}
+.export-icon.json{background:#e8f5e9;color:#2e7d32;}
+.export-icon.pdf{background:#fce4ec;color:#c62828;}
+.export-text h3{font-size:14px;margin-bottom:2px;}
+.export-text p{font-size:12px;color:var(--text-secondary);}
+.export-cancel{width:100%;padding:10px;border:1px solid var(--section-divider);border-radius:6px;background:transparent;color:var(--text-secondary);cursor:pointer;font-size:13px;margin-top:6px;}
+.toast{position:fixed;bottom:24px;right:24px;padding:12px 20px;border-radius:6px;color:#fff;font-size:13px;font-weight:500;z-index:300;display:none;}
+.toast.success{background:#2e7d32;display:block;}
+.toast.error{background:#c62828;display:block;}
+.document-footer{padding:24px 48px;background:var(--cream);color:var(--text-secondary);font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:2px solid var(--copper);}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+@media(max-width:768px){.field-unit{min-width:100%;}.document-header{padding:28px 24px 24px;}.document-title{font-size:24px;}.content-area{padding:0 16px 32px;}.field-row{flex-direction:column;}.photo-checklist{grid-template-columns:1fr;}.section-nav{display:none;}.document-footer{flex-direction:column;padding:20px 24px;}.bid-table{font-size:11px;}.bid-table td:first-child{width:30%;}.bid-table td:not(:first-child){width:23.3%;}}
+</style></head>
+<body><div class="document-container" id="docContainer">
+<header class="document-header">
+  <div class="brand-line">UtahBidScopes&#x2122; by UtahHomeAndGarden.com</div>
+  <h1 class="document-title">Siding Repair &#x2014; Field Data Collection</h1>
+  <p class="document-subtitle">Category J05&nbsp;&nbsp;|&nbsp;&nbsp;Utah License: S230&nbsp;&nbsp;|&nbsp;&nbsp;Storm damage, rot, impact, and age-related siding repair, color matching, and underlying cause correction</p>
+  <div class="doc-id-strip">
+    <div class="doc-id-item"><label>DOC ID</label><input type="text" data-field="doc_id" placeholder="UBS-J05-XXXX"></div>
+    <div class="doc-id-item"><label>DATE</label><input type="date" data-field="doc_date"></div>
+    <div class="doc-id-item"><label>COLLECTOR</label><input type="text" data-field="collector_name" placeholder="Full name of data collector"></div>
+  </div>
+</header>
+<div class="toolbar no-print">
+  <button class="tb" onclick="toggleHelpers()" id="helperBtn">Show Helpers</button>
+  <button class="tb" onclick="document.getElementById('loadInput').click()">Load File</button>
+  <input type="file" id="loadInput" accept=".ubsfield" style="display:none" onchange="loadFromFile(event)">
+  <button class="tb tb-save" onclick="openExport()">&#x1F4BE; Save &amp; Export</button>
+  <button class="tb" onclick="clearAll()">Clear All</button>
+  <div class="progress-bar" id="progressBar"></div>
+  <span class="progress-text" id="progressText">0%</span>
+</div>
+<nav class="section-nav no-print">
+  <a href="#s01" title="Homeowner &amp; Contact">1</a>
+  <a href="#s02" title="Property &amp; Damage Details">2</a>
+  <a href="#s03" title="A: Inspection &amp; Diagnosis">3</a>
+  <a href="#s04" title="B: Repair &amp; Cause Correction">4</a>
+  <a href="#s05" title="C: Insurance / Storm">5</a>
+  <a href="#s06" title="D: Completion">6</a>
+  <a href="#s07" title="Responsibility Matrix">7</a>
+  <a href="#s08" title="Scope Clarity">8</a>
+  <a href="#s09" title="Utah Compliance">9</a>
+  <a href="#s10" title="Bid Comparison">10</a>
+  <a href="#s11" title="Utah Conditions">11</a>
+  <a href="#s12" title="Photos">12</a>
+  <a href="#s13" title="Signatures">13</a>
+</nav>
+<div class="content-area">
+<!-- S1 -->
+<div class="section-block" id="s01" data-section="s01">
+<div class="section-header"><div class="section-number">1</div><h2 class="section-title">Homeowner &amp; Contact</h2></div>
+<div class="field-group"><div class="field-group-header">Homeowner / Client</div><div class="field-group-body">
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Homeowner / Client Name(s)</div>
+    <div class="helper-text">All decision-makers who will approve repair scope, color match expectations, and underlying cause corrections. Color match sign-off before final payment is strongly recommended to prevent disputes.</div>
+    <textarea data-field="ho_name" rows="1" oninput="autoGrow({target:this})" style="min-height:36px;resize:vertical;overflow:auto;" placeholder="e.g. Jason &amp; Amy Holbrook"></textarea></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Phone</div><textarea data-field="ho_phone" rows="1" oninput="autoGrow({target:this})" style="min-height:36px;resize:vertical;overflow:auto;" placeholder="e.g. (801) 555-0274"></textarea></div>
+  <div class="field-unit"><div class="field-label">Email</div><textarea data-field="ho_email" rows="1" oninput="autoGrow({target:this})" style="min-height:36px;resize:vertical;overflow:auto;" placeholder="e.g. jholbrook@email.com"></textarea></div>
+</div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Preferred Contact Method</div>
+  <select data-field="ho_contact"><option value="">-- Select --</option><option>Phone</option><option>Text</option><option>Email</option><option>No Preference</option></select></div></div>
+<div id="s01_extras"></div>
+<button class="add-item-btn no-print" onclick="addItem('s01_extras','Contact')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Contact</button>
+</div></div>
+<div class="field-group"><div class="field-group-header">Contractor / Collector Credentials</div><div class="field-group-body">
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Company Name</div><textarea data-field="coll_company" rows="1" oninput="autoGrow({target:this})" style="min-height:36px;resize:vertical;overflow:auto;" placeholder="e.g. Mountain Siding &amp; Repair LLC, Wasatch Exterior Specialists"></textarea></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">DOPL License # (S230)</div>
+    <div class="helper-text">S230 (Siding and Decking) required for siding repair in Utah -- same as full installation. Verify at dopl.utah.gov. Insurance restoration contractors must also carry appropriate liability insurance.</div>
+    <textarea data-field="coll_dopl" rows="1" oninput="autoGrow({target:this})" style="min-height:36px;resize:vertical;overflow:auto;" placeholder="e.g. S230-3817"></textarea></div>
+  <div class="field-unit"><div class="field-label">Role / Title</div><textarea data-field="coll_role" rows="1" oninput="autoGrow({target:this})" style="min-height:36px;resize:vertical;overflow:auto;" placeholder="e.g. Lead Installer, Damage Estimator, Insurance Restoration Specialist"></textarea></div>
+</div>
+</div></div>
+</div>
+
+<!-- S2 -->
+<div class="section-block" id="s02" data-section="s02">
+<div class="section-header"><div class="section-number">2</div><h2 class="section-title">Property &amp; Damage Details</h2></div>
+<div class="field-group"><div class="field-group-header">Property &amp; Siding Information</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit"><div class="field-label">Property Address</div>
+  <textarea data-field="property_address" rows="1" oninput="autoGrow({target:this})" style="min-height:36px;resize:vertical;overflow:auto;" placeholder="e.g. 3382 W Copper Bluff Way, West Jordan, UT 84084"></textarea></div></div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">City / Zip</div><textarea data-field="city_zip" rows="1" oninput="autoGrow({target:this})" style="min-height:36px;resize:vertical;overflow:auto;" placeholder="e.g. West Jordan, UT 84084"></textarea></div>
+  <div class="field-unit"><div class="field-label">County</div>
+    <select data-field="county"><option value="">-- Select --</option><option>Salt Lake</option><option>Utah</option><option>Davis</option><option>Weber</option><option>Cache</option><option>Washington</option><option>Iron</option><option>Summit</option><option>Wasatch</option><option>Tooele</option><option>Box Elder</option><option>Other</option></select></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Siding Material</div>
+    <div class="helper-text">Drives matching difficulty, repair method, and color match expectations. Fiber cement (HardiePlank, James Hardie) and LP SmartSide have factory finishes that fade differently from field-painted wood. Vinyl color matching is nearly impossible after UV fading. Stucco is typically repainted rather than matched.</div>
+    <select data-field="siding_material"><option value="">-- Select --</option><option>Vinyl</option><option>Fiber Cement (HardiePlank / James Hardie)</option><option>LP SmartSide</option><option>Wood (cedar, pine, fir)</option><option>Stucco</option><option>Metal / Steel</option><option>Composite / Other</option><option>Mixed Materials</option></select></div>
+  <div class="field-unit"><div class="field-label">Siding Age (years)</div>
+    <div class="helper-text">Siding over 5 years old in Utah has UV fading that makes color matching difficult. Over 10 years, matching is typically impossible without repainting the full face. Discuss realistic expectations before starting.</div>
+    <input type="number" data-field="siding_age" placeholder="e.g. 8"></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Damage Type</div>
+    <div class="option-grid">
+      <label><input type="checkbox" data-field="dmg_storm"> Storm / Hail</label>
+      <label><input type="checkbox" data-field="dmg_rot"> Rot / Moisture</label>
+      <label><input type="checkbox" data-field="dmg_impact"> Impact</label>
+      <label><input type="checkbox" data-field="dmg_age"> Age / Weathering</label>
+      <label><input type="checkbox" data-field="dmg_install"> Installation Defect</label>
+      <label><input type="checkbox" data-field="dmg_unknown"> Unknown / Multiple</label>
+    </div></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Damage Location(s)</div>
+    <div class="helper-text">Be specific -- north face, south face, around a specific window, base of wall, etc. Multiple locations increase likelihood of hidden underlying cause vs. isolated incident.</div>
+    <textarea data-field="damage_location" rows="2" oninput="autoGrow({target:this})" style="min-height:110px;overflow:auto;" placeholder="e.g. South face mid-section, 3 boards above first window; NW corner base 4 boards; isolated impact dent west face near garage"></textarea></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Approximate Repair Area</div><textarea data-field="repair_area" rows="1" oninput="autoGrow({target:this})" style="min-height:36px;resize:vertical;overflow:auto;" placeholder="e.g. 40 sq ft / 8 boards / 3 areas"></textarea></div>
+  <div class="field-unit"><div class="field-label">Number of Distinct Damaged Areas</div><input type="number" data-field="num_areas" placeholder="e.g. 3"></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Insurance Claim Filed?</div>
+    <select data-field="insurance_claim"><option value="">-- Select --</option><option>Yes -- claim open, adjuster not yet visited</option><option>Yes -- adjuster visited, scope issued</option><option>Yes -- approved, ready for repair</option><option>No -- owner paying out of pocket</option><option>Considering -- not yet filed</option></select></div>
+  <div class="field-unit"><div class="field-label">When Did Damage Occur?</div><textarea data-field="damage_date" rows="1" oninput="autoGrow({target:this})" style="min-height:36px;resize:vertical;overflow:auto;" placeholder="e.g. June 14 hailstorm, or gradual rot discovered Nov 2025"></textarea></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Original Installer Known?</div><textarea data-field="orig_installer" rows="1" oninput="autoGrow({target:this})" style="min-height:36px;resize:vertical;overflow:auto;" placeholder="e.g. Unknown, or Apex Siding SLC -- installed 2017"></textarea></div>
+  <div class="field-unit"><div class="field-label">Budget Range</div>
+    <select data-field="budget_range"><option value="">-- Select --</option><option>Under $1,000</option><option>$1,000 -- $3,000</option><option>$3,000 -- $8,000</option><option>$8,000 -- $20,000</option><option>$20,000+ / Full Replacement Possible</option><option>Insurance Pays / Open</option></select></div>
+</div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Additional Damage Notes</div>
+  <textarea data-field="damage_notes" rows="3" oninput="autoGrow({target:this})" style="min-height:164px;overflow:auto;" placeholder="e.g. June 14 hailstorm. Insurance claim filed, adjuster scheduled 6/28. South and west faces most affected. Existing color is 8-year-old HardiePlank -- color match will be difficult. Owner understands full face repaint may be needed."></textarea></div></div>
+</div></div>
+<div class="ai-note"><strong>&#x1F916; AI Note:</strong> Siding material drives color match difficulty language. Age over 5 years triggers UV fade mismatch advisory. Insurance claim status triggers documentation and adjuster coordination scope items. Rot damage triggers hidden damage contingency language. Multiple damage locations trigger underlying cause investigation requirement.</div>
+</div>
+
+<!-- S3: INSPECTION -->
+<div class="section-block" id="s03" data-section="s03">
+<div class="section-header"><div class="section-number">3</div><h2 class="section-title">A &#x2014; Inspection &amp; Diagnosis</h2></div>
+<div class="field-group"><div class="field-group-header">Scope: Visual, Moisture, Cause Identification &amp; Color Match Assessment</div><div class="field-group-body">
+<div class="warn-note"><strong>&#x26A0; Visible Damage is Always Less Than Actual Damage:</strong> When one siding board shows rot, the sheathing behind it and adjacent boards are almost always also affected. When hail damages one face, all four faces should be inspected. A thorough inspection and written diagnosis report before any repair begins is the only protection against scope creep disputes and change-order conflicts.</div>
+<div class="table-scroll"><table class="scope-table">
+<thead><tr><th style="width:36px;">&#10003;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sA_visual"></td><td>Visual inspection of all damaged areas -- all four faces of the structure, not just the reported area; document every damaged board, crack, buckle, or void; identify damage type and likely cause before touching any siding</td><td><textarea data-field="sA_visual_n" style="min-height:120px;overflow:auto;" placeholder="e.g. All four faces inspected -- primary damage south face (12 boards), secondary hail dimpling west face (8 boards); north and east faces undamaged; damage consistent with June 14 storm"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_probe"></td><td>Probe for hidden rot and moisture damage behind visible damage -- ice pick or probe tool at all soft-looking areas; check sheathing exposure at damaged board edges; soft or spongy sheathing confirms moisture infiltration; document all probe results</td><td><textarea data-field="sA_probe_n" style="min-height:120px;overflow:auto;" placeholder="e.g. Probed all rot-suspect boards -- 3 boards with soft sheathing behind found at south face base; sheathing soft in 8 sq ft area, hard outside that zone; scope expanded for sheathing replacement"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_moisture"></td><td>Moisture meter testing of sheathing -- readings at all damaged locations and representative undamaged areas for baseline; elevated readings (above 19%) confirm active moisture problem; document readings by location</td><td><textarea data-field="sA_moisture_n" style="min-height:120px;overflow:auto;" placeholder="e.g. Moisture meter readings: damaged south base 28-34% (wet), adjacent undamaged 11-13% (normal); moisture source identified as sprinkler overspray at 18-inch clearance zone"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_cause"></td><td>Identify underlying cause -- missing or failed flashing, missing WRB, grade contact, sprinkler overspray, gutter overflow, deferred caulk maintenance, improper installation detail; repairing without correcting cause guarantees recurrence</td><td><textarea data-field="sA_cause_n" style="min-height:120px;overflow:auto;" placeholder="e.g. Root cause confirmed: missing kick-out flashing at roof-wall intersection allowing water behind siding; secondary cause sprinkler overspray -- both must be corrected before new siding installed"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_colormatch"></td><td>Color matching assessment -- identify siding manufacturer, product line, and color; determine age and UV exposure; assess whether matching material is still available; be honest about mismatch risk before work begins; document in writing</td><td><textarea data-field="sA_colormatch_n" style="min-height:120px;overflow:auto;" placeholder="e.g. HardiePlank Lap Siding, Cobblestone color -- approximately 8 years UV fading on south face; matching material available from supplier but color match estimated poor to fair; full face repaint recommended and discussed with owner"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_matavail"></td><td>Matching material availability confirmed -- verify exact material, profile, and color is in stock or can be ordered before committing to repair timeline; some discontinued profiles require sourcing from salvage or alternative substitution</td><td><textarea data-field="sA_matavail_n" style="min-height:120px;overflow:auto;" placeholder="e.g. HardiePlank 6-inch lap confirmed in stock at supplier -- Cobblestone ColorPlus available; lead time 3-4 business days; profile matches existing; confirmed before scheduling crew"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_repvreplace"></td><td>Repair vs. partial replacement vs. full replacement recommendation -- if more than 30-40% of total siding area is damaged, full replacement is often more cost-effective and produces consistent appearance; document recommendation in writing with cost comparison</td><td><textarea data-field="sA_repvreplace_n" style="min-height:120px;overflow:auto;" placeholder="e.g. Damage extent 15% of total south face -- repair is appropriate; if sheathing damage exceeds contingency, full south face replacement at $X discussed; owner approved repair-first approach with contingency allowance"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_diagreport"></td><td>Written diagnosis report with photos -- deliver to owner before repair begins; include damage locations, moisture readings, underlying cause identification, color match assessment, and repair vs. replacement recommendation; creates shared understanding and documents scope justification</td><td><textarea data-field="sA_diagreport_n" style="min-height:120px;overflow:auto;" placeholder="e.g. Written diagnosis report delivered to owner 6/25 -- includes 14 photos, moisture readings, cause identification (kick-out flashing), color match advisory, and scope recommendation; owner signed acknowledgment"></textarea></td></tr>
+</tbody></table></div>
+<div id="s03_extras"></div>
+<button class="add-item-btn no-print" onclick="addScopeRow('s03_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Inspection Item</button>
+</div></div>
+</div>
+
+<!-- S4: REPAIR -->
+<div class="section-block" id="s04" data-section="s04">
+<div class="section-header"><div class="section-number">4</div><h2 class="section-title">B &#x2014; Repair &amp; Underlying Cause Correction</h2></div>
+<div class="field-group"><div class="field-group-header">Scope: Demo, Sheathing, WRB, Flashing, New Siding &amp; Color Match</div><div class="field-group-body">
+<div class="warn-note"><strong>&#x26A0; Cause Correction is Non-Negotiable:</strong> Repairing siding without fixing the underlying cause is guaranteed to fail again. A reputable contractor insists on correcting the cause as part of the repair scope. If the owner declines cause correction, document the refusal in writing and note that warranty coverage does not apply to areas with uncorrected underlying causes.</div>
+<div class="table-scroll"><table class="scope-table">
+<thead><tr><th style="width:36px;">&#10003;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sB_demo"></td><td>Remove damaged siding carefully -- preserve adjacent undamaged pieces; use zip tool or siding removal tool to unlock laps; avoid prying that damages adjacent boards; number boards before removal if sequence matters for reinstallation</td><td><textarea data-field="sB_demo_n" style="min-height:120px;overflow:auto;" placeholder="e.g. Damaged boards removed with zip tool -- 12 boards south face, 8 west face; all adjacent boards intact; no collateral damage; old nails pulled clean from framing"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sB_sheathing"></td><td>Inspect and replace damaged sheathing -- replace all wet, soft, or rotted OSB or plywood; restore nailing schedule per manufacturer; allow sheathing to fully dry before closing with WRB if MC above 19%</td><td><textarea data-field="sB_sheathing_n" style="min-height:120px;overflow:auto;" placeholder="e.g. 2 sheets OSB replaced south face base -- existing sheathing MC 28%, allowed 48-hr dry time in sun before WRB and siding; nailing schedule per James Hardie installation guide"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sB_causecorrect"></td><td>Correct underlying cause -- install missing kick-out flashing, repair step flashing, patch WRB tears, re-caulk failed joints, redirect sprinkler heads, increase grade clearance; photograph corrective work before covering with siding</td><td><textarea data-field="sB_causecorrect_n" style="min-height:120px;overflow:auto;" placeholder="e.g. Kick-out flashing installed at roof-wall intersection -- photographed before WRB patched; sprinkler head redirected by owner; grade clearance restored to 6 in. minimum by owner per recommendation"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sB_wrb"></td><td>WRB repair or patch at repair area -- Tyvek tape over tears, full membrane replacement if damage is extensive; lap new WRB over existing per standard horizontal overlap; integrate with flashing before siding install</td><td><textarea data-field="sB_wrb_n" style="min-height:120px;overflow:auto;" placeholder="e.g. Tyvek HomeWrap patched at repair zone -- new section lapped 6 in. over existing, all seams taped with Tyvek tape; integrated with new kick-out flashing before siding"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sB_newsiding"></td><td>Install new siding to match existing -- material, profile, exposure, and nailing per manufacturer; match reveal (lap exposure) exactly to existing; stagger joints; fasten per manufacturer wind and load spec</td><td><textarea data-field="sB_newsiding_n" style="min-height:120px;overflow:auto;" placeholder="e.g. HardiePlank 6-inch lap installed -- 6-1/4 in. exposure matching existing, 10d SS ring-shank nails per James Hardie installation guide; joints staggered minimum 24 in. from existing joints"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sB_newtrim"></td><td>Install new trim to match -- corner boards, window and door casing, frieze, water table; match profile and size exactly; back-prime all wood trim before install; caulk all trim-to-siding and trim-to-window joints</td><td><textarea data-field="sB_newtrim_n" style="min-height:120px;overflow:auto;" placeholder="e.g. 1x4 cedar casing replaced at 2 windows -- back-primed, caulked at all joints with OSI Quad; profile matches existing within 1/16 in."></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sB_caulk"></td><td>Caulk all repair joints and penetrations -- repair-to-existing siding transitions, all trim joints, all penetrations; 50-year paintable exterior caulk; ensure no water path from new-to-old joint; tooled smooth before painting</td><td><textarea data-field="sB_caulk_n" style="min-height:120px;overflow:auto;" placeholder="e.g. OSI Quad at all new-to-existing transitions and trim joints -- all tooled smooth; no gaps at repair perimeter; 24-hr cure before painting per manufacturer spec"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sB_primepaint"></td><td>Prime and paint to match -- prime bare and repaired surfaces; apply body color to match existing as closely as possible; see color matching note in compliance section; if full face repaint required, document separately and confirm with owner before proceeding</td><td><textarea data-field="sB_primepaint_n" style="min-height:120px;overflow:auto;" placeholder="e.g. New boards primed with Zinsser BIN -- matched paint applied; visible mismatch discussed with owner before application; owner approved best-effort match in writing; full south face repaint quoted as option at $X"></textarea></td></tr>
+</tbody></table></div>
+<div id="s04_extras"></div>
+<button class="add-item-btn no-print" onclick="addScopeRow('s04_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Repair Item</button>
+</div></div>
+</div>
+<!-- S5: INSURANCE -->
+<div class="section-block" id="s05" data-section="s05">
+<div class="section-header"><div class="section-number">5</div><h2 class="section-title">C &#x2014; Insurance &amp; Storm Damage (If Applicable)</h2></div>
+<div class="field-group"><div class="field-group-header">Scope: Hail, Wind, Adjuster Documentation &amp; Supplementals</div><div class="field-group-body">
+<div class="helper-text" style="display:block;margin-bottom:10px;">Complete this section only if an insurance claim has been filed or is being considered. Utah experiences regular hail events -- comprehensive documentation before the adjuster visit is essential.</div>
+<div class="table-scroll"><table class="scope-table">
+<thead><tr><th style="width:36px;">&#10003;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sC_fullinspect"></td><td>Full perimeter siding inspection before adjuster visit -- all four elevations documented; every damaged piece numbered and photographed; damage mapped by location and type; contractor present during adjuster inspection if possible</td><td><textarea data-field="sC_fullinspect_n" style="min-height:120px;overflow:auto;" placeholder="e.g. Full perimeter inspection completed 6/22 -- 47 damaged boards documented across south and west faces; damage map and photo set prepared for adjuster visit 6/28; contractor will be on-site for adjuster walk"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sC_haildoc"></td><td>Hail damage documentation per square -- document damage density by roof square equivalent; photograph representative hail hits with scale reference; note hail size reported by weather service; photo every damaged board individually</td><td><textarea data-field="sC_hailsz_n" style="min-height:120px;overflow:auto;" placeholder="e.g. Hail damage documented by elevation -- south face: 22 boards with hits, avg 3 hits per board; west face: 8 boards; NWS reported 1-inch hail June 14; all boards photographed with scale ruler; roof also damaged (separate claim scope)"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sC_adjcoord"></td><td>Coordinate with insurance adjuster -- provide full damage documentation set before or at adjuster visit; walk adjuster through all damage; ensure adjuster scope captures all damaged pieces; get adjuster scope in writing before starting work</td><td><textarea data-field="sC_adjcoord_n" style="min-height:120px;overflow:auto;" placeholder="e.g. Adjuster visit 6/28 -- provided 62-photo documentation set and damage map; walked all four faces; adjuster approved 31 boards south face and 8 boards west face; scope issued 7/2"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sC_supplement"></td><td>Supplemental claim filing if additional damage found after demo -- hidden sheathing damage, WRB damage, and underlying cause correction often not captured in initial scope; document and file supplement with photos before proceeding</td><td><textarea data-field="sC_supplement_n" style="min-height:120px;overflow:auto;" placeholder="e.g. Supplement filed 7/10 -- sheathing damage not visible until siding removed; 2 sheets OSB damaged, WRB torn in 3 areas, kick-out flashing missing (cause of damage); supplement approved 7/14 for additional $840"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sC_gutters"></td><td>Gutter and downspout damage documentation -- hail often damages gutters along with siding; document gutter dents, dings, and fascia damage; coordinate with same adjuster if roof claim is also open</td><td><textarea data-field="sC_gutters_n" style="min-height:120px;overflow:auto;" placeholder="e.g. Gutters documented -- significant hail dimpling on all four faces; adjuster added gutter replacement to scope; fascia damage on west face also added; roofing contractor coordinating same adjuster"></textarea></td></tr>
+</tbody></table></div>
+<div class="field-row" style="margin-top:12px;">
+  <div class="field-unit"><div class="field-label">Storm Event Date</div><input type="date" data-field="storm_date"></div>
+  <div class="field-unit"><div class="field-label">Hail Size Reported (inches)</div><textarea data-field="hail_size" rows="1" oninput="autoGrow({target:this})" style="min-height:36px;resize:vertical;overflow:auto;" placeholder="e.g. 1 inch per NWS report, or unknown"></textarea></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Insurance Company</div><textarea data-field="ins_company" rows="1" oninput="autoGrow({target:this})" style="min-height:36px;resize:vertical;overflow:auto;" placeholder="e.g. State Farm, Farmers, Allstate"></textarea></div>
+  <div class="field-unit"><div class="field-label">Claim Number</div><textarea data-field="ins_claim_num" rows="1" oninput="autoGrow({target:this})" style="min-height:36px;resize:vertical;overflow:auto;" placeholder="e.g. SF-2026-884712"></textarea></div>
+</div>
+<div id="s05_extras"></div>
+<button class="add-item-btn no-print" onclick="addScopeRow('s05_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Insurance Item</button>
+</div></div>
+</div>
+
+<!-- S6: COMPLETION -->
+<div class="section-block" id="s06" data-section="s06">
+<div class="section-header"><div class="section-number">6</div><h2 class="section-title">D &#x2014; Completion &amp; Closeout</h2></div>
+<div class="field-group"><div class="field-group-header">Scope: Final Inspection, Color Match Acceptance &amp; Warranty</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table">
+<thead><tr><th style="width:36px;">&#10003;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sD_finalinspect"></td><td>Final inspection of all repaired areas -- verify all damaged boards replaced, all joints caulked, all paint applied, and underlying cause corrected; check from ground level and close up; no open joints, exposed cut edges, or paint holidays</td><td><textarea data-field="sD_finalinspect_n" style="min-height:120px;overflow:auto;" placeholder="e.g. Final inspection 7/18 -- all 39 boards replaced and painted, all caulk joints tooled and cured, kick-out flashing confirmed installed, no open cut edges or paint holidays found"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sD_causeverify"></td><td>Verify underlying cause is corrected -- confirm flashing is properly integrated, WRB is intact, grade clearance is adequate, sprinkler heads are redirected; photograph corrected conditions; note any cause corrections that remain owner responsibility</td><td><textarea data-field="sD_causeverify_n" style="min-height:120px;overflow:auto;" placeholder="e.g. Kick-out flashing confirmed integrated with WRB -- photographed before siding closed; sprinkler adjustment confirmed by owner; grade clearance 8 in. minimum confirmed and photographed"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sD_colormatch"></td><td>Color match verification and acceptance sign-off -- show owner the color match result before final payment; discuss outcome honestly; get written sign-off on color match result (whether acceptable or not) to prevent post-payment disputes</td><td><textarea data-field="sD_colormatch_n" style="min-height:120px;overflow:auto;" placeholder="e.g. Color match shown to owner 7/18 -- visible variation on south face as predicted; owner signed color match acceptance form acknowledging best-effort result and agreeing full face repaint was declined; payment released"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sD_cleanup"></td><td>Cleanup -- all old siding, fasteners, and packaging removed; landscaping uncovered; drop cloths removed; concrete and walkways swept; dumpster or waste removed within 48 hours</td><td><textarea data-field="sD_cleanup_n" style="min-height:120px;overflow:auto;" placeholder="e.g. Full site cleanup 7/18 -- all old siding and waste removed, flower beds uncovered, walkways swept, dumpster removed same day"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sD_leftover"></td><td>Remaining material left with homeowner -- label extra siding pieces with product name, color, and purchase date for future repairs; provide cut pieces if any remain; owner will need them for future impact damage or spot repairs</td><td><textarea data-field="sD_leftover_n" style="min-height:120px;overflow:auto;" placeholder="e.g. 3 full HardiePlank boards and 2 cut pieces left with owner -- labeled with product, color, and date; stored in garage; advised to keep for future repairs as color will continue fading away from stored pieces"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sD_warranty"></td><td>Warranty on repair work -- workmanship warranty period; what is covered; note that underlying cause recurrence due to owner-controlled factors (grade, sprinklers, gutter maintenance) is excluded from workmanship warranty</td><td><textarea data-field="sD_warranty_n" style="min-height:120px;overflow:auto;" placeholder="e.g. 2-year workmanship warranty on repair -- written copy provided; excludes damage from sprinkler contact or grade not maintained; manufacturer warranty on HardiePlank materials registered"></textarea></td></tr>
+</tbody></table></div>
+<div id="s06_extras"></div>
+<button class="add-item-btn no-print" onclick="addScopeRow('s06_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Closeout Item</button>
+</div></div>
+</div>
+
+<!-- S7: RESPONSIBILITY -->
+<div class="section-block" id="s07" data-section="s07">
+<div class="section-header"><div class="section-number">7</div><h2 class="section-title">Responsibility Allocation Matrix</h2></div>
+<div class="field-group"><div class="field-group-header">Who Is Responsible for Each Item?</div><div class="field-group-body">
+<div class="table-scroll"><table class="resp-table">
+<thead><tr><th>Responsibility Item</th><th>Contractor</th><th>Owner</th><th>Shared</th></tr></thead>
+<tbody>
+<tr><td>Insurance claim filing and coordination</td><td><input type="radio" name="resp_insclaim" data-field="resp_insclaim" value="contractor"></td><td><input type="radio" name="resp_insclaim" value="owner"></td><td><input type="radio" name="resp_insclaim" value="shared"></td></tr>
+<tr><td>Color match expectation discussion and sign-off</td><td><input type="radio" name="resp_color" data-field="resp_color" value="contractor"></td><td><input type="radio" name="resp_color" value="owner"></td><td><input type="radio" name="resp_color" value="shared"></td></tr>
+<tr><td>Underlying cause correction agreement</td><td><input type="radio" name="resp_cause" data-field="resp_cause" value="contractor"></td><td><input type="radio" name="resp_cause" value="owner"></td><td><input type="radio" name="resp_cause" value="shared"></td></tr>
+<tr><td>Sprinkler system adjustment (if cause)</td><td><input type="radio" name="resp_sprinkler" data-field="resp_sprinkler" value="contractor"></td><td><input type="radio" name="resp_sprinkler" value="owner"></td><td><input type="radio" name="resp_sprinkler" value="shared"></td></tr>
+<tr><td>Grade modification at foundation (if cause)</td><td><input type="radio" name="resp_grade" data-field="resp_grade" value="contractor"></td><td><input type="radio" name="resp_grade" value="owner"></td><td><input type="radio" name="resp_grade" value="shared"></td></tr>
+<tr><td>Gutter repair (if contributing to wall moisture)</td><td><input type="radio" name="resp_gutters" data-field="resp_gutters" value="contractor"></td><td><input type="radio" name="resp_gutters" value="owner"></td><td><input type="radio" name="resp_gutters" value="shared"></td></tr>
+<tr><td>Insurance deductible payment</td><td><input type="radio" name="resp_deductible" data-field="resp_deductible" value="contractor"></td><td><input type="radio" name="resp_deductible" value="owner"></td><td><input type="radio" name="resp_deductible" value="shared"></td></tr>
+<tr><td>Supplemental claim filing if hidden damage found</td><td><input type="radio" name="resp_supplement" data-field="resp_supplement" value="contractor"></td><td><input type="radio" name="resp_supplement" value="owner"></td><td><input type="radio" name="resp_supplement" value="shared"></td></tr>
+<tr><td>Tree and shrub trimming for wall clearance</td><td><input type="radio" name="resp_trees" data-field="resp_trees" value="contractor"></td><td><input type="radio" name="resp_trees" value="owner"></td><td><input type="radio" name="resp_trees" value="shared"></td></tr>
+<tr><td>Ongoing monitoring of repaired area (owner)</td><td><input type="radio" name="resp_monitor" data-field="resp_monitor" value="contractor"></td><td><input type="radio" name="resp_monitor" value="owner"></td><td><input type="radio" name="resp_monitor" value="shared"></td></tr>
+<tr><td>Contingency budget for hidden damage beyond initial scope</td><td><input type="radio" name="resp_contingency" data-field="resp_contingency" value="contractor"></td><td><input type="radio" name="resp_contingency" value="owner"></td><td><input type="radio" name="resp_contingency" value="shared"></td></tr>
+</tbody></table></div>
+<div id="s07_resp_extras"></div>
+<button class="add-item-btn no-print" onclick="addRespRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Responsibility Item</button>
+</div></div>
+</div>
+
+<!-- S8: SCOPE CLARITY -->
+<div class="section-block" id="s08" data-section="s08">
+<div class="section-header"><div class="section-number">8</div><h2 class="section-title">Scope Clarity Grid</h2></div>
+<div class="field-group"><div class="field-group-header">Included / Excluded / Owner / Change-Order</div><div class="field-group-body">
+<div class="helper-text" style="display:block;margin-bottom:10px;">Hidden sheathing damage, WRB repair, and underlying cause correction are the most frequently unassigned items on repair bids. Mark every row before work begins.</div>
+<div class="table-scroll"><table class="clarity-table">
+<thead><tr><th>Line Item</th><th>Incl.</th><th>Excl.</th><th>Owner</th><th>C.O.</th></tr></thead>
+<tbody>
+<tr><td>Inspection and written diagnosis report</td><td><input type="checkbox" data-field="cl_inspect_i"></td><td><input type="checkbox" data-field="cl_inspect_e"></td><td><input type="checkbox" data-field="cl_inspect_o"></td><td><input type="checkbox" data-field="cl_inspect_co"></td></tr>
+<tr><td>All siding material (matched to existing)</td><td><input type="checkbox" data-field="cl_mat_i"></td><td><input type="checkbox" data-field="cl_mat_e"></td><td><input type="checkbox" data-field="cl_mat_o"></td><td><input type="checkbox" data-field="cl_mat_co"></td></tr>
+<tr><td>All trim material (matched to existing)</td><td><input type="checkbox" data-field="cl_trim_i"></td><td><input type="checkbox" data-field="cl_trim_e"></td><td><input type="checkbox" data-field="cl_trim_o"></td><td><input type="checkbox" data-field="cl_trim_co"></td></tr>
+<tr><td>Sheathing replacement (if damaged)</td><td><input type="checkbox" data-field="cl_sheathing_i"></td><td><input type="checkbox" data-field="cl_sheathing_e"></td><td><input type="checkbox" data-field="cl_sheathing_o"></td><td><input type="checkbox" data-field="cl_sheathing_co"></td></tr>
+<tr><td>WRB repair at repair area</td><td><input type="checkbox" data-field="cl_wrb_i"></td><td><input type="checkbox" data-field="cl_wrb_e"></td><td><input type="checkbox" data-field="cl_wrb_o"></td><td><input type="checkbox" data-field="cl_wrb_co"></td></tr>
+<tr><td>Flashing repair / installation (cause correction)</td><td><input type="checkbox" data-field="cl_flash_i"></td><td><input type="checkbox" data-field="cl_flash_e"></td><td><input type="checkbox" data-field="cl_flash_o"></td><td><input type="checkbox" data-field="cl_flash_co"></td></tr>
+<tr><td>Underlying cause correction (all identified causes)</td><td><input type="checkbox" data-field="cl_cause_i"></td><td><input type="checkbox" data-field="cl_cause_e"></td><td><input type="checkbox" data-field="cl_cause_o"></td><td><input type="checkbox" data-field="cl_cause_co"></td></tr>
+<tr><td>Labor: removal and installation</td><td><input type="checkbox" data-field="cl_labor_i"></td><td><input type="checkbox" data-field="cl_labor_e"></td><td><input type="checkbox" data-field="cl_labor_o"></td><td><input type="checkbox" data-field="cl_labor_co"></td></tr>
+<tr><td>Caulk and sealant at all joints</td><td><input type="checkbox" data-field="cl_caulk_i"></td><td><input type="checkbox" data-field="cl_caulk_e"></td><td><input type="checkbox" data-field="cl_caulk_o"></td><td><input type="checkbox" data-field="cl_caulk_co"></td></tr>
+<tr><td>Priming and painting (to match existing)</td><td><input type="checkbox" data-field="cl_paint_i"></td><td><input type="checkbox" data-field="cl_paint_e"></td><td><input type="checkbox" data-field="cl_paint_o"></td><td><input type="checkbox" data-field="cl_paint_co"></td></tr>
+<tr><td>Full face repaint (if color match unacceptable)</td><td><input type="checkbox" data-field="cl_facerepaint_i"></td><td><input type="checkbox" data-field="cl_facerepaint_e"></td><td><input type="checkbox" data-field="cl_facerepaint_o"></td><td><input type="checkbox" data-field="cl_facerepaint_co"></td></tr>
+<tr><td>Insurance documentation and adjuster coordination</td><td><input type="checkbox" data-field="cl_insdoc_i"></td><td><input type="checkbox" data-field="cl_insdoc_e"></td><td><input type="checkbox" data-field="cl_insdoc_o"></td><td><input type="checkbox" data-field="cl_insdoc_co"></td></tr>
+<tr><td>Supplemental damage documentation (if hidden damage)</td><td><input type="checkbox" data-field="cl_supplement_i"></td><td><input type="checkbox" data-field="cl_supplement_e"></td><td><input type="checkbox" data-field="cl_supplement_o"></td><td><input type="checkbox" data-field="cl_supplement_co"></td></tr>
+<tr><td>Contingency allowance for hidden damage</td><td><input type="checkbox" data-field="cl_contingency_i"></td><td><input type="checkbox" data-field="cl_contingency_e"></td><td><input type="checkbox" data-field="cl_contingency_o"></td><td><input type="checkbox" data-field="cl_contingency_co"></td></tr>
+<tr><td>Debris disposal</td><td><input type="checkbox" data-field="cl_disposal_i"></td><td><input type="checkbox" data-field="cl_disposal_e"></td><td><input type="checkbox" data-field="cl_disposal_o"></td><td><input type="checkbox" data-field="cl_disposal_co"></td></tr>
+<tr><td>Permit (if structural repair involved)</td><td><input type="checkbox" data-field="cl_permit_i"></td><td><input type="checkbox" data-field="cl_permit_e"></td><td><input type="checkbox" data-field="cl_permit_o"></td><td><input type="checkbox" data-field="cl_permit_co"></td></tr>
+</tbody></table></div>
+<div id="s08_extras"></div>
+<button class="add-item-btn no-print" onclick="addClarityRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Line Item</button>
+</div></div>
+</div>
+<!-- S9: UTAH COMPLIANCE -->
+<div class="section-block" id="s09" data-section="s09">
+<div class="section-header"><div class="section-number">9</div><h2 class="section-title">Utah Compliance Awareness</h2></div>
+<div class="field-group"><div class="field-group-header">Code, Regulatory &amp; Climate Reference</div><div class="field-group-body">
+<div class="table-scroll"><table class="compliance-table">
+<thead><tr><th>Topic</th><th>Notes for This Project</th></tr></thead>
+<tbody>
+<tr><td>S230 License</td><td>Siding repair in Utah requires S230 (Siding and Decking) license -- same as full installation. Verify at dopl.utah.gov. Insurance restoration contractors must also carry current general liability and workers compensation. Unlicensed repair work may void manufacturer warranties.
+  <textarea data-field="comp_license" style="min-height:110px;overflow:auto;" placeholder="e.g. S230-3817 confirmed current at dopl.utah.gov -- expiration 12/31/2026; GL certificate provided to owner; workers comp verified"></textarea></td></tr>
+<tr><td>Color Matching Reality</td><td>UV fading in Utah's high-altitude climate makes exact color matching to existing siding extremely difficult after 3-5 years of exposure. Fiber cement ColorPlus factory finishes fade predictably but still change. Field-painted wood and fiber cement fade significantly, especially on south and west faces. Vinyl fades unevenly and cannot be painted to match reliably. Options: (1) repair and accept the visible difference; (2) repair and repaint the entire affected face for consistency; (3) re-side the entire home. Discuss all three options with owner in writing before starting.
+  <textarea data-field="comp_color" style="min-height:146px;overflow:auto;" placeholder="e.g. Siding 8 years, south face -- color mismatch expected; all three options discussed with owner in writing; owner chose repair + best-effort match and signed acceptance form before work began"></textarea></td></tr>
+<tr><td>Insurance Claims -- Hail</td><td>Utah experiences regular hailstorms, particularly along the Wasatch Front. Insurance adjusters assess siding damage by testing sample areas. The contractor must document all damage comprehensively before the adjuster visits -- missed damage is difficult to add after the initial inspection. If the adjuster's scope omits damage, file a supplement with photographic evidence immediately. Do not start work until the scope of loss is approved in writing.
+  <textarea data-field="comp_insurance" style="min-height:164px;overflow:auto;" placeholder="e.g. Hail claim documented before adjuster visit -- 62 photos, damage map, NWS storm data attached; adjuster visit 6/28; supplement filed 7/10 for sheathing damage; no work started until supplement approved 7/14"></textarea></td></tr>
+<tr><td>Underlying Cause Correction</td><td>Repairing siding without fixing the underlying cause -- missing flashing, failed WRB, grade contact, sprinkler overspray, or gutter overflow -- guarantees the damage will recur. A reputable contractor insists on cause correction as part of every repair scope. If the owner declines, the contractor should document the refusal in writing and note that the workmanship warranty does not cover areas where underlying causes were not corrected.
+  <textarea data-field="comp_cause" style="min-height:146px;overflow:auto;" placeholder="e.g. Kick-out flashing and WRB repair required -- owner agreed; sprinkler adjustment owner responsibility completed before work start; cause correction documented and photographed before siding closed"></textarea></td></tr>
+<tr><td>Rot Investigation</td><td>Visible rot is always less than actual rot. When a siding board shows rot, plan for the sheathing behind it and adjacent boards to also be affected. In Utah, freeze-thaw cycling accelerates moisture damage in already-wet sheathing. Always include a contingency allowance for hidden sheathing damage in the repair bid. Change orders for hidden damage discovered at demo are predictable -- address them proactively in the contract.
+  <textarea data-field="comp_rot" style="min-height:146px;overflow:auto;" placeholder="e.g. Contingency allowance of $600 included in bid for hidden sheathing -- 2 sheets discovered at demo, within contingency; owner briefed before demo per agreement; no surprise change order"></textarea></td></tr>
+<tr><td>Partial vs. Full Replacement</td><td>If more than 30-40% of the siding on a face or the entire structure needs repair, full replacement is usually more cost-effective and produces consistent appearance. The tipping point depends on material, color match ability, and overall siding condition. Provide a written comparison of repair cost vs. full replacement cost when damage exceeds 25% of a face.
+  <textarea data-field="comp_partial" style="min-height:146px;overflow:auto;" placeholder="e.g. Damage 15% of south face -- repair appropriate; repair quote $2,800, full south face replacement quoted $6,400; owner chose repair with understanding of color mismatch; written comparison provided"></textarea></td></tr>
+</tbody></table></div>
+<div id="s09_extras"></div>
+<button class="add-item-btn no-print" onclick="addItem('s09_extras','Compliance Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Compliance Note</button>
+</div></div>
+</div>
+
+<!-- S10: BID COMPARISON -->
+<div class="section-block" id="s10" data-section="s10">
+<div class="section-header"><div class="section-number">10</div><h2 class="section-title">Bid Comparison Worksheet</h2></div>
+<div class="field-group"><div class="field-group-header">Compare Up to Three Siding Repair Bids Side by Side</div><div class="field-group-body">
+<div class="helper-text" style="display:block;margin-bottom:10px;">The biggest trap: one bid includes written diagnosis, cause correction, sheathing repair, and color match discussion -- another just says "replace damaged boards." They are not comparable. Underlying cause correction and hidden damage policy are the two most important bid differentiators.</div>
+<table class="bid-table">
+<thead><tr><th>Item</th><th>Bid 1</th><th>Bid 2</th><th>Bid 3</th></tr></thead>
+<tbody>
+<tr><td>Company Name</td><td><textarea data-field="b1_co" style="min-height:100px;overflow:auto;" placeholder="Company name"></textarea></td><td><textarea data-field="b2_co" style="min-height:100px;overflow:auto;" placeholder="Company name"></textarea></td><td><textarea data-field="b3_co" style="min-height:100px;overflow:auto;" placeholder="Company name"></textarea></td></tr>
+<tr><td>License # (S230)</td><td><textarea data-field="b1_lic" style="min-height:100px;overflow:auto;" placeholder="e.g. S230-3817"></textarea></td><td><textarea data-field="b2_lic" style="min-height:100px;overflow:auto;" placeholder="e.g. S230-3817"></textarea></td><td><textarea data-field="b3_lic" style="min-height:100px;overflow:auto;" placeholder="e.g. S230-3817"></textarea></td></tr>
+<tr><td>Years in Utah</td><td><textarea data-field="b1_yrs" style="min-height:100px;overflow:auto;" placeholder="e.g. 11 years"></textarea></td><td><textarea data-field="b2_yrs" style="min-height:100px;overflow:auto;" placeholder="e.g. 4 years"></textarea></td><td><textarea data-field="b3_yrs" style="min-height:100px;overflow:auto;" placeholder="e.g. 18 years"></textarea></td></tr>
+<tr><td>Total Bid</td><td><textarea data-field="b1_total" style="min-height:100px;overflow:auto;" placeholder="e.g. $3,200"></textarea></td><td><textarea data-field="b2_total" style="min-height:100px;overflow:auto;" placeholder="e.g. $1,800"></textarea></td><td><textarea data-field="b3_total" style="min-height:100px;overflow:auto;" placeholder="e.g. $4,100"></textarea></td></tr>
+<tr><td>Inspection and Diagnosis Included?</td><td><textarea data-field="b1_inspect" style="min-height:56px;overflow:auto;" placeholder="Yes -- written report / Visual only / Not included"></textarea></td><td><textarea data-field="b2_inspect" style="min-height:100px;overflow:auto;" placeholder="Yes / No"></textarea></td><td><textarea data-field="b3_inspect" style="min-height:56px;overflow:auto;" placeholder="Yes -- written report with photos"></textarea></td></tr>
+<tr><td>Underlying Cause Identified and Corrected?</td><td><textarea data-field="b1_cause" style="min-height:56px;overflow:auto;" placeholder="Yes -- cause corrected in scope / Not addressed"></textarea></td><td><textarea data-field="b2_cause" style="min-height:100px;overflow:auto;" placeholder="Yes / No / Not mentioned"></textarea></td><td><textarea data-field="b3_cause" style="min-height:56px;overflow:auto;" placeholder="Yes -- flashing repair included"></textarea></td></tr>
+<tr><td>Siding Material Matched to Existing?</td><td><textarea data-field="b1_match" style="min-height:56px;overflow:auto;" placeholder="Yes -- confirmed in stock / No -- substitute proposed"></textarea></td><td><textarea data-field="b2_match" style="min-height:100px;overflow:auto;" placeholder="Yes / No"></textarea></td><td><textarea data-field="b3_match" style="min-height:100px;overflow:auto;" placeholder="Yes -- confirmed available"></textarea></td></tr>
+<tr><td>Color Match Approach?</td><td><textarea data-field="b1_color" style="min-height:74px;overflow:auto;" placeholder="e.g. Best-effort match + sign-off / Full face repaint quoted / Not discussed"></textarea></td><td><textarea data-field="b2_color" style="min-height:100px;overflow:auto;" placeholder="Best-effort / Not discussed"></textarea></td><td><textarea data-field="b3_color" style="min-height:56px;overflow:auto;" placeholder="Discussed -- sign-off form included"></textarea></td></tr>
+<tr><td>Sheathing Repair (if found)?</td><td><textarea data-field="b1_sheathing" style="min-height:56px;overflow:auto;" placeholder="T&amp;M / Contingency included / Excluded"></textarea></td><td><textarea data-field="b2_sheathing" style="min-height:100px;overflow:auto;" placeholder="T&amp;M / Excluded"></textarea></td><td><textarea data-field="b3_sheathing" style="min-height:56px;overflow:auto;" placeholder="$200/sheet contingency included"></textarea></td></tr>
+<tr><td>WRB and Flashing Repair?</td><td><textarea data-field="b1_wrb" style="min-height:100px;overflow:auto;" placeholder="Included / Excluded / T&amp;M"></textarea></td><td><textarea data-field="b2_wrb" style="min-height:100px;overflow:auto;" placeholder="Included / Excluded"></textarea></td><td><textarea data-field="b3_wrb" style="min-height:100px;overflow:auto;" placeholder="Included"></textarea></td></tr>
+<tr><td>Insurance Documentation Experience?</td><td><textarea data-field="b1_insexp" style="min-height:56px;overflow:auto;" placeholder="Yes -- insurance restoration specialist / No"></textarea></td><td><textarea data-field="b2_insexp" style="min-height:100px;overflow:auto;" placeholder="Yes / No"></textarea></td><td><textarea data-field="b3_insexp" style="min-height:56px;overflow:auto;" placeholder="Yes -- works regularly with adjusters"></textarea></td></tr>
+<tr><td>Workmanship Warranty</td><td><textarea data-field="b1_warr" style="min-height:100px;overflow:auto;" placeholder="e.g. 2 years workmanship"></textarea></td><td><textarea data-field="b2_warr" style="min-height:100px;overflow:auto;" placeholder="e.g. 1 year"></textarea></td><td><textarea data-field="b3_warr" style="min-height:100px;overflow:auto;" placeholder="e.g. 3 years"></textarea></td></tr>
+<tr><td>Experience with This Siding Material</td><td><textarea data-field="b1_matexp" style="min-height:56px;overflow:auto;" placeholder="e.g. HardiePlank specialist -- 10 yrs"></textarea></td><td><textarea data-field="b2_matexp" style="min-height:100px;overflow:auto;" placeholder="e.g. General siding experience"></textarea></td><td><textarea data-field="b3_matexp" style="min-height:56px;overflow:auto;" placeholder="e.g. James Hardie certified installer"></textarea></td></tr>
+<tr><td>Notes / Owner Preference</td><td><textarea data-field="b1_notes" style="min-height:56px;overflow:auto;" placeholder="Any preference or concern about this bid"></textarea></td><td><textarea data-field="b2_notes" style="min-height:100px;overflow:auto;" placeholder="Any preference or concern"></textarea></td><td><textarea data-field="b3_notes" style="min-height:100px;overflow:auto;" placeholder="Any preference or concern"></textarea></td></tr>
+</tbody></table>
+<div id="s10_extras"></div>
+<button class="add-item-btn no-print" onclick="addBidRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Comparison Row</button>
+</div></div>
+</div>
+
+<!-- S11: UTAH SITE CONDITIONS -->
+<div class="section-block" id="s11" data-section="s11">
+<div class="section-header"><div class="section-number">11</div><h2 class="section-title">Utah-Specific Site Conditions</h2></div>
+<div class="field-group"><div class="field-group-header">UV Fading, Moisture, Freeze-Thaw &amp; Storm History</div><div class="field-group-body">
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Elevation (ft)</div>
+    <div class="helper-text">Higher elevation means more UV fading. At 6,000+ ft, siding fades 25-30% faster than sea level. South/west faces at elevation are the hardest color matching scenarios.</div>
+    <input type="number" data-field="elevation" placeholder="e.g. 4,900"></div>
+  <div class="field-unit"><div class="field-label">South / West Exposure on Damaged Face?</div>
+    <div class="helper-text">South and west faces have the most UV fading. These are the hardest color match scenarios. If repair is on a south or west face older than 5 years, full face repaint is strongly recommended.</div>
+    <select data-field="sw_exposure"><option value="">-- Select --</option><option>Yes -- damage on south or west face</option><option>No -- damage on north or east face (easier match)</option><option>Multiple faces affected</option></select></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Freeze-Thaw Damage Suspected?</div>
+    <div class="helper-text">Utah's freeze-thaw cycling (40+ F temperature swings) accelerates moisture damage in wet sheathing. Wet sheathing that freezes expands and weakens over multiple cycles -- damage may be much more extensive than the surface shows.</div>
+    <select data-field="freeze_thaw"><option value="">-- Select --</option><option>Yes -- cracking or delamination consistent with freeze-thaw</option><option>No -- no freeze-thaw indicators</option><option>Unknown -- assess during demo</option></select></div>
+  <div class="field-unit"><div class="field-label">Snow Contact at Siding Base?</div>
+    <div class="helper-text">Snow accumulated against siding base is a primary cause of base rot in Utah. Must be corrected as part of repair -- increase clearance and advise owner on snow management.</div>
+    <select data-field="snow_contact"><option value="">-- Select --</option><option>Yes -- snow contact confirmed at base</option><option>No -- adequate clearance</option><option>Unknown -- assess on-site</option></select></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Sprinkler Hitting Siding?</div>
+    <select data-field="sprinkler"><option value="">-- Select --</option><option>Yes -- confirmed overspray on siding</option><option>No -- no overspray</option><option>Unknown -- verify during inspection</option></select></div>
+  <div class="field-unit"><div class="field-label">Previous Repairs in Same Area?</div>
+    <div class="helper-text">Repeated repairs in the same location strongly indicate an underlying cause that was never corrected. Flag this prominently in the diagnosis report.</div>
+    <select data-field="prev_repairs"><option value="">-- Select --</option><option>Yes -- same area repaired before</option><option>No -- first known damage in this area</option><option>Unknown</option></select></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Canyon or Wind Exposure History?</div>
+    <select data-field="wind_history"><option value="">-- Select --</option><option>Yes -- high wind area, damage consistent with wind</option><option>No -- sheltered location</option><option>Unknown</option></select></div>
+  <div class="field-unit"><div class="field-label">Soil Settlement at Foundation?</div>
+    <div class="helper-text">Expansive clay soils common along the Wasatch Front can cause foundation movement that opens siding joints and creates gaps at the base. If siding gaps track soil settlement patterns, a structural or geotechnical assessment may be warranted before repair.</div>
+    <select data-field="soil_settle"><option value="">-- Select --</option><option>Yes -- siding gaps consistent with settlement</option><option>No -- no settlement indicators</option><option>Unknown</option></select></div>
+</div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Additional Site Notes</div>
+  <textarea data-field="site_notes" rows="3" oninput="autoGrow({target:this})" style="min-height:182px;overflow:auto;" placeholder="e.g. Property at 4,900 ft. South face primary damage area -- 8-year fading makes color match unlikely. Previous repair documented at same south face base 3 years ago (sprinkler was cause, not corrected). Sprinkler adjustment confirmed by owner this visit."></textarea></div></div>
+</div></div>
+</div>
+
+<!-- S12: PHOTOS -->
+<div class="section-block" id="s12" data-section="s12">
+<div class="section-header"><div class="section-number">12</div><h2 class="section-title">Photo Documentation Checklist</h2></div>
+<div class="field-group"><div class="field-group-header">Required Photos for AI Processing, Insurance &amp; Project Record</div><div class="field-group-body">
+<div class="helper-text" style="display:block;margin-bottom:10px;">Before photos are critical for insurance claims and change-order justification. Underlying cause correction photos are essential for warranty protection. Color match sign-off documentation protects contractor from post-payment disputes.</div>
+<div class="photo-checklist">
+  <div class="photo-item"><input type="checkbox" data-field="ph_01"><span>All four faces before work -- full view showing damage extent, existing condition, and color/fade state</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_02"><span>Every damaged board individually -- close up with scale reference for insurance documentation</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_03"><span>Moisture meter readings at damaged locations -- screen showing readings with probe in location</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_04"><span>Underlying cause documentation -- missing flashing, failed WRB, grade contact, or sprinkler evidence</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_05"><span>Sheathing condition after demo -- all rot, damage, and moisture evidence before repair</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_06"><span>Cause correction in progress -- kick-out flashing, WRB patch, or grade correction before siding install</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_07"><span>WRB repair completed and integrated with flashing before siding goes on</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_08"><span>New siding installation in progress -- profile, exposure, and fastening pattern matching existing</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_09"><span>Color match result before painting -- new boards vs. existing adjacent boards for mismatch assessment</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_10"><span>Color match sign-off documentation -- owner reviewing and signing acceptance form</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_11"><span>Completed repair from street -- full view showing repair area in context</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_12"><span>Completed repair close-up -- caulk joints, trim, and paint finish quality</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_13"><span>Leftover material labeled and stored -- product name, color, and date visible for owner records</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_14"><span>Any pre-existing damage, previous repairs, or unusual conditions that pre-date this repair</span></div>
+</div>
+<div id="s12_photo_extras"></div>
+<button class="add-item-btn no-print" onclick="addPhotoItem()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Photo Item</button>
+</div></div>
+</div>
+
+<!-- S13: SIGNATURES -->
+<div class="section-block" id="s13" data-section="s13">
+<div class="section-header"><div class="section-number">13</div><h2 class="section-title">Signatures &amp; Verification</h2></div>
+<div class="field-group"><div class="field-group-header">Data Collector</div><div class="field-group-body">
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Collector Name</div><textarea data-field="sig_coll_name" rows="1" oninput="autoGrow({target:this})" style="min-height:36px;overflow:auto;" placeholder="Full legal name of data collector"></textarea></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Company</div><textarea data-field="sig_coll_co" rows="1" oninput="autoGrow({target:this})" style="min-height:36px;overflow:auto;" placeholder="e.g. Mountain Siding &amp; Repair LLC"></textarea></div>
+  <div class="field-unit"><div class="field-label">S230 License #</div><textarea data-field="sig_coll_dopl2" rows="1" oninput="autoGrow({target:this})" style="min-height:36px;overflow:auto;" placeholder="e.g. S230-3817"></textarea></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Data Collector Signature</div></div>
+  <div class="field-unit"><div class="field-label">Date</div><input type="date" data-field="sig_coll_date"></div>
+</div>
+</div></div>
+<div class="field-group"><div class="field-group-header">Homeowner / Client Acknowledgment</div><div class="field-group-body">
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Homeowner / Client Name</div>
+    <div class="helper-text">Client acknowledges damage extent, underlying cause identification, color match limitations, and repair vs. replacement recommendation as documented in this instrument. Client confirms repair scope and any cause corrections that are owner responsibility have been discussed and agreed.</div>
+    <textarea data-field="sig_ho_name" rows="1" oninput="autoGrow({target:this})" style="min-height:36px;overflow:auto;" placeholder="Full legal name of homeowner or authorized agent"></textarea></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Homeowner / Client Signature</div></div>
+  <div class="field-unit"><div class="field-label">Date</div><input type="date" data-field="sig_ho_date"></div>
+</div>
+</div></div>
+<div class="ai-note"><strong>&#x1F916; AI Note:</strong> GPS and ISO timestamp confirm on-site field collection. Homeowner signature documents color match expectations, underlying cause correction agreements, and damage scope acknowledgment before repair begins. Insurance claim data feeds directly into adjuster coordination scope.</div>
+</div>
+
+</div><!-- end content-area -->
+<footer class="document-footer">
+  <span>Siding Repair (J05) Field Data Collection v1.0</span>
+  <span>UtahBidScopes.com</span>
+  <span>&copy; 2026 Utah Home and Garden Ltd Co. All rights reserved.</span>
+</footer>
+<div class="export-overlay" id="exportOverlay">
+  <div class="export-panel">
+    <div class="export-title">Save &amp; Export</div>
+    <div class="export-subtitle" id="exportSummary">Checking completeness...</div>
+    <div class="gap-list" id="gapList" style="display:none"></div>
+    <div class="export-option" onclick="saveJSON()"><div class="export-icon json">{ }</div><div class="export-text"><h3>Save Project Data (.ubsfield)</h3><p>Structured JSON -- reload anytime to continue or re-submit.</p></div></div>
+    <div class="export-option" onclick="window.print()"><div class="export-icon pdf">PDF</div><div class="export-text"><h3>Export as PDF</h3><p>Print-ready -- placeholder text does not print.</p></div></div>
+    <button class="export-cancel" onclick="closeExport()">Cancel</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+function autoGrow(e){var t=e.target||e;t.style.height='auto';t.style.height=t.scrollHeight+'px';}
+document.addEventListener('input',function(e){if(e.target.tagName==='TEXTAREA')autoGrow(e);});
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('textarea').forEach(function(t){if(t.value)autoGrow({target:t});});
+  updateProgress();
+  var dd=document.querySelector('[data-field="doc_date"]');
+  if(dd&&!dd.value){dd.value=new Date().toISOString().slice(0,10);}
+});
+var helpersOn=false;
+function toggleHelpers(){
+  helpersOn=!helpersOn;
+  document.body.classList.toggle('helpers-visible',helpersOn);
+  var b=document.getElementById('helperBtn');
+  b.textContent=helpersOn?'Hide Helpers':'Show Helpers';
+  b.classList.toggle('active',helpersOn);
+}
+function updateProgress(){
+  var secs=document.querySelectorAll('.section-block');
+  var bar=document.getElementById('progressBar');
+  bar.innerHTML='';
+  var total=0,filled=0;
+  secs.forEach(function(sec){
+    var inp=sec.querySelectorAll('input[data-field],select[data-field],textarea[data-field]');
+    var secFilled=false;
+    inp.forEach(function(i){
+      if(i.type==='checkbox'||i.type==='radio'){total++;if(i.checked){secFilled=true;filled++;}}
+      else if(i.tagName==='SELECT'){total++;if(i.selectedIndex>0){secFilled=true;filled++;}}
+      else{total++;if(i.value&&i.value.trim()){secFilled=true;filled++;}}
+    });
+    var pip=document.createElement('div');
+    pip.className='progress-pip'+(secFilled?' filled':'');
+    pip.title=sec.querySelector('.section-title')?sec.querySelector('.section-title').textContent:'';
+    bar.appendChild(pip);
+  });
+  document.getElementById('progressText').textContent=total?Math.round(filled/total*100)+'%':'0%';
+}
+document.addEventListener('input',updateProgress);
+document.addEventListener('change',updateProgress);
+function showToast(msg,type){var t=document.getElementById('toast');t.textContent=msg;t.className='toast '+type;setTimeout(function(){t.className='toast';},3500);}
+function getFilename(){
+  var a=(document.querySelector('[data-field="property_address"]')||{}).value||'property';
+  var d=(document.querySelector('[data-field="doc_date"]')||{}).value||new Date().toISOString().slice(0,10);
+  return 'UBS_J05_SidingRepair_'+a.replace(/[^a-zA-Z0-9]/g,'_').substring(0,28)+'_'+d;
+}
+function buildGaps(){
+  var gaps=[];
+  function chk(f,m){var e=document.querySelector('[data-field="'+f+'"]');if(!e)return;if(e.tagName==='SELECT'){if(e.selectedIndex<=0)gaps.push(m);}else if(!e.value||!e.value.trim())gaps.push(m);}
+  chk('property_address','Property address not captured.');
+  chk('siding_material','Siding material not identified \u2014 required for color match and repair method.');
+  chk('damage_location','Damage location(s) not documented.');
+  chk('insurance_claim','Insurance claim status not confirmed.');
+  return gaps;
+}
+function openExport(){
+  var gaps=buildGaps();
+  var el=document.getElementById('exportSummary');
+  var gl=document.getElementById('gapList');
+  if(gaps.length===0){el.textContent='All key sections complete. Ready to export.';gl.style.display='none';}
+  else{el.textContent=gaps.length+' gap(s) detected \u2014 AI will flag these TBD.';gl.innerHTML=gaps.map(function(g){return '<div>&#9888; '+g+'</div>';}).join('');gl.style.display='block';}
+  document.getElementById('exportOverlay').classList.add('show');
+}
+function closeExport(){document.getElementById('exportOverlay').classList.remove('show');}
+function saveJSON(){
+  var data={version:'1.0',trade:'J05 Siding Repair',timestamp:new Date().toISOString(),gps:null,fields:{},radioGroups:{}};
+  if(navigator.geolocation){try{navigator.geolocation.getCurrentPosition(function(p){data.gps={lat:p.coords.latitude,lng:p.coords.longitude,accuracy:p.coords.accuracy};});}catch(e){}}
+  document.querySelectorAll('input[data-field],select[data-field],textarea[data-field]').forEach(function(el){
+    var f=el.getAttribute('data-field');
+    if(el.type==='checkbox')data.fields[f]=el.checked;
+    else if(el.type==='radio'){if(el.checked)data.fields[f]=el.value;}
+    else if(el.tagName==='SELECT')data.fields[f]={selectedIndex:el.selectedIndex,value:el.value};
+    else data.fields[f]=el.value;
+  });
+  document.querySelectorAll('input[type="radio"]:checked').forEach(function(el){if(el.name)data.radioGroups[el.name]=el.value;});
+  var fn=getFilename()+'.ubsfield';
+  var js=JSON.stringify(data,null,2);
+  closeExport();
+  var mob=/Android|iPhone|iPad|Samsung|Mobile/i.test(navigator.userAgent)||window.innerWidth<768;
+  if(!mob){try{var b=new Blob([js],{type:'application/json'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(u);},1200);showToast('Saved: '+fn,'success');return;}catch(e){}}
+  mobileSave(js,fn);
+}
+function mobileSave(js,fn){
+  var w=window.open('','_blank');
+  if(w){
+    var css=[
+      'body{font-family:-apple-system,sans-serif;padding:20px;background:#f5f7f9;}',
+      '.hdr{background:#3b82b6;color:#fff;padding:16px;border-radius:8px 8px 0 0;font-weight:600;font-size:15px;}',
+      '.acts{background:#fff;padding:14px 16px;border-bottom:1px solid #e0e0e0;display:flex;gap:10px;}',
+      '.btn{padding:12px 20px;border:none;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;flex:1;text-align:center;}',
+      '.bc{background:#3b82b6;color:#fff;}.be{background:#4d5d6b;color:#fff;}',
+      '.msg{padding:10px 16px;background:#e8f5e9;color:#2e7d32;font-size:13px;display:none;margin:0;}',
+      '.inst{background:#fff;padding:12px 16px;font-size:12px;color:#666;border-bottom:1px solid #e0e0e0;line-height:1.5;}',
+      '.dat{background:#fff;padding:16px;border-radius:0 0 8px 8px;overflow:auto;max-height:55vh;}',
+      'pre{font-size:10px;white-space:pre-wrap;word-break:break-all;user-select:all;-webkit-user-select:all;margin:0;}'
+    ].join('');
+    var safe=js.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    var html=[
+      '<!DOCTYPE html><html><head>',
+      '<meta charset="UTF-8">',
+      '<meta name="viewport" content="width=device-width,initial-scale=1">',
+      '<title>',fn,'</title><style>',css,'</style>',
+      '</head><body>',
+      '<div class="hdr">',fn,'</div>',
+      '<div class="acts"><button class="btn bc" onclick="doCopy()">&#x1F4CB; Copy All</button>',
+      '<button class="btn be" onclick="doEmail()">&#x1F4E7; Email</button></div>',
+      '<div class="msg" id="msg">&#x2713; Copied! Paste into a text file and save as .ubsfield</div>',
+      '<div class="inst"><strong>Samsung / Android:</strong> Tap Copy All, open Samsung Notes or email, paste, save as <em>',fn,'</em></div>',
+      '<div class="dat"><pre id="d">',safe,'</pre></div>',
+      '<script>',
+      'function doCopy(){var pre=document.getElementById("d");',
+      'if(navigator.clipboard){navigator.clipboard.writeText(pre.textContent).then(function(){',
+      'var m=document.getElementById("msg");m.style.display="block";',
+      'setTimeout(function(){m.style.display="none";},3500);});}',
+      'else{var r=document.createRange();r.selectNode(pre);',
+      'window.getSelection().removeAllRanges();window.getSelection().addRange(r);document.execCommand("copy");}}',
+      'function doEmail(){var subj=encodeURIComponent("UBS Field Data - ',fn,'");',
+      'var body=encodeURIComponent(document.getElementById("d").textContent);',
+      'window.location.href="mailto:?subject="+subj+"&body="+body;}',
+      '<\/script></body></html>'
+    ].join('');
+    w.document.write(html);w.document.close();showToast('Save page opened','success');
+  }else{navigator.clipboard.writeText(js).then(function(){showToast('Copied \u2014 paste into file and save as .ubsfield','success');}).catch(function(){showToast('Allow popups and try again','error');});}
+}
+function loadFromFile(ev){
+  var f=ev.target.files[0];if(!f)return;
+  var r=new FileReader();
+  r.onload=function(e){
+    try{
+      var d=JSON.parse(e.target.result);
+      if(d.fields){Object.keys(d.fields).forEach(function(fid){
+        var el=document.querySelector('[data-field="'+fid+'"]');if(!el)return;
+        var v=d.fields[fid];
+        if(el.type==='checkbox')el.checked=!!v;
+        else if(el.type==='radio')el.checked=(el.value===v);
+        else if(el.tagName==='SELECT'){if(typeof v==='object'&&v.selectedIndex!==undefined)el.selectedIndex=v.selectedIndex;else el.value=v||'';}
+        else{el.value=v||'';}
+      });}
+      if(d.radioGroups){Object.keys(d.radioGroups).forEach(function(n){var rb=document.querySelector('input[type="radio"][name="'+n+'"][value="'+d.radioGroups[n]+'"]');if(rb)rb.checked=true;});}
+      document.querySelectorAll('textarea').forEach(function(t){if(t.value)autoGrow({target:t});});
+      updateProgress();showToast('Loaded: '+f.name,'success');
+    }catch(err){showToast('Load error: '+err.message,'error');}
+  };
+  r.readAsText(f);ev.target.value='';
+}
+function clearAll(){
+  if(!confirm('Clear ALL data from this form? This cannot be undone.'))return;
+  document.querySelectorAll('input[data-field],textarea[data-field]').forEach(function(el){if(el.type==='checkbox'||el.type==='radio')el.checked=false;else el.value='';});
+  document.querySelectorAll('select[data-field]').forEach(function(el){el.selectedIndex=0;});
+  document.querySelectorAll('input[type="radio"]').forEach(function(el){el.checked=false;});
+  document.querySelectorAll('[id$="_extras"]').forEach(function(c){c.innerHTML='';});
+  updateProgress();showToast('All data cleared','success');
+}
+window.addEventListener('scroll',function(){
+  var secs=document.querySelectorAll('.section-block');var links=document.querySelectorAll('.section-nav a');var cur='';
+  secs.forEach(function(s){if(window.scrollY>=s.offsetTop-130)cur=s.id;});
+  links.forEach(function(l){l.classList.toggle('active',l.getAttribute('href')==='#'+cur);});
+});
+var _ac=0;
+function addItem(cid,lbl){
+  _ac++;var c=document.getElementById(cid);if(!c)return;
+  var div=document.createElement('div');div.className='added-item';
+  var hdr=document.createElement('div');hdr.style.cssText='display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;';
+  var l=document.createElement('span');l.className='field-label';l.textContent=lbl+' (Added)';
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.onclick=function(){div.remove();updateProgress();};
+  hdr.appendChild(l);hdr.appendChild(rm);
+  var ta=document.createElement('textarea');ta.setAttribute('data-field','ai_'+cid+'_'+_ac);ta.placeholder='Enter details';ta.rows=2;ta.style.cssText='resize:vertical;min-height:44px;width:100%;';ta.addEventListener('input',function(e){autoGrow(e);});
+  div.appendChild(hdr);div.appendChild(ta);c.appendChild(div);updateProgress();
+}
+function addScopeRow(cid){
+  _ac++;var id=_ac;var c=document.getElementById(cid);if(!c)return;
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:10px;align-items:flex-start;';
+  var chk=document.createElement('input');chk.type='checkbox';chk.setAttribute('data-field','asc_'+id+'_chk');chk.style.cssText='width:auto;accent-color:var(--copper);margin-top:10px;flex-shrink:0;';
+  var mid=document.createElement('div');mid.style.cssText='flex:1;';
+  var lbl=document.createElement('div');lbl.className='field-label';lbl.textContent='Custom Scope Item';
+  var ta1=document.createElement('textarea');ta1.setAttribute('data-field','asc_'+id+'_item');ta1.placeholder='Scope item description';ta1.rows=1;ta1.style.cssText='margin-bottom:6px;resize:vertical;min-height:30px;width:100%;';ta1.addEventListener('input',function(e){autoGrow(e);});
+  var ta2=document.createElement('textarea');ta2.setAttribute('data-field','asc_'+id+'_note');ta2.placeholder='Notes / specifications for this item';ta2.rows=4;ta2.style.cssText='resize:vertical;min-height:100px;width:100%;overflow:auto;';ta2.addEventListener('input',function(e){autoGrow(e);});
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};
+  mid.appendChild(lbl);mid.appendChild(ta1);mid.appendChild(ta2);
+  wrap.appendChild(chk);wrap.appendChild(mid);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+function addRespRow(){
+  _ac++;var n='ar_'+_ac;var c=document.getElementById('s07_resp_extras');if(!c)return;
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:10px;align-items:center;flex-wrap:wrap;';
+  var ta=document.createElement('textarea');ta.setAttribute('data-field',n+'_item');ta.placeholder='Responsibility item description';ta.rows=1;ta.style.cssText='flex:1;min-width:180px;resize:vertical;min-height:30px;';ta.addEventListener('input',function(e){autoGrow(e);});
+  var bw=document.createElement('div');bw.style.cssText='display:flex;gap:10px;align-items:center;flex-wrap:wrap;flex-shrink:0;';
+  ['contractor','owner','shared'].forEach(function(v){var lbl=document.createElement('label');lbl.style.cssText='font-size:12px;white-space:nowrap;display:flex;align-items:center;gap:5px;';var rb=document.createElement('input');rb.type='radio';rb.name=n;rb.value=v;rb.style.cssText='width:auto;accent-color:var(--copper);';lbl.appendChild(rb);lbl.appendChild(document.createTextNode(v.charAt(0).toUpperCase()+v.slice(1)));bw.appendChild(lbl);});
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(ta);wrap.appendChild(bw);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+function addClarityRow(){
+  _ac++;var id=_ac;var c=document.getElementById('s08_extras');if(!c)return;
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:10px;align-items:center;flex-wrap:wrap;';
+  var ta=document.createElement('textarea');ta.setAttribute('data-field','acl_'+id+'_item');ta.placeholder='Line item description';ta.rows=1;ta.style.cssText='flex:1;min-width:160px;resize:vertical;min-height:30px;';ta.addEventListener('input',function(e){autoGrow(e);});
+  var bw=document.createElement('div');bw.style.cssText='display:flex;gap:12px;align-items:center;flex-wrap:wrap;flex-shrink:0;';
+  [{v:'i',l:'Incl.'},{v:'e',l:'Excl.'},{v:'o',l:'Owner'},{v:'co',l:'C.O.'}].forEach(function(t){var lbl=document.createElement('label');lbl.style.cssText='font-size:11px;white-space:nowrap;display:flex;align-items:center;gap:5px;';var chk=document.createElement('input');chk.type='checkbox';chk.setAttribute('data-field','acl_'+id+'_'+t.v);chk.style.cssText='width:auto;accent-color:var(--copper);';lbl.appendChild(chk);lbl.appendChild(document.createTextNode(t.l));bw.appendChild(lbl);});
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(ta);wrap.appendChild(bw);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+function addBidRow(){
+  _ac++;var id=_ac;var c=document.getElementById('s10_extras');if(!c)return;
+  var div=document.createElement('div');div.className='added-item';
+  var lbl=document.createElement('div');lbl.className='field-label';lbl.textContent='Custom Comparison Row';lbl.style.marginBottom='8px';
+  var row=document.createElement('div');row.style.cssText='display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start;';
+  function mkTA(f,ph){var t=document.createElement('textarea');t.setAttribute('data-field',f);t.placeholder=ph||'';t.rows=3;t.style.cssText='flex:1;min-width:120px;resize:vertical;min-height:60px;overflow:auto;';t.addEventListener('input',function(e){autoGrow(e);});return t;}
+  row.appendChild(mkTA('abd_'+id+'_item','Item label'));row.appendChild(mkTA('abd_'+id+'_b1','Bid 1 response'));row.appendChild(mkTA('abd_'+id+'_b2','Bid 2 response'));row.appendChild(mkTA('abd_'+id+'_b3','Bid 3 response'));
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};
+  row.appendChild(rm);div.appendChild(lbl);div.appendChild(row);c.appendChild(div);updateProgress();
+}
+function addPhotoItem(){
+  _ac++;var id=_ac;var c=document.getElementById('s12_photo_extras');if(!c)return;
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:10px;align-items:flex-start;';
+  var chk=document.createElement('input');chk.type='checkbox';chk.setAttribute('data-field','aph_'+id+'_chk');chk.style.cssText='width:auto;accent-color:var(--copper);margin-top:8px;flex-shrink:0;';
+  var ta=document.createElement('textarea');ta.setAttribute('data-field','aph_'+id+'_desc');ta.placeholder='Photo description -- what to capture and why';ta.rows=1;ta.style.cssText='flex:1;resize:vertical;min-height:34px;overflow:hidden;';ta.addEventListener('input',function(e){autoGrow(e);});
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(chk);wrap.appendChild(ta);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+</script></body></html>

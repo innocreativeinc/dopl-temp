@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Utah Bid Scopes &mdash; Fencing &amp; Gates (N-03) Field Data Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--copper:#3b82b6;--copper-light:#5a9fd4;--copper-glow:rgba(59,130,182,0.08);--charcoal:#4d5d6b;--cream:#f5f7f9;--warm-white:#ffffff;--sand:#e8ecf0;--sand-light:#f0f3f6;--stone:#b8c4ce;--text-primary:#2c3338;--text-secondary:#5f6b73;--text-helper:#8b959e;--field-bg:#ffffff;--field-border:#d1d7dd;--section-divider:#e8ecf0;--alert-bg:#f0f6fc;--alert-border:#3b82b6;}
+@media print{.no-print{display:none!important;}.helper-text{display:block!important;font-size:8pt;color:#666;}.document-header,.field-group-header,.ai-note,.photo-item,.document-footer{-webkit-print-color-adjust:exact;print-color-adjust:exact;}.add-item-btn,.remove-row-btn,.remove-item-btn{display:none!important;}.toast,.export-overlay{display:none!important;}input::placeholder,textarea::placeholder{color:transparent!important;}}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'IBM Plex Sans',sans-serif;font-weight:400;font-size:14px;line-height:1.55;color:var(--text-primary);background:var(--sand-light);}
+.document-container{max-width:900px;margin:0 auto;background:var(--warm-white);box-shadow:0 2px 40px rgba(0,0,0,0.08);}
+.document-header{background:var(--warm-white);padding:40px 48px 36px;position:relative;overflow:hidden;border-bottom:3px solid var(--copper);}
+.document-header::before{content:'';position:absolute;top:0;right:0;width:260px;height:100%;background:linear-gradient(135deg,transparent 40%,rgba(59,130,182,0.04));pointer-events:none;}
+.brand-line{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--copper);margin-bottom:14px;}
+.document-title{font-family:'DM Serif Display',serif;font-size:32px;font-weight:400;line-height:1.2;color:var(--copper);margin-bottom:8px;}
+.document-subtitle{font-size:14px;font-weight:300;color:var(--text-secondary);max-width:520px;}
+.doc-id-strip{display:flex;gap:24px;margin-top:20px;padding-top:16px;border-top:1px solid var(--section-divider);flex-wrap:wrap;}
+.doc-id-item{font-family:'IBM Plex Mono',monospace;font-size:11px;flex-shrink:0;}.doc-id-item:last-child{flex:1;}
+.doc-id-item label{color:var(--text-secondary);display:block;margin-bottom:2px;}
+.doc-id-item input{color:var(--text-primary);background:transparent;border:none;border-bottom:1px solid var(--field-border);font-family:inherit;font-size:inherit;padding:2px 0;width:140px;outline:none;}
+.doc-id-item:last-child input{width:100%;}.doc-id-item input::placeholder{color:var(--text-helper);}.doc-id-item input:focus{border-bottom-color:var(--copper);}
+.toolbar{position:sticky;top:0;z-index:100;background:var(--warm-white);border-bottom:1px solid var(--section-divider);padding:8px 24px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.tb{font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;padding:6px 14px;border:1px solid var(--field-border);border-radius:4px;background:var(--warm-white);color:var(--text-secondary);cursor:pointer;transition:all 0.15s;white-space:nowrap;}
+.tb:hover{border-color:var(--copper);color:var(--copper);}.tb.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.tb-save{background:var(--copper);color:#fff;border-color:var(--copper);}.tb-save:hover{background:#2d6da0;}
+.progress-bar{display:flex;gap:3px;align-items:center;margin-left:auto;}
+.progress-pip{width:8px;height:8px;border-radius:50%;background:var(--sand);transition:background 0.3s;}.progress-pip.filled{background:var(--copper);}
+.progress-text{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--stone);margin-left:6px;}
+.section-nav{position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:4px;max-height:80vh;overflow-y:auto;}
+.section-nav a{display:block;width:28px;height:28px;border-radius:50%;background:var(--warm-white);border:1px solid var(--section-divider);color:var(--text-secondary);font-size:10px;font-weight:600;text-align:center;line-height:28px;text-decoration:none;transition:all 0.15s;}
+.section-nav a:hover,.section-nav a.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.content-area{padding:0 48px 48px;}
+.section-block{padding-top:32px;}
+.section-header{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--copper);margin-bottom:20px;}
+.section-number{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--copper);background:var(--copper-glow);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.section-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--charcoal);}
+.field-group{margin-bottom:24px;border:1px solid var(--section-divider);border-radius:6px;overflow:hidden;}
+.field-group-header{background:var(--copper);color:#fff;padding:10px 16px;font-weight:600;font-size:13px;letter-spacing:0.3px;}
+.field-group-body{padding:16px;}
+.field-row{display:flex;gap:16px;margin-bottom:12px;}
+.field-unit{flex:1;min-width:140px;}
+.field-label{font-size:12px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:4px;}
+.helper-text{display:none;font-size:11px;color:var(--text-helper);margin-top:2px;font-style:italic;margin-bottom:4px;}
+.helpers-visible .helper-text{display:block;}
+input,select,textarea{width:100%;padding:8px 10px;font-family:'IBM Plex Sans',sans-serif;font-size:13px;border:1px solid var(--field-border);border-radius:4px;background:var(--field-bg);color:var(--text-primary);transition:border-color 0.15s,box-shadow 0.15s;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--copper);box-shadow:0 0 0 3px rgba(59,130,182,0.1);}
+textarea{resize:vertical;min-height:60px;overflow:auto;}
+.photo-checklist{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.photo-item{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;background:var(--cream);border-radius:5px;border:1px solid var(--section-divider);}
+.photo-item input[type=checkbox]{accent-color:var(--copper);margin-top:3px;width:auto;}
+.ai-note{background:var(--alert-bg);border-left:3px solid var(--alert-border);padding:10px 14px;margin:12px 0;border-radius:0 5px 5px 0;font-size:12px;color:var(--text-secondary);}
+.ai-note strong{color:var(--copper);font-size:11px;text-transform:uppercase;letter-spacing:0.5px;}
+.warn-box{background:#fff8e1;border-left:3px solid #f59e0b;padding:12px 16px;border-radius:0 6px 6px 0;font-size:12px;color:#78350f;margin:12px 0;}
+.warn-box strong{display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;color:#d97706;}
+.scope-table{width:100%;border-collapse:collapse;font-size:13px;}
+.scope-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.scope-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.scope-table tr:hover{background:var(--copper-glow);}
+.scope-table input[type=checkbox]{accent-color:var(--copper);width:auto;}
+.scope-table textarea{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-height:60px;resize:vertical;overflow:auto;}
+.scope-table td:first-child{min-width:34px;width:34px;}.scope-table td:nth-child(2){min-width:240px;}.scope-table td:nth-child(3){min-width:220px;}
+.resp-table{width:100%;border-collapse:collapse;font-size:13px;}
+.resp-table th{text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.resp-table th:first-child{text-align:left;}.resp-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:middle;}
+.resp-table td:not(:first-child){text-align:center;}.resp-table input[type=radio]{accent-color:var(--copper);width:auto;}
+.clarity-card{border:1px solid var(--section-divider);border-radius:6px;margin-bottom:10px;overflow:hidden;}
+.clarity-card-title{background:var(--cream);padding:9px 14px;font-size:13px;font-weight:500;color:var(--charcoal);border-bottom:1px solid var(--section-divider);}
+.clarity-row{display:flex;flex-wrap:wrap;}
+.clarity-cell{flex:1;min-width:80px;padding:10px 14px;display:flex;flex-direction:column;align-items:center;gap:5px;border-right:1px solid var(--section-divider);}
+.clarity-cell:last-child{border-right:none;}
+.clarity-cell span{font-size:10px;color:var(--text-secondary);font-weight:600;text-transform:uppercase;letter-spacing:0.4px;}
+.clarity-cell input[type=checkbox]{accent-color:var(--copper);width:18px;height:18px;}
+.run-table{width:100%;border-collapse:collapse;font-size:13px;}
+.run-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.run-table td{padding:6px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.run-table input[type=text],.run-table input[type=number]{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;}
+.run-table select{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;}
+.run-table textarea{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;min-height:60px;resize:vertical;overflow:auto;}
+.add-item-btn{display:flex;align-items:center;gap:6px;margin-top:12px;padding:8px 16px;font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;color:var(--copper);background:transparent;border:1px dashed var(--copper);border-radius:5px;cursor:pointer;transition:all 0.15s;width:100%;justify-content:center;}
+.add-item-btn:hover{background:var(--copper-glow);border-style:solid;}
+.add-item-btn svg{width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2;}
+.remove-row-btn,.remove-item-btn{background:none;border:none;color:#c0392b;cursor:pointer;font-size:16px;padding:2px 6px;opacity:0.4;transition:opacity 0.15s;line-height:1;}
+.remove-row-btn:hover,.remove-item-btn:hover{opacity:1;}
+.added-item{border:1px solid var(--section-divider);border-radius:5px;padding:14px 16px;margin-top:10px;background:var(--cream);animation:slideIn 0.2s ease;}
+@keyframes slideIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+.sig-line{border-bottom:1px solid var(--charcoal);min-height:36px;margin:8px 0 4px;width:100%;}
+.sig-label{font-size:10px;color:var(--text-helper);text-transform:uppercase;letter-spacing:0.5px;}
+.export-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;justify-content:center;align-items:center;}
+.export-overlay.show{display:flex;}
+.export-panel{background:#fff;border-radius:10px;padding:32px;max-width:480px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.3);max-height:90vh;overflow-y:auto;}
+.export-title{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:8px;}
+.export-subtitle{font-size:13px;color:var(--text-secondary);margin-bottom:20px;}
+.gap-list{max-height:200px;overflow-y:auto;font-size:12px;color:#c0392b;margin:8px 0 16px;padding:8px;background:#fef6f6;border-radius:5px;line-height:1.6;}
+.export-option{display:flex;gap:14px;padding:14px;border:1px solid var(--section-divider);border-radius:8px;cursor:pointer;transition:all 0.15s;margin-bottom:10px;}
+.export-option:hover{border-color:var(--copper);background:var(--copper-glow);}
+.export-icon{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0;}
+.export-icon.json{background:#e8f5e9;color:#2e7d32;}.export-icon.pdf{background:#fce4ec;color:#c62828;}
+.export-text h3{font-size:14px;margin-bottom:2px;}.export-text p{font-size:12px;color:var(--text-secondary);}
+.export-cancel{width:100%;padding:10px;border:1px solid var(--section-divider);border-radius:6px;background:transparent;color:var(--text-secondary);cursor:pointer;font-size:13px;margin-top:6px;}
+.toast{position:fixed;bottom:24px;right:24px;padding:12px 20px;border-radius:6px;color:#fff;font-size:13px;font-weight:500;z-index:300;animation:slideIn 0.3s ease;display:none;}
+.toast.success{background:#2e7d32;display:block;}.toast.error{background:#c62828;display:block;}
+.document-footer{padding:24px 48px;background:var(--cream);color:var(--text-secondary);font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:2px solid var(--copper);}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px;}
+select{min-width:0;max-width:100%;}td select,td input,td textarea{min-width:60px;}
+@media(max-width:768px){.document-header{padding:28px 24px 24px;}.document-title{font-size:24px;}.content-area{padding:0 16px 32px;}.field-row{flex-direction:column;}.photo-checklist{grid-template-columns:1fr;}.section-nav{display:none;}.document-footer{flex-direction:column;padding:20px 24px;}.doc-id-strip{gap:16px;}.doc-id-item input{width:120px;}.clarity-row{flex-direction:column;}.clarity-cell{flex-direction:row;justify-content:space-between;border-right:none;border-bottom:1px solid var(--section-divider);}}
+</style></head>
+<body><div class="document-container" id="docContainer">
+<header class="document-header">
+  <div class="brand-line">UtahBidScopes&trade; by UtahHomeandGarden.com</div>
+  <h1 class="document-title">Fencing &amp; Gates &mdash; Field Data Collection</h1>
+  <p class="document-subtitle">Category N-03 | Utah License: S420. Wood, vinyl, ornamental iron, chain link, composite fencing, and gate installation.</p>
+  <div class="doc-id-strip">
+    <div class="doc-id-item"><label>DOC ID</label><div class="helper-text">Auto-assigned or enter your tracking ID.</div><input type="text" data-field="doc_id" placeholder="UBS-N03-XXXX"></div>
+    <div class="doc-id-item"><label>DATE</label><div class="helper-text">Date of on-site data collection.</div><input type="date" data-field="doc_date"></div>
+    <div class="doc-id-item"><label>COLLECTOR</label><div class="helper-text">Full name of person collecting data on-site.</div><input type="text" data-field="collector_name" placeholder="Full name"></div>
+  </div>
+</header>
+<div class="toolbar no-print">
+  <button class="tb" onclick="toggleHelpers()" id="helperBtn">Show Helpers</button>
+  <button class="tb" onclick="document.getElementById('loadInput').click()">Load File</button>
+  <input type="file" id="loadInput" accept=".ubsfield" style="display:none" onchange="loadFromFile(event)">
+  <button class="tb tb-save" onclick="openExport()">&#x1F4BE; Save &amp; Export</button>
+  <button class="tb" onclick="clearAll()">Clear All</button>
+  <div class="progress-bar" id="progressBar"></div>
+  <span class="progress-text" id="progressText">0%</span>
+</div>
+<nav class="section-nav no-print">
+  <a href="#s01" title="1: Property">1</a>
+  <a href="#s02" title="2: Contact">2</a>
+  <a href="#s03" title="3: Utah Conditions">3</a>
+  <a href="#sA" title="A: Planning">A</a>
+  <a href="#sB" title="B: Posts">B</a>
+  <a href="#sC" title="C: Panels">C</a>
+  <a href="#sD" title="D: Gates">D</a>
+  <a href="#sE" title="E: Completion">E</a>
+  <a href="#s04" title="4: Responsibility">4</a>
+  <a href="#s05" title="5: Scope Clarity">5</a>
+  <a href="#s06" title="6: Run Log">6</a>
+  <a href="#s07" title="7: Photos">7</a>
+  <a href="#s08" title="8: Signatures">8</a>
+</nav>
+<div class="content-area">
+
+<!-- SECTION 1 -->
+<div class="section-block" id="s01" data-section="s01">
+<div class="section-header"><div class="section-number">1</div><h2 class="section-title">Property &amp; Project Overview</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Fence material, total linear footage, post depth specification, and pool fence requirement are the four most critical routing fields. Material determines post type, setting method, and maintenance scope. Linear footage is the primary bid comparison unit -- if contractors count different footage, bids are not comparable. Pool fence triggers code-specific scope language. Missing post depth spec = AI cannot flag frost-heave risk in bid comparison.</div>
+
+<div class="field-group"><div class="field-group-header">Property Information</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Property Address</div><div class="helper-text">Full street address. Canyon-mouth locations (Emigration, Parleys, Cottonwood, Weber canyons) flag wind-rated construction requirements. HOA likelihood flags by neighborhood. Elevation flags frost depth for post setting depth confirmation.</div><textarea data-field="property_address" placeholder="Street address" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">City / Zip</div><div class="helper-text">City and ZIP. Used to identify local permit requirements, HOA likelihood, WUI designation affecting fence height near fire zones, and municipal setback rules. Most Utah cities require a fence permit -- confirm before installation begins.</div><textarea data-field="property_city_zip" placeholder="City, UT  XXXXX" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Total Linear Feet</div><div class="helper-text">Total fence length in linear feet -- the primary pricing and bid comparison unit. Measure all runs. If replacing an existing fence, measure actual fence line (may differ from property line). Document each run separately in Section 6 for accurate material takeoff. Approximate is fine here -- contractor verifies at layout.</div><textarea data-field="total_linear_feet" placeholder="e.g. 320 linear feet total (front: 80 ft, back: 160 ft, sides: 80 ft)" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Desired Start Date</div><div class="helper-text">Concrete post setting requires temperatures above 40F -- winter installation requires cold-weather concrete procedures. Wood posts are best set in non-frozen ground. Post holes in frozen ground are extremely difficult to dig and may require power equipment at additional cost. Spring and fall are ideal installation seasons in Utah.</div><input type="date" data-field="desired_start"></div>
+</div>
+<div id="s01_prop_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_prop_extras','Property Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Property Detail</button>
+</div></div>
+
+<div class="field-group"><div class="field-group-header">Fence Material &amp; Design</div><div class="field-group-body">
+<div class="warn-box"><strong>&#x26A0; Post Depth Is the #1 Quality Indicator &mdash; and the Most Commonly Skimped Step</strong>Utah's frost depth is 36 inches in most areas. Posts set shallower than the frost line will heave upward as the ground freezes, tilting the fence within 1-3 winters. For a 6-foot fence, posts must be a minimum of 8-9 feet total length with 36 inches underground. The rule of thumb: 1/3 of the total post length below grade. This is the single most important spec to compare across all bids. A low bidder who sets posts 24 inches deep instead of 36 inches saves $300-600 in labor and delivers a fence that fails in 2-3 winters. Ask every bidding contractor: what is your post depth spec for Utah frost conditions? Document the answer in Section 8.</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Primary Fence Material</div><div class="helper-text">Cedar (most popular Utah wood fence): beautiful natural look, good rot resistance, requires staining/sealing every 2-3 years in Utah UV, grays quickly without treatment. Pressure-treated pine: more rot-resistant than cedar, less attractive natural color, good for posts even in cedar panel fences. Vinyl: zero maintenance, UV-stable colors, brittle in extreme cold (can crack when hit), heavy snow loading can bend panels -- clear after major snowfall. Ornamental iron: extremely durable, requires periodic rust treatment at welds and cut ends, hot in direct Utah sun. Aluminum: rust-proof, lighter than iron, looks similar. Chain link: most economical, very durable, no privacy, various coatings. Composite (SimTek, Trex, Deckorators): wood-like appearance, zero maintenance, very UV stable, HOA-popular in Utah.</div>
+<select data-field="fence_material"><option value="">-- Select Material --</option><option>Cedar (natural wood -- stain/seal required every 2-3 years)</option><option>Pressure-treated pine (more rot-resistant, less attractive natural)</option><option>Vinyl (zero maintenance -- brittle in cold, clear snow load)</option><option>Ornamental iron / steel (very durable -- rust treatment at welds)</option><option>Aluminum (rust-proof, lighter than iron)</option><option>Chain link (economical, no privacy, very durable)</option><option>Composite (SimTek, Trex -- wood look, zero maintenance)</option><option>Mixed materials (specify in notes)</option></select></div>
+<div class="field-unit"><div class="field-label">Fence Style</div><div class="helper-text">Privacy (solid): 6-foot standard, full visual barrier, most popular in Utah backyards, most affected by wind loading. Board-on-board: alternating overlapping boards, full privacy but wind passes through the offset gaps -- dramatically better wind resistance for canyon locations. Semi-privacy: boards with small gaps, partial screening, less wind resistance. Picket: decorative, front yards, low height, no privacy intent. Ranch rail: rural look, no privacy, post and rail construction. Ornamental/iron: decorative, security without privacy. Chain link: security and pet containment without privacy.</div>
+<select data-field="fence_style"><option value="">-- Select Style --</option><option>Privacy (solid -- 6 ft, full visual barrier)</option><option>Board-on-board (privacy with wind-pass gaps -- best for canyon locations)</option><option>Semi-privacy (partial gaps)</option><option>Picket (decorative, front yard)</option><option>Ranch rail (rural, post and rail)</option><option>Ornamental / iron (decorative security)</option><option>Chain link (security / pet containment)</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Fence Height</div><div class="helper-text">4 ft: typical picket, front yard in many HOAs and municipalities (check local code -- many limit front yard to 4 ft). 5 ft: semi-privacy, some HOA requirements. 6 ft: standard privacy fence, most common Utah backyard fence, typically the maximum allowed without permit in many cities. 8 ft: requires permit in most Utah cities, unusual for residential. Pool fence: 48-inch (4 ft) minimum per IRC -- confirm local requirements. Confirm with local building department before ordering materials.</div>
+<select data-field="fence_height"><option value="">-- Select --</option><option>4 ft (picket, front yard, pool minimum per IRC)</option><option>5 ft (semi-privacy)</option><option>6 ft (standard privacy -- most common Utah backyard)</option><option>8 ft (permit required in most Utah cities)</option><option>Variable (detail in fence run log, Section 6)</option></select></div>
+<div class="field-unit"><div class="field-label">Pool Fence Required?</div><div class="helper-text">Utah adopts IRC pool barrier requirements. Mandatory for any pool or spa: minimum 48-inch height, no openings that pass a 4-inch sphere, no climbable features on the outside, self-closing and self-latching gates opening outward from the pool area, latch height at 54 inches or higher from grade (or on pool side). This is a safety code requirement -- not optional. Non-compliant pool fencing is a liability and may violate homeowner insurance terms. Document clearly for AI code language generation.</div>
+<select data-field="pool_fence"><option value="">-- Select --</option><option>Yes - Pool or spa on property (IRC pool barrier code required)</option><option>No pool or spa</option><option>Pool planned (future-proof design now)</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Number of Gates</div><div class="helper-text">Walk gates (single or double): pedestrian access, typically 36-48 inches wide. Drive gates (double or sliding): vehicle access, typically 10-16 feet wide for double swing or sliding. Gate posts must be set deeper and with heavier posts than line posts -- gates create significant lateral load on the post from daily use and wind. Document count and type of each gate for accurate pricing.</div><textarea data-field="num_gates" placeholder="e.g. 2 walk gates (36-in), 1 double drive gate (12-ft opening). Or: 1 pool gate (self-closing required)." rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Existing Fence to Remove?</div><div class="helper-text">Removing and disposing of an existing fence is significant additional work -- old posts set in concrete are especially labor-intensive to extract. Concrete posts must be broken up or pulled with equipment. Old wood fence materials may contain arsenic (older CCA-treated wood) requiring proper disposal. Cost to remove existing fence: typically $3-8 per linear foot depending on material and post setting. Document for accurate scope and bid comparison.</div>
+<select data-field="existing_fence"><option value="">-- Select --</option><option>Yes - Remove existing wood fence (posts in concrete)</option><option>Yes - Remove existing wood fence (posts in gravel -- easier)</option><option>Yes - Remove existing vinyl, metal, or chain link</option><option>Yes - Partial removal (some sections replaced)</option><option>No existing fence (new installation)</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Budget Range</div><div class="helper-text">Wood privacy fence (cedar): $25-50 per linear foot installed. Vinyl privacy: $30-55 per linear foot. Ornamental iron: $40-80 per linear foot. Chain link: $15-30 per linear foot. Composite (SimTek): $45-75 per linear foot. Gates: walk gate $400-800, double drive gate $1,500-4,000+. Automated gate: add $1,500-5,000 for motor, controller, and safety sensors. These are 2024-2025 Utah estimates including materials and labor.</div>
+<select data-field="budget_range"><option value="">-- Select --</option><option>Under $5,000</option><option>$5,000 - $10,000</option><option>$10,000 - $20,000</option><option>$20,000 - $40,000</option><option>$40,000+</option><option>TBD</option></select></div>
+<div class="field-unit"><div class="field-label">Gate Automation?</div><div class="helper-text">Automated gates require: electric motor (swing arm or underground piston for swing gates, linear actuator or track motor for sliding gates), controller with safety features, safety sensors (photo eyes to prevent closing on person or vehicle), remote control or keypad, and often a dedicated electrical circuit. Add $1,500-5,000 for automation on top of the gate itself. Power source must be accessible to the gate location. Solar-powered motors are available for remote locations.</div>
+<select data-field="gate_automation"><option value="">-- Select --</option><option>Yes - Swing gate automation</option><option>Yes - Sliding gate automation</option><option>No automation (manual hardware)</option><option>TBD</option></select></div>
+</div>
+<div id="s01_design_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_design_extras','Design Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Design Detail</button>
+</div></div>
+</div>
+
+<!-- SECTION 2 -->
+<div class="section-block" id="s02" data-section="s02">
+<div class="section-header"><div class="section-number">2</div><h2 class="section-title">Homeowner Contact &amp; Preferences</h2></div>
+<div class="field-group"><div class="field-group-header">Contact Information</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Homeowner Name</div><textarea data-field="ho_name" placeholder="Full name" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Phone</div><div class="helper-text">Best number for property line questions and layout approval. If boundary is unclear, owner needs to decide whether to order a survey before installation. This decision should happen before material is purchased.</div><textarea data-field="ho_phone" placeholder="(801) 555-0000" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Email</div><textarea data-field="ho_email" placeholder="email@example.com" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Preferred Contact</div>
+<select data-field="ho_contact_pref"><option value="">-- Select --</option><option>Phone call</option><option>Text message</option><option>Email</option><option>No preference</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Primary Purpose of Fence</div><div class="helper-text">Privacy: visual screening from neighbors and street. Pet containment: gate hardware and bottom clearance critical -- pickets must not allow pet to squeeze through. Child safety: pool code or general containment. Security: gate locks, height, and no-climb features. Decoration / curb appeal: front yard picket or ornamental iron. Property boundary marking: legal boundary establishment. Animal control (rural): agricultural fencing requirements differ from residential.</div>
+<select data-field="fence_purpose"><option value="">-- Select --</option><option>Privacy (visual screening from neighbors)</option><option>Pet containment (dog proof bottom, hardware)</option><option>Child safety / pool barrier (code compliance)</option><option>Security (locking hardware, height, no-climb)</option><option>Decoration / curb appeal (front yard aesthetic)</option><option>Property boundary marking</option><option>Multiple purposes (detail in notes)</option></select></div>
+<div class="field-unit"><div class="field-label">Contact / Project Notes</div>
+<textarea data-field="ho_contact_notes" placeholder="Need to check with neighbor on shared south fence line. Dog is a digger -- kickboard required, bottom gap zero. HOA approval submitted." rows="2" oninput="autoGrow(this)"></textarea></div>
+</div>
+<div id="s02_extras"></div>
+<button class="add-item-btn" onclick="addItem('s02_extras','Contact Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Contact Detail</button>
+</div></div>
+</div>
+
+<!-- SECTION 3: UTAH CONDITIONS -->
+<div class="section-block" id="s03" data-section="s03">
+<div class="section-header"><div class="section-number">3</div><h2 class="section-title">Utah-Specific Site Conditions</h2></div>
+<div class="warn-box"><strong>&#x26A0; Property Line Is the #1 Neighbor Dispute in Residential Fencing</strong>Never assume a property line without verification. Existing fences -- even ones that have been in place for decades -- may not be on the actual property line. Building on the neighbor's property creates legal liability that survives the fence itself and can require removal at the owner's expense. Survey pins may have been removed, moved, or covered during landscaping or construction. A licensed survey costs $300-600 and eliminates the dispute entirely. If the owner cannot locate all four property corners with survey pins, order a survey before installation begins. "I think the line is about here" is not good enough when a $10,000 fence is going in.</div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Property line verification status, canyon wind exposure, soil type, sprinkler overspray, HOA requirements, and Blue Stakes status are the six Utah-specific conditions that most affect fencing scope, post design, and installation method. Wind exposure is the most underspecified condition in low-bid proposals -- it changes post depth, post spacing, and construction method significantly for canyon-mouth locations.</div>
+
+<div class="field-group"><div class="field-group-header">Site &amp; Soil Conditions</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Soil Type Along Fence Line</div><div class="helper-text">Heavy clay (most Wasatch Front): grips posts well once compacted, but expands and contracts with moisture -- creates lateral force on posts over time. Requires gravel at post bottom for drainage. Sandy: posts less stable, may require larger diameter holes and more concrete. Rocky: post hole digging is extremely difficult (may require power auger or jack hammer), additional labor cost should be expected. Caliche hardpan: similar to rock, very difficult digging. Soil type directly affects post setting method and labor cost.</div>
+<select data-field="soil_type"><option value="">-- Select --</option><option>Heavy clay (typical Wasatch Front -- gravel drainage at post base required)</option><option>Sandy or gravelly (posts less stable -- larger holes or more concrete)</option><option>Rocky (difficult digging -- additional labor cost expected)</option><option>Caliche hardpan (very difficult -- power equipment likely needed)</option><option>Mixed (varies along fence line)</option><option>Unknown -- assess on site</option></select></div>
+<div class="field-unit"><div class="field-label">Canyon Wind Exposure</div><div class="helper-text">Canyon-mouth locations in Utah experience 60-80+ mph gusts: Emigration, Parleys, Millcreek, Big and Little Cottonwood, American Fork, Spanish Fork, Weber canyons, and exposed bench properties along the Wasatch Front. Standard privacy fence construction (8-ft post spacing, 2x3 rails, solid pickets) fails in these conditions -- panels act as a sail. Wind-rated design: 6-ft post spacing instead of 8-ft, deeper posts (42+ inches), steel reinforcement in wood posts, board-on-board instead of solid (wind passes through gaps), stronger rail-to-post connections. This significantly increases cost -- but prevents fence failure in the first winter.</div>
+<select data-field="wind_exposure"><option value="">-- Select --</option><option>Canyon mouth or exposed bench (60+ mph gusts -- wind-rated design required)</option><option>Moderate wind (open lot, typical Wasatch Front)</option><option>Protected (neighbors and structures block prevailing wind)</option><option>Unknown -- assess on site</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Property Line Verification Status</div><div class="helper-text">Survey pins (iron rods) at property corners are the legal reference for fence placement. How many are located and confirmed? If any corner pins are missing, a licensed surveyor must locate or set them before fence installation. The contractor should not assume a property line without verification. If the owner is placing the fence a few inches inside their own property line (setback from property line), that decision should be documented in writing.</div>
+<select data-field="property_line_status"><option value="">-- Select --</option><option>All survey pins located and confirmed (no survey needed)</option><option>Some pins found, some missing (partial survey or locate needed)</option><option>No pins located (survey required before installation)</option><option>Fence placed inside property line (owner's choice -- document setback)</option><option>Unknown -- assess before layout</option></select></div>
+<div class="field-unit"><div class="field-label">Slope Along Fence Line</div><div class="helper-text">Flat ground: straightforward panel installation. Moderate slope: stepped panels (panels installed level, with gaps at base stepping down the slope) or racked panels (panels follow the slope angle -- works with some vinyl and iron systems, not typically with wood). Steep slope: stepped is usually the only option for wood and vinyl. Board-on-board follows slope better than panel systems. Stepped vs. racked affects material quantities (stepped uses more pickets to fill gaps) and labor. Document each run's slope condition in Section 6.</div>
+<select data-field="slope_condition"><option value="">-- Select --</option><option>Flat or nearly flat (straightforward installation)</option><option>Moderate slope (stepped or racked panels)</option><option>Steep slope (stepped panels -- gaps at base)</option><option>Variable (detail by run in Section 6)</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Sprinkler Overspray on Fence?</div><div class="helper-text">Secondary water (untreated canal water) sprinkler overspray is one of the most common accelerators of fence deterioration in Utah. Secondary water is high in minerals that deposit white scale on vinyl (permanent staining), promotes rust at welds and cut ends on iron (accelerated rust), and keeps wood constantly moist (root rot). If any irrigation zones spray directly onto the fence or spray drift lands on the fence regularly, document for AI scope language and contractor advisory. Adjusting head angles before fence installation is strongly recommended.</div>
+<select data-field="sprinkler_overspray"><option value="">-- Select --</option><option>Yes - Direct sprinkler contact on fence (adjust heads before install)</option><option>Yes - Secondary water (mineral deposits -- vinyl will stain)</option><option>Minimal overspray</option><option>No sprinkler contact</option><option>Unknown</option></select></div>
+<div class="field-unit"><div class="field-label">Tree Roots Along Fence Line</div><div class="helper-text">Mature trees within 10-15 feet of the fence line may have significant root systems that interfere with post hole digging. Root-cutting during post hole installation can damage or kill mature trees if major roots are severed. If large trees are present along the fence line, this must be assessed before bidding -- root navigation is additional labor and may require hand-digging rather than power auger. This is a common source of scope disputes between homeowners and fence contractors.</div>
+<select data-field="tree_roots"><option value="">-- Select --</option><option>Yes - Mature trees with potential root conflict (assess before bidding)</option><option>Yes - Some trees but minor root risk</option><option>No significant trees along fence line</option><option>Unknown -- assess during layout</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">HOA Fence Requirements</div><div class="helper-text">Utah HOAs often have very specific fence requirements: approved materials (some require only SimTek composite or specific vinyl brands), maximum height (4 ft front, 6 ft rear is a common split), color requirements (some mandate only tan, white, or wood-tone), style requirements (iron/aluminum on front and side yards, wood only in rear), gate hardware requirements. Some require submitted plans and written approval BEFORE purchasing materials. HOA violations can require fence removal at owner's expense. Get written approval before any material is ordered or installed.</div>
+<select data-field="hoa_requirements"><option value="">-- Select --</option><option>Yes - Written HOA approval required before any installation</option><option>Yes - Specific material and style requirements (document)</option><option>HOA exists but no fence restrictions</option><option>No HOA</option><option>Unknown -- check CC&amp;Rs before designing</option></select></div>
+<div class="field-unit"><div class="field-label">Blue Stakes (811) Completed?</div><div class="helper-text">Utility locate is required by Utah law before any post hole digging. Fence post holes routinely encounter: irrigation lines (expensive if pressurized), gas lines (life-safety emergency), electrical conduit (safety and expensive repair), cable and telecom (expensive repair). Call 811 or utahbluestakes.org 2-3 business days before installation. This is free, takes 2 minutes, and is legally required. Do NOT allow post hole digging to begin without clearance.</div>
+<select data-field="blue_stakes"><option value="">-- Select --</option><option>Yes - Blue Stakes called, clearance confirmed</option><option>No - Must call before any post holes</option><option>Contractor will call</option></select></div>
+</div>
+<div id="s03_extras"></div>
+<button class="add-item-btn" onclick="addItem('s03_extras','Site Condition Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Site Condition Detail</button>
+</div></div>
+</div>
+
+<!-- SECTION A: PLANNING -->
+<div class="section-block" id="sA" data-section="sA">
+<div class="section-header"><div class="section-number">A</div><h2 class="section-title">A. Planning &amp; Layout</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Blue Stakes, property line verification, permit application, HOA approval, and neighbor notification for shared-boundary fences are the five planning items that most commonly cause project delays and disputes when missed. A fence installed without Blue Stakes clearance is illegal. A fence on the wrong side of the property line creates legal liability. A fence installed without HOA approval may require removal.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; A. Planning &amp; Layout</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_a">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sa_0_c"></td><td>Blue Stakes (811) utility locate completed for entire fence line before any post holes</td><td><textarea data-field="sa_0_n" placeholder="Call date: ___. Clearance date: ___. Markings confirmed. No post holes until clearance received for every section." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_1_c"></td><td>Property line verification: survey pins located for all corners of fence line</td><td><textarea data-field="sa_1_n" placeholder="Survey pins: all located / partial / none. If missing: survey ordered ($300-600). Fence placement: on line or X inches inside." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_2_c"></td><td>Fence layout: post locations marked, gate locations confirmed, corner and end post positions staked</td><td><textarea data-field="sa_2_n" placeholder="Post spacing: 6 ft OC (wind-exposed) or 8 ft OC (standard). Gate openings: confirmed with owner before staking. Corners: confirmed." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_3_c"></td><td>Permit application submitted (most Utah cities require fence permit -- especially over 6 ft or in front yard)</td><td><textarea data-field="sa_3_n" placeholder="Jurisdiction: ___. Permit type: fence. Height and location submitted. Applied: ___. Approval: ___. Inspection required: yes / no." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_4_c"></td><td>HOA architectural review submitted and written approval received before materials ordered</td><td><textarea data-field="sa_4_n" placeholder="HOA submission date: ___. Written approval received: ___. Conditions if any: ___. Required material/style: ___." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_5_c"></td><td>Neighbor notification for shared-boundary fences (common courtesy, may be legally required)</td><td><textarea data-field="sa_5_n" placeholder="Shared fence runs: ___. Neighbor notified: yes / no. Cost-sharing discussion: ___. Neighbor contact: ___." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_6_c"></td><td>Slope treatment plan: stepped panels, racked panels, or contoured to grade -- documented per run</td><td><textarea data-field="sa_6_n" placeholder="Each sloped run: stepped (level panels, gap at base) vs. racked (panels follow slope). Gap treatment at base: kickboard or rock." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_7_c"></td><td>Wind-rated design (if canyon or exposed location): deeper posts, 6-ft OC spacing, board-on-board, reinforced rails</td><td><textarea data-field="sa_7_n" placeholder="Wind-rated: post depth X inches. Post spacing: 6 ft OC. Construction: board-on-board or standard. Rail connections: brackets or mortise." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sA_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sA_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION B: POST INSTALLATION -->
+<div class="section-block" id="sB" data-section="sB">
+<div class="section-header"><div class="section-number">B</div><h2 class="section-title">B. Post Installation</h2></div>
+<div class="warn-box"><strong>&#x26A0; Concrete vs. Gravel Post Setting: Know the Difference for Utah</strong>Both methods work in Utah when done correctly -- but they work differently. Concrete: strongest lateral resistance, best for gate posts and wind-exposed locations, fastest setting. BUT concrete holds moisture against the post base -- for wood posts this creates a rot pocket where the post enters the concrete. Gravel (tamped): water drains away from the post base, significantly extending wood post life, but provides less lateral resistance and can loosen in sandy soil. Best practice for wood posts in Utah: 4-6 inches of gravel at the bottom of the hole for drainage, then concrete above the gravel zone, with concrete crowned above grade to shed water. Steel and vinyl posts: always concrete. Ask every bidding contractor which method they use for wood posts and why.</div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Post depth (36-inch minimum for 6-ft fence), post material (4x4 for line posts, 4x6 or 6x6 for gate posts), setting method (concrete vs. gravel, or best-practice combination), gravel at base, and concrete crown are the five post installation items that most directly predict fence longevity. Post depth is the single most important field in this entire instrument.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; B. Post Installation</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_b">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sb_0_c"></td><td>Post hole depth: 36-inch minimum for 6-ft fence (frost line depth -- 1/3 of total post length underground)</td><td><textarea data-field="sb_0_n" placeholder="Post depth: X inches. Total post length: X ft. In-ground: X inches. Above grade: X inches. Meets or exceeds 36-in frost line." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_1_c"></td><td>Post hole diameter: 3x post width minimum (10-12 inches for 4x4 posts)</td><td><textarea data-field="sb_1_n" placeholder="Hole diameter: X inches. Post size: 4x4 or X. Diameter ratio: Xbx. Auger size: X-inch or hand-dug." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_2_c"></td><td>Post material: 4x4 pressure-treated (wood fence line posts), 4x6 or 6x6 (gate posts and corners), steel (vinyl/iron)</td><td><textarea data-field="sb_2_n" placeholder="Line posts: 4x4 PT, grade: ___. Gate posts: 4x6 or 6x6 or steel. Corner posts: same as gate. All ground contact rated (UC4B or better)." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_3_c"></td><td>Gravel drainage at post bottom: 4-6 inches of gravel at base of each hole (prevents standing water rot at post base)</td><td><textarea data-field="sb_3_n" placeholder="Gravel type: 3/4-inch crushed stone or pea gravel. Depth at base: 4-6 inches. Tamped before post set. Critical for wood posts." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_4_c"></td><td>Post setting method: concrete (gate posts and steel/vinyl), gravel-base + concrete above (wood line posts)</td><td><textarea data-field="sb_4_n" placeholder="Method: concrete only / gravel base + concrete above (best practice for wood). Fast-setting concrete: brand. Cure time before framing." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_5_c"></td><td>Concrete crowned above grade: concrete slopes away from post on all sides to shed water (not flat or cupped)</td><td><textarea data-field="sb_5_n" placeholder="Concrete crown: formed above grade level, sloping away from post on all sides. No water pooling at post base confirmed." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_6_c"></td><td>Gate and corner posts: larger post size (4x6 or 6x6 wood, or larger steel) and deeper setting than line posts</td><td><textarea data-field="sb_6_n" placeholder="Gate posts: 4x6 or 6x6. Depth: X inches (deeper than line posts). Always concrete, no gravel-only setting. Lateral brace confirmed." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_7_c"></td><td>Posts plumbed with level: every post checked for plumb on two faces before concrete sets</td><td><textarea data-field="sb_7_n" placeholder="Plumb method: 4-ft level on two faces. Braced with stakes until concrete cures (minimum 24 hours before framing)." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_8_c"></td><td>Post spacing: 6-ft OC (wind-exposed or heavy fence), 8-ft OC (standard), per vinyl/iron manufacturer spec</td><td><textarea data-field="sb_8_n" placeholder="Post spacing: X ft OC. Rationale: wind exposure / manufacturer spec / standard. Gate posts: at gate opening width + post diameter." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_9_c"></td><td>Post caps installed on all wood posts (prevents end-grain water absorption and UV splitting)</td><td><textarea data-field="sb_9_n" placeholder="Post cap type: wood cap, metal cap, or vinyl cap. Material matches or complements fence. Installed at completion." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sB_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sB_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION C: PANEL/RAIL -->
+<div class="section-block" id="sC" data-section="sC">
+<div class="section-header"><div class="section-number">C</div><h2 class="section-title">C. Fence Panel &amp; Rail Installation</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Kickboard/rot board, good-side-out orientation, picket spacing for pool code, cap rail, and bottom clearance are the five panel installation items most commonly underspecified in fencing bids. Missing kickboard = pickets rot at base within 3-5 years in Utah's clay soil. Wrong picket spacing on pool fence = code violation and insurance liability.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; C. Fence Panel &amp; Rail Installation</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_c">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sc_0_c"></td><td>Rail installation: 2x4 rails (standard) or 2x3 rails -- top, middle, and bottom (3-rail for 6-ft fence)</td><td><textarea data-field="sc_0_n" placeholder="Rail size: 2x4 or 2x3. Count: 3 rails for 6-ft fence (top, mid, bottom). Material: same as posts (PT lumber). Attachment method." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_1_c"></td><td>Rail-to-post connection method: metal U-brackets, mortise into post, or dado -- specify for strength and water drainage</td><td><textarea data-field="sc_1_n" placeholder="Connection: metal U-bracket / mortise / dado. Mortise and dado: water drains out. Brackets: fast, strong. All fasteners: hot-dip galvanized." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_2_c"></td><td>Kickboard / rot board at base: 2x6 or 2x8 treated board at grade level, keeps pickets off soil</td><td><textarea data-field="sc_2_n" placeholder="Kickboard: 2x6 or 2x8 PT. Set at grade. Purpose: keeps pickets 2-3 inches off soil. Material: ground-contact rated PT." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_3_c"></td><td>Picket installation: spacing specified, nailed or screwed (screws preferred for longevity), consistent reveal</td><td><textarea data-field="sc_3_n" placeholder="Picket spacing: X inches (tight privacy / semi-privacy / board-on-board). Fasteners: screws (preferred) / nails. Reveal: consistent." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_4_c"></td><td>Good side faces out: finished face of pickets visible from neighbor/street (Utah custom and most city codes)</td><td><textarea data-field="sc_4_n" placeholder="Orientation confirmed: finished face (smooth side) faces outward toward neighbor/street. Rails on interior (owner's) side." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_5_c"></td><td>Board-on-board (if wind-exposed): alternating overlapping boards, wind passes through offset gaps, full privacy maintained</td><td><textarea data-field="sc_5_n" placeholder="Board-on-board: alternating pickets on both sides of rail. Overlap: X inches. Wind flows through gap between boards. Full privacy retained." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_6_c"></td><td>Pool fence picket spacing: 4-inch maximum gap (no sphere over 4 inches can pass through) -- verified per IRC</td><td><textarea data-field="sc_6_n" placeholder="Pool fence: 4-inch sphere test confirmed. No openings exceed 4 inches. Height: 48-inch minimum confirmed. No climbable horizontal rails." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_7_c"></td><td>Bottom clearance: 2-3 inches above grade (drainage) OR kickboard to grade (pet containment or pool code)</td><td><textarea data-field="sc_7_n" placeholder="Bottom clearance: 2-3 in above grade (standard) OR kickboard flush to grade (pool code / pet containment). Per code if pool." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_8_c"></td><td>Cap rail installed on top of pickets: protects picket tops from water infiltration and UV (significantly extends fence life)</td><td><textarea data-field="sc_8_n" placeholder="Cap rail: 2x4 or 2x6 on flat, spanning all picket tops. Material: same species as pickets. Mitered at corners. Protects end grain." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_9_c"></td><td>Vinyl fence: manufacturer-specified assembly, post caps, trim pieces, metal insert or larger post at gate locations</td><td><textarea data-field="sc_9_n" placeholder="Vinyl: manufacturer ___. Assembly per spec sheet. Gate post: metal insert (steel channel inside vinyl post for rigidity). Trim: factory color match." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_10_c"></td><td>Ornamental iron / aluminum: panels welded or bolted per manufacturer, finial style confirmed, powder coat color specified</td><td><textarea data-field="sc_10_n" placeholder="Iron/aluminum: panel attachment (weld / bolt). Finial: flat top / spear / ball. Powder coat color: ___. Rust inhibitor at cut ends and welds." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sC_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sC_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION D: GATES -->
+<div class="section-block" id="sD" data-section="sD">
+<div class="section-header"><div class="section-number">D</div><h2 class="section-title">D. Gates</h2></div>
+<div class="warn-box"><strong>&#x26A0; Pool Gates Must Be Self-Closing, Self-Latching, and Open Away From the Pool</strong>Utah adopts IRC pool barrier requirements. Pool gates are safety-critical and the requirements are non-negotiable: (1) Self-closing hinges that return the gate to closed position without assistance. (2) Self-latching hardware that automatically latches when the gate closes. (3) Gate opens outward away from the pool area -- NOT toward the pool. (4) Latch located at 54 inches or higher from grade, or on the pool side of the fence where a child cannot reach it from outside. A pool gate that does not meet these requirements is a safety hazard, a code violation, and a liability. Homeowner's insurance may deny claims if a child drowning occurs with a non-compliant pool gate.</div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Gate post size and depth (heavier than line posts), gate sag prevention (anti-sag hardware or steel frame), pool gate code compliance, and double gate drop rod are the four gate scope items most commonly underspecified. Gates are the highest-failure-rate component of any fence -- they take constant use and stress that line sections never see.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; D. Gates</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_d">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sd_0_c"></td><td>Gate posts: heavier size (4x6, 6x6, or steel) and deeper set than line posts -- gates create significant lateral load</td><td><textarea data-field="sd_0_n" placeholder="Gate posts: 4x6 / 6x6 / steel pipe (X-inch). Depth: X inches (deeper than line posts). Always set in concrete, no gravel-only." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_1_c"></td><td>Walk gate frame: structural frame (2x4 or 2x6 minimum), diagonal cross-brace, hardware specified</td><td><textarea data-field="sd_1_n" placeholder="Gate frame: 2x4 or 2x6 perimeter. Diagonal brace: tension wire or 2x4 from bottom hinge corner to top latch corner. Width: X inches." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_2_c"></td><td>Drive gate frame: heavy structural frame, gate width and clear opening documented, wheel support if needed</td><td><textarea data-field="sd_2_n" placeholder="Drive gate: clear opening X ft. Frame: 2x6 or heavier steel. Wheel: caster at far end for large double gates. Hinge count: 3+ per leaf." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_3_c"></td><td>Gate sag prevention: anti-sag cable kit, turnbuckle tension wire, or welded steel frame for larger gates</td><td><textarea data-field="sd_3_n" placeholder="Anti-sag: galvanized cable kit (top hinge to bottom latch corner, tensioned with turnbuckle). Or: welded steel tube frame (drive gates)." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_4_c"></td><td>Hinges: heavy-duty strap or barrel hinges, minimum 3 hinges per gate leaf, appropriate for gate weight</td><td><textarea data-field="sd_4_n" placeholder="Hinges: 3 per gate leaf. Type: heavy-duty strap / barrel. Weight rating confirmed for gate size. Hot-dip galvanized or stainless." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_5_c"></td><td>Gate latch: thumb latch (walk gates) or key lock (security), hardware material matches fence style</td><td><textarea data-field="sd_5_n" placeholder="Latch type: thumb latch / key lock / padlock-ready hasp. Material: matches fence (black iron / stainless / galvanized). Height: X in." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_6_c"></td><td>Pool gate: self-closing hinges, self-latching hardware, opens outward from pool, latch at 54+ inches from grade</td><td><textarea data-field="sd_6_n" placeholder="Pool gate: self-closing spring hinges confirmed. Self-latching hardware confirmed. Opens: outward from pool. Latch height: X inches." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_7_c"></td><td>Double gate center stop: drop rod with ground socket prevents sag, wind swing, and keeps one leaf fixed</td><td><textarea data-field="sd_7_n" placeholder="Double gate: drop rod installed in active leaf. Ground socket set in concrete. Top rod for flush closure on inactive leaf." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_8_c"></td><td>Gate clearance: adequate clearance for ground surface type (concrete, gravel, grass -- different clearances)</td><td><textarea data-field="sd_8_n" placeholder="Gate bottom clearance: X inches. Ground surface at gate: concrete / gravel / grass. Clearance confirmed for surface type and seasonal changes." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_9_c"></td><td>Automated gate: motor type, power source (hardwired or solar), safety photo eyes, remote/keypad, fail-safe operation</td><td><textarea data-field="sd_9_n" placeholder="Motor: swing arm / underground piston / linear slide. Power: hardwired (electrical permit required) / solar. Photo eyes: yes. Remote: yes." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sD_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sD_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION E: COMPLETION -->
+<div class="section-block" id="sE" data-section="sE">
+<div class="section-header"><div class="section-number">E</div><h2 class="section-title">E. Completion &amp; Handoff</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Stain or seal within 30-60 days of wood fence installation, touch-up materials left with owner, permit inspection closed, and walk of entire fence line with owner are the four completion items most often missing from fencing close-outs. First stain application on cedar fence should happen before the wood fully dries out in Utah's low-humidity climate -- within 30-60 days of installation to prevent cracking and UV graying from setting in permanently.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; E. Completion</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_e">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="se_0_c"></td><td>Final inspection: all posts plumb, all panels level and aligned, all hardware tight</td><td><textarea data-field="se_0_n" placeholder="Plumb check: every post. Level: every panel. Hardware: all fasteners checked. Any out-of-plumb or bowing corrected before close-out." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_1_c"></td><td>All gates tested: swing freely, latch securely, self-close and self-latch if pool gate</td><td><textarea data-field="se_1_n" placeholder="Each gate: opened and closed 10+ times. Latch confirmed. Pool gates: self-close and self-latch tested. Sag: none confirmed." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_2_c"></td><td>Walk entire fence line with homeowner: confirm placement, confirm good side out, inspect all sections</td><td><textarea data-field="se_2_n" placeholder="Walk with owner: entire fence line inspected together. Property line placement confirmed. Punch list documented and resolved." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_3_c"></td><td>Post hole spoils and old fence debris removed: all excavated soil, old pickets, posts, concrete chunks hauled off</td><td><textarea data-field="se_3_n" placeholder="Spoils: removed and disposed. Old fence material: hauled off. Driveway and adjacent areas cleaned. Landscaping restored." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_4_c"></td><td>Stain or seal on wood fence: first application within 30-60 days of installation (before Utah UV grays and dries the wood)</td><td><textarea data-field="se_4_n" placeholder="Stain/seal: product: ___. Color: ___. Applied: within 30-60 days. Application method: brush / spray. Owner notified of timing requirement." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_5_c"></td><td>Touch-up materials left with owner: extra pickets (6-10% overage), matching stain, extra hardware</td><td><textarea data-field="se_5_n" placeholder="Touch-up kit: X extra pickets (labeled with species and size). Stain: labeled with product name and color. Extra hinges and latch hardware." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_6_c"></td><td>Permit inspection passed and permit closed (open permits appear in title searches -- affects home sale)</td><td><textarea data-field="se_6_n" placeholder="Permit: closed. Final inspection: passed on ___. Inspection card or certificate: on file. No open permits at project close." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_7_c"></td><td>Maintenance instructions provided: stain/seal schedule for wood (every 2-3 years Utah UV), vinyl cleaning, iron rust touchup</td><td><textarea data-field="se_7_n" placeholder="Wood: stain/seal every 2-3 years. Vinyl: wash annually, clear snow after heavy snowfall. Iron: inspect welds for rust annually, touch up with rust-inhibitor paint." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_8_c"></td><td>Warranty documentation: material warranty and workmanship warranty provided in writing</td><td><textarea data-field="se_8_n" placeholder="Material warranty: picket species, post PT rating, hardware. Workmanship: X years. Pool gate compliance warranty: documented." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_9_c"></td><td>Photo documentation: before (existing fence or bare line), during (post setting depth), and completed fence</td><td><textarea data-field="se_9_n" placeholder="Before: existing condition. Post depth: tape measure in hole before concrete. After: all runs, all gates, all corners." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sE_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sE_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION 4: RESPONSIBILITY -->
+<div class="section-block" id="s04" data-section="s04">
+<div class="section-header"><div class="section-number">4</div><h2 class="section-title">Responsibility Allocation Matrix</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Fencing responsibility gaps most commonly arise around: who pays for a property survey if pins are missing, who coordinates and pays for neighbor cost-sharing on shared boundary fences, who handles ongoing stain/seal maintenance on wood fences, and who is responsible for adjusting sprinkler heads that spray the fence. All must be documented before installation begins.</div>
+<div class="field-group"><div class="field-group-header">Who Is Responsible?</div><div class="field-group-body">
+<div class="table-scroll"><table class="resp-table" id="resp_table">
+<thead><tr><th style="min-width:260px;">Responsibility</th><th style="min-width:100px;">Contractor</th><th style="min-width:100px;">Owner</th><th style="min-width:100px;">Shared</th></tr></thead>
+<tbody>
+<tr><td>Fence material and style selection</td><td><input type="radio" name="resp_0" value="contractor"></td><td><input type="radio" name="resp_0" value="owner"></td><td><input type="radio" name="resp_0" value="shared"></td></tr>
+<tr><td>Property line survey (if pins missing -- cost)</td><td><input type="radio" name="resp_1" value="contractor"></td><td><input type="radio" name="resp_1" value="owner"></td><td><input type="radio" name="resp_1" value="shared"></td></tr>
+<tr><td>HOA approval submission and timeline</td><td><input type="radio" name="resp_2" value="contractor"></td><td><input type="radio" name="resp_2" value="owner"></td><td><input type="radio" name="resp_2" value="shared"></td></tr>
+<tr><td>Neighbor notification and cost-sharing for shared boundary fence</td><td><input type="radio" name="resp_3" value="contractor"></td><td><input type="radio" name="resp_3" value="owner"></td><td><input type="radio" name="resp_3" value="shared"></td></tr>
+<tr><td>Existing fence removal and disposal</td><td><input type="radio" name="resp_4" value="contractor"></td><td><input type="radio" name="resp_4" value="owner"></td><td><input type="radio" name="resp_4" value="shared"></td></tr>
+<tr><td>Permit application and fees</td><td><input type="radio" name="resp_5" value="contractor"></td><td><input type="radio" name="resp_5" value="owner"></td><td><input type="radio" name="resp_5" value="shared"></td></tr>
+<tr><td>Stain / seal (wood fence first application)</td><td><input type="radio" name="resp_6" value="contractor"></td><td><input type="radio" name="resp_6" value="owner"></td><td><input type="radio" name="resp_6" value="shared"></td></tr>
+<tr><td>Ongoing stain / seal maintenance (every 2-3 years for wood)</td><td><input type="radio" name="resp_7" value="contractor"></td><td><input type="radio" name="resp_7" value="owner"></td><td><input type="radio" name="resp_7" value="shared"></td></tr>
+<tr><td>Sprinkler head adjustment to prevent overspray on fence</td><td><input type="radio" name="resp_8" value="contractor"></td><td><input type="radio" name="resp_8" value="owner"></td><td><input type="radio" name="resp_8" value="shared"></td></tr>
+<tr><td>Tree root navigation (extra cost if roots encountered in post holes)</td><td><input type="radio" name="resp_9" value="contractor"></td><td><input type="radio" name="resp_9" value="owner"></td><td><input type="radio" name="resp_9" value="shared"></td></tr>
+<tr><td>Snow removal from fence after heavy snowfall (vinyl sag prevention)</td><td><input type="radio" name="resp_10" value="contractor"></td><td><input type="radio" name="resp_10" value="owner"></td><td><input type="radio" name="resp_10" value="shared"></td></tr>
+<tr><td>Gate automation power source (electrical permit and trenching)</td><td><input type="radio" name="resp_11" value="contractor"></td><td><input type="radio" name="resp_11" value="owner"></td><td><input type="radio" name="resp_11" value="shared"></td></tr>
+</tbody></table></div>
+<div id="s04_resp_extras"></div>
+<button class="add-item-btn" onclick="addRespRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Responsibility Item</button>
+</div></div>
+</div>
+
+<!-- SECTION 5: SCOPE CLARITY -->
+<div class="section-block" id="s05" data-section="s05">
+<div class="section-header"><div class="section-number">5</div><h2 class="section-title">Scope Clarity Grid</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Fencing bids have consistent exclusions in low-bid proposals: (1) gravel at post base -- saves $50-100 and causes wood rot within 3-5 years, (2) kickboard/rot board -- often excluded but critical for pet containment and fence longevity, (3) stain/seal on wood -- almost always excluded, buyer assumes it's included, (4) existing fence removal -- frequently excluded or underpriced, (5) post cap installation. This grid forces explicit decisions on all 25 items for true bid comparison.</div>
+<div class="field-group"><div class="field-group-header">Item-by-Item Scope Clarification</div><div class="field-group-body">
+<div class="clarity-card"><div class="clarity-card-title">Utility locate -- Blue Stakes (811) mandatory before any post holes</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_blue_stakes_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_blue_stakes_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_blue_stakes_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_blue_stakes_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Post holes: depth (36-inch minimum), diameter, total count</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_post_holes_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_post_holes_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_post_holes_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_post_holes_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Post material and size (4x4 PT wood, 4x6 gate posts, steel, vinyl)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_post_material_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_post_material_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_post_material_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_post_material_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Post setting method (concrete, gravel, or best-practice gravel base + concrete above)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_post_setting_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_post_setting_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_post_setting_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_post_setting_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Gravel drainage at post bottom (4-6 inches -- prevents wood rot from standing water)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_post_gravel_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_post_gravel_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_post_gravel_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_post_gravel_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">All rails, pickets, or panels (material, dimensions, style)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_panels_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_panels_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_panels_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_panels_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Post caps (prevents end-grain water absorption and splitting on wood posts)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_post_caps_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_post_caps_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_post_caps_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_post_caps_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Kickboard / rot board (keeps pickets off grade -- extends fence life)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_kickboard_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_kickboard_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_kickboard_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_kickboard_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Good side faces out (Utah custom and most city codes)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_good_side_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_good_side_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_good_side_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_good_side_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Gates: count, type (walk or drive), hardware specified</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_gates_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_gates_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_gates_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_gates_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Gate automation (motor, controller, safety sensors, remote/keypad)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_gate_auto_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_gate_auto_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_gate_auto_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_gate_auto_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Pool-code-compliant gate hardware (self-closing, self-latching, 54+ inch latch)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_pool_gate_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_pool_gate_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_pool_gate_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_pool_gate_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Stain or paint on wood fence (first application -- included or separate)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_stain_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_stain_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_stain_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_stain_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Fence height (consistent or stepped on slope)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_height_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_height_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_height_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_height_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Corner and end post details (larger posts, deeper set)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_corners_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_corners_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_corners_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_corners_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Slope treatment: stepped panels, racked fence, or contoured to grade</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_slope_treatment_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_slope_treatment_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_slope_treatment_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_slope_treatment_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Existing fence removal and disposal (included or owner responsibility)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_old_fence_removal_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_old_fence_removal_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_old_fence_removal_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_old_fence_removal_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Permit application and fee (most Utah cities require fence permit)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_permit_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_permit_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_permit_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_permit_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Property line survey (who pays if current survey not available)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_survey_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_survey_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_survey_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_survey_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Neighbor coordination for shared-boundary fence</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_neighbor_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_neighbor_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_neighbor_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_neighbor_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Cleanup and post hole spoils removal</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_cleanup_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_cleanup_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_cleanup_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_cleanup_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Tree root navigation (extra labor if roots encountered during post holes)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_tree_roots_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_tree_roots_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_tree_roots_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_tree_roots_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Wind-rated construction (deeper posts, 6-ft OC, board-on-board for canyon locations)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_wind_rated_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_wind_rated_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_wind_rated_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_wind_rated_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Extra materials left with owner (pickets, rails, stain for future repairs)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_extra_materials_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_extra_materials_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_extra_materials_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_extra_materials_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Touch-up materials and maintenance schedule documentation</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_touchup_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_touchup_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_touchup_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_touchup_co"></div></div></div>
+
+<div id="s05_clarity_extras"></div>
+<button class="add-item-btn" onclick="addClarityItem()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Clarity Item</button>
+</div></div>
+</div>
+
+<!-- SECTION 6: FENCE RUN LOG -->
+<div class="section-block" id="s06" data-section="s06">
+<div class="section-header"><div class="section-number">6</div><h2 class="section-title">Fence Run Log</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> The fence run log gives the AI linear footage, height, material, slope treatment, and gate count for each individual run. Each run with different height, material, or slope treatment is a different pricing and scope unit. Missing run dimensions = linear footage cannot be verified and bid comparison unit cannot be confirmed. Run log also captures sprinkler overspray by run for targeted contractor advisory.</div>
+<div class="field-group"><div class="field-group-header">Individual Fence Run Details</div><div class="field-group-body">
+<div class="table-scroll"><table class="run-table" id="run_table">
+<thead><tr><th style="min-width:110px;">Run / Location</th><th style="min-width:70px;">Lin. Ft</th><th style="min-width:80px;">Height</th><th style="min-width:100px;">Material</th><th style="min-width:100px;">Slope Treatment</th><th style="min-width:60px;">Gates</th><th style="min-width:160px;">Notes</th></tr></thead>
+<tbody id="run_tbody">
+<tr>
+<td><textarea data-field="run_0_loc" placeholder="Front yard - north side" rows="1" oninput="autoGrow(this)"></textarea></td>
+<td><input type="number" data-field="run_0_ft" placeholder="0"></td>
+<td><select data-field="run_0_ht"><option value="">--</option><option>4 ft</option><option>5 ft</option><option>6 ft</option><option>8 ft</option></select></td>
+<td><select data-field="run_0_mat"><option value="">--</option><option>Cedar</option><option>PT pine</option><option>Vinyl</option><option>Iron</option><option>Aluminum</option><option>Chain link</option><option>Composite</option></select></td>
+<td><select data-field="run_0_slope"><option value="">--</option><option>Flat</option><option>Stepped</option><option>Racked</option><option>Contoured</option></select></td>
+<td><input type="text" data-field="run_0_gates" placeholder="0" style="width:50px;"></td>
+<td><textarea data-field="run_0_notes" placeholder="Shared with neighbor. Pool gate at east end (self-closing required)." rows="3" oninput="autoGrow(this)"></textarea></td>
+</tr>
+<tr>
+<td><textarea data-field="run_1_loc" placeholder="Back yard - south side" rows="1" oninput="autoGrow(this)"></textarea></td>
+<td><input type="number" data-field="run_1_ft" placeholder="0"></td>
+<td><select data-field="run_1_ht"><option value="">--</option><option>4 ft</option><option>5 ft</option><option>6 ft</option><option>8 ft</option></select></td>
+<td><select data-field="run_1_mat"><option value="">--</option><option>Cedar</option><option>PT pine</option><option>Vinyl</option><option>Iron</option><option>Aluminum</option><option>Chain link</option><option>Composite</option></select></td>
+<td><select data-field="run_1_slope"><option value="">--</option><option>Flat</option><option>Stepped</option><option>Racked</option><option>Contoured</option></select></td>
+<td><input type="text" data-field="run_1_gates" placeholder="0" style="width:50px;"></td>
+<td><textarea data-field="run_1_notes" placeholder="Canyon wind exposed -- board-on-board, 6-ft OC posts." rows="3" oninput="autoGrow(this)"></textarea></td>
+</tr>
+<tr>
+<td><textarea data-field="run_2_loc" placeholder="East side yard" rows="1" oninput="autoGrow(this)"></textarea></td>
+<td><input type="number" data-field="run_2_ft" placeholder="0"></td>
+<td><select data-field="run_2_ht"><option value="">--</option><option>4 ft</option><option>5 ft</option><option>6 ft</option><option>8 ft</option></select></td>
+<td><select data-field="run_2_mat"><option value="">--</option><option>Cedar</option><option>PT pine</option><option>Vinyl</option><option>Iron</option><option>Aluminum</option><option>Chain link</option><option>Composite</option></select></td>
+<td><select data-field="run_2_slope"><option value="">--</option><option>Flat</option><option>Stepped</option><option>Racked</option><option>Contoured</option></select></td>
+<td><input type="text" data-field="run_2_gates" placeholder="0" style="width:50px;"></td>
+<td><textarea data-field="run_2_notes" placeholder="Sprinkler overspray from secondary water -- adjust heads before install." rows="3" oninput="autoGrow(this)"></textarea></td>
+</tr>
+<tr>
+<td><textarea data-field="run_3_loc" placeholder="West side yard" rows="1" oninput="autoGrow(this)"></textarea></td>
+<td><input type="number" data-field="run_3_ft" placeholder="0"></td>
+<td><select data-field="run_3_ht"><option value="">--</option><option>4 ft</option><option>5 ft</option><option>6 ft</option><option>8 ft</option></select></td>
+<td><select data-field="run_3_mat"><option value="">--</option><option>Cedar</option><option>PT pine</option><option>Vinyl</option><option>Iron</option><option>Aluminum</option><option>Chain link</option><option>Composite</option></select></td>
+<td><select data-field="run_3_slope"><option value="">--</option><option>Flat</option><option>Stepped</option><option>Racked</option><option>Contoured</option></select></td>
+<td><input type="text" data-field="run_3_gates" placeholder="0" style="width:50px;"></td>
+<td><textarea data-field="run_3_notes" placeholder="Mature oak tree -- root conflict likely in 3 post locations." rows="3" oninput="autoGrow(this)"></textarea></td>
+</tr>
+</tbody></table></div>
+<div id="run_extras"></div>
+<button class="add-item-btn" onclick="addRunRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Fence Run</button>
+<div class="field-row" style="margin-top:16px;">
+<div class="field-unit"><div class="field-label">Total Linear Feet (Verified)</div><div class="helper-text">Sum of all runs above. Cross-reference with Section 1 estimate. If counts differ, note which is more accurate. Every bidding contractor must price from the same linear footage for comparable bids.</div><textarea data-field="total_lf_verified" placeholder="e.g. 280 linear feet total (front 80 + back 120 + sides 80). Matches Section 1 estimate." rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Total Gate Count</div><div class="helper-text">Sum of all gates from runs above. List by type: walk gates (single or double), drive gates, pool gates. Gates are priced separately from linear footage -- confirm count and type for accurate bid comparison.</div><textarea data-field="total_gates" placeholder="e.g. 3 gates total: 2 walk gates (36 in), 1 double drive gate (12 ft). 1 pool gate (self-closing required)." rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+</div></div>
+</div>
+
+<!-- SECTION 7: PHOTOS -->
+<div class="section-block" id="s07" data-section="s07">
+<div class="section-header"><div class="section-number">7</div><h2 class="section-title">Photo Documentation</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Post depth photos (tape measure in hole before concrete is poured) are the most critical quality verification photos in fencing -- they document that the frost-depth spec was met. These photos cannot be taken after the fact. Pool gate compliance photos document self-closing and self-latching hardware. Property line photos document where the fence was placed relative to survey pins.</div>
+<div class="field-group"><div class="field-group-header">Required Photos</div><div class="field-group-body">
+<div class="photo-checklist">
+<div class="photo-item"><input type="checkbox" data-field="photo_0"><span>Before: existing fence condition or bare fence line (all runs)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_1"><span>Before: survey pins located and flagged at all corners</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_2"><span>Blue Stakes markings in place before any post holes</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_3"><span>Post holes: tape measure showing depth (36-inch minimum) before concrete</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_4"><span>Gravel at post hole bottom (4-6 inches, before post set)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_5"><span>Posts plumbed and braced before concrete cure</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_6"><span>Concrete crowned above grade (water sheds away from post)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_7"><span>Kickboard / rot board installation at base</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_8"><span>Good side facing out (finished face toward neighbor / street)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_9"><span>Pool gate: self-closing and self-latching hardware installed</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_10"><span>Pool gate: latch height measurement (54 inches minimum)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_11"><span>Pool gate: open direction confirmed (outward from pool)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_12"><span>Gate anti-sag hardware installed</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_13"><span>After: completed fence -- all runs, all corners, all gates</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_14"><span>After: each gate latching and swinging correctly</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_15"><span>After: fence line relative to survey pins (placement documentation)</span></div>
+</div>
+<div id="s07_photo_extras"></div>
+<button class="add-item-btn" onclick="addPhotoItem()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Photo Item</button>
+<div class="field-row" style="margin-top:16px;"><div class="field-unit"><div class="field-label">Photo Notes</div>
+<textarea data-field="photo_notes" placeholder="Post depth photos taken at 3 corners -- all show 38 inches. Pool gate compliance photos taken and sent to HOA. Survey pin at NW corner relocated with surveyor." rows="2" oninput="autoGrow(this)"></textarea></div></div>
+</div></div>
+</div>
+
+<!-- SECTION 8: SIGNATURES -->
+<div class="section-block" id="s08" data-section="s08">
+<div class="section-header"><div class="section-number">8</div><h2 class="section-title">Signatures &amp; Verification</h2></div>
+<div class="field-group"><div class="field-group-header">Data Collector</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Collector Name</div><textarea data-field="sig_collector_name" placeholder="Full name" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Company</div><textarea data-field="sig_collector_company" placeholder="Company name" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Utah DOPL License # (S420)</div><div class="helper-text">Fencing requires S420 (Fencing) license through Utah DOPL. Verify at dopl.utah.gov. Gate automation with hardwired electrical requires a licensed S200 electrician for the electrical portion. Ask every bidding contractor: what is your post depth specification for Utah's 36-inch frost line? This answer immediately distinguishes quality bids from low bids.</div><textarea data-field="sig_collector_dopl" placeholder="e.g. S420-XXXXXX" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Post Depth Specification</div><div class="helper-text">The single most diagnostic quality indicator in any fencing bid. Ask every contractor: what is your post depth for a 6-foot fence in Utah? Correct answer: 36 inches minimum (frost line), preferably 38-42 inches. 24-inch answer is a red flag -- those posts heave in 2-3 winters. Document the bidding contractor's stated spec here to enable direct comparison across all bids.</div>
+<select data-field="sig_post_depth"><option value="">-- Contractor's Stated Post Depth --</option><option>42+ inches (exceeds frost line -- excellent)</option><option>36-40 inches (meets frost line -- correct)</option><option>30-35 inches (below frost line -- concern)</option><option>24 inches or less (well below frost line -- red flag)</option><option>Not specified -- must ask</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Data Collector Signature</div></div>
+<div class="field-unit"><div class="field-label">Date</div><input type="date" data-field="sig_collector_date"></div>
+</div>
+<div id="s08_coll_extras"></div>
+<button class="add-item-btn" onclick="addItem('s08_coll_extras','Collector Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Collector Note</button>
+</div></div>
+<div class="field-group"><div class="field-group-header">Homeowner Acknowledgment</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit"><div class="field-label">Homeowner Name</div><textarea data-field="sig_ho_name" placeholder="Homeowner full name" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div></div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Homeowner Signature</div></div>
+<div class="field-unit"><div class="field-label">Date</div><input type="date" data-field="sig_ho_date"></div>
+</div>
+<div id="s08_ho_extras"></div>
+<button class="add-item-btn" onclick="addItem('s08_ho_extras','Acknowledgment Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Acknowledgment Note</button>
+</div></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> GPS and timestamp auto-captured on Save. Fence material, total linear footage, post depth spec (Section 8), pool fence requirement, property line status, and wind exposure are the six most critical fields for generating a quality-differentiated N-03 bid scope. The post depth spec is the single most diagnostic quality indicator in fencing -- it separates bids that will last 20+ years from bids that fail in 2-3 winters.</div>
+</div>
+
+</div><!-- /content-area -->
+<footer class="document-footer">
+  <span>Fencing &amp; Gates (N-03) Field Data Collection v1.0</span>
+  <span>UtahBidScopes.com</span>
+  <span>&copy; 2026 Utah Home and Garden Ltd Co. All rights reserved.</span>
+</footer>
+<div class="export-overlay" id="exportOverlay">
+  <div class="export-panel">
+    <div class="export-title">Save &amp; Export</div>
+    <div class="export-subtitle" id="exportSummary">Completeness summary loading...</div>
+    <div class="gap-list" id="gapList" style="display:none"></div>
+    <div class="export-option" onclick="saveJSON()"><div class="export-icon json">{ }</div><div class="export-text"><h3>Save Project Data (.ubsfield)</h3><p>Structured data file. Reload anytime to continue or send to AI processing.</p></div></div>
+    <div class="export-option" onclick="exportPDF()"><div class="export-icon pdf">PDF</div><div class="export-text"><h3>Export as PDF</h3><p>Clean, print-ready PDF with all fields and helper text visible.</p></div></div>
+    <button class="export-cancel" onclick="closeExport()">Cancel</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+function autoGrow(el){if(el&&el.style){el.style.height="auto";el.style.height=el.scrollHeight+"px";}}
+document.addEventListener("input",function(e){if(e.target.tagName==="TEXTAREA")autoGrow(e.target);});
+document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll("textarea").forEach(function(ta){if(ta.value){autoGrow(ta);}else if(ta.placeholder){ta.value=ta.placeholder;autoGrow(ta);ta.value="";}});});
+var helpersOn=false;
+function toggleHelpers(){helpersOn=!helpersOn;document.body.classList.toggle("helpers-visible",helpersOn);var b=document.getElementById("helperBtn");b.textContent=helpersOn?"Hide Helpers":"Show Helpers";b.classList.toggle("active",helpersOn);}
+function updateProgress(){
+  var sections=document.querySelectorAll(".section-block");var bar=document.getElementById("progressBar");bar.innerHTML="";
+  var total=0,filled=0;
+  sections.forEach(function(sec){
+    var inputs=sec.querySelectorAll("input[data-field],select[data-field],textarea[data-field]");var secFilled=false;
+    inputs.forEach(function(i){
+      if(i.type==="checkbox"||i.type==="radio"){if(i.checked){secFilled=true;filled++;}total++;}
+      else if(i.tagName==="SELECT"){total++;if(i.selectedIndex>0){secFilled=true;filled++;}}
+      else{total++;if(i.value&&i.value.trim()){secFilled=true;filled++;}}
+    });
+    var pip=document.createElement("div");pip.className="progress-pip"+(secFilled?" filled":"");bar.appendChild(pip);
+  });
+  var pct=total?Math.round(filled/total*100):0;document.getElementById("progressText").textContent=pct+"%";
+}
+document.addEventListener("input",updateProgress);document.addEventListener("change",updateProgress);setTimeout(updateProgress,500);
+function showToast(msg,type){var t=document.getElementById("toast");t.textContent=msg;t.className="toast "+type;setTimeout(function(){t.className="toast";},4000);}
+function openExport(){
+  var gaps=[];
+  function chk(f,msg){var el=document.querySelector("[data-field="+JSON.stringify(f)+"]");if(!el||!(el.tagName==="SELECT"?el.selectedIndex>0:el.value.trim()))gaps.push(msg);}
+  chk("fence_material","Fence material not captured -- post type, setting method, and maintenance scope cannot be generated. Marked TBD.");
+  chk("total_linear_feet","Total linear footage not captured -- primary bid comparison unit missing. Marked TBD.");
+  chk("pool_fence","Pool fence requirement not captured -- code compliance language cannot be generated. Marked TBD.");
+  chk("property_line_status","Property line status not captured -- survey advisory cannot be generated. Marked TBD.");
+  chk("wind_exposure","Wind exposure not captured -- wind-rated design requirement cannot be flagged. Marked TBD.");
+  chk("blue_stakes","Blue Stakes status not captured -- legal requirement before post holes. Marked TBD.");
+  chk("sig_post_depth","Post depth specification not captured -- primary quality comparison field missing. Marked TBD.");
+  var allInputs=document.querySelectorAll("input[data-field],select[data-field],textarea[data-field]");
+  var total=allInputs.length,filled=0;
+  allInputs.forEach(function(el){if(el.type==="checkbox"||el.type==="radio"){if(el.checked)filled++;}else if(el.tagName==="SELECT"){if(el.selectedIndex>0)filled++;}else{if(el.value&&el.value.trim())filled++;}});
+  var pct=total?Math.round(filled/total*100):0;
+  var summary=pct+"% complete -- "+filled+" of "+total+" fields captured.";
+  if(gaps.length)summary+=" "+gaps.length+" critical gap"+(gaps.length>1?"s":"")+" identified.";
+  document.getElementById("exportSummary").textContent=summary;
+  var gl=document.getElementById("gapList");
+  if(gaps.length){gl.innerHTML=gaps.map(function(g){return "<div style='margin-bottom:5px;'>"+g+"</div>";}).join("");gl.style.display="block";}
+  else{gl.innerHTML="";gl.style.display="none";}
+  document.getElementById("exportOverlay").classList.add("show");
+}
+function closeExport(){document.getElementById("exportOverlay").classList.remove("show");}
+function collectData(){
+  var fields={},radioGroups={};
+  document.querySelectorAll("[data-field]").forEach(function(el){
+    var f=el.getAttribute("data-field");
+    if(el.type==="checkbox")fields[f]=el.checked;
+    else if(el.type==="radio"){if(el.checked)radioGroups[el.name]=el.value;}
+    else if(el.tagName==="SELECT")fields[f]={value:el.value,selectedIndex:el.selectedIndex};
+    else fields[f]=el.value;
+  });
+  return{meta:{doc:"UBS-N03 Fencing and Gates Field Data",version:"1.0",timestamp:new Date().toISOString(),gps:{lat:null,lon:null}},fields:fields,radioGroups:radioGroups};
+}
+function saveJSON(){
+  closeExport();var data=collectData();
+  var addr=document.querySelector("[data-field=property_address]");
+  var slug=addr&&addr.value.trim()?addr.value.trim().replace(/[^a-zA-Z0-9]/g,"-").substring(0,30):"N03";
+  var fn="UBS-N03-"+slug+"-"+new Date().toISOString().slice(0,10)+".ubsfield";
+  var str=JSON.stringify(data,null,2);
+  if(navigator.geolocation){navigator.geolocation.getCurrentPosition(function(pos){data.meta.gps={lat:pos.coords.latitude,lon:pos.coords.longitude};str=JSON.stringify(data,null,2);doSave(str,fn);},function(){doSave(str,fn);},{timeout:5000});}
+  else{doSave(str,fn);}
+}
+function doSave(str,fn){
+  if(navigator.share&&navigator.canShare){try{var file=new File([str],fn,{type:"application/json"});if(navigator.canShare({files:[file]})){navigator.share({files:[file],title:fn});showToast("Share menu opened","success");return;}}catch(e){}}
+  if(!(/Android|iPhone|iPad/i.test(navigator.userAgent))||window.innerWidth>=768){
+    try{var blob=new Blob([str],{type:"application/json"});var url=URL.createObjectURL(blob);var a=document.createElement("a");a.href=url;a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url);},1000);showToast("Saved: "+fn,"success");return;}catch(e){}
+  }
+  mobileSave(str,fn);
+}
+function mobileSave(str,fn){
+  var escaped=str.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  var content="<!DOCTYPE html><html><head><meta charset=UTF-8><meta name=viewport content=width=device-width,initial-scale=1><title>"+fn+"</title>"
+    +"<style>*{margin:0;padding:0;box-sizing:border-box;}body{font-family:-apple-system,sans-serif;padding:20px;background:#f5f7f9;}"
+    +".hdr{background:#3b82b6;color:#fff;padding:16px 20px;border-radius:8px 8px 0 0;font-weight:600;}"
+    +".acts{background:#fff;padding:16px;display:flex;gap:10px;flex-wrap:wrap;border-bottom:1px solid #e0e0e0;}"
+    +".btn{padding:12px 20px;border:none;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer;flex:1;min-width:130px;}"
+    +".bc{background:#3b82b6;color:#fff;}.be{background:#4d5d6b;color:#fff;}"
+    +".msg{padding:12px 16px;background:#e8f5e9;color:#2e7d32;font-size:14px;display:none;}"
+    +".inst{background:#fff;padding:12px 16px;font-size:13px;color:#666;border-bottom:1px solid #e0e0e0;}"
+    +".data{background:#fff;padding:16px;border-radius:0 0 8px 8px;overflow:auto;max-height:50vh;}"
+    +"pre{font-size:11px;white-space:pre-wrap;word-break:break-all;user-select:all;-webkit-user-select:all;}"
+    +"</style></head><body>"
+    +"<div class=hdr>"+fn+"</div>"
+    +"<div class=acts><button class='btn bc' id=cbtn>Copy</button><button class='btn be' id=ebtn>Email</button></div>"
+    +"<div class=msg id=cmsg>Copied! Save as .ubsfield</div>"
+    +"<div class=inst><b>Samsung:</b> Tap Copy, paste into Drive or email. Save with .ubsfield extension.</div>"
+    +"<div class=data><pre id=dta>"+escaped+"</pre></div>"
+    +"</body></html>";
+  var w=window.open("","_blank");
+  if(w){
+    w.document.open();w.document.write(content);w.document.close();
+    setTimeout(function(){
+      try{
+        w.document.getElementById("cbtn").onclick=function(){
+          w.navigator.clipboard.writeText(w.document.getElementById("dta").textContent).then(function(){var m=w.document.getElementById("cmsg");m.style.display="block";setTimeout(function(){m.style.display="none";},3000);}).catch(function(){var r=w.document.createRange();r.selectNode(w.document.getElementById("dta"));w.getSelection().removeAllRanges();w.getSelection().addRange(r);w.document.execCommand("copy");});
+        };
+        w.document.getElementById("ebtn").onclick=function(){w.location.href="mailto:?subject="+encodeURIComponent("UBS-N03 Fencing Field Data")+"&body="+encodeURIComponent(w.document.getElementById("dta").textContent);};
+      }catch(e){}
+    },300);
+    showToast("Save page opened","success");
+  }else{
+    navigator.clipboard.writeText(str).then(function(){showToast("Copied to clipboard","success");}).catch(function(){showToast("Allow popups and try again","error");});
+  }
+}
+function exportPDF(){closeExport();document.body.classList.add("helpers-visible");setTimeout(function(){try{window.print();}catch(e){showToast("Use browser Print to save as PDF","error");}},500);}
+function loadFromFile(ev){
+  var f=ev.target.files[0];if(!f)return;
+  var r=new FileReader();r.onload=function(e){
+    try{
+      var d=JSON.parse(e.target.result);
+      if(d.fields)Object.keys(d.fields).forEach(function(fid){var el=document.querySelector("[data-field="+JSON.stringify(fid)+"]");if(!el)return;var v=d.fields[fid];if(el.type==="checkbox")el.checked=!!v;else if(el.type==="radio")el.checked=(el.value===v);else if(el.tagName==="SELECT"){if(typeof v==="object"&&v.selectedIndex!==undefined)el.selectedIndex=v.selectedIndex;else el.value=v;}else el.value=v||"";});
+      if(d.radioGroups)Object.keys(d.radioGroups).forEach(function(name){var radio=document.querySelector("input[type=radio][name="+JSON.stringify(name)+"][value="+JSON.stringify(d.radioGroups[name])+"]");if(radio)radio.checked=true;});
+      document.querySelectorAll("textarea").forEach(function(ta){if(ta.value)autoGrow(ta);});
+      updateProgress();showToast("Loaded: "+f.name,"success");
+    }catch(err){showToast("Error: "+err.message,"error");}
+  };r.readAsText(f);ev.target.value="";
+}
+function clearAll(){
+  if(!confirm("Clear ALL data? This cannot be undone."))return;
+  document.querySelectorAll("input[data-field],textarea[data-field]").forEach(function(el){if(el.type==="checkbox"||el.type==="radio")el.checked=false;else el.value="";});
+  document.querySelectorAll("select[data-field]").forEach(function(el){el.selectedIndex=0;});
+  document.querySelectorAll("input[type=radio]").forEach(function(el){el.checked=false;});
+  document.querySelectorAll("[id$=_extras]").forEach(function(c){c.innerHTML="";});
+  updateProgress();showToast("All data cleared","success");
+}
+var addedCount=0;
+function addItem(cId,label){
+  addedCount++;var c=document.getElementById(cId);if(!c)return;
+  var div=document.createElement("div");div.className="added-item";
+  var hdr=document.createElement("div");hdr.style.cssText="display:flex;justify-content:space-between;align-items:start;gap:8px;margin-bottom:8px;";
+  var lbl=document.createElement("div");lbl.className="field-label";lbl.textContent=label+" (Added)";
+  var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.onclick=function(){div.remove();updateProgress();};
+  hdr.appendChild(lbl);hdr.appendChild(rm);
+  var ta=document.createElement("textarea");ta.setAttribute("data-field","added_item_"+addedCount);ta.placeholder="Enter details";ta.rows=2;ta.style.cssText="resize:vertical;min-height:40px;width:100%;";ta.addEventListener("input",function(){autoGrow(ta);});
+  div.appendChild(hdr);div.appendChild(ta);c.appendChild(div);updateProgress();
+}
+function addScopeRow(extrasId){
+  addedCount++;var id=addedCount;var c=document.getElementById(extrasId);if(!c)return;
+  var div=document.createElement("div");div.className="added-item";
+  var wrap=document.createElement("div");wrap.style.cssText="display:flex;gap:8px;align-items:start;";
+  var chk=document.createElement("input");chk.type="checkbox";chk.setAttribute("data-field","added_scope_"+id+"_chk");chk.style.cssText="width:auto;margin-top:10px;accent-color:var(--copper);flex-shrink:0;";
+  var mid=document.createElement("div");mid.style.flex="1";
+  var lbl=document.createElement("div");lbl.className="field-label";lbl.textContent="Custom Scope Item";
+  var ta1=document.createElement("textarea");ta1.setAttribute("data-field","added_scope_"+id+"_item");ta1.placeholder="Scope item description";ta1.rows=2;ta1.style.cssText="margin-bottom:6px;resize:vertical;min-height:40px;width:100%;";ta1.addEventListener("input",function(){autoGrow(ta1);});
+  var ta2=document.createElement("textarea");ta2.setAttribute("data-field","added_scope_"+id+"_note");ta2.placeholder="Notes / specifications";ta2.rows=3;ta2.style.cssText="resize:vertical;min-height:60px;width:100%;overflow:auto;";ta2.addEventListener("input",function(){autoGrow(ta2);});
+  var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.style.flexShrink="0";rm.onclick=function(){div.remove();updateProgress();};
+  mid.appendChild(lbl);mid.appendChild(ta1);mid.appendChild(ta2);wrap.appendChild(chk);wrap.appendChild(mid);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+function addRespRow(){
+  addedCount++;var name="added_resp_"+addedCount;var c=document.getElementById("s04_resp_extras");if(!c)return;
+  var div=document.createElement("div");div.className="added-item";
+  var wrap=document.createElement("div");wrap.style.cssText="display:flex;gap:8px;align-items:start;flex-wrap:wrap;";
+  var ta=document.createElement("textarea");ta.setAttribute("data-field",name+"_item");ta.placeholder="Responsibility item";ta.rows=1;ta.style.cssText="flex:1;min-width:200px;resize:vertical;min-height:34px;";ta.addEventListener("input",function(){autoGrow(ta);});
+  var rw=document.createElement("div");rw.style.cssText="display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-top:4px;";
+  ["contractor","owner","shared"].forEach(function(v){
+    var lbl=document.createElement("label");lbl.style.cssText="font-size:12px;white-space:nowrap;display:flex;align-items:center;gap:3px;";
+    var rb=document.createElement("input");rb.type="radio";rb.name=name;rb.value=v;rb.style.cssText="width:auto;accent-color:var(--copper);";
+    lbl.appendChild(rb);lbl.appendChild(document.createTextNode(v.charAt(0).toUpperCase()+v.slice(1)));rw.appendChild(lbl);
+  });
+  var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(ta);wrap.appendChild(rw);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+function addClarityItem(){
+  addedCount++;var id=addedCount;var c=document.getElementById("s05_clarity_extras");if(!c)return;
+  var div=document.createElement("div");div.className="clarity-card added-item";div.style.marginTop="10px";
+  var hdr=document.createElement("div");hdr.style.cssText="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 14px;background:var(--cream);border-bottom:1px solid var(--section-divider);";
+  var ta=document.createElement("textarea");ta.setAttribute("data-field","added_clar_"+id+"_title");ta.placeholder="Scope item to clarify";ta.rows=1;ta.style.cssText="flex:1;resize:vertical;min-height:30px;border:none;background:transparent;font-size:13px;";ta.addEventListener("input",function(){autoGrow(ta);});
+  var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.onclick=function(){div.remove();updateProgress();};
+  hdr.appendChild(ta);hdr.appendChild(rm);
+  var row=document.createElement("div");row.className="clarity-row";
+  ["Included","Excluded","Owner Furnished","Change Order"].forEach(function(lbl,i){
+    var cell=document.createElement("div");cell.className="clarity-cell";
+    var sp=document.createElement("span");sp.textContent=lbl;
+    var ck=document.createElement("input");ck.type="checkbox";ck.setAttribute("data-field","added_clar_"+id+"_"+i);ck.style.cssText="accent-color:var(--copper);width:18px;height:18px;";
+    cell.appendChild(sp);cell.appendChild(ck);row.appendChild(cell);
+  });
+  div.appendChild(hdr);div.appendChild(row);c.appendChild(div);updateProgress();
+}
+function addRunRow(){
+  addedCount++;var id=addedCount;var tb=document.getElementById("run_tbody");if(!tb)return;var tr=document.createElement("tr");
+  var htOpts=[["","--"],["4 ft","4 ft"],["5 ft","5 ft"],["6 ft","6 ft"],["8 ft","8 ft"]];
+  var matOpts=[["","--"],["Cedar","Cedar"],["PT pine","PT pine"],["Vinyl","Vinyl"],["Iron","Iron"],["Aluminum","Aluminum"],["Chain link","Chain link"],["Composite","Composite"]];
+  var slOpts=[["","--"],["Flat","Flat"],["Stepped","Stepped"],["Racked","Racked"],["Contoured","Contoured"]];
+  var ta1=document.createElement("textarea");ta1.setAttribute("data-field","run_"+id+"_loc");ta1.placeholder="Location";ta1.rows=1;ta1.oninput=function(){autoGrow(this);};
+  var i1=document.createElement("input");i1.type="number";i1.setAttribute("data-field","run_"+id+"_ft");i1.placeholder="0";
+  var s1=document.createElement("select");s1.setAttribute("data-field","run_"+id+"_ht");htOpts.forEach(function(o){var op=document.createElement("option");op.value=o[0];op.textContent=o[1];s1.appendChild(op);});
+  var s2=document.createElement("select");s2.setAttribute("data-field","run_"+id+"_mat");matOpts.forEach(function(o){var op=document.createElement("option");op.value=o[0];op.textContent=o[1];s2.appendChild(op);});
+  var s3=document.createElement("select");s3.setAttribute("data-field","run_"+id+"_slope");slOpts.forEach(function(o){var op=document.createElement("option");op.value=o[0];op.textContent=o[1];s3.appendChild(op);});
+  var i2=document.createElement("input");i2.type="text";i2.setAttribute("data-field","run_"+id+"_gates");i2.placeholder="0";i2.style.width="50px";
+  var ta2=document.createElement("textarea");ta2.setAttribute("data-field","run_"+id+"_notes");ta2.placeholder="Notes";ta2.rows=3;ta2.oninput=function(){autoGrow(this);};
+  [ta1,i1,s1,s2,s3,i2,ta2].forEach(function(el){var td=document.createElement("td");td.appendChild(el);tr.appendChild(td);});
+  var tdr=document.createElement("td");var rm=document.createElement("button");rm.className="remove-row-btn";rm.innerHTML="&times;";rm.onclick=function(){tr.remove();updateProgress();};tdr.appendChild(rm);tr.appendChild(tdr);
+  tb.appendChild(tr);updateProgress();
+}
+function addPhotoItem(){
+  addedCount++;var id=addedCount;var c=document.getElementById("s07_photo_extras");if(!c)return;
+  var div=document.createElement("div");div.className="added-item";
+  var wrap=document.createElement("div");wrap.style.cssText="display:flex;gap:8px;align-items:start;";
+  var chk=document.createElement("input");chk.type="checkbox";chk.setAttribute("data-field","added_photo_"+id+"_chk");chk.style.cssText="width:auto;accent-color:var(--copper);margin-top:8px;flex-shrink:0;";
+  var ta=document.createElement("textarea");ta.setAttribute("data-field","added_photo_"+id+"_desc");ta.placeholder="Photo description";ta.rows=1;ta.style.cssText="flex:1;resize:vertical;min-height:34px;";ta.addEventListener("input",function(){autoGrow(ta);});
+  var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.style.flexShrink="0";rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(chk);wrap.appendChild(ta);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+window.addEventListener("scroll",function(){
+  var sections=document.querySelectorAll(".section-block");var links=document.querySelectorAll(".section-nav a");var current="";
+  sections.forEach(function(s){if(window.scrollY>=s.offsetTop-120)current=s.id;});
+  links.forEach(function(l){l.classList.toggle("active",l.getAttribute("href")==="#"+current);});
+});
+</script>
+</body></html>

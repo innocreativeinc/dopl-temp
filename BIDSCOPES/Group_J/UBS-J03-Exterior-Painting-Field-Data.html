@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Utah Bid Scopes — Exterior Painting (J03) Field Data Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--copper:#3b82b6;--copper-glow:rgba(59,130,182,0.08);--charcoal:#4d5d6b;--cream:#f5f7f9;--warm-white:#ffffff;--sand:#e8ecf0;--sand-light:#f0f3f6;--stone:#b8c4ce;--text-primary:#2c3338;--text-secondary:#5f6b73;--text-helper:#8b959e;--field-bg:#ffffff;--field-border:#d1d7dd;--section-divider:#e8ecf0;--alert-bg:#f0f6fc;}
+@media print{
+  .no-print{display:none!important;}
+  .helper-text{display:block!important;font-size:8pt;color:#666;}
+  .document-header,.field-group-header,.ai-note,.warn-note,.photo-item,.document-footer{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .add-item-btn,.remove-item-btn{display:none!important;}
+  .toast,.export-overlay{display:none!important;}
+  input::placeholder,textarea::placeholder{color:transparent!important;}
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'IBM Plex Sans',sans-serif;font-size:14px;line-height:1.55;color:var(--text-primary);background:var(--sand-light);}
+.document-container{max-width:900px;margin:0 auto;background:var(--warm-white);box-shadow:0 2px 40px rgba(0,0,0,0.08);}
+.document-header{background:var(--warm-white);padding:40px 48px 36px;border-bottom:3px solid var(--copper);position:relative;overflow:hidden;}
+.document-header::before{content:'';position:absolute;top:0;right:0;width:260px;height:100%;background:linear-gradient(135deg,transparent 40%,rgba(59,130,182,0.04));pointer-events:none;}
+.brand-line{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--copper);margin-bottom:14px;}
+.document-title{font-family:'DM Serif Display',serif;font-size:32px;color:var(--copper);margin-bottom:8px;}
+.document-subtitle{font-size:14px;font-weight:300;color:var(--text-secondary);max-width:560px;}
+.doc-id-strip{display:flex;gap:24px;margin-top:20px;padding-top:16px;border-top:1px solid var(--section-divider);flex-wrap:wrap;}
+.doc-id-item{font-family:'IBM Plex Mono',monospace;font-size:11px;flex-shrink:0;}
+.doc-id-item:last-child{flex:1;}
+.doc-id-item label{color:var(--text-secondary);display:block;margin-bottom:2px;}
+.doc-id-item input{color:var(--text-primary);background:transparent;border:none;border-bottom:1px solid var(--field-border);font-family:inherit;font-size:inherit;padding:2px 0;width:140px;outline:none;}
+.doc-id-item:last-child input{width:100%;}
+.doc-id-item input:focus{border-bottom-color:var(--copper);}
+.toolbar{position:sticky;top:0;z-index:100;background:var(--warm-white);border-bottom:1px solid var(--section-divider);padding:8px 24px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.tb{font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;padding:6px 14px;border:1px solid var(--field-border);border-radius:4px;background:var(--warm-white);color:var(--text-secondary);cursor:pointer;transition:all 0.15s;white-space:nowrap;}
+.tb:hover{border-color:var(--copper);color:var(--copper);}
+.tb.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.tb-save{background:var(--copper);color:#fff;border-color:var(--copper);}
+.tb-save:hover{background:#2d6da0;}
+.progress-bar{display:flex;gap:3px;align-items:center;margin-left:auto;}
+.progress-pip{width:8px;height:8px;border-radius:50%;background:var(--sand);transition:background 0.3s;}
+.progress-pip.filled{background:var(--copper);}
+.progress-text{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--stone);margin-left:6px;}
+.section-nav{position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:4px;}
+.section-nav a{display:block;width:28px;height:28px;border-radius:50%;background:var(--warm-white);border:1px solid var(--section-divider);color:var(--text-secondary);font-size:10px;font-weight:600;text-align:center;line-height:28px;text-decoration:none;transition:all 0.15s;}
+.section-nav a:hover,.section-nav a.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.content-area{padding:0 48px 48px;}
+.section-block{padding-top:32px;}
+.section-header{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--copper);margin-bottom:20px;}
+.section-number{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--copper);background:var(--copper-glow);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.section-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--charcoal);}
+.field-group{margin-bottom:24px;border:1px solid var(--section-divider);border-radius:6px;overflow:hidden;}
+.field-group-header{background:var(--copper);color:#fff;padding:10px 16px;font-weight:600;font-size:13px;}
+.field-group-body{padding:16px;}
+.field-row{display:flex;gap:16px;margin-bottom:12px;}
+.field-unit{flex:1;min-width:140px;}
+.field-label{font-size:12px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:4px;}
+.helper-text{display:none;font-size:11px;color:var(--text-helper);margin-top:2px;font-style:italic;line-height:1.45;}
+.helpers-visible .helper-text{display:block;}
+input,select,textarea{width:100%;padding:8px 10px;font-family:'IBM Plex Sans',sans-serif;font-size:13px;border:1px solid var(--field-border);border-radius:4px;background:var(--field-bg);color:var(--text-primary);transition:border-color 0.15s;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--copper);box-shadow:0 0 0 3px rgba(59,130,182,0.1);}
+textarea{resize:vertical;min-height:60px;overflow:auto;}
+.option-grid{display:flex;flex-wrap:wrap;gap:8px;}
+.option-grid label{display:flex;align-items:center;gap:6px;font-size:13px;padding:7px 14px;border:1px solid var(--field-border);border-radius:4px;cursor:pointer;background:var(--field-bg);}
+.option-grid label:hover{border-color:var(--copper);background:var(--copper-glow);}
+.option-grid input[type=checkbox]{accent-color:var(--copper);width:auto;}
+.photo-checklist{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.photo-item{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;background:var(--cream);border-radius:5px;border:1px solid var(--section-divider);}
+.photo-item input[type=checkbox]{accent-color:var(--copper);margin-top:3px;width:auto;}
+.ai-note{background:var(--alert-bg);border-left:3px solid var(--copper);padding:10px 14px;margin:12px 0;border-radius:0 5px 5px 0;font-size:12px;color:var(--text-secondary);}
+.ai-note strong{color:var(--copper);font-size:11px;text-transform:uppercase;letter-spacing:0.5px;}
+.warn-note{background:#fff8e1;border-left:3px solid #f59e0b;padding:10px 14px;margin:12px 0;border-radius:0 5px 5px 0;font-size:12px;color:#78350f;}
+.warn-note strong{color:#b45309;font-size:11px;text-transform:uppercase;letter-spacing:0.5px;}
+.scope-table{width:100%;border-collapse:collapse;font-size:13px;}
+.scope-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.scope-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.scope-table tr:hover{background:var(--copper-glow);}
+.scope-table input[type=checkbox]{accent-color:var(--copper);width:auto;}
+.scope-table td:first-child{width:36px;min-width:36px;}
+.scope-table td:nth-child(2){min-width:240px;}
+.scope-table td:nth-child(3),.scope-table td:last-child{min-width:220px;}
+.scope-table td textarea,.bid-table td textarea,.compliance-table td textarea{min-height:100px!important;overflow:auto!important;resize:vertical;white-space:pre-wrap;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-width:0;}
+.scope-table td textarea::placeholder,.bid-table td textarea::placeholder,.compliance-table td textarea::placeholder{white-space:normal;overflow:visible;word-wrap:break-word;}
+.resp-table{width:100%;border-collapse:collapse;font-size:13px;}
+.resp-table th{text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;color:#fff;padding:8px 10px;background:var(--copper);}
+.resp-table th:first-child{text-align:left;}
+.resp-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:middle;}
+.resp-table td:first-child{min-width:260px;}
+.resp-table td:not(:first-child){text-align:center;}
+.resp-table input[type=radio]{accent-color:var(--copper);width:auto;}
+.clarity-table{width:100%;border-collapse:collapse;font-size:12px;}
+.clarity-table th{text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;color:#fff;padding:8px 10px;background:var(--copper);}
+.clarity-table th:first-child{text-align:left;}
+.clarity-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:middle;}
+.clarity-table td:first-child{min-width:230px;}
+.clarity-table td:not(:first-child){text-align:center;}
+.clarity-table input[type=checkbox]{accent-color:var(--copper);width:auto;}
+/* BID TABLE -- no scroll, fixed layout, percentage columns */
+.bid-table{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed;}
+.bid-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;color:#fff;padding:8px 10px;background:var(--copper);}
+.bid-table td{padding:6px 8px;border-bottom:1px solid var(--section-divider);vertical-align:top;word-wrap:break-word;overflow-wrap:break-word;}
+.bid-table td:first-child{width:26%;font-weight:500;color:var(--charcoal);}
+.bid-table td:not(:first-child){width:24.6%;}
+.compliance-table{width:100%;border-collapse:collapse;font-size:12px;}
+.compliance-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;color:#fff;padding:8px 10px;background:var(--copper);}
+.compliance-table td{padding:10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.compliance-table td:first-child{font-weight:600;color:var(--charcoal);width:22%;min-width:150px;}
+.add-item-btn{display:flex;align-items:center;gap:6px;margin-top:12px;padding:8px 16px;font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;color:var(--copper);background:transparent;border:1px dashed var(--copper);border-radius:5px;cursor:pointer;transition:all 0.15s;width:100%;justify-content:center;}
+.add-item-btn:hover{background:var(--copper-glow);border-style:solid;}
+.add-item-btn svg{width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2;}
+.remove-item-btn{background:none;border:none;color:#c0392b;cursor:pointer;font-size:16px;padding:2px 6px;opacity:0.4;transition:opacity 0.15s;line-height:1;}
+.remove-item-btn:hover{opacity:1;}
+.added-item{border:1px solid var(--section-divider);border-radius:5px;padding:14px 16px;margin-top:10px;background:var(--cream);animation:fadeIn 0.2s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+.sig-line{border-bottom:1px solid var(--charcoal);min-height:36px;margin:8px 0 4px;width:100%;}
+.sig-label{font-size:10px;color:var(--text-helper);text-transform:uppercase;letter-spacing:0.5px;}
+.export-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;justify-content:center;align-items:center;}
+.export-overlay.show{display:flex;}
+.export-panel{background:#fff;border-radius:10px;padding:32px;max-width:480px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.3);max-height:90vh;overflow-y:auto;}
+.export-title{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:8px;}
+.export-subtitle{font-size:13px;color:var(--text-secondary);margin-bottom:20px;}
+.gap-list{max-height:180px;overflow-y:auto;font-size:12px;color:#c0392b;margin:8px 0 16px;padding:8px;background:#fef6f6;border-radius:5px;}
+.export-option{display:flex;gap:14px;padding:14px;border:1px solid var(--section-divider);border-radius:8px;cursor:pointer;margin-bottom:10px;}
+.export-option:hover{border-color:var(--copper);background:var(--copper-glow);}
+.export-icon{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0;}
+.export-icon.json{background:#e8f5e9;color:#2e7d32;}
+.export-icon.pdf{background:#fce4ec;color:#c62828;}
+.export-text h3{font-size:14px;margin-bottom:2px;}
+.export-text p{font-size:12px;color:var(--text-secondary);}
+.export-cancel{width:100%;padding:10px;border:1px solid var(--section-divider);border-radius:6px;background:transparent;color:var(--text-secondary);cursor:pointer;font-size:13px;margin-top:6px;}
+.toast{position:fixed;bottom:24px;right:24px;padding:12px 20px;border-radius:6px;color:#fff;font-size:13px;font-weight:500;z-index:300;display:none;}
+.toast.success{background:#2e7d32;display:block;}
+.toast.error{background:#c62828;display:block;}
+.document-footer{padding:24px 48px;background:var(--cream);color:var(--text-secondary);font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:2px solid var(--copper);}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+@media(max-width:768px){.field-unit{min-width:100%;}.document-header{padding:28px 24px 24px;}.document-title{font-size:24px;}.content-area{padding:0 16px 32px;}.field-row{flex-direction:column;}.photo-checklist{grid-template-columns:1fr;}.section-nav{display:none;}.document-footer{flex-direction:column;padding:20px 24px;}.bid-table{font-size:11px;}.bid-table td:first-child{width:30%;}.bid-table td:not(:first-child){width:23.3%;}}
+</style></head>
+<body><div class="document-container" id="docContainer">
+<header class="document-header">
+  <div class="brand-line">UtahBidScopes&#x2122; by UtahHomeAndGarden.com</div>
+  <h1 class="document-title">Exterior Painting &#x2014; Field Data Collection</h1>
+  <p class="document-subtitle">Category J03&nbsp;&nbsp;|&nbsp;&nbsp;Utah License: S300&nbsp;&nbsp;|&nbsp;&nbsp;Exterior paint, stain, primer, prep, and surface restoration for Utah climate conditions</p>
+  <div class="doc-id-strip">
+    <div class="doc-id-item"><label>DOC ID</label><input type="text" data-field="doc_id" placeholder="UBS-J03-XXXX"></div>
+    <div class="doc-id-item"><label>DATE</label><input type="date" data-field="doc_date"></div>
+    <div class="doc-id-item"><label>COLLECTOR</label><input type="text" data-field="collector_name" placeholder="Full name of data collector"></div>
+  </div>
+</header>
+<div class="toolbar no-print">
+  <button class="tb" onclick="toggleHelpers()" id="helperBtn">Show Helpers</button>
+  <button class="tb" onclick="document.getElementById('loadInput').click()">Load File</button>
+  <input type="file" id="loadInput" accept=".ubsfield" style="display:none" onchange="loadFromFile(event)">
+  <button class="tb tb-save" onclick="openExport()">&#x1F4BE; Save &amp; Export</button>
+  <button class="tb" onclick="clearAll()">Clear All</button>
+  <div class="progress-bar" id="progressBar"></div>
+  <span class="progress-text" id="progressText">0%</span>
+</div>
+<nav class="section-nav no-print">
+  <a href="#s01" title="Homeowner &amp; Contact">1</a>
+  <a href="#s02" title="Property &amp; Project">2</a>
+  <a href="#s03" title="A: Prep &amp; Assessment">3</a>
+  <a href="#s04" title="B: Priming">4</a>
+  <a href="#s05" title="C: Paint Application">5</a>
+  <a href="#s06" title="D: Stain">6</a>
+  <a href="#s07" title="E: Completion">7</a>
+  <a href="#s08" title="Responsibility Matrix">8</a>
+  <a href="#s09" title="Scope Clarity">9</a>
+  <a href="#s10" title="Utah Compliance">10</a>
+  <a href="#s11" title="Bid Comparison">11</a>
+  <a href="#s12" title="Utah Conditions">12</a>
+  <a href="#s13" title="Photos">13</a>
+  <a href="#s14" title="Signatures">14</a>
+</nav>
+<div class="content-area">
+<!-- S1 -->
+<div class="section-block" id="s01" data-section="s01">
+<div class="section-header"><div class="section-number">1</div><h2 class="section-title">Homeowner &amp; Contact</h2></div>
+<div class="field-group"><div class="field-group-header">Homeowner / Client</div><div class="field-group-body">
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Homeowner / Client Name(s)</div>
+    <div class="helper-text">All decision-makers who will approve colors and finish sheen. Color approval on an actual wall section before full application is required -- color chips and digital samples do not represent true on-wall color in Utah light.</div>
+    <textarea data-field="ho_name" rows="1" oninput="autoGrow({target:this})" style="min-height:36px;resize:vertical;overflow:auto;" placeholder="e.g. Derek &amp; Susan Palmieri"></textarea></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Phone</div><textarea data-field="ho_phone" rows="1" oninput="autoGrow({target:this})" style="min-height:36px;resize:vertical;overflow:auto;" placeholder="e.g. (801) 555-0193"></textarea></div>
+  <div class="field-unit"><div class="field-label">Email</div><textarea data-field="ho_email" rows="1" oninput="autoGrow({target:this})" style="min-height:36px;resize:vertical;overflow:auto;" placeholder="e.g. dpalmieri@email.com"></textarea></div>
+</div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Preferred Contact Method</div>
+  <select data-field="ho_contact"><option value="">-- Select --</option><option>Phone</option><option>Text</option><option>Email</option><option>No Preference</option></select></div></div>
+<div id="s01_extras"></div>
+<button class="add-item-btn no-print" onclick="addItem('s01_extras','Contact')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Contact</button>
+</div></div>
+<div class="field-group"><div class="field-group-header">Contractor / Collector Credentials</div><div class="field-group-body">
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Company Name</div><textarea data-field="coll_company" rows="1" oninput="autoGrow({target:this})" style="min-height:36px;resize:vertical;overflow:auto;" placeholder="e.g. Wasatch Exterior Painting LLC, Summit Coatings Inc."></textarea></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">DOPL License # (S300)</div>
+    <div class="helper-text">S300 (Painting and Decorating) required for exterior painting in Utah. Verify at dopl.utah.gov before job start. Unlicensed painting work can void manufacturer warranties.</div>
+    <textarea data-field="coll_dopl" rows="1" oninput="autoGrow({target:this})" style="min-height:36px;resize:vertical;overflow:auto;" placeholder="e.g. S300-4418"></textarea></div>
+  <div class="field-unit"><div class="field-label">Role / Title</div><textarea data-field="coll_role" rows="1" oninput="autoGrow({target:this})" style="min-height:36px;resize:vertical;overflow:auto;" placeholder="e.g. Lead Painter, Project Estimator, Crew Foreman"></textarea></div>
+</div>
+</div></div>
+</div>
+
+<!-- S2 -->
+<div class="section-block" id="s02" data-section="s02">
+<div class="section-header"><div class="section-number">2</div><h2 class="section-title">Property &amp; Project Details</h2></div>
+<div class="field-group"><div class="field-group-header">Property Information</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit"><div class="field-label">Property Address</div>
+  <textarea data-field="property_address" rows="1" oninput="autoGrow({target:this})" style="min-height:36px;resize:vertical;overflow:auto;" placeholder="e.g. 1847 E Ridgeline Blvd, Cottonwood Heights, UT 84121"></textarea></div></div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">City / Zip</div><textarea data-field="city_zip" rows="1" oninput="autoGrow({target:this})" style="min-height:36px;resize:vertical;overflow:auto;" placeholder="e.g. Cottonwood Heights, UT 84121"></textarea></div>
+  <div class="field-unit"><div class="field-label">County</div>
+    <select data-field="county"><option value="">-- Select --</option><option>Salt Lake</option><option>Utah</option><option>Davis</option><option>Weber</option><option>Cache</option><option>Washington</option><option>Iron</option><option>Summit</option><option>Wasatch</option><option>Tooele</option><option>Box Elder</option><option>Other</option></select></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Project Type</div>
+    <select data-field="project_type"><option value="">-- Select --</option><option>Full Repaint (all exterior surfaces)</option><option>Partial Repaint (selected areas)</option><option>New Construction (prime and paint)</option><option>Stain Only</option><option>Touch-up / Maintenance</option><option>Paint + Stain Mix</option></select></div>
+  <div class="field-unit"><div class="field-label">Year Built</div>
+    <div class="helper-text">Pre-1978 homes may have lead paint. EPA RRP rule requires lead testing, lead-safe work practices, and a certified renovator before any scraping or sanding. This is a legal and health requirement -- not optional.</div>
+    <textarea data-field="year_built" rows="1" oninput="autoGrow({target:this})" style="min-height:36px;resize:vertical;overflow:auto;" placeholder="e.g. 1988"></textarea></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Number of Stories</div>
+    <select data-field="num_stories"><option value="">-- Select --</option><option>1 story</option><option>1.5 stories</option><option>2 stories</option><option>3+ stories</option><option>Split level</option></select></div>
+  <div class="field-unit"><div class="field-label">Total Exterior Area (sq ft)</div>
+    <input type="number" data-field="total_sqft" placeholder="e.g. 2200"></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Exterior Material(s)</div>
+    <div class="helper-text">Each material type requires a different primer and may require different finish product. Mixed-material homes need a per-surface coating specification.</div>
+    <div class="option-grid">
+      <label><input type="checkbox" data-field="mat_wood"> Wood Siding</label>
+      <label><input type="checkbox" data-field="mat_fc"> Fiber Cement</label>
+      <label><input type="checkbox" data-field="mat_stucco"> Stucco</label>
+      <label><input type="checkbox" data-field="mat_brick"> Brick / Masonry</label>
+      <label><input type="checkbox" data-field="mat_lp"> LP SmartSide</label>
+      <label><input type="checkbox" data-field="mat_vinyl"> Vinyl (paintable)</label>
+      <label><input type="checkbox" data-field="mat_metal"> Metal / Flashing</label>
+      <label><input type="checkbox" data-field="mat_mixed"> Mixed Materials</label>
+    </div></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Current Paint Condition</div>
+    <div class="helper-text">Paint condition drives the entire prep scope and cost. Peeling paint means full scrape + prime. Chalking means bonding primer required. Bare wood means immediate priming before moisture damage begins. Honest assessment here prevents change orders later.</div>
+    <select data-field="paint_condition"><option value="">-- Select --</option><option>Good -- minimal chalking, no peeling</option><option>Fair -- some chalking, minor peeling at edges</option><option>Poor -- significant peeling, bare wood in areas</option><option>Very Poor -- extensive failure, bare substrate</option><option>New Construction -- never painted</option></select></div>
+  <div class="field-unit"><div class="field-label">Last Painted (year)</div><textarea data-field="last_painted" rows="1" oninput="autoGrow({target:this})" style="min-height:36px;resize:vertical;overflow:auto;" placeholder="e.g. 2018, or unknown"></textarea></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Number of Colors</div>
+    <select data-field="num_colors"><option value="">-- Select --</option><option>1 color (body only)</option><option>2 colors (body + trim)</option><option>3 colors (body + trim + accent)</option><option>4+ colors</option><option>TBD</option></select></div>
+  <div class="field-unit"><div class="field-label">Detached Structures in Scope?</div>
+    <select data-field="detached"><option value="">-- Select --</option><option>No -- house only</option><option>Yes -- garage</option><option>Yes -- garage + fence</option><option>Yes -- specify in notes</option></select></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Desired Start Date</div><input type="date" data-field="desired_start"></div>
+  <div class="field-unit"><div class="field-label">Budget Range</div>
+    <select data-field="budget_range"><option value="">-- Select --</option><option>Under $3,000</option><option>$3,000 -- $6,000</option><option>$6,000 -- $12,000</option><option>$12,000 -- $20,000</option><option>$20,000+</option><option>Unknown / Open</option></select></div>
+</div>
+<div class="field-row"><div class="field-unit"><div class="field-label">HOA Color Restrictions?</div>
+  <select data-field="hoa_colors"><option value="">-- Select --</option><option>Yes -- HOA approval required, color list on file</option><option>Yes -- HOA approval required, colors TBD</option><option>No HOA</option><option>Unknown -- verify before ordering paint</option></select></div></div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Additional Project Notes</div>
+  <textarea data-field="project_notes" rows="3" oninput="autoGrow({target:this})" style="min-height:60px;" placeholder="e.g. South and west faces severe UV fading -- priority repaint. Stucco lower level, wood siding upper. HOA color approval pending. Previous paint unknown brand."></textarea></div></div>
+</div></div>
+<div class="ai-note"><strong>&#x1F916; AI Note:</strong> Exterior material checkboxes drive primer specification per surface. Paint condition drives prep scope depth. Pre-1978 year triggers EPA RRP lead-safe requirement. Stucco selection triggers elastomeric coating option. Mixed materials trigger per-surface coating system language.</div>
+</div>
+<!-- S3: PREP -->
+<div class="section-block" id="s03" data-section="s03">
+<div class="section-header"><div class="section-number">3</div><h2 class="section-title">A &#x2014; Prep &amp; Surface Assessment</h2></div>
+<div class="field-group"><div class="field-group-header">Scope: Wash, Scrape, Caulk, Repair &amp; Masking</div><div class="field-group-body">
+<div class="warn-note"><strong>&#x26A0; Prep is the Job:</strong> In Utah's climate, 80% of paint failure is caused by inadequate prep -- not paint quality. A premium paint over poor prep will fail in 2-3 years. Pressure washing, full scraping, caulking every joint, and priming bare wood are non-negotiable. Never accept a bid that skips or minimizes prep.</div>
+<div class="table-scroll"><table class="scope-table">
+<thead><tr><th style="width:36px;">&#10003;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sA_wash"></td><td>Pressure washing -- appropriate PSI per material: 500-800 PSI for wood, 1200-1500 PSI for fiber cement and stucco, 2000+ PSI for concrete; clean all surfaces of dirt, chalk, mildew, and loose paint before any other prep</td><td><textarea data-field="sA_wash_n" style="min-height:160px;overflow:auto;" placeholder="e.g. All surfaces pressure washed at 800 PSI -- wood siding, soffit, fascia; stucco at 1,500 PSI; 48-hr dry time before scraping begins"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_mildew"></td><td>Mildew / algae treatment -- sodium hypochlorite wash (1 part bleach : 3 parts water) on all affected areas; rinse thoroughly; allow to dry fully before painting; mildew must be killed not just washed -- it will bleed through paint if untreated</td><td><textarea data-field="sA_mildew_n" style="min-height:160px;overflow:auto;" placeholder="e.g. Mildew treatment on north face and under eaves -- 1:3 bleach solution, 15-min dwell time, thorough rinse, 48-hr dry before priming"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_scrape"></td><td>Scraping ALL loose and peeling paint -- every loose edge must be removed; failure to scrape completely is the single most common cause of premature paint failure; hand scraper and/or power scraper; feather edges smooth after scraping</td><td><textarea data-field="sA_scrape_n" style="min-height:160px;overflow:auto;" placeholder="e.g. Full scrape of all peeling areas -- south and west faces most affected, estimated 40% coverage scraped; feathered with 80-grit before priming"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_sand"></td><td>Sanding rough edges and transitions -- feather all scrape lines smooth so they do not telegraph through finish coats; sand glossy surfaces for adhesion; 80-grit for feathering, 120-grit for smoothing</td><td><textarea data-field="sA_sand_n" style="min-height:160px;overflow:auto;" placeholder="e.g. All scrape edges feathered with 80-grit, all trim surfaces sanded with 120-grit for adhesion -- power sander on large flat areas"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_fill"></td><td>Fill nail holes, cracks, and gaps -- exterior-grade paintable filler or spackle; all nail heads set and filled; cracks in siding filled and feathered; allow full cure before priming per manufacturer spec</td><td><textarea data-field="sA_fill_n" style="min-height:160px;overflow:auto;" placeholder="e.g. Minwax High Performance Wood Filler on all nail holes and small cracks -- estimated 120 nail holes; larger gaps filled with Bondo Auto Filler"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_caulk"></td><td>Caulk ALL joints -- trim-to-siding, window frames, door frames, corners, penetrations; 50-year paintable caulk minimum (OSI Quad, Sashco Big Stretch, or equal); do NOT caulk lapped siding overlaps (traps water); re-caulk every joint where old caulk is cracked, shrunk, or failing</td><td><textarea data-field="sA_caulk_n" style="min-height:160px;overflow:auto;" placeholder="e.g. OSI Quad paintable caulk throughout -- all window and door frames, trim-to-siding joints, corner boards; estimated 18 windows x 2 sides = 36 joints"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_rotrepair"></td><td>Wood rot repair -- probe all trim, fascia, window sills, and base of siding for soft spots; epoxy consolidant + filler for minor rot; board replacement for structural rot; document all rot found and repair method before covering with paint</td><td><textarea data-field="sA_rotrepair_n" style="min-height:160px;overflow:auto;" placeholder="e.g. Rot found at 3 window sills and NW corner fascia -- LiquidWood consolidant + WoodEpox filler at sills; 8 ft fascia board replaced at NW corner"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_stuccorepair"></td><td>Stucco crack repair -- map all hairline and structural cracks; hairline cracks: elastomeric caulk or elastomeric paint bridges up to 1/16"; structural cracks (wider or with displacement): patching compound before coating; identify crack cause if possible</td><td><textarea data-field="sA_stuccorepair_n" style="min-height:160px;overflow:auto;" placeholder="e.g. 14 hairline cracks mapped on south face -- all filled with Sashco Big Stretch elastomeric caulk; 2 structural cracks at corners patched with Quikrete stucco patch"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_leadtest"></td><td>Lead paint testing (pre-1978 homes) -- EPA RRP requires certified renovator; XRF or swab test before any scraping or sanding; positive result requires lead-safe work practices, containment, and certified disposal; document results</td><td><textarea data-field="sA_leadtest_n" style="min-height:160px;overflow:auto;" placeholder="e.g. Home built 1974 -- 3M LeadCheck swab tests negative on window trim and siding samples; EPA RRP certified crew, documentation on file"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_chalking"></td><td>Chalking severity assessment -- rub test on all surfaces; heavy chalk requires bonding primer before finish coat; light chalk may be cleaned off; document chalk severity by face for primer selection</td><td><textarea data-field="sA_chalking_n" style="min-height:160px;overflow:auto;" placeholder="e.g. Heavy chalk on south and west faces -- rub test leaves significant residue; bonding primer specified for those faces; north/east faces light chalk only"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_adhesion"></td><td>Previous coating adhesion test -- cross-hatch / tape pull test on representative areas; confirms existing paint is bondable; if existing paint fails adhesion test, full stripping or heavy prime coat required before new paint</td><td><textarea data-field="sA_adhesion_n" style="min-height:160px;overflow:auto;" placeholder="e.g. Cross-hatch test on body paint passed -- minimal paint removed; trim paint failed test on west face, stripped and reprimed before topcoat"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_masking"></td><td>Masking and protection -- all windows, doors, lights, outlets, hardware, and trim masked per surface painted; drop cloths on foundation, decks, landscaping, and walkways; vehicles and furniture covered or moved; neighbor notification for overspray risk</td><td><textarea data-field="sA_masking_n" style="min-height:160px;overflow:auto;" placeholder="e.g. All 18 windows masked with plastic and tape -- drop cloths on all landscaping within 10 ft; vehicles moved to street; neighbors on both sides notified"></textarea></td></tr>
+</tbody></table></div>
+<div id="s03_extras"></div>
+<button class="add-item-btn no-print" onclick="addScopeRow('s03_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Prep Item</button>
+</div></div>
+<div class="ai-note"><strong>&#x1F916; AI Note:</strong> Lead test item triggers EPA RRP requirement and certified renovator language if pre-1978. Stucco repair triggers elastomeric coating recommendation. Chalking severity assessment drives primer selection. Rot repair triggers change-order contingency language.</div>
+</div>
+
+<!-- S4: PRIMING -->
+<div class="section-block" id="s04" data-section="s04">
+<div class="section-header"><div class="section-number">4</div><h2 class="section-title">B &#x2014; Priming</h2></div>
+<div class="field-group"><div class="field-group-header">Scope: Primer Selection, Coverage &amp; Per-Surface Specification</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table">
+<thead><tr><th style="width:36px;">&#10003;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sB_spotprime"></td><td>Spot priming -- bare wood, filled areas, and all repairs primed immediately after prep; do not leave bare wood exposed overnight (Utah's low humidity causes rapid moisture cycling); oil-based or shellac primer on bare wood</td><td><textarea data-field="sB_spotprime_n" style="min-height:160px;overflow:auto;" placeholder="e.g. All bare wood and repairs spot-primed with Zinsser BIN shellac same day as scraping -- no bare wood left overnight per Utah humidity standard"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sB_fullprime"></td><td>Full prime coat -- required when substrate is new, heavily weathered, or more than 30% bare; full prime coat provides uniform absorption base for finish coats and ensures color consistency</td><td><textarea data-field="sB_fullprime_n" style="min-height:160px;overflow:auto;" placeholder="e.g. Full prime coat on south and west faces -- SW Loxon XP exterior primer, tinted 50% toward body color; north/east faces spot-prime only"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sB_stainblock"></td><td>Stain-blocking primer -- required over cedar, redwood, or any wood with tannin bleed history; oil-based or shellac-based; prevents tannin bleed from discoloring finish coat; specify brand and product</td><td><textarea data-field="sB_stainblock_n" style="min-height:160px;overflow:auto;" placeholder="e.g. Zinsser BIN shellac stain-block on all cedar trim and fascia -- tannin bleed noted on existing paint, full coverage before topcoat"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sB_bondprime"></td><td>Bonding primer -- required over chalked surfaces, glossy previous paint, or substrates with adhesion failure; penetrates chalk to create adhesion bond; specify brand and confirm coverage rate</td><td><textarea data-field="sB_bondprime_n" style="min-height:160px;overflow:auto;" placeholder="e.g. SW Loxon Conditioner bonding primer on all south and west face body areas -- heavy chalk confirmed by rub test, full coverage at manufacturer rate"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sB_rustprime"></td><td>Rust-inhibitive primer -- all exposed metal: flashing, vent covers, railings, door hinges, and any metal surfaces being painted; rust must be removed or converted before primer application</td><td><textarea data-field="sB_rustprime_n" style="min-height:160px;overflow:auto;" placeholder="e.g. Rust-Oleum Rusty Metal Primer on 2 vent covers and porch railing -- wire brushed to bright metal, rust converter applied first on pitted areas"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sB_masonryprime"></td><td>Masonry primer -- foundation, brick, stucco, or CMU surfaces; penetrating masonry sealer or specific masonry primer; fills porosity for uniform finish coat absorption; required before painting any unpainted masonry</td><td><textarea data-field="sB_masonryprime_n" style="min-height:160px;overflow:auto;" placeholder="e.g. SW Loxon XP on all stucco surfaces -- 2 coats at 125 sq ft per gallon; tinted 50% toward body color; 24-hr cure at Utah altitude before topcoat"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sB_drytime"></td><td>Primer dry time at altitude -- paint cures faster in Utah's low humidity in summer and slower in cool weather; verify manufacturer minimum recoat time; altitude accelerates dry time but not cure time -- do not rush topcoat over fresh primer</td><td><textarea data-field="sB_drytime_n" style="min-height:160px;overflow:auto;" placeholder="e.g. 4-hr dry time confirmed before topcoat -- SW primer manufacturer minimum is 2 hrs; extra buffer for cure at 5,200 ft altitude; temp between 60-85 F during application"></textarea></td></tr>
+</tbody></table></div>
+<div id="s04_extras"></div>
+<button class="add-item-btn no-print" onclick="addScopeRow('s04_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Priming Item</button>
+</div></div>
+</div>
+<!-- S5: PAINT -->
+<div class="section-block" id="s05" data-section="s05">
+<div class="section-header"><div class="section-number">5</div><h2 class="section-title">C &#x2014; Paint Application</h2></div>
+<div class="field-group"><div class="field-group-header">Scope: Body, Trim, Accents, Specialty Surfaces &amp; Application Method</div><div class="field-group-body">
+<div class="warn-note"><strong>&#x26A0; Utah Temperature Window:</strong> Apply paint only between 50-90&#x00B0;F surface temperature. Utah's reliable exterior painting season is May through September. Do NOT accept a bid scheduling exterior painting November through March. In summer, avoid direct sun on south/west faces during peak heat -- surface temperature can exceed air temperature by 20-30&#x00B0;F.</div>
+<div class="table-scroll"><table class="scope-table">
+<thead><tr><th style="width:36px;">&#10003;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sC_colorapproval"></td><td>Color samples approved on actual wall before full application -- apply each color to minimum 2x2 ft section on the actual wall in natural light; view at different times of day; owner approves in writing; no refunds after full application begins</td><td><textarea data-field="sC_colorapproval_n" style="min-height:160px;overflow:auto;" placeholder="e.g. SW Alabaster body and Tricorn Black trim samples applied to south face 3/20 -- owner approved in writing 3/22 after viewing morning and afternoon light"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sC_body"></td><td>Body color -- 2 coats minimum over primer; 100% acrylic latex exterior; satin or low-luster sheen recommended for Utah (better UV and moisture resistance than flat); specify brand, product line, color code, and sheen per face</td><td><textarea data-field="sC_body_n" style="min-height:160px;overflow:auto;" placeholder="e.g. SW Duration Exterior, Alabaster SW7008, satin sheen -- 2 coats all body surfaces; south/west faces receive heavier mil to compensate for UV exposure"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sC_trim"></td><td>Trim color -- 2 coats minimum; semi-gloss or gloss sheen (higher than body for visual contrast and durability on high-wear surfaces); specify brand, product line, color code, and sheen; include all fascia, corner boards, window and door casing</td><td><textarea data-field="sC_trim_n" style="min-height:160px;overflow:auto;" placeholder="e.g. SW Duration Exterior semi-gloss, Tricorn Black SW6258 -- all trim, fascia, corner boards, window and door casing; 2 coats after spot prime"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sC_accent"></td><td>Accent color -- 2 coats; specify which surfaces (shutters, front door, garage door, railing); confirm accent surfaces are properly primed; confirm color approved by HOA if required</td><td><textarea data-field="sC_accent_n" style="min-height:160px;overflow:auto;" placeholder="e.g. SW Exterior semi-gloss, Iron Ore SW7069 -- shutters and front door only; 2 coats after primer; HOA approved color confirmed in writing 3/18"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sC_soffit"></td><td>Soffit and fascia -- soffit: flat or low-sheen white typical; fascia: semi-gloss to match trim; confirm whether gutters are in or out of scope; soffit is often missed on bid -- confirm explicitly</td><td><textarea data-field="sC_soffit_n" style="min-height:160px;overflow:auto;" placeholder="e.g. Soffit and fascia included -- SW Emerald flat white on soffit, semi-gloss Tricorn Black on fascia; gutters excluded per owner request, owner to paint separately"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sC_frontdoor"></td><td>Front door -- 2-3 coats for doors (high-wear, UV-exposed surface); brush application preferred for doors; confirm door is unhinged or painted in place; confirm hardware removal or masking; allow full cure before closing (24-48 hrs at Utah altitude)</td><td><textarea data-field="sC_frontdoor_n" style="min-height:160px;overflow:auto;" placeholder="e.g. Front door: SW Emerald Urethane semi-gloss, Iron Ore -- door unhinged, all hardware removed, 3 coats brush-applied; 48-hr cure before rehang"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sC_garagedoor"></td><td>Garage door -- confirm material (steel, wood, composite); steel doors: rust-inhibitive primer if bare metal showing; 2 coats; do not paint on hot afternoon in Utah summer (surface temp can exceed 120 F on dark doors facing south)</td><td><textarea data-field="sC_garagedoor_n" style="min-height:160px;overflow:auto;" placeholder="e.g. Steel garage door: spot-prime rust spots with Rust-Oleum primer, 2 coats SW Duration semi-gloss Tricorn Black -- painted early morning before surface heats"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sC_application"></td><td>Application method -- spray-and-back-brush is the recommended Utah standard: spray for speed and coverage, immediately back-brush for penetration into wood grain and film build; pure spray without back-brush often produces thin, poorly adhered film on textured surfaces</td><td><textarea data-field="sC_application_n" style="min-height:160px;overflow:auto;" placeholder="e.g. Spray and back-brush throughout -- airless sprayer, immediately back-brushed on all wood siding; smooth fiber cement surfaces spray only; trim brush-applied"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sC_wetedge"></td><td>Wet edge management -- Utah's low humidity (15-30% RH typical) causes paint to skin over very quickly; plan application sequence to maintain wet edges; start shaded faces in morning; avoid painting in direct midday sun on south/west faces in summer</td><td><textarea data-field="sC_wetedge_n" style="min-height:160px;overflow:auto;" placeholder="e.g. Application schedule: north/east faces in afternoon, south/west in morning shade -- humidity monitoring during application; work in sections to maintain wet edge"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sC_temperature"></td><td>Temperature and humidity compliance -- surface temp between 50-90 F; ambient humidity below 85% RH; no application when rain is forecast within 24 hours; no application if surface is still wet from dew or recent rain</td><td><textarea data-field="sC_temperature_n" style="min-height:160px;overflow:auto;" placeholder="e.g. Temp log kept daily -- application only 55-88 F surface temp; Kestrel meter used for humidity check; 2 days held due to afternoon storm forecast"></textarea></td></tr>
+</tbody></table></div>
+<div id="s05_extras"></div>
+<button class="add-item-btn no-print" onclick="addScopeRow('s05_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Paint Item</button>
+</div></div>
+</div>
+
+<!-- S6: STAIN -->
+<div class="section-block" id="s06" data-section="s06">
+<div class="section-header"><div class="section-number">6</div><h2 class="section-title">D &#x2014; Stain (If Applicable)</h2></div>
+<div class="field-group"><div class="field-group-header">Scope: Stain Type, Prep, Application &amp; Utah UV Considerations</div><div class="field-group-body">
+<div class="helper-text" style="display:block;margin-bottom:10px;">Complete this section only if any surfaces receive stain finish rather than paint. Stain prep requires the same rigor as paint prep.</div>
+<div class="table-scroll"><table class="scope-table">
+<thead><tr><th style="width:36px;">&#10003;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sD_staintype"></td><td>Stain type -- penetrating oil-based (best for Utah: penetrates wood, cannot peel, easiest to recoat); semi-transparent (shows grain, shortest UV life on south/west faces); solid body (hides grain, looks like paint, eventually peels); specify type and surfaces</td><td><textarea data-field="sD_staintype_n" style="min-height:160px;overflow:auto;" placeholder="e.g. Armstrong Clark semi-transparent on deck and porch -- penetrating oil on deck boards, solid body on porch railing for durability; south-facing porch gets extra coat"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sD_endgrain"></td><td>End-grain sealer before stain -- end grain absorbs 10x faster than face grain; seal all cut ends before stain application to prevent blotchy absorption and accelerated degradation</td><td><textarea data-field="sD_endgrain_n" style="min-height:160px;overflow:auto;" placeholder="e.g. All deck board end grain sealed with Armstrong Clark prior to stain -- pump sprayer application at saw station, all exposed ends confirmed sealed"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sD_testpatch"></td><td>Stain test patch on inconspicuous area first -- stain absorbs differently depending on wood species, grain, and weathering; confirm color and absorption before full application; owner approval required</td><td><textarea data-field="sD_testpatch_n" style="min-height:160px;overflow:auto;" placeholder="e.g. Test patch on inside face of fence panel -- Canyon Brown stain applied, owner approved color and sheen after 24-hr dry; matches reference sample within acceptable range"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sD_southwest"></td><td>South / west face additional coat -- UV at Utah altitude degrades stain significantly faster on south and west exposures; consider specifying one additional coat on these faces; document separately for owner awareness of recoat schedule</td><td><textarea data-field="sD_southwest_n" style="min-height:160px;overflow:auto;" placeholder="e.g. South-facing deck: 2 coats Armstrong Clark vs. 1 coat on shaded areas -- owner advised south face recoat expected 2-3 years, shaded areas 4-5 years"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sD_maintschedule"></td><td>Stain maintenance schedule documentation -- penetrating oil: 3-5 years; semi-transparent: 2-4 years (2-3 on south/west at altitude); solid body stain: 5-7 years; provide written schedule to owner; contractor offers future refinishing service?</td><td><textarea data-field="sD_maintschedule_n" style="min-height:160px;overflow:auto;" placeholder="e.g. Maintenance guide provided -- semi-transparent stain recoat expected 3 years south face, 4 years north; contractor offers annual inspection and refinishing service"></textarea></td></tr>
+</tbody></table></div>
+<div id="s06_extras"></div>
+<button class="add-item-btn no-print" onclick="addScopeRow('s06_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Stain Item</button>
+</div></div>
+</div>
+
+<!-- S7: COMPLETION -->
+<div class="section-block" id="s07" data-section="s07">
+<div class="section-header"><div class="section-number">7</div><h2 class="section-title">E &#x2014; Completion &amp; Closeout</h2></div>
+<div class="field-group"><div class="field-group-header">Scope: Touch-Up, Cleanup, Color Docs &amp; Warranty</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table">
+<thead><tr><th style="width:36px;">&#10003;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sE_touchup"></td><td>Final touch-up -- cut lines, drips, missed spots, and holiday inspection on all faces before scaffolding or staging is removed; final caulk inspection -- every joint and penetration confirmed sealed</td><td><textarea data-field="sE_touchup_n" style="min-height:160px;overflow:auto;" placeholder="e.g. Full touch-up pass from scaffolding -- 3 drips corrected on south face, 2 cut-line touch-ups at trim, all caulk joints confirmed before staging came down"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sE_masking"></td><td>Masking removal -- all tape and plastic removed without damaging fresh paint; pull masking tape while paint is still slightly soft for clean edge; remove drop cloths and confirm no overspray on windows, concrete, or vehicles</td><td><textarea data-field="sE_masking_n" style="min-height:160px;overflow:auto;" placeholder="e.g. All masking removed day of final coat -- pulled while paint slightly soft; no overspray on windows or concrete; vehicle overspray check confirmed clean"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sE_hardware"></td><td>Hardware reinstallation -- all exterior lights, outlet covers, address numbers, and house fixtures reinstalled and confirmed functional; confirm weathertight seal at each electrical penetration</td><td><textarea data-field="sE_hardware_n" style="min-height:160px;overflow:auto;" placeholder="e.g. All 6 exterior lights, 3 outlet covers, address numbers reinstalled -- all penetrations re-caulked with OSI Quad; owner tested all fixtures"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sE_windows"></td><td>Window cleaning after painting -- remove all overspray from glass; razor blade scraper and glass cleaner; confirm all windows operate correctly after masking removal; confirm no paint on weather-stripping</td><td><textarea data-field="sE_windows_n" style="min-height:160px;overflow:auto;" placeholder="e.g. All 18 windows cleaned with razor and Windex -- no overspray found on glass; all windows tested open and close correctly after masking removal"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sE_colordocs"></td><td>Color documentation -- provide written record of brand, product line, color name, color code, and sheen for every color used on every surface; stored so homeowner can touch up or rematch in future</td><td><textarea data-field="sE_colordocs_n" style="min-height:160px;overflow:auto;" placeholder="e.g. Color sheet provided: Body SW Duration Alabaster SW7008 satin, Trim SW Duration Tricorn Black SW6258 semi-gloss, Door SW Emerald Iron Ore SW7069 semi-gloss"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sE_leftoverpaint"></td><td>Leftover paint labeled and left with homeowner -- label every can with color name, code, surface it was used on, and date applied; provide enough for future touch-ups (1 quart minimum per color)</td><td><textarea data-field="sE_leftoverpaint_n" style="min-height:160px;overflow:auto;" placeholder="e.g. 3 labeled quarts left with owner -- 1 qt each body, trim, and accent colors; stored in conditioned space; manufacturer touch-up guide included"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sE_warranty"></td><td>Warranty documentation -- workmanship warranty period and coverage; clarify that manufacturer paint warranties are marketing claims not guarantees; realistic Utah repaint expectation: 5-8 yrs south/west, 8-12 yrs north/east with quality paint and prep</td><td><textarea data-field="sE_warranty_n" style="min-height:160px;overflow:auto;" placeholder="e.g. 3-year workmanship warranty provided in writing -- owner advised Utah realistic repaint: 6 yrs south/west, 10 yrs north/east; SW Duration warranty registered"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sE_cleanup"></td><td>Ground cleanup -- all tarps, staging, ladders, masking material, and paint cans removed; landscaping uncovered; hardscape swept clean; dumpster or waste removed; site left in better condition than found</td><td><textarea data-field="sE_cleanup_n" style="min-height:160px;overflow:auto;" placeholder="e.g. Full site cleanup complete -- all staging removed, landscaping uncovered, walkways blown clean, all waste removed same day as final coat"></textarea></td></tr>
+</tbody></table></div>
+<div id="s07_extras"></div>
+<button class="add-item-btn no-print" onclick="addScopeRow('s07_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Closeout Item</button>
+</div></div>
+</div>
+<!-- S8: RESPONSIBILITY -->
+<div class="section-block" id="s08" data-section="s08">
+<div class="section-header"><div class="section-number">8</div><h2 class="section-title">Responsibility Allocation Matrix</h2></div>
+<div class="field-group"><div class="field-group-header">Who Is Responsible for Each Item?</div><div class="field-group-body">
+<div class="table-scroll"><table class="resp-table">
+<thead><tr><th>Responsibility Item</th><th>Contractor</th><th>Owner</th><th>Shared</th></tr></thead>
+<tbody>
+<tr><td>Color selection (body, trim, accent, door)</td><td><input type="radio" name="resp_color" data-field="resp_color" value="contractor"></td><td><input type="radio" name="resp_color" value="owner"></td><td><input type="radio" name="resp_color" value="shared"></td></tr>
+<tr><td>HOA color approval</td><td><input type="radio" name="resp_hoa" data-field="resp_hoa" value="contractor"></td><td><input type="radio" name="resp_hoa" value="owner"></td><td><input type="radio" name="resp_hoa" value="shared"></td></tr>
+<tr><td>Wood rot repair decision (repair vs. replace)</td><td><input type="radio" name="resp_rot" data-field="resp_rot" value="contractor"></td><td><input type="radio" name="resp_rot" value="owner"></td><td><input type="radio" name="resp_rot" value="shared"></td></tr>
+<tr><td>Lead paint testing cost (pre-1978 homes)</td><td><input type="radio" name="resp_lead" data-field="resp_lead" value="contractor"></td><td><input type="radio" name="resp_lead" value="owner"></td><td><input type="radio" name="resp_lead" value="shared"></td></tr>
+<tr><td>Landscape access and protection</td><td><input type="radio" name="resp_landscape" data-field="resp_landscape" value="contractor"></td><td><input type="radio" name="resp_landscape" value="owner"></td><td><input type="radio" name="resp_landscape" value="shared"></td></tr>
+<tr><td>Furniture and item relocation from work area</td><td><input type="radio" name="resp_furniture" data-field="resp_furniture" value="contractor"></td><td><input type="radio" name="resp_furniture" value="owner"></td><td><input type="radio" name="resp_furniture" value="shared"></td></tr>
+<tr><td>Stucco crack repair beyond surface patching</td><td><input type="radio" name="resp_stucco" data-field="resp_stucco" value="contractor"></td><td><input type="radio" name="resp_stucco" value="owner"></td><td><input type="radio" name="resp_stucco" value="shared"></td></tr>
+<tr><td>Gutter cleaning before painting (overflow stains)</td><td><input type="radio" name="resp_gutters" data-field="resp_gutters" value="contractor"></td><td><input type="radio" name="resp_gutters" value="owner"></td><td><input type="radio" name="resp_gutters" value="shared"></td></tr>
+<tr><td>Sprinkler adjustment to protect fresh paint</td><td><input type="radio" name="resp_sprinkler" data-field="resp_sprinkler" value="contractor"></td><td><input type="radio" name="resp_sprinkler" value="owner"></td><td><input type="radio" name="resp_sprinkler" value="shared"></td></tr>
+<tr><td>Tree trimming for painter access and wall drying</td><td><input type="radio" name="resp_trees" data-field="resp_trees" value="contractor"></td><td><input type="radio" name="resp_trees" value="owner"></td><td><input type="radio" name="resp_trees" value="shared"></td></tr>
+<tr><td>Ongoing maintenance (caulk touch-up, spot repaint)</td><td><input type="radio" name="resp_maint" data-field="resp_maint" value="contractor"></td><td><input type="radio" name="resp_maint" value="owner"></td><td><input type="radio" name="resp_maint" value="shared"></td></tr>
+<tr><td>Permit (if required by local jurisdiction)</td><td><input type="radio" name="resp_permit" data-field="resp_permit" value="contractor"></td><td><input type="radio" name="resp_permit" value="owner"></td><td><input type="radio" name="resp_permit" value="shared"></td></tr>
+</tbody></table></div>
+<div id="s08_resp_extras"></div>
+<button class="add-item-btn no-print" onclick="addRespRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Responsibility Item</button>
+</div></div>
+</div>
+
+<!-- S9: SCOPE CLARITY -->
+<div class="section-block" id="s09" data-section="s09">
+<div class="section-header"><div class="section-number">9</div><h2 class="section-title">Scope Clarity Grid</h2></div>
+<div class="field-group"><div class="field-group-header">Included / Excluded / Owner / Change-Order</div><div class="field-group-body">
+<div class="helper-text" style="display:block;margin-bottom:10px;">Prep items are the most common unassigned items on exterior paint bids. Mark every row before contract signature -- especially wood rot repair, stucco repair, and lead testing.</div>
+<div class="table-scroll"><table class="clarity-table">
+<thead><tr><th>Line Item</th><th>Incl.</th><th>Excl.</th><th>Owner</th><th>C.O.</th></tr></thead>
+<tbody>
+<tr><td>Pressure washing</td><td><input type="checkbox" data-field="cl_wash_i"></td><td><input type="checkbox" data-field="cl_wash_e"></td><td><input type="checkbox" data-field="cl_wash_o"></td><td><input type="checkbox" data-field="cl_wash_co"></td></tr>
+<tr><td>Mildew / algae treatment</td><td><input type="checkbox" data-field="cl_mildew_i"></td><td><input type="checkbox" data-field="cl_mildew_e"></td><td><input type="checkbox" data-field="cl_mildew_o"></td><td><input type="checkbox" data-field="cl_mildew_co"></td></tr>
+<tr><td>All scraping and sanding</td><td><input type="checkbox" data-field="cl_scrape_i"></td><td><input type="checkbox" data-field="cl_scrape_e"></td><td><input type="checkbox" data-field="cl_scrape_o"></td><td><input type="checkbox" data-field="cl_scrape_co"></td></tr>
+<tr><td>All caulking (all joints and penetrations)</td><td><input type="checkbox" data-field="cl_caulk_i"></td><td><input type="checkbox" data-field="cl_caulk_e"></td><td><input type="checkbox" data-field="cl_caulk_o"></td><td><input type="checkbox" data-field="cl_caulk_co"></td></tr>
+<tr><td>All filler and patching</td><td><input type="checkbox" data-field="cl_fill_i"></td><td><input type="checkbox" data-field="cl_fill_e"></td><td><input type="checkbox" data-field="cl_fill_o"></td><td><input type="checkbox" data-field="cl_fill_co"></td></tr>
+<tr><td>Wood rot repair (specify per location or lump)</td><td><input type="checkbox" data-field="cl_rot_i"></td><td><input type="checkbox" data-field="cl_rot_e"></td><td><input type="checkbox" data-field="cl_rot_o"></td><td><input type="checkbox" data-field="cl_rot_co"></td></tr>
+<tr><td>Wood replacement (if rot is extensive)</td><td><input type="checkbox" data-field="cl_rotreplace_i"></td><td><input type="checkbox" data-field="cl_rotreplace_e"></td><td><input type="checkbox" data-field="cl_rotreplace_o"></td><td><input type="checkbox" data-field="cl_rotreplace_co"></td></tr>
+<tr><td>Stucco crack repair</td><td><input type="checkbox" data-field="cl_stucco_i"></td><td><input type="checkbox" data-field="cl_stucco_e"></td><td><input type="checkbox" data-field="cl_stucco_o"></td><td><input type="checkbox" data-field="cl_stucco_co"></td></tr>
+<tr><td>Spot priming</td><td><input type="checkbox" data-field="cl_spotprime_i"></td><td><input type="checkbox" data-field="cl_spotprime_e"></td><td><input type="checkbox" data-field="cl_spotprime_o"></td><td><input type="checkbox" data-field="cl_spotprime_co"></td></tr>
+<tr><td>Full prime coat (if needed)</td><td><input type="checkbox" data-field="cl_fullprime_i"></td><td><input type="checkbox" data-field="cl_fullprime_e"></td><td><input type="checkbox" data-field="cl_fullprime_o"></td><td><input type="checkbox" data-field="cl_fullprime_co"></td></tr>
+<tr><td>Body paint: brand, product, sheen, coats</td><td><input type="checkbox" data-field="cl_body_i"></td><td><input type="checkbox" data-field="cl_body_e"></td><td><input type="checkbox" data-field="cl_body_o"></td><td><input type="checkbox" data-field="cl_body_co"></td></tr>
+<tr><td>Trim paint: brand, product, sheen, coats</td><td><input type="checkbox" data-field="cl_trim_i"></td><td><input type="checkbox" data-field="cl_trim_e"></td><td><input type="checkbox" data-field="cl_trim_o"></td><td><input type="checkbox" data-field="cl_trim_co"></td></tr>
+<tr><td>Accent color surfaces</td><td><input type="checkbox" data-field="cl_accent_i"></td><td><input type="checkbox" data-field="cl_accent_e"></td><td><input type="checkbox" data-field="cl_accent_o"></td><td><input type="checkbox" data-field="cl_accent_co"></td></tr>
+<tr><td>Soffit and fascia</td><td><input type="checkbox" data-field="cl_soffit_i"></td><td><input type="checkbox" data-field="cl_soffit_e"></td><td><input type="checkbox" data-field="cl_soffit_o"></td><td><input type="checkbox" data-field="cl_soffit_co"></td></tr>
+<tr><td>Gutters</td><td><input type="checkbox" data-field="cl_gutters_i"></td><td><input type="checkbox" data-field="cl_gutters_e"></td><td><input type="checkbox" data-field="cl_gutters_o"></td><td><input type="checkbox" data-field="cl_gutters_co"></td></tr>
+<tr><td>Front door</td><td><input type="checkbox" data-field="cl_frontdoor_i"></td><td><input type="checkbox" data-field="cl_frontdoor_e"></td><td><input type="checkbox" data-field="cl_frontdoor_o"></td><td><input type="checkbox" data-field="cl_frontdoor_co"></td></tr>
+<tr><td>Garage door</td><td><input type="checkbox" data-field="cl_garagedoor_i"></td><td><input type="checkbox" data-field="cl_garagedoor_e"></td><td><input type="checkbox" data-field="cl_garagedoor_o"></td><td><input type="checkbox" data-field="cl_garagedoor_co"></td></tr>
+<tr><td>Deck / railing (stain or paint)</td><td><input type="checkbox" data-field="cl_deck_i"></td><td><input type="checkbox" data-field="cl_deck_e"></td><td><input type="checkbox" data-field="cl_deck_o"></td><td><input type="checkbox" data-field="cl_deck_co"></td></tr>
+<tr><td>Foundation paint / coating</td><td><input type="checkbox" data-field="cl_foundation_i"></td><td><input type="checkbox" data-field="cl_foundation_e"></td><td><input type="checkbox" data-field="cl_foundation_o"></td><td><input type="checkbox" data-field="cl_foundation_co"></td></tr>
+<tr><td>Masking and protection</td><td><input type="checkbox" data-field="cl_masking_i"></td><td><input type="checkbox" data-field="cl_masking_e"></td><td><input type="checkbox" data-field="cl_masking_o"></td><td><input type="checkbox" data-field="cl_masking_co"></td></tr>
+<tr><td>Scaffolding / lift</td><td><input type="checkbox" data-field="cl_scaffold_i"></td><td><input type="checkbox" data-field="cl_scaffold_e"></td><td><input type="checkbox" data-field="cl_scaffold_o"></td><td><input type="checkbox" data-field="cl_scaffold_co"></td></tr>
+<tr><td>Lead testing (pre-1978)</td><td><input type="checkbox" data-field="cl_lead_i"></td><td><input type="checkbox" data-field="cl_lead_e"></td><td><input type="checkbox" data-field="cl_lead_o"></td><td><input type="checkbox" data-field="cl_lead_co"></td></tr>
+<tr><td>Window cleaning after painting</td><td><input type="checkbox" data-field="cl_windows_i"></td><td><input type="checkbox" data-field="cl_windows_e"></td><td><input type="checkbox" data-field="cl_windows_o"></td><td><input type="checkbox" data-field="cl_windows_co"></td></tr>
+<tr><td>Color documentation provided</td><td><input type="checkbox" data-field="cl_colordocs_i"></td><td><input type="checkbox" data-field="cl_colordocs_e"></td><td><input type="checkbox" data-field="cl_colordocs_o"></td><td><input type="checkbox" data-field="cl_colordocs_co"></td></tr>
+<tr><td>Leftover paint labeled and left with owner</td><td><input type="checkbox" data-field="cl_leftover_i"></td><td><input type="checkbox" data-field="cl_leftover_e"></td><td><input type="checkbox" data-field="cl_leftover_o"></td><td><input type="checkbox" data-field="cl_leftover_co"></td></tr>
+</tbody></table></div>
+<div id="s09_extras"></div>
+<button class="add-item-btn no-print" onclick="addClarityRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Line Item</button>
+</div></div>
+</div>
+<!-- S10: UTAH COMPLIANCE -->
+<div class="section-block" id="s10" data-section="s10">
+<div class="section-header"><div class="section-number">10</div><h2 class="section-title">Utah Compliance Awareness</h2></div>
+<div class="field-group"><div class="field-group-header">Code, Regulatory &amp; Climate Reference</div><div class="field-group-body">
+<div class="table-scroll"><table class="compliance-table">
+<thead><tr><th>Topic</th><th>Notes for This Project</th></tr></thead>
+<tbody>
+<tr><td>S300 License</td><td>Exterior painting in Utah requires S300 (Painting and Decorating) license through DOPL. Verify current status at dopl.utah.gov before job start. Unlicensed painting work can void manufacturer warranties and insurance claims.
+  <textarea data-field="comp_license" style="min-height:80px;overflow:auto;" placeholder="e.g. S300-4418 confirmed current at dopl.utah.gov -- expiration 12/31/2026, verified 3/5/2026"></textarea></td></tr>
+<tr><td>UV at Altitude</td><td>Utah altitude (4,500-8,000+ ft) delivers 25-30% more UV radiation than sea level. South and west-facing walls experience dramatically accelerated paint degradation. Premium 100% acrylic latex with UV inhibitors is essential. Flat and matte sheens degrade faster than satin -- satin or low-luster is recommended for body surfaces. Manufacturer warranty claims (15-25 years) are based on moderate climates; expect 5-8 years on south/west in Utah.
+  <textarea data-field="comp_uv" style="min-height:80px;overflow:auto;" placeholder="e.g. Property at 5,200 ft, south and west faces heavily exposed -- SW Duration specified for UV resistance; owner advised of 5-7 year realistic repaint on those faces"></textarea></td></tr>
+<tr><td>Application Temperature</td><td>Paint applied below 50 F or above 90 F surface temperature cures improperly -- film does not form correctly, adhesion fails, and finish chalks prematurely. Utah's reliable exterior painting season is May through September. Early morning application on shaded faces; avoid afternoon direct sun on south/west in summer. Surface temperature can exceed air temperature by 20-30 F on dark surfaces.
+  <textarea data-field="comp_temp" style="min-height:80px;overflow:auto;" placeholder="e.g. Application scheduled May through June -- temperature log kept; south and west faces painted morning only; surface temp confirmed 55-88 F throughout project"></textarea></td></tr>
+<tr><td>Lead Paint (Pre-1978)</td><td>Homes built before 1978 may have lead paint. Scraping and sanding creates toxic lead dust subject to EPA RRP rule. Requires: lead testing by certified renovator, lead-safe work practices (containment, HEPA vacuum, no dry sanding), and certified disposal. This is a federal legal requirement -- not optional and not negotiable. Adds cost but protects both workers and occupants.
+  <textarea data-field="comp_lead" style="min-height:80px;overflow:auto;" placeholder="e.g. Home built 1974 -- swab test negative on 3 samples; EPA RRP certified crew confirmed; documentation on file; owner notified of test results in writing"></textarea></td></tr>
+<tr><td>Elastomeric for Stucco</td><td>Utah stucco develops hairline cracks from thermal cycling (temperature swings of 60+ F between day and night are common) and minor seismic movement. Elastomeric coatings bridge cracks up to 1/16 inch and flex with ongoing movement. They cost more than standard paint but are the correct specification for cracked stucco in Utah. Standard paint over cracked stucco will crack again within 1-2 years.
+  <textarea data-field="comp_elastomeric" style="min-height:80px;overflow:auto;" placeholder="e.g. 14 hairline cracks on stucco -- elastomeric body paint specified: SW Loxon Elastomeric; owner advised standard paint not appropriate over cracked stucco in Utah climate"></textarea></td></tr>
+<tr><td>Spray vs. Brush</td><td>Pure spray application without back-brushing often produces thin, poorly adhered film on textured or porous surfaces. Spray-and-back-brush is the recommended Utah standard: spray for speed and coverage, immediately back-brush for penetration into wood grain and film build. Pure brush-and-roll is slower but provides maximum film build and adhesion on all surfaces.
+  <textarea data-field="comp_spray" style="min-height:80px;overflow:auto;" placeholder="e.g. Spray and back-brush on all wood siding; smooth fiber cement spray-only; trim and doors brush-applied; owner confirmed application method before start"></textarea></td></tr>
+<tr><td>Painting Season</td><td>Utah's reliable exterior painting window is May through September. April and October are marginal (cold mornings, short days). Never accept a bid scheduling exterior painting November through March -- cold temperatures prevent proper paint film formation and dramatically shorten paint life.
+  <textarea data-field="comp_season" style="min-height:80px;overflow:auto;" placeholder="e.g. Project scheduled May 12 start -- within Utah reliable painting window; weather contingency plan in place for late-season cold snaps"></textarea></td></tr>
+</tbody></table></div>
+<div id="s10_extras"></div>
+<button class="add-item-btn no-print" onclick="addItem('s10_extras','Compliance Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Compliance Note</button>
+</div></div>
+</div>
+
+<!-- S11: BID COMPARISON -->
+<div class="section-block" id="s11" data-section="s11">
+<div class="section-header"><div class="section-number">11</div><h2 class="section-title">Bid Comparison Worksheet</h2></div>
+<div class="field-group"><div class="field-group-header">Compare Up to Three Exterior Painting Bids Side by Side</div><div class="field-group-body">
+<div class="helper-text" style="display:block;margin-bottom:10px;">The most common trap: one bid includes full scraping, caulking, and premium paint -- another just says "paint house." They are not comparable. Prep work detail is the single best indicator of bid quality.</div>
+<table class="bid-table">
+<thead><tr><th>Item</th><th>Bid 1</th><th>Bid 2</th><th>Bid 3</th></tr></thead>
+<tbody>
+<tr><td>Company Name</td><td><textarea data-field="b1_co" style="min-height:60px;overflow:auto;" placeholder="Company name"></textarea></td><td><textarea data-field="b2_co" style="min-height:60px;overflow:auto;" placeholder="Company name"></textarea></td><td><textarea data-field="b3_co" style="min-height:60px;overflow:auto;" placeholder="Company name"></textarea></td></tr>
+<tr><td>License # (S300)</td><td><textarea data-field="b1_lic" style="min-height:60px;overflow:auto;" placeholder="e.g. S300-4418"></textarea></td><td><textarea data-field="b2_lic" style="min-height:60px;overflow:auto;" placeholder="e.g. S300-4418"></textarea></td><td><textarea data-field="b3_lic" style="min-height:60px;overflow:auto;" placeholder="e.g. S300-4418"></textarea></td></tr>
+<tr><td>Years in Utah</td><td><textarea data-field="b1_yrs" style="min-height:60px;overflow:auto;" placeholder="e.g. 14 years"></textarea></td><td><textarea data-field="b2_yrs" style="min-height:60px;overflow:auto;" placeholder="e.g. 6 years"></textarea></td><td><textarea data-field="b3_yrs" style="min-height:60px;overflow:auto;" placeholder="e.g. 22 years"></textarea></td></tr>
+<tr><td>Total Bid</td><td><textarea data-field="b1_total" style="min-height:60px;overflow:auto;" placeholder="e.g. $8,400"></textarea></td><td><textarea data-field="b2_total" style="min-height:60px;overflow:auto;" placeholder="e.g. $5,900"></textarea></td><td><textarea data-field="b3_total" style="min-height:60px;overflow:auto;" placeholder="e.g. $11,200"></textarea></td></tr>
+<tr><td>Prep Described in Detail?</td><td><textarea data-field="b1_prep" style="min-height:60px;overflow:auto;" placeholder="Yes -- full scope / No -- vague / Partial"></textarea></td><td><textarea data-field="b2_prep" style="min-height:60px;overflow:auto;" placeholder="Yes / No / Partial"></textarea></td><td><textarea data-field="b3_prep" style="min-height:60px;overflow:auto;" placeholder="Yes / No / Partial"></textarea></td></tr>
+<tr><td>Pressure Washing?</td><td><textarea data-field="b1_wash" style="min-height:60px;overflow:auto;" placeholder="Yes -- PSI spec / No"></textarea></td><td><textarea data-field="b2_wash" style="min-height:60px;overflow:auto;" placeholder="Yes / No"></textarea></td><td><textarea data-field="b3_wash" style="min-height:60px;overflow:auto;" placeholder="Yes / No"></textarea></td></tr>
+<tr><td>Full Scraping and Sanding?</td><td><textarea data-field="b1_scrape" style="min-height:60px;overflow:auto;" placeholder="Yes -- all loose paint / Spot only / No"></textarea></td><td><textarea data-field="b2_scrape" style="min-height:60px;overflow:auto;" placeholder="Yes / Spot only / No"></textarea></td><td><textarea data-field="b3_scrape" style="min-height:60px;overflow:auto;" placeholder="Yes / Spot only / No"></textarea></td></tr>
+<tr><td>Caulking (all joints)?</td><td><textarea data-field="b1_caulk" style="min-height:60px;overflow:auto;" placeholder="Yes -- brand specified / Yes -- unspecified / No"></textarea></td><td><textarea data-field="b2_caulk" style="min-height:60px;overflow:auto;" placeholder="Yes / No"></textarea></td><td><textarea data-field="b3_caulk" style="min-height:60px;overflow:auto;" placeholder="Yes / No"></textarea></td></tr>
+<tr><td>Wood Rot Repair?</td><td><textarea data-field="b1_rot" style="min-height:60px;overflow:auto;" placeholder="Included / Excluded / T&amp;M rate"></textarea></td><td><textarea data-field="b2_rot" style="min-height:60px;overflow:auto;" placeholder="Included / Excluded / T&amp;M rate"></textarea></td><td><textarea data-field="b3_rot" style="min-height:60px;overflow:auto;" placeholder="Included / Excluded / T&amp;M rate"></textarea></td></tr>
+<tr><td>Priming: Spot or Full?</td><td><textarea data-field="b1_prime" style="min-height:60px;overflow:auto;" placeholder="Full prime / Spot prime / Not specified"></textarea></td><td><textarea data-field="b2_prime" style="min-height:60px;overflow:auto;" placeholder="Full / Spot / Not specified"></textarea></td><td><textarea data-field="b3_prime" style="min-height:60px;overflow:auto;" placeholder="Full / Spot / Not specified"></textarea></td></tr>
+<tr><td>Body: Brand, Product, Sheen, Coats</td><td><textarea data-field="b1_body" style="min-height:60px;overflow:auto;" placeholder="e.g. SW Duration, satin, 2 coats"></textarea></td><td><textarea data-field="b2_body" style="min-height:60px;overflow:auto;" placeholder="e.g. Generic, flat, 1 coat"></textarea></td><td><textarea data-field="b3_body" style="min-height:60px;overflow:auto;" placeholder="e.g. SW Emerald, satin, 2 coats"></textarea></td></tr>
+<tr><td>Trim: Brand, Product, Sheen, Coats</td><td><textarea data-field="b1_trim" style="min-height:60px;overflow:auto;" placeholder="e.g. SW Duration semi-gloss, 2 coats"></textarea></td><td><textarea data-field="b2_trim" style="min-height:60px;overflow:auto;" placeholder="e.g. Same as body / Separate spec"></textarea></td><td><textarea data-field="b3_trim" style="min-height:60px;overflow:auto;" placeholder="e.g. SW Emerald semi-gloss, 2 coats"></textarea></td></tr>
+<tr><td>Application Method</td><td><textarea data-field="b1_method" style="min-height:60px;overflow:auto;" placeholder="e.g. Spray + back-brush / Brush and roll / Spray only"></textarea></td><td><textarea data-field="b2_method" style="min-height:60px;overflow:auto;" placeholder="Spray / Brush / Combination"></textarea></td><td><textarea data-field="b3_method" style="min-height:60px;overflow:auto;" placeholder="Spray + back-brush"></textarea></td></tr>
+<tr><td>Soffit / Fascia / Gutters?</td><td><textarea data-field="b1_soffit" style="min-height:60px;overflow:auto;" placeholder="Included / Excluded / Gutters separate"></textarea></td><td><textarea data-field="b2_soffit" style="min-height:60px;overflow:auto;" placeholder="Included / Excluded"></textarea></td><td><textarea data-field="b3_soffit" style="min-height:60px;overflow:auto;" placeholder="Included / Excluded"></textarea></td></tr>
+<tr><td>Front Door / Garage Door?</td><td><textarea data-field="b1_doors" style="min-height:60px;overflow:auto;" placeholder="Both included / Front only / Neither"></textarea></td><td><textarea data-field="b2_doors" style="min-height:60px;overflow:auto;" placeholder="Both / One / Neither"></textarea></td><td><textarea data-field="b3_doors" style="min-height:60px;overflow:auto;" placeholder="Both included"></textarea></td></tr>
+<tr><td>Workmanship Warranty</td><td><textarea data-field="b1_warr" style="min-height:60px;overflow:auto;" placeholder="e.g. 3 years workmanship"></textarea></td><td><textarea data-field="b2_warr" style="min-height:60px;overflow:auto;" placeholder="e.g. 1 year"></textarea></td><td><textarea data-field="b3_warr" style="min-height:60px;overflow:auto;" placeholder="e.g. 5 years workmanship"></textarea></td></tr>
+<tr><td>Expected Repaint Timeline</td><td><textarea data-field="b1_repaint" style="min-height:60px;overflow:auto;" placeholder="e.g. 6 yrs south/west, 10 yrs north/east"></textarea></td><td><textarea data-field="b2_repaint" style="min-height:60px;overflow:auto;" placeholder="e.g. Not discussed"></textarea></td><td><textarea data-field="b3_repaint" style="min-height:60px;overflow:auto;" placeholder="e.g. 8 yrs south/west, 12 yrs north/east"></textarea></td></tr>
+<tr><td>References / Recent Utah Exterior?</td><td><textarea data-field="b1_refs" style="min-height:60px;overflow:auto;" placeholder="Yes -- 3 local refs / Can view recent work"></textarea></td><td><textarea data-field="b2_refs" style="min-height:60px;overflow:auto;" placeholder="Yes / No"></textarea></td><td><textarea data-field="b3_refs" style="min-height:60px;overflow:auto;" placeholder="Yes -- portfolio available"></textarea></td></tr>
+<tr><td>Notes / Owner Preference</td><td><textarea data-field="b1_notes" style="min-height:60px;overflow:auto;" placeholder="Any preference or concern about this bid"></textarea></td><td><textarea data-field="b2_notes" style="min-height:60px;overflow:auto;" placeholder="Any preference or concern"></textarea></td><td><textarea data-field="b3_notes" style="min-height:60px;overflow:auto;" placeholder="Any preference or concern"></textarea></td></tr>
+</tbody></table>
+<div id="s11_extras"></div>
+<button class="add-item-btn no-print" onclick="addBidRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Comparison Row</button>
+</div></div>
+</div>
+<!-- S12: UTAH SITE CONDITIONS -->
+<div class="section-block" id="s12" data-section="s12">
+<div class="section-header"><div class="section-number">12</div><h2 class="section-title">Utah-Specific Site Conditions</h2></div>
+<div class="field-group"><div class="field-group-header">Elevation, UV, Stucco, Lead &amp; Environmental Factors</div><div class="field-group-body">
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Elevation (ft)</div>
+    <div class="helper-text">UV intensity increases approximately 4% per 1,000 ft of elevation. At 6,000 ft, UV is ~25% more intense than sea level. Drives primer and topcoat selection.</div>
+    <input type="number" data-field="elevation" placeholder="e.g. 5,200"></div>
+  <div class="field-unit"><div class="field-label">Valley or Mountain Location?</div>
+    <select data-field="location_type"><option value="">-- Select --</option><option>Valley (below 5,000 ft)</option><option>Foothills (5,000-6,500 ft)</option><option>Mountain (6,500-8,000+ ft)</option><option>Southern Utah (Washington County -- extreme UV + heat)</option></select></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Primary Sun Exposure</div>
+    <div class="helper-text">South and west faces degrade fastest. Schedule application on these faces during morning shade when possible.</div>
+    <select data-field="sun_exposure"><option value="">-- Select --</option><option>South face most exposed</option><option>West face most exposed</option><option>Both south and west heavily exposed</option><option>All faces relatively equal</option><option>Heavily shaded by trees or structures</option></select></div>
+  <div class="field-unit"><div class="field-label">Hail Damage to Existing Paint?</div>
+    <div class="helper-text">Utah hail can crater paint film and expose substrate. Hail damage areas must be fully assessed and reprimed. May indicate need for insurance claim before repainting.</div>
+    <select data-field="hail_damage"><option value="">-- Select --</option><option>Yes -- visible hail craters in paint</option><option>No -- no hail damage noted</option><option>Unknown -- assess during prep</option></select></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Stucco Cracks Present?</div>
+    <select data-field="stucco_cracks"><option value="">-- Select --</option><option>Yes -- hairline cracks only</option><option>Yes -- structural cracks (wide or displaced)</option><option>No stucco on this property</option><option>No cracks noted</option></select></div>
+  <div class="field-unit"><div class="field-label">Sprinkler Overspray on Walls?</div>
+    <div class="helper-text">Sprinkler water hitting painted surfaces causes water staining, paint failure, and efflorescence on stucco. Must be corrected before repainting. Owner responsible for adjustment.</div>
+    <select data-field="sprinkler"><option value="">-- Select --</option><option>Yes -- sprinklers hitting walls, adjustment required</option><option>No -- no overspray</option><option>Unknown -- check during site visit</option></select></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Lead Paint Suspected? (pre-1978)</div>
+    <select data-field="lead_suspected"><option value="">-- Select --</option><option>Yes -- pre-1978 construction, testing required</option><option>No -- post-1978 construction</option><option>Tested -- negative result on file</option><option>Tested -- positive result, abatement plan required</option></select></div>
+  <div class="field-unit"><div class="field-label">Canyon Wind Exposure?</div>
+    <div class="helper-text">Wasatch Front canyon winds can scatter overspray and interfere with wet edge management. Plan application schedule to avoid peak wind hours.</div>
+    <select data-field="wind_exposure"><option value="">-- Select --</option><option>Yes -- canyon or ridgeline location</option><option>Moderate -- some wind exposure</option><option>No -- sheltered location</option></select></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Inversion / Air Quality Concern?</div>
+    <div class="helper-text">Utah valley inversions deposit particulate matter on surfaces. Pressure washing within 1 week of painting is recommended if inversion season painting is unavoidable.</div>
+    <select data-field="inversion"><option value="">-- Select --</option><option>Yes -- inversion season painting planned</option><option>No -- outside inversion season</option><option>Unknown</option></select></div>
+  <div class="field-unit"><div class="field-label">HOA Color Approval Status</div>
+    <select data-field="hoa_status"><option value="">-- Select --</option><option>Approved -- written approval on file</option><option>Pending -- submitted, awaiting response</option><option>Not yet submitted</option><option>No HOA</option></select></div>
+</div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Additional Site Notes</div>
+  <textarea data-field="site_notes" rows="3" oninput="autoGrow({target:this})" style="min-height:60px;" placeholder="e.g. Property at 5,200 ft, south face extreme UV. Stucco lower level has 8 hairline cracks mapped. Sprinkler adjustment completed before painting. HOA color approval received 3/18."></textarea></div></div>
+</div></div>
+</div>
+
+<!-- S13: PHOTOS -->
+<div class="section-block" id="s13" data-section="s13">
+<div class="section-header"><div class="section-number">13</div><h2 class="section-title">Photo Documentation Checklist</h2></div>
+<div class="field-group"><div class="field-group-header">Required Photos for AI Processing &amp; Project Record</div><div class="field-group-body">
+<div class="helper-text" style="display:block;margin-bottom:10px;">Before photos protect contractor from pre-existing damage claims. Rot, crack, and chalking photos document change-order justification. Color approval documentation prevents disputes.</div>
+<div class="photo-checklist">
+  <div class="photo-item"><input type="checkbox" data-field="ph_01"><span>All four faces before work begins -- existing condition, peeling, chalking, staining, rot evidence</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_02"><span>Chalking rub test on representative faces -- finger smear showing chalk severity for primer selection</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_03"><span>All rot found during probing -- location, extent, and condition before repair</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_04"><span>Stucco crack mapping -- all cracks documented before patching</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_05"><span>Lead test results (pre-1978 homes) -- swab or XRF test documentation</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_06"><span>Pressure washing in progress -- confirming coverage and appropriate technique per surface</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_07"><span>All caulk joints before and after -- old failed caulk and new caulk applied</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_08"><span>Color sample approval on actual wall -- each color on actual surface, before full application</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_09"><span>Masking and protection in place -- windows, landscaping, and hardscape protected</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_10"><span>Priming in progress -- bare wood, repairs, and chalked surfaces being primed</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_11"><span>Application method confirmation -- spray-and-back-brush or brush-and-roll technique visible</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_12"><span>All four faces completed -- first coat and second coat, body and trim</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_13"><span>Front door and garage door completed -- close-up detail of finish quality</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_14"><span>Window cleaning completed -- no overspray on glass confirmed</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_15"><span>Color documentation cards -- labeled paint cans with brand, product, color code, and sheen</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_16"><span>Final overview -- all faces in completed condition from street and close range</span></div>
+</div>
+<div id="s13_photo_extras"></div>
+<button class="add-item-btn no-print" onclick="addPhotoItem()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Photo Item</button>
+</div></div>
+</div>
+
+<!-- S14: SIGNATURES -->
+<div class="section-block" id="s14" data-section="s14">
+<div class="section-header"><div class="section-number">14</div><h2 class="section-title">Signatures &amp; Verification</h2></div>
+<div class="field-group"><div class="field-group-header">Data Collector</div><div class="field-group-body">
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Collector Name</div><textarea data-field="sig_coll_name" rows="1" oninput="autoGrow({target:this})" style="min-height:36px;" placeholder="Full legal name of data collector"></textarea></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Company</div><textarea data-field="sig_coll_co" rows="1" oninput="autoGrow({target:this})" style="min-height:36px;" placeholder="e.g. Wasatch Exterior Painting LLC"></textarea></div>
+  <div class="field-unit"><div class="field-label">S300 License #</div><textarea data-field="sig_coll_dopl2" rows="1" oninput="autoGrow({target:this})" style="min-height:36px;" placeholder="e.g. S300-4418"></textarea></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Data Collector Signature</div></div>
+  <div class="field-unit"><div class="field-label">Date</div><input type="date" data-field="sig_coll_date"></div>
+</div>
+</div></div>
+<div class="field-group"><div class="field-group-header">Homeowner / Client Acknowledgment</div><div class="field-group-body">
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Homeowner / Client Name</div>
+    <div class="helper-text">Client acknowledges that colors, finish sheens, and paint products documented in this instrument are accurate and approved. Color samples were reviewed on actual wall surfaces in natural light before full application. Manufacturer warranty timelines are acknowledged as climate-dependent estimates, not guarantees.</div>
+    <textarea data-field="sig_ho_name" rows="1" oninput="autoGrow({target:this})" style="min-height:36px;" placeholder="Full legal name of homeowner or authorized agent"></textarea></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Homeowner / Client Signature</div></div>
+  <div class="field-unit"><div class="field-label">Date</div><input type="date" data-field="sig_ho_date"></div>
+</div>
+</div></div>
+<div class="ai-note"><strong>&#x1F916; AI Note:</strong> GPS and ISO timestamp confirm on-site field collection. Homeowner signature documents color approvals and acknowledgment of Utah-specific repaint expectations. Lead test status and elastomeric specification confirmed before material ordering.</div>
+</div>
+
+</div><!-- end content-area -->
+<footer class="document-footer">
+  <span>Exterior Painting (J03) Field Data Collection v1.0</span>
+  <span>UtahBidScopes.com</span>
+  <span>&copy; 2026 Utah Home and Garden Ltd Co. All rights reserved.</span>
+</footer>
+<div class="export-overlay" id="exportOverlay">
+  <div class="export-panel">
+    <div class="export-title">Save &amp; Export</div>
+    <div class="export-subtitle" id="exportSummary">Checking completeness...</div>
+    <div class="gap-list" id="gapList" style="display:none"></div>
+    <div class="export-option" onclick="saveJSON()"><div class="export-icon json">{ }</div><div class="export-text"><h3>Save Project Data (.ubsfield)</h3><p>Structured JSON -- reload anytime to continue or re-submit.</p></div></div>
+    <div class="export-option" onclick="window.print()"><div class="export-icon pdf">PDF</div><div class="export-text"><h3>Export as PDF</h3><p>Print-ready -- placeholder text does not print.</p></div></div>
+    <button class="export-cancel" onclick="closeExport()">Cancel</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+function autoGrow(e){var t=e.target||e;t.style.height='auto';t.style.height=t.scrollHeight+'px';}
+document.addEventListener('input',function(e){if(e.target.tagName==='TEXTAREA')autoGrow(e);});
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('textarea').forEach(function(t){if(t.value)autoGrow({target:t});});
+  updateProgress();
+  var dd=document.querySelector('[data-field="doc_date"]');
+  if(dd&&!dd.value){dd.value=new Date().toISOString().slice(0,10);}
+});
+var helpersOn=false;
+function toggleHelpers(){
+  helpersOn=!helpersOn;
+  document.body.classList.toggle('helpers-visible',helpersOn);
+  var b=document.getElementById('helperBtn');
+  b.textContent=helpersOn?'Hide Helpers':'Show Helpers';
+  b.classList.toggle('active',helpersOn);
+}
+function updateProgress(){
+  var secs=document.querySelectorAll('.section-block');
+  var bar=document.getElementById('progressBar');
+  bar.innerHTML='';
+  var total=0,filled=0;
+  secs.forEach(function(sec){
+    var inp=sec.querySelectorAll('input[data-field],select[data-field],textarea[data-field]');
+    var secFilled=false;
+    inp.forEach(function(i){
+      if(i.type==='checkbox'||i.type==='radio'){total++;if(i.checked){secFilled=true;filled++;}}
+      else if(i.tagName==='SELECT'){total++;if(i.selectedIndex>0){secFilled=true;filled++;}}
+      else{total++;if(i.value&&i.value.trim()){secFilled=true;filled++;}}
+    });
+    var pip=document.createElement('div');
+    pip.className='progress-pip'+(secFilled?' filled':'');
+    pip.title=sec.querySelector('.section-title')?sec.querySelector('.section-title').textContent:'';
+    bar.appendChild(pip);
+  });
+  document.getElementById('progressText').textContent=total?Math.round(filled/total*100)+'%':'0%';
+}
+document.addEventListener('input',updateProgress);
+document.addEventListener('change',updateProgress);
+function showToast(msg,type){var t=document.getElementById('toast');t.textContent=msg;t.className='toast '+type;setTimeout(function(){t.className='toast';},3500);}
+function getFilename(){
+  var a=(document.querySelector('[data-field="property_address"]')||{}).value||'property';
+  var d=(document.querySelector('[data-field="doc_date"]')||{}).value||new Date().toISOString().slice(0,10);
+  return 'UBS_J03_ExteriorPainting_'+a.replace(/[^a-zA-Z0-9]/g,'_').substring(0,28)+'_'+d;
+}
+function buildGaps(){
+  var gaps=[];
+  function chk(f,m){var e=document.querySelector('[data-field="'+f+'"]');if(!e)return;if(e.tagName==='SELECT'){if(e.selectedIndex<=0)gaps.push(m);}else if(!e.value||!e.value.trim())gaps.push(m);}
+  chk('property_address','Property address not captured.');
+  chk('paint_condition','Paint condition not assessed \u2014 drives entire prep scope.');
+  chk('project_type','Project type not selected.');
+  chk('lead_suspected','Lead paint status not confirmed \u2014 required for pre-1978 homes.');
+  return gaps;
+}
+function openExport(){
+  var gaps=buildGaps();
+  var el=document.getElementById('exportSummary');
+  var gl=document.getElementById('gapList');
+  if(gaps.length===0){el.textContent='All key sections complete. Ready to export.';gl.style.display='none';}
+  else{el.textContent=gaps.length+' gap(s) detected \u2014 AI will flag these TBD.';gl.innerHTML=gaps.map(function(g){return '<div>&#9888; '+g+'</div>';}).join('');gl.style.display='block';}
+  document.getElementById('exportOverlay').classList.add('show');
+}
+function closeExport(){document.getElementById('exportOverlay').classList.remove('show');}
+function saveJSON(){
+  var data={version:'1.0',trade:'J03 Exterior Painting',timestamp:new Date().toISOString(),gps:null,fields:{},radioGroups:{}};
+  if(navigator.geolocation){try{navigator.geolocation.getCurrentPosition(function(p){data.gps={lat:p.coords.latitude,lng:p.coords.longitude,accuracy:p.coords.accuracy};});}catch(e){}}
+  document.querySelectorAll('input[data-field],select[data-field],textarea[data-field]').forEach(function(el){
+    var f=el.getAttribute('data-field');
+    if(el.type==='checkbox')data.fields[f]=el.checked;
+    else if(el.type==='radio'){if(el.checked)data.fields[f]=el.value;}
+    else if(el.tagName==='SELECT')data.fields[f]={selectedIndex:el.selectedIndex,value:el.value};
+    else data.fields[f]=el.value;
+  });
+  document.querySelectorAll('input[type="radio"]:checked').forEach(function(el){if(el.name)data.radioGroups[el.name]=el.value;});
+  var fn=getFilename()+'.ubsfield';
+  var js=JSON.stringify(data,null,2);
+  closeExport();
+  var mob=/Android|iPhone|iPad|Samsung|Mobile/i.test(navigator.userAgent)||window.innerWidth<768;
+  if(!mob){try{var b=new Blob([js],{type:'application/json'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(u);},1200);showToast('Saved: '+fn,'success');return;}catch(e){}}
+  mobileSave(js,fn);
+}
+function mobileSave(js,fn){
+  var w=window.open('','_blank');
+  if(w){
+    var css=[
+      'body{font-family:-apple-system,sans-serif;padding:20px;background:#f5f7f9;}',
+      '.hdr{background:#3b82b6;color:#fff;padding:16px;border-radius:8px 8px 0 0;font-weight:600;font-size:15px;}',
+      '.acts{background:#fff;padding:14px 16px;border-bottom:1px solid #e0e0e0;display:flex;gap:10px;}',
+      '.btn{padding:12px 20px;border:none;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;flex:1;text-align:center;}',
+      '.bc{background:#3b82b6;color:#fff;}.be{background:#4d5d6b;color:#fff;}',
+      '.msg{padding:10px 16px;background:#e8f5e9;color:#2e7d32;font-size:13px;display:none;margin:0;}',
+      '.inst{background:#fff;padding:12px 16px;font-size:12px;color:#666;border-bottom:1px solid #e0e0e0;line-height:1.5;}',
+      '.dat{background:#fff;padding:16px;border-radius:0 0 8px 8px;overflow:auto;max-height:55vh;}',
+      'pre{font-size:10px;white-space:pre-wrap;word-break:break-all;user-select:all;-webkit-user-select:all;margin:0;}'
+    ].join('');
+    var safe=js.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    var html=[
+      '<!DOCTYPE html><html><head>',
+      '<meta charset="UTF-8">',
+      '<meta name="viewport" content="width=device-width,initial-scale=1">',
+      '<title>',fn,'</title><style>',css,'</style>',
+      '</head><body>',
+      '<div class="hdr">',fn,'</div>',
+      '<div class="acts"><button class="btn bc" onclick="doCopy()">&#x1F4CB; Copy All</button>',
+      '<button class="btn be" onclick="doEmail()">&#x1F4E7; Email</button></div>',
+      '<div class="msg" id="msg">&#x2713; Copied! Paste into a text file and save as .ubsfield</div>',
+      '<div class="inst"><strong>Samsung / Android:</strong> Tap Copy All, open Samsung Notes or email, paste, save as <em>',fn,'</em></div>',
+      '<div class="dat"><pre id="d">',safe,'</pre></div>',
+      '<script>',
+      'function doCopy(){var pre=document.getElementById("d");',
+      'if(navigator.clipboard){navigator.clipboard.writeText(pre.textContent).then(function(){',
+      'var m=document.getElementById("msg");m.style.display="block";',
+      'setTimeout(function(){m.style.display="none";},3500);});}',
+      'else{var r=document.createRange();r.selectNode(pre);',
+      'window.getSelection().removeAllRanges();window.getSelection().addRange(r);document.execCommand("copy");}}',
+      'function doEmail(){var subj=encodeURIComponent("UBS Field Data - ',fn,'");',
+      'var body=encodeURIComponent(document.getElementById("d").textContent);',
+      'window.location.href="mailto:?subject="+subj+"&body="+body;}',
+      '<\/script></body></html>'
+    ].join('');
+    w.document.write(html);w.document.close();showToast('Save page opened','success');
+  }else{navigator.clipboard.writeText(js).then(function(){showToast('Copied \u2014 paste into file and save as .ubsfield','success');}).catch(function(){showToast('Allow popups and try again','error');});}
+}
+function loadFromFile(ev){
+  var f=ev.target.files[0];if(!f)return;
+  var r=new FileReader();
+  r.onload=function(e){
+    try{
+      var d=JSON.parse(e.target.result);
+      if(d.fields){Object.keys(d.fields).forEach(function(fid){
+        var el=document.querySelector('[data-field="'+fid+'"]');if(!el)return;
+        var v=d.fields[fid];
+        if(el.type==='checkbox')el.checked=!!v;
+        else if(el.type==='radio')el.checked=(el.value===v);
+        else if(el.tagName==='SELECT'){if(typeof v==='object'&&v.selectedIndex!==undefined)el.selectedIndex=v.selectedIndex;else el.value=v||'';}
+        else{el.value=v||'';}
+      });}
+      if(d.radioGroups){Object.keys(d.radioGroups).forEach(function(n){var rb=document.querySelector('input[type="radio"][name="'+n+'"][value="'+d.radioGroups[n]+'"]');if(rb)rb.checked=true;});}
+      document.querySelectorAll('textarea').forEach(function(t){if(t.value)autoGrow({target:t});});
+      updateProgress();showToast('Loaded: '+f.name,'success');
+    }catch(err){showToast('Load error: '+err.message,'error');}
+  };
+  r.readAsText(f);ev.target.value='';
+}
+function clearAll(){
+  if(!confirm('Clear ALL data from this form? This cannot be undone.'))return;
+  document.querySelectorAll('input[data-field],textarea[data-field]').forEach(function(el){if(el.type==='checkbox'||el.type==='radio')el.checked=false;else el.value='';});
+  document.querySelectorAll('select[data-field]').forEach(function(el){el.selectedIndex=0;});
+  document.querySelectorAll('input[type="radio"]').forEach(function(el){el.checked=false;});
+  document.querySelectorAll('[id$="_extras"]').forEach(function(c){c.innerHTML='';});
+  updateProgress();showToast('All data cleared','success');
+}
+window.addEventListener('scroll',function(){
+  var secs=document.querySelectorAll('.section-block');var links=document.querySelectorAll('.section-nav a');var cur='';
+  secs.forEach(function(s){if(window.scrollY>=s.offsetTop-130)cur=s.id;});
+  links.forEach(function(l){l.classList.toggle('active',l.getAttribute('href')==='#'+cur);});
+});
+var _ac=0;
+function addItem(cid,lbl){
+  _ac++;var c=document.getElementById(cid);if(!c)return;
+  var div=document.createElement('div');div.className='added-item';
+  var hdr=document.createElement('div');hdr.style.cssText='display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;';
+  var l=document.createElement('span');l.className='field-label';l.textContent=lbl+' (Added)';
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.onclick=function(){div.remove();updateProgress();};
+  hdr.appendChild(l);hdr.appendChild(rm);
+  var ta=document.createElement('textarea');ta.setAttribute('data-field','ai_'+cid+'_'+_ac);ta.placeholder='Enter details';ta.rows=2;ta.style.cssText='resize:vertical;min-height:44px;width:100%;';ta.addEventListener('input',function(e){autoGrow(e);});
+  div.appendChild(hdr);div.appendChild(ta);c.appendChild(div);updateProgress();
+}
+function addScopeRow(cid){
+  _ac++;var id=_ac;var c=document.getElementById(cid);if(!c)return;
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:10px;align-items:flex-start;';
+  var chk=document.createElement('input');chk.type='checkbox';chk.setAttribute('data-field','asc_'+id+'_chk');chk.style.cssText='width:auto;accent-color:var(--copper);margin-top:10px;flex-shrink:0;';
+  var mid=document.createElement('div');mid.style.cssText='flex:1;';
+  var lbl=document.createElement('div');lbl.className='field-label';lbl.textContent='Custom Scope Item';
+  var ta1=document.createElement('textarea');ta1.setAttribute('data-field','asc_'+id+'_item');ta1.placeholder='Scope item description';ta1.rows=1;ta1.style.cssText='margin-bottom:6px;resize:vertical;min-height:30px;width:100%;';ta1.addEventListener('input',function(e){autoGrow(e);});
+  var ta2=document.createElement('textarea');ta2.setAttribute('data-field','asc_'+id+'_note');ta2.placeholder='Notes / specifications for this item';ta2.rows=4;ta2.style.cssText='resize:vertical;min-height:100px;width:100%;overflow:auto;';ta2.addEventListener('input',function(e){autoGrow(e);});
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};
+  mid.appendChild(lbl);mid.appendChild(ta1);mid.appendChild(ta2);
+  wrap.appendChild(chk);wrap.appendChild(mid);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+function addRespRow(){
+  _ac++;var n='ar_'+_ac;var c=document.getElementById('s08_resp_extras');if(!c)return;
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:10px;align-items:center;flex-wrap:wrap;';
+  var ta=document.createElement('textarea');ta.setAttribute('data-field',n+'_item');ta.placeholder='Responsibility item description';ta.rows=1;ta.style.cssText='flex:1;min-width:180px;resize:vertical;min-height:30px;';ta.addEventListener('input',function(e){autoGrow(e);});
+  var bw=document.createElement('div');bw.style.cssText='display:flex;gap:10px;align-items:center;flex-wrap:wrap;flex-shrink:0;';
+  ['contractor','owner','shared'].forEach(function(v){var lbl=document.createElement('label');lbl.style.cssText='font-size:12px;white-space:nowrap;display:flex;align-items:center;gap:5px;';var rb=document.createElement('input');rb.type='radio';rb.name=n;rb.value=v;rb.style.cssText='width:auto;accent-color:var(--copper);';lbl.appendChild(rb);lbl.appendChild(document.createTextNode(v.charAt(0).toUpperCase()+v.slice(1)));bw.appendChild(lbl);});
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(ta);wrap.appendChild(bw);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+function addClarityRow(){
+  _ac++;var id=_ac;var c=document.getElementById('s09_extras');if(!c)return;
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:10px;align-items:center;flex-wrap:wrap;';
+  var ta=document.createElement('textarea');ta.setAttribute('data-field','acl_'+id+'_item');ta.placeholder='Line item description';ta.rows=1;ta.style.cssText='flex:1;min-width:160px;resize:vertical;min-height:30px;';ta.addEventListener('input',function(e){autoGrow(e);});
+  var bw=document.createElement('div');bw.style.cssText='display:flex;gap:12px;align-items:center;flex-wrap:wrap;flex-shrink:0;';
+  [{v:'i',l:'Incl.'},{v:'e',l:'Excl.'},{v:'o',l:'Owner'},{v:'co',l:'C.O.'}].forEach(function(t){var lbl=document.createElement('label');lbl.style.cssText='font-size:11px;white-space:nowrap;display:flex;align-items:center;gap:5px;';var chk=document.createElement('input');chk.type='checkbox';chk.setAttribute('data-field','acl_'+id+'_'+t.v);chk.style.cssText='width:auto;accent-color:var(--copper);';lbl.appendChild(chk);lbl.appendChild(document.createTextNode(t.l));bw.appendChild(lbl);});
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(ta);wrap.appendChild(bw);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+function addBidRow(){
+  _ac++;var id=_ac;var c=document.getElementById('s11_extras');if(!c)return;
+  var div=document.createElement('div');div.className='added-item';
+  var lbl=document.createElement('div');lbl.className='field-label';lbl.textContent='Custom Comparison Row';lbl.style.marginBottom='8px';
+  var row=document.createElement('div');row.style.cssText='display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start;';
+  function mkTA(f,ph){var t=document.createElement('textarea');t.setAttribute('data-field',f);t.placeholder=ph||'';t.rows=3;t.style.cssText='flex:1;min-width:120px;resize:vertical;min-height:60px;overflow:auto;';t.addEventListener('input',function(e){autoGrow(e);});return t;}
+  row.appendChild(mkTA('abd_'+id+'_item','Item label'));row.appendChild(mkTA('abd_'+id+'_b1','Bid 1 response'));row.appendChild(mkTA('abd_'+id+'_b2','Bid 2 response'));row.appendChild(mkTA('abd_'+id+'_b3','Bid 3 response'));
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};
+  row.appendChild(rm);div.appendChild(lbl);div.appendChild(row);c.appendChild(div);updateProgress();
+}
+function addPhotoItem(){
+  _ac++;var id=_ac;var c=document.getElementById('s13_photo_extras');if(!c)return;
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:10px;align-items:flex-start;';
+  var chk=document.createElement('input');chk.type='checkbox';chk.setAttribute('data-field','aph_'+id+'_chk');chk.style.cssText='width:auto;accent-color:var(--copper);margin-top:8px;flex-shrink:0;';
+  var ta=document.createElement('textarea');ta.setAttribute('data-field','aph_'+id+'_desc');ta.placeholder='Photo description -- what to capture and why';ta.rows=1;ta.style.cssText='flex:1;resize:vertical;min-height:34px;overflow:hidden;';ta.addEventListener('input',function(e){autoGrow(e);});
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(chk);wrap.appendChild(ta);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+</script></body></html>

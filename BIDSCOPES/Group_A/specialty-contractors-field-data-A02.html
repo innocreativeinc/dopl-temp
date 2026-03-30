@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Utah Bid Scopes — Specialty Contractors (A-02) Field Data Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+
+:root {
+  --warmblack: #3a4a58;
+  --charcoal: #4d5d6b;
+  --walnut: #3d454d;
+  --copper: #3b82b6;
+  --copper-light: #5a9fd4;
+  --copper-glow: rgba(59, 130, 182, 0.08);
+  --cream: #f5f7f9;
+  --warm-white: #ffffff;
+  --sand: #e8ecf0;
+  --sand-light: #f0f3f6;
+  --stone: #b8c4ce;
+  --text-primary: #2c3338;
+  --text-secondary: #5f6b73;
+  --text-helper: #8b959e;
+  --field-bg: #ffffff;
+  --field-border: #d1d7dd;
+  --section-divider: #e8ecf0;
+  --alert-bg: #f0f6fc;
+  --alert-border: #3b82b6;
+}
+@media print {
+  .no-print{display:none!important;}
+  .helper-text{display:block!important;font-size:8pt;color:#666;}
+  .document-header,.field-group-header,.ai-note,.photo-item,.document-footer{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .add-item-btn,.remove-row-btn,.remove-item-btn{display:none!important;}
+  .toast,.export-overlay{display:none!important;}
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'IBM Plex Sans',sans-serif;font-weight:400;font-size:14px;line-height:1.55;color:var(--text-primary);background:var(--sand-light);}
+.document-container{max-width:900px;margin:0 auto;background:var(--warm-white);box-shadow:0 2px 40px rgba(0,0,0,0.08);}
+.document-header{background:var(--warm-white);color:var(--text-primary);padding:40px 48px 36px;position:relative;overflow:hidden;border-bottom:3px solid var(--copper);}
+.document-header::before{content:'';position:absolute;top:0;right:0;width:260px;height:100%;background:linear-gradient(135deg,transparent 40%,rgba(59,130,182,0.04));pointer-events:none;}
+.brand-line{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--copper);margin-bottom:14px;}
+.document-title{font-family:'DM Serif Display',serif;font-size:32px;font-weight:400;line-height:1.2;color:var(--copper);margin-bottom:8px;}
+.document-subtitle{font-size:14px;font-weight:300;color:var(--text-secondary);max-width:520px;}
+.doc-id-strip{display:flex;gap:24px;margin-top:20px;padding-top:16px;border-top:1px solid var(--section-divider);flex-wrap:wrap;}
+.doc-id-item{font-family:'IBM Plex Mono',monospace;font-size:11px;flex-shrink:0;}
+.doc-id-item:last-child{flex:1;}
+.doc-id-item label{color:var(--text-secondary);display:block;margin-bottom:2px;}
+.doc-id-item input{color:var(--text-primary);background:transparent;border:none;border-bottom:1px solid var(--field-border);font-family:inherit;font-size:inherit;padding:2px 0;width:140px;outline:none;}
+.doc-id-item:last-child input{width:100%;}
+.doc-id-item input::placeholder{color:var(--text-helper);}
+.doc-id-item input:focus{border-bottom-color:var(--copper);}
+.toolbar{position:sticky;top:0;z-index:100;background:var(--warm-white);border-bottom:1px solid var(--section-divider);padding:8px 24px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.tb{font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;padding:6px 14px;border:1px solid var(--field-border);border-radius:4px;background:var(--warm-white);color:var(--text-secondary);cursor:pointer;transition:all 0.15s;white-space:nowrap;}
+.tb:hover{border-color:var(--copper);color:var(--copper);}
+.tb.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.tb-save{background:var(--copper);color:#fff;border-color:var(--copper);display:flex;align-items:center;gap:6px;}
+.tb-save:hover{background:#2d6da0;}
+.progress-bar{display:flex;gap:3px;align-items:center;margin-left:auto;}
+.progress-pip{width:8px;height:8px;border-radius:50%;background:var(--sand);transition:background 0.3s;}
+.progress-pip.filled{background:var(--copper);}
+.progress-text{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--stone);margin-left:6px;}
+.section-nav{position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:4px;max-height:80vh;overflow-y:auto;}
+.section-nav a{display:block;width:28px;height:28px;border-radius:50%;background:var(--warm-white);border:1px solid var(--section-divider);color:var(--text-secondary);font-size:10px;font-weight:600;text-align:center;line-height:28px;text-decoration:none;transition:all 0.15s;}
+.section-nav a:hover,.section-nav a.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.content-area{padding:0 48px 48px;}
+.section-block{padding-top:32px;}
+.section-header{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--copper);margin-bottom:20px;}
+.section-number{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--copper);background:var(--copper-glow);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.section-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--charcoal);}
+.field-group{margin-bottom:24px;border:1px solid var(--section-divider);border-radius:6px;overflow:hidden;}
+.field-group-header{background:var(--copper);color:#fff;padding:10px 16px;font-weight:600;font-size:13px;letter-spacing:0.3px;}
+.field-group-body{padding:16px;}
+.field-row{display:flex;gap:16px;margin-bottom:12px;}
+.field-row.single{flex-direction:column;}
+.field-unit{flex:1;min-width:0;}
+.field-label{font-size:12px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:4px;}
+.helper-text{display:none;font-size:11px;color:var(--text-helper);margin-top:2px;font-style:italic;}
+.helpers-visible .helper-text{display:block;}
+input,select,textarea{width:100%;padding:8px 10px;font-family:'IBM Plex Sans',sans-serif;font-size:13px;border:1px solid var(--field-border);border-radius:4px;background:var(--field-bg);color:var(--text-primary);transition:border-color 0.15s,box-shadow 0.15s;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--copper);box-shadow:0 0 0 3px rgba(59,130,182,0.1);}
+textarea{resize:vertical;min-height:60px;}
+.option-grid{display:flex;flex-wrap:wrap;gap:8px;}
+.option-grid label{display:flex;align-items:center;gap:6px;font-size:13px;padding:7px 14px;border:1px solid var(--field-border);border-radius:4px;cursor:pointer;transition:all 0.15s;background:var(--field-bg);}
+.option-grid label:hover{border-color:var(--copper);background:var(--copper-glow);}
+.option-grid input[type="radio"],.option-grid input[type="checkbox"]{accent-color:var(--copper);width:auto;}
+.photo-checklist{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.photo-item{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;background:var(--cream);border-radius:5px;border:1px solid var(--section-divider);}
+.photo-item input[type="checkbox"]{accent-color:var(--copper);margin-top:3px;width:auto;}
+.ai-note{background:var(--alert-bg);border-left:3px solid var(--alert-border);padding:10px 14px;margin:12px 0;border-radius:0 5px 5px 0;font-size:12px;color:var(--text-secondary);}
+.ai-note strong{color:var(--copper);font-size:11px;text-transform:uppercase;letter-spacing:0.5px;}
+.measure-table,.inventory-table{width:100%;border-collapse:collapse;font-size:13px;}
+.measure-table th,.inventory-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-secondary);padding:8px 10px;background:var(--cream);border-bottom:2px solid var(--sand);}
+.measure-table td,.inventory-table td{padding:6px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.measure-table input,.inventory-table input,.inventory-table select{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:13px;background:transparent;}
+.measure-table input:focus,.inventory-table input:focus,.inventory-table select:focus{box-shadow:none;border-bottom-color:var(--copper);}
+.scope-table{width:100%;border-collapse:collapse;font-size:13px;}
+.scope-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.scope-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.scope-table tr:hover{background:var(--copper-glow);}
+.scope-table input[type="checkbox"]{accent-color:var(--copper);width:auto;}
+.scope-table input[type="text"],.scope-table textarea{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;}
+.scope-table textarea{min-height:30px;resize:vertical;overflow:hidden;}
+.measure-table textarea,.inventory-table textarea,.draw-table textarea,.resp-table textarea{min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;}
+.scope-table textarea{min-height:30px;resize:vertical;}
+.resp-table{width:100%;border-collapse:collapse;font-size:13px;}
+.resp-table th{text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.resp-table th:first-child{text-align:left;}
+.resp-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.resp-table td:not(:first-child){text-align:center;}
+.resp-table input[type="radio"]{accent-color:var(--copper);width:auto;}
+.compliance-table{width:100%;border-collapse:collapse;font-size:12px;}
+.compliance-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.compliance-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.compliance-table td:first-child{font-weight:600;width:25%;color:var(--charcoal);}
+.draw-table{width:100%;border-collapse:collapse;font-size:13px;}
+.draw-table th{text-align:left;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 6px;background:var(--copper);}
+.draw-table td{padding:6px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.draw-table input[type="text"],.draw-table input[type="number"]{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;}
+.draw-table input[type="checkbox"]{accent-color:var(--copper);width:auto;}
+.add-item-btn{display:flex;align-items:center;gap:6px;margin-top:12px;padding:8px 16px;font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;color:var(--copper);background:transparent;border:1px dashed var(--copper);border-radius:5px;cursor:pointer;transition:all 0.15s;width:100%;justify-content:center;}
+.add-item-btn:hover{background:var(--copper-glow);border-style:solid;}
+.add-item-btn svg{width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2;}
+.remove-row-btn,.remove-item-btn{background:none;border:none;color:#c0392b;cursor:pointer;font-size:16px;padding:2px 6px;opacity:0.4;transition:opacity 0.15s;line-height:1;}
+.remove-row-btn:hover,.remove-item-btn:hover{opacity:1;}
+.added-item{border:1px solid var(--section-divider);border-radius:5px;padding:14px 16px;margin-top:10px;background:var(--cream);position:relative;animation:slideIn 0.2s ease;}
+@keyframes slideIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+.sig-line{border-bottom:1px solid var(--charcoal);min-height:36px;margin:8px 0 4px;width:100%;}
+.sig-label{font-size:10px;color:var(--text-helper);text-transform:uppercase;letter-spacing:0.5px;}
+.export-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;justify-content:center;align-items:center;}
+.export-overlay.show{display:flex;}
+.export-panel{background:#fff;border-radius:10px;padding:32px;max-width:480px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.3);max-height:90vh;overflow-y:auto;}
+.export-title{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:8px;}
+.export-subtitle{font-size:13px;color:var(--text-secondary);margin-bottom:20px;}
+.gap-list{max-height:180px;overflow-y:auto;font-size:12px;color:#c0392b;margin:8px 0 16px;padding:8px;background:#fef6f6;border-radius:5px;}
+.export-option{display:flex;gap:14px;padding:14px;border:1px solid var(--section-divider);border-radius:8px;cursor:pointer;transition:all 0.15s;margin-bottom:10px;}
+.export-option:hover{border-color:var(--copper);background:var(--copper-glow);}
+.export-icon{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0;}
+.export-icon.json{background:#e8f5e9;color:#2e7d32;}
+.export-icon.pdf{background:#fce4ec;color:#c62828;}
+.export-text h3{font-size:14px;margin-bottom:2px;}
+.export-text p{font-size:12px;color:var(--text-secondary);}
+.export-cancel{width:100%;padding:10px;border:1px solid var(--section-divider);border-radius:6px;background:transparent;color:var(--text-secondary);cursor:pointer;font-size:13px;margin-top:6px;}
+.toast{position:fixed;bottom:24px;right:24px;padding:12px 20px;border-radius:6px;color:#fff;font-size:13px;font-weight:500;z-index:300;animation:slideIn 0.3s ease;display:none;}
+.toast.success{background:#2e7d32;display:block;}
+.toast.error{background:#c62828;display:block;}
+.document-footer{padding:24px 48px;background:var(--cream);color:var(--text-secondary);font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:2px solid var(--copper);}
+
+/* Mobile table scroll - prevent cell clipping */
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px;}
+.table-scroll table{min-width:600px;}
+.scope-table td:first-child,.scope-table th:first-child{min-width:30px;}
+.scope-table td:nth-child(2),.scope-table th:nth-child(2){min-width:200px;}
+.scope-table td:nth-child(3),.scope-table th:nth-child(3){min-width:180px;}
+.measure-table td,.measure-table th{min-width:80px;word-wrap:break-word;overflow-wrap:break-word;}
+.measure-table td:first-child,.measure-table th:first-child{min-width:160px;}
+select{min-width:0;max-width:100%;text-overflow:ellipsis;}
+.field-unit{min-width:140px;}
+td select,td input,td textarea{min-width:60px;}
+.inventory-table td,.inventory-table th{min-width:80px;word-wrap:break-word;overflow-wrap:break-word;}
+.inventory-table td:first-child,.inventory-table th:first-child{min-width:100px;}
+@media(max-width:768px){
+  .table-scroll{margin:0 -8px;padding:0 8px;}
+  .table-scroll table{min-width:500px;}
+  .field-unit{min-width:100%;}
+  td select{font-size:12px;padding:6px 4px;}
+  .document-header{padding:28px 24px 24px;}
+  .document-title{font-size:24px;}
+  .content-area{padding:0 16px 32px;}
+  .field-row{flex-direction:column;}
+  .photo-checklist{grid-template-columns:1fr;}
+  .section-nav{display:none;}
+  .document-footer{flex-direction:column;padding:20px 24px;}
+  .doc-id-strip{gap:16px;}
+  .doc-id-item input{width:120px;}
+  .scope-table,.resp-table,.compliance-table,.draw-table{font-size:11px;}
+}
+
+
+</style></head>
+<body><div class="document-container" id="docContainer">
+<header class="document-header">
+  <div class="brand-line">UtahBidScopes™ by UtahHomeandGarden.com</div>
+  <h1 class="document-title">Specialty Contractors — Field Data Collection</h1>
+  <p class="document-subtitle">Category A-02 | Utah License Classifications: Various S-Class. Licensed specialty trade contractors performing specific scopes within larger projects.</p>
+  <div class="doc-id-strip">
+    <div class="doc-id-item"><label>DOC ID</label><div class="helper-text">Auto-assigned or use your tracking system.</div>
+  <input type="text" data-field="doc_id" placeholder="UBS-A02-XXXX"></div>
+    <div class="doc-id-item"><label>DATE</label><div class="helper-text">Date of on-site data collection.</div>
+  <input type="date" data-field="doc_date"></div>
+    <div class="doc-id-item"><label>COLLECTOR</label><div class="helper-text">Person collecting data on-site.</div>
+  <input type="text" data-field="collector_name" placeholder="Name"></div>
+  </div>
+</header>
+<div class="toolbar no-print">
+  <button class="tb" onclick="toggleHelpers()" id="helperBtn">Show Helpers</button>
+  <button class="tb" onclick="document.getElementById('loadInput').click()">Load File</button>
+  <input type="file" id="loadInput" accept=".ubsfield" style="display:none" onchange="loadFromFile(event)">
+  <button class="tb tb-save" onclick="openExport()">&#128190; Save &amp; Export</button>
+  <button class="tb" onclick="clearAll()">Clear All</button>
+  <div class="progress-bar" id="progressBar"></div>
+  <span class="progress-text" id="progressText">0%</span>
+</div>
+<nav class="section-nav no-print">
+  <a href="#s01" title="Section 1">1</a>
+  <a href="#s02" title="Section 2">2</a>
+  <a href="#s03" title="Section 3">3</a>
+  <a href="#sA" title="Section A">A</a>
+  <a href="#sB" title="Section B">B</a>
+  <a href="#sC" title="Section C">C</a>
+  <a href="#s04" title="Section 4">4</a>
+  <a href="#s05" title="Section 5">5</a>
+  <a href="#s06" title="Section 6">6</a>
+  <a href="#s07" title="Section 7">7</a>
+  <a href="#s08" title="Section 8">8</a>
+  <a href="#s09" title="Section 9">9</a>
+  <a href="#s10" title="Section 10">10</a>
+</nav>
+<div class="content-area">
+<div class="section-block" id="s01" data-section="s01">
+  <div class="section-header"><div class="section-number">1</div><h2 class="section-title">Homeowner &amp; Project Overview</h2></div>
+<div class="field-group"><div class="field-group-header">Homeowner Contact</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Homeowner Name(s)</div>
+  <div class="helper-text">All owners on title if applicable.</div>
+  <textarea data-field="ho_name" placeholder="Full name(s)" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div><div class="field-row"><div class="field-unit">
+  <div class="field-label">Phone</div>
+  <div class="helper-text">Best number for scheduling site visits.</div>
+  <textarea data-field="ho_phone" placeholder="(801) 555-0000" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div><div class="field-unit">
+  <div class="field-label">Email</div>
+  <div class="helper-text">Used for sending bid scope documents.</div>
+  <textarea data-field="ho_email" placeholder="email@example.com" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div><div class="field-row"><div class="field-unit">
+  <div class="field-label">Preferred Contact Method</div>
+  <div class="helper-text">How does the homeowner prefer to be reached?</div>
+  <select data-field="ho_contact_method"><option value="-- Select --">-- Select --</option><option value="Phone">Phone</option><option value="Text">Text</option><option value="Email">Email</option><option value="No Preference">No Preference</option></select>
+</div></div>
+<div id="s01_contact_extras"></div><button class="add-item-btn" onclick="addItem('s01_contact_extras','Contact')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Contact</button>
+</div></div><div class="field-group"><div class="field-group-header">Collector Credentials</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Company Name</div>
+  <div class="helper-text">Company performing the field data collection.</div>
+  <textarea data-field="coll_company" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div><div class="field-row"><div class="field-unit">
+  <div class="field-label">DOPL License #</div>
+  <div class="helper-text">Utah Division of Professional Licensing number if applicable.</div>
+  <textarea data-field="coll_dopl" placeholder="If applicable" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div><div class="field-unit">
+  <div class="field-label">Role / Title</div>
+  <div class="helper-text">Your role — field rep, estimator, project manager, etc.</div>
+  <textarea data-field="coll_role" placeholder="e.g. Field Rep, Estimator" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div id="s01_cred_extras"></div><button class="add-item-btn" onclick="addItem('s01_cred_extras','Credential')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Credential</button>
+</div></div><div class="ai-note"><strong>🤖 AI Processing Note:</strong> Contact info and credentials establish chain of custody. GPS and timestamp on save prove on-site data collection.</div>
+</div>
+<div class="section-block" id="s02" data-section="s02">
+  <div class="section-header"><div class="section-number">2</div><h2 class="section-title">Property &amp; Trade Identification</h2></div>
+<div class="field-group"><div class="field-group-header">Property Information</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Property Address</div>
+  <div class="helper-text">Full street address including unit number if applicable.</div>
+  <textarea data-field="property_address" placeholder="Street address" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div><div class="field-row"><div class="field-unit">
+  <div class="field-label">City / Zip Code</div>
+  <div class="helper-text">City and ZIP code for jurisdiction lookup.</div>
+  <textarea data-field="city_zip" placeholder="City, UT ZIP" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div><div class="field-row"><div class="field-unit">
+  <div class="field-label">County</div>
+  <div class="helper-text">Determines building department and code variations.</div>
+  <select data-field="county"><option value="-- Select --">-- Select --</option><option value="Salt Lake">Salt Lake</option><option value="Utah">Utah</option><option value="Davis">Davis</option><option value="Weber">Weber</option><option value="Cache">Cache</option><option value="Washington">Washington</option><option value="Iron">Iron</option><option value="Summit">Summit</option><option value="Wasatch">Wasatch</option><option value="Tooele">Tooele</option><option value="Box Elder">Box Elder</option><option value="Other">Other</option></select>
+</div></div><div class="field-row"><div class="field-unit">
+  <div class="field-label">Property Type</div>
+  <div class="helper-text">Affects license classification requirements.</div>
+  <select data-field="property_type"><option value="-- Select --">-- Select --</option><option value="Single-Family">Single-Family</option><option value="Multi-Family">Multi-Family</option><option value="Townhome">Townhome</option><option value="Condo">Condo</option><option value="Commercial">Commercial</option><option value="Mixed Use">Mixed Use</option></select>
+</div><div class="field-unit">
+  <div class="field-label">Year Built</div>
+  <div class="helper-text">Pre-1978: lead paint. Pre-1985: asbestos. Pre-1996: polybutylene plumbing.</div>
+  <textarea data-field="year_built" placeholder="Leave blank for new construction" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div><div class="field-row"><div class="field-unit">
+  <div class="field-label">Square Footage (affected area)</div>
+  <div class="helper-text">Total area affected by this specialty work — not total home size.</div>
+  <textarea data-field="sqft_affected" placeholder="Approximate" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div><div class="field-unit">
+  <div class="field-label">Number of Stories</div>
+  <div class="helper-text">Affects access equipment and staging needs.</div>
+  <select data-field="num_stories"><option value="-- Select --">-- Select --</option><option value="1">1</option><option value="1.5">1.5</option><option value="2">2</option><option value="2.5">2.5</option><option value="3">3</option><option value="3+">3+</option></select>
+</div></div><div class="field-row"><div class="field-unit">
+  <div class="field-label">HOA (Yes/No + Name)</div>
+  <div class="helper-text">If yes, include HOA name. Architectural review may be required.</div>
+  <textarea data-field="hoa_name" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div><div class="field-row"><div class="field-unit">
+  <div class="field-label">HOA Approval Required?</div>
+  <div class="helper-text">Some HOAs require approval before permits can be pulled.</div>
+  <select data-field="hoa_review"><option value="-- Select --">-- Select --</option><option value="Yes">Yes</option><option value="No">No</option><option value="Unknown">Unknown</option></select>
+</div></div><div class="field-row"><div class="field-unit">
+  <div class="field-label">Year of Last Renovation</div>
+  <div class="helper-text">Indicates how recently systems were updated.</div>
+  <textarea data-field="last_renovation" placeholder="If known" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div><div class="field-row"><div class="field-unit">
+  <div class="field-label">Access Hours / Restrictions</div>
+  <div class="helper-text">Gate codes, business hours, tenant coordination.</div>
+  <textarea data-field="access_hours" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div><div class="field-row"><div class="field-unit">
+  <div class="field-label">Parcel Number / Tax ID</div>
+  <div class="helper-text">Found on county assessor website. Used for permit applications.</div>
+  <textarea data-field="parcel_number" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div id="s02_prop_extras"></div><button class="add-item-btn" onclick="addItem('s02_prop_extras','Property Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Property Detail</button>
+</div></div><div class="field-group"><div class="field-group-header">Trade Identification</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Specialty Trade Needed</div>
+  <div class="helper-text">Which specific trade is this project for? Critical for license verification.</div>
+  <select data-field="specialty_trade"><option value="-- Select --">-- Select --</option><option value="S200 — Electrical">S200 — Electrical</option><option value="S202 — Electrical (Residential)">S202 — Electrical (Residential)</option><option value="S210 — Plumbing">S210 — Plumbing</option><option value="S220 — Carpentry / Framing">S220 — Carpentry / Framing</option><option value="S240 — Painting">S240 — Painting</option><option value="S250 — Masonry">S250 — Masonry</option><option value="S260 — Concrete">S260 — Concrete</option><option value="S270 — Drywall / Plastering">S270 — Drywall / Plastering</option><option value="S280 — Roofing">S280 — Roofing</option><option value="S290 — Insulation">S290 — Insulation</option><option value="S300 — Landscaping">S300 — Landscaping</option><option value="S310 — Fencing">S310 — Fencing</option><option value="S320 — Tile / Stone / Marble">S320 — Tile / Stone / Marble</option><option value="S330 — Flooring">S330 — Flooring</option><option value="S340 — Glass / Glazing">S340 — Glass / Glazing</option><option value="S350 — HVAC">S350 — HVAC</option><option value="S360 — Sheet Metal">S360 — Sheet Metal</option><option value="S370 — Fire Protection / Sprinkler">S370 — Fire Protection / Sprinkler</option><option value="S380 — Elevator">S380 — Elevator</option><option value="S390 — Demolition">S390 — Demolition</option><option value="S400 — Excavation">S400 — Excavation</option><option value="S410 — Paving / Asphalt">S410 — Paving / Asphalt</option><option value="S420 — Steel / Iron">S420 — Steel / Iron</option><option value="S430 — Welding">S430 — Welding</option><option value="S440 — Waterproofing">S440 — Waterproofing</option><option value="S450 — Sign Installation">S450 — Sign Installation</option><option value="S460 — Solar / PV">S460 — Solar / PV</option><option value="S470 — Low Voltage / Alarm">S470 — Low Voltage / Alarm</option><option value="S480 — Garage Door">S480 — Garage Door</option><option value="S490 — Wood Flooring">S490 — Wood Flooring</option><option value="S500 — Stucco">S500 — Stucco</option><option value="S510 — Siding">S510 — Siding</option><option value="Other S-Class (specify in notes)">Other S-Class (specify in notes)</option></select>
+</div></div><div class="field-row"><div class="field-unit">
+  <div class="field-label">Trade Description (if Other)</div>
+  <div class="helper-text">If the trade isn't listed above, describe the specific work needed.</div>
+  <textarea data-field="trade_other" placeholder="Describe if 'Other' selected" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div><div class="field-row"><div class="field-unit">
+  <div class="field-label">Utah License Classification Required</div>
+  <div class="helper-text">Verify the correct S-class at dopl.utah.gov before hiring.</div>
+  <textarea data-field="license_class_required" placeholder="e.g. S200, S350" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div><div class="field-row"><div class="field-unit">
+  <div class="field-label">Project Description</div>
+  <div class="helper-text">In your own words — what specific work needs to be done?</div>
+  <textarea data-field="project_description" placeholder="Describe the project scope in your own words" rows="3" oninput="autoGrow({target:this})" style="resize:vertical;min-height:60px;"></textarea>
+</div></div><div class="field-row"><div class="field-unit">
+  <div class="field-label">Is This Part of a Larger Project?</div>
+  <div class="helper-text">If yes, coordination with GC and other trades is critical.</div>
+  <select data-field="part_of_larger"><option value="-- Select --">-- Select --</option><option value="Yes">Yes</option><option value="No">No</option><option value="Unknown">Unknown</option></select>
+</div></div><div class="field-row"><div class="field-unit">
+  <div class="field-label">General Contractor Involved?</div>
+  <div class="helper-text">If yes, include GC name. Changes responsibility allocation significantly.</div>
+  <textarea data-field="gc_involved" placeholder="Y/N — GC name if yes" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div><div class="field-row"><div class="field-unit">
+  <div class="field-label">Other Trades That Must Coordinate</div>
+  <div class="helper-text">List any other specialty trades that need to sequence with this work.</div>
+  <textarea data-field="other_trades_coord" placeholder="e.g. Electrician before drywall" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div><div class="field-row"><div class="field-unit">
+  <div class="field-label">Emergency / Urgent Work?</div>
+  <div class="helper-text">Urgent work may limit bidding options and increase cost.</div>
+  <select data-field="emergency_work"><option value="-- Select --">-- Select --</option><option value="Yes — Emergency">Yes — Emergency</option><option value="Yes — Urgent">Yes — Urgent</option><option value="No — Standard Timeline">No — Standard Timeline</option></select>
+</div></div><div class="field-row"><div class="field-unit">
+  <div class="field-label">Previous Repair Attempts</div>
+  <div class="helper-text">Has anyone tried to fix this before? Affects scope and approach.</div>
+  <textarea data-field="previous_repairs" placeholder="Describe previous attempts" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div><div class="field-row"><div class="field-unit">
+  <div class="field-label">Related Trade Work Needed After</div>
+  <div class="helper-text">Will this work require follow-up by another trade? (e.g. painting after drywall repair)</div>
+  <textarea data-field="related_trade_after" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div><div class="field-row"><div class="field-unit">
+  <div class="field-label">Owner's Preferred Brands / Products</div>
+  <div class="helper-text">Specific brand or product preferences for materials.</div>
+  <textarea data-field="preferred_brands" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div><div class="field-unit">
+  <div class="field-label">Energy Efficiency Goals</div>
+  <div class="helper-text">Triggers higher-spec materials or methods.</div>
+  <select data-field="energy_goals"><option value="-- Select --">-- Select --</option><option value="None">None</option><option value="Energy Star">Energy Star</option><option value="High Efficiency">High Efficiency</option><option value="Net Zero">Net Zero</option><option value="Other">Other</option></select>
+</div></div>
+<div id="s02_trade_extras"></div><button class="add-item-btn" onclick="addItem('s02_trade_extras','Trade Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Trade Detail</button>
+</div></div><div class="field-group"><div class="field-group-header">Budget &amp; Timeline</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Approximate Budget Range</div>
+  <div class="helper-text">Helps contractors calibrate scope to realistic expectations.</div>
+  <select data-field="budget_range"><option value="-- Select --">-- Select --</option><option value="Under $1,000">Under $1,000</option><option value="$1,000 – $2,500">$1,000 – $2,500</option><option value="$2,500 – $5,000">$2,500 – $5,000</option><option value="$5,000 – $10,000">$5,000 – $10,000</option><option value="$10,000 – $25,000">$10,000 – $25,000</option><option value="$25,000 – $50,000">$25,000 – $50,000</option><option value="$50,000 – $100,000">$50,000 – $100,000</option><option value="Over $100,000">Over $100,000</option><option value="Not Disclosed">Not Disclosed</option></select>
+</div></div><div class="field-row"><div class="field-unit">
+  <div class="field-label">Desired Start Date</div>
+  <div class="helper-text">When would you like work to begin?</div>
+  <textarea data-field="desired_start" placeholder="e.g. ASAP, March 2026" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div><div class="field-unit">
+  <div class="field-label">Desired Completion Date</div>
+  <div class="helper-text">Hard deadline or flexible?</div>
+  <textarea data-field="desired_completion" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div><div class="field-row"><div class="field-unit">
+  <div class="field-label">Permits Required?</div>
+  <div class="helper-text">Most specialty work requiring inspection needs a permit.</div>
+  <select data-field="permits_required"><option value="-- Select --">-- Select --</option><option value="Yes">Yes</option><option value="No">No</option><option value="Unknown">Unknown</option></select>
+</div></div><div class="field-row"><div class="field-unit">
+  <div class="field-label">Who Is Pulling Permits?</div>
+  <div class="helper-text">The licensed contractor should pull permits for their trade.</div>
+  <select data-field="permit_puller"><option value="-- Select --">-- Select --</option><option value="Contractor">Contractor</option><option value="Owner">Owner</option><option value="GC">GC</option><option value="TBD">TBD</option></select>
+</div></div><div class="field-row"><div class="field-unit">
+  <div class="field-label">Plans or Drawings Available?</div>
+  <div class="helper-text">Plans drive accurate bidding. Without them, bids are estimates.</div>
+  <select data-field="plans_available"><option value="-- Select --">-- Select --</option><option value="Yes">Yes</option><option value="No">No</option><option value="In Progress">In Progress</option></select>
+</div></div>
+<div id="s02_budget_extras"></div><button class="add-item-btn" onclick="addItem('s02_budget_extras','Budget/Timeline Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Budget/Timeline Note</button>
+</div></div><div class="ai-note"><strong>🤖 AI Processing Note:</strong> Trade identification is the most critical field. The AI uses it to determine license class verification, trade-specific scope structure, inspection sequence, and coordination requirements. If 'Part of a Larger Project' is Yes, the AI adjusts responsibility allocation to account for GC oversight.</div>
+</div>
+<div class="section-block" id="s03" data-section="s03">
+  <div class="section-header"><div class="section-number">3</div><h2 class="section-title">Utah-Specific Site Conditions</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> These factors directly impact cost, timeline, and scope for specialty work in Utah. The AI uses altitude for equipment derating, seismic category for anchoring/bracing requirements, and climate zone for energy code compliance. Soil conditions trigger foundation and excavation considerations when relevant to the trade.</div><div class="field-group"><div class="field-group-header">Utah Site Conditions</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Altitude / Elevation</div>
+  <div class="helper-text">Utah ranges 4,200–6,000+ ft. Affects equipment derating for HVAC, combustion appliances, and electrical.</div>
+  <textarea data-field="altitude" placeholder="Approximate feet" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div><div class="field-row"><div class="field-unit">
+  <div class="field-label">Climate Zone (IECC)</div>
+  <div class="helper-text">Utah is Zone 5 or 6 depending on location. Affects insulation and energy code requirements.</div>
+  <select data-field="climate_zone"><option value="-- Select --">-- Select --</option><option value="Zone 5">Zone 5</option><option value="Zone 6">Zone 6</option><option value="Unknown">Unknown</option></select>
+</div></div><div class="field-row"><div class="field-unit">
+  <div class="field-label">Soil Conditions (if relevant to trade)</div>
+  <div class="helper-text">Expansive clay is common along the Wasatch Front. May affect foundation, excavation, or anchoring.</div>
+  <select data-field="soil_conditions"><option value="-- Select --">-- Select --</option><option value="Clay">Clay</option><option value="Sand">Sand</option><option value="Rock">Rock</option><option value="Loam">Loam</option><option value="Caliche">Caliche</option><option value="Unknown">Unknown</option><option value="N/A for this trade">N/A for this trade</option></select>
+</div></div><div class="field-row"><div class="field-unit">
+  <div class="field-label">Seismic Design Category</div>
+  <div class="helper-text">Most of Utah is Category D. Affects anchoring, bracing, and connection details.</div>
+  <select data-field="seismic_category"><option value="-- Select --">-- Select --</option><option value="D">D</option><option value="C">C</option><option value="B">B</option><option value="Unknown">Unknown</option></select>
+</div></div><div class="field-row"><div class="field-unit">
+  <div class="field-label">Local Municipality / Building Dept.</div>
+  <div class="helper-text">Determines which building department has jurisdiction and which code amendments apply.</div>
+  <textarea data-field="municipality" placeholder="e.g. Salt Lake City, Draper, Provo" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div><div class="field-row"><div class="field-unit">
+  <div class="field-label">Known Code Requirements for This Trade</div>
+  <div class="helper-text">Any specific local requirements beyond state code.</div>
+  <textarea data-field="known_codes" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div><div class="field-row"><div class="field-unit">
+  <div class="field-label">Access Limitations</div>
+  <div class="helper-text">Steep driveways, narrow gates, overhead power lines, weight-restricted roads.</div>
+  <textarea data-field="access_limitations" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div><div class="field-row"><div class="field-unit">
+  <div class="field-label">Wind Exposure Category</div>
+  <div class="helper-text">Affects exterior installations — roofing, siding, signage.</div>
+  <select data-field="wind_exposure"><option value="-- Select --">-- Select --</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="Unknown">Unknown</option></select>
+</div><div class="field-unit">
+  <div class="field-label">Snow Load Requirements (psf)</div>
+  <div class="helper-text">Varies significantly by elevation and location in Utah.</div>
+  <textarea data-field="snow_load" placeholder="psf if known" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div><div class="field-row"><div class="field-unit">
+  <div class="field-label">Secondary Water System?</div>
+  <div class="helper-text">Some Utah municipalities have secondary (non-potable) irrigation water.</div>
+  <select data-field="secondary_water"><option value="-- Select --">-- Select --</option><option value="Yes">Yes</option><option value="No">No</option><option value="Unknown">Unknown</option></select>
+</div><div class="field-unit">
+  <div class="field-label">Wildland-Urban Interface (WUI)?</div>
+  <div class="helper-text">WUI zones require fire-resistant materials and defensible space.</div>
+  <select data-field="wui_zone"><option value="-- Select --">-- Select --</option><option value="Yes">Yes</option><option value="No">No</option><option value="Unknown">Unknown</option></select>
+</div></div><div class="field-row"><div class="field-unit">
+  <div class="field-label">Local Code Amendments (if known)</div>
+  <div class="helper-text">Some Utah municipalities have amendments beyond state-adopted IBC/IRC.</div>
+  <textarea data-field="local_amendments" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div id="s03_utah_extras"></div><button class="add-item-btn" onclick="addItem('s03_utah_extras','Site Condition')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Site Condition</button>
+</div></div>
+</div>
+<div class="section-block" id="sA" data-section="sA">
+  <div class="section-header"><div class="section-number">A</div><h2 class="section-title">Pre-Work &amp; Preparation</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Pre-work items define what happens before the specialty contractor begins their core scope. Unchecked items are excluded from the bid. The AI uses this to flag whether demolition, hazmat testing, or coordination is part of the bid or the owner's responsibility.</div><div class="field-group"><div class="field-group-header">Scope Items — A. Pre-Work &amp; Preparation</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_a">
+<thead><tr><th style="width:30px">✓</th><th>Scope Item</th><th style="width:40%">Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="scope_a_0_chk"></td>
+<td>Initial site visit and evaluation</td>
+<td><textarea data-field="scope_a_0_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_1_chk"></td>
+<td>Existing condition assessment / documentation</td>
+<td><textarea data-field="scope_a_1_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_2_chk"></td>
+<td>Measurements and field verification</td>
+<td><textarea data-field="scope_a_2_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_3_chk"></td>
+<td>Material takeoff and specification</td>
+<td><textarea data-field="scope_a_3_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_4_chk"></td>
+<td>Permit application (if contractor is responsible)</td>
+<td><textarea data-field="scope_a_4_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_5_chk"></td>
+<td>Coordination with GC or other trades</td>
+<td><textarea data-field="scope_a_5_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_6_chk"></td>
+<td>Work area protection and preparation</td>
+<td><textarea data-field="scope_a_6_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_7_chk"></td>
+<td>Existing material removal / demolition (if applicable)</td>
+<td><textarea data-field="scope_a_7_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_8_chk"></td>
+<td>Disposal of removed materials</td>
+<td><textarea data-field="scope_a_8_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_9_chk"></td>
+<td>Temporary protection of adjacent areas</td>
+<td><textarea data-field="scope_a_9_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_10_chk"></td>
+<td>Utility shutoff coordination (gas, water, electric)</td>
+<td><textarea data-field="scope_a_10_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_11_chk"></td>
+<td>Neighbor notification (if noise/access impacts)</td>
+<td><textarea data-field="scope_a_11_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_12_chk"></td>
+<td>OSHA requirements assessment (confined space, heights, etc.)</td>
+<td><textarea data-field="scope_a_12_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_13_chk"></td>
+<td>Before / after photo documentation plan</td>
+<td><textarea data-field="scope_a_13_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_14_chk"></td>
+<td>Lead / asbestos testing (pre-1978 buildings)</td>
+<td><textarea data-field="scope_a_14_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_15_chk"></td>
+<td>Structural assessment before modification</td>
+<td><textarea data-field="scope_a_15_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+</tbody></table>
+<div id="scope_a_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('scope_a','scope_a_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+<div id="scope_a_extras_group"></div>
+<button class="add-item-btn" onclick="addItem('scope_a_extras_group','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button>
+</div>
+
+</div></div>
+</div>
+<div class="section-block" id="sB" data-section="sB">
+  <div class="section-header"><div class="section-number">B</div><h2 class="section-title">Core Scope of Work</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> This is the heart of the bid scope. The AI generates the primary scope of work from checked items and their notes. Unchecked items are excluded. The detailed description field provides context the AI uses to structure the narrative scope. If 'Material supply — owner-supplied' is checked, the AI adds an owner-furnished materials section to the bid scope.</div><div class="field-group"><div class="field-group-header">Primary Scope Description</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Detailed Description of Core Work</div>
+  <div class="helper-text">Describe the primary work in full detail. What exactly is being installed, repaired, replaced, or serviced?</div>
+  <textarea data-field="core_work_description" placeholder="Be specific — the more detail here, the fewer disputes later." rows="4" oninput="autoGrow({target:this})" style="resize:vertical;min-height:60px;"></textarea>
+</div></div>
+<div id="sB_desc_extras"></div><button class="add-item-btn" onclick="addItem('sB_desc_extras','Scope Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Detail</button>
+</div></div><div class="field-group"><div class="field-group-header">Scope Items — B. Core Scope of Work</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_b">
+<thead><tr><th style="width:30px">✓</th><th>Scope Item</th><th style="width:40%">Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="scope_b_0_chk"></td>
+<td>Primary installation / service (describe in detail below)</td>
+<td><textarea data-field="scope_b_0_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_1_chk"></td>
+<td>Secondary installations included</td>
+<td><textarea data-field="scope_b_1_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_2_chk"></td>
+<td>Material supply — contractor-supplied</td>
+<td><textarea data-field="scope_b_2_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_3_chk"></td>
+<td>Material supply — owner-supplied items</td>
+<td><textarea data-field="scope_b_3_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_4_chk"></td>
+<td>Equipment / fixture installation</td>
+<td><textarea data-field="scope_b_4_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_5_chk"></td>
+<td>System testing and commissioning</td>
+<td><textarea data-field="scope_b_5_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_6_chk"></td>
+<td>Code-required elements (specify in notes)</td>
+<td><textarea data-field="scope_b_6_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_7_chk"></td>
+<td>Connection to existing systems</td>
+<td><textarea data-field="scope_b_7_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_8_chk"></td>
+<td>Penetrations, patching, and sealing</td>
+<td><textarea data-field="scope_b_8_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_9_chk"></td>
+<td>Labeling and documentation</td>
+<td><textarea data-field="scope_b_9_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_10_chk"></td>
+<td>System demonstration to owner</td>
+<td><textarea data-field="scope_b_10_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_11_chk"></td>
+<td>Quality benchmarks / acceptance criteria defined</td>
+<td><textarea data-field="scope_b_11_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_12_chk"></td>
+<td>Manufacturer installation requirements followed</td>
+<td><textarea data-field="scope_b_12_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_13_chk"></td>
+<td>Warranty-qualifying installation methods specified</td>
+<td><textarea data-field="scope_b_13_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_14_chk"></td>
+<td>Energy code compliance elements for this trade</td>
+<td><textarea data-field="scope_b_14_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_15_chk"></td>
+<td>Accessibility / ADA requirements (if applicable)</td>
+<td><textarea data-field="scope_b_15_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_16_chk"></td>
+<td>Transition / tie-in details to existing systems</td>
+<td><textarea data-field="scope_b_16_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+</tbody></table>
+<div id="scope_b_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('scope_b','scope_b_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+<div id="scope_b_extras_group"></div>
+<button class="add-item-btn" onclick="addItem('scope_b_extras_group','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button>
+</div>
+
+</div></div>
+</div>
+<div class="section-block" id="sC" data-section="sC">
+  <div class="section-header"><div class="section-number">C</div><h2 class="section-title">Completion &amp; Closeout</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Closeout items define how the project ends. The AI uses this to generate the project completion section of the bid scope. Missing closeout items are common sources of disputes — especially lien waivers, warranty documentation, and final inspection sign-off.</div><div class="field-group"><div class="field-group-header">Scope Items — C. Completion &amp; Closeout</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_c">
+<thead><tr><th style="width:30px">✓</th><th>Scope Item</th><th style="width:40%">Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="scope_c_0_chk"></td>
+<td>Clean up of work area</td>
+<td><textarea data-field="scope_c_0_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_1_chk"></td>
+<td>Debris removal and disposal</td>
+<td><textarea data-field="scope_c_1_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_2_chk"></td>
+<td>Final inspection scheduling</td>
+<td><textarea data-field="scope_c_2_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_3_chk"></td>
+<td>Inspection sign-off obtained</td>
+<td><textarea data-field="scope_c_3_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_4_chk"></td>
+<td>As-built documentation / photos</td>
+<td><textarea data-field="scope_c_4_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_5_chk"></td>
+<td>Warranty documentation provided</td>
+<td><textarea data-field="scope_c_5_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_6_chk"></td>
+<td>Owner walkthrough and sign-off</td>
+<td><textarea data-field="scope_c_6_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_7_chk"></td>
+<td>Lien waiver provided</td>
+<td><textarea data-field="scope_c_7_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_8_chk"></td>
+<td>System performance verification test</td>
+<td><textarea data-field="scope_c_8_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_9_chk"></td>
+<td>Maintenance schedule provided to owner</td>
+<td><textarea data-field="scope_c_9_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_10_chk"></td>
+<td>Operating manual / user guide delivered</td>
+<td><textarea data-field="scope_c_10_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_11_chk"></td>
+<td>Emergency shutoff instructions reviewed with owner</td>
+<td><textarea data-field="scope_c_11_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_12_chk"></td>
+<td>Spare parts / touch-up materials left with owner</td>
+<td><textarea data-field="scope_c_12_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+</tbody></table>
+<div id="scope_c_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('scope_c','scope_c_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+<div id="scope_c_extras_group"></div>
+<button class="add-item-btn" onclick="addItem('scope_c_extras_group','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button>
+</div>
+
+</div></div>
+</div>
+<div class="section-block" id="s04" data-section="s04">
+  <div class="section-header"><div class="section-number">4</div><h2 class="section-title">Responsibility Allocation</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Responsibility allocation is especially critical for specialty work. When there's no GC, the owner and contractor must agree on every boundary. The AI uses this to generate explicit 'Contractor provides' and 'Owner provides' sections in the bid scope. Unassigned items are flagged as TBD — the #1 source of specialty contractor disputes.</div><div class="field-group"><div class="field-group-header">Who Handles What?</div><div class="field-group-body">
+<div class="table-scroll"><table class="resp-table" id="resp_table">
+<thead><tr><th>Responsibility Item</th><th>Contractor</th><th>Owner</th><th>Shared / GC</th></tr></thead>
+<tbody>
+<tr><td>Permits and fees</td>
+<td><input type="radio" name="resp_0" value="contractor"></td>
+<td><input type="radio" name="resp_0" value="owner"></td>
+<td><input type="radio" name="resp_0" value="shared"></td></tr>
+<tr><td>Material procurement</td>
+<td><input type="radio" name="resp_1" value="contractor"></td>
+<td><input type="radio" name="resp_1" value="owner"></td>
+<td><input type="radio" name="resp_1" value="shared"></td></tr>
+<tr><td>Material delivery and staging</td>
+<td><input type="radio" name="resp_2" value="contractor"></td>
+<td><input type="radio" name="resp_2" value="owner"></td>
+<td><input type="radio" name="resp_2" value="shared"></td></tr>
+<tr><td>Work area preparation / protection</td>
+<td><input type="radio" name="resp_3" value="contractor"></td>
+<td><input type="radio" name="resp_3" value="owner"></td>
+<td><input type="radio" name="resp_3" value="shared"></td></tr>
+<tr><td>Demolition / removal of existing</td>
+<td><input type="radio" name="resp_4" value="contractor"></td>
+<td><input type="radio" name="resp_4" value="owner"></td>
+<td><input type="radio" name="resp_4" value="shared"></td></tr>
+<tr><td>Disposal / hauling</td>
+<td><input type="radio" name="resp_5" value="contractor"></td>
+<td><input type="radio" name="resp_5" value="owner"></td>
+<td><input type="radio" name="resp_5" value="shared"></td></tr>
+<tr><td>Coordination with other trades</td>
+<td><input type="radio" name="resp_6" value="contractor"></td>
+<td><input type="radio" name="resp_6" value="owner"></td>
+<td><input type="radio" name="resp_6" value="shared"></td></tr>
+<tr><td>Scheduling around other work</td>
+<td><input type="radio" name="resp_7" value="contractor"></td>
+<td><input type="radio" name="resp_7" value="owner"></td>
+<td><input type="radio" name="resp_7" value="shared"></td></tr>
+<tr><td>Access equipment (ladders, scaffolding, lifts)</td>
+<td><input type="radio" name="resp_8" value="contractor"></td>
+<td><input type="radio" name="resp_8" value="owner"></td>
+<td><input type="radio" name="resp_8" value="shared"></td></tr>
+<tr><td>Power / water supply during work</td>
+<td><input type="radio" name="resp_9" value="contractor"></td>
+<td><input type="radio" name="resp_9" value="owner"></td>
+<td><input type="radio" name="resp_9" value="shared"></td></tr>
+<tr><td>Inspection scheduling</td>
+<td><input type="radio" name="resp_10" value="contractor"></td>
+<td><input type="radio" name="resp_10" value="owner"></td>
+<td><input type="radio" name="resp_10" value="shared"></td></tr>
+<tr><td>Touch-up / patching after install</td>
+<td><input type="radio" name="resp_11" value="contractor"></td>
+<td><input type="radio" name="resp_11" value="owner"></td>
+<td><input type="radio" name="resp_11" value="shared"></td></tr>
+<tr><td>Final cleaning</td>
+<td><input type="radio" name="resp_12" value="contractor"></td>
+<td><input type="radio" name="resp_12" value="owner"></td>
+<td><input type="radio" name="resp_12" value="shared"></td></tr>
+<tr><td>Warranty registration</td>
+<td><input type="radio" name="resp_13" value="contractor"></td>
+<td><input type="radio" name="resp_13" value="owner"></td>
+<td><input type="radio" name="resp_13" value="shared"></td></tr>
+<tr><td>System maintenance instructions</td>
+<td><input type="radio" name="resp_14" value="contractor"></td>
+<td><input type="radio" name="resp_14" value="owner"></td>
+<td><input type="radio" name="resp_14" value="shared"></td></tr>
+<tr><td>Emergency service response (post-install)</td>
+<td><input type="radio" name="resp_15" value="contractor"></td>
+<td><input type="radio" name="resp_15" value="owner"></td>
+<td><input type="radio" name="resp_15" value="shared"></td></tr>
+<tr><td>Structural blocking / backing for install</td>
+<td><input type="radio" name="resp_16" value="contractor"></td>
+<td><input type="radio" name="resp_16" value="owner"></td>
+<td><input type="radio" name="resp_16" value="shared"></td></tr>
+<tr><td>Drywall / ceiling repair after installation</td>
+<td><input type="radio" name="resp_17" value="contractor"></td>
+<td><input type="radio" name="resp_17" value="owner"></td>
+<td><input type="radio" name="resp_17" value="shared"></td></tr>
+<tr><td>Painting after patching</td>
+<td><input type="radio" name="resp_18" value="contractor"></td>
+<td><input type="radio" name="resp_18" value="owner"></td>
+<td><input type="radio" name="resp_18" value="shared"></td></tr>
+<tr><td>Equipment staging area provision</td>
+<td><input type="radio" name="resp_19" value="contractor"></td>
+<td><input type="radio" name="resp_19" value="owner"></td>
+<td><input type="radio" name="resp_19" value="shared"></td></tr>
+<tr><td>Parking / access for work vehicles</td>
+<td><input type="radio" name="resp_20" value="contractor"></td>
+<td><input type="radio" name="resp_20" value="owner"></td>
+<td><input type="radio" name="resp_20" value="shared"></td></tr>
+</tbody></table>
+<div id="s04_resp_extras"></div>
+<button class="add-item-btn" onclick="addRespRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Responsibility Item</button>
+</div>
+
+</div></div>
+</div>
+<div class="section-block" id="s05" data-section="s05">
+  <div class="section-header"><div class="section-number">5</div><h2 class="section-title">Scope Clarity Grid</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Mark each item clearly. If it's not marked as Included, don't assume it is. The AI uses this grid to generate the Inclusions and Exclusions sections of the bid scope. Items marked 'Change Order' are listed separately as potential additional costs. This grid is the single best tool for preventing bid disputes.</div><div class="field-group"><div class="field-group-header">Inclusions &amp; Exclusions</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="clarity_table">
+<thead><tr><th>Item</th><th>Included</th><th>Excluded</th><th>Owner's Resp.</th><th>Change Order</th></tr></thead>
+<tbody>
+<tr><td>Permit fees</td>
+<td><input type="checkbox" data-field="clarity_0_incl"></td>
+<td><input type="checkbox" data-field="clarity_0_excl"></td>
+<td><input type="checkbox" data-field="clarity_0_owner"></td>
+<td><input type="checkbox" data-field="clarity_0_co"></td></tr>
+<tr><td>Material costs</td>
+<td><input type="checkbox" data-field="clarity_1_incl"></td>
+<td><input type="checkbox" data-field="clarity_1_excl"></td>
+<td><input type="checkbox" data-field="clarity_1_owner"></td>
+<td><input type="checkbox" data-field="clarity_1_co"></td></tr>
+<tr><td>Delivery charges</td>
+<td><input type="checkbox" data-field="clarity_2_incl"></td>
+<td><input type="checkbox" data-field="clarity_2_excl"></td>
+<td><input type="checkbox" data-field="clarity_2_owner"></td>
+<td><input type="checkbox" data-field="clarity_2_co"></td></tr>
+<tr><td>Equipment rental</td>
+<td><input type="checkbox" data-field="clarity_3_incl"></td>
+<td><input type="checkbox" data-field="clarity_3_excl"></td>
+<td><input type="checkbox" data-field="clarity_3_owner"></td>
+<td><input type="checkbox" data-field="clarity_3_co"></td></tr>
+<tr><td>Demolition / removal of existing</td>
+<td><input type="checkbox" data-field="clarity_4_incl"></td>
+<td><input type="checkbox" data-field="clarity_4_excl"></td>
+<td><input type="checkbox" data-field="clarity_4_owner"></td>
+<td><input type="checkbox" data-field="clarity_4_co"></td></tr>
+<tr><td>Disposal / dump fees</td>
+<td><input type="checkbox" data-field="clarity_5_incl"></td>
+<td><input type="checkbox" data-field="clarity_5_excl"></td>
+<td><input type="checkbox" data-field="clarity_5_owner"></td>
+<td><input type="checkbox" data-field="clarity_5_co"></td></tr>
+<tr><td>Scaffolding / lift rental</td>
+<td><input type="checkbox" data-field="clarity_6_incl"></td>
+<td><input type="checkbox" data-field="clarity_6_excl"></td>
+<td><input type="checkbox" data-field="clarity_6_owner"></td>
+<td><input type="checkbox" data-field="clarity_6_co"></td></tr>
+<tr><td>Work area protection</td>
+<td><input type="checkbox" data-field="clarity_7_incl"></td>
+<td><input type="checkbox" data-field="clarity_7_excl"></td>
+<td><input type="checkbox" data-field="clarity_7_owner"></td>
+<td><input type="checkbox" data-field="clarity_7_co"></td></tr>
+<tr><td>Patching / painting after install</td>
+<td><input type="checkbox" data-field="clarity_8_incl"></td>
+<td><input type="checkbox" data-field="clarity_8_excl"></td>
+<td><input type="checkbox" data-field="clarity_8_owner"></td>
+<td><input type="checkbox" data-field="clarity_8_co"></td></tr>
+<tr><td>Coordination with other trades</td>
+<td><input type="checkbox" data-field="clarity_9_incl"></td>
+<td><input type="checkbox" data-field="clarity_9_excl"></td>
+<td><input type="checkbox" data-field="clarity_9_owner"></td>
+<td><input type="checkbox" data-field="clarity_9_co"></td></tr>
+<tr><td>Inspections</td>
+<td><input type="checkbox" data-field="clarity_10_incl"></td>
+<td><input type="checkbox" data-field="clarity_10_excl"></td>
+<td><input type="checkbox" data-field="clarity_10_owner"></td>
+<td><input type="checkbox" data-field="clarity_10_co"></td></tr>
+<tr><td>Code upgrades (if required by inspector)</td>
+<td><input type="checkbox" data-field="clarity_11_incl"></td>
+<td><input type="checkbox" data-field="clarity_11_excl"></td>
+<td><input type="checkbox" data-field="clarity_11_owner"></td>
+<td><input type="checkbox" data-field="clarity_11_co"></td></tr>
+<tr><td>Unforeseen conditions (hidden damage, etc.)</td>
+<td><input type="checkbox" data-field="clarity_12_incl"></td>
+<td><input type="checkbox" data-field="clarity_12_excl"></td>
+<td><input type="checkbox" data-field="clarity_12_owner"></td>
+<td><input type="checkbox" data-field="clarity_12_co"></td></tr>
+<tr><td>Weekend / after-hours work</td>
+<td><input type="checkbox" data-field="clarity_13_incl"></td>
+<td><input type="checkbox" data-field="clarity_13_excl"></td>
+<td><input type="checkbox" data-field="clarity_13_owner"></td>
+<td><input type="checkbox" data-field="clarity_13_co"></td></tr>
+<tr><td>Material price escalation (if delayed > 30 days)</td>
+<td><input type="checkbox" data-field="clarity_14_incl"></td>
+<td><input type="checkbox" data-field="clarity_14_excl"></td>
+<td><input type="checkbox" data-field="clarity_14_owner"></td>
+<td><input type="checkbox" data-field="clarity_14_co"></td></tr>
+<tr><td>Warranty call-backs</td>
+<td><input type="checkbox" data-field="clarity_15_incl"></td>
+<td><input type="checkbox" data-field="clarity_15_excl"></td>
+<td><input type="checkbox" data-field="clarity_15_owner"></td>
+<td><input type="checkbox" data-field="clarity_15_co"></td></tr>
+<tr><td>Travel charges</td>
+<td><input type="checkbox" data-field="clarity_16_incl"></td>
+<td><input type="checkbox" data-field="clarity_16_excl"></td>
+<td><input type="checkbox" data-field="clarity_16_owner"></td>
+<td><input type="checkbox" data-field="clarity_16_co"></td></tr>
+<tr><td>Clean-up and debris removal</td>
+<td><input type="checkbox" data-field="clarity_17_incl"></td>
+<td><input type="checkbox" data-field="clarity_17_excl"></td>
+<td><input type="checkbox" data-field="clarity_17_owner"></td>
+<td><input type="checkbox" data-field="clarity_17_co"></td></tr>
+<tr><td>As-built documentation</td>
+<td><input type="checkbox" data-field="clarity_18_incl"></td>
+<td><input type="checkbox" data-field="clarity_18_excl"></td>
+<td><input type="checkbox" data-field="clarity_18_owner"></td>
+<td><input type="checkbox" data-field="clarity_18_co"></td></tr>
+<tr><td>System training / demonstration</td>
+<td><input type="checkbox" data-field="clarity_19_incl"></td>
+<td><input type="checkbox" data-field="clarity_19_excl"></td>
+<td><input type="checkbox" data-field="clarity_19_owner"></td>
+<td><input type="checkbox" data-field="clarity_19_co"></td></tr>
+<tr><td>Second trip / return visit charges</td>
+<td><input type="checkbox" data-field="clarity_20_incl"></td>
+<td><input type="checkbox" data-field="clarity_20_excl"></td>
+<td><input type="checkbox" data-field="clarity_20_owner"></td>
+<td><input type="checkbox" data-field="clarity_20_co"></td></tr>
+<tr><td>Overtime / premium time labor</td>
+<td><input type="checkbox" data-field="clarity_21_incl"></td>
+<td><input type="checkbox" data-field="clarity_21_excl"></td>
+<td><input type="checkbox" data-field="clarity_21_owner"></td>
+<td><input type="checkbox" data-field="clarity_21_co"></td></tr>
+<tr><td>Structural modifications required for install</td>
+<td><input type="checkbox" data-field="clarity_22_incl"></td>
+<td><input type="checkbox" data-field="clarity_22_excl"></td>
+<td><input type="checkbox" data-field="clarity_22_owner"></td>
+<td><input type="checkbox" data-field="clarity_22_co"></td></tr>
+<tr><td>Fire stopping / penetration sealing</td>
+<td><input type="checkbox" data-field="clarity_23_incl"></td>
+<td><input type="checkbox" data-field="clarity_23_excl"></td>
+<td><input type="checkbox" data-field="clarity_23_owner"></td>
+<td><input type="checkbox" data-field="clarity_23_co"></td></tr>
+<tr><td>Drywall repair / finishing after work</td>
+<td><input type="checkbox" data-field="clarity_24_incl"></td>
+<td><input type="checkbox" data-field="clarity_24_excl"></td>
+<td><input type="checkbox" data-field="clarity_24_owner"></td>
+<td><input type="checkbox" data-field="clarity_24_co"></td></tr>
+<tr><td>Painting / texture matching after install</td>
+<td><input type="checkbox" data-field="clarity_25_incl"></td>
+<td><input type="checkbox" data-field="clarity_25_excl"></td>
+<td><input type="checkbox" data-field="clarity_25_owner"></td>
+<td><input type="checkbox" data-field="clarity_25_co"></td></tr>
+</tbody></table>
+<div id="s05_clarity_extras"></div>
+<button class="add-item-btn" onclick="addClarityRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Clarity Item</button>
+</div>
+
+</div></div>
+</div>
+<div class="section-block" id="s06" data-section="s06">
+  <div class="section-header"><div class="section-number">6</div><h2 class="section-title">Utah Compliance Awareness</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> This section is educational reference — not legal advice. The AI uses license classification and compliance data to generate regulatory notes in the bid scope. It flags items like altitude derating and seismic requirements when relevant to the selected specialty trade.</div><div class="field-group"><div class="field-group-header">Compliance Reference (verify all items with your contractor and local building department)</div><div class="field-group-body">
+<div class="table-scroll"><table class="compliance-table" id="compliance_table">
+<thead><tr><th style="width:25%">Compliance Item</th><th>What You Need to Know</th></tr></thead>
+<tbody>
+<tr><td>License Verification</td>
+<td>Every specialty contractor must hold the correct S-class license through Utah DOPL. Verify at dopl.utah.gov. A contractor cannot legally perform work outside their license classification.</td></tr>
+<tr><td>License Limits</td>
+<td>Utah allows a maximum of 3 specialty classifications per license. A contractor holding S220, S490, and S260 cannot add a fourth without surrendering one.</td></tr>
+<tr><td>Insurance Minimums</td>
+<td>Utah requires $100K per incident / $300K total public liability insurance for all licensed contractors. Request a certificate of insurance.</td></tr>
+<tr><td>Preliminary Notice</td>
+<td>Contractors must file a Preliminary Notice within 20 days of starting work to preserve lien rights. This is standard practice, not a threat.</td></tr>
+<tr><td>Permit Requirements</td>
+<td>Most specialty work requiring inspection needs a permit. The licensed contractor should pull permits for their trade — not the homeowner or an unlicensed party.</td></tr>
+<tr><td>Inspection Sequence</td>
+<td>Specialty work typically requires inspection before being covered. Electrical, plumbing, and mechanical work must be inspected at rough-in and final stages.</td></tr>
+<tr><td>Subcontracting Rules</td>
+<td>A specialty contractor can only subcontract work within their license scope. They cannot sub out work to an unlicensed person.</td></tr>
+<tr><td>Warranty Obligations</td>
+<td>Utah law does not mandate a minimum warranty period for specialty work. Get warranty terms in writing before signing.</td></tr>
+<tr><td>Altitude Considerations</td>
+<td>Utah's elevation (4,200–6,000+ ft) affects equipment ratings for HVAC, combustion appliances, and electrical equipment. Ensure your contractor accounts for altitude derating.</td></tr>
+<tr><td>Seismic Requirements</td>
+<td>Most Utah specialty work must comply with Seismic Design Category D requirements, affecting anchoring, bracing, and connection details.</td></tr>
+<tr><td>Worker's Compensation</td>
+<td>All Utah employers with one or more employees must carry worker's compensation insurance. Verify your contractor's coverage is current.</td></tr>
+<tr><td>Homeowner Bill of Rights</td>
+<td>Utah's Residence Lien Restriction and Lien Recovery Fund Act protects homeowners. Understand your rights to request lien waivers and access the state recovery fund.</td></tr>
+<tr><td>Construction Defect Notice</td>
+<td>Under Utah Code §78B-4-5, homeowners must give contractors written notice and opportunity to repair before filing a construction defect lawsuit.</td></tr>
+<tr><td>Lead-Safe Work Practices</td>
+<td>For pre-1978 structures, EPA's RRP Rule requires certified renovators. Verify your specialty contractor holds EPA Lead-Safe certification if working on older buildings.</td></tr>
+</tbody></table>
+<div id="s06_compliance_extras"></div>
+<button class="add-item-btn" onclick="addItem('s06_compliance_extras','Compliance Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Compliance Note</button>
+</div>
+
+</div></div>
+</div>
+<div class="section-block" id="s07" data-section="s07">
+  <div class="section-header"><div class="section-number">7</div><h2 class="section-title">Bid Comparison Worksheet</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Compare bids side-by-side. The cheapest bid is rarely the best bid — compare scope, not just price. The AI uses this data to generate a bid comparison summary highlighting scope gaps between bidders.</div><div class="field-group"><div class="field-group-header">Compare Up to 3 Bidders</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="bid_table">
+<thead><tr><th style="min-width:180px">Comparison Item</th><th style="min-width:140px">Bidder 1</th><th style="min-width:140px">Bidder 2</th><th style="min-width:140px">Bidder 3</th></tr></thead>
+<tbody>
+<tr><td style="font-weight:600;color:var(--charcoal)">Company Name</td>
+<td><textarea data-field="bid1_0" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid2_0" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid3_0" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td style="font-weight:600;color:var(--charcoal)">Utah DOPL License # &amp; Classification</td>
+<td><textarea data-field="bid1_1" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid2_1" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid3_1" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td style="font-weight:600;color:var(--charcoal)">Years in Business (in Utah)</td>
+<td><textarea data-field="bid1_2" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid2_2" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid3_2" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td style="font-weight:600;color:var(--charcoal)">Total Bid Amount</td>
+<td><textarea data-field="bid1_3" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid2_3" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid3_3" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td style="font-weight:600;color:var(--charcoal)">Estimated Timeline</td>
+<td><textarea data-field="bid1_4" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid2_4" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid3_4" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td style="font-weight:600;color:var(--charcoal)">Materials Included? (Y/N)</td>
+<td><textarea data-field="bid1_5" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid2_5" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid3_5" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td style="font-weight:600;color:var(--charcoal)">Material Brand / Grade Specified?</td>
+<td><textarea data-field="bid1_6" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid2_6" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid3_6" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td style="font-weight:600;color:var(--charcoal)">Permit Fees Included?</td>
+<td><textarea data-field="bid1_7" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid2_7" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid3_7" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td style="font-weight:600;color:var(--charcoal)">Disposal / Hauling Included?</td>
+<td><textarea data-field="bid1_8" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid2_8" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid3_8" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td style="font-weight:600;color:var(--charcoal)">Equipment Rental Included?</td>
+<td><textarea data-field="bid1_9" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid2_9" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid3_9" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td style="font-weight:600;color:var(--charcoal)">Warranty Period</td>
+<td><textarea data-field="bid1_10" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid2_10" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid3_10" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td style="font-weight:600;color:var(--charcoal)">Warranty Terms (Labor + Material)</td>
+<td><textarea data-field="bid1_11" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid2_11" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid3_11" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td style="font-weight:600;color:var(--charcoal)">Insurance Certificate Provided?</td>
+<td><textarea data-field="bid1_12" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid2_12" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid3_12" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td style="font-weight:600;color:var(--charcoal)">Payment Terms</td>
+<td><textarea data-field="bid1_13" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid2_13" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid3_13" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td style="font-weight:600;color:var(--charcoal)">Change Order Markup %</td>
+<td><textarea data-field="bid1_14" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid2_14" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid3_14" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td style="font-weight:600;color:var(--charcoal)">References Provided?</td>
+<td><textarea data-field="bid1_15" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid2_15" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid3_15" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td style="font-weight:600;color:var(--charcoal)">Detailed Written Scope Provided?</td>
+<td><textarea data-field="bid1_16" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid2_16" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid3_16" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td style="font-weight:600;color:var(--charcoal)">Start Date Commitment</td>
+<td><textarea data-field="bid1_17" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid2_17" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid3_17" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td style="font-weight:600;color:var(--charcoal)">Completion Date Commitment</td>
+<td><textarea data-field="bid1_18" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid2_18" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid3_18" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td style="font-weight:600;color:var(--charcoal)">Cleanup Included?</td>
+<td><textarea data-field="bid1_19" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid2_19" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid3_19" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td style="font-weight:600;color:var(--charcoal)">Assigned Lead Technician / Crew</td>
+<td><textarea data-field="bid1_20" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid2_20" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid3_20" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td style="font-weight:600;color:var(--charcoal)">Emergency Callback Response Time</td>
+<td><textarea data-field="bid1_21" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid2_21" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid3_21" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td style="font-weight:600;color:var(--charcoal)">Portfolio / Photos of Similar Work</td>
+<td><textarea data-field="bid1_22" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid2_22" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid3_22" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td style="font-weight:600;color:var(--charcoal)">Payment Methods Accepted</td>
+<td><textarea data-field="bid1_23" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid2_23" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid3_23" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td style="font-weight:600;color:var(--charcoal)">Manufacturer Certifications Held</td>
+<td><textarea data-field="bid1_24" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid2_24" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid3_24" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td style="font-weight:600;color:var(--charcoal)">Google / BBB Rating</td>
+<td><textarea data-field="bid1_25" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid2_25" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+<td><textarea data-field="bid3_25" placeholder="" rows="1" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+</tbody></table>
+<div id="s07_bid_extras"></div>
+<button class="add-item-btn" onclick="addBidRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Comparison Item</button>
+</div>
+
+</div></div>
+</div>
+<div class="section-block" id="s08" data-section="s08">
+  <div class="section-header"><div class="section-number">8</div><h2 class="section-title">Photo Documentation Checklist</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Photos are critical for accurate scoping. The AI uses photo documentation to verify field data, assess conditions that are hard to describe in text, and provide visual context for the generated bid scope. Each checked photo should be taken and labeled with the corresponding number.</div><div class="field-group"><div class="field-group-header">Required Photos — Check When Captured</div><div class="field-group-body">
+<div class="photo-checklist"><div class="photo-item"><input type="checkbox" data-field="photo_0"><span>Overall affected area — wide shot</span></div><div class="photo-item"><input type="checkbox" data-field="photo_1"><span>Existing equipment / system to be replaced or serviced</span></div><div class="photo-item"><input type="checkbox" data-field="photo_2"><span>Equipment labels, model numbers, and serial plates</span></div><div class="photo-item"><input type="checkbox" data-field="photo_3"><span>Existing condition — close-up of damage or wear</span></div><div class="photo-item"><input type="checkbox" data-field="photo_4"><span>Access points for equipment and materials</span></div><div class="photo-item"><input type="checkbox" data-field="photo_5"><span>Utility connections (electrical panel, water shutoff, gas valve)</span></div><div class="photo-item"><input type="checkbox" data-field="photo_6"><span>Adjacent areas that need protection during work</span></div><div class="photo-item"><input type="checkbox" data-field="photo_7"><span>Tie-in points to existing systems</span></div><div class="photo-item"><input type="checkbox" data-field="photo_8"><span>Structural conditions (if modification required)</span></div><div class="photo-item"><input type="checkbox" data-field="photo_9"><span>Measurements with tape measure visible in frame</span></div><div class="photo-item"><input type="checkbox" data-field="photo_10"><span>Code violations or safety hazards observed</span></div><div class="photo-item"><input type="checkbox" data-field="photo_11"><span>Staging area for materials and equipment</span></div><div class="photo-item"><input type="checkbox" data-field="photo_12"><span>Site access for work vehicles</span></div><div class="photo-item"><input type="checkbox" data-field="photo_13"><span>Before photos of all surfaces that could be damaged during work</span></div><div class="photo-item"><input type="checkbox" data-field="photo_14"><span>Any conditions the homeowner flagged as concerns</span></div></div><div id="s08_photo_extras"></div>
+<button class="add-item-btn" onclick="addPhotoItem()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Photo Item</button>
+<div id="s08_extras"></div><button class="add-item-btn" onclick="addItem('s08_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button>
+</div></div>
+</div>
+<div class="section-block" id="s09" data-section="s09">
+  <div class="section-header"><div class="section-number">9</div><h2 class="section-title">Additional Notes &amp; Project-Specific Items</h2></div>
+<div class="field-group"><div class="field-group-header">Open Notes</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Additional Scope Items</div>
+  <div class="helper-text">Any additional scope items, special conditions, or project-specific notes not covered in the sections above.</div>
+  <textarea data-field="additional_notes" placeholder="Use this space for anything not covered above." rows="5" oninput="autoGrow({target:this})" style="resize:vertical;min-height:60px;"></textarea>
+</div></div><div class="field-row"><div class="field-unit">
+  <div class="field-label">Special Conditions or Concerns</div>
+  <div class="helper-text">Weather limitations, tenant coordination, noise restrictions, HOA rules, etc.</div>
+  <textarea data-field="special_conditions" placeholder="" rows="3" oninput="autoGrow({target:this})" style="resize:vertical;min-height:60px;"></textarea>
+</div></div><div class="field-row"><div class="field-unit">
+  <div class="field-label">Questions for Contractor</div>
+  <div class="helper-text">Specific questions you want each bidder to address.</div>
+  <textarea data-field="questions_for_contractor" placeholder="" rows="3" oninput="autoGrow({target:this})" style="resize:vertical;min-height:60px;"></textarea>
+</div></div>
+<div id="s09_extras"></div><button class="add-item-btn" onclick="addItem('s09_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button>
+</div></div>
+</div>
+<div class="section-block" id="s10" data-section="s10">
+  <div class="section-header"><div class="section-number">10</div><h2 class="section-title">Signatures &amp; Verification</h2></div>
+<div class="field-group"><div class="field-group-header">Data Collector</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Collector Name</div>
+  <div class="helper-text">Person who collected the data on-site.</div>
+  <textarea data-field="sig_collector_name" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div><div class="field-row"><div class="field-unit">
+  <div class="field-label">Company</div>
+  <div class="helper-text">Company they represent.</div>
+  <textarea data-field="sig_collector_company" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div><div class="field-unit">
+  <div class="field-label">DOPL License #</div>
+  <div class="helper-text">License number if applicable.</div>
+  <textarea data-field="sig_collector_dopl" placeholder="If applicable" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div><div class="field-row"><div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Data Collector Signature</div></div><div class="field-unit"><div class="field-label">Date</div><div class="helper-text">Date of collection.</div><input type="date" data-field="sig_collector_date"></div></div>
+<div id="s10_coll_extras"></div><button class="add-item-btn" onclick="addItem('s10_coll_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button>
+</div></div><div class="field-group"><div class="field-group-header">Homeowner Acknowledgment</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Homeowner Name</div>
+  <div class="helper-text">Homeowner acknowledging data accuracy.</div>
+  <textarea data-field="sig_ho_name" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div><div class="field-row"><div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Homeowner Signature</div></div><div class="field-unit"><div class="field-label">Date</div><div class="helper-text">Date of acknowledgment.</div><input type="date" data-field="sig_ho_date"></div></div>
+<div id="s10_ho_extras"></div><button class="add-item-btn" onclick="addItem('s10_ho_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button>
+</div></div><div class="ai-note"><strong>🤖 AI Processing Note:</strong> GPS coordinates and timestamp are captured automatically on save. This proves data was collected on-site at the property.</div>
+</div>
+</div>
+<footer class="document-footer">
+  <span>Specialty Contractors (A-02) Field Data Collection v1.0</span>
+  <span>UtahBidScopes.com</span>
+  <span>&copy; 2026 Utah Home and Garden Ltd Co.</span>
+</footer>
+<div class="export-overlay" id="exportOverlay">
+  <div class="export-panel">
+    <div class="export-title">Save &amp; Export</div>
+    <div class="export-subtitle" id="exportSummary">Completeness summary loading...</div>
+    <div class="gap-list" id="gapList" style="display:none"></div>
+    <div class="export-option" onclick="saveJSON()">
+      <div class="export-icon json">{ }</div>
+      <div class="export-text"><h3>Save Project Data (.ubsfield)</h3><p>Structured data file. Reload anytime to continue.</p></div>
+    </div>
+    <div class="export-option" onclick="exportPDF()">
+      <div class="export-icon pdf">PDF</div>
+      <div class="export-text"><h3>Export as PDF</h3><p>Clean, print-ready PDF with all fields and helper text.</p></div>
+    </div>
+    <button class="export-cancel" onclick="closeExport()">Cancel</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+
+// AUTO-GROW for textareas
+function autoGrow(e){var t=e.target||e;t.style.height='auto';t.style.height=t.scrollHeight+'px';}
+document.addEventListener('input',function(e){if(e.target.tagName==='TEXTAREA'){autoGrow(e);}});
+
+// Auto-size all textareas on load
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('textarea').forEach(function(ta){
+    if(ta.value) autoGrow({target:ta});
+  });
+});
+
+// HELPERS TOGGLE
+var helpersOn=false;
+function toggleHelpers(){
+  helpersOn=!helpersOn;
+  document.body.classList.toggle('helpers-visible',helpersOn);
+  document.getElementById('helperBtn').textContent=helpersOn?'Hide Helpers':'Show Helpers';
+  document.getElementById('helperBtn').classList.toggle('active',helpersOn);
+}
+
+// PROGRESS
+function updateProgress(){
+  var sections=document.querySelectorAll('.section-block');
+  var bar=document.getElementById('progressBar');
+  bar.innerHTML='';
+  var total=0,filled=0;
+  sections.forEach(function(sec){
+    var inputs=sec.querySelectorAll('input[data-field],select[data-field],textarea[data-field]');
+    var secFilled=false;
+    inputs.forEach(function(i){
+      if(i.type==='checkbox'||i.type==='radio'){
+        if(i.checked){secFilled=true;filled++;}
+        total++;
+      } else if(i.tagName==='SELECT'){
+        total++;
+        if(i.selectedIndex>0){secFilled=true;filled++;}
+      } else {
+        total++;
+        if(i.value&&i.value.trim()){secFilled=true;filled++;}
+      }
+    });
+    var pip=document.createElement('div');
+    pip.className='progress-pip'+(secFilled?' filled':'');
+    bar.appendChild(pip);
+  });
+  var pct=total?Math.round(filled/total*100):0;
+  document.getElementById('progressText').textContent=pct+'%';
+}
+document.addEventListener('input',updateProgress);
+document.addEventListener('change',updateProgress);
+setTimeout(updateProgress,500);
+
+// TOAST
+function showToast(msg,type){
+  var t=document.getElementById('toast');
+  t.textContent=msg;t.className='toast '+type;
+  setTimeout(function(){t.className='toast';},3000);
+}
+
+// FILENAME
+function getFilenameBase(){
+  var addr=document.querySelector('[data-field="property_address"]');
+  var d=document.querySelector('[data-field="doc_date"]');
+  var a=(addr&&addr.value?addr.value:'property').replace(/[^a-zA-Z0-9]/g,'_').substring(0,30);
+  var dt=d&&d.value?d.value:new Date().toISOString().slice(0,10);
+  return 'UBS_A02_SC_'+a+'_'+dt;
+}
+
+// EXPORT PANEL
+function openExport(){
+  var gaps=buildGaps();
+  var el=document.getElementById('exportSummary');
+  var gl=document.getElementById('gapList');
+  if(gaps.length===0){
+    el.textContent='All sections have data. Ready to export.';
+    gl.style.display='none';
+  } else {
+    el.textContent=gaps.length+' gap(s) detected. The AI will mark these TBD.';
+    gl.innerHTML=gaps.map(function(g){return '<div>\u26a0 '+g+'</div>';}).join('');
+    gl.style.display='block';
+  }
+  document.getElementById('exportOverlay').classList.add('show');
+}
+function closeExport(){document.getElementById('exportOverlay').classList.remove('show');}
+
+function buildGaps(){
+  var gaps=[];
+  var chk=function(fid,msg){
+    var el=document.querySelector('[data-field="'+fid+'"]');
+    if(!el)return;
+    if(el.tagName==='SELECT'){if(el.selectedIndex<=0)gaps.push(msg);}
+    else if(!el.value||!el.value.trim())gaps.push(msg);
+  };
+  chk('property_address','Property address not captured \u2014 document cannot be linked to a specific property.');
+  chk('specialty_trade','Specialty trade not identified \u2014 license classification cannot be verified and trade-specific scope cannot be structured.');
+  chk('year_built','Year built not captured \u2014 era flags (lead, asbestos, poly plumbing) cannot be applied.');
+  chk('sqft_affected','Affected area square footage not captured \u2014 scope scale cannot be determined.');
+  chk('budget_range','Budget range not captured \u2014 scope recommendations cannot be calibrated.');
+  chk('seismic_category','Seismic design category not captured \u2014 anchoring and bracing requirements cannot be applied.');
+  chk('part_of_larger','Part-of-larger-project status unknown \u2014 coordination requirements and responsibility allocation cannot be determined.');
+  chk('project_description','Project description not captured \u2014 core scope of work cannot be generated.');
+  // Check if any scope sections have zero checks
+  var scopeIds=["scope_a","scope_b","scope_c"];
+  var scopeNames=["Pre-Work & Preparation","Core Scope of Work","Completion & Closeout"];
+  scopeIds.forEach(function(sid,idx){
+    var checks=document.querySelectorAll('[data-field^="'+sid+'_"][data-field$="_chk"]:checked');
+    if(checks.length===0) gaps.push('No scope items checked in '+scopeNames[idx]+' \u2014 entire section will be excluded from bid scope.');
+  });
+  // Check responsibility allocation
+  var respChecked=document.querySelectorAll('.resp-table input[type="radio"]:checked');
+  if(respChecked.length===0) gaps.push('Responsibility allocation not completed \u2014 contractor/owner boundaries undefined, disputes likely.');
+  // Check clarity grid
+  var clarityChecked=document.querySelectorAll('#clarity_table input[type="checkbox"]:checked');
+  if(clarityChecked.length===0) gaps.push('Scope clarity grid not completed \u2014 inclusions/exclusions not documented, bid comparison unreliable.');
+  return gaps;
+}
+
+// SAVE JSON
+function saveJSON(){
+  var data={version:'1.0',trade:'A-02 Specialty Contractors',timestamp:new Date().toISOString(),fields:{},checkboxGroups:{},radioGroups:{},addedItems:{}};
+  if(navigator.geolocation){
+    try{navigator.geolocation.getCurrentPosition(function(pos){
+      data.gps={lat:pos.coords.latitude,lng:pos.coords.longitude,accuracy:pos.coords.accuracy};
+    });}catch(e){}
+  }
+  document.querySelectorAll('input[data-field],select[data-field],textarea[data-field]').forEach(function(el){
+    var f=el.getAttribute('data-field');
+    if(el.type==='checkbox') data.fields[f]=el.checked;
+    else if(el.type==='radio'){if(el.checked) data.fields[f]=el.value;}
+    else if(el.tagName==='SELECT') data.fields[f]={selectedIndex:el.selectedIndex,value:el.value};
+    else data.fields[f]=el.value;
+  });
+  document.querySelectorAll('input[type="radio"]:checked').forEach(function(el){
+    if(el.name) data.radioGroups[el.name]=el.value;
+  });
+  document.querySelectorAll('[id$="_extras"]').forEach(function(container){
+    if(container.children.length>0){
+      var items=[];
+      container.querySelectorAll('.added-item').forEach(function(item){
+        var inputs={};
+        item.querySelectorAll('input,textarea,select').forEach(function(inp){
+          var f=inp.getAttribute('data-field')||inp.name||'';
+          if(inp.type==='checkbox') inputs[f]=inp.checked;
+          else if(inp.type==='radio'){if(inp.checked) inputs[f]=inp.value;}
+          else inputs[f]=inp.value;
+        });
+        items.push(inputs);
+      });
+      if(items.length) data.addedItems[container.id]=items;
+    }
+  });
+  var fn=getFilenameBase()+'.ubsfield';
+  var jsonStr=JSON.stringify(data,null,2);
+  closeExport();
+  downloadFile(jsonStr,fn);
+}
+
+// DOWNLOAD FILE (with Samsung fallback)
+function downloadFile(jsonStr,fn){
+  var isMobile=/Android|iPhone|iPad|iPod|Samsung/i.test(navigator.userAgent)||window.innerWidth<768;
+  if(!isMobile){
+    try{
+      var blob=new Blob([jsonStr],{type:'application/json'});
+      var url=URL.createObjectURL(blob);
+      var a=document.createElement('a');a.href=url;a.download=fn;
+      document.body.appendChild(a);a.click();
+      setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url);},1000);
+      showToast('Saved: '+fn,'success');
+      return;
+    }catch(e){}
+  }
+  mobileSave(jsonStr,fn);
+}
+
+function mobileSave(jsonStr,fn){
+  var w=window.open('','_blank');
+  if(w){
+    w.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+fn+'</title>'+
+    '<style>*{margin:0;padding:0;box-sizing:border-box;}body{font-family:-apple-system,sans-serif;padding:20px;background:#f5f7f9;}'+
+    '.header{background:#3b82b6;color:#fff;padding:16px 20px;border-radius:8px 8px 0 0;font-weight:600;font-size:16px;}'+
+    '.actions{background:#fff;padding:16px 20px;border-bottom:1px solid #e0e0e0;display:flex;gap:10px;flex-wrap:wrap;}'+
+    '.btn{padding:12px 24px;border:none;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer;flex:1;min-width:140px;text-align:center;}'+
+    '.btn-copy{background:#3b82b6;color:#fff;}.btn-copy:active{background:#2a6a9a;}'+
+    '.btn-email{background:#4d5d6b;color:#fff;}.btn-email:active{background:#3a4a58;}'+
+    '.msg{padding:12px 20px;background:#e8f5e9;color:#2e7d32;font-size:14px;display:none;font-weight:500;}'+
+    '.instructions{background:#fff;padding:16px 20px;font-size:13px;color:#666;border-bottom:1px solid #e0e0e0;}'+
+    '.instructions b{color:#333;}'+
+    '.data{background:#fff;padding:16px 20px;border-radius:0 0 8px 8px;overflow:auto;max-height:50vh;}'+
+    'pre{font-size:11px;white-space:pre-wrap;word-break:break-all;color:#333;user-select:all;-webkit-user-select:all;}</style></head>'+
+    '<body><div class="header">\u2705 '+fn+'</div>'+
+    '<div class="actions">'+
+    '<button class="btn btn-copy" onclick="copyData()">&#128203; Copy to Clipboard</button>'+
+    '<button class="btn btn-email" onclick="emailData()">&#128231; Email to Myself</button>'+
+    '</div>'+
+    '<div class="msg" id="msg">Copied! Paste into a file and save as .ubsfield</div>'+
+    '<div class="instructions"><b>Samsung users:</b> Tap <b>Copy</b> above, then paste into Notes, Google Drive, or an email. The file extension should be <b>.ubsfield</b> \u2014 you can rename it later. Or use <b>Email</b> to send it to yourself.</div>'+
+    '<div class="data"><pre id="jsonData">'+jsonStr.replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</pre></div>'+
+    '<script>'+
+    'function copyData(){var t=document.getElementById("jsonData").textContent;navigator.clipboard.writeText(t).then(function(){document.getElementById("msg").style.display="block";setTimeout(function(){document.getElementById("msg").style.display="none";},3000);}).catch(function(){var r=document.createRange();r.selectNode(document.getElementById("jsonData"));window.getSelection().removeAllRanges();window.getSelection().addRange(r);document.execCommand("copy");document.getElementById("msg").style.display="block";});}'+
+    'function emailData(){var t=document.getElementById("jsonData").textContent;var s="UtahBidScopes Field Data";var b=encodeURIComponent(t);window.location.href="mailto:?subject="+encodeURIComponent(s)+"&body="+b;}'+
+    '<\/script></body></html>');
+    w.document.close();
+    showToast('Save page opened \u2014 copy or email your data','success');
+  } else {
+    navigator.clipboard.writeText(jsonStr).then(function(){
+      showToast('Data copied to clipboard \u2014 paste into a file and save as .ubsfield','success');
+    }).catch(function(){
+      showToast('Please allow popups for this site and try again','error');
+    });
+  }
+}
+
+function exportPDF(){
+  closeExport();
+  document.body.classList.add('helpers-visible');
+  setTimeout(function(){
+    try{window.print();}catch(e){showToast('Use your browser\'s Share or Print option to save as PDF','error');}
+  },500);
+}
+
+// LOAD FILE
+function loadFromFile(ev){
+  var f=ev.target.files[0];if(!f)return;
+  var r=new FileReader();r.onload=function(e){
+    try{
+      var d=JSON.parse(e.target.result);
+      if(d.fields){
+        Object.keys(d.fields).forEach(function(fid){
+          var el=document.querySelector('[data-field="'+fid+'"]');
+          if(!el)return;
+          var v=d.fields[fid];
+          if(el.type==='checkbox') el.checked=!!v;
+          else if(el.type==='radio') el.checked=(el.value===v);
+          else if(el.tagName==='SELECT'){
+            if(typeof v==='object'&&v.selectedIndex!==undefined) el.selectedIndex=v.selectedIndex;
+            else el.value=v;
+          } else el.value=v||'';
+        });
+      }
+      if(d.radioGroups){
+        Object.keys(d.radioGroups).forEach(function(name){
+          var radio=document.querySelector('input[type="radio"][name="'+name+'"][value="'+d.radioGroups[name]+'"]');
+          if(radio) radio.checked=true;
+        });
+      }
+      updateProgress();
+      showToast('Loaded: '+f.name,'success');
+    }catch(err){showToast('Error loading file: '+err.message,'error');}
+  };r.readAsText(f);
+  ev.target.value='';
+}
+
+// CLEAR ALL
+function clearAll(){
+  if(!confirm('Clear ALL data? This cannot be undone.'))return;
+  document.querySelectorAll('input[data-field],textarea[data-field]').forEach(function(el){
+    if(el.type==='checkbox'||el.type==='radio') el.checked=false;
+    else el.value='';
+  });
+  document.querySelectorAll('select[data-field]').forEach(function(el){el.selectedIndex=0;});
+  document.querySelectorAll('input[type="radio"]').forEach(function(el){el.checked=false;});
+  document.querySelectorAll('[id$="_extras"]').forEach(function(c){c.innerHTML='';});
+  updateProgress();
+  showToast('All data cleared','success');
+}
+
+// ADD ITEM (generic text field)
+var addedCount=0;
+function addItem(containerId,label){
+  addedCount++;
+  var c=document.getElementById(containerId);
+  var div=document.createElement('div');div.className='added-item';
+  var ta=document.createElement('div');
+  ta.innerHTML='<div style="display:flex;justify-content:space-between;align-items:start;gap:8px;"><div style="flex:1"><div class="field-label">'+label+' (Added)</div></div><button class="remove-item-btn" style="flex-shrink:0">&times;</button></div>';
+  var field=document.createElement('textarea');
+  field.setAttribute('data-field','added_'+addedCount);
+  field.placeholder='Enter details';
+  field.rows=2;
+  field.style.cssText='resize:vertical;min-height:40px;width:100%;';
+  field.addEventListener('input',autoGrow);
+  ta.querySelector('.field-label').parentElement.appendChild(field);
+  ta.querySelector('.remove-item-btn').onclick=function(){div.remove();updateProgress();};
+  div.appendChild(ta.firstElementChild);
+  c.appendChild(div);
+  updateProgress();
+}
+
+// ADD SCOPE ROW
+function addScopeRow(tableId,extrasId){
+  addedCount++;
+  var id=addedCount;
+  var c=document.getElementById(extrasId);
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');
+  wrap.style.cssText='display:flex;gap:8px;align-items:start;';
+  var chk=document.createElement('input');chk.type='checkbox';chk.setAttribute('data-field','added_scope_'+id+'_chk');chk.style.cssText='width:auto;margin-top:10px;accent-color:var(--copper);';
+  var mid=document.createElement('div');mid.style.flex='1';
+  var lbl=document.createElement('div');lbl.className='field-label';lbl.textContent='Custom Scope Item';
+  var ta1=document.createElement('textarea');ta1.setAttribute('data-field','added_scope_'+id+'_item');ta1.placeholder='Scope item description';ta1.rows=1;ta1.style.cssText='margin-bottom:6px;resize:vertical;min-height:30px;width:100%;';ta1.addEventListener('input',autoGrow);
+  var ta2=document.createElement('textarea');ta2.setAttribute('data-field','added_scope_'+id+'_note');ta2.placeholder='Notes / specifications';ta2.rows=2;ta2.style.cssText='resize:vertical;min-height:40px;width:100%;';ta2.addEventListener('input',autoGrow);
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};
+  mid.appendChild(lbl);mid.appendChild(ta1);mid.appendChild(ta2);
+  wrap.appendChild(chk);wrap.appendChild(mid);wrap.appendChild(rm);
+  div.appendChild(wrap);c.appendChild(div);
+  updateProgress();
+}
+
+// ADD RESPONSIBILITY ROW
+function addRespRow(){
+  addedCount++;
+  var name='added_resp_'+addedCount;
+  var c=document.getElementById('s04_resp_extras');
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;flex-wrap:wrap;';
+  var ta=document.createElement('textarea');ta.setAttribute('data-field',name+'_item');ta.placeholder='Responsibility item';ta.rows=1;ta.style.cssText='flex:1;min-width:200px;resize:vertical;min-height:30px;';ta.addEventListener('input',autoGrow);
+  var radios='<label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="contractor" style="width:auto;accent-color:var(--copper);"> Contractor</label><label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="owner" style="width:auto;accent-color:var(--copper);"> Owner</label><label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="shared" style="width:auto;accent-color:var(--copper);"> Shared/GC</label>';
+  var radioWrap=document.createElement('div');radioWrap.style.cssText='display:flex;gap:8px;align-items:center;';radioWrap.innerHTML=radios;
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(ta);wrap.appendChild(radioWrap);wrap.appendChild(rm);
+  div.appendChild(wrap);c.appendChild(div);
+  updateProgress();
+}
+
+// ADD CLARITY ROW
+function addClarityRow(){
+  addedCount++;
+  var id=addedCount;
+  var c=document.getElementById('s05_clarity_extras');
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;flex-wrap:wrap;';
+  var ta=document.createElement('textarea');ta.setAttribute('data-field','added_clarity_'+id+'_item');ta.placeholder='Item description';ta.rows=1;ta.style.cssText='flex:2;min-width:200px;resize:vertical;min-height:30px;';ta.addEventListener('input',autoGrow);
+  var checks='<label style="font-size:11px;white-space:nowrap;"><input type="checkbox" data-field="added_clarity_'+id+'_incl" style="width:auto;accent-color:var(--copper);"> Incl</label>'+
+    '<label style="font-size:11px;white-space:nowrap;"><input type="checkbox" data-field="added_clarity_'+id+'_excl" style="width:auto;accent-color:var(--copper);"> Excl</label>'+
+    '<label style="font-size:11px;white-space:nowrap;"><input type="checkbox" data-field="added_clarity_'+id+'_owner" style="width:auto;accent-color:var(--copper);"> Owner</label>'+
+    '<label style="font-size:11px;white-space:nowrap;"><input type="checkbox" data-field="added_clarity_'+id+'_co" style="width:auto;accent-color:var(--copper);"> CO</label>';
+  var checkWrap=document.createElement('div');checkWrap.style.cssText='display:flex;gap:6px;align-items:center;';checkWrap.innerHTML=checks;
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(ta);wrap.appendChild(checkWrap);wrap.appendChild(rm);
+  div.appendChild(wrap);c.appendChild(div);
+  updateProgress();
+}
+
+// ADD BID COMPARISON ROW
+function addBidRow(){
+  addedCount++;
+  var id=addedCount;
+  var c=document.getElementById('s07_bid_extras');
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;flex-wrap:wrap;';
+  var mid=document.createElement('div');mid.style.flex='1';
+  var lbl=document.createElement('div');lbl.className='field-label';lbl.textContent='Custom Comparison Item';
+  var row=document.createElement('div');row.style.cssText='display:flex;gap:8px;flex-wrap:wrap;';
+  var ta0=document.createElement('textarea');ta0.setAttribute('data-field','added_bid_'+id+'_item');ta0.placeholder='Item';ta0.rows=1;ta0.style.cssText='flex:2;min-width:120px;resize:vertical;min-height:30px;';ta0.addEventListener('input',autoGrow);
+  var ta1=document.createElement('textarea');ta1.setAttribute('data-field','added_bid_'+id+'_b1');ta1.placeholder='Bidder 1';ta1.rows=1;ta1.style.cssText='flex:1;min-width:80px;resize:vertical;min-height:30px;';ta1.addEventListener('input',autoGrow);
+  var ta2=document.createElement('textarea');ta2.setAttribute('data-field','added_bid_'+id+'_b2');ta2.placeholder='Bidder 2';ta2.rows=1;ta2.style.cssText='flex:1;min-width:80px;resize:vertical;min-height:30px;';ta2.addEventListener('input',autoGrow);
+  var ta3=document.createElement('textarea');ta3.setAttribute('data-field','added_bid_'+id+'_b3');ta3.placeholder='Bidder 3';ta3.rows=1;ta3.style.cssText='flex:1;min-width:80px;resize:vertical;min-height:30px;';ta3.addEventListener('input',autoGrow);
+  row.appendChild(ta0);row.appendChild(ta1);row.appendChild(ta2);row.appendChild(ta3);
+  mid.appendChild(lbl);mid.appendChild(row);
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(mid);wrap.appendChild(rm);
+  div.appendChild(wrap);c.appendChild(div);
+  updateProgress();
+}
+
+// ADD PHOTO ITEM
+function addPhotoItem(){
+  addedCount++;
+  var id=addedCount;
+  var c=document.getElementById('s08_photo_extras');
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;';
+  var chk=document.createElement('input');chk.type='checkbox';chk.setAttribute('data-field','added_photo_'+id+'_chk');chk.style.cssText='width:auto;accent-color:var(--copper);margin-top:8px;';
+  var ta=document.createElement('textarea');ta.setAttribute('data-field','added_photo_'+id+'_desc');ta.placeholder='Photo description';ta.rows=1;ta.style.cssText='flex:1;resize:vertical;min-height:34px;overflow:hidden;';ta.addEventListener('input',autoGrow);
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(chk);wrap.appendChild(ta);wrap.appendChild(rm);
+  div.appendChild(wrap);c.appendChild(div);
+  updateProgress();
+}
+
+// SECTION NAV ACTIVE STATE
+window.addEventListener('scroll',function(){
+  var sections=document.querySelectorAll('.section-block');
+  var links=document.querySelectorAll('.section-nav a');
+  var current='';
+  sections.forEach(function(s){
+    if(window.scrollY>=s.offsetTop-120) current=s.id;
+  });
+  links.forEach(function(l){
+    l.classList.toggle('active',l.getAttribute('href')==='#'+current);
+  });
+});
+
+</script>
+</body></html>

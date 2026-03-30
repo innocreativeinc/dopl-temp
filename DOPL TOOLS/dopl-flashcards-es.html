@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tarjetas de Estudio DOPL — Contratistas de Utah | UtahBidScopes.com</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;500;600;700&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:#1b3a5c; --orange:#e8750a; --green:#1e7a4a; --red:#c0392b; --amber:#b86d00; --blue:#2d5f96;
+    --bg:#f2f4f7; --white:#fff; --border:#dde3ec; --text:#2e3d4f; --mid:#536070; --muted:#8fa3bc;
+    --green-bg:#eaf5ef; --green-border:#aad8bc; --red-bg:#fdf0f0; --red-border:#f0bfbf; --blue-bg:#edf4fb;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);font-family:'Barlow',sans-serif;color:var(--text);min-height:100vh;}
+
+  /* HEADER */
+  .site-header{background:var(--white);border-bottom:4px solid var(--orange);box-shadow:0 2px 8px rgba(27,58,92,.08);}
+  .header-top{display:flex;align-items:center;justify-content:center;gap:20px;padding:13px 32px;border-bottom:1px solid var(--border);flex-wrap:wrap;}
+  .logo{width:42px;height:42px;background:var(--orange);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:18px;color:#fff;flex-shrink:0;}
+  .brand{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:20px;color:var(--navy);}
+  .brand-sub{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1.3px;margin-top:1px;}
+  .sep{width:1px;height:36px;background:var(--border);}
+  .co{font-size:13px;color:var(--mid);font-weight:500;}
+  .co strong{color:var(--navy);}
+  .lang-switch{font-size:12px;font-weight:600;color:var(--navy);text-decoration:none;background:#edf2f8;border:1px solid #c8d6e8;padding:5px 12px;border-radius:3px;transition:all .14s;}
+  .lang-switch:hover{background:var(--navy);color:#fff;}
+
+  .header-hero{padding:20px 32px 18px;text-align:center;}
+  .hero-badge{display:inline-flex;align-items:center;background:var(--orange);color:#fff;font-family:'Barlow',sans-serif;font-size:11.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:3px 10px;border-radius:3px;margin-bottom:10px;}
+  .hero-title{font-family:'Barlow Condensed',sans-serif;font-size:38px;font-weight:900;color:var(--navy);text-transform:uppercase;line-height:1;}
+  .hero-title span{color:var(--orange);}
+  .hero-sub{font-size:14px;color:var(--mid);margin-top:6px;}
+
+  /* CONTROLES */
+  .controls{max-width:900px;margin:20px auto 0;padding:0 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;}
+  .progress-bar{background:var(--border);border-radius:99px;height:8px;flex:1;min-width:160px;overflow:hidden;}
+  .progress-fill{background:var(--orange);height:100%;border-radius:99px;transition:width .3s;}
+  .progress-text{font-size:13px;font-weight:600;color:var(--navy);white-space:nowrap;}
+  .score-box{display:flex;gap:10px;}
+  .score-pill{font-size:12px;font-weight:700;padding:4px 12px;border-radius:99px;border:1px solid;}
+  .score-know{color:var(--green);background:var(--green-bg);border-color:var(--green-border);}
+  .score-review{color:var(--red);background:var(--red-bg);border-color:var(--red-border);}
+
+  .filter-bar{max-width:900px;margin:12px auto 0;padding:0 20px;display:flex;flex-wrap:wrap;gap:6px;}
+  .filter-lbl{font-size:12px;color:var(--mid);font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-right:4px;line-height:29px;}
+  .filter-btn{font-size:12px;font-weight:600;padding:5px 12px;border-radius:3px;border:1px solid var(--border);background:var(--white);color:var(--mid);cursor:pointer;transition:all .14s;font-family:'Barlow',sans-serif;}
+  .filter-btn:hover{border-color:var(--navy);color:var(--navy);}
+  .filter-btn.active{background:var(--navy);color:#fff;border-color:var(--navy);}
+
+  /* ÁREA DE TARJETA */
+  .card-area{max-width:900px;margin:24px auto 0;padding:0 20px;}
+  .card-counter{font-family:'Source Code Pro',monospace;font-size:12px;color:var(--muted);margin-bottom:10px;text-align:center;letter-spacing:0.5px;}
+
+  .scene{width:100%;perspective:1200px;}
+  .card-inner{position:relative;width:100%;min-height:280px;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.4,0,.2,1);cursor:pointer;}
+  .scene.flipped .card-inner{transform:rotateY(180deg);}
+  .card-face{position:absolute;width:100%;min-height:280px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:10px;display:flex;flex-direction:column;}
+
+  /* FRENTE */
+  .card-front{background:var(--white);border:1px solid var(--border);box-shadow:0 2px 12px rgba(27,58,92,.08);}
+  .card-front-header{background:var(--navy);padding:14px 20px 12px;border-radius:9px 9px 0 0;}
+  .card-num{font-family:'Source Code Pro',monospace;font-size:11px;color:rgba(255,255,255,.5);margin-bottom:4px;}
+  .card-category{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:var(--orange);margin-bottom:6px;}
+  .card-front-header h2{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:800;color:#fff;line-height:1.2;text-transform:uppercase;}
+  .card-front-body{flex:1;padding:20px;display:flex;align-items:center;}
+  .question{font-size:20px;font-weight:600;color:var(--navy);line-height:1.4;text-align:center;width:100%;}
+  .tap-hint{font-size:12px;color:var(--muted);text-align:center;padding:12px 20px;border-top:1px solid var(--border);}
+
+  /* DORSO */
+  .card-back{background:var(--white);border:1px solid var(--border);box-shadow:0 2px 12px rgba(27,58,92,.08);transform:rotateY(180deg);}
+  .card-back-header{padding:12px 20px 10px;border-bottom:1px solid var(--border);background:#f0f4f9;border-radius:9px 9px 0 0;}
+  .answer-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--orange);margin-bottom:4px;}
+  .card-back-header .q-echo{font-size:13px;color:var(--mid);font-style:italic;}
+  .card-back-body{flex:1;padding:18px 20px;}
+  .answer{font-size:16px;color:var(--text);line-height:1.6;}
+  .answer strong{color:var(--navy);}
+  .answer .highlight{color:var(--orange);font-weight:700;}
+  .cite-row{padding:10px 20px 12px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:5px;}
+  .cite-tag{font-family:'Source Code Pro',monospace;font-size:11px;color:var(--navy);background:#e4ecf5;border:1px solid #c0cfdf;padding:2px 7px;border-radius:3px;}
+  .cite-tag::before{content:'§ ';color:var(--orange);}
+
+  /* BOTONES DE RESPUESTA */
+  .answer-btns{display:flex;gap:12px;max-width:900px;margin:14px auto 0;padding:0 20px;}
+  .btn{flex:1;padding:12px;border-radius:6px;border:2px solid;font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:700;letter-spacing:0.5px;cursor:pointer;transition:all .14s;text-transform:uppercase;}
+  .btn-know{background:var(--white);border-color:var(--green);color:var(--green);}
+  .btn-know:hover{background:var(--green);color:#fff;}
+  .btn-review{background:var(--white);border-color:var(--red);color:var(--red);}
+  .btn-review:hover{background:var(--red);color:#fff;}
+
+  /* NAVEGACIÓN */
+  .nav-row{display:flex;gap:10px;max-width:900px;margin:12px auto 0;padding:0 20px;justify-content:center;}
+  .nav-btn{padding:9px 22px;border-radius:5px;border:1px solid var(--border);background:var(--white);color:var(--navy);font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;cursor:pointer;transition:all .14s;}
+  .nav-btn:hover{background:var(--navy);color:#fff;border-color:var(--navy);}
+  .nav-btn:disabled{opacity:.35;cursor:default;}
+  .nav-btn.mezclar{border-color:var(--orange);color:var(--orange);}
+  .nav-btn.mezclar:hover{background:var(--orange);color:#fff;}
+  .nav-btn.reiniciar{border-color:var(--blue);color:var(--blue);}
+  .nav-btn.reiniciar:hover{background:var(--blue);color:#fff;}
+
+  /* PANTALLA COMPLETA */
+  .complete{display:none;text-align:center;background:var(--white);border:1px solid var(--border);border-radius:10px;padding:40px 30px;box-shadow:0 2px 12px rgba(27,58,92,.08);}
+  .complete.show{display:block;}
+  .complete h2{font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:900;color:var(--navy);text-transform:uppercase;margin-bottom:10px;}
+  .complete .final-score{font-size:48px;font-weight:900;color:var(--orange);font-family:'Barlow Condensed',sans-serif;margin:10px 0;}
+  .complete p{font-size:16px;color:var(--mid);margin-bottom:20px;}
+  .complete-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+  .complete-btn{padding:11px 24px;border-radius:5px;font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:700;cursor:pointer;border:2px solid;text-transform:uppercase;transition:all .14s;}
+
+  /* PIE */
+  .site-footer{background:var(--navy);border-top:3px solid var(--orange);padding:18px 32px;margin-top:40px;}
+  .footer-inner{max-width:900px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+  .footer-brand{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;color:#fff;}
+  .footer-brand span{color:#f5a03a;}
+  .footer-note{font-size:12px;color:rgba(255,255,255,.4);}
+
+  @media(max-width:600px){
+    .hero-title{font-size:28px;}
+    .card-front-header h2{font-size:18px;}
+    .question{font-size:17px;}
+    .answer{font-size:15px;}
+    .btn{font-size:15px;padding:10px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-top">
+    <div class="logo">UBS</div>
+    <div>
+      <div class="brand">UtahBidScopes.com</div>
+      <div class="brand-sub">Plataforma de Campo</div>
+    </div>
+    <div class="sep"></div>
+    <div class="co">También distribuido por <strong>UtahHomeAndGarden.com</strong></div>
+    <a href="dopl-flashcards.html" class="lang-switch">🇺🇸 English</a>
+  </div>
+  <div class="header-hero">
+    <div class="hero-badge">🃏 Mazo de Tarjetas</div>
+    <h1 class="hero-title">Tarjetas de Estudio DOPL — <span>Contratistas de Utah</span></h1>
+    <p class="hero-sub">45 tarjetas sobre leyes de licencias, plazos de gravamen, COI, comp. al trabajador, sanciones y más. Toque para revelar la respuesta.</p>
+  </div>
+</header>
+
+<div class="controls">
+  <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:200px;">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    <div class="progress-text" id="progressText">0 / 45</div>
+  </div>
+  <div class="score-box">
+    <div class="score-pill score-know" id="scoreKnow">✓ Lo Sé: 0</div>
+    <div class="score-pill score-review" id="scoreReview">↺ Repasar: 0</div>
+  </div>
+</div>
+
+<div class="filter-bar">
+  <span class="filter-lbl">FILTRAR:</span>
+  <button class="filter-btn active" onclick="setFilter('all',this)">Todas 45</button>
+  <button class="filter-btn" onclick="setFilter('licencias',this)">Licencias</button>
+  <button class="filter-btn" onclick="setFilter('seguro',this)">Seguro/COI</button>
+  <button class="filter-btn" onclick="setFilter('comp',this)">Comp. Trabajador</button>
+  <button class="filter-btn" onclick="setFilter('gravamen',this)">Ley de Gravamen</button>
+  <button class="filter-btn" onclick="setFilter('contratos',this)">Contratos</button>
+  <button class="filter-btn" onclick="setFilter('permisos',this)">Permisos</button>
+  <button class="filter-btn" onclick="setFilter('dopl',this)">Normas DOPL</button>
+  <button class="filter-btn" onclick="setFilter('sanciones',this)">Sanciones</button>
+</div>
+
+<div class="card-area">
+  <div class="card-counter" id="cardCounter">Tarjeta 1 de 45</div>
+  <div class="scene" id="scene" onclick="flipCard()">
+    <div class="card-inner" id="cardInner">
+      <div class="card-face card-front" id="cardFront">
+        <div class="card-front-header">
+          <div class="card-num" id="cardNum">TARJETA 01</div>
+          <div class="card-category" id="cardCategory">LICENCIAS</div>
+          <h2 id="cardTitle">Título de la tarjeta</h2>
+        </div>
+        <div class="card-front-body">
+          <div class="question" id="cardQuestion">Texto de la pregunta</div>
+        </div>
+        <div class="tap-hint">Toque la tarjeta para revelar la respuesta</div>
+      </div>
+      <div class="card-face card-back" id="cardBack">
+        <div class="card-back-header">
+          <div class="answer-label">Respuesta</div>
+          <div class="q-echo" id="backQuestion">eco de la pregunta</div>
+        </div>
+        <div class="card-back-body">
+          <div class="answer" id="cardAnswer">Texto de la respuesta</div>
+        </div>
+        <div class="cite-row" id="cardCites"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="answer-btns" id="answerBtns" style="display:none;">
+    <button class="btn btn-review" onclick="markCard('review')">↺ Necesito Repasar</button>
+    <button class="btn btn-know"   onclick="markCard('know')">✓ Ya Lo Sé</button>
+  </div>
+
+  <div class="nav-row">
+    <button class="nav-btn" id="prevBtn" onclick="prevCard()" disabled>◀ Anterior</button>
+    <button class="nav-btn mezclar" onclick="shuffleDeck()">⇄ Mezclar</button>
+    <button class="nav-btn reiniciar" onclick="restartDeck()">↺ Reiniciar</button>
+    <button class="nav-btn" id="nextBtn" onclick="nextCard()">Siguiente ▶</button>
+  </div>
+
+  <div class="complete" id="completePage">
+    <h2>🎉 ¡Mazo Completado!</h2>
+    <div class="final-score" id="finalScore">—</div>
+    <p id="finalMsg">Aquí están sus resultados</p>
+    <div class="complete-btns">
+      <button class="complete-btn" style="border-color:var(--red);color:var(--red);" onclick="reviewOnly()">Estudiar Tarjetas a Repasar</button>
+      <button class="complete-btn" style="border-color:var(--orange);color:var(--orange);" onclick="shuffleDeck()">Mezclar y Reiniciar</button>
+      <button class="complete-btn" style="border-color:var(--navy);color:var(--navy);" onclick="restartDeck()">Comenzar de Nuevo</button>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">Utah<span>BidScopes</span>.com  |  Utah<span>HomeAndGarden</span>.com</div>
+    <div class="footer-note">Tarjetas de Estudio DOPL en Español  ·  Utah Home and Garden Ltd Co.  ·  Solo para uso educativo.</div>
+  </div>
+</footer>
+
+<script>
+const ALL_CARDS = [
+  // ── LICENCIAS ──
+  { id:1, category:"LICENCIAS", title:"El Umbral de $3,000", q:"¿A partir de qué monto de trabajo un contratista en Utah necesita legalmente una licencia DOPL?", a:"<strong>$3,000 o más</strong> en mano de obra y materiales combinados en un mismo proyecto. Por debajo de ese umbral, ciertos trabajos limitados pueden realizarse bajo la exención de mantenimiento general. A partir de $3,000 se activa el requisito para la mayoría del trabajo de contratación.", cites:["Código de Utah § 58-55-302(3)"] },
+  { id:2, category:"LICENCIAS", title:"Contratación Sin Licencia", q:"¿Qué ocurre si un contratista realiza trabajo sin una licencia DOPL válida en Utah?", a:"Es un <strong>Delito Menor Clase B</strong> en la primera infracción, que puede escalar a <strong>Clase A</strong> en reincidencias. DOPL también puede imponer multas civiles de hasta $10,000 por infracción. La persecución penal la lleva a cabo el Fiscal General de Utah o el Fiscal del Condado.", cites:["Código de Utah § 58-55-302","Código de Utah § 58-1-501"] },
+  { id:3, category:"LICENCIAS", title:"Requisito de Licencia para Subcontratistas", q:"¿Necesita un subcontratista en Utah su propia licencia DOPL, o lo cubre la licencia del contratista general?", a:"Cada subcontratista debe tener su <strong>propia licencia DOPL activa</strong> para el oficio específico que realiza. La licencia del CG no cubre el trabajo del subcontratista. Un CG que contrata a sabiendas a un sub sin licencia puede enfrentar acciones disciplinarias, multas y suspensión de licencia.", cites:["Código de Utah § 58-55-302","Código de Utah § 58-55-302(2)"] },
+  { id:4, category:"LICENCIAS", title:"Responsabilidad Legal del CG", q:"Un CG contrata a un subcontratista que resulta no tener licencia. ¿Es responsable el CG?", a:"<strong>Sí.</strong> Según § 58-55-302(2), el CG es legalmente responsable de verificar que cada subcontratista tenga una licencia DOPL vigente y apropiada antes de comenzar el trabajo. 'No lo sabía' no es una defensa. Los registros de verificación deben conservarse mínimo 5 años.", cites:["Código de Utah § 58-55-302(2)","Código de Utah § 58-55-501(2)"] },
+  { id:5, category:"LICENCIAS", title:"Alcance de la Clasificación de Licencia", q:"¿Puede un contratista con licencia S370 (Techado) realizar trabajo de encuadre en el mismo proyecto?", a:"<strong>No.</strong> Una clasificación de licencia define el alcance legal del trabajo. S370 cubre solo techado. Realizar encuadre (S100) bajo una licencia de techado viola § 58-55-302. Cada clasificación requiere su propia licencia. Los CG deben verificar que la clasificación del sub coincida con el trabajo asignado.", cites:["Código de Utah § 58-55-302"] },
+  { id:6, category:"LICENCIAS", title:"Calificador de Registro", q:"¿Qué es el Calificador de Registro y por qué es importante para las entidades contratistas?", a:"El <strong>Calificador de Registro</strong> es la persona con licencia personal que asume responsabilidad legal por todas las actividades de construcción bajo la licencia de una entidad. Toda LLC, corporación o sociedad debe tener uno. Si el calificador se va, la empresa debe notificar a DOPL en <strong>30 días</strong> y designar un reemplazo o cesar operaciones.", cites:["Código de Utah § 58-55-304","Código Admin. R156-55a-302"] },
+  { id:7, category:"LICENCIAS", title:"Renovación de Licencia", q:"¿Con qué frecuencia deben renovarse las licencias de contratistas de Utah y qué ocurre si se vence el plazo?", a:"Las licencias se renuevan cada <strong>dos años</strong>. Hay un período de gracia de hasta <strong>30 días</strong> después del vencimiento con cargo adicional — pero durante ese período no puede trabajar legalmente. Si la licencia ha vencido más de 2 años puede requerir volver a solicitar. Trabajar con licencia vencida es igual que trabajar sin licencia.", cites:["Código de Utah § 58-55-302","Código Admin. R156-55a-304"] },
+  { id:8, category:"LICENCIAS", title:"Verificar la Licencia de un Sub", q:"¿Qué sitio web usa para verificar la licencia de un contratista en Utah y qué debe revisar?", a:"Use <strong>secure.utah.gov/llv/search</strong>. Verifique: (1) El estado es <span class='highlight'>ACTIVO</span>, (2) La clasificación coincide con el alcance del trabajo asignado, (3) La licencia está a nombre de la entidad o persona con la que está contratando. Tome una captura de pantalla y guárdela en el archivo del proyecto.", cites:["Código de Utah § 58-55-302(2)"] },
+  { id:9, category:"LICENCIAS", title:"Licencia en Tarjetas y Publicidad", q:"¿Está obligado un contratista de Utah a mostrar su número de licencia DOPL en su publicidad?", a:"<strong>Sí.</strong> Las reglas de DOPL exigen el número de licencia en toda publicidad del contratista — tarjetas de presentación, envoltura del vehículo, sitios web, redes sociales, anuncios de Google, señales de obra y todos los contratos, propuestas y facturas. Publicitar sin número de licencia es una infracción de DOPL y puede constituir fraude al consumidor.", cites:["Código de Utah § 58-55-501(2)(j)","Código Admin. R156-55a-502"] },
+  { id:10, category:"LICENCIAS", title:"Exención del Propietario", q:"¿Puede un propietario en Utah realizar trabajo de contratista en su propia casa sin licencia?", a:"<strong>Sí</strong> — la exención del propietario permite realizar trabajo en su propia <span class='highlight'>residencia principal</span> sin licencia. Sin embargo, cualquier contratista que contraten debe tener licencia. La exención no se extiende a propiedades de renta, casas especulativas ni casas construidas para la venta.", cites:["Código de Utah § 58-55-302"] },
+
+  // ── SEGURO / COI ──
+  { id:11, category:"SEGURO/COI", title:"Requisito de Seguro GL", q:"¿Se requiere seguro de responsabilidad general para tener una licencia de contratista en Utah?", a:"<strong>Sí.</strong> Bajo § 58-55-306, mantener seguro GL es condición de la licencia. Cobertura mínima para CG B100/E100: $300,000 por ocurrencia / $600,000 agregado. Subcontratistas serie S: $100,000–$300,000 por ocurrencia. La cancelación de la cobertura activa automáticamente la suspensión de la licencia.", cites:["Código de Utah § 58-55-306","Código Admin. R156-55a-503"] },
+  { id:12, category:"SEGURO/COI", title:"Requisito Legal del COI", q:"¿Exige la ley de Utah que un contratista entregue un Certificado de Seguro al propietario en cada trabajo?", a:"No existe un estatuto explícito en Utah que exija entrega de COI en cada trabajo residencial. Sin embargo, es requerido por contrato en proyectos con CG, proyectos comerciales y proyectos con prestamistas. Negarse a proporcionar uno cuando se solicita puede constituir tergiversación bajo § 58-55-501(2).", cites:["Código de Utah § 58-55-306","Código de Utah § 58-55-501(2)"] },
+  { id:13, category:"SEGURO/COI", title:"Formulario del COI", q:"¿Qué formulario se usa típicamente para el Certificado de Seguro y qué debe mostrar?", a:"El estándar de la industria es el formulario <strong>ACORD 25</strong>. Debe mostrar: número de póliza y nombre del asegurador, fechas de vigencia, tipos de cobertura (Responsabilidad General Comercial + Operaciones Completadas), límites que cumplan los mínimos de DOPL, Nombre del Asegurado que coincida con la entidad con licencia, y aviso de cancelación de 30 días.", cites:["Código de Utah § 58-55-306"] },
+  { id:14, category:"SEGURO/COI", title:"Asegurado Adicional", q:"¿Qué significa ser nombrado 'Asegurado Adicional' en la póliza de un subcontratista?", a:"Cuando un CG es nombrado <strong>Asegurado Adicional</strong> en la póliza GL de un sub, la protección del CG bajo esa póliza se extiende a reclamaciones derivadas del trabajo del sub en ese proyecto. Sin ello, el CG debe depender únicamente de su propia póliza si el sub causa daño. Los proyectos comerciales universalmente lo requieren.", cites:["Código de Utah § 58-55-306"] },
+  { id:15, category:"SEGURO/COI", title:"Cobertura de Operaciones Completadas", q:"¿Qué es la cobertura de 'Operaciones Completadas' y por qué importa a los contratistas?", a:"<strong>Operaciones Completadas</strong> es una extensión de la cobertura GL que protege contra reclamaciones derivadas del trabajo <em>después</em> de que el proyecto ha terminado. Los defectos, fallas y lesiones no siempre se descubren durante la construcción. Muchos contratos comerciales requieren que los subcontratistas mantengan esta cobertura por <span class='highlight'>2+ años</span> post-proyecto.", cites:["Código de Utah § 58-55-306"] },
+
+  // ── COMP. AL TRABAJADOR ──
+  { id:16, category:"COMP. TRABAJADOR", title:"Umbral de Requisito de Comp.", q:"¿Cuántos empleados debe tener un contratista de Utah antes de que la compensación al trabajador sea legalmente obligatoria?", a:"<strong>Uno o más empleados.</strong> Bajo § 34A-2-201, cualquier empleador con al menos un empleado — tiempo parcial, completo, temporal o jornalero — debe tener seguro de compensación al trabajador. La construcción es una de las industrias más fiscalizadas en Utah.", cites:["Código de Utah § 34A-2-201"] },
+  { id:17, category:"COMP. TRABAJADOR", title:"Multa Diaria por Incumplimiento", q:"¿Cuál es la multa diaria por no tener compensación al trabajador en Utah?", a:"Las multas comienzan en <strong>$1,000 por día</strong> de incumplimiento bajo § 34A-2-209. Esto es además de la responsabilidad personal total por facturas médicas, salarios perdidos y reclamaciones de discapacidad de cualquier trabajador lesionado. No hay límite en la responsabilidad por reclamaciones de lesiones.", cites:["Código de Utah § 34A-2-209"] },
+  { id:18, category:"COMP. TRABAJADOR", title:"Exención de Propietario Único", q:"¿Puede un contratista propietario único en Utah evitar los requisitos de compensación al trabajador?", a:"<strong>Sí</strong> — un propietario único con <strong>cero empleados</strong> puede presentar una Exención de Propietario Único ante la Comisión Laboral de Utah. Sin embargo, la exención NO cubre al propietario si se lesiona personalmente. Si contrata cualquier trabajador, debe obtener compensación al trabajador inmediatamente. Los CG deben recopilar el certificado de exención de cada sub propietario único.", cites:["Código de Utah § 34A-2-104"] },
+  { id:19, category:"COMP. TRABAJADOR", title:"Responsabilidad 'Escalera Arriba' del CG", q:"Un subcontratista no tiene comp. al trabajador y uno de sus trabajadores resulta lesionado. ¿Quién es responsable?", a:"Bajo la doctrina del empleador estatutario de Utah, el <strong>Contratista General puede convertirse en el empleador estatutario</strong> y ser responsable de la reclamación completa de comp. al trabajador. Esto se llama responsabilidad 'escalera arriba' bajo § 34A-2-103. Por eso los CG deben exigir certificados de WC de cada sub antes de la movilización.", cites:["Código de Utah § 34A-2-103","Código de Utah § 34A-2-201"] },
+  { id:20, category:"COMP. TRABAJADOR", title:"Clasificación de Contratista Independiente", q:"¿Puede un CG clasificar trabajadores como contratistas independientes para evitar las obligaciones de comp. al trabajador?", a:"<strong>Riesgo: Sí, pero</strong> — la clasificación errónea es agresivamente fiscalizada. Si la Comisión Laboral de Utah determina que un trabajador clasificado como contratista independiente es en realidad un empleado, las penalidades de comp. al trabajador aplican <span class='highlight'>retroactivamente</span>. La Comisión usa pruebas de realidad económica y control conductual para determinar el estado de empleado.", cites:["Código de Utah § 34A-2-201","Código de Utah § 34A-2-103"] },
+
+  // ── LEY DE GRAVAMEN ──
+  { id:21, category:"LEY DE GRAVAMEN", title:"Plazo del Aviso Preliminar", q:"¿Cuántos días tiene un subcontratista de Utah para presentar un Aviso Preliminar después de suministrar mano de obra o materiales por primera vez?", a:"<strong>20 días</strong> desde el primer suministro de mano de obra o materiales. Perder este plazo anula todos los derechos de gravamen por trabajo realizado antes del aviso tardío. El aviso debe enviarse al propietario, CG y prestamista de construcción (si aplica). Los CG que contratan directamente con el propietario están exentos.", cites:["Código de Utah § 38-1a-501"] },
+  { id:22, category:"LEY DE GRAVAMEN", title:"Plazo de Presentación de Gravamen — Residencial", q:"¿Cuál es el plazo para presentar un gravamen de mecánico en un proyecto residencial en Utah?", a:"<strong>90 días</strong> desde la última fecha en que se suministró mano de obra o materiales. Este es un plazo fijo — los tribunales no lo extienden por errores honestos. Después de presentar, una acción de ejecución del gravamen debe presentarse dentro de <strong>180 días</strong> desde la fecha de registro del gravamen, o caduca.", cites:["Código de Utah § 38-1a-501","Código de Utah § 38-1a-502"] },
+  { id:23, category:"LEY DE GRAVAMEN", title:"Plazo de Presentación de Gravamen — Comercial", q:"¿Cuál es el plazo de presentación de gravamen para un proyecto comercial en Utah?", a:"<strong>180 días</strong> desde la última fecha de suministro de mano de obra o materiales — el doble que para proyectos residenciales. La acción de ejecución aún debe presentarse dentro de <strong>180 días</strong> desde la fecha de registro del gravamen. El Aviso Preliminar aún debe enviarse dentro de 20 días del primer suministro.", cites:["Código de Utah § 38-1a-501","Código de Utah § 38-1a-502"] },
+  { id:24, category:"LEY DE GRAVAMEN", title:"Aviso de Inicio", q:"¿Qué es el Aviso de Inicio y quién puede presentarlo?", a:"El <strong>Aviso de Inicio (AI)</strong> es un documento presentado por un propietario o CG ante el registrador del condado que pone oficialmente en aviso a todos los subcontratistas y proveedores de que un proyecto ha comenzado. Activa el reloj del Aviso Preliminar de 20 días para cada sub desde su fecha individual de primer suministro. Debe incluir descripción de la propiedad, info del propietario, CG y prestamista.", cites:["Código de Utah § 38-1a-301"] },
+  { id:25, category:"LEY DE GRAVAMEN", title:"Tipos de Exenciones de Gravamen", q:"¿Cuántos tipos de exenciones de gravamen reconoce la ley de Utah y cuáles son?", a:"<strong>Cuatro tipos</strong> bajo § 38-1a-802: (1) Exención Condicional por Pago Parcial, (2) Exención Incondicional por Pago Parcial, (3) Exención Condicional por Pago Final, (4) Exención Incondicional por Pago Final. Use siempre el <span class='highlight'>formulario estatutario del § 38-1a-802</span> — desviarse puede hacer que la exención sea legalmente ineficaz.", cites:["Código de Utah § 38-1a-802"] },
+  { id:26, category:"LEY DE GRAVAMEN", title:"Exención Condicional vs. Incondicional", q:"¿Cuál es la diferencia entre una exención de gravamen condicional e incondicional?", a:"Una <strong>exención condicional</strong> libera los derechos de gravamen solo después de que el pago especificado efectivamente se acredite — si el cheque rebota, sus derechos de gravamen quedan preservados. Una <strong>exención incondicional</strong> libera los derechos independientemente de si el pago se acredita. <span class='highlight'>Nunca firme una exención incondicional hasta que los fondos sean confirmados en su cuenta.</span>", cites:["Código de Utah § 38-1a-802"] },
+  { id:27, category:"LEY DE GRAVAMEN", title:"¿Quién Debe Presentar el Aviso Preliminar?", q:"¿Un contratista general que contrata directamente con el propietario necesita presentar un Aviso Preliminar?", a:"<strong>No.</strong> Los CG que contratan directamente con el propietario están exentos del requisito de Aviso Preliminar. Los subcontratistas y proveedores que NO contrataron directamente con el propietario deben presentarlo dentro de 20 días del primer suministro o pierden los derechos de gravamen por trabajo anterior.", cites:["Código de Utah § 38-1a-501"] },
+  { id:28, category:"LEY DE GRAVAMEN", title:"Nombre de la Ley de Gravamen", q:"¿Cuál es el nombre del estatuto de Utah que rige los gravámenes de mecánicos en construcción?", a:"La <strong>Ley de Gravamen de Servicios de Construcción de Utah</strong>, codificada en el Código de Utah Título 38, Capítulo 1a. Cubre los derechos de gravamen para contratistas, subcontratistas, proveedores de materiales y arrendadores de equipo que suministran mano de obra o materiales a un proyecto de construcción en Utah.", cites:["Código de Utah § 38-1a"] },
+
+  // ── CONTRATOS ──
+  { id:29, category:"CONTRATOS", title:"Umbral del Contrato Escrito", q:"¿A partir de qué monto exige la ley de Utah que los contratistas proporcionen un contrato escrito para trabajo residencial?", a:"Se requiere un contrato escrito cuando el valor del proyecto supera <strong>$1,000</strong>. El contrato debe incluir el número de licencia DOPL del contratista, descripción del trabajo, precio total, cronograma de pagos, fechas de inicio y finalización, proceso de órdenes de cambio y responsabilidad del permiso.", cites:["Código de Utah § 58-55-501(6)","Código Admin. R156-55a-501"] },
+  { id:30, category:"CONTRATOS", title:"Regla del Depósito Máximo", q:"¿Cuál es el depósito máximo que un contratista de Utah puede exigir legalmente en un proyecto residencial antes de comenzar el trabajo?", a:"No más del <strong>50% del precio total del contrato</strong>. Exigir más del 50% como depósito en un proyecto residencial es una infracción de conducta de DOPL bajo § 58-55-501. Del mismo modo, exigir pago final antes de la finalización sustancial también está prohibido.", cites:["Código de Utah § 58-55-501"] },
+  { id:31, category:"CONTRATOS", title:"Requisitos de Órdenes de Cambio", q:"¿Son legalmente válidas las órdenes de cambio verbales en Utah? ¿Cuál es la mejor práctica?", a:"Las órdenes de cambio verbales son <strong>técnicamente aplicables</strong> en Utah, pero extremadamente difíciles de probar en una disputa. La mejor práctica es siempre una orden de cambio escrita firmada por ambas partes <span class='highlight'>antes de que comience el trabajo adicional</span>. Incluso las aprobaciones por texto o correo electrónico deben guardarse como documentación. Los disputas verbales son la fuente más común de quejas ante DOPL.", cites:["Código de Utah § 58-55-501(6)(g)"] },
+  { id:32, category:"CONTRATOS", title:"Contrato Anulable", q:"¿Qué hace que un contrato de construcción en Utah sea anulable por el propietario?", a:"Un contrato puede ser anulable si: (1) falta el número de licencia DOPL del contratista, (2) el contratista no tenía licencia al momento de firmar, (3) el contrato contiene disposiciones ilegales (ej. >50% de depósito), o (4) el lenguaje de exención de gravamen contradice la Ley de Gravamen de Servicios de Construcción. Un contratista sin licencia generalmente <span class='highlight'>no puede hacer valer un contrato de construcción</span> en Utah.", cites:["Código de Utah § 58-55-501"] },
+  { id:33, category:"CONTRATOS", title:"Número de Licencia en los Contratos", q:"Un contratista firma un contrato residencial sin incluir su número de licencia DOPL. ¿Cuál es el riesgo?", a:"El contrato puede ser declarado <strong>anulable</strong> por el propietario. Además, no incluir un número de licencia en los contratos es una infracción de conducta de DOPL bajo § 58-55-501(2)(j). El número de licencia debe aparecer en todos los contratos, propuestas, facturas y publicidad.", cites:["Código de Utah § 58-55-501","Código de Utah § 58-55-501(2)(j)"] },
+
+  // ── PERMISOS ──
+  { id:34, category:"PERMISOS", title:"Adopción del Código de Construcción", q:"¿Qué códigos de construcción ha adoptado Utah a nivel estatal?", a:"Utah ha adoptado el <strong>Código Internacional de Construcción (IBC), el Código Internacional Residencial (IRC) y el Código Internacional Mecánico (CIM)</strong> con enmiendas estatales. Son aplicados por las jurisdicciones locales (departamentos de construcción de ciudad/condado). Las ediciones 2021 son la adopción actual.", cites:["Código de Utah § 15A-1-204","IBC 2021 (Adopción de Utah)"] },
+  { id:35, category:"PERMISOS", title:"¿Quién Puede Tramitar un Permiso?", q:"¿Quién está legalmente autorizado para tramitar un permiso de construcción en Utah?", a:"(1) Un <strong>CG con licencia</strong> (dentro de su clasificación), (2) un <strong>sub especializado con licencia</strong> (para su oficio específico), y (3) un <strong>propietario</strong> para su propia residencia principal (exención de constructor-propietario). Una persona sin licencia que tramita un permiso en nombre de otra parte está cometiendo tergiversación fraudulenta — un delito penal.", cites:["Código de Utah § 15A-1-204"] },
+  { id:36, category:"PERMISOS", title:"Motivos de Orden de Paro de Obra", q:"¿Qué acciones pueden resultar en la emisión de una Orden de Paro de Obra en un proyecto de construcción de Utah?", a:"Un funcionario de construcción puede emitir una Orden de Paro de Obra por: (1) trabajo iniciado sin permiso válido, (2) trabajo que se desvía de los planos aprobados, (3) no programar inspecciones requeridas, (4) violaciones de seguridad, y (5) contratista sin licencia realizando el trabajo. Continuar el trabajo después de una Orden de Paro es un <span class='highlight'>Delito Menor Clase B</span>.", cites:["Código de Utah § 15A-1-208"] },
+  { id:37, category:"PERMISOS", title:"Permiso Antes del Trabajo", q:"¿Cuándo debe obtenerse un permiso de construcción en relación con cuándo comienza el trabajo?", a:"<strong>Antes de que comience el trabajo</strong> — no después. Los permisos deben tramitarse, aprobarse y publicarse antes de iniciar la construcción. Los permisos retroactivos en algunas jurisdicciones conllevan tarifas adicionales, inspecciones retroactivas y posibles requisitos de abrir paredes. El trabajo sin permiso puede requerir demolición.", cites:["Código de Utah § 15A-1-204"] },
+
+  // ── NORMAS DOPL ──
+  { id:38, category:"NORMAS DOPL", title:"Información de Contacto de DOPL", q:"¿Qué es DOPL, qué hace y cómo puede verificar una licencia o presentar una queja?", a:"<strong>DOPL</strong> es la División de Licencias Ocupacionales y Profesionales — la agencia que emite, regula y disciplina las licencias de contratistas bajo el Departamento de Comercio de Utah. Verificación de licencia: <strong>secure.utah.gov/llv/search</strong>. Quejas: <strong>dopl.utah.gov/complaint</strong>. Teléfono: <strong>(801) 530-6628</strong>.", cites:["Código de Utah § 58-55-302","Código Admin. R156-55a"] },
+  { id:39, category:"NORMAS DOPL", title:"Conducta No Profesional", q:"Nombre cuatro acciones que constituyen 'conducta no profesional' según las reglas de DOPL de Utah.", a:"(1) <strong>Abandono</strong> de un proyecto después de recibir pago. (2) <strong>Incumplimiento intencional</strong> de los códigos de construcción aplicables. (3) <strong>Tergiversación o fraude</strong> al obtener un contrato o licencia. (4) <strong>Ayudar u apoyar</strong> a una persona sin licencia a realizar trabajo de contratista. También incluye: no divulgar hechos materiales, patrón de violaciones de códigos.", cites:["Código de Utah § 58-55-501"] },
+  { id:40, category:"NORMAS DOPL", title:"Conservación de Registros", q:"¿Por cuánto tiempo deben conservar los contratistas de Utah los registros del proyecto, los contratos y los documentos de cumplimiento de subcontratistas?", a:"Contratos, órdenes de cambio y correspondencia: <strong>5 años</strong>. Registros financieros: <strong>5–7 años</strong>. Exenciones de gravamen: <strong>duración del proyecto + 3 años</strong>. Registros de licencia y seguro de subcontratistas: <strong>5 años</strong>. Registros de permisos e inspecciones finales: <strong>permanentemente</strong>. Los registros son su defensa en cualquier queja de DOPL o demanda civil.", cites:["Código de Utah § 58-55-501","Código de Utah § 38-1a"] },
+  { id:41, category:"NORMAS DOPL", title:"Proceso de Queja ante DOPL", q:"¿Qué sucede después de que se presenta una queja contra un contratista de Utah ante DOPL?", a:"DOPL envía aviso formal al titular de la licencia con oportunidad de responder. El personal de aplicación investiga — puede incluir visitas al sitio y solicitudes de documentos. DOPL puede ofrecer un acuerdo/estipulación o programar una audiencia administrativa formal. Las acciones disciplinarias pueden incluir citación, probatoria, suspensión o revocación más multas civiles de hasta $10,000. Las apelaciones van al Tribunal de Distrito de Utah.", cites:["Código de Utah § 58-1-401","Código de Utah § 63G-4-401"] },
+
+  // ── SANCIONES ──
+  { id:42, category:"SANCIONES", title:"Multa Civil Máxima de DOPL", q:"¿Cuál es la multa civil máxima que DOPL puede imponer a un contratista con licencia por infracción?", a:"DOPL puede imponer multas civiles de hasta <strong>$10,000 por infracción</strong> mediante acción administrativa, separada y adicional a la suspensión de licencia, revocación o cargos penales. Cada infracción separada puede generar su propia multa.", cites:["Código de Utah § 58-1-501(2)"] },
+  { id:43, category:"SANCIONES", title:"Sanción Penal por Trabajo Sin Licencia", q:"¿Cuál es la sanción penal por realizar trabajo de contratista sin licencia en Utah?", a:"Un <strong>Delito Menor Clase B</strong> en la primera infracción, escalando a <strong>Delito Menor Clase A</strong> en reincidencias. La persecución penal es llevada a cabo por el Fiscal General de Utah o el Fiscal del Condado. Los Delitos Menores Clase A pueden resultar en hasta 364 días de cárcel y una multa de $2,500.", cites:["Código de Utah § 58-55-302","Código de Utah § 58-1-501"] },
+  { id:44, category:"SANCIONES", title:"Requisito de Blue Stakes 811", q:"¿Cuál es la ley de Utah que exige notificar a las compañías de servicios públicos antes de excavar y cuál es el plazo?", a:"Código de Utah § 54-8a — la Ley de Prevención de Daños a Instalaciones Subterráneas — requiere contactar a Blue Stakes (llamar al <strong>811</strong>) con al menos <strong>2 días hábiles de anticipación</strong> antes de cualquier excavación. El incumplimiento es una infracción estatutaria. Si golpea una línea de servicio sin haber llamado, es personalmente responsable de todos los costos de reparación y lesiones resultantes.", cites:["Código de Utah § 54-8a"] },
+  { id:45, category:"SANCIONES", title:"El Panorama Completo de Cumplimiento", q:"Nombre los cinco elementos de cumplimiento más críticos que un contratista de Utah debe mantener para operar plenamente dentro de la ley.", a:"(1) <strong>Licencia DOPL activa</strong> en la clasificación correcta. (2) <strong>Seguro de responsabilidad general</strong> que cumpla los mínimos de DOPL. (3) <strong>Compensación al trabajador</strong> (o exención válida de propietario único). (4) <strong>Contratos escritos</strong> con número de licencia incluido. (5) <strong>Subcontratistas con licencia verificada</strong> en cada proyecto. Fallar en cualquiera de estos puede resultar en multas, responsabilidad o acciones sobre la licencia.", cites:["Código de Utah § 58-55-302","Código de Utah § 58-55-306","Código de Utah § 34A-2-201"] },
+];
+
+const CATEGORIES = {
+  all: ALL_CARDS,
+  licencias:   ALL_CARDS.filter(c => c.category === "LICENCIAS"),
+  seguro:      ALL_CARDS.filter(c => c.category === "SEGURO/COI"),
+  comp:        ALL_CARDS.filter(c => c.category === "COMP. TRABAJADOR"),
+  gravamen:    ALL_CARDS.filter(c => c.category === "LEY DE GRAVAMEN"),
+  contratos:   ALL_CARDS.filter(c => c.category === "CONTRATOS"),
+  permisos:    ALL_CARDS.filter(c => c.category === "PERMISOS"),
+  dopl:        ALL_CARDS.filter(c => c.category === "NORMAS DOPL"),
+  sanciones:   ALL_CARDS.filter(c => c.category === "SANCIONES"),
+};
+
+let deck = [...ALL_CARDS];
+let idx = 0, isFlipped = false, results = {};
+
+function setFilter(key, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  deck = [...CATEGORIES[key]];
+  idx = 0; isFlipped = false; results = {};
+  document.getElementById('scene').classList.remove('flipped');
+  document.getElementById('completePage').classList.remove('show');
+  document.getElementById('cardInner').style.display = '';
+  document.getElementById('answerBtns').style.display = 'none';
+  renderCard(); updateProgress();
+}
+
+function renderCard() {
+  if (idx >= deck.length) { showComplete(); return; }
+  const c = deck[idx];
+  document.getElementById('cardNum').textContent = `TARJETA ${String(c.id).padStart(2,'0')}`;
+  document.getElementById('cardCategory').textContent = c.category;
+  document.getElementById('cardTitle').textContent = c.title;
+  document.getElementById('cardQuestion').textContent = c.q;
+  document.getElementById('backQuestion').textContent = c.q;
+  document.getElementById('cardAnswer').innerHTML = c.a;
+  const cr = document.getElementById('cardCites');
+  cr.innerHTML = c.cites.map(ct => `<span class="cite-tag">${ct}</span>`).join('');
+  document.getElementById('cardCounter').textContent = `Tarjeta ${idx+1} de ${deck.length}`;
+  document.getElementById('prevBtn').disabled = idx === 0;
+  document.getElementById('nextBtn').disabled = idx >= deck.length - 1;
+}
+
+function flipCard() {
+  if (idx >= deck.length) return;
+  isFlipped = !isFlipped;
+  document.getElementById('scene').classList.toggle('flipped', isFlipped);
+  document.getElementById('answerBtns').style.display = isFlipped ? 'flex' : 'none';
+}
+
+function markCard(mark) {
+  results[deck[idx].id] = mark;
+  nextCard();
+}
+
+function nextCard() {
+  if (idx < deck.length - 1) {
+    idx++; isFlipped = false;
+    document.getElementById('scene').classList.remove('flipped');
+    document.getElementById('answerBtns').style.display = 'none';
+    renderCard(); updateProgress();
+  } else { showComplete(); }
+}
+
+function prevCard() {
+  if (idx > 0) {
+    idx--; isFlipped = false;
+    document.getElementById('scene').classList.remove('flipped');
+    document.getElementById('answerBtns').style.display = 'none';
+    renderCard(); updateProgress();
+  }
+}
+
+function updateProgress() {
+  const done = Object.keys(results).length;
+  const know = Object.values(results).filter(r => r === 'know').length;
+  const review = Object.values(results).filter(r => r === 'review').length;
+  document.getElementById('progressFill').style.width = (done/deck.length*100)+'%';
+  document.getElementById('progressText').textContent = `${done} / ${deck.length}`;
+  document.getElementById('scoreKnow').textContent = `✓ Lo Sé: ${know}`;
+  document.getElementById('scoreReview').textContent = `↺ Repasar: ${review}`;
+}
+
+function showComplete() {
+  document.getElementById('cardInner').style.display = 'none';
+  document.getElementById('answerBtns').style.display = 'none';
+  const know = Object.values(results).filter(r=>r==='know').length;
+  const total = deck.length;
+  const pct = total > 0 ? Math.round(know/total*100) : 0;
+  document.getElementById('finalScore').textContent = `${pct}% — ${know}/${total} dominadas`;
+  const msg = pct===100 ? '¡Puntaje perfecto! Las domina completamente.' :
+              pct>=80  ? 'Excelente desempeño — repase las tarjetas marcadas.' :
+              pct>=60  ? 'Buen comienzo — enfóquese en las tarjetas a repasar.' :
+                         'Siga estudiando — ¡llegará ahí!';
+  document.getElementById('finalMsg').textContent = msg;
+  document.getElementById('completePage').classList.add('show');
+}
+
+function shuffleDeck() {
+  for (let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}
+  idx=0; isFlipped=false; results={};
+  document.getElementById('scene').classList.remove('flipped');
+  document.getElementById('cardInner').style.display='';
+  document.getElementById('completePage').classList.remove('show');
+  document.getElementById('answerBtns').style.display='none';
+  renderCard(); updateProgress();
+}
+
+function restartDeck() {
+  idx=0; isFlipped=false; results={};
+  document.getElementById('scene').classList.remove('flipped');
+  document.getElementById('cardInner').style.display='';
+  document.getElementById('completePage').classList.remove('show');
+  document.getElementById('answerBtns').style.display='none';
+  renderCard(); updateProgress();
+}
+
+function reviewOnly() {
+  const ids = Object.keys(results).filter(id=>results[id]==='review').map(Number);
+  if(!ids.length){alert('¡No hay tarjetas marcadas para repasar!');return;}
+  deck = ALL_CARDS.filter(c=>ids.includes(c.id));
+  idx=0; isFlipped=false; results={};
+  document.getElementById('scene').classList.remove('flipped');
+  document.getElementById('cardInner').style.display='';
+  document.getElementById('completePage').classList.remove('show');
+  document.getElementById('answerBtns').style.display='none';
+  renderCard(); updateProgress();
+}
+
+renderCard();
+updateProgress();
+</script>
+</body>
+</html>

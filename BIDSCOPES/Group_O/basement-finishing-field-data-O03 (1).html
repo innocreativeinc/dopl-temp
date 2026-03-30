@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Utah Bid Scopes &mdash; Basement Finishing (O-03) Field Data Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--copper:#3b82b6;--copper-light:#5a9fd4;--copper-glow:rgba(59,130,182,0.08);--charcoal:#4d5d6b;--cream:#f5f7f9;--warm-white:#ffffff;--sand:#e8ecf0;--sand-light:#f0f3f6;--stone:#b8c4ce;--text-primary:#2c3338;--text-secondary:#5f6b73;--text-helper:#8b959e;--field-bg:#ffffff;--field-border:#d1d7dd;--section-divider:#e8ecf0;--alert-bg:#f0f6fc;--alert-border:#3b82b6;}
+@media print{.no-print{display:none!important;}.helper-text{display:block!important;font-size:8pt;color:#666;}.document-header,.field-group-header,.ai-note,.photo-item,.document-footer{-webkit-print-color-adjust:exact;print-color-adjust:exact;}.add-item-btn,.remove-row-btn,.remove-item-btn{display:none!important;}.toast,.export-overlay{display:none!important;}input::placeholder,textarea::placeholder{color:transparent!important;}}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'IBM Plex Sans',sans-serif;font-weight:400;font-size:14px;line-height:1.55;color:var(--text-primary);background:var(--sand-light);}
+.document-container{max-width:900px;margin:0 auto;background:var(--warm-white);box-shadow:0 2px 40px rgba(0,0,0,0.08);}
+.document-header{background:var(--warm-white);padding:40px 48px 36px;position:relative;overflow:hidden;border-bottom:3px solid var(--copper);}
+.document-header::before{content:'';position:absolute;top:0;right:0;width:260px;height:100%;background:linear-gradient(135deg,transparent 40%,rgba(59,130,182,0.04));pointer-events:none;}
+.brand-line{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--copper);margin-bottom:14px;}
+.document-title{font-family:'DM Serif Display',serif;font-size:32px;font-weight:400;line-height:1.2;color:var(--copper);margin-bottom:8px;}
+.document-subtitle{font-size:14px;font-weight:300;color:var(--text-secondary);max-width:520px;}
+.doc-id-strip{display:flex;gap:24px;margin-top:20px;padding-top:16px;border-top:1px solid var(--section-divider);flex-wrap:wrap;}
+.doc-id-item{font-family:'IBM Plex Mono',monospace;font-size:11px;flex-shrink:0;}.doc-id-item:last-child{flex:1;}
+.doc-id-item label{color:var(--text-secondary);display:block;margin-bottom:2px;}
+.doc-id-item input{color:var(--text-primary);background:transparent;border:none;border-bottom:1px solid var(--field-border);font-family:inherit;font-size:inherit;padding:2px 0;width:140px;outline:none;}
+.doc-id-item:last-child input{width:100%;}.doc-id-item input::placeholder{color:var(--text-helper);}.doc-id-item input:focus{border-bottom-color:var(--copper);}
+.toolbar{position:sticky;top:0;z-index:100;background:var(--warm-white);border-bottom:1px solid var(--section-divider);padding:8px 24px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.tb{font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;padding:6px 14px;border:1px solid var(--field-border);border-radius:4px;background:var(--warm-white);color:var(--text-secondary);cursor:pointer;transition:all 0.15s;white-space:nowrap;}
+.tb:hover{border-color:var(--copper);color:var(--copper);}.tb.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.tb-save{background:var(--copper);color:#fff;border-color:var(--copper);}.tb-save:hover{background:#2d6da0;}
+.progress-bar{display:flex;gap:3px;align-items:center;margin-left:auto;}
+.progress-pip{width:8px;height:8px;border-radius:50%;background:var(--sand);transition:background 0.3s;}.progress-pip.filled{background:var(--copper);}
+.progress-text{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--stone);margin-left:6px;}
+.section-nav{position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:4px;max-height:80vh;overflow-y:auto;}
+.section-nav a{display:block;width:28px;height:28px;border-radius:50%;background:var(--warm-white);border:1px solid var(--section-divider);color:var(--text-secondary);font-size:10px;font-weight:600;text-align:center;line-height:28px;text-decoration:none;transition:all 0.15s;}
+.section-nav a:hover,.section-nav a.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.content-area{padding:0 48px 48px;}
+.section-block{padding-top:32px;}
+.section-header{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--copper);margin-bottom:20px;}
+.section-number{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--copper);background:var(--copper-glow);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.section-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--charcoal);}
+.field-group{margin-bottom:24px;border:1px solid var(--section-divider);border-radius:6px;overflow:hidden;}
+.field-group-header{background:var(--copper);color:#fff;padding:10px 16px;font-weight:600;font-size:13px;letter-spacing:0.3px;}
+.field-group-body{padding:16px;}
+.field-row{display:flex;gap:16px;margin-bottom:12px;}
+.field-unit{flex:1;min-width:140px;}
+.field-label{font-size:12px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:4px;}
+.helper-text{display:none;font-size:11px;color:var(--text-helper);margin-top:2px;font-style:italic;margin-bottom:4px;}
+.helpers-visible .helper-text{display:block;}
+input,select,textarea{width:100%;padding:8px 10px;font-family:'IBM Plex Sans',sans-serif;font-size:13px;border:1px solid var(--field-border);border-radius:4px;background:var(--field-bg);color:var(--text-primary);transition:border-color 0.15s,box-shadow 0.15s;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--copper);box-shadow:0 0 0 3px rgba(59,130,182,0.1);}
+textarea{resize:vertical;min-height:60px;overflow:auto;}
+.photo-checklist{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.photo-item{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;background:var(--cream);border-radius:5px;border:1px solid var(--section-divider);}
+.photo-item input[type=checkbox]{accent-color:var(--copper);margin-top:3px;width:auto;}
+.ai-note{background:var(--alert-bg);border-left:3px solid var(--alert-border);padding:10px 14px;margin:12px 0;border-radius:0 5px 5px 0;font-size:12px;color:var(--text-secondary);}
+.ai-note strong{color:var(--copper);font-size:11px;text-transform:uppercase;letter-spacing:0.5px;}
+.warn-box{background:#fff8e1;border-left:3px solid #f59e0b;padding:12px 16px;border-radius:0 6px 6px 0;font-size:12px;color:#78350f;margin:12px 0;}
+.warn-box strong{display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;color:#d97706;}
+.scope-table{width:100%;border-collapse:collapse;font-size:13px;}
+.scope-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.scope-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.scope-table tr:hover{background:var(--copper-glow);}
+.scope-table input[type=checkbox]{accent-color:var(--copper);width:auto;}
+.scope-table textarea{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-height:60px;resize:vertical;overflow:auto;}
+.scope-table td:first-child{min-width:34px;width:34px;}.scope-table td:nth-child(2){min-width:240px;}.scope-table td:nth-child(3){min-width:220px;}
+.resp-table{width:100%;border-collapse:collapse;font-size:13px;}
+.resp-table th{text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.resp-table th:first-child{text-align:left;}.resp-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:middle;}
+.resp-table td:not(:first-child){text-align:center;}.resp-table input[type=radio]{accent-color:var(--copper);width:auto;}
+.clarity-card{border:1px solid var(--section-divider);border-radius:6px;margin-bottom:10px;overflow:hidden;}
+.clarity-card-title{background:var(--cream);padding:9px 14px;font-size:13px;font-weight:500;color:var(--charcoal);border-bottom:1px solid var(--section-divider);}
+.clarity-row{display:flex;flex-wrap:wrap;}
+.clarity-cell{flex:1;min-width:80px;padding:10px 14px;display:flex;flex-direction:column;align-items:center;gap:5px;border-right:1px solid var(--section-divider);}
+.clarity-cell:last-child{border-right:none;}
+.clarity-cell span{font-size:10px;color:var(--text-secondary);font-weight:600;text-transform:uppercase;letter-spacing:0.4px;}
+.clarity-cell input[type=checkbox]{accent-color:var(--copper);width:18px;height:18px;}
+.room-table{width:100%;border-collapse:collapse;font-size:13px;}
+.room-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.room-table td{padding:6px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.room-table input[type=text]{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;}
+.room-table select{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;}
+.room-table textarea{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;resize:vertical;overflow:auto;}
+.seq-box{background:var(--cream);border:1px solid var(--section-divider);border-radius:6px;padding:16px;margin:12px 0;font-size:12px;}
+.seq-box strong{display:block;color:var(--copper);font-size:11px;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;}
+.seq-steps{display:flex;flex-wrap:wrap;gap:6px;}
+.seq-step{background:var(--warm-white);border:1px solid var(--section-divider);border-radius:4px;padding:4px 10px;font-size:11px;font-family:'IBM Plex Mono',monospace;color:var(--charcoal);}
+.seq-step.critical{background:#fff8e1;border-color:#f59e0b;color:#78350f;font-weight:600;}
+.add-item-btn{display:flex;align-items:center;gap:6px;margin-top:12px;padding:8px 16px;font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;color:var(--copper);background:transparent;border:1px dashed var(--copper);border-radius:5px;cursor:pointer;transition:all 0.15s;width:100%;justify-content:center;}
+.add-item-btn:hover{background:var(--copper-glow);border-style:solid;}
+.add-item-btn svg{width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2;}
+.remove-row-btn,.remove-item-btn{background:none;border:none;color:#c0392b;cursor:pointer;font-size:16px;padding:2px 6px;opacity:0.4;transition:opacity 0.15s;line-height:1;}
+.remove-row-btn:hover,.remove-item-btn:hover{opacity:1;}
+.added-item{border:1px solid var(--section-divider);border-radius:5px;padding:14px 16px;margin-top:10px;background:var(--cream);animation:slideIn 0.2s ease;}
+@keyframes slideIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+.sig-line{border-bottom:1px solid var(--charcoal);min-height:36px;margin:8px 0 4px;width:100%;}
+.sig-label{font-size:10px;color:var(--text-helper);text-transform:uppercase;letter-spacing:0.5px;}
+.export-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;justify-content:center;align-items:center;}
+.export-overlay.show{display:flex;}
+.export-panel{background:#fff;border-radius:10px;padding:32px;max-width:480px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.3);max-height:90vh;overflow-y:auto;}
+.export-title{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:8px;}
+.export-subtitle{font-size:13px;color:var(--text-secondary);margin-bottom:20px;}
+.gap-list{max-height:200px;overflow-y:auto;font-size:12px;color:#c0392b;margin:8px 0 16px;padding:8px;background:#fef6f6;border-radius:5px;line-height:1.6;}
+.export-option{display:flex;gap:14px;padding:14px;border:1px solid var(--section-divider);border-radius:8px;cursor:pointer;transition:all 0.15s;margin-bottom:10px;}
+.export-option:hover{border-color:var(--copper);background:var(--copper-glow);}
+.export-icon{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0;}
+.export-icon.json{background:#e8f5e9;color:#2e7d32;}.export-icon.pdf{background:#fce4ec;color:#c62828;}
+.export-text h3{font-size:14px;margin-bottom:2px;}.export-text p{font-size:12px;color:var(--text-secondary);}
+.export-cancel{width:100%;padding:10px;border:1px solid var(--section-divider);border-radius:6px;background:transparent;color:var(--text-secondary);cursor:pointer;font-size:13px;margin-top:6px;}
+.toast{position:fixed;bottom:24px;right:24px;padding:12px 20px;border-radius:6px;color:#fff;font-size:13px;font-weight:500;z-index:300;animation:slideIn 0.3s ease;display:none;}
+.toast.success{background:#2e7d32;display:block;}.toast.error{background:#c62828;display:block;}
+.document-footer{padding:24px 48px;background:var(--cream);color:var(--text-secondary);font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:2px solid var(--copper);}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px;}
+select{min-width:0;max-width:100%;}td select,td input,td textarea{min-width:60px;}
+@media(max-width:768px){.document-header{padding:28px 24px 24px;}.document-title{font-size:24px;}.content-area{padding:0 16px 32px;}.field-row{flex-direction:column;}.photo-checklist{grid-template-columns:1fr;}.section-nav{display:none;}.document-footer{flex-direction:column;padding:20px 24px;}.doc-id-strip{gap:16px;}.doc-id-item input{width:120px;}.clarity-row{flex-direction:column;}.clarity-cell{flex-direction:row;justify-content:space-between;border-right:none;border-bottom:1px solid var(--section-divider);}}
+</style></head>
+<body><div class="document-container" id="docContainer">
+<header class="document-header">
+  <div class="brand-line">UtahBidScopes&trade; by UtahHomeandGarden.com</div>
+  <h1 class="document-title">Basement Finishing &mdash; Field Data Collection</h1>
+  <p class="document-subtitle">Category O-03 | Utah License: R100 / B100. Basement remodels, basement apartments, egress windows, and below-grade finishing.</p>
+  <div class="doc-id-strip">
+    <div class="doc-id-item"><label>DOC ID</label><input type="text" data-field="doc_id" placeholder="UBS-O03-XXXX"></div>
+    <div class="doc-id-item"><label>DATE</label><input type="date" data-field="doc_date"></div>
+    <div class="doc-id-item"><label>COLLECTOR</label><input type="text" data-field="collector_name" placeholder="Full name"></div>
+  </div>
+</header>
+<div class="toolbar no-print">
+  <button class="tb" onclick="toggleHelpers()" id="helperBtn">Show Helpers</button>
+  <button class="tb" onclick="document.getElementById('loadInput').click()">Load File</button>
+  <input type="file" id="loadInput" accept=".ubsfield" style="display:none" onchange="loadFromFile(event)">
+  <button class="tb tb-save" onclick="openExport()">&#x1F4BE; Save &amp; Export</button>
+  <button class="tb" onclick="clearAll()">Clear All</button>
+  <div class="progress-bar" id="progressBar"></div>
+  <span class="progress-text" id="progressText">0%</span>
+</div>
+<nav class="section-nav no-print">
+  <a href="#s01" title="1: Property">1</a>
+  <a href="#s02" title="2: Contact">2</a>
+  <a href="#s03" title="3: Utah Conditions">3</a>
+  <a href="#sA" title="A: Assessment">A</a>
+  <a href="#sB" title="B: Moisture">B</a>
+  <a href="#sC" title="C: Egress">C</a>
+  <a href="#sD" title="D: Framing">D</a>
+  <a href="#sE" title="E: Rough-In">E</a>
+  <a href="#sF" title="F: Finish">F</a>
+  <a href="#sG" title="G: Completion">G</a>
+  <a href="#s04" title="4: Responsibility">4</a>
+  <a href="#s05" title="5: Scope Clarity">5</a>
+  <a href="#s06" title="6: Room Log">6</a>
+  <a href="#s07" title="7: Photos">7</a>
+  <a href="#s08" title="8: Signatures">8</a>
+</nav>
+<div class="content-area">
+
+<!-- SECTION 1 -->
+<div class="section-block" id="s01" data-section="s01">
+<div class="section-header"><div class="section-number">1</div><h2 class="section-title">Property &amp; Project Overview</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Project type (personal living space vs. ADU/apartment), bedroom count (egress triggers), basement sq ft, ceiling height, and moisture history are the five primary routing fields. ADU designation changes the entire permit scope (fire separation, separate entrance, address, parking). Each bedroom triggers a mandatory egress window. Moisture history determines whether Section B moisture mitigation is a suggestion or a requirement.</div>
+
+<div class="field-group"><div class="field-group-header">Property Information</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Property Address</div><div class="helper-text">Full street address. Foundation type varies by location: poured concrete walls (most Wasatch Front post-1970), concrete block (1950s-1970s), and occasional stone foundations (pre-1950). Each affects insulation method. Also confirms municipality for ADU regulations -- ADU requirements vary significantly by city in Utah.</div><textarea data-field="property_address" placeholder="Street address" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">City / Zip</div><div class="helper-text">City and ZIP. ADU (accessory dwelling unit) regulations vary dramatically by Utah city. Some cities (Salt Lake City, Provo, Orem) have relatively streamlined ADU approval. Others have restrictions on size, occupancy, or parking requirements. Verify with the city planning department before designing a legal rental apartment.</div><textarea data-field="property_city_zip" placeholder="City, UT  XXXXX" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Basement Square Footage</div><div class="helper-text">Total unfinished basement area. Document separately: the total footprint vs. the area being finished. Mechanical/utility room, storage areas, and under-stair spaces may remain unfinished. Document the square footage being finished by room in Section 6 Room Log. Total sq ft drives HVAC capacity assessment and permit valuation.</div><textarea data-field="basement_sqft" placeholder="e.g. 1,200 sq ft total footprint. Finishing 950 sq ft (leaving 250 sq ft as utility/storage). Ceiling height: 8 ft 2 in at lowest point." rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Home Year Built</div><div class="helper-text">Pre-1978: EPA RRP lead paint testing required before disturbing any painted surfaces. Pre-1980: asbestos possible in floor tile, pipe insulation, ceiling texture. Also important for foundation assessment: older homes may have block foundations or drainage issues not seen in newer construction. Homes built before 1990 often have less robust exterior waterproofing and may need more moisture mitigation investment.</div><input type="text" data-field="home_year_built" placeholder="e.g. 1978, 1998, 2005"></div>
+</div>
+<div id="s01_prop_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_prop_extras','Property Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Property Detail</button>
+</div></div>
+
+<div class="field-group"><div class="field-group-header">Project Type &amp; Scope</div><div class="field-group-body">
+<div class="warn-box"><strong>&#x26A0; Moisture Must Be Assessed and Addressed BEFORE Any Framing Begins</strong>A finished basement built over unaddressed moisture problems will develop mold behind walls and under flooring within 2-5 years. The remediation cost is always greater than the original prevention cost -- typically requiring full demolition of the finished space plus mold remediation. Utah basements have two moisture sources: (1) liquid water infiltration from inadequate exterior drainage, saturated soil, or foundation cracks, and (2) vapor transmission through the concrete slab and walls (invisible, present in virtually all below-grade concrete). Both must be addressed. Minimum requirement for any Utah basement finishing: vapor barrier on slab under all flooring, rigid foam insulation on concrete walls (not fiberglass batts directly against concrete), and a documented moisture testing period of at least 2-4 weeks before framing begins.</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Project Type</div><div class="helper-text">Personal living space (family use): full permit set but no separate entrance, fire separation, or ADU requirements. Legal ADU / basement apartment: requires separate entrance (existing or new), 5/8-inch Type X drywall on ceiling (fire separation from upstairs), interconnected smoke alarms, building permit, often a separate address, and compliance with city-specific ADU regulations. Illegally converted rentals carry significant liability -- no insurance coverage for injuries, potential city fines, forced tenant relocation. Partial finish: specified rooms only (e.g., family room + bathroom, no bedrooms). Home theater / media room: specialized acoustic insulation, low-voltage wiring, HVAC for equipment heat.</div>
+<select data-field="project_type"><option value="">-- Select --</option><option>Personal living space (family use -- no ADU)</option><option>Legal ADU / basement apartment (full ADU compliance required)</option><option>Partial finish (specific rooms -- not full basement)</option><option>Home theater / media room focus</option><option>Home office / gym</option><option>Mixed use (multiple room types)</option></select></div>
+<div class="field-unit"><div class="field-label">Bedroom Count (Legal)</div><div class="helper-text">Every legal bedroom requires an egress window or exterior door -- no exceptions. This is life safety code. A room without egress cannot be marketed or used as a bedroom. Egress window requirements: minimum 5.7 sq ft of clear opening, minimum 24-inch clear height, minimum 20-inch clear width, sill maximum 44 inches above finished floor. Window wells must have permanent ladder or steps if deeper than 44 inches. Document planned bedroom count -- each bedroom is one egress window installation.</div>
+<select data-field="bedroom_count"><option value="">-- Select --</option><option>0 bedrooms (no sleeping rooms planned)</option><option>1 bedroom (1 egress window required)</option><option>2 bedrooms (2 egress windows required)</option><option>3 bedrooms (3 egress windows required)</option><option>4+ bedrooms (4+ egress windows required)</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Ceiling Height (Floor to Joist Bottom)</div><div class="helper-text">Measure from the concrete slab to the bottom of the floor joists above -- not to the underside of any ductwork or beams. Most Utah jurisdictions require 7-foot minimum finished ceiling height (with 6-foot 8-inch minimum under beams and HVAC ducts). Finished ceiling height equals raw height minus: drywall ceiling thickness (typically 5/8 inch), furring or framing if adding drywall ceiling directly (1-2 inches), and slab leveling if needed. HVAC ducts that are routed in awkward locations can drop below minimum height -- rerouting may be required. Suspended / drop ceilings add more visual height loss but allow easier access for maintenance.</div>
+<select data-field="ceiling_height"><option value="">-- Select --</option><option>8 ft or more (good clearance after finish)</option><option>7.5-8 ft (adequate with careful duct planning)</option><option>7-7.5 ft (tight -- duct rerouting may be needed)</option><option>Under 7 ft (may not meet minimum code -- verify with building dept)</option></select></div>
+<div class="field-unit"><div class="field-label">Bathroom Planned?</div><div class="helper-text">Basement bathroom adds significant scope: plumbing rough-in (may require saw-cutting slab for drain), sewage ejector pump if drain is below main sewer line (common in Utah basements), separate waterproofing scope (per O-02), and electrical for GFCI and fan. Basement bathroom is typically the most complex and expensive element in a basement finish project. Document count and type -- full bath vs. 3/4 bath vs. half bath each have different plumbing scope.</div>
+<select data-field="bathroom_planned"><option value="">-- Select --</option><option>Yes - Full bath (tub or shower + toilet + vanity)</option><option>Yes - 3/4 bath (shower + toilet + vanity, no tub)</option><option>Yes - Half bath / powder room (toilet + vanity only)</option><option>Yes - Multiple bathrooms (detail in notes)</option><option>No bathroom</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Kitchen or Kitchenette?</div><div class="helper-text">Full kitchen (ADU): requires all appliances, separate ventilation, electrical circuits, potentially a separate utility meter. Kitchenette (wet bar + microwave + mini-fridge): smaller scope, no range hood required, limited cooking. Second kitchen in a non-ADU context: some jurisdictions restrict this -- verify with planning department. Each kitchen/kitchenette adds: plumbing rough-in (sink, drain), electrical (dedicated circuits for appliances), and potentially HVAC for range hood. For ADU: full kitchen is typically a permit requirement.</div>
+<select data-field="kitchen_planned"><option value="">-- Select --</option><option>Full kitchen (ADU-grade -- appliances, ventilation, circuits)</option><option>Kitchenette (sink + microwave + mini-fridge)</option><option>Wet bar only (sink, refrigerator, no cooking)</option><option>No kitchen or kitchenette</option></select></div>
+<div class="field-unit"><div class="field-label">Budget Range</div><div class="helper-text">Basic finish (framing, drywall, paint, LVP, basic electrical): $25,000-50,000 for 800-1,000 sq ft. Mid-range with bathroom and egress windows: $45,000-85,000. Full ADU with kitchen and bathroom: $70,000-140,000. High-end with theater, custom work, full ADU: $120,000-200,000+. Egress windows: $2,500-5,000 each. Bathroom: $8,000-25,000. Radon mitigation: $800-2,500. These are Utah 2024-2025 estimates including labor and materials. Always add 10-15% contingency for hidden conditions (undersized panel, inadequate HVAC, drainage issues).</div>
+<select data-field="budget_range"><option value="">-- Select --</option><option>Under $40,000</option><option>$40,000 - $80,000</option><option>$80,000 - $130,000</option><option>$130,000 - $200,000</option><option>$200,000+</option><option>TBD</option></select></div>
+</div>
+<div id="s01_scope_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_scope_extras','Scope Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Detail</button>
+</div></div>
+</div>
+
+<!-- SECTION 2 -->
+<div class="section-block" id="s02" data-section="s02">
+<div class="section-header"><div class="section-number">2</div><h2 class="section-title">Homeowner Contact &amp; Preferences</h2></div>
+<div class="field-group"><div class="field-group-header">Contact Information</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Homeowner Name</div><textarea data-field="ho_name" placeholder="Full name" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Phone</div><div class="helper-text">Best number for daily coordination. Basement finishing often uncovers unexpected conditions during demo and rough-in: inadequate drainage, undersized electrical panel, HVAC that cannot support added space. Same-day decisions are often required to keep the project moving.</div><textarea data-field="ho_phone" placeholder="(801) 555-0000" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Email</div><textarea data-field="ho_email" placeholder="email@example.com" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Preferred Contact</div>
+<select data-field="ho_contact_pref"><option value="">-- Select --</option><option>Phone call</option><option>Text message</option><option>Email</option><option>No preference</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">ADU / Rental Intent?</div><div class="helper-text">Planning to rent the basement unit: this changes the entire permit scope. Legal ADU requires city-specific compliance. Illegal rentals expose the owner to: no insurance coverage for tenant injuries, city code enforcement and fines, potential forced tenant eviction at owner's expense, and inability to refinance or sell easily. The permit investment for a legal ADU is worthwhile for anyone planning to rent. If the unit is for family use only, a standard residential permit is sufficient.</div>
+<select data-field="adu_intent"><option value="">-- Select --</option><option>Rental / ADU (full ADU compliance required)</option><option>Family / personal use only</option><option>Unsure -- exploring options</option></select></div>
+<div class="field-unit"><div class="field-label">Contact / Project Notes</div>
+<textarea data-field="ho_contact_notes" placeholder="2 bedrooms planned -- 2 egress windows required. Moisture staining on east wall -- interior drain system needed before framing. ADU use planned -- check city ADU regulations before design." rows="2" oninput="autoGrow(this)"></textarea></div>
+</div>
+<div id="s02_extras"></div>
+<button class="add-item-btn" onclick="addItem('s02_extras','Contact Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Contact Detail</button>
+</div></div>
+</div>
+
+<!-- SECTION 3: UTAH CONDITIONS -->
+<div class="section-block" id="s03" data-section="s03">
+<div class="section-header"><div class="section-number">3</div><h2 class="section-title">Utah-Specific Site Conditions</h2></div>
+<div class="warn-box"><strong>&#x26A0; Radon -- Utah's Hidden Risk -- Is Dramatically Easier to Address During Basement Finishing</strong>Radon is a naturally occurring radioactive gas that seeps from soil into buildings through foundation cracks and slab penetrations. It is odorless, colorless, and the #2 cause of lung cancer in the US (after smoking). Utah has moderate to high radon levels in many areas, particularly along the Wasatch Front and in mountain communities. The EPA recommends testing all homes and mitigation at 4 pCi/L or higher. A sub-slab depressurization system (the most common mitigation method) costs $800-2,500 to install. Installing it during basement finishing when the slab is accessible and walls are open costs dramatically less and is far less disruptive than installing it after the basement is finished. Best practice: test radon before finishing. If below 4 pCi/L, rough in the PVC pipe and junction box anyway -- the pipe costs $50 and makes future mitigation installation trivial if levels rise. If at or above 4 pCi/L: install the full mitigation system before closing walls.</div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Moisture history (active intrusion vs. vapor only), radon test result, existing HVAC capacity (critical for added square footage), sump pump status, and foundation wall type (affects insulation method) are the five Utah-specific conditions that most affect basement finishing scope and cost. Active moisture intrusion must be resolved before framing -- it is not a future owner problem to solve after walls are closed.</div>
+
+<div class="field-group"><div class="field-group-header">Moisture, Radon &amp; Structural Conditions</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Moisture History</div><div class="helper-text">Active water intrusion (visible water on floor or walls, water marks, staining): requires interior drain system and sump pump before any framing. Efflorescence (white chalky deposits on concrete): mineral-laden water is moving through the concrete -- vapor barrier and drainage treatment needed. Musty smell: indicates current or past moisture problem -- test before assuming it is resolved. Humidity over 60% relative humidity: indicates active moisture that will cause mold behind finished walls. Monitor with a hygrometer over 2-4 weeks. "Dry basement" that turns wet in spring: Utah's snowmelt can saturate soil -- monitor in April-May specifically.</div>
+<select data-field="moisture_history"><option value="">-- Select --</option><option>Active water intrusion (visible water, flooding -- interior drain required)</option><option>Efflorescence / mineral staining (vapor moving through concrete)</option><option>Musty smell (mold suspected -- test before finishing)</option><option>Seasonal wet (spring snowmelt -- drainage assessment needed)</option><option>Consistently dry with no moisture evidence</option><option>Unknown -- moisture test and monitoring required</option></select></div>
+<div class="field-unit"><div class="field-label">Radon Test Result</div><div class="helper-text">EPA action level: 4.0 pCi/L (picocuries per liter). Above 4.0: sub-slab depressurization mitigation system recommended. 2.0-4.0 pCi/L: mitigation beneficial, rough-in pipe strongly recommended. Below 2.0: low risk, rough-in pipe still recommended as minimal cost insurance. Testing: short-term test (48-hour kit, ~$15 at hardware stores) is sufficient for initial screening. Long-term test (90-day) gives more accurate annual average. Test before finishing -- results take 2-7 days depending on test type. Do not test during high-wind periods (can affect readings).</div>
+<select data-field="radon_result"><option value="">-- Select --</option><option>Tested: above 4.0 pCi/L (mitigation system required)</option><option>Tested: 2.0-4.0 pCi/L (mitigation recommended, rough-in at minimum)</option><option>Tested: below 2.0 pCi/L (rough-in pipe strongly recommended)</option><option>Not yet tested (test before finishing begins)</option><option>Radon mitigation already installed</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Sump Pump Status</div><div class="helper-text">Sump pump presence and condition matters significantly: existing sump pump in good condition = drainage infrastructure exists. Aging pump (over 7-10 years): replace before finishing -- pump failure after walls are closed creates water damage in finished space. No sump pump with active moisture: install before finishing. Battery backup: critical in Utah where storms cause power outages precisely when drainage is most needed. Sump pump with battery backup: a $400-600 investment that protects a $60,000+ finished basement. Sump pit must remain accessible -- do not permanently cover or enclose without access panel.</div>
+<select data-field="sump_pump"><option value="">-- Select --</option><option>Sump pump installed, working, battery backup (ideal)</option><option>Sump pump installed, no battery backup (add backup)</option><option>Sump pump present but aging or questionable (replace before finishing)</option><option>No sump pump (install if any moisture history or high water table)</option></select></div>
+<div class="field-unit"><div class="field-label">Foundation Wall Type</div><div class="helper-text">Poured concrete (most common in Utah post-1975): smooth surface, can accept rigid foam adhesive directly, best moisture performance. Concrete block (CMU, 1950s-1970s): hollow cores can channel water, requires more careful waterproofing, rigid foam recommended. Stone foundation (pre-1950 Utah homes): irregular surface, moisture can move through mortar joints, may require interior drainage board system before insulating. EIFS or stucco over block: assess adhesion and condition before attaching anything. Foundation wall type affects: insulation attachment method, vapor barrier approach, and moisture mitigation cost.</div>
+<select data-field="foundation_type"><option value="">-- Select --</option><option>Poured concrete (most common post-1975 Utah)</option><option>Concrete block / CMU (hollow-core -- moisture management critical)</option><option>Stone or rubble foundation (pre-1950 -- interior drainage likely needed)</option><option>Unknown -- assess before design</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">HVAC Capacity Assessment</div><div class="helper-text">Most Utah furnaces are sized for the original finished square footage only. Adding 800-1,500 sq ft of basement living space often exceeds the existing system's capacity -- resulting in a basement that never reaches target temperature in winter or struggles with cooling in summer. An HVAC contractor should perform a Manual J load calculation before finalizing the basement design. Solutions: extend existing ductwork (may be adequate if system has capacity), add a mini-split system for the basement zone, or upgrade the furnace. Cold air returns are the most commonly undersized element -- every finished room needs a return air path or the HVAC system cannot circulate air effectively.</div>
+<select data-field="hvac_assessment"><option value="">-- Select --</option><option>HVAC assessed -- existing system can handle added space</option><option>HVAC assessed -- upgrade or supplemental unit required</option><option>Not assessed -- HVAC assessment needed before finalizing design</option><option>Mini-split system planned for basement zone</option></select></div>
+<div class="field-unit"><div class="field-label">Electrical Panel Capacity</div><div class="helper-text">A basement finish project typically adds 8-15 new circuits: outlets (AFCI required on all circuits), bathroom GFCI, lighting circuits, HVAC circuit, kitchen/kitchenette circuits (dedicated 20A), theater circuits, and heated floor. Many Utah homes have 100-150 amp panels that are already near capacity. Check: available breaker slots and remaining amp capacity. Panel upgrade (100A to 200A): $1,500-3,500. This is a common change order that should be assessed before bidding. A 200A panel is virtually always the right answer for any home doing a major remodel.</div>
+<select data-field="panel_capacity"><option value="">-- Select --</option><option>200A panel with adequate open slots (sufficient)</option><option>Existing panel assessed -- sufficient capacity and slots</option><option>Panel near capacity -- upgrade likely needed</option><option>Panel upgrade already planned (detail)</option><option>Not assessed -- electrical assessment needed</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Exterior Grading / Drainage</div><div class="helper-text">Ground slope around the foundation is the first line of defense against basement moisture. Grade should slope away from the foundation at minimum 6 inches over the first 10 feet. Negative grade (slope toward house): channels water directly against the foundation wall, saturating soil, creating hydrostatic pressure, and driving water through any foundation crack or porous concrete. Downspouts that terminate near the foundation compound the problem. Correcting grade is often the least expensive moisture fix -- and should happen before finishing if negative grade is present. This is outside the GC's scope but should be identified.</div>
+<select data-field="exterior_grade"><option value="">-- Select --</option><option>Positive grade (slopes away from foundation -- good)</option><option>Negative grade (slopes toward house -- correct before finishing)</option><option>Mixed (some areas positive, some negative)</option><option>Unknown -- assess before finishing</option></select></div>
+<div class="field-unit"><div class="field-label">Existing Window Wells</div><div class="helper-text">Existing window wells may or may not qualify as egress. Check: opening dimensions (5.7 sq ft minimum clear opening, 20-inch minimum width, 24-inch minimum height), sill height (44-inch maximum from floor), and well dimensions (minimum 9 sq ft area, 36-inch projection from wall). Also: drainage condition (wells that hold water cause rot at window frames and moisture infiltration). If existing wells are in poor condition or undersized, they should be assessed and potentially replaced as part of the egress scope.</div>
+<select data-field="existing_wells"><option value="">-- Select --</option><option>Existing wells -- sized and conditioned for egress use</option><option>Existing wells -- need drainage or repair before use</option><option>Existing wells -- undersized (new egress wells required)</option><option>No existing window wells</option></select></div>
+</div>
+<div id="s03_extras"></div>
+<button class="add-item-btn" onclick="addItem('s03_extras','Site Condition Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Site Condition Detail</button>
+</div></div>
+</div>
+
+<!-- SECTION A: PRE-CONSTRUCTION ASSESSMENT -->
+<div class="section-block" id="sA" data-section="sA">
+<div class="section-header"><div class="section-number">A</div><h2 class="section-title">A. Pre-Construction Assessment</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Moisture testing (before framing), radon testing, HVAC capacity evaluation, electrical panel capacity, and floor plan finalization with egress locations are the five pre-construction items that most affect basement finishing scope and prevent expensive change orders. A contractor who starts framing without a moisture test is taking on risk that the owner will pay for later.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; A. Pre-Construction Assessment</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_a">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sa_0_c"></td><td>Moisture testing: calcium chloride test on slab AND RH probe -- 2-4 week monitoring period before framing</td><td><textarea data-field="sa_0_n" placeholder="Moisture test: calcium chloride (slab) and RH probe (walls). Monitor period: X weeks. Results: X lbs/1000 sq ft/24hr (slab), X% RH (wall probe). Action level: over 3 lbs or 75% RH = address before framing." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_1_c"></td><td>Radon testing completed before finishing -- install full system if at or above 4 pCi/L, rough-in pipe if below</td><td><textarea data-field="sa_1_n" placeholder="Radon test: short-term 48-hr or long-term 90-day. Result: X pCi/L. Action: full system (if 4+) / rough-in pipe (if below 4). Test before framing while slab is accessible." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_2_c"></td><td>HVAC capacity evaluation: Manual J load calculation for added square footage, confirm existing system or specify upgrade</td><td><textarea data-field="sa_2_n" placeholder="HVAC: Manual J load calculation for X sq ft added. Existing system capacity: adequate / insufficient. Action: extend ducts / add mini-split / upgrade furnace." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_3_c"></td><td>Electrical panel assessment: available breaker slots and amperage for added circuits -- upgrade if needed</td><td><textarea data-field="sa_3_n" placeholder="Panel: X amps, X slots available. Added circuits needed: X. Slots sufficient: yes / no. Amperage: sufficient / upgrade to 200A needed. Upgrade cost: included / change order." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_4_c"></td><td>Floor plan finalized with egress window locations confirmed for all sleeping rooms</td><td><textarea data-field="sa_4_n" placeholder="Floor plan: finalized. Bedrooms: X count. Egress windows: X count, locations marked on plan. Each bedroom verified to have exterior wall for egress. Owner approved." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_5_c"></td><td>Ceiling height verified throughout basement after accounting for all ductwork, beams, and pipes</td><td><textarea data-field="sa_5_n" placeholder="Ceiling height: minimum X inches at lowest point. After drywall: X inches. Code minimum: 84 inches (7 ft). Low spots: documented at X locations. Solutions: duct reroute / soffit / drop ceiling." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_6_c"></td><td>Permits applied: building, electrical, plumbing, mechanical -- all required for basement finishing in Utah</td><td><textarea data-field="sa_6_n" placeholder="Permits: building (applied ___), electrical (applied ___), plumbing (applied ___), mechanical (applied ___). Processing: X days. No framing before permit issued." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_7_c"></td><td>Lead paint testing (pre-1978 homes) and asbestos testing (pre-1980 floor tile, pipe insulation) completed</td><td><textarea data-field="sa_7_n" placeholder="Lead: pre-1978 home (test required) / post-1978. Asbestos: pre-1980 (floor tile test required) / post-1980. Results: lead ___. Asbestos ___. Abatement if positive: before any demolition." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_8_c"></td><td>ADU compliance verified with city planning (if rental): zoning, parking, entrance, fire separation, address</td><td><textarea data-field="sa_8_n" placeholder="ADU: city requirements verified. Separate entrance: existing / new. Parking: X spaces required. Fire separation: 5/8-inch Type X ceiling. Address: assigned. Zoning: compliant." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sA_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sA_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION B: MOISTURE MANAGEMENT -->
+<div class="section-block" id="sB" data-section="sB">
+<div class="section-header"><div class="section-number">B</div><h2 class="section-title">B. Moisture Management</h2></div>
+<div class="warn-box"><strong>&#x26A0; Fiberglass Batts Directly Against Concrete Walls Is the Most Common Utah Basement Insulation Error</strong>Fiberglass insulation batts installed directly against concrete foundation walls without a thermal break (rigid foam) create a condensation trap. The concrete wall is cold in winter -- the warm interior air contacts the cold surface and condenses. Fiberglass holds this moisture against the concrete and the back of the drywall, creating a perfect mold environment. Utah energy code requires R-10 continuous rigid foam insulation on basement walls. The correct sequence is: (1) concrete wall, (2) rigid foam board (XPS or polyiso, R-10 minimum) adhered or mechanically fastened directly to the concrete, (3) framing with a small air gap if desired, (4) optional fiberglass batts in stud cavities for additional R-value, (5) drywall. Skipping the rigid foam to save $800-1,500 is the most expensive possible false economy in basement finishing.</div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Interior drain system (if active moisture), sump pump with battery backup, rigid foam on walls (not fiberglass-only), vapor barrier under slab flooring, and slab moisture barrier are the five moisture management items most critical to basement longevity. A vapor barrier under flooring costs $300-600 and prevents moisture from destroying LVP and engineered flooring from beneath.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; B. Moisture Management</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_b">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sb_0_c"></td><td>Interior perimeter drain system (if active water intrusion): drain tile to sump pit, concrete channel or dimple mat</td><td><textarea data-field="sb_0_n" placeholder="Interior drain: X linear ft of perimeter. Method: saw-cut trench / dimple mat drainage board. Ties to: sump pit. Covers: all affected walls." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_1_c"></td><td>Sump pump: installed or upgraded with battery backup (battery backup is essential for Utah storm power outages)</td><td><textarea data-field="sa_1_n" placeholder="Sump pump: brand, HP, GPH capacity. Battery backup: brand, runtime. Pit: X-inch diameter. Float type: mechanical / electronic. Discharge: to daylight X ft from foundation." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_2_c"></td><td>Foundation wall treatment: penetrating crystalline sealer or dimple drainage mat before rigid foam insulation</td><td><textarea data-field="sb_2_n" placeholder="Wall treatment: crystalline sealer (Xypex, Kryton) / dimple drainage mat (DMX, Delta-MS). Applied before insulation. All wall surfaces in finished area treated." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_3_c"></td><td>Rigid foam insulation on concrete walls: R-10 minimum continuous (XPS or polyiso) adhered directly to concrete BEFORE framing</td><td><textarea data-field="sb_3_n" placeholder="Rigid foam: XPS (Foamular) / polyiso. Thickness: X inches = R-X (minimum R-10). Adhered: construction adhesive to concrete. Seams: taped with housewrap tape." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_4_c"></td><td>Vapor barrier under all slab flooring: 6-mil poly minimum, lapped 12 inches at seams, taped</td><td><textarea data-field="sb_4_n" placeholder="Vapor barrier: 6-mil poly (minimum) / Stego Wrap / equivalent. Covers: entire slab under all finished flooring. Lapped: 12-inch overlap at seams. Taped: vapor barrier tape." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_5_c"></td><td>Sub-floor system for flooring (Dricore or sleepers over poly): provides air gap between slab and flooring material</td><td><textarea data-field="sb_5_n" placeholder="Subfloor: Dricore panels / 3/4-inch plywood sleepers over poly. Dricore: snap-together, air gap built in. Sleepers: pressure-treated 2x4 flat, poly below, OSB deck." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_6_c"></td><td>Dehumidifier plan: whole-basement unit or ducted to HVAC -- humidity target 30-50% RH year-round</td><td><textarea data-field="sb_6_n" placeholder="Dehumidifier: whole-basement unit (Aprilaire 1830 / equivalent) ducted to drain. Or HVAC-integrated. Target: 30-50% RH. Owner instructed on monitoring and maintenance." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_7_c"></td><td>Floor drain: remains accessible -- not permanently covered (building code prohibits covering floor drains)</td><td><textarea data-field="sb_7_n" placeholder="Floor drain: location documented. Access: maintained with access panel in flooring or within open utility area. Not permanently covered. Code compliant." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_8_c"></td><td>Radon mitigation system (if needed): sub-slab PVC pipe, inline fan, exterior exhaust -- installed before framing closes slab access</td><td><textarea data-field="sb_8_n" placeholder="Radon system: 4-inch PVC sub-slab pipe, Fantech / RadonAway inline fan, exterior exhaust above roofline. Installed before framing. Tested after: X pCi/L (post-mitigation)." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sB_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sB_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION C: EGRESS WINDOWS -->
+<div class="section-block" id="sC" data-section="sC">
+<div class="section-header"><div class="section-number">C</div><h2 class="section-title">C. Egress Windows</h2></div>
+<div class="warn-box"><strong>&#x26A0; Egress Windows Are Life Safety Code -- Every Sleeping Room Requires One</strong>Every room used or intended to be used as a sleeping room in a basement must have an egress window or exterior door for emergency escape. There are no exceptions. The minimum code requirements are: (1) Clear opening of 5.7 square feet minimum, (2) Minimum 24-inch clear height, (3) Minimum 20-inch clear width, (4) Sill height no more than 44 inches above the finished floor. Window wells must have: minimum 9 square feet of floor area, minimum 36-inch projection from the foundation wall, drainage to sump or drain tile, and a permanent ladder or steps if the well is deeper than 44 inches from the window sill to well bottom. The building inspector WILL verify egress compliance at the framing inspection. A bedroom without egress cannot be sold as a bedroom, legally rented, or insured as a bedroom.</div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Egress window count, clear opening dimensions (5.7 sq ft minimum), sill height (44-inch maximum), window well drainage, and ladder requirement (wells over 44-inch depth) are the five egress scope items verified by the building inspector. Missing egress is a permit-failing condition that stops the project.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; C. Egress Windows</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_c">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sc_0_c"></td><td>Foundation wall cutting: saw-cut concrete or saw-cut block for each egress opening -- structural lintel above each cut</td><td><textarea data-field="sc_0_n" placeholder="Wall cuts: X count. Method: concrete saw / diamond blade. Lintel: steel angle or CMU lintel above each opening. Structural engineer: reviewed if load-bearing wall." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_1_c"></td><td>Egress window installation: minimum 5.7 sq ft clear opening, 24-inch height, 20-inch width -- dimensions verified before ordering</td><td><textarea data-field="sc_1_n" placeholder="Window: brand/model. Clear opening: X sq ft (minimum 5.7). Clear height: X inches (minimum 24). Clear width: X inches (minimum 20). Sill: X inches AFF (maximum 44)." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_2_c"></td><td>Window well excavation and installation: minimum 9 sq ft floor area, 36-inch projection, corrugated steel or composite well</td><td><textarea data-field="sc_2_n" placeholder="Well: X count. Type: corrugated steel / composite / poured concrete. Floor area: X sq ft (minimum 9). Projection: X inches (minimum 36). Installed before backfill." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_3_c"></td><td>Window well drainage: gravel base connected to perimeter drain tile or sump (water-holding wells cause rot and flooding)</td><td><textarea data-field="sc_3_n" placeholder="Drainage: 12-inch gravel base in well. Connected to: perimeter drain / sump pit. No standing water after rain. Drain pipe: 4-inch perforated to sump or daylight." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_4_c"></td><td>Window well ladder or steps: required if well bottom is more than 44 inches below window sill</td><td><textarea data-field="sc_4_n" placeholder="Well depth: X inches (from sill to well bottom). Ladder: required if over 44 inches. Type: U-bolt steel / plastic step / built-in rungs. Secured to wall." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_5_c"></td><td>Window well cover: polycarbonate bubble or flat cover (keeps Utah snow and debris out -- strongly recommended)</td><td><textarea data-field="sc_5_n" placeholder="Cover: polycarbonate bubble / flat panel. Allows light but keeps snow and debris out. Quick-release for emergency egress (must not impede escape). Secured to well." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_6_c"></td><td>Waterproofing at window installation: membrane around window frame, flashing above, sealed perimeter</td><td><textarea data-field="sc_6_n" placeholder="Window waterproofing: self-adhering membrane around rough opening. Flashing: above window, lapped over membrane. Sill: sloped to drain. Interior trim: after waterproofing complete." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_7_c"></td><td>Egress window permit and inspection: building department inspects each egress opening before framing proceeds</td><td><textarea data-field="sc_7_n" placeholder="Egress permit: same as building permit or separate. Inspection: framing inspection includes egress verification. Clear dimensions confirmed by inspector before wall framing." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sC_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sC_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION D: FRAMING -->
+<div class="section-block" id="sD" data-section="sD">
+<div class="section-header"><div class="section-number">D</div><h2 class="section-title">D. Framing &amp; Insulation</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Floating wall system (bottom plate not attached to slab), 1/2-inch gap between framing and concrete walls, R-10 rigid foam before framing, fire blocking per code, and sound insulation in ceiling are the five framing items most commonly missed or cheapened in basement finish bids. Framing attached rigidly to a moving slab cracks drywall. Framing touching concrete walls without rigid foam traps moisture.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; D. Framing &amp; Insulation</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_d">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sd_0_c"></td><td>Floating wall system: bottom plate NOT attached to concrete slab (allows for foundation and slab movement without cracking drywall)</td><td><textarea data-field="sd_0_n" placeholder="Floating bottom plate: 3/4-inch gap between bottom plate and slab. Method: Keystone clip / slotted snap track / 3/4-inch open gap. Top plate: attached to joists. Allows 1 inch vertical movement." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_1_c"></td><td>1/2-inch gap between framing and concrete walls: air gap prevents moisture transfer from wall to wood</td><td><textarea data-field="sd_1_n" placeholder="Gap: 1/2-inch minimum between stud face and concrete / rigid foam face. Maintained consistently. Prevents moisture wicking from concrete into framing." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_2_c"></td><td>Rigid foam on concrete walls: R-10 minimum, installed BEFORE framing (Utah energy code requirement)</td><td><textarea data-field="sd_2_n" placeholder="Rigid foam: installed on all concrete walls before framing. R-10 minimum (2-inch XPS = R-10). Adhered with foam-safe construction adhesive. Seams: taped." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_3_c"></td><td>Interior wall framing: all bedroom, living, bathroom, closet, and utility partitions with proper door rough openings</td><td><textarea data-field="sd_3_n" placeholder="Framing: all rooms per floor plan. Door ROs: per door specs (add 2 inches to width, 3 inches to height for pre-hung). Corners: 3-stud. Drywall backing: at all corners." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_4_c"></td><td>Bathroom plumbing wall framed 2x6 (needed for 3-inch drain and vent stack routing)</td><td><textarea data-field="sd_4_n" placeholder="Wet wall: 2x6 framing for bathroom drain/vent routing. 3-inch drain can fit in 2x4 wall only with tight routing -- 2x6 recommended. Confirm with plumber before framing." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_5_c"></td><td>Soffit framing: around all ductwork, beams, pipes -- with sufficient height remaining for finished ceiling minimum 7 feet</td><td><textarea data-field="sd_5_n" placeholder="Soffits: all ductwork and beam locations. Height after soffit and drywall: X inches (7 ft minimum). Low clearance areas: documented, soffit depth minimized." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_6_c"></td><td>Sound insulation in ceiling: mineral wool (Rockwool Safe'n'Sound or equivalent) between basement ceiling joists to reduce noise transfer</td><td><textarea data-field="sd_6_n" placeholder="Ceiling sound: Rockwool Safe'n'Sound (15.8 lbs/sq ft) or equivalent mineral wool in all joist bays over finished space. Reduces impact noise from upstairs significantly." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_7_c"></td><td>Blocking: for TV mounts, grab bars, shelving, towel bars -- installed at rough-in while walls are open</td><td><textarea data-field="sd_7_n" placeholder="Blocking: 3/4-inch plywood at TV wall (X location), grab bars in bathroom, built-in shelving locations, stair railing attachment points." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_8_c"></td><td>Fire blocking per code: all through-framing penetrations blocked, horizontal blocking at 10-foot intervals in walls</td><td><textarea data-field="sd_8_n" placeholder="Fire blocking: horizontal in all walls at 10-foot vertical intervals. Penetrations: blocked with fire-rated caulk or fire-block batt. ADU ceiling: 5/8-inch Type X drywall." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sD_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sD_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION E: ROUGH-IN -->
+<div class="section-block" id="sE" data-section="sE">
+<div class="section-header"><div class="section-number">E</div><h2 class="section-title">E. Rough-In: Plumbing, Electrical, HVAC</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Slab saw-cut for below-slab plumbing, sewage ejector pump, cold air returns in every room, AFCI protection on all circuits, smoke and CO detector interconnection, and low-voltage wiring (before drywall) are the six rough-in items most commonly missed or underscoped in basement finish bids. Cold air returns are the #1 HVAC comfort problem in finished basements -- contractors consistently undersize them.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; E. Rough-In</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_e">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="se_0_c"></td><td>Slab saw-cut for bathroom drain: concrete cutting for below-slab drain routing (S210 plumber + concrete saw)</td><td><textarea data-field="se_0_n" placeholder="Slab cut: X linear ft for bathroom drain. Method: concrete saw. Depth: X inches. Backfill: compacted gravel and concrete patch after plumbing. Cost: included / change order." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_1_c"></td><td>Plumbing rough-in: bathroom drain, shower drain, toilet flange, vanity supply, sewage ejector (if below sewer line)</td><td><textarea data-field="se_1_n" placeholder="Bathroom: shower drain, toilet flange, vanity hot/cold. Sewer line grade: confirmed. Ejector pump: required (drain below sewer) / not required. Kitchenette: supply and drain." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_2_c"></td><td>Sewage ejector pump (if bathroom below sewer main): macerator pump with dedicated receptacle, check valve, vent</td><td><textarea data-field="se_2_n" placeholder="Ejector: Zoeller 1/2HP or equivalent. Check valve: on discharge line. Vent: tied to existing vent stack. Dedicated 120V GFCI receptacle. Pit: accessible." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_3_c"></td><td>Backflow prevention on sewer lateral: protects basement from city sewer main backup during heavy storms</td><td><textarea data-field="se_3_n" placeholder="Backflow preventer: installed on main sewer lateral where it exits foundation. Type: overhead sewer / gate valve / backwater valve. S210 licensed plumber." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_4_c"></td><td>Electrical rough-in: sub-panel (if needed), circuits with AFCI protection, outlets every 12 ft, bathroom GFCI, lighting</td><td><textarea data-field="se_4_n" placeholder="Sub-panel: X amps. All circuits: AFCI (NEC 2020 requires AFCI on all 120V circuits in finished spaces). Bathroom: GFCI. Outlets: every 12 ft, 6 ft from doors." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_5_c"></td><td>Smoke and CO detectors: hardwired interconnected in every bedroom and hallway (code required -- battery-only not permitted)</td><td><textarea data-field="se_5_n" placeholder="Detectors: hardwired, interconnected. Smoke: every bedroom and hallway. CO: within 10 ft of each bedroom. Interconnected: when one triggers, all sound. Battery backup: 10-year." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_6_c"></td><td>HVAC duct extensions: supply to every finished room AND cold air return in every finished room</td><td><textarea data-field="se_6_n" placeholder="Supply: X registers. Cold air returns: X returns (one per room minimum). Return sizing: matched to supply CFM for each room. Bathroom: exhaust fan to exterior." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_7_c"></td><td>Low-voltage wiring: ethernet, coax, speaker wire, HDMI conduit, security camera -- ALL pulled before drywall</td><td><textarea data-field="se_7_n" placeholder="Low-voltage: Cat6 ethernet (X drops). Coax (X locations). Speaker wire: X runs. HDMI conduit: theater X locations. Security cameras: X locations. All pulled before drywall." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_8_c"></td><td>All rough-in inspections passed: framing, plumbing rough, electrical rough, HVAC, insulation -- before drywall</td><td><textarea data-field="se_8_n" placeholder="Rough inspections: framing ___. Plumbing ___. Electrical ___. HVAC ___. Insulation (before drywall) ___. All passed. No drywall until all inspections complete." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sE_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sE_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION F: FINISH -->
+<div class="section-block" id="sF" data-section="sF">
+<div class="section-header"><div class="section-number">F</div><h2 class="section-title">F. Drywall Through Finish</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> LVP or tile only (no solid hardwood below grade), moisture-barrier carpet pad (if carpet), ADU ceiling drywall (5/8-inch Type X), drywall Level 4 minimum, and stair code compliance (handrail height, baluster spacing) are the five finish-phase items most commonly missed or swapped to cheaper alternatives in basement bids. Solid hardwood below grade is always a warranty-voiding moisture risk.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; F. Finish</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_f">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sf_0_c"></td><td>Insulation inspection passed before drywall: insulation installed per plan, building department verified</td><td><textarea data-field="sf_0_n" placeholder="Insulation inspection: passed ___. Rigid foam on walls: verified R-10+. Cavity insulation (if used): verified. Ceiling sound: mineral wool installed. No drywall before pass." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sf_1_c"></td><td>Drywall: Level 4 minimum finish, 5/8-inch Type X on ceiling for ADU fire separation</td><td><textarea data-field="sf_1_n" placeholder="Drywall: 1/2-inch walls, 5/8-inch ceiling (ADU: Type X). Finish: Level 4 minimum. ADU ceiling: 5/8-inch Type X continuous, no gaps. Moisture-resistant in bathroom." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sf_2_c"></td><td>Flooring: LVP (preferred for basement), tile, or engineered hardwood -- NOT solid hardwood below grade</td><td><textarea data-field="sf_2_n" placeholder="Flooring: LVP (click-lock, waterproof core -- preferred) / tile / engineered wood. Over: vapor barrier + Dricore. NO solid hardwood below grade. Carpet: moisture-barrier pad." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sf_3_c"></td><td>Carpet (if selected): moisture-barrier pad required on all slab areas -- standard foam pad traps moisture and molds</td><td><textarea data-field="sf_3_n" placeholder="Carpet pad: moisture-barrier (Healthier Choice / equivalent). NOT standard foam pad on slab. Moisture barrier under pad also recommended. Tack strips: into subfloor, not slab." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sf_4_c"></td><td>Bathroom: complete O-02 scope including waterproofing, flood test, tile, fixtures, glass</td><td><textarea data-field="sf_4_n" placeholder="Bathroom: full O-02 scope. Waterproofing: Kerdi / RedGard / equivalent. Flood test: 24-hr pass before tile. Fixtures: per owner selection. Glass: custom measure after tile." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sf_5_c"></td><td>Stair code compliance: handrail at 34-38 inches, balusters 4-inch maximum spacing, graspable profile</td><td><textarea data-field="sf_5_n" placeholder="Stairs: handrail at 34-38 inches from nosing. Graspable profile. Balusters: 4-inch max spacing. Treads: min 10 inches. Risers: max 7-3/4 inches. Lighting at top and bottom." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sf_6_c"></td><td>Trim, doors, and hardware: all doors pre-hung and hung, baseboards, window casing, closet systems</td><td><textarea data-field="sf_6_n" placeholder="Doors: pre-hung, solid core (sound control). Trim: paint-grade MDF or wood. Hardware: consistent finish. Closets: wire shelving / custom. Stair railing: code compliant." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sf_7_c"></td><td>Painting: all walls, ceilings, and trim -- basement-specific moisture-resistant interior paint recommended</td><td><textarea data-field="sf_7_n" placeholder="Paint: moisture-resistant interior latex (Behr Premium, Sherwin-Williams SuperPaint or equivalent). Primer: required on all new drywall. ADU exterior entrance: exterior paint." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sF_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sF_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION G: COMPLETION -->
+<div class="section-block" id="sG" data-section="sG">
+<div class="section-header"><div class="section-number">G</div><h2 class="section-title">G. Completion &amp; Handoff</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Permit final inspection closed, humidity monitoring plan (target 30-50% RH), sump pump quarterly testing schedule, radon system annual verification, and pre-drywall as-built photo set are the five completion items most critical for long-term basement health. A basement that is not actively managed for humidity develops mold within 3-5 years regardless of how well it was built.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; G. Completion</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_g">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sg_0_c"></td><td>Final building inspection passed and all permits closed (basement finish permits must be closed for legal occupancy and resale)</td><td><textarea data-field="sg_0_n" placeholder="Final inspection: passed ___. All permits closed: building ___, electrical ___, plumbing ___, mechanical ___. CO (certificate of occupancy) if ADU: issued ___." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sg_1_c"></td><td>All systems tested: HVAC airflow in every room, all outlets and switches, smoke/CO detectors, sump pump, dehumidifier</td><td><textarea data-field="sg_1_n" placeholder="HVAC: airflow measured at each register. All outlets and switches: tested. Smoke/CO: all triggered and interconnected confirmed. Sump: pump test run. Dehumidifier: cycling." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sg_2_c"></td><td>Humidity monitoring plan: digital hygrometer installed, target 30-50% RH, owner trained on monitoring and dehumidifier management</td><td><textarea data-field="sg_2_n" placeholder="Hygrometer: installed (X location). Target: 30-50% RH. Owner trained: dehumidifier operation, when to adjust. First year: check monthly. Mold risk above 60% RH." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sg_3_c"></td><td>Sump pump maintenance schedule: test quarterly (pour water in pit), battery backup test, replace pump every 7-10 years</td><td><textarea data-field="sg_3_n" placeholder="Sump schedule: test quarterly by pouring water in pit. Battery backup: test bi-annually. Replace pump: every 7-10 years. Owner shown location and test procedure." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sg_4_c"></td><td>Radon system operation verified (if installed): fan running, pressure gauge shows negative pressure, test 24-48 hours after mitigation</td><td><textarea data-field="sg_4_n" placeholder="Radon system: fan running (audible / electrical check). Pressure: negative (U-tube gauge shows suction). Post-mitigation test: X pCi/L. Annual test: recommended." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sg_5_c"></td><td>Pre-drywall as-built photo set: all framing, plumbing, electrical, and low-voltage wiring documented before walls closed</td><td><textarea data-field="sg_5_n" placeholder="As-built photos: all wall framing, ceiling framing, plumbing rough, electrical rough, low-voltage wiring locations. Digital set provided to owner. Critical for future work." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sg_6_c"></td><td>Punch list walkthrough and completion before final payment</td><td><textarea data-field="sg_6_n" placeholder="Punch list: documented ___, all items completed by ___. Owner sign-off: ___. Final payment: released after punch list complete and final inspection passed." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sG_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sG_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION 4: RESPONSIBILITY -->
+<div class="section-block" id="s04" data-section="s04">
+<div class="section-header"><div class="section-number">4</div><h2 class="section-title">Responsibility Allocation Matrix</h2></div>
+<div class="field-group"><div class="field-group-header">Who Is Responsible?</div><div class="field-group-body">
+<div class="table-scroll"><table class="resp-table" id="resp_table">
+<thead><tr><th style="min-width:260px;">Responsibility</th><th style="min-width:100px;">Contractor</th><th style="min-width:100px;">Owner</th><th style="min-width:100px;">Shared</th></tr></thead>
+<tbody>
+<tr><td>Floor plan and room designations</td><td><input type="radio" name="resp_0" value="contractor"></td><td><input type="radio" name="resp_0" value="owner"></td><td><input type="radio" name="resp_0" value="shared"></td></tr>
+<tr><td>All material and finish selections</td><td><input type="radio" name="resp_1" value="contractor"></td><td><input type="radio" name="resp_1" value="owner"></td><td><input type="radio" name="resp_1" value="shared"></td></tr>
+<tr><td>Permit fees</td><td><input type="radio" name="resp_2" value="contractor"></td><td><input type="radio" name="resp_2" value="owner"></td><td><input type="radio" name="resp_2" value="shared"></td></tr>
+<tr><td>Furniture and storage removal before project start</td><td><input type="radio" name="resp_3" value="contractor"></td><td><input type="radio" name="resp_3" value="owner"></td><td><input type="radio" name="resp_3" value="shared"></td></tr>
+<tr><td>ADU city compliance verification (if rental)</td><td><input type="radio" name="resp_4" value="contractor"></td><td><input type="radio" name="resp_4" value="owner"></td><td><input type="radio" name="resp_4" value="shared"></td></tr>
+<tr><td>Ongoing humidity monitoring and dehumidifier management</td><td><input type="radio" name="resp_5" value="contractor"></td><td><input type="radio" name="resp_5" value="owner"></td><td><input type="radio" name="resp_5" value="shared"></td></tr>
+<tr><td>Sump pump quarterly testing and maintenance</td><td><input type="radio" name="resp_6" value="contractor"></td><td><input type="radio" name="resp_6" value="owner"></td><td><input type="radio" name="resp_6" value="shared"></td></tr>
+<tr><td>Radon annual testing (after system installed)</td><td><input type="radio" name="resp_7" value="contractor"></td><td><input type="radio" name="resp_7" value="owner"></td><td><input type="radio" name="resp_7" value="shared"></td></tr>
+<tr><td>Exterior grading correction (if negative grade)</td><td><input type="radio" name="resp_8" value="contractor"></td><td><input type="radio" name="resp_8" value="owner"></td><td><input type="radio" name="resp_8" value="shared"></td></tr>
+<tr><td>Landscape restoration after egress window well excavation</td><td><input type="radio" name="resp_9" value="contractor"></td><td><input type="radio" name="resp_9" value="owner"></td><td><input type="radio" name="resp_9" value="shared"></td></tr>
+<tr><td>Furniture planning for stair access (large items before finishing)</td><td><input type="radio" name="resp_10" value="contractor"></td><td><input type="radio" name="resp_10" value="owner"></td><td><input type="radio" name="resp_10" value="shared"></td></tr>
+</tbody></table></div>
+<div id="s04_resp_extras"></div>
+<button class="add-item-btn" onclick="addRespRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Responsibility Item</button>
+</div></div>
+</div>
+
+<!-- SECTION 5 -->
+<div class="section-block" id="s05" data-section="s05">
+<div class="section-header"><div class="section-number">5</div><h2 class="section-title">Scope Clarity Grid</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Basement bids consistently exclude or vaguely specify: (1) moisture mitigation -- often "vapor barrier" without specifying interior drain vs. just poly, (2) rigid foam on walls -- often just described as "insulation" which could mean incorrect fiberglass batts against concrete, (3) cold air returns -- the most commonly undersized HVAC element, (4) sewage ejector pump -- often excluded without stating so, (5) slab saw-cut -- often priced as a change order rather than base scope.</div>
+<div class="field-group"><div class="field-group-header">Item-by-Item Scope Clarification</div><div class="field-group-body">
+<div class="clarity-card"><div class="clarity-card-title">Design and floor plan (room layout, egress locations, all dimensions)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_design_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_design_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_design_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_design_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Moisture testing: calcium chloride or RH probe before any framing begins</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_moisture_test_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_moisture_test_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_moisture_test_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_moisture_test_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Moisture mitigation: interior drain system, vapor barrier, sump pump (what is included?)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_moisture_mitigation_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_moisture_mitigation_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_moisture_mitigation_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_moisture_mitigation_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Radon testing and mitigation system (or rough-in pipe if current levels are low)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_radon_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_radon_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_radon_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_radon_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Egress windows: count, well type, drainage, cover, ladder if needed</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_egress_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_egress_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_egress_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_egress_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Foundation wall insulation: R-10 rigid foam continuous (NOT fiberglass-only against concrete)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_insulation_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_insulation_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_insulation_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_insulation_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">All framing: walls, soffits, ceiling, floating bottom plate system</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_framing_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_framing_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_framing_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_framing_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Plumbing rough-in and trim (bathroom, kitchenette, wet bar)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_plumbing_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_plumbing_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_plumbing_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_plumbing_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Slab saw-cut for below-slab drain (bathroom or bar -- confirm scope before signing)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_slab_cut_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_slab_cut_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_slab_cut_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_slab_cut_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Sewage ejector pump (if bathroom drain is below main sewer line)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_ejector_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_ejector_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_ejector_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_ejector_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Backflow preventer on sewer lateral</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_backflow_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_backflow_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_backflow_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_backflow_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Electrical: panel capacity, new circuits, outlet spacing, fixtures, AFCI/GFCI</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_electrical_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_electrical_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_electrical_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_electrical_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Smoke and CO detectors: interconnected in every bedroom and hallway (code required)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_detectors_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_detectors_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_detectors_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_detectors_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">HVAC: duct extensions, supply registers in every room, cold air returns in every room</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_hvac_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_hvac_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_hvac_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_hvac_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Bath fan: ducted to exterior (NOT attic)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_bath_fan_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_bath_fan_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_bath_fan_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_bath_fan_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Low-voltage wiring: ethernet, speaker wire, TV, theater, security (before drywall)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_low_voltage_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_low_voltage_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_low_voltage_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_low_voltage_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Drywall: hang, tape, finish, texture (Level 4 minimum, ADU requires 5/8-inch Type X on ceiling)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_drywall_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_drywall_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_drywall_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_drywall_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Painting: all walls, ceilings, trim</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_painting_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_painting_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_painting_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_painting_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Flooring per room (LVP, tile, or engineered -- no solid hardwood below grade)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_flooring_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_flooring_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_flooring_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_flooring_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Bathroom(s): complete scope including waterproofing and flood test</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_bathrooms_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_bathrooms_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_bathrooms_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_bathrooms_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Trim, doors, and hardware</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_trim_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_trim_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_trim_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_trim_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Stair upgrades (handrail, treads, risers per code)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_stairs_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_stairs_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_stairs_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_stairs_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Closet shelving and rods</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_closets_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_closets_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_closets_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_closets_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">All permits and inspections (framing, rough trades, insulation, final)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_permits_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_permits_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_permits_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_permits_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Contingency for hidden conditions (10-15% recommended)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_contingency_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_contingency_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_contingency_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_contingency_co"></div></div></div>
+
+<div id="s05_clarity_extras"></div>
+<button class="add-item-btn" onclick="addClarityItem()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Clarity Item</button>
+</div></div>
+</div>
+
+<!-- SECTION 6: ROOM LOG -->
+<div class="section-block" id="s06" data-section="s06">
+<div class="section-header"><div class="section-number">6</div><h2 class="section-title">Room Log</h2></div>
+<div class="seq-box"><strong>Required Sequence (moisture and egress gates are non-negotiable)</strong>
+<div class="seq-steps">
+<span class="seq-step">1. Moisture test (2-4 wks)</span><span class="seq-step">2. Radon test</span><span class="seq-step">3. HVAC / panel assess</span><span class="seq-step critical">4. ADDRESS MOISTURE</span><span class="seq-step">5. Radon pipe/system</span><span class="seq-step">6. Egress windows</span><span class="seq-step">7. Rigid foam on walls</span><span class="seq-step">8. Framing</span><span class="seq-step">9. Plumbing rough</span><span class="seq-step">10. Electrical rough</span><span class="seq-step">11. HVAC rough</span><span class="seq-step">12. Low-voltage wiring</span><span class="seq-step critical">13. ROUGH INSPECTIONS</span><span class="seq-step">14. Insulation</span><span class="seq-step critical">15. INSULATION INSPECTION</span><span class="seq-step">16. Drywall</span><span class="seq-step">17. Paint</span><span class="seq-step">18. Flooring</span><span class="seq-step">19. Trim + doors</span><span class="seq-step">20. Electrical trim</span><span class="seq-step">21. Plumbing trim</span><span class="seq-step">22. HVAC registers</span><span class="seq-step critical">23. FINAL INSPECTION</span><span class="seq-step">24. Clean</span>
+</div></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> The room log captures each planned room with dimensions, ceiling height, flooring type, and special features. This is the primary reference for material take-off and bid comparison. Each bedroom entry triggers an egress window requirement. Missing dimensions = material quantities cannot be calculated.</div>
+<div class="field-group"><div class="field-group-header">Room-by-Room Details</div><div class="field-group-body">
+<div class="table-scroll"><table class="room-table" id="room_table">
+<thead><tr><th style="min-width:110px;">Room</th><th style="min-width:100px;">Dimensions</th><th style="min-width:70px;">Sq Ft</th><th style="min-width:70px;">Ceiling Ht</th><th style="min-width:100px;">Flooring</th><th style="min-width:60px;">Egress?</th><th style="min-width:140px;">Special Features</th></tr></thead>
+<tbody id="room_tbody">
+<tr>
+<td><select data-field="rm_0_type"><option value="">--</option><option>Bedroom</option><option>Living / family room</option><option>Bathroom</option><option>Kitchen / kitchenette</option><option>Home theater</option><option>Home office</option><option>Gym / flex room</option><option>Laundry room</option><option>Utility / mechanical</option><option>Storage</option><option>Wet bar</option><option>Hallway</option></select></td>
+<td><input type="text" data-field="rm_0_dims" placeholder="e.g. 12x14 ft"></td>
+<td><input type="text" data-field="rm_0_sqft" placeholder="168"></td>
+<td><input type="text" data-field="rm_0_ht" placeholder="7'6&quot;"></td>
+<td><select data-field="rm_0_floor"><option value="">--</option><option>LVP</option><option>Tile</option><option>Carpet</option><option>Engineered HW</option><option>Polished concrete</option></select></td>
+<td><select data-field="rm_0_egress"><option value="">--</option><option>Yes -- required</option><option>No</option><option>Has door</option></select></td>
+<td><textarea data-field="rm_0_notes" placeholder="Egress window required. Sound insulation in ceiling. Closet: 3x8 ft walk-in." rows="3" oninput="autoGrow(this)"></textarea></td>
+</tr>
+<tr>
+<td><select data-field="rm_1_type"><option value="">--</option><option>Bedroom</option><option>Living / family room</option><option>Bathroom</option><option>Kitchen / kitchenette</option><option>Home theater</option><option>Home office</option><option>Gym / flex room</option><option>Laundry room</option><option>Utility / mechanical</option><option>Storage</option><option>Wet bar</option><option>Hallway</option></select></td>
+<td><input type="text" data-field="rm_1_dims" placeholder="e.g. 18x22 ft"></td>
+<td><input type="text" data-field="rm_1_sqft" placeholder="396"></td>
+<td><input type="text" data-field="rm_1_ht" placeholder="7'8&quot;"></td>
+<td><select data-field="rm_1_floor"><option value="">--</option><option>LVP</option><option>Tile</option><option>Carpet</option><option>Engineered HW</option><option>Polished concrete</option></select></td>
+<td><select data-field="rm_1_egress"><option value="">--</option><option>Yes -- required</option><option>No</option><option>Has door</option></select></td>
+<td><textarea data-field="rm_1_notes" placeholder="Family room. Theater setup -- HDMI conduit, speaker wire. Cold air return essential." rows="3" oninput="autoGrow(this)"></textarea></td>
+</tr>
+<tr>
+<td><select data-field="rm_2_type"><option value="">--</option><option>Bedroom</option><option>Living / family room</option><option>Bathroom</option><option>Kitchen / kitchenette</option><option>Home theater</option><option>Home office</option><option>Gym / flex room</option><option>Laundry room</option><option>Utility / mechanical</option><option>Storage</option><option>Wet bar</option><option>Hallway</option></select></td>
+<td><input type="text" data-field="rm_2_dims" placeholder="e.g. 8x10 ft"></td>
+<td><input type="text" data-field="rm_2_sqft" placeholder="80"></td>
+<td><input type="text" data-field="rm_2_ht" placeholder="7'4&quot;"></td>
+<td><select data-field="rm_2_floor"><option value="">--</option><option>LVP</option><option>Tile</option><option>Carpet</option><option>Engineered HW</option><option>Polished concrete</option></select></td>
+<td><select data-field="rm_2_egress"><option value="">--</option><option>Yes -- required</option><option>No</option><option>Has door</option></select></td>
+<td><textarea data-field="rm_2_notes" placeholder="3/4 bathroom. Slab cut needed for drain. Sewage ejector: assess grade." rows="3" oninput="autoGrow(this)"></textarea></td>
+</tr>
+</tbody></table></div>
+<div id="room_extras"></div>
+<button class="add-item-btn" onclick="addRoomRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Room</button>
+<div class="field-row" style="margin-top:16px;">
+<div class="field-unit"><div class="field-label">Total Finished Square Footage</div><div class="helper-text">Sum of all finished rooms. This is the primary unit for permit valuation, material take-off, and HVAC load calculation. Does not include unfinished utility / storage areas being left open.</div><textarea data-field="total_finished_sqft" placeholder="e.g. 950 sq ft finished (leaving 250 sq ft mechanical room unfinished). Bedroom 1: 168 sq ft, Family room: 396 sq ft, Bathroom: 80 sq ft, Hallway: 120 sq ft, Bedroom 2: 186 sq ft." rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Egress Window Count Required</div><div class="helper-text">Total egress windows required equals total bedroom count. Each bedroom must have one. Document here for bid comparison -- every bidding contractor must price the same egress scope.</div><textarea data-field="egress_count" placeholder="e.g. 2 egress windows required (2 bedrooms). Each: 5.7 sq ft opening, 20-in x 30-in casement. Well: corrugated steel, drain to sump, polycarbonate cover." rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+</div></div>
+</div>
+
+<!-- SECTION 7: PHOTOS -->
+<div class="section-block" id="s07" data-section="s07">
+<div class="section-header"><div class="section-number">7</div><h2 class="section-title">Photo Documentation</h2></div>
+<div class="field-group"><div class="field-group-header">Required Photos</div><div class="field-group-body">
+<div class="photo-checklist">
+<div class="photo-item"><input type="checkbox" data-field="photo_0"><span>Before: existing unfinished basement (all walls, ceiling, slab)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_1"><span>Moisture test results (calcium chloride test and RH probe readings)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_2"><span>Radon test result (kit or monitor reading)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_3"><span>Interior drain system installed before framing (if active moisture)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_4"><span>Rigid foam on concrete walls before framing (R-10 continuous)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_5"><span>Radon pipe sub-slab installation before concrete patch</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_6"><span>Egress window opening cut in foundation wall (with lintel)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_7"><span>Egress window installed: clear opening dimensions measured and photographed</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_8"><span>Window well drainage (gravel base before final grade)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_9"><span>Framing inspection sign-off card (passed)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_10"><span>All rough-in trades complete: plumbing, electrical, HVAC, low-voltage (pre-drywall)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_11"><span>Floating wall system: bottom plate gap from slab documented</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_12"><span>Insulation inspection sign-off card (passed before drywall)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_13"><span>Vapor barrier on slab before flooring installation</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_14"><span>After: completed basement -- all rooms, all angles</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_15"><span>Permit final inspection card (all permits closed)</span></div>
+</div>
+<div id="s07_photo_extras"></div>
+<button class="add-item-btn" onclick="addPhotoItem()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Photo Item</button>
+<div class="field-row" style="margin-top:16px;"><div class="field-unit"><div class="field-label">Photo Notes</div>
+<textarea data-field="photo_notes" placeholder="Moisture test: 3.8 lbs/1000 sq ft -- addressed with interior drain and sump before framing. Radon: 5.2 pCi/L -- full mitigation system installed. Egress: 2 windows, both passed inspection." rows="2" oninput="autoGrow(this)"></textarea></div></div>
+</div></div>
+</div>
+
+<!-- SECTION 8: SIGNATURES -->
+<div class="section-block" id="s08" data-section="s08">
+<div class="section-header"><div class="section-number">8</div><h2 class="section-title">Signatures &amp; Verification</h2></div>
+<div class="field-group"><div class="field-group-header">Data Collector</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Collector Name</div><textarea data-field="sig_collector_name" placeholder="Full name" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Company</div><textarea data-field="sig_collector_company" placeholder="Company name" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Utah DOPL License # (R100 / B100)</div><div class="helper-text">Basement finishing: R100 (Residential) or B100. Ask every bidding contractor: (1) What moisture testing do you do before framing? (2) What insulation system do you use on concrete walls? (3) Is your floating wall system included? Correct answers: moisture test, rigid foam R-10 (not fiberglass-only against concrete), floating bottom plate. Wrong answers: "we just use a vapor barrier," "fiberglass batts," "we don't float the walls."</div><textarea data-field="sig_collector_dopl" placeholder="e.g. R100-XXXXXX or B100-XXXXXX" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Moisture &amp; Insulation Method Confirmed</div><div class="helper-text">The two most diagnostic quality indicators in basement finishing. Moisture test before framing = quality contractor. Rigid foam R-10 on walls = correct Utah insulation method. Document the bidding contractor's stated approach here for direct comparison across bids.</div>
+<select data-field="sig_moisture_method"><option value="">-- Contractor's Stated Method --</option><option>Moisture test + rigid foam R-10 on walls + floating wall (quality)</option><option>Rigid foam on walls, no moisture test mentioned (ask about testing)</option><option>Fiberglass batts directly on concrete (incorrect -- moisture trap)</option><option>Vapor barrier only, no rigid foam (insufficient per Utah energy code)</option><option>Not specified -- must ask</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Data Collector Signature</div></div>
+<div class="field-unit"><div class="field-label">Date</div><input type="date" data-field="sig_collector_date"></div>
+</div>
+<div id="s08_coll_extras"></div>
+<button class="add-item-btn" onclick="addItem('s08_coll_extras','Collector Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Collector Note</button>
+</div></div>
+<div class="field-group"><div class="field-group-header">Homeowner Acknowledgment</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit"><div class="field-label">Homeowner Name</div><textarea data-field="sig_ho_name" placeholder="Homeowner full name" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div></div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Homeowner Signature</div></div>
+<div class="field-unit"><div class="field-label">Date</div><input type="date" data-field="sig_ho_date"></div>
+</div>
+<div id="s08_ho_extras"></div>
+<button class="add-item-btn" onclick="addItem('s08_ho_extras','Acknowledgment Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Acknowledgment Note</button>
+</div></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> GPS and timestamp auto-captured on Save. Project type (ADU vs. personal), bedroom count (egress triggers), moisture history, radon test result, HVAC assessment, and moisture/insulation method confirmed are the six most critical fields for generating a quality-differentiated O-03 bid scope. Moisture method confirmation is the single most diagnostic quality indicator in Utah basement finishing.</div>
+</div>
+
+</div><!-- /content-area -->
+<footer class="document-footer">
+  <span>Basement Finishing (O-03) Field Data Collection v1.0</span>
+  <span>UtahBidScopes.com</span>
+  <span>&copy; 2026 Utah Home and Garden Ltd Co. All rights reserved.</span>
+</footer>
+<div class="export-overlay" id="exportOverlay">
+  <div class="export-panel">
+    <div class="export-title">Save &amp; Export</div>
+    <div class="export-subtitle" id="exportSummary">Completeness summary loading...</div>
+    <div class="gap-list" id="gapList" style="display:none"></div>
+    <div class="export-option" onclick="saveJSON()"><div class="export-icon json">{ }</div><div class="export-text"><h3>Save Project Data (.ubsfield)</h3><p>Structured data file. Reload anytime to continue or send to AI processing.</p></div></div>
+    <div class="export-option" onclick="exportPDF()"><div class="export-icon pdf">PDF</div><div class="export-text"><h3>Export as PDF</h3><p>Clean, print-ready PDF with all fields and helper text visible.</p></div></div>
+    <button class="export-cancel" onclick="closeExport()">Cancel</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+function autoGrow(el){if(el&&el.style){el.style.height="auto";el.style.height=el.scrollHeight+"px";}}
+document.addEventListener("input",function(e){if(e.target.tagName==="TEXTAREA")autoGrow(e.target);});
+document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll("textarea").forEach(function(ta){if(ta.value){autoGrow(ta);}else if(ta.placeholder){ta.value=ta.placeholder;autoGrow(ta);ta.value="";}});});
+var helpersOn=false;
+function toggleHelpers(){helpersOn=!helpersOn;document.body.classList.toggle("helpers-visible",helpersOn);var b=document.getElementById("helperBtn");b.textContent=helpersOn?"Hide Helpers":"Show Helpers";b.classList.toggle("active",helpersOn);}
+function updateProgress(){
+  var sections=document.querySelectorAll(".section-block");var bar=document.getElementById("progressBar");bar.innerHTML="";
+  var total=0,filled=0;
+  sections.forEach(function(sec){
+    var inputs=sec.querySelectorAll("input[data-field],select[data-field],textarea[data-field]");var secFilled=false;
+    inputs.forEach(function(i){
+      if(i.type==="checkbox"||i.type==="radio"){if(i.checked){secFilled=true;filled++;}total++;}
+      else if(i.tagName==="SELECT"){total++;if(i.selectedIndex>0){secFilled=true;filled++;}}
+      else{total++;if(i.value&&i.value.trim()){secFilled=true;filled++;}}
+    });
+    var pip=document.createElement("div");pip.className="progress-pip"+(secFilled?" filled":"");bar.appendChild(pip);
+  });
+  var pct=total?Math.round(filled/total*100):0;document.getElementById("progressText").textContent=pct+"%";
+}
+document.addEventListener("input",updateProgress);document.addEventListener("change",updateProgress);setTimeout(updateProgress,500);
+function showToast(msg,type){var t=document.getElementById("toast");t.textContent=msg;t.className="toast "+type;setTimeout(function(){t.className="toast";},4000);}
+function openExport(){
+  var gaps=[];
+  function chk(f,msg){var el=document.querySelector("[data-field="+JSON.stringify(f)+"]");if(!el||!(el.tagName==="SELECT"?el.selectedIndex>0:el.value.trim()))gaps.push(msg);}
+  chk("project_type","Project type (ADU vs. personal) not captured -- ADU compliance scope cannot be generated. Marked TBD.");
+  chk("bedroom_count","Bedroom count not captured -- egress window requirement cannot be determined. Marked TBD.");
+  chk("moisture_history","Moisture history not captured -- moisture mitigation scope cannot be generated. Marked TBD.");
+  chk("radon_result","Radon test result not captured -- radon system scope cannot be generated. Marked TBD.");
+  chk("hvac_assessment","HVAC assessment not captured -- duct extension and capacity scope cannot be generated. Marked TBD.");
+  chk("sig_moisture_method","Moisture and insulation method confirmation not captured -- primary quality comparison field missing. Marked TBD.");
+  var allInputs=document.querySelectorAll("input[data-field],select[data-field],textarea[data-field]");
+  var total=allInputs.length,filled=0;
+  allInputs.forEach(function(el){if(el.type==="checkbox"||el.type==="radio"){if(el.checked)filled++;}else if(el.tagName==="SELECT"){if(el.selectedIndex>0)filled++;}else{if(el.value&&el.value.trim())filled++;}});
+  var pct=total?Math.round(filled/total*100):0;
+  var summary=pct+"% complete -- "+filled+" of "+total+" fields captured.";
+  if(gaps.length)summary+=" "+gaps.length+" critical gap"+(gaps.length>1?"s":"")+" identified.";
+  document.getElementById("exportSummary").textContent=summary;
+  var gl=document.getElementById("gapList");
+  if(gaps.length){gl.innerHTML=gaps.map(function(g){return "<div style='margin-bottom:5px;'>"+g+"</div>";}).join("");gl.style.display="block";}
+  else{gl.innerHTML="";gl.style.display="none";}
+  document.getElementById("exportOverlay").classList.add("show");
+}
+function closeExport(){document.getElementById("exportOverlay").classList.remove("show");}
+function collectData(){
+  var fields={},radioGroups={};
+  document.querySelectorAll("[data-field]").forEach(function(el){
+    var f=el.getAttribute("data-field");
+    if(el.type==="checkbox")fields[f]=el.checked;
+    else if(el.type==="radio"){if(el.checked)radioGroups[el.name]=el.value;}
+    else if(el.tagName==="SELECT")fields[f]={value:el.value,selectedIndex:el.selectedIndex};
+    else fields[f]=el.value;
+  });
+  return{meta:{doc:"UBS-O03 Basement Finishing Field Data",version:"1.0",timestamp:new Date().toISOString(),gps:{lat:null,lon:null}},fields:fields,radioGroups:radioGroups};
+}
+function saveJSON(){
+  closeExport();var data=collectData();
+  var addr=document.querySelector("[data-field=property_address]");
+  var slug=addr&&addr.value.trim()?addr.value.trim().replace(/[^a-zA-Z0-9]/g,"-").substring(0,30):"O03";
+  var fn="UBS-O03-"+slug+"-"+new Date().toISOString().slice(0,10)+".ubsfield";
+  var str=JSON.stringify(data,null,2);
+  if(navigator.geolocation){navigator.geolocation.getCurrentPosition(function(pos){data.meta.gps={lat:pos.coords.latitude,lon:pos.coords.longitude};str=JSON.stringify(data,null,2);doSave(str,fn);},function(){doSave(str,fn);},{timeout:5000});}
+  else{doSave(str,fn);}
+}
+function doSave(str,fn){
+  if(navigator.share&&navigator.canShare){try{var file=new File([str],fn,{type:"application/json"});if(navigator.canShare({files:[file]})){navigator.share({files:[file],title:fn});showToast("Share menu opened","success");return;}}catch(e){}}
+  if(!(/Android|iPhone|iPad/i.test(navigator.userAgent))||window.innerWidth>=768){
+    try{var blob=new Blob([str],{type:"application/json"});var url=URL.createObjectURL(blob);var a=document.createElement("a");a.href=url;a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url);},1000);showToast("Saved: "+fn,"success");return;}catch(e){}
+  }
+  mobileSave(str,fn);
+}
+function mobileSave(str,fn){
+  var escaped=str.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  var content="<!DOCTYPE html><html><head><meta charset=UTF-8><meta name=viewport content=width=device-width,initial-scale=1><title>"+fn+"</title>"
+    +"<style>*{margin:0;padding:0;box-sizing:border-box;}body{font-family:-apple-system,sans-serif;padding:20px;background:#f5f7f9;}"
+    +".hdr{background:#3b82b6;color:#fff;padding:16px 20px;border-radius:8px 8px 0 0;font-weight:600;}"
+    +".acts{background:#fff;padding:16px;display:flex;gap:10px;flex-wrap:wrap;border-bottom:1px solid #e0e0e0;}"
+    +".btn{padding:12px 20px;border:none;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer;flex:1;min-width:130px;}"
+    +".bc{background:#3b82b6;color:#fff;}.be{background:#4d5d6b;color:#fff;}"
+    +".msg{padding:12px 16px;background:#e8f5e9;color:#2e7d32;font-size:14px;display:none;}"
+    +".inst{background:#fff;padding:12px 16px;font-size:13px;color:#666;border-bottom:1px solid #e0e0e0;}"
+    +".data{background:#fff;padding:16px;border-radius:0 0 8px 8px;overflow:auto;max-height:50vh;}"
+    +"pre{font-size:11px;white-space:pre-wrap;word-break:break-all;user-select:all;-webkit-user-select:all;}"
+    +"</style></head><body>"
+    +"<div class=hdr>"+fn+"</div>"
+    +"<div class=acts><button class='btn bc' id=cbtn>Copy</button><button class='btn be' id=ebtn>Email</button></div>"
+    +"<div class=msg id=cmsg>Copied! Save as .ubsfield</div>"
+    +"<div class=inst><b>Samsung:</b> Tap Copy, paste into Drive or email. Save with .ubsfield extension.</div>"
+    +"<div class=data><pre id=dta>"+escaped+"</pre></div>"
+    +"</body></html>";
+  var w=window.open("","_blank");
+  if(w){
+    w.document.open();w.document.write(content);w.document.close();
+    setTimeout(function(){
+      try{
+        w.document.getElementById("cbtn").onclick=function(){
+          w.navigator.clipboard.writeText(w.document.getElementById("dta").textContent).then(function(){var m=w.document.getElementById("cmsg");m.style.display="block";setTimeout(function(){m.style.display="none";},3000);}).catch(function(){var r=w.document.createRange();r.selectNode(w.document.getElementById("dta"));w.getSelection().removeAllRanges();w.getSelection().addRange(r);w.document.execCommand("copy");});
+        };
+        w.document.getElementById("ebtn").onclick=function(){w.location.href="mailto:?subject="+encodeURIComponent("UBS-O03 Basement Finishing Field Data")+"&body="+encodeURIComponent(w.document.getElementById("dta").textContent);};
+      }catch(e){}
+    },300);
+    showToast("Save page opened","success");
+  }else{
+    navigator.clipboard.writeText(str).then(function(){showToast("Copied to clipboard","success");}).catch(function(){showToast("Allow popups and try again","error");});
+  }
+}
+function exportPDF(){closeExport();document.body.classList.add("helpers-visible");setTimeout(function(){try{window.print();}catch(e){showToast("Use browser Print to save as PDF","error");}},500);}
+function loadFromFile(ev){
+  var f=ev.target.files[0];if(!f)return;
+  var r=new FileReader();r.onload=function(e){
+    try{
+      var d=JSON.parse(e.target.result);
+      if(d.fields)Object.keys(d.fields).forEach(function(fid){var el=document.querySelector("[data-field="+JSON.stringify(fid)+"]");if(!el)return;var v=d.fields[fid];if(el.type==="checkbox")el.checked=!!v;else if(el.type==="radio")el.checked=(el.value===v);else if(el.tagName==="SELECT"){if(typeof v==="object"&&v.selectedIndex!==undefined)el.selectedIndex=v.selectedIndex;else el.value=v;}else el.value=v||"";});
+      if(d.radioGroups)Object.keys(d.radioGroups).forEach(function(name){var radio=document.querySelector("input[type=radio][name="+JSON.stringify(name)+"][value="+JSON.stringify(d.radioGroups[name])+"]");if(radio)radio.checked=true;});
+      document.querySelectorAll("textarea").forEach(function(ta){if(ta.value){autoGrow(ta);}else if(ta.placeholder){ta.value=ta.placeholder;autoGrow(ta);ta.value="";}});
+      updateProgress();showToast("Loaded: "+f.name,"success");
+    }catch(err){showToast("Error: "+err.message,"error");}
+  };r.readAsText(f);ev.target.value="";
+}
+function clearAll(){
+  if(!confirm("Clear ALL data? This cannot be undone."))return;
+  document.querySelectorAll("input[data-field],textarea[data-field]").forEach(function(el){if(el.type==="checkbox"||el.type==="radio")el.checked=false;else el.value="";});
+  document.querySelectorAll("select[data-field]").forEach(function(el){el.selectedIndex=0;});
+  document.querySelectorAll("input[type=radio]").forEach(function(el){el.checked=false;});
+  document.querySelectorAll("[id$=_extras]").forEach(function(c){c.innerHTML="";});
+  document.querySelectorAll("textarea[data-field]").forEach(function(ta){if(ta.placeholder){ta.value=ta.placeholder;autoGrow(ta);ta.value="";}});
+  updateProgress();showToast("All data cleared","success");
+}
+var addedCount=0;
+function addItem(cId,label){
+  addedCount++;var c=document.getElementById(cId);if(!c)return;
+  var div=document.createElement("div");div.className="added-item";
+  var hdr=document.createElement("div");hdr.style.cssText="display:flex;justify-content:space-between;align-items:start;gap:8px;margin-bottom:8px;";
+  var lbl=document.createElement("div");lbl.className="field-label";lbl.textContent=label+" (Added)";
+  var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.onclick=function(){div.remove();updateProgress();};
+  hdr.appendChild(lbl);hdr.appendChild(rm);
+  var ta=document.createElement("textarea");ta.setAttribute("data-field","added_item_"+addedCount);ta.placeholder="Enter details";ta.rows=2;ta.style.cssText="resize:vertical;min-height:40px;width:100%;";ta.addEventListener("input",function(){autoGrow(ta);});
+  div.appendChild(hdr);div.appendChild(ta);c.appendChild(div);updateProgress();
+}
+function addScopeRow(extrasId){
+  addedCount++;var id=addedCount;var c=document.getElementById(extrasId);if(!c)return;
+  var div=document.createElement("div");div.className="added-item";
+  var wrap=document.createElement("div");wrap.style.cssText="display:flex;gap:8px;align-items:start;";
+  var chk=document.createElement("input");chk.type="checkbox";chk.setAttribute("data-field","added_scope_"+id+"_chk");chk.style.cssText="width:auto;margin-top:10px;accent-color:var(--copper);flex-shrink:0;";
+  var mid=document.createElement("div");mid.style.flex="1";
+  var lbl=document.createElement("div");lbl.className="field-label";lbl.textContent="Custom Scope Item";
+  var ta1=document.createElement("textarea");ta1.setAttribute("data-field","added_scope_"+id+"_item");ta1.placeholder="Scope item description";ta1.rows=2;ta1.style.cssText="margin-bottom:6px;resize:vertical;min-height:40px;width:100%;";ta1.addEventListener("input",function(){autoGrow(ta1);});
+  var ta2=document.createElement("textarea");ta2.setAttribute("data-field","added_scope_"+id+"_note");ta2.placeholder="Notes / specifications";ta2.rows=3;ta2.style.cssText="resize:vertical;min-height:60px;width:100%;overflow:auto;";ta2.addEventListener("input",function(){autoGrow(ta2);});
+  var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.style.flexShrink="0";rm.onclick=function(){div.remove();updateProgress();};
+  mid.appendChild(lbl);mid.appendChild(ta1);mid.appendChild(ta2);wrap.appendChild(chk);wrap.appendChild(mid);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+function addRespRow(){
+  addedCount++;var name="added_resp_"+addedCount;var c=document.getElementById("s04_resp_extras");if(!c)return;
+  var div=document.createElement("div");div.className="added-item";
+  var wrap=document.createElement("div");wrap.style.cssText="display:flex;gap:8px;align-items:start;flex-wrap:wrap;";
+  var ta=document.createElement("textarea");ta.setAttribute("data-field",name+"_item");ta.placeholder="Responsibility item";ta.rows=1;ta.style.cssText="flex:1;min-width:200px;resize:vertical;min-height:34px;";ta.addEventListener("input",function(){autoGrow(ta);});
+  var rw=document.createElement("div");rw.style.cssText="display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-top:4px;";
+  ["contractor","owner","shared"].forEach(function(v){
+    var lbl=document.createElement("label");lbl.style.cssText="font-size:12px;white-space:nowrap;display:flex;align-items:center;gap:3px;";
+    var rb=document.createElement("input");rb.type="radio";rb.name=name;rb.value=v;rb.style.cssText="width:auto;accent-color:var(--copper);";
+    lbl.appendChild(rb);lbl.appendChild(document.createTextNode(v.charAt(0).toUpperCase()+v.slice(1)));rw.appendChild(lbl);
+  });
+  var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(ta);wrap.appendChild(rw);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+function addClarityItem(){
+  addedCount++;var id=addedCount;var c=document.getElementById("s05_clarity_extras");if(!c)return;
+  var div=document.createElement("div");div.className="clarity-card added-item";div.style.marginTop="10px";
+  var hdr=document.createElement("div");hdr.style.cssText="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 14px;background:var(--cream);border-bottom:1px solid var(--section-divider);";
+  var ta=document.createElement("textarea");ta.setAttribute("data-field","added_clar_"+id+"_title");ta.placeholder="Scope item to clarify";ta.rows=1;ta.style.cssText="flex:1;resize:vertical;min-height:30px;border:none;background:transparent;font-size:13px;";ta.addEventListener("input",function(){autoGrow(ta);});
+  var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.onclick=function(){div.remove();updateProgress();};
+  hdr.appendChild(ta);hdr.appendChild(rm);
+  var row=document.createElement("div");row.className="clarity-row";
+  ["Included","Excluded","Owner Furnished","Change Order"].forEach(function(lbl,i){
+    var cell=document.createElement("div");cell.className="clarity-cell";
+    var sp=document.createElement("span");sp.textContent=lbl;
+    var ck=document.createElement("input");ck.type="checkbox";ck.setAttribute("data-field","added_clar_"+id+"_"+i);ck.style.cssText="accent-color:var(--copper);width:18px;height:18px;";
+    cell.appendChild(sp);cell.appendChild(ck);row.appendChild(cell);
+  });
+  div.appendChild(hdr);div.appendChild(row);c.appendChild(div);updateProgress();
+}
+function addRoomRow(){
+  addedCount++;var id=addedCount;var tb=document.getElementById("room_tbody");if(!tb)return;var tr=document.createElement("tr");
+  var typeOpts=[["","--"],["Bedroom","Bedroom"],["Living / family room","Living / family room"],["Bathroom","Bathroom"],["Kitchen / kitchenette","Kitchen / kitchenette"],["Home theater","Home theater"],["Home office","Home office"],["Gym / flex room","Gym / flex room"],["Laundry room","Laundry room"],["Utility / mechanical","Utility / mechanical"],["Storage","Storage"],["Wet bar","Wet bar"],["Hallway","Hallway"]];
+  var floorOpts=[["","--"],["LVP","LVP"],["Tile","Tile"],["Carpet","Carpet"],["Engineered HW","Engineered HW"],["Polished concrete","Polished concrete"]];
+  var egrOpts=[["","--"],["Yes -- required","Yes -- required"],["No","No"],["Has door","Has door"]];
+  var s1=document.createElement("select");s1.setAttribute("data-field","rm_"+id+"_type");typeOpts.forEach(function(o){var op=document.createElement("option");op.value=o[0];op.textContent=o[1];s1.appendChild(op);});
+  var i1=document.createElement("input");i1.type="text";i1.setAttribute("data-field","rm_"+id+"_dims");i1.placeholder="Dims";
+  var i2=document.createElement("input");i2.type="text";i2.setAttribute("data-field","rm_"+id+"_sqft");i2.placeholder="Sq ft";
+  var i3=document.createElement("input");i3.type="text";i3.setAttribute("data-field","rm_"+id+"_ht");i3.placeholder="Ht";
+  var s2=document.createElement("select");s2.setAttribute("data-field","rm_"+id+"_floor");floorOpts.forEach(function(o){var op=document.createElement("option");op.value=o[0];op.textContent=o[1];s2.appendChild(op);});
+  var s3=document.createElement("select");s3.setAttribute("data-field","rm_"+id+"_egress");egrOpts.forEach(function(o){var op=document.createElement("option");op.value=o[0];op.textContent=o[1];s3.appendChild(op);});
+  var ta=document.createElement("textarea");ta.setAttribute("data-field","rm_"+id+"_notes");ta.placeholder="Notes";ta.rows=3;ta.oninput=function(){autoGrow(this);};
+  [s1,i1,i2,i3,s2,s3,ta].forEach(function(el){var td=document.createElement("td");td.appendChild(el);tr.appendChild(td);});
+  var tdr=document.createElement("td");var rm=document.createElement("button");rm.className="remove-row-btn";rm.innerHTML="&times;";rm.onclick=function(){tr.remove();updateProgress();};tdr.appendChild(rm);tr.appendChild(tdr);
+  tb.appendChild(tr);updateProgress();
+}
+function addPhotoItem(){
+  addedCount++;var id=addedCount;var c=document.getElementById("s07_photo_extras");if(!c)return;
+  var div=document.createElement("div");div.className="added-item";
+  var wrap=document.createElement("div");wrap.style.cssText="display:flex;gap:8px;align-items:start;";
+  var chk=document.createElement("input");chk.type="checkbox";chk.setAttribute("data-field","added_photo_"+id+"_chk");chk.style.cssText="width:auto;accent-color:var(--copper);margin-top:8px;flex-shrink:0;";
+  var ta=document.createElement("textarea");ta.setAttribute("data-field","added_photo_"+id+"_desc");ta.placeholder="Photo description";ta.rows=1;ta.style.cssText="flex:1;resize:vertical;min-height:34px;";ta.addEventListener("input",function(){autoGrow(ta);});
+  var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.style.flexShrink="0";rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(chk);wrap.appendChild(ta);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+window.addEventListener("scroll",function(){
+  var sections=document.querySelectorAll(".section-block");var links=document.querySelectorAll(".section-nav a");var current="";
+  sections.forEach(function(s){if(window.scrollY>=s.offsetTop-120)current=s.id;});
+  links.forEach(function(l){l.classList.toggle("active",l.getAttribute("href")==="#"+current);});
+});
+</script>
+</body></html>

@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Utah Bid Scopes &mdash; Outdoor &amp; Landscape Lighting (N-06) Field Data Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--copper:#3b82b6;--copper-light:#5a9fd4;--copper-glow:rgba(59,130,182,0.08);--charcoal:#4d5d6b;--cream:#f5f7f9;--warm-white:#ffffff;--sand:#e8ecf0;--sand-light:#f0f3f6;--stone:#b8c4ce;--text-primary:#2c3338;--text-secondary:#5f6b73;--text-helper:#8b959e;--field-bg:#ffffff;--field-border:#d1d7dd;--section-divider:#e8ecf0;--alert-bg:#f0f6fc;--alert-border:#3b82b6;}
+@media print{.no-print{display:none!important;}.helper-text{display:block!important;font-size:8pt;color:#666;}.document-header,.field-group-header,.ai-note,.photo-item,.document-footer{-webkit-print-color-adjust:exact;print-color-adjust:exact;}.add-item-btn,.remove-row-btn,.remove-item-btn{display:none!important;}.toast,.export-overlay{display:none!important;}input::placeholder,textarea::placeholder{color:transparent!important;}}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'IBM Plex Sans',sans-serif;font-weight:400;font-size:14px;line-height:1.55;color:var(--text-primary);background:var(--sand-light);}
+.document-container{max-width:900px;margin:0 auto;background:var(--warm-white);box-shadow:0 2px 40px rgba(0,0,0,0.08);}
+.document-header{background:var(--warm-white);padding:40px 48px 36px;position:relative;overflow:hidden;border-bottom:3px solid var(--copper);}
+.document-header::before{content:'';position:absolute;top:0;right:0;width:260px;height:100%;background:linear-gradient(135deg,transparent 40%,rgba(59,130,182,0.04));pointer-events:none;}
+.brand-line{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--copper);margin-bottom:14px;}
+.document-title{font-family:'DM Serif Display',serif;font-size:32px;font-weight:400;line-height:1.2;color:var(--copper);margin-bottom:8px;}
+.document-subtitle{font-size:14px;font-weight:300;color:var(--text-secondary);max-width:520px;}
+.doc-id-strip{display:flex;gap:24px;margin-top:20px;padding-top:16px;border-top:1px solid var(--section-divider);flex-wrap:wrap;}
+.doc-id-item{font-family:'IBM Plex Mono',monospace;font-size:11px;flex-shrink:0;}.doc-id-item:last-child{flex:1;}
+.doc-id-item label{color:var(--text-secondary);display:block;margin-bottom:2px;}
+.doc-id-item input{color:var(--text-primary);background:transparent;border:none;border-bottom:1px solid var(--field-border);font-family:inherit;font-size:inherit;padding:2px 0;width:140px;outline:none;}
+.doc-id-item:last-child input{width:100%;}.doc-id-item input::placeholder{color:var(--text-helper);}.doc-id-item input:focus{border-bottom-color:var(--copper);}
+.toolbar{position:sticky;top:0;z-index:100;background:var(--warm-white);border-bottom:1px solid var(--section-divider);padding:8px 24px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.tb{font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;padding:6px 14px;border:1px solid var(--field-border);border-radius:4px;background:var(--warm-white);color:var(--text-secondary);cursor:pointer;transition:all 0.15s;white-space:nowrap;}
+.tb:hover{border-color:var(--copper);color:var(--copper);}.tb.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.tb-save{background:var(--copper);color:#fff;border-color:var(--copper);}.tb-save:hover{background:#2d6da0;}
+.progress-bar{display:flex;gap:3px;align-items:center;margin-left:auto;}
+.progress-pip{width:8px;height:8px;border-radius:50%;background:var(--sand);transition:background 0.3s;}.progress-pip.filled{background:var(--copper);}
+.progress-text{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--stone);margin-left:6px;}
+.section-nav{position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:4px;max-height:80vh;overflow-y:auto;}
+.section-nav a{display:block;width:28px;height:28px;border-radius:50%;background:var(--warm-white);border:1px solid var(--section-divider);color:var(--text-secondary);font-size:10px;font-weight:600;text-align:center;line-height:28px;text-decoration:none;transition:all 0.15s;}
+.section-nav a:hover,.section-nav a.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.content-area{padding:0 48px 48px;}
+.section-block{padding-top:32px;}
+.section-header{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--copper);margin-bottom:20px;}
+.section-number{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--copper);background:var(--copper-glow);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.section-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--charcoal);}
+.field-group{margin-bottom:24px;border:1px solid var(--section-divider);border-radius:6px;overflow:hidden;}
+.field-group-header{background:var(--copper);color:#fff;padding:10px 16px;font-weight:600;font-size:13px;letter-spacing:0.3px;}
+.field-group-body{padding:16px;}
+.field-row{display:flex;gap:16px;margin-bottom:12px;}
+.field-unit{flex:1;min-width:140px;}
+.field-label{font-size:12px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:4px;}
+.helper-text{display:none;font-size:11px;color:var(--text-helper);margin-top:2px;font-style:italic;margin-bottom:4px;}
+.helpers-visible .helper-text{display:block;}
+input,select,textarea{width:100%;padding:8px 10px;font-family:'IBM Plex Sans',sans-serif;font-size:13px;border:1px solid var(--field-border);border-radius:4px;background:var(--field-bg);color:var(--text-primary);transition:border-color 0.15s,box-shadow 0.15s;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--copper);box-shadow:0 0 0 3px rgba(59,130,182,0.1);}
+textarea{resize:vertical;min-height:60px;overflow:auto;}
+.photo-checklist{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.photo-item{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;background:var(--cream);border-radius:5px;border:1px solid var(--section-divider);}
+.photo-item input[type=checkbox]{accent-color:var(--copper);margin-top:3px;width:auto;}
+.ai-note{background:var(--alert-bg);border-left:3px solid var(--alert-border);padding:10px 14px;margin:12px 0;border-radius:0 5px 5px 0;font-size:12px;color:var(--text-secondary);}
+.ai-note strong{color:var(--copper);font-size:11px;text-transform:uppercase;letter-spacing:0.5px;}
+.warn-box{background:#fff8e1;border-left:3px solid #f59e0b;padding:12px 16px;border-radius:0 6px 6px 0;font-size:12px;color:#78350f;margin:12px 0;}
+.warn-box strong{display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;color:#d97706;}
+.scope-table{width:100%;border-collapse:collapse;font-size:13px;}
+.scope-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.scope-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.scope-table tr:hover{background:var(--copper-glow);}
+.scope-table input[type=checkbox]{accent-color:var(--copper);width:auto;}
+.scope-table textarea{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-height:60px;resize:vertical;overflow:auto;}
+.scope-table td:first-child{min-width:34px;width:34px;}.scope-table td:nth-child(2){min-width:240px;}.scope-table td:nth-child(3){min-width:220px;}
+.resp-table{width:100%;border-collapse:collapse;font-size:13px;}
+.resp-table th{text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.resp-table th:first-child{text-align:left;}.resp-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:middle;}
+.resp-table td:not(:first-child){text-align:center;}.resp-table input[type=radio]{accent-color:var(--copper);width:auto;}
+.clarity-card{border:1px solid var(--section-divider);border-radius:6px;margin-bottom:10px;overflow:hidden;}
+.clarity-card-title{background:var(--cream);padding:9px 14px;font-size:13px;font-weight:500;color:var(--charcoal);border-bottom:1px solid var(--section-divider);}
+.clarity-row{display:flex;flex-wrap:wrap;}
+.clarity-cell{flex:1;min-width:80px;padding:10px 14px;display:flex;flex-direction:column;align-items:center;gap:5px;border-right:1px solid var(--section-divider);}
+.clarity-cell:last-child{border-right:none;}
+.clarity-cell span{font-size:10px;color:var(--text-secondary);font-weight:600;text-transform:uppercase;letter-spacing:0.4px;}
+.clarity-cell input[type=checkbox]{accent-color:var(--copper);width:18px;height:18px;}
+.zone-table{width:100%;border-collapse:collapse;font-size:13px;}
+.zone-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.zone-table td{padding:6px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.zone-table input[type=text],.zone-table input[type=number]{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;}
+.zone-table select{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;}
+.zone-table textarea{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;resize:vertical;overflow:auto;}
+.add-item-btn{display:flex;align-items:center;gap:6px;margin-top:12px;padding:8px 16px;font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;color:var(--copper);background:transparent;border:1px dashed var(--copper);border-radius:5px;cursor:pointer;transition:all 0.15s;width:100%;justify-content:center;}
+.add-item-btn:hover{background:var(--copper-glow);border-style:solid;}
+.add-item-btn svg{width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2;}
+.remove-row-btn,.remove-item-btn{background:none;border:none;color:#c0392b;cursor:pointer;font-size:16px;padding:2px 6px;opacity:0.4;transition:opacity 0.15s;line-height:1;}
+.remove-row-btn:hover,.remove-item-btn:hover{opacity:1;}
+.added-item{border:1px solid var(--section-divider);border-radius:5px;padding:14px 16px;margin-top:10px;background:var(--cream);animation:slideIn 0.2s ease;}
+@keyframes slideIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+.sig-line{border-bottom:1px solid var(--charcoal);min-height:36px;margin:8px 0 4px;width:100%;}
+.sig-label{font-size:10px;color:var(--text-helper);text-transform:uppercase;letter-spacing:0.5px;}
+.export-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;justify-content:center;align-items:center;}
+.export-overlay.show{display:flex;}
+.export-panel{background:#fff;border-radius:10px;padding:32px;max-width:480px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.3);max-height:90vh;overflow-y:auto;}
+.export-title{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:8px;}
+.export-subtitle{font-size:13px;color:var(--text-secondary);margin-bottom:20px;}
+.gap-list{max-height:200px;overflow-y:auto;font-size:12px;color:#c0392b;margin:8px 0 16px;padding:8px;background:#fef6f6;border-radius:5px;line-height:1.6;}
+.export-option{display:flex;gap:14px;padding:14px;border:1px solid var(--section-divider);border-radius:8px;cursor:pointer;transition:all 0.15s;margin-bottom:10px;}
+.export-option:hover{border-color:var(--copper);background:var(--copper-glow);}
+.export-icon{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0;}
+.export-icon.json{background:#e8f5e9;color:#2e7d32;}.export-icon.pdf{background:#fce4ec;color:#c62828;}
+.export-text h3{font-size:14px;margin-bottom:2px;}.export-text p{font-size:12px;color:var(--text-secondary);}
+.export-cancel{width:100%;padding:10px;border:1px solid var(--section-divider);border-radius:6px;background:transparent;color:var(--text-secondary);cursor:pointer;font-size:13px;margin-top:6px;}
+.toast{position:fixed;bottom:24px;right:24px;padding:12px 20px;border-radius:6px;color:#fff;font-size:13px;font-weight:500;z-index:300;animation:slideIn 0.3s ease;display:none;}
+.toast.success{background:#2e7d32;display:block;}.toast.error{background:#c62828;display:block;}
+.document-footer{padding:24px 48px;background:var(--cream);color:var(--text-secondary);font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:2px solid var(--copper);}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px;}
+select{min-width:0;max-width:100%;}td select,td input,td textarea{min-width:60px;}
+@media(max-width:768px){.document-header{padding:28px 24px 24px;}.document-title{font-size:24px;}.content-area{padding:0 16px 32px;}.field-row{flex-direction:column;}.photo-checklist{grid-template-columns:1fr;}.section-nav{display:none;}.document-footer{flex-direction:column;padding:20px 24px;}.doc-id-strip{gap:16px;}.doc-id-item input{width:120px;}.clarity-row{flex-direction:column;}.clarity-cell{flex-direction:row;justify-content:space-between;border-right:none;border-bottom:1px solid var(--section-divider);}}
+</style></head>
+<body><div class="document-container" id="docContainer">
+<header class="document-header">
+  <div class="brand-line">UtahBidScopes&trade; by UtahHomeandGarden.com</div>
+  <h1 class="document-title">Outdoor &amp; Landscape Lighting &mdash; Field Data Collection</h1>
+  <p class="document-subtitle">Category N-06 | Utah License: S200 / S330. Landscape lighting, path lights, accent lights, exterior home lighting, and outdoor lighting design.</p>
+  <div class="doc-id-strip">
+    <div class="doc-id-item"><label>DOC ID</label><div class="helper-text">Auto-assigned or enter tracking ID.</div><input type="text" data-field="doc_id" placeholder="UBS-N06-XXXX"></div>
+    <div class="doc-id-item"><label>DATE</label><div class="helper-text">Date of on-site data collection.</div><input type="date" data-field="doc_date"></div>
+    <div class="doc-id-item"><label>COLLECTOR</label><div class="helper-text">Full name of person collecting data.</div><input type="text" data-field="collector_name" placeholder="Full name"></div>
+  </div>
+</header>
+<div class="toolbar no-print">
+  <button class="tb" onclick="toggleHelpers()" id="helperBtn">Show Helpers</button>
+  <button class="tb" onclick="document.getElementById('loadInput').click()">Load File</button>
+  <input type="file" id="loadInput" accept=".ubsfield" style="display:none" onchange="loadFromFile(event)">
+  <button class="tb tb-save" onclick="openExport()">&#x1F4BE; Save &amp; Export</button>
+  <button class="tb" onclick="clearAll()">Clear All</button>
+  <div class="progress-bar" id="progressBar"></div>
+  <span class="progress-text" id="progressText">0%</span>
+</div>
+<nav class="section-nav no-print">
+  <a href="#s01" title="1: Property">1</a>
+  <a href="#s02" title="2: Contact">2</a>
+  <a href="#s03" title="3: Utah Conditions">3</a>
+  <a href="#sA" title="A: Design">A</a>
+  <a href="#sB" title="B: Low-Voltage">B</a>
+  <a href="#sC" title="C: Line-Voltage">C</a>
+  <a href="#sD" title="D: Aiming">D</a>
+  <a href="#s04" title="4: Responsibility">4</a>
+  <a href="#s05" title="5: Scope Clarity">5</a>
+  <a href="#s06" title="6: Fixture Schedule">6</a>
+  <a href="#s07" title="7: Photos">7</a>
+  <a href="#s08" title="8: Signatures">8</a>
+</nav>
+<div class="content-area">
+
+<!-- SECTION 1 -->
+<div class="section-block" id="s01" data-section="s01">
+<div class="section-header"><div class="section-number">1</div><h2 class="section-title">Property &amp; Project Overview</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Voltage type (low-voltage 12V vs. line-voltage 120V vs. both), areas to light, fixture material preference, and dark sky requirement are the four primary routing fields. Voltage type determines which license is required and whether an electrical permit is needed. Dark sky ordinance triggers a completely different fixture specification list. Missing voltage type = AI cannot generate license requirements or permit scope.</div>
+
+<div class="field-group"><div class="field-group-header">Property Information</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Property Address</div><div class="helper-text">Full street address. Park City and mountain community addresses trigger dark sky ordinance compliance requirements -- fully shielded fixtures, 3000K or below color temperature, possible lumen limits. Canyon-mouth locations flag wind considerations for fixture mounting. Foothill addresses flag secondary water mineral deposit risk on fixture lenses.</div><textarea data-field="property_address" placeholder="Street address" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">City / Zip</div><div class="helper-text">City and ZIP. Confirms jurisdiction for dark sky ordinance check. Park City (Summit County), most mountain communities, and some planned communities along the Wasatch Front enforce dark sky lighting standards. Verify with local planning department before specifying fixtures.</div><textarea data-field="property_city_zip" placeholder="City, UT  XXXXX" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Voltage Type</div><div class="helper-text">Low-voltage (12V): landscape lighting -- path lights, uplights, accent spots, step lights. Installed by S330 landscape contractor. Transformer converts 120V outlet to 12V. No electrical permit required for the lighting itself. Line-voltage (120V): wall sconces, soffit lights, flood lights, security lights, post lanterns connected to house wiring. Requires S200 licensed electrician and electrical permit. Both: most complete outdoor lighting projects include both types. Who handles which trade must be explicit in any bid.</div>
+<select data-field="voltage_type"><option value="">-- Select --</option><option>Low-voltage only (12V landscape lighting -- S330)</option><option>Line-voltage only (120V exterior fixtures -- S200 electrician)</option><option>Both low-voltage and line-voltage (most comprehensive projects)</option></select></div>
+<div class="field-unit"><div class="field-label">Areas to Light</div><div class="helper-text">Document every area where lighting is desired. Front entry: path to door, address numbers, architectural features of the facade. Trees: uplighting from base, typical 30-40 ft throw needed for large trees. Garden beds: accent and path lights. Driveway / motor court: path edges, post lights. Patio / outdoor living: step lights, post lights, string lights, pergola-mounted. Pool area: surrounding deck and landscaping (pool itself is N-05). Garage: coach lights, security. Retaining walls: low-level accent. Document as many areas as possible -- each area is a separate zone in the lighting design.</div><textarea data-field="areas_to_light" placeholder="e.g. Front entry pathway, large oak tree (uplight), driveway edge, back patio steps, retaining wall, pergola string lights, garage coach lights." rows="2" oninput="autoGrow(this)"></textarea></div>
+</div>
+<div id="s01_prop_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_prop_extras','Property Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Property Detail</button>
+</div></div>
+
+<div class="field-group"><div class="field-group-header">Lighting Goals &amp; Design Direction</div><div class="field-group-body">
+<div class="warn-box"><strong>&#x26A0; Brass and Copper Fixtures -- Not Aluminum or Plastic -- for Utah's Climate</strong>Utah's combination of intense altitude UV, alkaline soil (pH 7.5-8.5), and secondary water mineral deposits destroys aluminum and plastic landscape fixture housings faster than almost anywhere in the country. Aluminum corrodes in alkaline soil and develops white oxide scaling from sprinkler mineral deposits within 2-4 years. Plastic fixture lenses become brittle, crack, and yellow from UV within 2-4 years at Utah's altitude. Cheap aluminum or plastic fixtures feel like a bargain but create a maintenance replacement cycle that costs more over 10 years than quality brass or copper fixtures upfront. Brass and copper fixtures cost 2-3x more (typically $40-120 per fixture vs. $15-50 for aluminum) but last 20+ years with virtually no degradation. Ask every bidding contractor what material their fixtures are made of -- the answer immediately separates a quality installation from a budget one.</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Primary Fixture Material Preference</div><div class="helper-text">Brass: most durable for Utah, develops a natural patina over time, resists corrosion in alkaline soil and secondary water mineral deposits. Copper: similar durability to brass, develops a distinctive verdigris patina, slightly more expensive. Cast aluminum (quality brands): acceptable if powder-coated or anodized, but still significantly less durable than brass/copper in Utah conditions. Aluminum (budget): not recommended for Utah -- corrodes in alkaline soil, etched by secondary water minerals. Stainless steel: very durable, modern look, excellent for step and hardscape lights. Plastic / composite: avoid for outdoor in Utah -- UV degrades within 2-4 years at altitude.</div>
+<select data-field="fixture_material"><option value="">-- Select --</option><option>Brass (best for Utah -- 20+ year life, develops patina)</option><option>Copper (similar to brass, verdigris patina)</option><option>Cast aluminum -- quality brand (acceptable, less than brass)</option><option>Stainless steel (modern look, very durable for step lights)</option><option>Budget aluminum / plastic (not recommended for Utah)</option><option>TBD based on contractor recommendation</option></select></div>
+<div class="field-unit"><div class="field-label">LED Color Temperature</div><div class="helper-text">Color temperature is the warmth or coolness of the light. 2700K: warm white (matches incandescent, most residential landscape lighting, flatters wood, stone, and plant material, most popular). 3000K: neutral warm (slightly cooler, modern look, still warm enough for residential, required upper limit for most dark sky ordinances). 3500K: neutral (starting to feel commercial). 4000K: cool white (harsh for residential, looks institutional -- avoid for homes). For consistency: all fixtures in a visible zone should be the same color temperature. Mixing 2700K and 3000K in the same view is noticeable and looks mismatched.</div>
+<select data-field="color_temp"><option value="">-- Select --</option><option>2700K (warm white -- most popular for residential landscape)</option><option>3000K (neutral warm -- required max for most dark sky ordinances)</option><option>Mix: 2700K landscape, 3000K architectural (coordinate)</option><option>TBD based on contractor recommendation</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Control / Automation Preference</div><div class="helper-text">Basic timer: set on/off times manually, requires seasonal adjustment as daylight hours change. Photocell (dusk-to-dawn): automatically turns on at sunset and off at sunrise, adjusts automatically with seasons, most common for consistent automation. Smart controller / Wi-Fi app: control from phone, program schedules, create zones, integrate with smart home (Alexa, Google), some include astronomical clock that auto-adjusts for sunset/sunrise times. Most landscape contractors now offer smart transformer options (Kichler, Lutron, Govee) for 12V systems. Line-voltage typically uses smart switches or smart plugs.</div>
+<select data-field="control_type"><option value="">-- Select --</option><option>Photocell / dusk-to-dawn (recommended -- automatic seasonal adjustment)</option><option>Smart controller with Wi-Fi app (phone control + scheduling)</option><option>Basic timer (manual, requires seasonal adjustment)</option><option>Motion-activated (for security areas)</option><option>Combination (smart for landscape, motion for security)</option></select></div>
+<div class="field-unit"><div class="field-label">Fixture Finish Preference</div><div class="helper-text">Finish affects how the fixtures look during daylight (when the lights are not on). Aged bronze: most popular, natural earthy look, hides soil and wear, coordinates well with wood, stone, and most Utah landscaping. Matte black: modern and contemporary, very popular, high contrast against plant material. Natural copper / brass: shows the metal material, develops natural patina. Brushed nickel / silver: more formal, coordinates with modern architecture. Coordinate the finish with the home's exterior hardware, door handles, and house numbers for a unified appearance.</div>
+<select data-field="fixture_finish"><option value="">-- Select --</option><option>Aged bronze (most popular for landscape)</option><option>Matte black (modern, contemporary)</option><option>Natural copper / brass (develops patina)</option><option>Brushed nickel / silver</option><option>TBD based on contractor samples</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Approximate Total Fixtures</div><div class="helper-text">Estimate the total number of fixtures wanted. Path lights: typically 6-15 for a standard front walkway. Tree uplights: 1-3 per significant tree. Accent spots: 4-10 for architectural features and focal plants. Step lights: 1 per step tread (or every other tread). Sconces / wall lights: 1-2 per entry door. Flood / security: 1-4 per side of property. A typical residential project: 12-30 fixtures for a moderately lit landscape.</div><textarea data-field="approx_fixtures" placeholder="e.g. ~6 path lights, 2 tree uplights, 4 accent spots, 2 step lights, 2 wall sconces (total ~16). Or: TBD at design." rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Budget Range</div><div class="helper-text">Low-voltage landscape lighting (15-20 quality brass fixtures, transformer, installation): $3,000-7,000. Mid-range with smart control and larger fixture count (25-40 fixtures): $6,000-12,000. Premium whole-property lighting (50+ fixtures, quality brass, smart zones): $12,000-25,000+. Line-voltage exterior lighting (wall sconces, soffit lights, permit): $2,000-6,000. Line-voltage additions to low-voltage project: add $2,000-5,000. These are installed Utah prices 2024-2025.</div>
+<select data-field="budget_range"><option value="">-- Select --</option><option>Under $5,000</option><option>$5,000 - $10,000</option><option>$10,000 - $20,000</option><option>$20,000+</option><option>TBD</option></select></div>
+</div>
+<div id="s01_design_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_design_extras','Design Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Design Detail</button>
+</div></div>
+</div>
+
+<!-- SECTION 2 -->
+<div class="section-block" id="s02" data-section="s02">
+<div class="section-header"><div class="section-number">2</div><h2 class="section-title">Homeowner Contact &amp; Preferences</h2></div>
+<div class="field-group"><div class="field-group-header">Contact Information</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Homeowner Name</div><textarea data-field="ho_name" placeholder="Full name" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Phone</div><div class="helper-text">Best number for the night demonstration walkthrough, which is the most important appointment in a lighting project. The contractor should aim and adjust all fixtures with the homeowner present at night. This appointment typically takes 1-2 hours and cannot be rescheduled to daytime -- it must be done in darkness.</div><textarea data-field="ho_phone" placeholder="(801) 555-0000" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Email</div><textarea data-field="ho_email" placeholder="email@example.com" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Preferred Contact</div>
+<select data-field="ho_contact_pref"><option value="">-- Select --</option><option>Phone call</option><option>Text message</option><option>Email</option><option>No preference</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Lighting Style Goal</div><div class="helper-text">Subtle / moonlight effect: low-level illumination that suggests the landscape rather than floods it. Fixtures should be invisible during the day and their light sources should not be directly visible at night. Dramatic / theatrical: bold uplighting of focal trees, strong architectural shadows, intentional visual impact from the street. Safety-focused: path lighting, step lighting, entry lighting -- function over aesthetics. Security-focused: bright flood and motion lights, full coverage. Balanced residential: combination of safety, security, and aesthetic -- most common.</div>
+<select data-field="lighting_style"><option value="">-- Select --</option><option>Subtle / moonlight effect (low level, fixtures invisible)</option><option>Dramatic / architectural (bold uplighting, strong shadows)</option><option>Safety-focused (paths, steps, entries)</option><option>Security-focused (bright floods, motion detection)</option><option>Balanced residential (safety + aesthetics)</option></select></div>
+<div class="field-unit"><div class="field-label">Contact / Project Notes</div>
+<textarea data-field="ho_contact_notes" placeholder="Dark sky ordinance applies -- confirm fixture specs before ordering. Night demo appointment needed for fixture aim after install. Sprinkler system hits south bed area -- fixture placement must avoid." rows="2" oninput="autoGrow(this)"></textarea></div>
+</div>
+<div id="s02_extras"></div>
+<button class="add-item-btn" onclick="addItem('s02_extras','Contact Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Contact Detail</button>
+</div></div>
+</div>
+
+<!-- SECTION 3: UTAH CONDITIONS -->
+<div class="section-block" id="s03" data-section="s03">
+<div class="section-header"><div class="section-number">3</div><h2 class="section-title">Utah-Specific Site Conditions</h2></div>
+<div class="warn-box"><strong>&#x26A0; Dark Sky Ordinances Change Every Fixture Specification</strong>Park City and several Utah mountain communities enforce International Dark Sky Association (IDA) compatible lighting ordinances. Requirements typically include: fully shielded fixtures (zero upward light emission, no light emitted above the horizontal plane), maximum color temperature of 3000K (some require 2700K), limits on total property lumens, prohibition of floodlighting, and sometimes a ban on uplighting trees or architecture. Non-compliant fixtures installed before checking ordinance requirements may need to be replaced at the owner's expense. Verify with the local planning department BEFORE specifying any fixtures. A contractor who installs fixtures without checking dark sky requirements in a regulated community is setting the owner up for a code violation.</div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Dark sky ordinance, fixture material (brass/copper vs. aluminum/plastic), sprinkler overspray on fixture locations, well light drainage in clay soil, and snow depth for fixture height are the five Utah-specific conditions that most affect fixture specification and installation scope. Dark sky ordinance changes every fixture model recommendation.</div>
+
+<div class="field-group"><div class="field-group-header">Site &amp; Environmental Conditions</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Dark Sky Ordinance?</div><div class="helper-text">Jurisdictions with known dark sky requirements in Utah: Park City / Summit County, much of Wasatch County, some Heber Valley communities, some planned communities in Salt Lake and Utah Counties. Requirements vary -- some require just shielded fixtures, others also restrict total lumens and prohibit uplighting. If unsure: check with local planning/zoning department. The contractor should confirm before specifying any fixtures. IDA (International Dark Sky Association) Dark Sky Place designations are separate from local ordinances but indicate community values.</div>
+<select data-field="dark_sky"><option value="">-- Select --</option><option>Yes - Dark sky ordinance confirmed (fully shielded, 3000K max)</option><option>Possible - Need to verify with planning department</option><option>No dark sky ordinance</option><option>Unknown -- contractor must verify before specifying fixtures</option></select></div>
+<div class="field-unit"><div class="field-label">Sprinkler Overspray on Fixture Areas?</div><div class="helper-text">Utah secondary water (untreated canal water) is high in calcium carbonate and other minerals. Regular sprinkler contact on fixture lenses deposits a white mineral film that reduces light output by 30-60% within one season and eventually etches the glass permanently. Solutions: (1) place fixtures outside sprinkler spray patterns -- best option, (2) choose fixtures with protective lens shields, (3) select fixtures with replaceable lenses, (4) plan for annual lens cleaning as part of maintenance. Document which areas have sprinkler overspray so the designer can route fixtures accordingly.</div>
+<select data-field="sprinkler_overspray"><option value="">-- Select --</option><option>Yes - Direct secondary water sprinkler contact in planting areas</option><option>Yes - Some spray drift, not direct</option><option>No sprinkler overspray on fixture areas</option><option>Unknown -- assess during site walk</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Well Lights in Plan (In-Grade Uplights)?</div><div class="helper-text">In-grade well lights (flush with the ground surface) are great for uplighting trees and architecture but require drainage in Utah's clay soil. Clay holds water against the fixture housing, filling the well with standing water, causing seal failure and premature electrical failure. Proper well light installation in Utah clay requires: gravel drainage bed around the fixture (minimum 6-inch gravel surround), a drainage path for water to escape, and the use of quality fixtures with fully sealed lens assemblies. Budget well lights installed without drainage in Utah clay typically fail within 1-3 years.</div>
+<select data-field="well_lights_planned"><option value="">-- Select --</option><option>Yes - In-grade well lights planned (drainage bed required)</option><option>No - Surface-mount uplights only (no drainage concern)</option><option>TBD based on design</option></select></div>
+<div class="field-unit"><div class="field-label">Snow Accumulation Consideration</div><div class="helper-text">Path light stakes and ground-mounted fixtures must account for typical snow accumulation in the yard. Salt Lake Valley typically gets 3-6 inches of ground accumulation. Foothill and bench areas: 6-18+ inches. Park City and mountain areas: 18+ inches. Path light stake heights should position the fixture head above typical snow depth so it remains visible and functional through winter. If a path light is buried in snow, it provides no benefit and snow weight can bend or break cheaper stake designs. Document typical snow accumulation at this property for fixture height specification.</div>
+<select data-field="snow_depth"><option value="">-- Select --</option><option>Valley floor (3-6 inch typical accumulation)</option><option>Foothill / bench (6-18 inches typical)</option><option>Mountain community (18+ inches typical)</option><option>Unknown</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Existing Irrigation System?</div><div class="helper-text">Low-voltage wire routing must coordinate with existing irrigation lines to avoid damage during installation and to prevent future irrigation maintenance from cutting lighting wires. The lighting contractor should obtain the irrigation zone map or physically locate irrigation lines before trenching any wire. Wire crossing over irrigation lines should be protected in conduit at the crossing point. If no irrigation map is available, the lighting contractor may need to probe or trace lines before trenching. Document whether an irrigation as-built map is available.</div>
+<select data-field="irrigation_exists"><option value="">-- Select --</option><option>Yes - Irrigation system exists (map / as-built available)</option><option>Yes - Irrigation exists (no map -- must locate before trenching)</option><option>No irrigation system</option></select></div>
+<div class="field-unit"><div class="field-label">Canyon Wind Exposure?</div><div class="helper-text">Exposed fixture mounting at canyon-mouth locations and bench properties along the Wasatch Front can be knocked over by 60-80+ mph gusts. Path light stakes should be driven firmly and may need extra stake length. Surface-mount spotlights must be secured adequately. Wall-mounted sconces need proper waterproof box anchoring. In extreme wind locations, heavier cast fixtures are preferred over lightweight fixtures that rock in the wind and gradually loosen connections. Document for AI fixture stability recommendations.</div>
+<select data-field="wind_exposure"><option value="">-- Select --</option><option>Exposed (canyon mouth or bench -- heavy fixtures recommended)</option><option>Moderate (open yard, typical Wasatch Front)</option><option>Protected (neighboring structures block wind)</option></select></div>
+</div>
+<div id="s03_extras"></div>
+<button class="add-item-btn" onclick="addItem('s03_extras','Site Condition Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Site Condition Detail</button>
+</div></div>
+</div>
+
+<!-- SECTION A: DESIGN -->
+<div class="section-block" id="sA" data-section="sA">
+<div class="section-header"><div class="section-number">A</div><h2 class="section-title">A. Lighting Design</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Dark sky compliance check, color temperature specification, transformer sizing (total load + 20% headroom), voltage drop calculation, and wire routing around irrigation are the five design items that most affect fixture performance and longevity. A transformer sized at exactly 100% of load will trip breakers as fixtures are added or as LED drivers draw slightly more current over time. Always 20% headroom.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; A. Lighting Design</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_a">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sa_0_c"></td><td>Dark sky ordinance verification: confirm requirements with local planning department before specifying any fixtures</td><td><textarea data-field="sa_0_n" placeholder="Jurisdiction checked: ___. Ordinance: fully shielded required / 3000K max / lumen limit: X / uplighting: allowed / prohibited." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_1_c"></td><td>Site analysis: architecture assessment, focal trees and plants, path safety areas, security needs, irrigation layout</td><td><textarea data-field="sa_1_n" placeholder="Key focal points: large oak (uplight), stone facade south elevation (wash light), front entry path (path lights). Irrigation: sprinkler zone map obtained." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_2_c"></td><td>Lighting design plan: fixture locations, types, beam angles, wiring zones -- drawn to scale</td><td><textarea data-field="sa_2_n" placeholder="Design plan: fixture locations marked on landscape plan. Zone map: Zone 1 (front), Zone 2 (back), Zone 3 (patio). Beam angles per fixture spec." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_3_c"></td><td>Fixture specification: brand, model, finish, wattage, color temperature -- all specified before ordering</td><td><textarea data-field="sa_3_n" placeholder="Fixtures: all specified by brand and model. Finish: aged bronze. Color temp: 2700K. Material: brass. Full fixture schedule in Section 6." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_4_c"></td><td>Transformer sizing: total fixture wattage calculated, transformer sized at total load plus minimum 20% headroom</td><td><textarea data-field="sa_4_n" placeholder="Total fixture wattage: X watts. Transformer: X-watt capacity (X% headroom). Multiple transformers if over 300W per zone recommended." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_5_c"></td><td>Voltage drop calculation: cable gauge selected to limit maximum 10% drop at last fixture on each run</td><td><textarea data-field="sa_5_n" placeholder="Longest run: X ft. Voltage drop at end: X% (under 10%). Cable gauge: 12/2 (under 100 ft) / 10/2 (100+ ft). Hub-and-spoke wiring layout." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_6_c"></td><td>Wire routing plan: avoids irrigation lines, stays in conduit across hardscape, buried to proper depth (6 inches low-voltage, 18 inches line-voltage)</td><td><textarea data-field="sa_6_n" placeholder="Wire routing: marked on design plan. Irrigation crossings: conduit protection. Burial depth: 6 inches LV, 18 inches LV line-voltage." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_7_c"></td><td>Night demonstration offer: contractor walks site at night with sample fixtures before full installation commitment</td><td><textarea data-field="sa_7_n" placeholder="Night demo: offered / scheduled / completed. Owner viewed: sample uplighting on focal tree, path light spacing, beam angle options. Adjustments noted." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_8_c"></td><td>Design approval from homeowner: fixture schedule, zones, and control system approved before material ordering</td><td><textarea data-field="sa_8_n" placeholder="Design approved and signed. Date: ___. All fixture selections confirmed. Control system: ___. Changes from this point are change orders." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sA_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sA_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION B: LOW-VOLTAGE -->
+<div class="section-block" id="sB" data-section="sB">
+<div class="section-header"><div class="section-number">B</div><h2 class="section-title">B. Low-Voltage Landscape Lighting (12V)</h2></div>
+<div class="warn-box"><strong>&#x26A0; Daisy-Chain Wiring Causes Uneven Brightness -- Hub-and-Spoke Is the Professional Standard</strong>Daisy-chain wiring (connecting each fixture in series along one long cable run) causes progressive voltage drop: the first fixture at full brightness, the last fixture noticeably dimmer. In a visible zone, this uneven brightness looks unprofessional. Hub-and-spoke wiring runs individual cable spurs from a central hub point near the transformer -- each fixture gets essentially the same voltage, ensuring even brightness throughout the zone. Hub-and-spoke requires more cable but eliminates the voltage drop problem. Ask every bidding contractor: do you use hub-and-spoke or daisy-chain wiring? Hub-and-spoke is the answer that distinguishes a quality installer. Also verify they use waterproof wire connectors at every splice -- dry splice connectors in Utah's freeze-thaw climate corrode and fail within 1-3 years.</div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Hub-and-spoke wiring (vs. daisy-chain), waterproof wire connectors at every splice, cable gauge per voltage drop calculation, transformer location (accessible and GFCI-protected), and well light drainage beds are the five low-voltage installation items that most affect system longevity and performance. Corroded splice connections are the #1 field service call for landscape lighting systems 3-5 years after installation.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; B. Low-Voltage Landscape Lighting (12V)</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_b">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sb_0_c"></td><td>Transformer installation: weatherproof enclosure, accessible location, plugged into GFCI-protected outlet or dedicated circuit</td><td><textarea data-field="sb_0_n" placeholder="Transformer: brand (Kichler, Moonrays, VOLT, Lumien). Wattage: X. Location: X (near outlet, accessible, 12+ in above grade). GFCI: confirmed." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_1_c"></td><td>Hub-and-spoke wiring layout: individual cable runs from central hub to each fixture or small cluster (not daisy-chain)</td><td><textarea data-field="sb_1_n" placeholder="Wiring method: hub-and-spoke. Hub location: X. Individual spurs to: each tree uplight, each path light cluster. No long daisy-chain runs." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_2_c"></td><td>Cable gauge: 12/2 for runs under 100 ft, 10/2 for longer runs -- direct-burial rated, UV-resistant jacket</td><td><textarea data-field="sb_2_n" placeholder="Cable: 12/2 direct burial (under 100 ft runs) and 10/2 (over 100 ft). UV-resistant jacket (important at altitude). Total: X ft." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_3_c"></td><td>Waterproof wire connectors at every splice (gel-filled or direct-burial rated -- not standard wire nuts)</td><td><textarea data-field="sb_3_n" placeholder="Connectors: King Innovation Dryconn / IDEAL Industries gel-filled / equivalent. At every fixture connection. No standard wire nuts." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_4_c"></td><td>Cable buried 6 inches minimum depth (18 inches if in conduit or crossing hardscape)</td><td><textarea data-field="sb_4_n" placeholder="Burial depth: 6 inches standard. Conduit at hardscape crossings and exposed sections. Landscape restored after trenching." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_5_c"></td><td>Path lights: type, spacing (8-10 ft typical), stake depth, height above typical snow accumulation</td><td><textarea data-field="sb_5_n" placeholder="Path lights: brand/model, X count. Spacing: X ft OC. Stake depth: 6+ inches. Fixture head height: X inches above grade (above snow accumulation)." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_6_c"></td><td>Tree uplights / accent spots: positioned at base of tree or focal plant, aimed at critical branching angle</td><td><textarea data-field="sb_6_n" placeholder="Tree uplights: X count. Placement: X ft from trunk base. Beam angle: X degrees. Narrow (10 deg) for tall trees, wider (24-36 deg) for canopy spread." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_7_c"></td><td>Well lights (in-grade): gravel drainage bed 6 inches around fixture, drainage path, sealed lens fixture only</td><td><textarea data-field="sb_7_n" placeholder="Well lights: X count. Drainage bed: 6-inch gravel surround. Drainage path: confirmed. Fixture: fully sealed lens. Stainless or brass housing only." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_8_c"></td><td>Step / hardscape lights: flush or surface-mount, watertight installation at each step or wall location</td><td><textarea data-field="sb_8_n" placeholder="Step lights: X count. Type: flush well / surface brick light. Location: face of riser, center. Watertight sleeve and connection." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_9_c"></td><td>Transformer voltage tap adjustment: set to compensate for cable distance (11V-15V taps available)</td><td><textarea data-field="sb_9_n" placeholder="Transformer taps: adjusted after installation. Short runs: 12V tap. Long runs: 13-14V tap. Voltage measured at last fixture: X volts (within 10% of 12V)." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sB_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sB_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION C: LINE-VOLTAGE -->
+<div class="section-block" id="sC" data-section="sC">
+<div class="section-header"><div class="section-number">C</div><h2 class="section-title">C. Line-Voltage Exterior Lighting (120V)</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> GFCI protection on all outdoor circuits, wet-location-rated fixtures (not just damp), electrical permit and inspection, and licensed S200 electrician are the four line-voltage scope items that are code requirements. Wet location rating is important -- Utah's freeze-thaw, UV, and precipitation create full weather exposure conditions that most "damp location" rated fixtures are not designed for. If project has no line-voltage work, this section is N/A.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; C. Line-Voltage Exterior Lighting (120V)</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_c">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sc_0_c"></td><td>Licensed S200 electrician: all 120V exterior work by licensed electrician (not landscape contractor unless also S200)</td><td><textarea data-field="sc_0_n" placeholder="S200 electrician: name and license number. In-house / subcontracted. License verified at dopl.utah.gov." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_1_c"></td><td>Electrical permit and inspection: required for all new 120V exterior circuits and fixture installations</td><td><textarea data-field="sc_1_n" placeholder="Permit: applied ___. Inspection: scheduled ___. Passed ___. All new circuits permitted. No unpermitted line-voltage work." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_2_c"></td><td>GFCI protection: all outdoor 120V circuits protected (code requirement -- any outlet or fixture within 6 ft of grade or exposed to weather)</td><td><textarea data-field="sc_2_n" placeholder="GFCI: all outdoor circuits protected. GFCI breaker in panel or GFCI outlet first in run. Tested before completion." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_3_c"></td><td>Fixtures: wet-location-rated (not just damp-location -- Utah exterior conditions qualify as wet)</td><td><textarea data-field="sc_3_n" placeholder="All exterior fixtures: wet-location UL rating confirmed. Not damp-only rated. Specification sheets reviewed." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_4_c"></td><td>Wall sconces / entry lanterns: weatherproof mounting box, sealed wire entry, dark sky compliant if required</td><td><textarea data-field="sc_4_n" placeholder="Sconces: X count. Brand/model: ___. Finish: ___. Mount: weatherproof box. Wire entry: sealed with foam gasket. Dark sky: compliant / N/A." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_5_c"></td><td>Soffit / eave downlights: fully recessed, wet-location rated, sealed trim ring against soffit</td><td><textarea data-field="sc_5_n" placeholder="Soffit lights: X count. Fully recessed. Sealed trim ring. Wet-location rated. Controlled by: switch / timer / photocell / smart switch." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_6_c"></td><td>Security / flood lights: motion sensor with adjustable sensitivity and range, dark sky compliant if required</td><td><textarea data-field="sc_6_n" placeholder="Flood/security: X count. Motion: adjustable range and sensitivity. Aimed to avoid false triggers from trees. Photocell + motion: combo." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_7_c"></td><td>All wiring in conduit (PVC Schedule 40 minimum for underground, EMT for surface-mounted runs)</td><td><textarea data-field="sc_7_n" placeholder="Underground conduit: Schedule 40 PVC, 18-inch minimum burial. Surface runs: EMT conduit. All junctions: weatherproof boxes." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sC_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sC_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION D: AIMING & COMPLETION -->
+<div class="section-block" id="sD" data-section="sD">
+<div class="section-header"><div class="section-number">D</div><h2 class="section-title">D. Fixture Aiming &amp; Completion</h2></div>
+<div class="warn-box"><strong>&#x26A0; Night Aiming Is Not Optional -- It Is the Entire Point</strong>Landscape lighting fixtures cannot be properly aimed during daylight. A spotlight aimed at a tree during the day may illuminate the trunk at night but miss the canopy entirely. Path light spacing that looks logical on a drawing may create bright spots and dark gaps in practice. The only way to create a professional result is to aim every fixture in darkness with the owner present to approve. A night walkthrough with the homeowner is the signature quality event in every landscape lighting project -- it should be explicitly included in every contract. Any contractor who installs fixtures and does not schedule a night aiming session with the homeowner is delivering a 70% complete job. The night session typically takes 1-2 hours, includes adjusting every beam angle, eliminating glare toward the street or neighbors, and confirming the timer or smart control program.</div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Night aiming session with homeowner, wire location as-built map, timer/control programming, and seasonal aim instructions are the four completion items that most directly affect homeowner satisfaction and long-term system performance. The wire map is frequently omitted but is critical -- it prevents future landscape or irrigation work from severing lighting wires.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; D. Fixture Aiming &amp; Completion</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_d">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sd_0_c"></td><td>Night aiming session: ALL fixtures aimed in darkness with homeowner present -- scheduled before completion</td><td><textarea data-field="sd_0_n" placeholder="Night session: scheduled ___. Duration: X hours. Owner present. Every fixture aimed: tree uplights, path lights, accent spots, architectural wash." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_1_c"></td><td>Beam angle adjustment: eliminate light trespass onto neighbor property, eliminate glare toward street or entries</td><td><textarea data-field="sd_1_n" placeholder="Glare check: no direct beam visible from street or driveway. Light trespass: no spill onto neighbor property. All aim angles documented." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_2_c"></td><td>Timer / photocell / smart control programming: on/off schedule set, seasonal adjustment demonstrated</td><td><textarea data-field="sd_2_n" placeholder="Control: photocell (auto) / timer (set X on, X off) / smart app (zones programmed, schedule set, astronomy clock enabled). Owner trained." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_3_c"></td><td>Smart controller app setup: owner's phone connected, zones labeled, schedule confirmed</td><td><textarea data-field="sd_3_n" placeholder="App: installed on owner phone. Zones labeled: front / back / patio. Schedule: set to owner preference. Test: all zones controlled from app." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_4_c"></td><td>Wire location as-built map: drawing showing all wire routes and splice locations provided to homeowner</td><td><textarea data-field="sd_4_n" placeholder="Wire map: hand-drawn or digital overlay on landscape plan. Shows all cable runs, hub locations, splice boxes. Given to owner for future reference." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_5_c"></td><td>Spare LEDs / bulbs left with homeowner: matching color temp and wattage, labeled by fixture type</td><td><textarea data-field="sd_5_n" placeholder="Spare LEDs: X per fixture type, labeled. Replacement procedure shown to owner. LED life: 25,000-50,000 hours (5-15+ years under normal use)." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_6_c"></td><td>Seasonal aim instructions: trees and plants grow, requiring annual aim re-check and adjustment</td><td><textarea data-field="sd_6_n" placeholder="Instructions: aim should be rechecked each fall and spring as landscape grows. How to adjust: loosen aim lock, re-aim, retighten. Annual tune-up service available." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_7_c"></td><td>Maintenance instructions: lens cleaning schedule (especially in sprinkler areas), connection inspection</td><td><textarea data-field="sd_7_n" placeholder="Lens cleaning: annually or when light output drops noticeably. Method: soft cloth, glass cleaner. Connections: inspect every 2-3 years for corrosion." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_8_c"></td><td>Photo documentation: daytime (fixtures installed) and nighttime (all fixtures on) photos of completed installation</td><td><textarea data-field="sd_8_n" placeholder="Daytime photos: all fixture locations. Night photos: full lighting effect, all zones on, from street view and each key angle." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sD_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sD_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION 4: RESPONSIBILITY -->
+<div class="section-block" id="s04" data-section="s04">
+<div class="section-header"><div class="section-number">4</div><h2 class="section-title">Responsibility Allocation Matrix</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Outdoor lighting responsibility gaps most commonly arise around: who handles the line-voltage electrical work (must be S200 if not included in landscape scope), seasonal timer adjustments (owner responsibility but must be demonstrated), annual aim tune-up (offered by some contractors, DIY by others), and lens cleaning in sprinkler areas (owner maintenance).</div>
+<div class="field-group"><div class="field-group-header">Who Is Responsible?</div><div class="field-group-body">
+<div class="table-scroll"><table class="resp-table" id="resp_table">
+<thead><tr><th style="min-width:260px;">Responsibility</th><th style="min-width:100px;">Contractor</th><th style="min-width:100px;">Owner</th><th style="min-width:100px;">Shared</th></tr></thead>
+<tbody>
+<tr><td>Fixture finish and style selection</td><td><input type="radio" name="resp_0" value="contractor"></td><td><input type="radio" name="resp_0" value="owner"></td><td><input type="radio" name="resp_0" value="shared"></td></tr>
+<tr><td>Line-voltage electrical work (licensed S200 -- included or separate?)</td><td><input type="radio" name="resp_1" value="contractor"></td><td><input type="radio" name="resp_1" value="owner"></td><td><input type="radio" name="resp_1" value="shared"></td></tr>
+<tr><td>Electrical permit for line-voltage work</td><td><input type="radio" name="resp_2" value="contractor"></td><td><input type="radio" name="resp_2" value="owner"></td><td><input type="radio" name="resp_2" value="shared"></td></tr>
+<tr><td>Dark sky ordinance compliance verification</td><td><input type="radio" name="resp_3" value="contractor"></td><td><input type="radio" name="resp_3" value="owner"></td><td><input type="radio" name="resp_3" value="shared"></td></tr>
+<tr><td>Seasonal timer adjustment (clocks forward / back changes schedule)</td><td><input type="radio" name="resp_4" value="contractor"></td><td><input type="radio" name="resp_4" value="owner"></td><td><input type="radio" name="resp_4" value="shared"></td></tr>
+<tr><td>Annual aim tune-up (re-aim as landscape grows)</td><td><input type="radio" name="resp_5" value="contractor"></td><td><input type="radio" name="resp_5" value="owner"></td><td><input type="radio" name="resp_5" value="shared"></td></tr>
+<tr><td>Lens cleaning (especially in sprinkler mineral deposit areas)</td><td><input type="radio" name="resp_6" value="contractor"></td><td><input type="radio" name="resp_6" value="owner"></td><td><input type="radio" name="resp_6" value="shared"></td></tr>
+<tr><td>Tree trimming to maintain clear light path to fixture target</td><td><input type="radio" name="resp_7" value="contractor"></td><td><input type="radio" name="resp_7" value="owner"></td><td><input type="radio" name="resp_7" value="shared"></td></tr>
+<tr><td>Landscape restoration after wire trenching</td><td><input type="radio" name="resp_8" value="contractor"></td><td><input type="radio" name="resp_8" value="owner"></td><td><input type="radio" name="resp_8" value="shared"></td></tr>
+<tr><td>Fixture supply (contractor-selected or owner-purchased allowance?)</td><td><input type="radio" name="resp_9" value="contractor"></td><td><input type="radio" name="resp_9" value="owner"></td><td><input type="radio" name="resp_9" value="shared"></td></tr>
+</tbody></table></div>
+<div id="s04_resp_extras"></div>
+<button class="add-item-btn" onclick="addRespRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Responsibility Item</button>
+</div></div>
+</div>
+
+<!-- SECTION 5 -->
+<div class="section-block" id="s05" data-section="s05">
+<div class="section-header"><div class="section-number">5</div><h2 class="section-title">Scope Clarity Grid</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Outdoor lighting bids consistently exclude or underspecify: (1) night aiming session -- often omitted or described vaguely as "adjustments," (2) wire location map -- almost never included without asking, (3) dark sky compliance check -- often skipped, (4) fixture material quality -- cheap aluminum bid against quality brass without making the difference clear, (5) line-voltage electrical work -- often "not included" without being stated. This grid forces explicit decisions on all 25 items.</div>
+<div class="field-group"><div class="field-group-header">Item-by-Item Scope Clarification</div><div class="field-group-body">
+<div class="clarity-card"><div class="clarity-card-title">Lighting design plan with fixture placement (fee charged or included?)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_design_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_design_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_design_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_design_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">All fixtures: brand, model, count, finish -- fully itemized (not allowance pricing)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_fixtures_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_fixtures_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_fixtures_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_fixtures_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Fixture material: brass or copper (20+ year life) vs. aluminum or plastic (2-4 year life at altitude)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_fixture_material_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_fixture_material_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_fixture_material_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_fixture_material_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Transformer: brand, wattage capacity (total load + 20% headroom), smart or timer</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_transformer_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_transformer_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_transformer_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_transformer_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">All low-voltage cable: gauge (10/2 or 12/2), total run length, direct-burial rated</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_cable_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_cable_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_cable_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_cable_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Trenching for cable burial (depth, restoration of landscape surface after)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_trenching_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_trenching_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_trenching_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_trenching_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Fixture installation labor (setting stakes, aiming, connection)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_install_labor_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_install_labor_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_install_labor_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_install_labor_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Tree uplighting fixtures (count, beam angle, wattage)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_tree_uplights_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_tree_uplights_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_tree_uplights_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_tree_uplights_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Path lights (count, spacing, stake installation)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_path_lights_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_path_lights_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_path_lights_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_path_lights_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Step and hardscape lights (count, flush or surface mount)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_step_lights_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_step_lights_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_step_lights_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_step_lights_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">In-grade well lights (count, drainage bed required for Utah clay)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_well_lights_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_well_lights_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_well_lights_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_well_lights_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Line-voltage fixtures: sconces, soffit lights, security lights (count, type)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_line_voltage_fixtures_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_line_voltage_fixtures_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_line_voltage_fixtures_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_line_voltage_fixtures_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Electrical circuits and wiring for line-voltage work (licensed S200)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_electrical_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_electrical_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_electrical_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_electrical_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">GFCI protection on all outdoor circuits (code requirement)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_gfci_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_gfci_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_gfci_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_gfci_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Permit and inspection for line-voltage exterior work</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_permit_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_permit_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_permit_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_permit_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Timer, photocell, or smart controller (brand, Wi-Fi, app control)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_controls_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_controls_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_controls_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_controls_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Night aiming session with homeowner (MUST be done in darkness -- not daytime)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_night_aiming_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_night_aiming_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_night_aiming_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_night_aiming_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Smart controller or timer programming and demonstration</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_programming_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_programming_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_programming_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_programming_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Wire location as-built map provided (prevents future dig damage)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_wire_map_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_wire_map_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_wire_map_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_wire_map_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Dark sky compliance (if applicable -- Park City and mountain communities)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_dark_sky_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_dark_sky_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_dark_sky_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_dark_sky_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Sprinkler overspray assessment and fixture placement to avoid mineral deposits</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_sprinkler_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_sprinkler_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_sprinkler_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_sprinkler_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Cleanup and landscape restoration after wire trenching</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_cleanup_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_cleanup_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_cleanup_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_cleanup_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Spare LEDs or bulbs left with homeowner</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_spare_leds_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_spare_leds_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_spare_leds_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_spare_leds_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Annual tune-up service (re-aim, clean lenses, check connections)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_annual_tuneup_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_annual_tuneup_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_annual_tuneup_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_annual_tuneup_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Voltage drop calculations documented (max 10% at last fixture)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_voltage_drop_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_voltage_drop_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_voltage_drop_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_voltage_drop_co"></div></div></div>
+
+<div id="s05_clarity_extras"></div>
+<button class="add-item-btn" onclick="addClarityItem()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Clarity Item</button>
+</div></div>
+</div>
+
+<!-- SECTION 6: FIXTURE SCHEDULE -->
+<div class="section-block" id="s06" data-section="s06">
+<div class="section-header"><div class="section-number">6</div><h2 class="section-title">Fixture Schedule</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> The fixture schedule documents each zone with fixture type, count, wattage, material, and notes. Total wattage across all zones must be calculated to verify transformer sizing (total + 20% minimum). Missing fixture counts = transformer cannot be properly sized and voltage drop cannot be calculated.</div>
+<div class="field-group"><div class="field-group-header">Zone-by-Zone Fixture Details</div><div class="field-group-body">
+<div class="table-scroll"><table class="zone-table" id="zone_table">
+<thead><tr><th style="min-width:110px;">Zone / Area</th><th style="min-width:100px;">Fixture Type</th><th style="min-width:50px;">Count</th><th style="min-width:70px;">Watts Each</th><th style="min-width:90px;">Material</th><th style="min-width:160px;">Notes</th></tr></thead>
+<tbody id="zone_tbody">
+<tr>
+<td><textarea data-field="z_0_area" placeholder="Front entry path" rows="1" oninput="autoGrow(this)"></textarea></td>
+<td><select data-field="z_0_type"><option value="">--</option><option>Path light</option><option>Tree uplight</option><option>Accent spot</option><option>Well light</option><option>Step light</option><option>Wall sconce</option><option>Flood / security</option><option>Soffit downlight</option><option>Post lantern</option><option>String lights</option><option>Other</option></select></td>
+<td><input type="number" data-field="z_0_count" placeholder="0"></td>
+<td><input type="number" data-field="z_0_watts" placeholder="0"></td>
+<td><select data-field="z_0_mat"><option value="">--</option><option>Brass</option><option>Copper</option><option>Cast aluminum</option><option>Stainless</option><option>Budget alum</option></select></td>
+<td><textarea data-field="z_0_notes" placeholder="2700K, 8-10 ft spacing, 18-in stake, above snow accumulation." rows="3" oninput="autoGrow(this)"></textarea></td>
+</tr>
+<tr>
+<td><textarea data-field="z_1_area" placeholder="Large oak tree" rows="1" oninput="autoGrow(this)"></textarea></td>
+<td><select data-field="z_1_type"><option value="">--</option><option>Path light</option><option>Tree uplight</option><option>Accent spot</option><option>Well light</option><option>Step light</option><option>Wall sconce</option><option>Flood / security</option><option>Soffit downlight</option><option>Post lantern</option><option>String lights</option><option>Other</option></select></td>
+<td><input type="number" data-field="z_1_count" placeholder="0"></td>
+<td><input type="number" data-field="z_1_watts" placeholder="0"></td>
+<td><select data-field="z_1_mat"><option value="">--</option><option>Brass</option><option>Copper</option><option>Cast aluminum</option><option>Stainless</option><option>Budget alum</option></select></td>
+<td><textarea data-field="z_1_notes" placeholder="2 uplights from opposite sides of trunk, 3 ft from base. 24-deg beam angle. Gravel drainage bed (clay soil)." rows="3" oninput="autoGrow(this)"></textarea></td>
+</tr>
+<tr>
+<td><textarea data-field="z_2_area" placeholder="Patio steps" rows="1" oninput="autoGrow(this)"></textarea></td>
+<td><select data-field="z_2_type"><option value="">--</option><option>Path light</option><option>Tree uplight</option><option>Accent spot</option><option>Well light</option><option>Step light</option><option>Wall sconce</option><option>Flood / security</option><option>Soffit downlight</option><option>Post lantern</option><option>String lights</option><option>Other</option></select></td>
+<td><input type="number" data-field="z_2_count" placeholder="0"></td>
+<td><input type="number" data-field="z_2_watts" placeholder="0"></td>
+<td><select data-field="z_2_mat"><option value="">--</option><option>Brass</option><option>Copper</option><option>Cast aluminum</option><option>Stainless</option><option>Budget alum</option></select></td>
+<td><textarea data-field="z_2_notes" placeholder="Face-mount on each riser. Stainless housing. 2700K. Low glare angle." rows="3" oninput="autoGrow(this)"></textarea></td>
+</tr>
+<tr>
+<td><textarea data-field="z_3_area" placeholder="Front entry sconces (line-voltage)" rows="1" oninput="autoGrow(this)"></textarea></td>
+<td><select data-field="z_3_type"><option value="">--</option><option>Path light</option><option>Tree uplight</option><option>Accent spot</option><option>Well light</option><option>Step light</option><option>Wall sconce</option><option>Flood / security</option><option>Soffit downlight</option><option>Post lantern</option><option>String lights</option><option>Other</option></select></td>
+<td><input type="number" data-field="z_3_count" placeholder="0"></td>
+<td><input type="number" data-field="z_3_watts" placeholder="0"></td>
+<td><select data-field="z_3_mat"><option value="">--</option><option>Brass</option><option>Copper</option><option>Cast aluminum</option><option>Stainless</option><option>Budget alum</option></select></td>
+<td><textarea data-field="z_3_notes" placeholder="120V, S200 electrician, permit required. Wet-location rated. Photocell control." rows="3" oninput="autoGrow(this)"></textarea></td>
+</tr>
+</tbody></table></div>
+<div id="zone_extras"></div>
+<button class="add-item-btn" onclick="addZoneRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Zone / Area</button>
+<div class="field-row" style="margin-top:16px;">
+<div class="field-unit"><div class="field-label">Total Fixture Count</div><div class="helper-text">Sum of all fixtures above. Verify against Section 1 estimate. Each bidding contractor must price from the same fixture count for comparable bids.</div><textarea data-field="total_fixtures" placeholder="e.g. 18 total fixtures: 6 path lights (6W each = 36W), 2 tree uplights (7W = 14W), 4 accent spots (5W = 20W), 4 step lights (2W = 8W), 2 sconces (120V, 10W = 20W). Total 12V load: 78W." rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Total Low-Voltage Wattage</div><div class="helper-text">Sum of all 12V fixture wattages. Transformer must be sized at this total plus 20% minimum headroom. e.g. 78W total x 1.20 = 94W minimum transformer. Round up to next available size (100W, 150W, 200W, 300W). Leave room for future fixtures.</div><textarea data-field="total_lv_watts" placeholder="e.g. 78W total 12V load. Minimum transformer: 94W (78 x 1.2). Specified: 150W transformer (room for additions)." rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+</div></div>
+</div>
+
+<!-- SECTION 7: PHOTOS -->
+<div class="section-block" id="s07" data-section="s07">
+<div class="section-header"><div class="section-number">7</div><h2 class="section-title">Photo Documentation</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Nighttime after photos showing the completed lighting effect are the primary deliverable photo in this trade -- they document what was bid and what was delivered. Daytime photos of fixture placement and wire routing document installation quality. Transformer settings photo documents wattage load and voltage tap settings for future service reference.</div>
+<div class="field-group"><div class="field-group-header">Required Photos</div><div class="field-group-body">
+<div class="photo-checklist">
+<div class="photo-item"><input type="checkbox" data-field="photo_0"><span>Before: all areas to be lit (daytime, all angles)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_1"><span>Before: existing irrigation lines located / flagged in trench areas</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_2"><span>Wire routing: cable runs before burial (shows location for wire map)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_3"><span>Transformer: installed, settings visible (wattage tap, zone labels)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_4"><span>Hub locations and waterproof connector types at splices</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_5"><span>Well lights: gravel drainage bed installed around fixture</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_6"><span>All fixtures installed (daytime -- fixture placement and material visible)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_7"><span>Night aiming session in progress (owner present, adjustments being made)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_8"><span>After nighttime: completed front yard lighting effect (from street view)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_9"><span>After nighttime: tree uplighting effect (full canopy lit)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_10"><span>After nighttime: patio/back yard lighting (all fixtures on)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_11"><span>After nighttime: step lights and hardscape detail</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_12"><span>Smart controller app showing zones and schedule (screen capture)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_13"><span>Wire location as-built map (completed document)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_14"><span>Line-voltage permit inspection card (if applicable)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_15"><span>Landscape restoration after wire trenching</span></div>
+</div>
+<div id="s07_photo_extras"></div>
+<button class="add-item-btn" onclick="addPhotoItem()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Photo Item</button>
+<div class="field-row" style="margin-top:16px;"><div class="field-unit"><div class="field-label">Photo Notes</div>
+<textarea data-field="photo_notes" placeholder="Night demo: owner approved all aim angles. Tree uplight had to move 2 ft west to clear sprinkler head. Wire map completed and given to owner." rows="2" oninput="autoGrow(this)"></textarea></div></div>
+</div></div>
+</div>
+
+<!-- SECTION 8: SIGNATURES -->
+<div class="section-block" id="s08" data-section="s08">
+<div class="section-header"><div class="section-number">8</div><h2 class="section-title">Signatures &amp; Verification</h2></div>
+<div class="field-group"><div class="field-group-header">Data Collector</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Collector Name</div><textarea data-field="sig_collector_name" placeholder="Full name" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Company</div><textarea data-field="sig_collector_company" placeholder="Company name" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Utah DOPL License # (S200 / S330)</div><div class="helper-text">Low-voltage (12V) landscape lighting: S330 (Landscaping). Line-voltage (120V) exterior lighting: S200 (Electrical). Ask every bidding contractor: do you use hub-and-spoke or daisy-chain wiring? And: what fixture material do you use -- brass/copper or aluminum? These two questions immediately distinguish quality from budget installations. Also ask: do you include a night aiming session with the homeowner? This is the quality signature of professional landscape lighting.</div><textarea data-field="sig_collector_dopl" placeholder="e.g. S330-XXXXXX for LV. S200-XXXXXX for line-voltage (same contractor or sub?)." rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Wiring Method &amp; Fixture Material Confirmed</div><div class="helper-text">The two most diagnostic quality indicators for a landscape lighting bid. Hub-and-spoke wiring = quality installer. Daisy-chain only = voltage drop problems guaranteed. Brass/copper fixtures = 20+ year life. Aluminum/plastic = 2-4 year degradation at Utah altitude. Document the bidding contractor's stated answers to both questions here for direct quality comparison across bids.</div>
+<select data-field="sig_quality_confirm"><option value="">-- Contractor's Stated Specs --</option><option>Hub-and-spoke wiring + brass or copper fixtures (correct)</option><option>Hub-and-spoke + cast aluminum (acceptable)</option><option>Daisy-chain + brass (wiring concern)</option><option>Daisy-chain + aluminum (both concerns)</option><option>Not specified -- must ask</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Data Collector Signature</div></div>
+<div class="field-unit"><div class="field-label">Date</div><input type="date" data-field="sig_collector_date"></div>
+</div>
+<div id="s08_coll_extras"></div>
+<button class="add-item-btn" onclick="addItem('s08_coll_extras','Collector Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Collector Note</button>
+</div></div>
+<div class="field-group"><div class="field-group-header">Homeowner Acknowledgment</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit"><div class="field-label">Homeowner Name</div><textarea data-field="sig_ho_name" placeholder="Homeowner full name" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div></div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Homeowner Signature</div></div>
+<div class="field-unit"><div class="field-label">Date</div><input type="date" data-field="sig_ho_date"></div>
+</div>
+<div id="s08_ho_extras"></div>
+<button class="add-item-btn" onclick="addItem('s08_ho_extras','Acknowledgment Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Acknowledgment Note</button>
+</div></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> GPS and timestamp auto-captured on Save. Voltage type, dark sky ordinance, fixture material (brass/copper vs. aluminum), wiring method (hub-and-spoke vs. daisy-chain), and night aiming session confirmation are the five most critical fields for generating a quality-differentiated N-06 bid scope. The wiring method and fixture material fields are the two most diagnostic quality indicators in landscape lighting -- they separate professional installations from budget ones that fail within 2-4 years.</div>
+</div>
+
+</div><!-- /content-area -->
+<footer class="document-footer">
+  <span>Outdoor &amp; Landscape Lighting (N-06) Field Data Collection v1.0</span>
+  <span>UtahBidScopes.com</span>
+  <span>&copy; 2026 Utah Home and Garden Ltd Co. All rights reserved.</span>
+</footer>
+<div class="export-overlay" id="exportOverlay">
+  <div class="export-panel">
+    <div class="export-title">Save &amp; Export</div>
+    <div class="export-subtitle" id="exportSummary">Completeness summary loading...</div>
+    <div class="gap-list" id="gapList" style="display:none"></div>
+    <div class="export-option" onclick="saveJSON()"><div class="export-icon json">{ }</div><div class="export-text"><h3>Save Project Data (.ubsfield)</h3><p>Structured data file. Reload anytime to continue or send to AI processing.</p></div></div>
+    <div class="export-option" onclick="exportPDF()"><div class="export-icon pdf">PDF</div><div class="export-text"><h3>Export as PDF</h3><p>Clean, print-ready PDF with all fields and helper text visible.</p></div></div>
+    <button class="export-cancel" onclick="closeExport()">Cancel</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+function autoGrow(el){if(el&&el.style){el.style.height="auto";el.style.height=el.scrollHeight+"px";}}
+document.addEventListener("input",function(e){if(e.target.tagName==="TEXTAREA")autoGrow(e.target);});
+document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll("textarea").forEach(function(ta){if(ta.value){autoGrow(ta);}else if(ta.placeholder){ta.value=ta.placeholder;autoGrow(ta);ta.value="";}});});
+var helpersOn=false;
+function toggleHelpers(){helpersOn=!helpersOn;document.body.classList.toggle("helpers-visible",helpersOn);var b=document.getElementById("helperBtn");b.textContent=helpersOn?"Hide Helpers":"Show Helpers";b.classList.toggle("active",helpersOn);}
+function updateProgress(){
+  var sections=document.querySelectorAll(".section-block");var bar=document.getElementById("progressBar");bar.innerHTML="";
+  var total=0,filled=0;
+  sections.forEach(function(sec){
+    var inputs=sec.querySelectorAll("input[data-field],select[data-field],textarea[data-field]");var secFilled=false;
+    inputs.forEach(function(i){
+      if(i.type==="checkbox"||i.type==="radio"){if(i.checked){secFilled=true;filled++;}total++;}
+      else if(i.tagName==="SELECT"){total++;if(i.selectedIndex>0){secFilled=true;filled++;}}
+      else{total++;if(i.value&&i.value.trim()){secFilled=true;filled++;}}
+    });
+    var pip=document.createElement("div");pip.className="progress-pip"+(secFilled?" filled":"");bar.appendChild(pip);
+  });
+  var pct=total?Math.round(filled/total*100):0;document.getElementById("progressText").textContent=pct+"%";
+}
+document.addEventListener("input",updateProgress);document.addEventListener("change",updateProgress);setTimeout(updateProgress,500);
+function showToast(msg,type){var t=document.getElementById("toast");t.textContent=msg;t.className="toast "+type;setTimeout(function(){t.className="toast";},4000);}
+function openExport(){
+  var gaps=[];
+  function chk(f,msg){var el=document.querySelector("[data-field="+JSON.stringify(f)+"]");if(!el||!(el.tagName==="SELECT"?el.selectedIndex>0:el.value.trim()))gaps.push(msg);}
+  chk("voltage_type","Voltage type (12V vs. 120V) not captured -- license and permit requirements cannot be determined. Marked TBD.");
+  chk("fixture_material","Fixture material not captured -- longevity advisory (brass vs. aluminum) cannot be generated. Marked TBD.");
+  chk("dark_sky","Dark sky ordinance status not captured -- fixture specification may be non-compliant. Marked TBD.");
+  chk("sprinkler_overspray","Sprinkler overspray not captured -- fixture placement advisory cannot be generated. Marked TBD.");
+  chk("sig_quality_confirm","Wiring method and fixture material confirmation not captured -- primary quality comparison field missing. Marked TBD.");
+  var allInputs=document.querySelectorAll("input[data-field],select[data-field],textarea[data-field]");
+  var total=allInputs.length,filled=0;
+  allInputs.forEach(function(el){if(el.type==="checkbox"||el.type==="radio"){if(el.checked)filled++;}else if(el.tagName==="SELECT"){if(el.selectedIndex>0)filled++;}else{if(el.value&&el.value.trim())filled++;}});
+  var pct=total?Math.round(filled/total*100):0;
+  var summary=pct+"% complete -- "+filled+" of "+total+" fields captured.";
+  if(gaps.length)summary+=" "+gaps.length+" critical gap"+(gaps.length>1?"s":"")+" identified.";
+  document.getElementById("exportSummary").textContent=summary;
+  var gl=document.getElementById("gapList");
+  if(gaps.length){gl.innerHTML=gaps.map(function(g){return "<div style='margin-bottom:5px;'>"+g+"</div>";}).join("");gl.style.display="block";}
+  else{gl.innerHTML="";gl.style.display="none";}
+  document.getElementById("exportOverlay").classList.add("show");
+}
+function closeExport(){document.getElementById("exportOverlay").classList.remove("show");}
+function collectData(){
+  var fields={},radioGroups={};
+  document.querySelectorAll("[data-field]").forEach(function(el){
+    var f=el.getAttribute("data-field");
+    if(el.type==="checkbox")fields[f]=el.checked;
+    else if(el.type==="radio"){if(el.checked)radioGroups[el.name]=el.value;}
+    else if(el.tagName==="SELECT")fields[f]={value:el.value,selectedIndex:el.selectedIndex};
+    else fields[f]=el.value;
+  });
+  return{meta:{doc:"UBS-N06 Outdoor Landscape Lighting Field Data",version:"1.0",timestamp:new Date().toISOString(),gps:{lat:null,lon:null}},fields:fields,radioGroups:radioGroups};
+}
+function saveJSON(){
+  closeExport();var data=collectData();
+  var addr=document.querySelector("[data-field=property_address]");
+  var slug=addr&&addr.value.trim()?addr.value.trim().replace(/[^a-zA-Z0-9]/g,"-").substring(0,30):"N06";
+  var fn="UBS-N06-"+slug+"-"+new Date().toISOString().slice(0,10)+".ubsfield";
+  var str=JSON.stringify(data,null,2);
+  if(navigator.geolocation){navigator.geolocation.getCurrentPosition(function(pos){data.meta.gps={lat:pos.coords.latitude,lon:pos.coords.longitude};str=JSON.stringify(data,null,2);doSave(str,fn);},function(){doSave(str,fn);},{timeout:5000});}
+  else{doSave(str,fn);}
+}
+function doSave(str,fn){
+  if(navigator.share&&navigator.canShare){try{var file=new File([str],fn,{type:"application/json"});if(navigator.canShare({files:[file]})){navigator.share({files:[file],title:fn});showToast("Share menu opened","success");return;}}catch(e){}}
+  if(!(/Android|iPhone|iPad/i.test(navigator.userAgent))||window.innerWidth>=768){
+    try{var blob=new Blob([str],{type:"application/json"});var url=URL.createObjectURL(blob);var a=document.createElement("a");a.href=url;a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url);},1000);showToast("Saved: "+fn,"success");return;}catch(e){}
+  }
+  mobileSave(str,fn);
+}
+function mobileSave(str,fn){
+  var escaped=str.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  var content="<!DOCTYPE html><html><head><meta charset=UTF-8><meta name=viewport content=width=device-width,initial-scale=1><title>"+fn+"</title>"
+    +"<style>*{margin:0;padding:0;box-sizing:border-box;}body{font-family:-apple-system,sans-serif;padding:20px;background:#f5f7f9;}"
+    +".hdr{background:#3b82b6;color:#fff;padding:16px 20px;border-radius:8px 8px 0 0;font-weight:600;}"
+    +".acts{background:#fff;padding:16px;display:flex;gap:10px;flex-wrap:wrap;border-bottom:1px solid #e0e0e0;}"
+    +".btn{padding:12px 20px;border:none;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer;flex:1;min-width:130px;}"
+    +".bc{background:#3b82b6;color:#fff;}.be{background:#4d5d6b;color:#fff;}"
+    +".msg{padding:12px 16px;background:#e8f5e9;color:#2e7d32;font-size:14px;display:none;}"
+    +".inst{background:#fff;padding:12px 16px;font-size:13px;color:#666;border-bottom:1px solid #e0e0e0;}"
+    +".data{background:#fff;padding:16px;border-radius:0 0 8px 8px;overflow:auto;max-height:50vh;}"
+    +"pre{font-size:11px;white-space:pre-wrap;word-break:break-all;user-select:all;-webkit-user-select:all;}"
+    +"</style></head><body>"
+    +"<div class=hdr>"+fn+"</div>"
+    +"<div class=acts><button class='btn bc' id=cbtn>Copy</button><button class='btn be' id=ebtn>Email</button></div>"
+    +"<div class=msg id=cmsg>Copied! Save as .ubsfield</div>"
+    +"<div class=inst><b>Samsung:</b> Tap Copy, paste into Drive or email. Save with .ubsfield extension.</div>"
+    +"<div class=data><pre id=dta>"+escaped+"</pre></div>"
+    +"</body></html>";
+  var w=window.open("","_blank");
+  if(w){
+    w.document.open();w.document.write(content);w.document.close();
+    setTimeout(function(){
+      try{
+        w.document.getElementById("cbtn").onclick=function(){
+          w.navigator.clipboard.writeText(w.document.getElementById("dta").textContent).then(function(){var m=w.document.getElementById("cmsg");m.style.display="block";setTimeout(function(){m.style.display="none";},3000);}).catch(function(){var r=w.document.createRange();r.selectNode(w.document.getElementById("dta"));w.getSelection().removeAllRanges();w.getSelection().addRange(r);w.document.execCommand("copy");});
+        };
+        w.document.getElementById("ebtn").onclick=function(){w.location.href="mailto:?subject="+encodeURIComponent("UBS-N06 Outdoor Lighting Field Data")+"&body="+encodeURIComponent(w.document.getElementById("dta").textContent);};
+      }catch(e){}
+    },300);
+    showToast("Save page opened","success");
+  }else{
+    navigator.clipboard.writeText(str).then(function(){showToast("Copied to clipboard","success");}).catch(function(){showToast("Allow popups and try again","error");});
+  }
+}
+function exportPDF(){closeExport();document.body.classList.add("helpers-visible");setTimeout(function(){try{window.print();}catch(e){showToast("Use browser Print to save as PDF","error");}},500);}
+function loadFromFile(ev){
+  var f=ev.target.files[0];if(!f)return;
+  var r=new FileReader();r.onload=function(e){
+    try{
+      var d=JSON.parse(e.target.result);
+      if(d.fields)Object.keys(d.fields).forEach(function(fid){var el=document.querySelector("[data-field="+JSON.stringify(fid)+"]");if(!el)return;var v=d.fields[fid];if(el.type==="checkbox")el.checked=!!v;else if(el.type==="radio")el.checked=(el.value===v);else if(el.tagName==="SELECT"){if(typeof v==="object"&&v.selectedIndex!==undefined)el.selectedIndex=v.selectedIndex;else el.value=v;}else el.value=v||"";});
+      if(d.radioGroups)Object.keys(d.radioGroups).forEach(function(name){var radio=document.querySelector("input[type=radio][name="+JSON.stringify(name)+"][value="+JSON.stringify(d.radioGroups[name])+"]");if(radio)radio.checked=true;});
+      document.querySelectorAll("textarea").forEach(function(ta){if(ta.value){autoGrow(ta);}else if(ta.placeholder){ta.value=ta.placeholder;autoGrow(ta);ta.value="";}});
+      updateProgress();showToast("Loaded: "+f.name,"success");
+    }catch(err){showToast("Error: "+err.message,"error");}
+  };r.readAsText(f);ev.target.value="";
+}
+function clearAll(){
+  if(!confirm("Clear ALL data? This cannot be undone."))return;
+  document.querySelectorAll("input[data-field],textarea[data-field]").forEach(function(el){if(el.type==="checkbox"||el.type==="radio")el.checked=false;else el.value="";});
+  document.querySelectorAll("select[data-field]").forEach(function(el){el.selectedIndex=0;});
+  document.querySelectorAll("input[type=radio]").forEach(function(el){el.checked=false;});
+  document.querySelectorAll("[id$=_extras]").forEach(function(c){c.innerHTML="";});
+  document.querySelectorAll("textarea").forEach(function(ta){if(ta.placeholder){ta.value=ta.placeholder;autoGrow(ta);ta.value="";}});
+  updateProgress();showToast("All data cleared","success");
+}
+var addedCount=0;
+function addItem(cId,label){
+  addedCount++;var c=document.getElementById(cId);if(!c)return;
+  var div=document.createElement("div");div.className="added-item";
+  var hdr=document.createElement("div");hdr.style.cssText="display:flex;justify-content:space-between;align-items:start;gap:8px;margin-bottom:8px;";
+  var lbl=document.createElement("div");lbl.className="field-label";lbl.textContent=label+" (Added)";
+  var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.onclick=function(){div.remove();updateProgress();};
+  hdr.appendChild(lbl);hdr.appendChild(rm);
+  var ta=document.createElement("textarea");ta.setAttribute("data-field","added_item_"+addedCount);ta.placeholder="Enter details";ta.rows=2;ta.style.cssText="resize:vertical;min-height:40px;width:100%;";ta.addEventListener("input",function(){autoGrow(ta);});
+  div.appendChild(hdr);div.appendChild(ta);c.appendChild(div);updateProgress();
+}
+function addScopeRow(extrasId){
+  addedCount++;var id=addedCount;var c=document.getElementById(extrasId);if(!c)return;
+  var div=document.createElement("div");div.className="added-item";
+  var wrap=document.createElement("div");wrap.style.cssText="display:flex;gap:8px;align-items:start;";
+  var chk=document.createElement("input");chk.type="checkbox";chk.setAttribute("data-field","added_scope_"+id+"_chk");chk.style.cssText="width:auto;margin-top:10px;accent-color:var(--copper);flex-shrink:0;";
+  var mid=document.createElement("div");mid.style.flex="1";
+  var lbl=document.createElement("div");lbl.className="field-label";lbl.textContent="Custom Scope Item";
+  var ta1=document.createElement("textarea");ta1.setAttribute("data-field","added_scope_"+id+"_item");ta1.placeholder="Scope item description";ta1.rows=2;ta1.style.cssText="margin-bottom:6px;resize:vertical;min-height:40px;width:100%;";ta1.addEventListener("input",function(){autoGrow(ta1);});
+  var ta2=document.createElement("textarea");ta2.setAttribute("data-field","added_scope_"+id+"_note");ta2.placeholder="Notes / specifications";ta2.rows=3;ta2.style.cssText="resize:vertical;min-height:60px;width:100%;overflow:auto;";ta2.addEventListener("input",function(){autoGrow(ta2);});
+  var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.style.flexShrink="0";rm.onclick=function(){div.remove();updateProgress();};
+  mid.appendChild(lbl);mid.appendChild(ta1);mid.appendChild(ta2);wrap.appendChild(chk);wrap.appendChild(mid);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+function addRespRow(){
+  addedCount++;var name="added_resp_"+addedCount;var c=document.getElementById("s04_resp_extras");if(!c)return;
+  var div=document.createElement("div");div.className="added-item";
+  var wrap=document.createElement("div");wrap.style.cssText="display:flex;gap:8px;align-items:start;flex-wrap:wrap;";
+  var ta=document.createElement("textarea");ta.setAttribute("data-field",name+"_item");ta.placeholder="Responsibility item";ta.rows=1;ta.style.cssText="flex:1;min-width:200px;resize:vertical;min-height:34px;";ta.addEventListener("input",function(){autoGrow(ta);});
+  var rw=document.createElement("div");rw.style.cssText="display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-top:4px;";
+  ["contractor","owner","shared"].forEach(function(v){
+    var lbl=document.createElement("label");lbl.style.cssText="font-size:12px;white-space:nowrap;display:flex;align-items:center;gap:3px;";
+    var rb=document.createElement("input");rb.type="radio";rb.name=name;rb.value=v;rb.style.cssText="width:auto;accent-color:var(--copper);";
+    lbl.appendChild(rb);lbl.appendChild(document.createTextNode(v.charAt(0).toUpperCase()+v.slice(1)));rw.appendChild(lbl);
+  });
+  var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(ta);wrap.appendChild(rw);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+function addClarityItem(){
+  addedCount++;var id=addedCount;var c=document.getElementById("s05_clarity_extras");if(!c)return;
+  var div=document.createElement("div");div.className="clarity-card added-item";div.style.marginTop="10px";
+  var hdr=document.createElement("div");hdr.style.cssText="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 14px;background:var(--cream);border-bottom:1px solid var(--section-divider);";
+  var ta=document.createElement("textarea");ta.setAttribute("data-field","added_clar_"+id+"_title");ta.placeholder="Scope item to clarify";ta.rows=1;ta.style.cssText="flex:1;resize:vertical;min-height:30px;border:none;background:transparent;font-size:13px;";ta.addEventListener("input",function(){autoGrow(ta);});
+  var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.onclick=function(){div.remove();updateProgress();};
+  hdr.appendChild(ta);hdr.appendChild(rm);
+  var row=document.createElement("div");row.className="clarity-row";
+  ["Included","Excluded","Owner Furnished","Change Order"].forEach(function(lbl,i){
+    var cell=document.createElement("div");cell.className="clarity-cell";
+    var sp=document.createElement("span");sp.textContent=lbl;
+    var ck=document.createElement("input");ck.type="checkbox";ck.setAttribute("data-field","added_clar_"+id+"_"+i);ck.style.cssText="accent-color:var(--copper);width:18px;height:18px;";
+    cell.appendChild(sp);cell.appendChild(ck);row.appendChild(cell);
+  });
+  div.appendChild(hdr);div.appendChild(row);c.appendChild(div);updateProgress();
+}
+function addZoneRow(){
+  addedCount++;var id=addedCount;var tb=document.getElementById("zone_tbody");if(!tb)return;var tr=document.createElement("tr");
+  var typeOpts=[["","--"],["Path light","Path light"],["Tree uplight","Tree uplight"],["Accent spot","Accent spot"],["Well light","Well light"],["Step light","Step light"],["Wall sconce","Wall sconce"],["Flood / security","Flood / security"],["Soffit downlight","Soffit downlight"],["Post lantern","Post lantern"],["String lights","String lights"],["Other","Other"]];
+  var matOpts=[["","--"],["Brass","Brass"],["Copper","Copper"],["Cast aluminum","Cast aluminum"],["Stainless","Stainless"],["Budget alum","Budget alum"]];
+  var ta1=document.createElement("textarea");ta1.setAttribute("data-field","z_"+id+"_area");ta1.placeholder="Area name";ta1.rows=1;ta1.oninput=function(){autoGrow(this);};
+  var s1=document.createElement("select");s1.setAttribute("data-field","z_"+id+"_type");typeOpts.forEach(function(o){var op=document.createElement("option");op.value=o[0];op.textContent=o[1];s1.appendChild(op);});
+  var i1=document.createElement("input");i1.type="number";i1.setAttribute("data-field","z_"+id+"_count");i1.placeholder="0";
+  var i2=document.createElement("input");i2.type="number";i2.setAttribute("data-field","z_"+id+"_watts");i2.placeholder="0";
+  var s2=document.createElement("select");s2.setAttribute("data-field","z_"+id+"_mat");matOpts.forEach(function(o){var op=document.createElement("option");op.value=o[0];op.textContent=o[1];s2.appendChild(op);});
+  var ta2=document.createElement("textarea");ta2.setAttribute("data-field","z_"+id+"_notes");ta2.placeholder="Notes";ta2.rows=3;ta2.oninput=function(){autoGrow(this);};
+  [ta1,s1,i1,i2,s2,ta2].forEach(function(el){var td=document.createElement("td");td.appendChild(el);tr.appendChild(td);});
+  var tdr=document.createElement("td");var rm=document.createElement("button");rm.className="remove-row-btn";rm.innerHTML="&times;";rm.onclick=function(){tr.remove();updateProgress();};tdr.appendChild(rm);tr.appendChild(tdr);
+  tb.appendChild(tr);updateProgress();
+}
+function addPhotoItem(){
+  addedCount++;var id=addedCount;var c=document.getElementById("s07_photo_extras");if(!c)return;
+  var div=document.createElement("div");div.className="added-item";
+  var wrap=document.createElement("div");wrap.style.cssText="display:flex;gap:8px;align-items:start;";
+  var chk=document.createElement("input");chk.type="checkbox";chk.setAttribute("data-field","added_photo_"+id+"_chk");chk.style.cssText="width:auto;accent-color:var(--copper);margin-top:8px;flex-shrink:0;";
+  var ta=document.createElement("textarea");ta.setAttribute("data-field","added_photo_"+id+"_desc");ta.placeholder="Photo description";ta.rows=1;ta.style.cssText="flex:1;resize:vertical;min-height:34px;";ta.addEventListener("input",function(){autoGrow(ta);});
+  var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.style.flexShrink="0";rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(chk);wrap.appendChild(ta);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+window.addEventListener("scroll",function(){
+  var sections=document.querySelectorAll(".section-block");var links=document.querySelectorAll(".section-nav a");var current="";
+  sections.forEach(function(s){if(window.scrollY>=s.offsetTop-120)current=s.id;});
+  links.forEach(function(l){l.classList.toggle("active",l.getAttribute("href")==="#"+current);});
+});
+</script>
+</body></html>

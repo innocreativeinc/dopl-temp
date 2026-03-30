@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Utah Lien Waiver Generator | UtahHomeAndGarden.com</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Barlow:wght@300;400;500;600;700&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:#1b3a5c; --navy2:#234b78; --orange:#e8750a; --green:#1e7a4a;
+    --red:#c0392b; --amber:#b86d00; --blue:#2d5f96;
+    --white:#fff; --bg:#f4f6f9; --border:#dde3ec; --border2:#c4cdd9;
+    --text:#2e3d4f; --mid:#536070; --muted:#8fa3bc;
+    --green-bg:#eaf5ef; --green-border:#aad8bc;
+    --blue-bg:#edf4fb; --blue-border:#b0cfe8;
+    --stripe:#f8f9fb;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:'Barlow',sans-serif;font-size:15px;line-height:1.6;}
+
+  /* ── HEADER ── */
+  .site-header{background:var(--white);border-bottom:4px solid var(--orange);box-shadow:0 2px 10px rgba(27,58,92,0.08);}
+  .header-top{display:flex;align-items:center;justify-content:center;gap:18px;padding:13px 32px;border-bottom:1px solid var(--border);flex-wrap:wrap;}
+  .logo{width:44px;height:44px;background:var(--orange);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:14px;color:#fff;flex-shrink:0;}
+  .brand{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:20px;color:var(--navy);}
+  .brand-sub{font-size:10px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:1.3px;margin-top:1px;}
+  .co{font-size:13px;color:var(--mid);font-weight:500;}
+  .co strong{color:var(--navy);}
+  .header-hero{padding:22px 32px 20px;text-align:center;background:var(--white);}
+  .hero-badge{display:inline-flex;align-items:center;gap:6px;background:var(--orange);color:#fff;font-family:'Barlow',sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;padding:3px 11px;border-radius:3px;margin-bottom:10px;}
+  .hero-title{font-family:'Barlow Condensed',sans-serif;font-size:40px;font-weight:900;line-height:1.0;color:var(--navy);text-transform:uppercase;}
+  .hero-title span{color:var(--orange);}
+  .hero-sub{font-size:14px;color:var(--mid);margin-top:7px;max-width:620px;margin-left:auto;margin-right:auto;line-height:1.6;}
+  .authority{display:inline-flex;align-items:center;gap:8px;margin-top:12px;background:var(--blue-bg);border:1px solid var(--blue-border);border-radius:4px;padding:6px 14px;font-size:11.5px;color:var(--navy);font-weight:600;}
+
+  /* ── LAYOUT ── */
+  .app-wrap{max-width:1100px;margin:0 auto;padding:28px 20px 60px;display:grid;grid-template-columns:340px 1fr;gap:24px;align-items:start;}
+  @media(max-width:900px){.app-wrap{grid-template-columns:1fr;}}
+
+  /* ── LEFT PANEL ── */
+  .left-panel{}
+  .panel-card{background:var(--white);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:16px;box-shadow:0 1px 4px rgba(27,58,92,0.06);}
+  .panel-header{background:#f0f4f9;border-bottom:1px solid var(--border);padding:12px 16px;display:flex;align-items:center;gap:8px;}
+  .panel-step{width:22px;height:22px;background:var(--navy);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:900;color:#fff;flex-shrink:0;}
+  .panel-title{font-family:'Barlow',sans-serif;font-size:14px;font-weight:700;text-transform:uppercase;color:var(--navy);letter-spacing:0.3px;}
+  .panel-body{padding:14px 16px;}
+
+  /* TYPE SELECTOR */
+  .type-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .type-btn{border:2px solid var(--border);border-radius:6px;padding:10px 8px;cursor:pointer;background:var(--white);transition:all .15s;text-align:center;}
+  .type-btn:hover{border-color:var(--navy);}
+  .type-btn.selected{border-color:var(--orange);background:rgba(232,117,10,0.06);}
+  .type-btn .tb-label{font-family:'Barlow',sans-serif;font-size:13px;font-weight:600;color:var(--navy);line-height:1.2;margin-bottom:3px;}
+  .type-btn .tb-sub{font-size:10px;color:var(--muted);line-height:1.3;}
+  .type-btn.selected .tb-label{color:var(--orange);}
+
+  /* FORM FIELDS */
+  .field-group{margin-bottom:12px;}
+  .field-group label{display:block;font-size:11.5px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:4px;}
+  .field-group input,.field-group select,.field-group textarea{width:100%;border:1px solid var(--border2);border-radius:5px;padding:8px 10px;font-family:'Barlow',sans-serif;font-size:13.5px;color:var(--text);background:var(--white);outline:none;transition:border-color .14s;}
+  .field-group input:focus,.field-group select:focus,.field-group textarea:focus{border-color:var(--orange);}
+  .field-group textarea{min-height:70px;resize:vertical;}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .required-star{color:var(--orange);}
+
+  .field-note{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.4;}
+
+  /* GENERATE BUTTON */
+  .gen-btn{width:100%;background:var(--orange);color:#fff;border:none;border-radius:6px;padding:13px;font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;text-transform:uppercase;letter-spacing:1px;cursor:pointer;transition:background .14s;margin-top:4px;}
+  .gen-btn:hover{background:#c45f00;}
+  .clear-btn{width:100%;background:var(--white);color:var(--mid);border:1px solid var(--border);border-radius:6px;padding:9px;font-family:'Barlow',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all .14s;margin-top:6px;}
+  .clear-btn:hover{border-color:var(--red);color:var(--red);}
+
+  /* ── RIGHT PANEL — PREVIEW ── */
+  .preview-wrap{}
+  .preview-toolbar{background:var(--white);border:1px solid var(--border);border-radius:8px 8px 0 0;border-bottom:none;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .preview-label{font-family:'Barlow',sans-serif;font-size:13px;font-weight:600;color:var(--muted);letter-spacing:1px;flex:1;}
+  .toolbar-btn{font-family:'Barlow',sans-serif;font-size:13px;font-weight:600;padding:7px 18px;border-radius:5px;border:1px solid;cursor:pointer;transition:all .14s;white-space:nowrap;}
+  .btn-print{background:var(--navy);color:#fff;border-color:var(--navy);}
+  .btn-print:hover{background:var(--navy2);}
+  .btn-copy{background:var(--white);color:var(--navy);border-color:var(--border2);}
+  .btn-copy:hover{border-color:var(--navy);}
+
+  .preview-box{background:var(--white);border:1px solid var(--border);border-radius:0 0 8px 8px;padding:0;min-height:500px;box-shadow:0 1px 4px rgba(27,58,92,0.06);}
+
+  /* ── WAIVER DOCUMENT ── */
+  #waiverDoc{display:none;padding:40px 48px;}
+  #placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:500px;padding:40px;text-align:center;}
+  .ph-icon{font-size:48px;margin-bottom:16px;opacity:.3;}
+  .ph-title{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:800;text-transform:uppercase;color:var(--navy);opacity:.4;margin-bottom:8px;}
+  .ph-sub{font-size:13px;color:var(--muted);}
+
+  /* WAIVER STYLES */
+  .w-header{border-bottom:3px solid var(--navy);padding-bottom:14px;margin-bottom:20px;}
+  .w-brand-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px;}
+  .w-brand-name{font-family:'Barlow',sans-serif;font-size:14px;font-weight:700;color:var(--navy);}
+  .w-brand-name span{color:var(--orange);}
+  .w-waiver-type{font-family:'Barlow',sans-serif;font-size:11.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:3px 10px;border-radius:3px;border:1px solid;}
+  .wt-conditional{color:var(--blue);background:var(--blue-bg);border-color:var(--blue-border);}
+  .wt-unconditional{color:var(--amber);background:#fdf5e0;border-color:#f0d898;}
+  .w-doc-title{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:900;text-transform:uppercase;color:var(--navy);letter-spacing:0.3px;line-height:1.1;}
+  .w-authority{font-size:11px;color:var(--muted);margin-top:4px;}
+  .w-authority strong{color:var(--navy);}
+
+  /* WAIVER FIELDS TABLE */
+  .w-fields{width:100%;border-collapse:collapse;margin-bottom:20px;font-size:13px;}
+  .w-fields tr{border-bottom:1px solid var(--border);}
+  .w-fields tr:last-child{border-bottom:none;}
+  .w-fields td{padding:7px 10px;vertical-align:top;}
+  .w-fields td:first-child{font-weight:700;color:var(--navy);width:38%;white-space:nowrap;}
+  .w-fields td:last-child{color:var(--text);}
+  .w-fields tr:nth-child(even){background:var(--stripe);}
+
+  /* STATUTORY TEXT */
+  .w-statutory-box{background:var(--blue-bg);border:1px solid var(--blue-border);border-left:4px solid var(--blue);border-radius:5px;padding:14px 16px;margin-bottom:20px;}
+  .w-statutory-title{font-family:'Barlow',sans-serif;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--blue);margin-bottom:8px;}
+  .w-statutory-text{font-size:12.5px;color:var(--text);line-height:1.7;}
+
+  /* SIGNATURE */
+  .w-sig-section{margin-top:24px;border-top:2px solid var(--border);padding-top:20px;}
+  .w-sig-title{font-family:'Barlow',sans-serif;font-size:14px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:16px;letter-spacing:0.4px;}
+  .w-sig-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  .sig-block{}
+  .sig-line{border-bottom:1.5px solid var(--navy);margin-bottom:5px;height:36px;}
+  .sig-label{font-size:11px;color:var(--mid);font-weight:600;text-transform:uppercase;letter-spacing:0.8px;}
+
+  .w-notary{background:var(--stripe);border:1px solid var(--border);border-radius:5px;padding:12px 14px;margin-top:20px;font-size:12px;color:var(--mid);line-height:1.7;}
+  .w-notary strong{color:var(--navy);}
+
+  .w-conditional-note{background:#fff3cd;border:1px solid #f5d898;border-left:4px solid var(--amber);border-radius:4px;padding:10px 14px;margin-top:14px;font-size:12px;color:#7a4500;line-height:1.6;}
+  .w-conditional-note strong{color:var(--amber);}
+
+  .w-footer{margin-top:24px;padding-top:12px;border-top:1px solid var(--border);font-size:10.5px;color:var(--muted);text-align:center;line-height:1.7;}
+
+  /* PRINT STYLES */
+  @media print {
+    body{background:#fff !important;}
+    .site-header,.left-panel,.preview-toolbar,.app-wrap{display:block !important;}
+    .site-header,.left-panel,.preview-toolbar{display:none !important;}
+    .app-wrap{display:block;padding:0;margin:0;}
+    .preview-wrap{width:100%;}
+    .preview-box{border:none;border-radius:0;box-shadow:none;}
+    #waiverDoc{display:block !important;padding:24px 32px;}
+    #placeholder{display:none !important;}
+    .w-statutory-box{border-color:#888 !important;background:#f5f5f5 !important;}
+    .no-print{display:none !important;}
+  }
+
+  @media(max-width:600px){
+    .hero-title{font-size:28px;}
+    .app-wrap{padding:16px 12px 48px;}
+    .field-row{grid-template-columns:1fr;}
+    .w-sig-grid{grid-template-columns:1fr;}
+    #waiverDoc{padding:20px 16px;}
+    .w-fields td:first-child{white-space:normal;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-top">
+    <div class="logo">UHAG</div>
+    <div>
+      <div class="brand">UtahHomeAndGarden.com</div>
+      <div class="brand-sub">Contractor Tools Platform</div>
+    </div>
+    <div style="width:1px;height:32px;background:var(--border);"></div>
+    <div class="co">Also available at <strong>UtahBidScopes.com</strong></div>
+  </div>
+  <div class="header-hero">
+    <div class="hero-badge">⚖ Legal Tool</div>
+    <h1 class="hero-title">Utah Lien Waiver <span>Generator</span></h1>
+    <p class="hero-sub">Generate all four Utah statutory lien waiver forms compliant with <strong>Utah Code § 38-1a-802</strong>. Fill in the fields, preview, and print.</p>
+    <div class="authority">
+      <span>📋</span>
+      <span>Authority: <strong>Utah Code § 38-1a-802</strong> — Construction Services Lien Act &nbsp;·&nbsp; Not legal advice — verify with qualified counsel</span>
+    </div>
+  </div>
+</header>
+
+<div class="app-wrap">
+
+  <!-- LEFT: FORM -->
+  <div class="left-panel">
+
+    <!-- STEP 1: WAIVER TYPE -->
+    <div class="panel-card">
+      <div class="panel-header">
+        <div class="panel-step">1</div>
+        <div class="panel-title">Select Waiver Type</div>
+      </div>
+      <div class="panel-body">
+        <div class="type-grid">
+          <div class="type-btn selected" id="type-CP" onclick="selectType('CP')">
+            <div class="tb-label">Conditional Progress</div>
+            <div class="tb-sub">Releases rights once progress payment clears</div>
+          </div>
+          <div class="type-btn" id="type-UP" onclick="selectType('UP')">
+            <div class="tb-label">Unconditional Progress</div>
+            <div class="tb-sub">Releases rights regardless of payment clearing</div>
+          </div>
+          <div class="type-btn" id="type-CF" onclick="selectType('CF')">
+            <div class="tb-label">Conditional Final</div>
+            <div class="tb-sub">Final release once final payment clears</div>
+          </div>
+          <div class="type-btn" id="type-UF" onclick="selectType('UF')">
+            <div class="tb-label">Unconditional Final</div>
+            <div class="tb-sub">Full release regardless of payment</div>
+          </div>
+        </div>
+        <div style="margin-top:10px;font-size:11.5px;color:var(--mid);line-height:1.6;background:var(--stripe);padding:8px 10px;border-radius:4px;">
+          <strong style="color:var(--red);">⚠ Unconditional waivers</strong> release your lien rights regardless of whether the check clears. Only sign unconditional waivers after funds are confirmed in your account.
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2: PROJECT INFO -->
+    <div class="panel-card">
+      <div class="panel-header">
+        <div class="panel-step">2</div>
+        <div class="panel-title">Project Information</div>
+      </div>
+      <div class="panel-body">
+        <div class="field-group">
+          <label>Property / Project Name <span class="required-star">*</span></label>
+          <input type="text" id="projectName" placeholder="e.g. Johnson Residence Remodel">
+        </div>
+        <div class="field-group">
+          <label>Property Address <span class="required-star">*</span></label>
+          <input type="text" id="propertyAddress" placeholder="123 Main St, Salt Lake City, UT 84101">
+        </div>
+        <div class="field-group">
+          <label>County</label>
+          <select id="county">
+            <option value="">— Select County —</option>
+            <option>Salt Lake County</option><option>Utah County</option>
+            <option>Davis County</option><option>Weber County</option>
+            <option>Washington County</option><option>Cache County</option>
+            <option>Box Elder County</option><option>Tooele County</option>
+            <option>Summit County</option><option>Iron County</option>
+            <option>Sanpete County</option><option>Duchesne County</option>
+            <option>Carbon County</option><option>Uintah County</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3: PARTIES -->
+    <div class="panel-card">
+      <div class="panel-header">
+        <div class="panel-step">3</div>
+        <div class="panel-title">Parties</div>
+      </div>
+      <div class="panel-body">
+        <div class="field-group">
+          <label>Claimant (Who Is Signing) <span class="required-star">*</span></label>
+          <input type="text" id="claimantName" placeholder="Your company or individual name">
+          <div class="field-note">The contractor, subcontractor, or supplier releasing lien rights</div>
+        </div>
+        <div class="field-group">
+          <label>Claimant's License # (DOPL)</label>
+          <input type="text" id="claimantLicense" placeholder="e.g. 123456-5501">
+        </div>
+        <div class="field-group">
+          <label>Owner of Property <span class="required-star">*</span></label>
+          <input type="text" id="ownerName" placeholder="Property owner name">
+        </div>
+        <div class="field-group">
+          <label>General Contractor (if applicable)</label>
+          <input type="text" id="gcName" placeholder="GC company name (leave blank if direct with owner)">
+        </div>
+        <div class="field-group">
+          <label>Construction Lender (if applicable)</label>
+          <input type="text" id="lenderName" placeholder="Bank or lender name (if project has a construction loan)">
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 4: PAYMENT / DATES -->
+    <div class="panel-card">
+      <div class="panel-header">
+        <div class="panel-step">4</div>
+        <div class="panel-title">Payment &amp; Dates</div>
+      </div>
+      <div class="panel-body">
+        <div class="field-group">
+          <label>Payment Amount <span class="required-star">*</span></label>
+          <input type="text" id="paymentAmount" placeholder="e.g. $12,500.00">
+        </div>
+        <div id="checkGroup" class="field-group">
+          <label>Check / Payment Description</label>
+          <input type="text" id="checkDesc" placeholder="e.g. Check #1042 from Owner">
+          <div class="field-note">For conditional waivers — describe the specific payment this waiver is conditioned upon</div>
+        </div>
+        <div class="field-group">
+          <label>Through Date <span class="required-star">*</span></label>
+          <input type="date" id="throughDate">
+          <div class="field-note">Date through which lien rights are being released</div>
+        </div>
+        <div class="field-group">
+          <label>Exceptions / Disputed Amounts</label>
+          <textarea id="exceptions" placeholder="List any amounts NOT being waived (disputed items, back charges, etc.) — or leave blank if none"></textarea>
+        </div>
+        <div class="field-group">
+          <label>Waiver Execution Date</label>
+          <input type="date" id="execDate">
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 5: SIGNATORY -->
+    <div class="panel-card">
+      <div class="panel-header">
+        <div class="panel-step">5</div>
+        <div class="panel-title">Signature Block</div>
+      </div>
+      <div class="panel-body">
+        <div class="field-group">
+          <label>Signatory Name <span class="required-star">*</span></label>
+          <input type="text" id="signatoryName" placeholder="Full name of person signing">
+        </div>
+        <div class="field-group">
+          <label>Signatory Title</label>
+          <input type="text" id="signatoryTitle" placeholder="e.g. Owner, President, Project Manager">
+        </div>
+        <div class="field-group">
+          <label>Signatory Phone</label>
+          <input type="text" id="signatoryPhone" placeholder="(801) 555-0100">
+        </div>
+      </div>
+    </div>
+
+    <button class="gen-btn" onclick="generateWaiver()">▶ Generate Waiver</button>
+    <button class="clear-btn" style="color:var(--orange);border-color:#f5cfa0;background:#fff8f0;margin-top:6px;" onclick="loadSampleData()">🎯 Load Sample Data</button>
+    <button class="clear-btn" onclick="clearForm()">✕ Clear Form</button>
+
+  </div><!-- /left-panel -->
+
+  <!-- RIGHT: PREVIEW -->
+  <div class="preview-wrap">
+    <div class="preview-toolbar no-print">
+      <span class="preview-label">📄 Waiver Preview</span>
+      <button class="toolbar-btn btn-copy" onclick="copyText()">⎘ Copy Text</button>
+      <button class="toolbar-btn btn-print" onclick="window.print()">🖨 Print / Save PDF</button>
+    </div>
+    <div class="preview-box">
+
+      <!-- PLACEHOLDER -->
+      <div id="placeholder">
+        <div class="ph-icon">📋</div>
+        <div class="ph-title">Complete the Form to Generate</div>
+        <div class="ph-sub">Fill in the fields on the left and click<br><strong>Generate Waiver</strong> to preview your waiver document.</div>
+        <div style="margin-top:24px;background:var(--blue-bg);border:1px solid var(--blue-border);border-radius:6px;padding:16px 20px;max-width:400px;text-align:left;">
+          <div style="font-family:'Barlow',sans-serif;font-size:13px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:8px;">Utah Has 4 Statutory Waiver Types</div>
+          <div style="font-size:12.5px;color:var(--mid);line-height:1.8;">
+            <strong style="color:var(--navy);">Conditional Progress</strong> — Releases rights once a specific progress payment clears<br>
+            <strong style="color:var(--navy);">Unconditional Progress</strong> — Releases rights for work to date regardless of payment<br>
+            <strong style="color:var(--navy);">Conditional Final</strong> — Full release once final payment clears<br>
+            <strong style="color:var(--amber);">Unconditional Final</strong> — Complete release of all lien rights — sign only when fully paid
+          </div>
+        </div>
+      </div>
+
+      <!-- GENERATED WAIVER -->
+      <div id="waiverDoc"></div>
+
+    </div>
+  </div>
+
+</div><!-- /app-wrap -->
+
+<script>
+let selectedType = 'CP';
+
+const TYPES = {
+  CP: { label: 'Conditional Waiver on Progress Payment', short: 'Conditional Progress', cls: 'wt-conditional', isConditional: true,  isFinal: false },
+  UP: { label: 'Unconditional Waiver on Progress Payment', short: 'Unconditional Progress', cls: 'wt-unconditional', isConditional: false, isFinal: false },
+  CF: { label: 'Conditional Waiver on Final Payment', short: 'Conditional Final', cls: 'wt-conditional', isConditional: true,  isFinal: true  },
+  UF: { label: 'Unconditional Waiver on Final Payment', short: 'Unconditional Final', cls: 'wt-unconditional', isConditional: false, isFinal: true  },
+};
+
+function selectType(t) {
+  selectedType = t;
+  document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('selected'));
+  document.getElementById('type-' + t).classList.add('selected');
+  const checkGroup = document.getElementById('checkGroup');
+  checkGroup.style.display = TYPES[t].isConditional ? 'block' : 'none';
+}
+selectType('CP');
+
+function fmt(id) { return document.getElementById(id).value.trim() || '___________________________'; }
+function fmtOpt(id, fallback) { const v = document.getElementById(id).value.trim(); return v || fallback || 'N/A'; }
+
+function fmtDate(dateStr) {
+  if (!dateStr) return '___________________________';
+  const d = new Date(dateStr + 'T12:00:00');
+  return d.toLocaleDateString('en-US', {month:'long', day:'numeric', year:'numeric'});
+}
+
+function fmtMoney(s) {
+  if (!s) return '___________________________';
+  return s.startsWith('$') ? s : '$' + s;
+}
+
+function statutoryText(type, data) {
+  const {projectName, propertyAddress, claimantName, ownerName, gcName, lenderName, paymentAmount, checkDesc, throughDate, exceptions} = data;
+
+  const exceptionsText = exceptions && exceptions !== '___________________________'
+    ? `<br><br><strong>Exceptions / Retained Claims:</strong> ${exceptions}`
+    : '<br><br><strong>Exceptions / Retained Claims:</strong> None.';
+
+  const gcText = gcName !== 'N/A' ? `, through ${gcName} (General Contractor),` : '';
+  const lenderNote = lenderName !== 'N/A' ? `<br>Construction Lender: <strong>${lenderName}</strong>` : '';
+
+  switch(type) {
+    case 'CP': return `
+      <strong>NOTICE:</strong> This document waives and releases lien rights, stop payment notice rights, and bond rights unconditionally under a claim against <strong>${ownerName}</strong>, owner of the above described property, and any construction lender, upon receipt by the undersigned of a check from <strong>${fmtOpt('', gcName !== 'N/A' ? gcName : ownerName)}</strong> in the sum of <strong>${paymentAmount}</strong>, payable to <strong>${claimantName}</strong>.<br><br>
+      This waiver and release is conditioned upon the check being honored on presentation.<br><br>
+      Claimant: <strong>${claimantName}</strong>${gcText} on the project described above.<br>
+      Through Date: <strong>${throughDate}</strong>${exceptionsText}${lenderNote}`;
+
+    case 'UP': return `
+      <strong>NOTICE:</strong> This document waives and releases lien rights, stop payment notice rights, and bond rights unconditionally under a claim by <strong>${claimantName}</strong> for labor, services, equipment, or materials to <strong>${ownerName}</strong>, owner of the property described above.<br><br>
+      <strong>Claimant has been paid in full</strong> for all labor, services, equipment, and materials furnished through <strong>${throughDate}</strong>.<br><br>
+      This waiver and release is <strong>unconditional</strong> and does not require any further payment to be effective.${exceptionsText}${lenderNote}`;
+
+    case 'CF': return `
+      <strong>NOTICE:</strong> This document waives and releases all lien rights, stop payment notice rights, and bond rights of <strong>${claimantName}</strong> arising from all labor, services, equipment, or materials furnished by Claimant to <strong>${ownerName}</strong>, owner of the property described above, conditioned upon receipt by the undersigned of a check from <strong>${fmtOpt('', gcName !== 'N/A' ? gcName : ownerName)}</strong> in the sum of <strong>${paymentAmount}</strong>, payable to <strong>${claimantName}</strong>.<br><br>
+      This waiver and release covers the FINAL payment for all labor, services, equipment, and materials furnished through <strong>${throughDate}</strong>, including all claims for extras, change orders, and additional work.<br><br>
+      This waiver is conditioned upon the check being honored on presentation.${exceptionsText}${lenderNote}`;
+
+    case 'UF': return `
+      <strong>NOTICE:</strong> This document waives and releases all lien rights, stop payment notice rights, and bond rights of <strong>${claimantName}</strong> arising from all labor, services, equipment, or materials furnished by Claimant to <strong>${ownerName}</strong>, owner of the property described above.<br><br>
+      <strong>Claimant has been paid in full</strong> for all labor, services, equipment, and materials furnished through <strong>${throughDate}</strong>, including all claims for extras, change orders, and additional work.<br><br>
+      <strong>This is an unconditional final release of ALL lien rights.</strong> This waiver is effective immediately upon execution and does not require any further payment to be effective.${exceptionsText}${lenderNote}`;
+  }
+}
+
+function generateWaiver() {
+  const type = selectedType;
+  const T = TYPES[type];
+
+  const data = {
+    projectName: fmt('projectName'),
+    propertyAddress: fmt('propertyAddress'),
+    county: fmtOpt('county', ''),
+    claimantName: fmt('claimantName'),
+    claimantLicense: fmtOpt('claimantLicense',''),
+    ownerName: fmt('ownerName'),
+    gcName: fmtOpt('gcName','N/A'),
+    lenderName: fmtOpt('lenderName','N/A'),
+    paymentAmount: fmtMoney(document.getElementById('paymentAmount').value.trim()),
+    checkDesc: fmtOpt('checkDesc',''),
+    throughDate: fmtDate(document.getElementById('throughDate').value),
+    exceptions: document.getElementById('exceptions').value.trim(),
+    execDate: fmtDate(document.getElementById('execDate').value),
+    signatoryName: fmt('signatoryName'),
+    signatoryTitle: fmtOpt('signatoryTitle',''),
+    signatoryPhone: fmtOpt('signatoryPhone',''),
+  };
+
+  const conditionalNote = T.isConditional ? `
+    <div class="w-conditional-note">
+      <strong>CONDITIONAL WAIVER NOTE:</strong> This waiver takes effect only upon the check or payment described herein being honored by the financial institution on which it is drawn. If the check is not honored, this waiver shall be void and of no effect and the claimant's lien rights shall remain intact. Utah Code § 38-1a-802.
+    </div>` : '';
+
+  const unconditionalNote = !T.isConditional ? `
+    <div class="w-conditional-note" style="background:#fde8e6;border-color:#f5bdb8;border-left-color:var(--red);">
+      <strong style="color:var(--red);">⚠ UNCONDITIONAL WAIVER:</strong> This waiver releases lien rights <strong>regardless of whether payment has cleared</strong>. Only execute this form after confirming payment funds are in your account. Signing this form before payment clears may forfeit your right to collect.
+    </div>` : '';
+
+  const html = `
+    <div class="w-header">
+      <div class="w-brand-row">
+        <div class="w-brand-name">Utah<span>HomeAndGarden</span>.com &nbsp;·&nbsp; Utah<span>BidScopes</span>.com</div>
+        <div class="w-waiver-type ${T.cls}">${T.short}</div>
+      </div>
+      <div class="w-doc-title">${T.label}</div>
+      <div class="w-authority">Authority: <strong>Utah Code § 38-1a-802</strong> — Construction Services Lien Act &nbsp;·&nbsp; This form is based on the Utah statutory lien waiver form</div>
+    </div>
+
+    <table class="w-fields">
+      <tr><td>Project / Property Name:</td><td><strong>${data.projectName}</strong></td></tr>
+      <tr><td>Property Address:</td><td>${data.propertyAddress}</td></tr>
+      ${data.county ? `<tr><td>County:</td><td>${data.county}</td></tr>` : ''}
+      <tr><td>Claimant (Signing Party):</td><td><strong>${data.claimantName}</strong>${data.claimantLicense ? ' &nbsp;|&nbsp; License: ' + data.claimantLicense : ''}</td></tr>
+      <tr><td>Owner of Property:</td><td>${data.ownerName}</td></tr>
+      ${data.gcName !== 'N/A' ? `<tr><td>General Contractor:</td><td>${data.gcName}</td></tr>` : ''}
+      ${data.lenderName !== 'N/A' ? `<tr><td>Construction Lender:</td><td>${data.lenderName}</td></tr>` : ''}
+      <tr><td>Payment Amount:</td><td><strong>${data.paymentAmount}</strong></td></tr>
+      ${T.isConditional && data.checkDesc ? `<tr><td>Payment Description:</td><td>${data.checkDesc}</td></tr>` : ''}
+      <tr><td>Rights Released Through:</td><td><strong>${data.throughDate}</strong></td></tr>
+      <tr><td>Waiver Date:</td><td>${data.execDate}</td></tr>
+    </table>
+
+    <div class="w-statutory-box">
+      <div class="w-statutory-title">⚖ Statutory Waiver Language — Utah Code § 38-1a-802</div>
+      <div class="w-statutory-text">${statutoryText(type, data)}</div>
+    </div>
+
+    ${conditionalNote}
+    ${unconditionalNote}
+
+    <div class="w-sig-section">
+      <div class="w-sig-title">Claimant Signature &amp; Acknowledgment</div>
+      <div class="w-sig-grid">
+        <div class="sig-block">
+          <div class="sig-line"></div>
+          <div class="sig-label">Signature of Claimant or Authorized Representative</div>
+        </div>
+        <div class="sig-block">
+          <div class="sig-line"></div>
+          <div class="sig-label">Date of Signature</div>
+        </div>
+        <div class="sig-block">
+          <div style="font-size:13px;color:var(--text);padding:6px 0;border-bottom:1px solid var(--border);">${data.signatoryName}</div>
+          <div class="sig-label">Printed Name</div>
+        </div>
+        <div class="sig-block">
+          <div style="font-size:13px;color:var(--text);padding:6px 0;border-bottom:1px solid var(--border);">${data.signatoryTitle || '&nbsp;'}</div>
+          <div class="sig-label">Title</div>
+        </div>
+        ${data.signatoryPhone ? `<div class="sig-block"><div style="font-size:13px;color:var(--text);padding:6px 0;border-bottom:1px solid var(--border);">${data.signatoryPhone}</div><div class="sig-label">Phone Number</div></div>` : ''}
+        <div class="sig-block"></div>
+      </div>
+    </div>
+
+    <div class="w-notary">
+      <strong>ACKNOWLEDGMENT:</strong> The person who signed this document is known to me to be the claimant or the claimant's authorized agent and acknowledged that the information in this document is true, that the lien rights, stop payment notice rights, and bond rights claimed are hereby waived and released as described above.<br><br>
+      <strong>Notary Statement (if required):</strong> Subscribed and sworn to before me on _____________, by ___________________________.<br>
+      Notary Public Signature: ___________________________ &nbsp;&nbsp; Commission Expires: _______________
+    </div>
+
+    <div class="w-footer">
+      <strong>Utah Code § 38-1a-802</strong> — This lien waiver form is based on the statutory form prescribed by Utah law. Always consult with qualified legal counsel regarding your specific lien rights.<br>
+      Generated by UtahHomeAndGarden.com / UtahBidScopes.com — A Utah Home and Garden Ltd Co. Resource<br>
+      This is not legal advice. Verify all information with a licensed Utah attorney before relying on this document.
+    </div>
+  `;
+
+  document.getElementById('placeholder').style.display = 'none';
+  document.getElementById('waiverDoc').style.display = 'block';
+  document.getElementById('waiverDoc').innerHTML = html;
+}
+
+function clearForm() {
+  ['projectName','propertyAddress','claimantName','claimantLicense','ownerName','gcName',
+   'lenderName','paymentAmount','checkDesc','exceptions','signatoryName','signatoryTitle','signatoryPhone'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  document.getElementById('county').value = '';
+  document.getElementById('throughDate').value = '';
+  document.getElementById('execDate').value = '';
+  document.getElementById('placeholder').style.display = 'flex';
+  document.getElementById('waiverDoc').style.display = 'none';
+  selectType('CP');
+}
+
+function copyText() {
+  const doc = document.getElementById('waiverDoc');
+  if (!doc.innerHTML) { alert('Generate a waiver first.'); return; }
+  const text = doc.innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.querySelector('.btn-copy');
+    btn.textContent = '✓ Copied!';
+    setTimeout(() => btn.textContent = '⎘ Copy Text', 2000);
+  });
+}
+
+// Set today's date as default exec date
+document.getElementById('execDate').value = new Date().toISOString().split('T')[0];
+
+// ─── SAMPLE DATA ─────────────────────────────────────────────
+const LW_SAMPLES = [
+  { // Conditional Progress — roofing sub mid-project
+    type:'CP',
+    projectName:'Andersen Residence — Roof Replacement',
+    propertyAddress:'2847 Sage Hollow Dr, South Jordan, UT 84095',
+    county:'Salt Lake County',
+    claimantName:'Summit Roofing & Exteriors LLC',
+    claimantLicense:'10045823-5501',
+    ownerName:'Mark & Lisa Andersen',
+    gcName:'Apex Construction & Remodeling LLC',
+    lenderName:'',
+    paymentAmount:'$7,400.00',
+    checkDesc:'Check #1042 from Apex Construction & Remodeling LLC',
+    throughDate: lwOffsetDate(-7),
+    exceptions:'',
+    signatoryName:'Jason Merrill',
+    signatoryTitle:'Owner / Qualifier of Record',
+    signatoryPhone:'(801) 555-0147',
+  },
+  { // Unconditional Final — concrete sub project complete
+    type:'UF',
+    projectName:'Espinoza Residence — Driveway & Patio',
+    propertyAddress:'7712 W Pioneer Rd, Herriman, UT 84096',
+    county:'Salt Lake County',
+    claimantName:'Rockwell Concrete & Masonry',
+    claimantLicense:'10033417-5140',
+    ownerName:'Carlos & Maria Espinoza',
+    gcName:'',
+    lenderName:'',
+    paymentAmount:'$9,200.00',
+    checkDesc:'',
+    throughDate: lwOffsetDate(-2),
+    exceptions:'',
+    signatoryName:'Mike Rockwell',
+    signatoryTitle:'Owner',
+    signatoryPhone:'(801) 555-0388',
+  },
+  { // Conditional Final — electrical sub TI complete
+    type:'CF',
+    projectName:'Mountainview Office Park — Suite 220 TI',
+    propertyAddress:'450 S 400 W Suite 220, Salt Lake City, UT 84101',
+    county:'Salt Lake County',
+    claimantName:'Frontier Electric Inc.',
+    claimantLicense:'10078341-5280',
+    ownerName:'Western Properties Group LLC',
+    gcName:'Mountain West General Contractors Inc.',
+    lenderName:'Zions Bank — Construction Lending',
+    paymentAmount:'$38,500.00',
+    checkDesc:'ACH transfer from Mountain West General Contractors Inc.',
+    throughDate: lwOffsetDate(-1),
+    exceptions:'',
+    signatoryName:'Rachel Torres',
+    signatoryTitle:'Project Manager',
+    signatoryPhone:'(801) 555-0213',
+  },
+  { // Unconditional Progress — framing sub mid-build
+    type:'UP',
+    projectName:'Lot 44 — Ridgeline Estates New Construction',
+    propertyAddress:'7188 N Ridgeline Pkwy, Eagle Mountain, UT 84005',
+    county:'Utah County',
+    claimantName:'High Desert Framing LLC',
+    claimantLicense:'10061104-5100',
+    ownerName:'Ridgeline Homes LLC',
+    gcName:'Ridgeline Homes LLC',
+    lenderName:'America First Credit Union — Construction Loan',
+    paymentAmount:'$24,800.00',
+    checkDesc:'',
+    throughDate: lwOffsetDate(-10),
+    exceptions:'Change Order #2 (roof trusses — $3,100) subject to separate payment',
+    signatoryName:'Brandon Fitch',
+    signatoryTitle:'Owner / Operations Manager',
+    signatoryPhone:'(385) 555-0092',
+  },
+];
+
+function lwOffsetDate(days) {
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  return d.toISOString().split('T')[0];
+}
+
+function lwSetField(id, value) {
+  const el = document.getElementById(id);
+  if (el) el.value = value || '';
+}
+
+function loadSampleData() {
+  const idx = (parseInt(localStorage.getItem('lw-sample-idx') || '0')) % LW_SAMPLES.length;
+  localStorage.setItem('lw-sample-idx', idx + 1);
+  const s = LW_SAMPLES[idx];
+
+  selectType(s.type);
+  lwSetField('projectName',      s.projectName);
+  lwSetField('propertyAddress',  s.propertyAddress);
+  lwSetField('county',           s.county);
+  lwSetField('claimantName',     s.claimantName);
+  lwSetField('claimantLicense',  s.claimantLicense);
+  lwSetField('ownerName',        s.ownerName);
+  lwSetField('gcName',           s.gcName);
+  lwSetField('lenderName',       s.lenderName);
+  lwSetField('paymentAmount',    s.paymentAmount);
+  lwSetField('checkDesc',        s.checkDesc);
+  lwSetField('throughDate',      s.throughDate);
+  lwSetField('exceptions',       s.exceptions);
+  lwSetField('execDate',         new Date().toISOString().split('T')[0]);
+  lwSetField('signatoryName',    s.signatoryName);
+  lwSetField('signatoryTitle',   s.signatoryTitle);
+  lwSetField('signatoryPhone',   s.signatoryPhone);
+
+  generateWaiver();
+}
+</script>
+</body>
+</html>

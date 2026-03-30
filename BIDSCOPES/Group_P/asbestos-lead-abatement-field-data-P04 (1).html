@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Utah Bid Scopes &mdash; Asbestos &amp; Lead Abatement (P-04) Field Data Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--copper:#3b82b6;--copper-light:#5a9fd4;--copper-glow:rgba(59,130,182,0.08);--charcoal:#4d5d6b;--cream:#f5f7f9;--warm-white:#ffffff;--sand:#e8ecf0;--sand-light:#f0f3f6;--stone:#b8c4ce;--text-primary:#2c3338;--text-secondary:#5f6b73;--text-helper:#8b959e;--field-bg:#ffffff;--field-border:#d1d7dd;--section-divider:#e8ecf0;--alert-bg:#f0f6fc;--alert-border:#3b82b6;}
+@media print{.no-print{display:none!important;}.helper-text{display:block!important;font-size:8pt;color:#666;}.document-header,.field-group-header,.ai-note,.photo-item,.document-footer{-webkit-print-color-adjust:exact;print-color-adjust:exact;}.add-item-btn,.remove-row-btn,.remove-item-btn{display:none!important;}.toast,.export-overlay{display:none!important;}input::placeholder,textarea::placeholder{color:transparent!important;}}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'IBM Plex Sans',sans-serif;font-weight:400;font-size:14px;line-height:1.55;color:var(--text-primary);background:var(--sand-light);}
+.document-container{max-width:900px;margin:0 auto;background:var(--warm-white);box-shadow:0 2px 40px rgba(0,0,0,0.08);}
+.document-header{background:var(--warm-white);padding:40px 48px 36px;position:relative;overflow:hidden;border-bottom:3px solid var(--copper);}
+.document-header::before{content:'';position:absolute;top:0;right:0;width:260px;height:100%;background:linear-gradient(135deg,transparent 40%,rgba(59,130,182,0.04));pointer-events:none;}
+.brand-line{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--copper);margin-bottom:14px;}
+.document-title{font-family:'DM Serif Display',serif;font-size:32px;font-weight:400;line-height:1.2;color:var(--copper);margin-bottom:8px;}
+.document-subtitle{font-size:14px;font-weight:300;color:var(--text-secondary);max-width:520px;}
+.doc-id-strip{display:flex;gap:24px;margin-top:20px;padding-top:16px;border-top:1px solid var(--section-divider);flex-wrap:wrap;}
+.doc-id-item{font-family:'IBM Plex Mono',monospace;font-size:11px;flex-shrink:0;}.doc-id-item:last-child{flex:1;}
+.doc-id-item label{color:var(--text-secondary);display:block;margin-bottom:2px;}
+.doc-id-item input{color:var(--text-primary);background:transparent;border:none;border-bottom:1px solid var(--field-border);font-family:inherit;font-size:inherit;padding:2px 0;width:140px;outline:none;}
+.doc-id-item:last-child input{width:100%;}.doc-id-item input::placeholder{color:var(--text-helper);}.doc-id-item input:focus{border-bottom-color:var(--copper);}
+.toolbar{position:sticky;top:0;z-index:100;background:var(--warm-white);border-bottom:1px solid var(--section-divider);padding:8px 24px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.tb{font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;padding:6px 14px;border:1px solid var(--field-border);border-radius:4px;background:var(--warm-white);color:var(--text-secondary);cursor:pointer;transition:all 0.15s;white-space:nowrap;}
+.tb:hover{border-color:var(--copper);color:var(--copper);}.tb.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.tb-save{background:var(--copper);color:#fff;border-color:var(--copper);}.tb-save:hover{background:#2d6da0;}
+.progress-bar{display:flex;gap:3px;align-items:center;margin-left:auto;}
+.progress-pip{width:8px;height:8px;border-radius:50%;background:var(--sand);transition:background 0.3s;}.progress-pip.filled{background:var(--copper);}
+.progress-text{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--stone);margin-left:6px;}
+.section-nav{position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:4px;max-height:80vh;overflow-y:auto;}
+.section-nav a{display:block;width:28px;height:28px;border-radius:50%;background:var(--warm-white);border:1px solid var(--section-divider);color:var(--text-secondary);font-size:10px;font-weight:600;text-align:center;line-height:28px;text-decoration:none;transition:all 0.15s;}
+.section-nav a:hover,.section-nav a.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.content-area{padding:0 48px 48px;}
+.section-block{padding-top:32px;}
+.section-header{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--copper);margin-bottom:20px;}
+.section-number{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--copper);background:var(--copper-glow);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.section-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--charcoal);}
+.field-group{margin-bottom:24px;border:1px solid var(--section-divider);border-radius:6px;overflow:hidden;}
+.field-group-header{background:var(--copper);color:#fff;padding:10px 16px;font-weight:600;font-size:13px;letter-spacing:0.3px;}
+.field-group-body{padding:16px;}
+.field-row{display:flex;gap:16px;margin-bottom:12px;}
+.field-unit{flex:1;min-width:140px;}
+.field-label{font-size:12px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:4px;}
+.helper-text{display:none;font-size:11px;color:var(--text-helper);margin-top:2px;font-style:italic;margin-bottom:4px;}
+.helpers-visible .helper-text{display:block;}
+input,select,textarea{width:100%;padding:8px 10px;font-family:'IBM Plex Sans',sans-serif;font-size:13px;border:1px solid var(--field-border);border-radius:4px;background:var(--field-bg);color:var(--text-primary);transition:border-color 0.15s,box-shadow 0.15s;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--copper);box-shadow:0 0 0 3px rgba(59,130,182,0.1);}
+textarea{resize:vertical;min-height:60px;overflow:auto;}
+.photo-checklist{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.photo-item{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;background:var(--cream);border-radius:5px;border:1px solid var(--section-divider);}
+.photo-item input[type=checkbox]{accent-color:var(--copper);margin-top:3px;width:auto;}
+.ai-note{background:var(--alert-bg);border-left:3px solid var(--alert-border);padding:10px 14px;margin:12px 0;border-radius:0 5px 5px 0;font-size:12px;color:var(--text-secondary);}
+.ai-note strong{color:var(--copper);font-size:11px;text-transform:uppercase;letter-spacing:0.5px;}
+.warn-box{background:#fff8e1;border-left:3px solid #f59e0b;padding:12px 16px;border-radius:0 6px 6px 0;font-size:12px;color:#78350f;margin:12px 0;}
+.warn-box strong{display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;color:#d97706;}
+.scope-table{width:100%;border-collapse:collapse;font-size:13px;}
+.scope-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.scope-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.scope-table tr:hover{background:var(--copper-glow);}
+.scope-table input[type=checkbox]{accent-color:var(--copper);width:auto;}
+.scope-table textarea{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-height:60px;resize:vertical;overflow:auto;}
+.scope-table td:first-child{min-width:34px;width:34px;}.scope-table td:nth-child(2){min-width:240px;}.scope-table td:nth-child(3){min-width:220px;}
+.resp-table{width:100%;border-collapse:collapse;font-size:13px;}
+.resp-table th{text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.resp-table th:first-child{text-align:left;}.resp-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:middle;}
+.resp-table td:not(:first-child){text-align:center;}.resp-table input[type=radio]{accent-color:var(--copper);width:auto;}
+.clarity-card{border:1px solid var(--section-divider);border-radius:6px;margin-bottom:10px;overflow:hidden;}
+.clarity-card-title{background:var(--cream);padding:9px 14px;font-size:13px;font-weight:500;color:var(--charcoal);border-bottom:1px solid var(--section-divider);}
+.clarity-row{display:flex;flex-wrap:wrap;}
+.clarity-cell{flex:1;min-width:80px;padding:10px 14px;display:flex;flex-direction:column;align-items:center;gap:5px;border-right:1px solid var(--section-divider);}
+.clarity-cell:last-child{border-right:none;}
+.clarity-cell span{font-size:10px;color:var(--text-secondary);font-weight:600;text-transform:uppercase;letter-spacing:0.4px;}
+.clarity-cell input[type=checkbox]{accent-color:var(--copper);width:18px;height:18px;}
+.mat-table{width:100%;border-collapse:collapse;font-size:13px;}
+.mat-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.mat-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.mat-table select,.mat-table input{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;}
+.mat-table textarea{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;resize:vertical;overflow:auto;width:100%;}
+.mat-table td:first-child{min-width:180px;font-weight:500;font-size:12px;}
+.add-item-btn{display:flex;align-items:center;gap:6px;margin-top:12px;padding:8px 16px;font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;color:var(--copper);background:transparent;border:1px dashed var(--copper);border-radius:5px;cursor:pointer;transition:all 0.15s;width:100%;justify-content:center;}
+.add-item-btn:hover{background:var(--copper-glow);border-style:solid;}
+.add-item-btn svg{width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2;}
+.remove-row-btn,.remove-item-btn{background:none;border:none;color:#c0392b;cursor:pointer;font-size:16px;padding:2px 6px;opacity:0.4;transition:opacity 0.15s;line-height:1;}
+.remove-row-btn:hover,.remove-item-btn:hover{opacity:1;}
+.added-item{border:1px solid var(--section-divider);border-radius:5px;padding:14px 16px;margin-top:10px;background:var(--cream);animation:slideIn 0.2s ease;}
+@keyframes slideIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+.cert-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:12px;}
+.cert-card{background:var(--cream);border:1px solid var(--section-divider);border-radius:6px;padding:14px 16px;}
+.cert-card strong{display:block;font-size:11px;text-transform:uppercase;color:var(--copper);letter-spacing:0.5px;margin-bottom:8px;}
+.cert-card label{font-size:11px;color:var(--text-secondary);font-weight:600;display:block;margin-bottom:3px;}
+.cert-card input,.cert-card select{font-size:12px;padding:6px 8px;margin-bottom:8px;}
+.sig-line{border-bottom:1px solid var(--charcoal);min-height:36px;margin:8px 0 4px;width:100%;}
+.sig-label{font-size:10px;color:var(--text-helper);text-transform:uppercase;letter-spacing:0.5px;}
+.export-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;justify-content:center;align-items:center;}
+.export-overlay.show{display:flex;}
+.export-panel{background:#fff;border-radius:10px;padding:32px;max-width:480px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.3);max-height:90vh;overflow-y:auto;}
+.export-title{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:8px;}
+.export-subtitle{font-size:13px;color:var(--text-secondary);margin-bottom:20px;}
+.gap-list{max-height:200px;overflow-y:auto;font-size:12px;color:#c0392b;margin:8px 0 16px;padding:8px;background:#fef6f6;border-radius:5px;line-height:1.6;}
+.export-option{display:flex;gap:14px;padding:14px;border:1px solid var(--section-divider);border-radius:8px;cursor:pointer;transition:all 0.15s;margin-bottom:10px;}
+.export-option:hover{border-color:var(--copper);background:var(--copper-glow);}
+.export-icon{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0;}
+.export-icon.json{background:#e8f5e9;color:#2e7d32;}.export-icon.pdf{background:#fce4ec;color:#c62828;}
+.export-text h3{font-size:14px;margin-bottom:2px;}.export-text p{font-size:12px;color:var(--text-secondary);}
+.export-cancel{width:100%;padding:10px;border:1px solid var(--section-divider);border-radius:6px;background:transparent;color:var(--text-secondary);cursor:pointer;font-size:13px;margin-top:6px;}
+.toast{position:fixed;bottom:24px;right:24px;padding:12px 20px;border-radius:6px;color:#fff;font-size:13px;font-weight:500;z-index:300;animation:slideIn 0.3s ease;display:none;}
+.toast.success{background:#2e7d32;display:block;}.toast.error{background:#c62828;display:block;}
+.document-footer{padding:24px 48px;background:var(--cream);color:var(--text-secondary);font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:2px solid var(--copper);}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px;}
+select{min-width:0;max-width:100%;}td select,td input,td textarea{min-width:60px;}
+@media(max-width:768px){.document-header{padding:28px 24px 24px;}.document-title{font-size:24px;}.content-area{padding:0 16px 32px;}.field-row{flex-direction:column;}.photo-checklist{grid-template-columns:1fr;}.section-nav{display:none;}.document-footer{flex-direction:column;padding:20px 24px;}.doc-id-strip{gap:16px;}.doc-id-item input{width:120px;}.clarity-row{flex-direction:column;}.clarity-cell{flex-direction:row;justify-content:space-between;border-right:none;border-bottom:1px solid var(--section-divider);}.cert-grid{grid-template-columns:1fr;}}
+</style></head>
+<body><div class="document-container" id="docContainer">
+<header class="document-header">
+  <div class="brand-line">UtahBidScopes&trade; by UtahHomeandGarden.com</div>
+  <h1 class="document-title">Asbestos &amp; Lead Abatement &mdash; Field Data Collection</h1>
+  <p class="document-subtitle">Category P-04 | Utah License: DEQ Certified (asbestos) / EPA RRP (lead). Testing, abatement, encapsulation, disposal, and clearance documentation.</p>
+  <div class="doc-id-strip">
+    <div class="doc-id-item"><label>DOC ID</label><input type="text" data-field="doc_id" placeholder="UBS-P04-XXXX"></div>
+    <div class="doc-id-item"><label>DATE</label><input type="date" data-field="doc_date"></div>
+    <div class="doc-id-item"><label>COLLECTOR</label><input type="text" data-field="collector_name" placeholder="Full name"></div>
+  </div>
+</header>
+<div class="toolbar no-print">
+  <button class="tb" onclick="toggleHelpers()" id="helperBtn">Show Helpers</button>
+  <button class="tb" onclick="document.getElementById('loadInput').click()">Load File</button>
+  <input type="file" id="loadInput" accept=".ubsfield" style="display:none" onchange="loadFromFile(event)">
+  <button class="tb tb-save" onclick="openExport()">&#x1F4BE; Save &amp; Export</button>
+  <button class="tb" onclick="clearAll()">Clear All</button>
+  <div class="progress-bar" id="progressBar"></div>
+  <span class="progress-text" id="progressText">0%</span>
+</div>
+<nav class="section-nav no-print">
+  <a href="#s01" title="1: Property">1</a>
+  <a href="#s02" title="2: Contact">2</a>
+  <a href="#s03" title="3: Conditions">3</a>
+  <a href="#sA" title="A: Testing">A</a>
+  <a href="#sB" title="B: Asbestos">B</a>
+  <a href="#sC" title="C: Lead">C</a>
+  <a href="#sD" title="D: Disposal">D</a>
+  <a href="#s04" title="4: Responsibility">4</a>
+  <a href="#s05" title="5: Scope Clarity">5</a>
+  <a href="#s06" title="6: Material Log">6</a>
+  <a href="#s07" title="7: Photos">7</a>
+  <a href="#s08" title="8: Signatures">8</a>
+</nav>
+<div class="content-area">
+
+<!-- SECTION 1 -->
+<div class="section-block" id="s01" data-section="s01">
+<div class="section-header"><div class="section-number">1</div><h2 class="section-title">Property &amp; Project Overview</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Year built (pre-1978 triggers lead assumed present + EPA RRP; pre-1980 triggers asbestos probable), project trigger (renovation / demolition / repair / real estate sale), specific suspect materials, and whether children under 6 are present are the four primary routing fields. Year built is the single most important field -- it determines which regulatory frameworks apply and whether testing is advisory or required before any work begins.</div>
+
+<div class="field-group"><div class="field-group-header">Property &amp; Project Information</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Property Address</div><div class="helper-text">Full street address. Home age is the primary risk indicator: pre-1978 = lead paint assumed present in any painted surface; pre-1980 = asbestos probable in six common materials. The older the home, the more materials likely contain asbestos and the higher the concentration of lead in paint layers. Also note: if the property is a school, daycare, or commercial building, additional AHERA (Asbestos Hazard Emergency Response Act) requirements apply -- this instrument covers residential only.</div><textarea data-field="property_address" placeholder="Street address" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">City / Zip</div><textarea data-field="property_city_zip" placeholder="City, UT  XXXXX" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Year Built</div><div class="helper-text">The most critical field in this instrument. Pre-1978: lead paint is assumed to be present in any painted surface. EPA RRP rules apply to ALL renovation, repair, and painting work -- not just lead abatement work. Every trade on the job (plumber, electrician, painter, remodeler) must be RRP-certified if they disturb painted surfaces. Pre-1980: asbestos is probable in floor tile, pipe insulation, popcorn ceiling, joint compound, siding, and roofing materials. Testing is required before any demolition or renovation disturbing these materials. Post-1980 but pre-1990: some asbestos-containing materials were still used -- test if uncertain. Post-1990: very low asbestos risk; lead paint risk very low but not zero if original paint was never replaced.</div><input type="text" data-field="year_built" placeholder="e.g. 1962, 1974, 1981"></div>
+<div class="field-unit"><div class="field-label">Project Trigger</div><div class="helper-text">What is causing the need for testing or abatement? Renovation / remodel: any work disturbing materials in pre-1978/1980 home triggers testing and abatement requirements. Demolition: full abatement survey required before any demolition begins -- this is mandatory under NESHAP (National Emission Standards for Hazardous Air Pollutants). Repair: even minor repair work disturbing pipe wrap, floor tile, or ceiling texture in a pre-1980 home requires testing. Real estate sale: sellers must disclose known lead paint and asbestos to buyers -- testing is not legally required at sale but is strongly recommended. Deterioration: damaged or friable asbestos-containing material must be assessed and managed regardless of renovation plans.</div>
+<select data-field="project_trigger"><option value="">-- Select --</option><option>Renovation / remodel (disturbing suspect materials)</option><option>Demolition (full abatement survey required before start)</option><option>Repair (minor work near suspect materials)</option><option>Real estate sale (disclosure and testing for buyers)</option><option>Health concern / deterioration (damaged material management)</option><option>Pre-purchase inspection (testing before buying)</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Abatement Type Needed</div><div class="helper-text">Asbestos only: pre-1980 home, renovating specific materials (floor tile, pipe wrap, ceiling texture). Lead only: pre-1978 home, lead paint work in progress or planned. Both: pre-1978 home with renovation -- both materials likely present simultaneously. Testing only: no abatement decided yet, just confirming what is present. Real estate disclosure: testing for buyer/seller documentation. Encapsulation only: materials confirmed present but in good condition -- encapsulation preferred over removal (floor tile, popcorn ceiling).</div>
+<select data-field="abatement_type"><option value="">-- Select --</option><option>Asbestos testing and abatement only</option><option>Lead testing and abatement only</option><option>Both asbestos and lead (typical pre-1978 renovation)</option><option>Testing only (no abatement decided yet)</option><option>Real estate disclosure documentation</option><option>Encapsulation only (removal not planned)</option></select></div>
+<div class="field-unit"><div class="field-label">Children Under 6 in Home?</div><div class="helper-text">Children under 6 have the highest risk from lead exposure -- their developing nervous systems are most vulnerable, they have higher hand-to-mouth activity, and they absorb a higher percentage of ingested lead than adults. If children under 6 are present: (1) stricter lead-safe work practice standards apply, (2) blood lead level testing is recommended for any child who has lived in a pre-1978 home with known or suspected lead paint, (3) occupant relocation during ANY lead-disturbing work is strongly recommended, (4) clearance standards are stricter (child-occupied facility rules). Also note: pregnant women are in a high-risk group -- lead crosses the placental barrier.</div>
+<select data-field="children_under_6"><option value="">-- Select --</option><option>Yes -- children under 6 present (stricter standards apply throughout)</option><option>Yes -- pregnant woman in home (high-risk group)</option><option>No children under 6 (standard protocols apply)</option><option>Vacant property (no occupancy concerns)</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Previous Testing Completed?</div><div class="helper-text">If certified lab testing has been completed previously: results should be on file and available. Certified asbestos testing uses PLM (Polarized Light Microscopy) or TEM (Transmission Electron Microscopy) analysis at an accredited lab -- not a home test kit or visual inspection. Certified lead testing uses XRF (X-ray fluorescence) by a certified inspector or paint chip lab analysis. Home test kits are not acceptable for regulatory compliance, real estate disclosure, or as the basis for an abatement contract. If previous testing was done by a home inspector (not a certified DEQ inspector): it may not be regulatory-grade -- verify the credentials and method.</div>
+<select data-field="prev_testing"><option value="">-- Select --</option><option>Certified lab testing completed -- results on file</option><option>Home test kit only (not regulatory-grade -- certified testing needed)</option><option>Visual inspection only (not adequate -- bulk sampling needed)</option><option>No testing done</option><option>Partial testing (some materials tested, others not)</option></select></div>
+<div class="field-unit"><div class="field-label">Real Estate Transaction?</div><div class="helper-text">Utah sellers of pre-1978 homes must disclose known lead paint and lead paint hazards using the EPA-required Lead Paint Disclosure form. If asbestos has been found and not abated, this is also typically disclosed. Buyers have a 10-day period to conduct a lead paint inspection. If the seller is aware of asbestos-containing materials, disclosing this protects against future liability. Abatement records -- if work was previously done -- should be transferred with the property and kept on file by the new owner. These records can affect home value and insurability.</div>
+<select data-field="real_estate"><option value="">-- Select --</option><option>Yes -- selling (disclosure required; testing recommended)</option><option>Yes -- buying (testing recommended before purchase)</option><option>No real estate transaction</option></select></div>
+</div>
+<div id="s01_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_extras','Project Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Project Detail</button>
+</div></div>
+</div>
+
+<!-- SECTION 2 -->
+<div class="section-block" id="s02" data-section="s02">
+<div class="section-header"><div class="section-number">2</div><h2 class="section-title">Homeowner Contact &amp; Occupancy Plan</h2></div>
+<div class="field-group"><div class="field-group-header">Contact Information</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Homeowner Name</div><textarea data-field="ho_name" placeholder="Full name" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Phone</div><textarea data-field="ho_phone" placeholder="(801) 555-0000" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Email</div><textarea data-field="ho_email" placeholder="email@example.com" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Preferred Contact</div>
+<select data-field="ho_contact_pref"><option value="">-- Select --</option><option>Phone call</option><option>Text message</option><option>Email</option><option>No preference</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Occupancy During Abatement</div><div class="helper-text">Occupant relocation during asbestos abatement is required -- no one may occupy any area within the containment zone, and typically the entire home should be vacated during large asbestos abatement jobs. For lead-disturbing work: occupants with children under 6 or pregnant women must relocate until clearance testing passes. For other occupants: relocation during work hours is recommended for any significant lead work. Re-occupancy: only after clearance testing has been passed and documented -- not when "the dust looks settled." The clearance standard is air fiber count (asbestos) and dust wipe results (lead), not visual appearance.</div>
+<select data-field="occupancy_plan"><option value="">-- Select --</option><option>Vacating entire home during abatement (recommended for asbestos)</option><option>Relocating children and pregnant women only (lead work)</option><option>Remaining in home -- work isolated to specific area</option><option>Vacant property (no occupancy concern)</option><option>Plan not yet determined</option></select></div>
+<div class="field-unit"><div class="field-label">Contact Notes</div>
+<textarea data-field="ho_contact_notes" placeholder="1963 home. Renovating kitchen and basement. Floor tiles tested positive for asbestos. Pregnant wife -- must vacate. Real estate sale planned after renovation -- need disclosure documentation." rows="2" oninput="autoGrow(this)"></textarea></div>
+</div>
+<div id="s02_extras"></div>
+<button class="add-item-btn" onclick="addItem('s02_extras','Contact Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Contact Detail</button>
+</div></div>
+</div>
+
+<!-- SECTION 3: UTAH CONDITIONS -->
+<div class="section-block" id="s03" data-section="s03">
+<div class="section-header"><div class="section-number">3</div><h2 class="section-title">Regulatory Status &amp; Site Conditions</h2></div>
+<div class="warn-box"><strong>&#x26A0; Pre-1978 Home: EPA RRP Rules Apply to EVERY Trade That Disturbs Painted Surfaces -- Not Just Painters</strong>The EPA Renovation, Repair, and Painting (RRP) rule is widely misunderstood as applying only to lead paint removal or painting contractors. It applies to every trade that disturbs painted surfaces in a pre-1978 home: plumbers cutting through walls, electricians drilling holes, HVAC contractors replacing registers, remodelers removing trim or doors, and contractors doing any work that generates lead dust or paint chips. The rule requires: (1) the contractor's firm must hold EPA RRP certification, (2) a certified renovator must be present on-site and personally perform or direct all lead-safe work practices, (3) specific containment, HEPA vacuuming, and dust wipe clearance testing must occur. Homeowners doing their own work in their own residence are exempt from the RRP certification requirement -- but they are not exempt from the lead exposure risk. The exemption means you won't be fined, not that the dust is safe.</div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> DEQ notification required (10 working days before asbestos abatement over 10 sq ft), EPA RRP certification status, year built relative to 1978 and 1980 thresholds, children-under-6 status, and encapsulation vs. removal decision for floor tiles and popcorn ceilings are the five regulatory and site conditions that most affect scope, timeline, and cost. DEQ notification requirement is a hard legal deadline that sets the minimum project timeline -- it cannot be shortened.</div>
+
+<div class="field-group"><div class="field-group-header">Regulatory Requirements</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Utah DEQ Notification Required?</div><div class="helper-text">Asbestos abatement of more than 10 square feet of asbestos-containing material (ACM) requires written notification to Utah DEQ at least 10 working days before work begins. This is a hard legal requirement -- not a recommendation. Failure to notify is a violation with significant fines. The contractor is responsible for filing the notification, but the homeowner should verify it was filed and retain a copy. Also: certain demolition projects require notification regardless of whether asbestos has been found -- the notification triggers a required asbestos survey if one has not already been done.</div>
+<select data-field="deq_notification"><option value="">-- Select --</option><option>Yes -- required (10+ sq ft asbestos, 10 working days before start)</option><option>No -- under 10 sq ft (minor repair exemption)</option><option>Filed and confirmed (notification number documented below)</option><option>Unknown -- assess scope to determine</option></select></div>
+<div class="field-unit"><div class="field-label">DEQ Notification Number</div><div class="helper-text">When Utah DEQ notification is filed, a notification number is assigned. Document it here. This number is part of the project compliance record and should be kept with the property documentation. The 10-working-day waiting period begins when DEQ receives the notification -- not when it is submitted. For projects with fixed renovation start dates, notification timing must be planned backward from the desired start date.</div><input type="text" data-field="deq_notif_number" placeholder="e.g. DEQ-2026-XXXXX or N/A"></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">EPA RRP Certification Verified?</div><div class="helper-text">Verify at EPA's certification lookup website (cfpub.epa.gov/flpp) before hiring any contractor for lead work in a pre-1978 home. Look up both the firm certification AND the individual certified renovator who will be on-site. Both must be current. Expired certifications are a violation. Also: if any subcontractor is being used for work that disturbs painted surfaces, they must also be RRP-certified -- the general contractor's certification does not cover subcontractors' uncertified work.</div>
+<select data-field="rrp_verified"><option value="">-- Select --</option><option>Verified current at EPA lookup -- certification documented</option><option>Not yet verified -- must verify before hiring</option><option>N/A -- post-1978 home (lead risk very low)</option><option>Home built pre-1978 but no painted surfaces being disturbed</option></select></div>
+<div class="field-unit"><div class="field-label">Encapsulation vs. Removal Decision</div><div class="helper-text">Encapsulation is often the preferred approach for asbestos-containing floor tiles and popcorn ceilings in good condition. It is less expensive, less disruptive, and reduces fiber release risk (removal always generates some fiber release even with best practices). For floor tiles: install new flooring directly over existing tile without disturbing it. For popcorn ceilings: cover with new drywall or skim coat -- do not scrape. Encapsulation is only appropriate when the material is in good condition (not friable, not crumbling, not damaged). Damaged, deteriorating, or friable ACM should be removed. Document the encapsulation decision and keep records with the property -- future owners and contractors need to know encapsulated ACM is present.</div>
+<select data-field="encap_decision"><option value="">-- Select --</option><option>Removal (material condition warrants removal)</option><option>Encapsulation -- floor tile (new flooring over existing)</option><option>Encapsulation -- popcorn ceiling (cover with drywall)</option><option>Encapsulation -- lead paint (EPA-approved encapsulant)</option><option>Mixed: removal for some, encapsulation for others (document each)</option><option>Not yet decided -- awaiting test results</option></select></div>
+</div>
+<div id="s03_extras"></div>
+<button class="add-item-btn" onclick="addItem('s03_extras','Regulatory Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Regulatory Detail</button>
+</div></div>
+
+<div class="field-group"><div class="field-group-header">Suspect Materials Present</div><div class="field-group-body">
+<div class="warn-box"><strong>&#x26A0; Don't Assume -- Test. 9x9 Floor Tiles and Popcorn Ceilings Are the Two Most Commonly Missed Asbestos Sources in Utah Homes</strong>Two asbestos-containing materials are discovered after renovation begins more often than any other in Utah: (1) 9x9-inch floor tiles -- virtually all 9x9 vinyl floor tiles manufactured before 1980 contain asbestos. 12x12 tiles may also contain asbestos. Critically, the black mastic adhesive used to install them also commonly contains asbestos and is often more hazardous than the tile itself. The safest approach is encapsulation (new flooring directly over existing tile without disturbing it) rather than removal. (2) Popcorn / acoustic ceiling texture applied before 1980 -- test before scraping, sanding, or disturbing any popcorn ceiling in a pre-1980 home. Testing costs $25-50 per sample and takes 1-5 days. Finding out after scraping costs $15-75 per sq ft to remediate. Test first.</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Asbestos Suspect Materials Identified</div><div class="helper-text">Check all materials present in this pre-1980 home that may contain asbestos. Any checked item should be tested before being disturbed. Visual identification alone is never sufficient -- only accredited lab analysis of a bulk sample confirms presence or absence. Testing costs: $25-50 per sample plus $30-75 for lab analysis. Each homogeneous area (same material, same installation period) requires a minimum of 3 samples per EPA protocol. Document the location and condition of each suspect material in Section 6.</div>
+<textarea data-field="asb_materials" placeholder="Floor tile (9x9 black and tan, basement + kitchen -- 340 sq ft total). Pipe insulation on boiler and 4 supply lines (approx 45 linear ft). Popcorn ceiling: master bedroom (180 sq ft). Joint compound: unknown -- samples needed." rows="2" oninput="autoGrow(this)"></textarea></div>
+<div class="field-unit"><div class="field-label">Lead Paint Suspect Surfaces</div><div class="helper-text">Pre-1978 homes: lead paint should be assumed on all painted surfaces until testing confirms otherwise. High-risk surfaces for lead hazard: friction surfaces (windows that rub, doors that stick) generate lead dust continuously. Impact surfaces (window sills, door frames): damaged paint creates dust. Exterior surfaces: paint chips fall to soil below, creating lead-contaminated soil that is a separate exposure pathway for children. Interior surfaces with deteriorated paint: any peeling, chipping, or chalking paint in a pre-1978 home is a lead hazard. XRF testing: $15-25 per surface, results immediate. Paint chip lab: $25-40 per sample, 3-5 day results.</div>
+<textarea data-field="lead_surfaces" placeholder="Intact paint throughout (visual). Friction surfaces: all windows (30+ sashes), 8 interior doors. Exterior: south and west elevation, peeling paint on wood siding. Children's bedroom: deteriorated paint on window sill (high priority)." rows="2" oninput="autoGrow(this)"></textarea></div>
+</div>
+</div></div>
+</div>
+
+<!-- SECTION A: TESTING & ASSESSMENT -->
+<div class="section-block" id="sA" data-section="sA">
+<div class="section-header"><div class="section-number">A</div><h2 class="section-title">A. Testing &amp; Assessment</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Certified DEQ inspector (asbestos), accredited lab analysis (PLM or TEM -- not home kit), minimum 3 bulk samples per homogeneous area, XRF preferred for lead (results immediate), and written report with regulatory requirements are the five testing scope items that produce a regulatory-grade result. Home test kits and visual inspections are not adequate for regulatory compliance or as the basis for an abatement contract.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; A. Testing &amp; Assessment</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_a">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sa_0_c"></td><td>Asbestos: certified Utah DEQ inspector performs visual inspection and bulk sample collection (not a general home inspector)</td><td><textarea data-field="sa_0_n" placeholder="Inspector: DEQ-certified. Certification #: ___. Visual: all suspect materials documented (condition, location, accessibility). Samples: X bulk samples collected." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_1_c"></td><td>Asbestos: bulk samples analyzed by accredited lab -- PLM (Polarized Light Microscopy) minimum, TEM for confirmation if needed</td><td><textarea data-field="sa_1_n" placeholder="Lab: NVLAP-accredited laboratory. Method: PLM. Samples: X (minimum 3 per homogeneous area). Turnaround: X days standard / X days rush. Results: % asbestos by weight." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_2_c"></td><td>Lead: XRF (X-ray fluorescence) testing of all painted surfaces -- immediate results, non-destructive, most surfaces testable</td><td><textarea data-field="sa_2_n" placeholder="XRF testing: X surfaces tested. Inspector: EPA RRP-certified or Utah DEQ lead inspector. Positive: readings above 1.0 mg/cm2 confirm lead. Results: immediate. All surfaces mapped." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_3_c"></td><td>Lead: paint chip or dust wipe lab analysis if XRF inconclusive or for specific confirmation</td><td><textarea data-field="sa_3_n" placeholder="Paint chip: collected at X surfaces where XRF inconclusive. Lab: EPA-approved laboratory. Results: X days. Dust wipe: baseline if children present or prior disturbance suspected." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_4_c"></td><td>Complete material inventory: every room, every material type -- condition rating, accessibility, encapsulation vs. removal recommendation</td><td><textarea data-field="sa_4_n" placeholder="Inventory: all suspect materials mapped by room. Condition: intact / damaged / friable. Accessibility: easy / confined / requires demo to access. Recommendation: encapsulate / remove / monitor." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_5_c"></td><td>Written report with lab results, regulatory requirements (DEQ notification?, RRP certification?), and abatement recommendations</td><td><textarea data-field="sa_5_n" placeholder="Report: written, with photos of each sampled area. Lab results attached. Regulatory requirements: DEQ notification (yes / no, sq ft threshold). RRP: required (pre-1978). Provided before contractor bids." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sA_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sA_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION B: ASBESTOS ABATEMENT -->
+<div class="section-block" id="sB" data-section="sB">
+<div class="section-header"><div class="section-number">B</div><h2 class="section-title">B. Asbestos Abatement</h2></div>
+<div class="warn-box"><strong>&#x26A0; Asbestos Abatement: Wet Methods Are Not Optional -- Dry Disturbance of ACM Is a Federal Violation</strong>Asbestos fibers are released into the air when asbestos-containing material is disturbed dry -- sanded, drilled, cut, scraped, or ground without water suppression. Airborne asbestos fibers cannot be seen, smelled, or tasted. They remain in the air for hours and lodge permanently in lung tissue. The resulting diseases -- mesothelioma and asbestosis -- typically appear 20-40 years after exposure and are incurable. Wet methods (misting the material with amended water during removal) suppress fiber release. Any contractor who dry-scrapes, dry-drills, or dry-cuts asbestos-containing material is performing an illegal and dangerous procedure. Red flags: contractor proposing to remove asbestos tile by dry scraping, contractor not setting up full HEPA containment, contractor lacking Utah DEQ certification. The Utah DEQ notification requirement for projects over 10 sq ft ensures regulatory oversight -- the 10-working-day waiting period is a legal minimum, not a suggestion.</div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> DEQ notification filed and confirmed, Utah DEQ-certified workers (worker cert AND supervisor cert -- both required and both must be current), wet methods throughout, independent air monitoring, labeled double-bag disposal manifested to approved landfill, and final air clearance below 0.01 f/cc are the six asbestos abatement scope items where regulatory compliance is non-negotiable. Independent air monitoring (not performed by the abatement company) is the quality standard.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; B. Asbestos Abatement</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_b">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sb_0_c"></td><td>Utah DEQ notification filed and confirmed: project notification number documented, 10 working days elapsed before start</td><td><textarea data-field="sb_0_n" placeholder="DEQ notification: filed ___. Notification #: ___. 10 working days: elapsed ___. Earliest legal start date: ___. Copy of notification: kept with project file." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_1_c"></td><td>Workers certified: Utah DEQ asbestos worker certification AND supervisor certification -- both current, both on-site documentation verified</td><td><textarea data-field="sb_1_n" placeholder="Workers: X certified asbestos workers. Supervisor: X certified supervisor. All certifications: current (verify expiration dates). On-site documentation: certifications posted at work area." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_2_c"></td><td>Full containment: 6-mil polyethylene barriers, negative air pressure (HEPA air scrubber exhausting outside), decontamination unit at entry</td><td><textarea data-field="sb_2_n" placeholder="Containment: 6-mil poly, floor to ceiling, all surfaces. Negative air: HEPA scrubber exhausting outside. Decon unit: full-size (three-stage) or mini (shower, clean room). HVAC: isolated." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_3_c"></td><td>Wet removal methods throughout: amended water (surfactant) applied continuously during removal to suppress fiber release</td><td><textarea data-field="sb_3_n" placeholder="Wet methods: amended water (wetting agent) applied before and during all removal. Material kept wet throughout -- no dry disturbance. Air scrubber: running continuously during work." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_4_c"></td><td>Independent air monitoring during abatement: perimeter and personal air samples by industrial hygienist -- NOT the abatement company</td><td><textarea data-field="sb_4_n" placeholder="Air monitor: independent industrial hygienist. Samples: perimeter (X) and personal (X). Method: Phase contrast microscopy (PCM) or TEM. Results: documented during work." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_5_c"></td><td>Waste double-bagged in labeled 6-mil poly: EPA/DEQ label required (contains asbestos, health hazard warnings)</td><td><textarea data-field="sb_5_n" placeholder="Waste bags: 6-mil poly, double-bagged inside containment. Labels: EPA/DEQ asbestos waste label (caution -- contains asbestos fibers, avoid creating dust). Bags sealed before exiting containment." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_6_c"></td><td>Disposal: DEQ-approved asbestos landfill only -- waste manifest (chain of custody) documenting generator, transporter, and landfill</td><td><textarea data-field="sb_6_n" placeholder="Disposal: approved asbestos landfill (name of facility). Manifest: generator (owner/contractor), transporter, landfill. Copy: provided to owner. NOT general waste -- asbestos landfill only." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_7_c"></td><td>Final air clearance: below 0.01 fibers per cc (phase contrast microscopy or TEM) -- containment stays up until clearance passes</td><td><textarea data-field="sb_7_n" placeholder="Air clearance: post-abatement sample. Standard: below 0.01 f/cc (OSHA/EPA standard). Method: PCM or TEM. Performed by: independent monitor. Containment: not removed until clearance passes." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_8_c"></td><td>Encapsulation (if applicable): material in good condition -- encapsulant applied or material covered per documented encapsulation plan</td><td><textarea data-field="sb_8_n" placeholder="Encapsulation: floor tile (new flooring over existing, no disturbance). OR popcorn ceiling (covered with new drywall layer). OR penetrating encapsulant applied. Material condition: intact." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sB_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sB_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION C: LEAD ABATEMENT -->
+<div class="section-block" id="sC" data-section="sC">
+<div class="section-header"><div class="section-number">C</div><h2 class="section-title">C. Lead Abatement &amp; Lead-Safe Work</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> EPA RRP certified firm + certified renovator on-site (required for all lead-disturbing work in pre-1978 homes), no open-flame or uncontained power sanding, HEPA vacuum throughout, dust wipe clearance testing by independent party, and child-occupied facility rules applied if children under 6 are present are the five lead scope items with the most significant regulatory and health consequences. Dust wipe clearance testing is the lead-specific clearance standard -- visual appearance of cleanliness is not adequate.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; C. Lead Abatement &amp; Lead-Safe Work</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_c">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sc_0_c"></td><td>EPA RRP certified firm: firm certification verified current at EPA lookup before work begins (cfpub.epa.gov/flpp)</td><td><textarea data-field="sc_0_n" placeholder="Firm certification #: ___. Verified at: cfpub.epa.gov/flpp. Expiration: ___. Certified renovator on-site: name ___. Renovator cert #: ___. Both current." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_1_c"></td><td>Lead work area containment: poly sheeting on floors and horizontal surfaces, barrier at entry, warning signs posted</td><td><textarea data-field="sc_1_n" placeholder="Containment: plastic sheeting covers floors and horizontal surfaces 6 ft from work area. Entry barrier: plastic sheeting with slit entry. Signs: lead hazard work in progress, keep out." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_2_c"></td><td>NO open-flame burning or torch removal, NO uncontained power sanding or grinding of lead paint (EPA prohibition)</td><td><textarea data-field="sc_2_n" placeholder="Prohibited methods: confirmed not used. Allowed methods: wet scraping, heat gun under 1100F, HEPA-filtered power tools only. All power tools: HEPA shroud attachment." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_3_c"></td><td>HEPA vacuum: all surfaces, all debris during work -- continuous HEPA vacuuming at point of dust generation</td><td><textarea data-field="sc_3_n" placeholder="HEPA vacuum: used continuously at all cutting, scraping, and sanding. Surfaces: HEPA vacuumed before wet wiping. NOT shop vacuum (exhausts fine particles). HEPA filter: current." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_4_c"></td><td>Component removal (if applicable): entire painted component removed intact -- window, door, trim -- rather than paint removal in place</td><td><textarea data-field="sc_4_n" placeholder="Components removed: X windows (sashes and frames), X doors. Removed intact to minimize dust. Replacement: new components (paint-free). Or: stripped off-site at controlled facility." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_5_c"></td><td>Encapsulation (if applicable): EPA-approved encapsulant applied over intact lead paint as alternative to removal</td><td><textarea data-field="sc_5_n" placeholder="Encapsulant: Seal-Once / Zinsser Bulls Eye / equivalent (EPA-approved). Applied over: intact lead paint on non-friction, non-impact surfaces. Condition requirement: paint must be intact." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_6_c"></td><td>Dust wipe clearance testing after work: post-work dust wipe samples at floors, window sills, window wells -- EPA clearance levels</td><td><textarea data-field="sc_6_n" placeholder="Clearance testing: dust wipe samples at floors (X), window sills (X), window wells (X). EPA levels: floor under 40 ug/sq ft, sills under 250 ug/sq ft. Performed by: certified clearance examiner." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_7_c"></td><td>Children-under-6 / child-occupied facility protocol: stricter clearance levels, occupants not to re-enter until clearance passes</td><td><textarea data-field="sc_7_n" placeholder="Child-occupied: stricter clearance standards applied. Blood lead testing: recommended for children who have occupied pre-1978 home with disturbed lead paint. Re-occupancy: after clearance only." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_8_c"></td><td>Occupant notification: pre-work notification to occupants of lead hazard, work dates, and precautions (EPA required)</td><td><textarea data-field="sc_8_n" placeholder="Notification: EPA-required pre-renovation information pamphlet provided to occupants. Written acknowledgment: signed. Dates of work: communicated. Re-occupancy plan: communicated." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sC_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sC_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION D: DISPOSAL & DOCUMENTATION -->
+<div class="section-block" id="sD" data-section="sD">
+<div class="section-header"><div class="section-number">D</div><h2 class="section-title">D. Disposal &amp; Documentation</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Asbestos waste manifest with chain of custody, DEQ project closeout filing, written clearance reports for both materials, and documentation package organized for property records are the four documentation scope items most critical for ongoing property compliance and future real estate transactions. Documentation that leaves with the contractor and is not retained with the property creates real liability for future sellers.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; D. Disposal &amp; Documentation</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_d">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sd_0_c"></td><td>Asbestos disposal: DEQ-approved landfill, waste manifest (generator, transporter, facility), landfill receipt retained</td><td><textarea data-field="sd_0_n" placeholder="Landfill: ___. Manifest #: ___. Waste quantity: X cubic yards / X lbs. Transporter: ___. Landfill receipt: copy to owner. NOT general waste -- asbestos-approved facility only." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_1_c"></td><td>Lead waste disposal: per EPA and local regulations -- lead paint debris, poly sheeting, wipes, protective equipment</td><td><textarea data-field="sd_1_n" placeholder="Lead waste: bagged and disposed per local regulations. Lead paint debris: standard waste disposal (not hazardous unless specific concentration levels). Poly sheeting / PPE: bagged." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_2_c"></td><td>Utah DEQ project closeout filed: required when initial notification was filed -- closeout confirms completion and disposal</td><td><textarea data-field="sd_2_n" placeholder="DEQ closeout: filed ___. Confirms: work completed, waste disposed at approved facility. Closeout #: ___. Required when initial DEQ notification was filed." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_3_c"></td><td>Asbestos air clearance report: final fiber count below 0.01 f/cc, date, method, independent monitor identity</td><td><textarea data-field="sd_3_n" placeholder="Air clearance report: issued by independent monitor (not abatement company). Result: X f/cc (below 0.01 f/cc clearance standard). Date: ___. Method: PCM / TEM. Copy: to owner." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_4_c"></td><td>Lead dust wipe clearance report: all sample locations, results vs. EPA action levels, clearance passed or areas requiring re-cleaning</td><td><textarea data-field="sd_4_n" placeholder="Dust wipe report: X locations sampled. Results: all below EPA action levels (floor under 40 ug/sq ft, sills under 250, wells under 400). Clearance: PASSED. Date: ___. Copy: to owner." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_5_c"></td><td>Documentation package for property records: testing results, abatement records, clearance reports, disposal manifests -- organized and retained</td><td><textarea data-field="sd_5_n" placeholder="Documentation package: all testing reports, DEQ notification + closeout, air clearance, dust wipe clearance, disposal manifests. Organized in: folder / digital file. Transferred with property at sale." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_6_c"></td><td>Real estate disclosure documentation: if applicable, written record of abatement work for seller's disclosure to buyers</td><td><textarea data-field="sd_6_n" placeholder="Disclosure: written summary of abatement performed, materials addressed, clearance achieved. For seller: use EPA Lead Paint Disclosure form. Attach abatement records. Buyer's 10-day inspection right: documented." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sD_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sD_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION 4: RESPONSIBILITY -->
+<div class="section-block" id="s04" data-section="s04">
+<div class="section-header"><div class="section-number">4</div><h2 class="section-title">Responsibility Allocation Matrix</h2></div>
+<div class="field-group"><div class="field-group-header">Who Is Responsible?</div><div class="field-group-body">
+<div class="table-scroll"><table class="resp-table" id="resp_table">
+<thead><tr><th style="min-width:260px;">Responsibility</th><th style="min-width:100px;">Contractor</th><th style="min-width:100px;">Owner</th><th style="min-width:100px;">Shared</th></tr></thead>
+<tbody>
+<tr><td>Utah DEQ notification filing (asbestos -- 10 working days before)</td><td><input type="radio" name="resp_0" value="contractor"></td><td><input type="radio" name="resp_0" value="owner"></td><td><input type="radio" name="resp_0" value="shared"></td></tr>
+<tr><td>Verification that DEQ notification was actually filed</td><td><input type="radio" name="resp_1" value="contractor"></td><td><input type="radio" name="resp_1" value="owner"></td><td><input type="radio" name="resp_1" value="shared"></td></tr>
+<tr><td>Independent air monitoring during asbestos abatement</td><td><input type="radio" name="resp_2" value="contractor"></td><td><input type="radio" name="resp_2" value="owner"></td><td><input type="radio" name="resp_2" value="shared"></td></tr>
+<tr><td>Occupant relocation during abatement (cost and logistics)</td><td><input type="radio" name="resp_3" value="contractor"></td><td><input type="radio" name="resp_3" value="owner"></td><td><input type="radio" name="resp_3" value="shared"></td></tr>
+<tr><td>Re-occupancy decision (only after clearance testing passes)</td><td><input type="radio" name="resp_4" value="contractor"></td><td><input type="radio" name="resp_4" value="owner"></td><td><input type="radio" name="resp_4" value="shared"></td></tr>
+<tr><td>Post-abatement reconstruction (drywall, flooring -- separate trade)</td><td><input type="radio" name="resp_5" value="contractor"></td><td><input type="radio" name="resp_5" value="owner"></td><td><input type="radio" name="resp_5" value="shared"></td></tr>
+<tr><td>Documentation package organized and retained with property</td><td><input type="radio" name="resp_6" value="contractor"></td><td><input type="radio" name="resp_6" value="owner"></td><td><input type="radio" name="resp_6" value="shared"></td></tr>
+<tr><td>Future disclosure to buyers (lead and asbestos disclosure at sale)</td><td><input type="radio" name="resp_7" value="contractor"></td><td><input type="radio" name="resp_7" value="owner"></td><td><input type="radio" name="resp_7" value="shared"></td></tr>
+<tr><td>Blood lead testing for children who occupied pre-1978 home</td><td><input type="radio" name="resp_8" value="contractor"></td><td><input type="radio" name="resp_8" value="owner"></td><td><input type="radio" name="resp_8" value="shared"></td></tr>
+<tr><td>Ongoing monitoring of encapsulated materials (annual condition check)</td><td><input type="radio" name="resp_9" value="contractor"></td><td><input type="radio" name="resp_9" value="owner"></td><td><input type="radio" name="resp_9" value="shared"></td></tr>
+<tr><td>Pollution liability insurance verification before work begins</td><td><input type="radio" name="resp_10" value="contractor"></td><td><input type="radio" name="resp_10" value="owner"></td><td><input type="radio" name="resp_10" value="shared"></td></tr>
+</tbody></table></div>
+<div id="s04_resp_extras"></div>
+<button class="add-item-btn" onclick="addRespRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Responsibility Item</button>
+</div></div>
+</div>
+
+<!-- SECTION 5 -->
+<div class="section-block" id="s05" data-section="s05">
+<div class="section-header"><div class="section-number">5</div><h2 class="section-title">Scope Clarity Grid</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Abatement bids most commonly exclude or under-specify: (1) independent air monitoring cost -- often excluded, leaving owner to arrange separately, (2) DEQ notification filing -- sometimes owner's responsibility but often not stated, (3) post-abatement reconstruction -- virtually never included, (4) disposal fees and manifested landfill -- generic "disposal included" without specifying approved asbestos landfill is inadequate, (5) pollution liability insurance -- standard GL excludes hazmat; must verify contractor carries it. This grid forces explicit categorization.</div>
+<div class="field-group"><div class="field-group-header">Item-by-Item Scope Clarification</div><div class="field-group-body">
+<div class="clarity-card"><div class="clarity-card-title">Testing -- asbestos: number of bulk samples, accredited lab, certified inspector (Utah DEQ)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_asb_test_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_asb_test_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_asb_test_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_asb_test_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Testing -- lead: XRF testing or paint chip lab analysis, number of surfaces tested</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_lead_test_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_lead_test_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_lead_test_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_lead_test_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Utah DEQ notification filed (10 working days before start -- contractor files, owner verifies)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_deq_notif_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_deq_notif_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_deq_notif_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_deq_notif_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Asbestos containment: negative air pressure, HEPA filtration, decontamination unit</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_asb_contain_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_asb_contain_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_asb_contain_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_asb_contain_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Wet removal methods used throughout (asbestos fibers must never be generated dry)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_wet_removal_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_wet_removal_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_wet_removal_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_wet_removal_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Air monitoring during abatement (independent monitor -- NOT the abatement company)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_air_monitor_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_air_monitor_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_air_monitor_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_air_monitor_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Waste disposal: double-bagged 6-mil poly, labeled per EPA/DEQ, manifested to approved landfill</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_asb_disposal_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_asb_disposal_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_asb_disposal_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_asb_disposal_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Final air clearance testing: below 0.01 fibers/cc (phase contrast microscopy or TEM)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_air_clearance_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_air_clearance_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_air_clearance_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_air_clearance_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">EPA RRP certified firm on-site + certified renovator present (lead work in pre-1978 homes)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_rrp_cert_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_rrp_cert_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_rrp_cert_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_rrp_cert_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Lead containment: poly sheeting, HEPA vacuum, wet methods</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_lead_contain_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_lead_contain_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_lead_contain_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_lead_contain_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">No open-flame burning or uncontained power sanding of lead paint (EPA prohibition)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_no_flame_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_no_flame_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_no_flame_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_no_flame_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Dust wipe clearance testing after lead work (EPA clearance levels -- independent tester)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_dust_wipe_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_dust_wipe_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_dust_wipe_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_dust_wipe_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Encapsulation option documented (floor tile / popcorn ceiling / lead paint -- method specified)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_encapsulation_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_encapsulation_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_encapsulation_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_encapsulation_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Written clearance report for both asbestos and lead (kept with property records)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_clearance_report_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_clearance_report_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_clearance_report_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_clearance_report_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Waste manifest and landfill receipts (chain of custody -- asbestos requires approved landfill)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_manifest_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_manifest_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_manifest_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_manifest_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Utah DEQ project closeout filed (if notification was required)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_deq_closeout_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_deq_closeout_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_deq_closeout_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_deq_closeout_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Post-abatement reconstruction: drywall, flooring, insulation (included or separate trade?)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_reconstruction_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_reconstruction_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_reconstruction_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_reconstruction_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Documentation package for property file (critical for future real estate disclosure)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_doc_package_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_doc_package_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_doc_package_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_doc_package_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Pollution liability insurance (standard GL excludes hazmat -- verify contractor carries it)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_pollution_ins_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_pollution_ins_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_pollution_ins_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_pollution_ins_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Children-under-6 protocol applied (stricter standards, blood lead testing recommendation)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_children_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_children_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_children_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_children_co"></div></div></div>
+
+<div id="s05_clarity_extras"></div>
+<button class="add-item-btn" onclick="addClarityItem()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Clarity Item</button>
+</div></div>
+</div>
+
+<!-- SECTION 6: MATERIAL INVENTORY LOG -->
+<div class="section-block" id="s06" data-section="s06">
+<div class="section-header"><div class="section-number">6</div><h2 class="section-title">Material Inventory Log</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> The Material Inventory Log documents each suspect material with location, area or linear feet, condition rating, test result, and abatement method decision. This is the primary reference for scope specification and bid comparison. A bid that does not itemize materials, quantities, and abatement method by location cannot be accurately compared across contractors.</div>
+<div class="field-group"><div class="field-group-header">Suspect Material Inventory</div><div class="field-group-body">
+<div class="table-scroll"><table class="mat-table" id="mat_table">
+<thead><tr>
+<th style="min-width:170px;">Material</th>
+<th style="min-width:130px;">Location</th>
+<th style="min-width:80px;">Qty</th>
+<th style="min-width:90px;">Condition</th>
+<th style="min-width:90px;">Test Result</th>
+<th style="min-width:110px;">Decision</th>
+<th style="min-width:140px;">Notes</th>
+</tr></thead>
+<tbody id="mat_tbody"><tr>
+<td style="font-size:12px;font-weight:500;">9x9 / 12x12 floor tile + mastic adhesive</td>
+<td><input type="text" data-field="mat_floor_tile_loc" placeholder="Room / area"></td>
+<td><input type="text" data-field="mat_floor_tile_qty" placeholder="sq ft / lin ft"></td>
+<td><select data-field="mat_floor_tile_cond"><option value="">--</option><option>Intact</option><option>Damaged</option><option>Friable</option><option>N/A</option></select></td>
+<td><select data-field="mat_floor_tile_result"><option value="">--</option><option>Positive</option><option>Negative</option><option>Not tested</option><option>Encapsulated</option></select></td>
+<td><select data-field="mat_floor_tile_decision"><option value="">--</option><option>Remove</option><option>Encapsulate</option><option>Monitor</option><option>N/A</option></select></td>
+<td><textarea data-field="mat_floor_tile_notes" placeholder="Notes" rows="1" oninput="autoGrow(this)" style="min-height:30px;"></textarea></td>
+</tr><tr>
+<td style="font-size:12px;font-weight:500;">Pipe insulation / wrap (boiler, HVAC, plumbing)</td>
+<td><input type="text" data-field="mat_pipe_insul_loc" placeholder="Room / area"></td>
+<td><input type="text" data-field="mat_pipe_insul_qty" placeholder="sq ft / lin ft"></td>
+<td><select data-field="mat_pipe_insul_cond"><option value="">--</option><option>Intact</option><option>Damaged</option><option>Friable</option><option>N/A</option></select></td>
+<td><select data-field="mat_pipe_insul_result"><option value="">--</option><option>Positive</option><option>Negative</option><option>Not tested</option><option>Encapsulated</option></select></td>
+<td><select data-field="mat_pipe_insul_decision"><option value="">--</option><option>Remove</option><option>Encapsulate</option><option>Monitor</option><option>N/A</option></select></td>
+<td><textarea data-field="mat_pipe_insul_notes" placeholder="Notes" rows="1" oninput="autoGrow(this)" style="min-height:30px;"></textarea></td>
+</tr><tr>
+<td style="font-size:12px;font-weight:500;">Popcorn / acoustic ceiling texture</td>
+<td><input type="text" data-field="mat_popcorn_loc" placeholder="Room / area"></td>
+<td><input type="text" data-field="mat_popcorn_qty" placeholder="sq ft / lin ft"></td>
+<td><select data-field="mat_popcorn_cond"><option value="">--</option><option>Intact</option><option>Damaged</option><option>Friable</option><option>N/A</option></select></td>
+<td><select data-field="mat_popcorn_result"><option value="">--</option><option>Positive</option><option>Negative</option><option>Not tested</option><option>Encapsulated</option></select></td>
+<td><select data-field="mat_popcorn_decision"><option value="">--</option><option>Remove</option><option>Encapsulate</option><option>Monitor</option><option>N/A</option></select></td>
+<td><textarea data-field="mat_popcorn_notes" placeholder="Notes" rows="1" oninput="autoGrow(this)" style="min-height:30px;"></textarea></td>
+</tr><tr>
+<td style="font-size:12px;font-weight:500;">Joint compound / texture coat (drywall)</td>
+<td><input type="text" data-field="mat_joint_compound_loc" placeholder="Room / area"></td>
+<td><input type="text" data-field="mat_joint_compound_qty" placeholder="sq ft / lin ft"></td>
+<td><select data-field="mat_joint_compound_cond"><option value="">--</option><option>Intact</option><option>Damaged</option><option>Friable</option><option>N/A</option></select></td>
+<td><select data-field="mat_joint_compound_result"><option value="">--</option><option>Positive</option><option>Negative</option><option>Not tested</option><option>Encapsulated</option></select></td>
+<td><select data-field="mat_joint_compound_decision"><option value="">--</option><option>Remove</option><option>Encapsulate</option><option>Monitor</option><option>N/A</option></select></td>
+<td><textarea data-field="mat_joint_compound_notes" placeholder="Notes" rows="1" oninput="autoGrow(this)" style="min-height:30px;"></textarea></td>
+</tr><tr>
+<td style="font-size:12px;font-weight:500;">Exterior siding (transite / Colorbestos)</td>
+<td><input type="text" data-field="mat_siding_loc" placeholder="Room / area"></td>
+<td><input type="text" data-field="mat_siding_qty" placeholder="sq ft / lin ft"></td>
+<td><select data-field="mat_siding_cond"><option value="">--</option><option>Intact</option><option>Damaged</option><option>Friable</option><option>N/A</option></select></td>
+<td><select data-field="mat_siding_result"><option value="">--</option><option>Positive</option><option>Negative</option><option>Not tested</option><option>Encapsulated</option></select></td>
+<td><select data-field="mat_siding_decision"><option value="">--</option><option>Remove</option><option>Encapsulate</option><option>Monitor</option><option>N/A</option></select></td>
+<td><textarea data-field="mat_siding_notes" placeholder="Notes" rows="1" oninput="autoGrow(this)" style="min-height:30px;"></textarea></td>
+</tr><tr>
+<td style="font-size:12px;font-weight:500;">Roofing felt / shingles (pre-1980)</td>
+<td><input type="text" data-field="mat_roofing_loc" placeholder="Room / area"></td>
+<td><input type="text" data-field="mat_roofing_qty" placeholder="sq ft / lin ft"></td>
+<td><select data-field="mat_roofing_cond"><option value="">--</option><option>Intact</option><option>Damaged</option><option>Friable</option><option>N/A</option></select></td>
+<td><select data-field="mat_roofing_result"><option value="">--</option><option>Positive</option><option>Negative</option><option>Not tested</option><option>Encapsulated</option></select></td>
+<td><select data-field="mat_roofing_decision"><option value="">--</option><option>Remove</option><option>Encapsulate</option><option>Monitor</option><option>N/A</option></select></td>
+<td><textarea data-field="mat_roofing_notes" placeholder="Notes" rows="1" oninput="autoGrow(this)" style="min-height:30px;"></textarea></td>
+</tr><tr>
+<td style="font-size:12px;font-weight:500;">Interior paint (pre-1978 -- lead)</td>
+<td><input type="text" data-field="mat_int_paint_loc" placeholder="Room / area"></td>
+<td><input type="text" data-field="mat_int_paint_qty" placeholder="sq ft / lin ft"></td>
+<td><select data-field="mat_int_paint_cond"><option value="">--</option><option>Intact</option><option>Damaged</option><option>Friable</option><option>N/A</option></select></td>
+<td><select data-field="mat_int_paint_result"><option value="">--</option><option>Positive</option><option>Negative</option><option>Not tested</option><option>Encapsulated</option></select></td>
+<td><select data-field="mat_int_paint_decision"><option value="">--</option><option>Remove</option><option>Encapsulate</option><option>Monitor</option><option>N/A</option></select></td>
+<td><textarea data-field="mat_int_paint_notes" placeholder="Notes" rows="1" oninput="autoGrow(this)" style="min-height:30px;"></textarea></td>
+</tr><tr>
+<td style="font-size:12px;font-weight:500;">Exterior paint (pre-1978 -- lead)</td>
+<td><input type="text" data-field="mat_ext_paint_loc" placeholder="Room / area"></td>
+<td><input type="text" data-field="mat_ext_paint_qty" placeholder="sq ft / lin ft"></td>
+<td><select data-field="mat_ext_paint_cond"><option value="">--</option><option>Intact</option><option>Damaged</option><option>Friable</option><option>N/A</option></select></td>
+<td><select data-field="mat_ext_paint_result"><option value="">--</option><option>Positive</option><option>Negative</option><option>Not tested</option><option>Encapsulated</option></select></td>
+<td><select data-field="mat_ext_paint_decision"><option value="">--</option><option>Remove</option><option>Encapsulate</option><option>Monitor</option><option>N/A</option></select></td>
+<td><textarea data-field="mat_ext_paint_notes" placeholder="Notes" rows="1" oninput="autoGrow(this)" style="min-height:30px;"></textarea></td>
+</tr><tr>
+<td style="font-size:12px;font-weight:500;">Window / door frames (lead paint)</td>
+<td><input type="text" data-field="mat_windows_loc" placeholder="Room / area"></td>
+<td><input type="text" data-field="mat_windows_qty" placeholder="sq ft / lin ft"></td>
+<td><select data-field="mat_windows_cond"><option value="">--</option><option>Intact</option><option>Damaged</option><option>Friable</option><option>N/A</option></select></td>
+<td><select data-field="mat_windows_result"><option value="">--</option><option>Positive</option><option>Negative</option><option>Not tested</option><option>Encapsulated</option></select></td>
+<td><select data-field="mat_windows_decision"><option value="">--</option><option>Remove</option><option>Encapsulate</option><option>Monitor</option><option>N/A</option></select></td>
+<td><textarea data-field="mat_windows_notes" placeholder="Notes" rows="1" oninput="autoGrow(this)" style="min-height:30px;"></textarea></td>
+</tr></tbody></table></div>
+<div id="mat_extras"></div>
+<button class="add-item-btn" onclick="addMatRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Material</button>
+
+<div class="field-row" style="margin-top:16px;">
+<div class="field-unit"><div class="field-label">Total Asbestos Scope Summary</div>
+<textarea data-field="asb_scope_summary" placeholder="e.g. Positive: floor tile + mastic (340 sq ft, basement + kitchen). Pipe insulation: positive (45 lin ft). Popcorn: negative (no abatement needed). Total removal: 340 sq ft tile + 45 lin ft pipe. DEQ notification: required (over 10 sq ft)." rows="2" oninput="autoGrow(this)"></textarea></div>
+<div class="field-unit"><div class="field-label">Total Lead Scope Summary</div>
+<textarea data-field="lead_scope_summary" placeholder="e.g. Lead confirmed: all interior painted surfaces (XRF positive). High priority: children's bedroom window sill (deteriorated paint, child present). Friction surfaces: all windows and doors (lead dust generation ongoing). Approach: encapsulation intact surfaces, component replacement for friction surfaces." rows="2" oninput="autoGrow(this)"></textarea></div>
+</div>
+</div></div>
+</div>
+
+<!-- SECTION 7: PHOTOS -->
+<div class="section-block" id="s07" data-section="s07">
+<div class="section-header"><div class="section-number">7</div><h2 class="section-title">Photo Documentation</h2></div>
+<div class="field-group"><div class="field-group-header">Required Photos</div><div class="field-group-body">
+<div class="photo-checklist">
+<div class="photo-item"><input type="checkbox" data-field="photo_0"><span>All suspect materials (each type, in each location, before any work)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_1"><span>Floor tile condition and mastic adhesive (9x9 tiles -- underside if accessible)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_2"><span>Pipe insulation condition (intact / damaged / friable)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_3"><span>Lead paint: deteriorated or damaged surfaces (especially children's rooms)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_4"><span>Sampling in progress (inspector collecting bulk sample or XRF testing)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_5"><span>Lab report / XRF results document</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_6"><span>Utah DEQ notification confirmation</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_7"><span>Contractor certifications (DEQ worker + supervisor cert, EPA RRP firm + renovator cert)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_8"><span>Containment established (6-mil poly, negative air scrubber, decon unit)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_9"><span>Wet methods in progress during asbestos removal</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_10"><span>Labeled asbestos waste bags inside containment before transport</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_11"><span>Waste manifest and approved landfill receipt</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_12"><span>Air clearance testing in progress (independent monitor)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_13"><span>Lead dust wipe sampling in progress</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_14"><span>Clearance reports (both asbestos air clearance and lead dust wipe)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_15"><span>Encapsulated materials with documentation (if encapsulation chosen)</span></div>
+</div>
+<div id="s07_photo_extras"></div>
+<button class="add-item-btn" onclick="addPhotoItem()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Photo Item</button>
+<div class="field-row" style="margin-top:16px;"><div class="field-unit"><div class="field-label">Photo Notes</div>
+<textarea data-field="photo_notes" placeholder="Floor tile positive (PLM 3%). Mastic positive (PLM 6%). Pipe insulation positive (PLM 8%). Popcorn: negative. Lead: XRF positive all interior (reading range 1.2-4.8 mg/cm2). Priority: children's room window sill -- deteriorated paint, child (age 4) present." rows="2" oninput="autoGrow(this)"></textarea></div></div>
+</div></div>
+</div>
+
+<!-- SECTION 8: SIGNATURES -->
+<div class="section-block" id="s08" data-section="s08">
+<div class="section-header"><div class="section-number">8</div><h2 class="section-title">Signatures &amp; Certification Verification</h2></div>
+<div class="field-group"><div class="field-group-header">Contractor Credentials Verification</div><div class="field-group-body">
+<div class="cert-grid">
+<div class="cert-card"><strong>Utah DEQ Asbestos Certification</strong>
+<label>Company Name</label><input type="text" data-field="deq_company" placeholder="Abatement company name">
+<label>DEQ Asbestos Contractor License #</label><input type="text" data-field="deq_contractor_lic" placeholder="DEQ-XXXXXX">
+<label>Supervisor Cert # and Expiration</label><input type="text" data-field="deq_supervisor_cert" placeholder="Cert # / Expires XX/XX">
+<label>Worker Cert(s) Current?</label><select data-field="deq_worker_certs"><option value="">-- Select --</option><option>All worker certifications current and verified</option><option>Some workers not yet verified (must confirm before start)</option><option>Not yet checked</option></select></div>
+<div class="cert-card"><strong>EPA RRP Certification (Lead)</strong>
+<label>Firm Certification # (EPA RRP)</label><input type="text" data-field="rrp_firm_cert" placeholder="EPA RRP Firm Cert #">
+<label>Certified Renovator Name</label><input type="text" data-field="rrp_renovator_name" placeholder="Name of on-site certified renovator">
+<label>Renovator Cert # and Expiration</label><input type="text" data-field="rrp_renovator_cert" placeholder="Cert # / Expires XX/XX">
+<label>Verified at cfpub.epa.gov/flpp?</label><select data-field="rrp_verified_lookup"><option value="">-- Select --</option><option>Yes -- both firm and renovator verified current at EPA lookup</option><option>Not yet verified (must check before hiring)</option><option>N/A -- post-1978 home</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Pollution Liability Insurance Verified</div><div class="helper-text">Standard general liability insurance explicitly excludes hazardous materials contamination. Asbestos and lead abatement contractors must carry pollution liability insurance (also called environmental liability insurance) in addition to standard GL. This covers contamination events during transport, disposal, or on-site work. Ask every contractor for their certificate of insurance and verify that it includes pollution liability coverage -- not just GL. A contractor without pollution liability is uninsured for the most likely damage scenario in this work.</div>
+<select data-field="pollution_insurance"><option value="">-- Select --</option><option>Pollution liability confirmed on certificate of insurance</option><option>Standard GL only (inadequate -- pollution liability required)</option><option>Not yet requested</option></select></div>
+<div class="field-unit"><div class="field-label">Quality Indicator: Independent Air Monitor and Clearance</div><div class="helper-text">The single most diagnostic quality indicator in asbestos abatement: does the contractor use an independent industrial hygienist for air monitoring and clearance testing, or do they test their own work? A contractor who does their own clearance testing has the same conflict of interest as the mold remediator who tests their own work -- they have incentive to declare clearance regardless of actual air fiber counts. Independent monitoring adds cost ($500-1,500 for most residential jobs) but is the only way to be certain the clearance is real. Any quality abatement contractor will name their independent monitor in the bid.</div>
+<select data-field="independent_monitor"><option value="">-- Select --</option><option>Named independent industrial hygienist for monitoring and clearance (quality)</option><option>Third-party but not named in bid (ask for name)</option><option>Contractor does own clearance testing (conflict of interest -- flag)</option><option>Not yet discussed</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Collector Name</div><textarea data-field="sig_collector_name" placeholder="Full name" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Company</div><textarea data-field="sig_collector_company" placeholder="Company name" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Data Collector Signature</div></div>
+<div class="field-unit"><div class="field-label">Date</div><input type="date" data-field="sig_collector_date"></div>
+</div>
+<div id="s08_coll_extras"></div>
+<button class="add-item-btn" onclick="addItem('s08_coll_extras','Collector Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Collector Note</button>
+</div></div>
+<div class="field-group"><div class="field-group-header">Homeowner Acknowledgment</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit"><div class="field-label">Homeowner Name</div><textarea data-field="sig_ho_name" placeholder="Homeowner full name" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div></div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Homeowner Signature</div></div>
+<div class="field-unit"><div class="field-label">Date</div><input type="date" data-field="sig_ho_date"></div>
+</div>
+<div id="s08_ho_extras"></div>
+<button class="add-item-btn" onclick="addItem('s08_ho_extras','Acknowledgment Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Acknowledgment Note</button>
+</div></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> GPS and timestamp auto-captured on Save. Year built, abatement type, DEQ notification status, EPA RRP certification verified, children-under-6 status, pollution liability insurance confirmed, and independent monitor named are the seven critical fields. This is the only instrument in the series with two separate regulatory certification frameworks operating simultaneously -- both must be verified independently before any work begins.</div>
+</div>
+
+</div><!-- /content-area -->
+<footer class="document-footer">
+  <span>Asbestos &amp; Lead Abatement (P-04) Field Data Collection v1.0</span>
+  <span>UtahBidScopes.com</span>
+  <span>&copy; 2026 Utah Home and Garden Ltd Co. All rights reserved.</span>
+</footer>
+<div class="export-overlay" id="exportOverlay">
+  <div class="export-panel">
+    <div class="export-title">Save &amp; Export</div>
+    <div class="export-subtitle" id="exportSummary">Completeness summary loading...</div>
+    <div class="gap-list" id="gapList" style="display:none"></div>
+    <div class="export-option" onclick="saveJSON()"><div class="export-icon json">{ }</div><div class="export-text"><h3>Save Project Data (.ubsfield)</h3><p>Structured data file. Reload anytime to continue or send to AI processing.</p></div></div>
+    <div class="export-option" onclick="exportPDF()"><div class="export-icon pdf">PDF</div><div class="export-text"><h3>Export as PDF</h3><p>Clean, print-ready PDF with all fields and helper text visible.</p></div></div>
+    <button class="export-cancel" onclick="closeExport()">Cancel</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+function autoGrow(el){if(el&&el.style){el.style.height="auto";el.style.height=el.scrollHeight+"px";}}
+document.addEventListener("input",function(e){if(e.target.tagName==="TEXTAREA")autoGrow(e.target);});
+document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll("textarea").forEach(function(ta){if(ta.value){autoGrow(ta);}else if(ta.placeholder){ta.value=ta.placeholder;autoGrow(ta);ta.value="";}});});
+var helpersOn=false;
+function toggleHelpers(){helpersOn=!helpersOn;document.body.classList.toggle("helpers-visible",helpersOn);var b=document.getElementById("helperBtn");b.textContent=helpersOn?"Hide Helpers":"Show Helpers";b.classList.toggle("active",helpersOn);}
+function updateProgress(){var sections=document.querySelectorAll(".section-block");var bar=document.getElementById("progressBar");bar.innerHTML="";var total=0,filled=0;sections.forEach(function(sec){var inputs=sec.querySelectorAll("input[data-field],select[data-field],textarea[data-field]");var secFilled=false;inputs.forEach(function(i){if(i.type==="checkbox"||i.type==="radio"){if(i.checked){secFilled=true;filled++;}total++;}else if(i.tagName==="SELECT"){total++;if(i.selectedIndex>0){secFilled=true;filled++;}}else{total++;if(i.value&&i.value.trim()){secFilled=true;filled++;}}});var pip=document.createElement("div");pip.className="progress-pip"+(secFilled?" filled":"");bar.appendChild(pip);});var pct=total?Math.round(filled/total*100):0;document.getElementById("progressText").textContent=pct+"%";}
+document.addEventListener("input",updateProgress);document.addEventListener("change",updateProgress);setTimeout(updateProgress,500);
+function showToast(msg,type){var t=document.getElementById("toast");t.textContent=msg;t.className="toast "+type;setTimeout(function(){t.className="toast";},4000);}
+function openExport(){var gaps=[];function chk(f,msg){var el=document.querySelector("[data-field="+JSON.stringify(f)+"]");if(!el||!(el.tagName==="SELECT"?el.selectedIndex>0:el.value.trim()))gaps.push(msg);}chk("year_built","Year built not captured -- regulatory framework cannot be determined. Marked TBD.");chk("project_trigger","Project trigger not captured -- scope routing not possible. Marked TBD.");chk("abatement_type","Abatement type not captured -- scope sections cannot be determined. Marked TBD.");chk("children_under_6","Children-under-6 status not captured -- stricter standards may apply. Marked TBD.");chk("deq_notification","DEQ notification status not captured -- legal requirement cannot be verified. Marked TBD.");chk("rrp_verified","EPA RRP verification not captured -- lead regulatory compliance unknown. Marked TBD.");chk("independent_monitor","Independent monitor status not captured -- primary quality indicator missing. Marked TBD.");var allInputs=document.querySelectorAll("input[data-field],select[data-field],textarea[data-field]");var total=allInputs.length,filled=0;allInputs.forEach(function(el){if(el.type==="checkbox"||el.type==="radio"){if(el.checked)filled++;}else if(el.tagName==="SELECT"){if(el.selectedIndex>0)filled++;}else{if(el.value&&el.value.trim())filled++;}});var pct=total?Math.round(filled/total*100):0;var summary=pct+"% complete -- "+filled+" of "+total+" fields captured.";if(gaps.length)summary+=" "+gaps.length+" critical gap"+(gaps.length>1?"s":"")+" identified.";document.getElementById("exportSummary").textContent=summary;var gl=document.getElementById("gapList");if(gaps.length){gl.innerHTML=gaps.map(function(g){return "<div style='margin-bottom:5px;'>"+g+"</div>";}).join("");gl.style.display="block";}else{gl.innerHTML="";gl.style.display="none";}document.getElementById("exportOverlay").classList.add("show");}
+function closeExport(){document.getElementById("exportOverlay").classList.remove("show");}
+function collectData(){var fields={},radioGroups={};document.querySelectorAll("[data-field]").forEach(function(el){var f=el.getAttribute("data-field");if(el.type==="checkbox")fields[f]=el.checked;else if(el.type==="radio"){if(el.checked)radioGroups[el.name]=el.value;}else if(el.tagName==="SELECT")fields[f]={value:el.value,selectedIndex:el.selectedIndex};else fields[f]=el.value;});return{meta:{doc:"UBS-P04 Asbestos Lead Abatement Field Data",version:"1.0",timestamp:new Date().toISOString(),gps:{lat:null,lon:null}},fields:fields,radioGroups:radioGroups};}
+function saveJSON(){closeExport();var data=collectData();var addr=document.querySelector("[data-field=property_address]");var slug=addr&&addr.value.trim()?addr.value.trim().replace(/[^a-zA-Z0-9]/g,"-").substring(0,30):"P04";var fn="UBS-P04-"+slug+"-"+new Date().toISOString().slice(0,10)+".ubsfield";var str=JSON.stringify(data,null,2);if(navigator.geolocation){navigator.geolocation.getCurrentPosition(function(pos){data.meta.gps={lat:pos.coords.latitude,lon:pos.coords.longitude};str=JSON.stringify(data,null,2);doSave(str,fn);},function(){doSave(str,fn);},{timeout:5000});}else{doSave(str,fn);}}
+function doSave(str,fn){if(navigator.share&&navigator.canShare){try{var file=new File([str],fn,{type:"application/json"});if(navigator.canShare({files:[file]})){navigator.share({files:[file],title:fn});showToast("Share menu opened","success");return;}}catch(e){}}if(!(/Android|iPhone|iPad/i.test(navigator.userAgent))||window.innerWidth>=768){try{var blob=new Blob([str],{type:"application/json"});var url=URL.createObjectURL(blob);var a=document.createElement("a");a.href=url;a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url);},1000);showToast("Saved: "+fn,"success");return;}catch(e){}}mobileSave(str,fn);}
+function mobileSave(str,fn){var escaped=str.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");var content="<!DOCTYPE html><html><head><meta charset=UTF-8><meta name=viewport content=width=device-width,initial-scale=1><title>"+fn+"</title><style>*{margin:0;padding:0;box-sizing:border-box;}body{font-family:-apple-system,sans-serif;padding:20px;background:#f5f7f9;}.hdr{background:#3b82b6;color:#fff;padding:16px 20px;border-radius:8px 8px 0 0;font-weight:600;}.acts{background:#fff;padding:16px;display:flex;gap:10px;flex-wrap:wrap;border-bottom:1px solid #e0e0e0;}.btn{padding:12px 20px;border:none;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer;flex:1;min-width:130px;}.bc{background:#3b82b6;color:#fff;}.be{background:#4d5d6b;color:#fff;}.msg{padding:12px 16px;background:#e8f5e9;color:#2e7d32;font-size:14px;display:none;}.inst{background:#fff;padding:12px 16px;font-size:13px;color:#666;border-bottom:1px solid #e0e0e0;}.data{background:#fff;padding:16px;border-radius:0 0 8px 8px;overflow:auto;max-height:50vh;}pre{font-size:11px;white-space:pre-wrap;word-break:break-all;user-select:all;-webkit-user-select:all;}</style></head><body><div class=hdr>"+fn+"</div><div class=acts><button class='btn bc' id=cbtn>Copy</button><button class='btn be' id=ebtn>Email</button></div><div class=msg id=cmsg>Copied! Save as .ubsfield</div><div class=inst><b>Samsung:</b> Tap Copy, paste into Drive or email. Save with .ubsfield extension.</div><div class=data><pre id=dta>"+escaped+"</pre></div></body></html>";var w=window.open("","_blank");if(w){w.document.open();w.document.write(content);w.document.close();setTimeout(function(){try{w.document.getElementById("cbtn").onclick=function(){w.navigator.clipboard.writeText(w.document.getElementById("dta").textContent).then(function(){var m=w.document.getElementById("cmsg");m.style.display="block";setTimeout(function(){m.style.display="none";},3000);}).catch(function(){var r=w.document.createRange();r.selectNode(w.document.getElementById("dta"));w.getSelection().removeAllRanges();w.getSelection().addRange(r);w.document.execCommand("copy");});};w.document.getElementById("ebtn").onclick=function(){w.location.href="mailto:?subject="+encodeURIComponent("UBS-P04 Asbestos Lead Field Data")+"&body="+encodeURIComponent(w.document.getElementById("dta").textContent);};}catch(e){}},300);showToast("Save page opened","success");}else{navigator.clipboard.writeText(str).then(function(){showToast("Copied to clipboard","success");}).catch(function(){showToast("Allow popups and try again","error");});}}
+function exportPDF(){closeExport();document.body.classList.add("helpers-visible");setTimeout(function(){try{window.print();}catch(e){showToast("Use browser Print to save as PDF","error");}},500);}
+function loadFromFile(ev){var f=ev.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(e){try{var d=JSON.parse(e.target.result);if(d.fields)Object.keys(d.fields).forEach(function(fid){var el=document.querySelector("[data-field="+JSON.stringify(fid)+"]");if(!el)return;var v=d.fields[fid];if(el.type==="checkbox")el.checked=!!v;else if(el.type==="radio")el.checked=(el.value===v);else if(el.tagName==="SELECT"){if(typeof v==="object"&&v.selectedIndex!==undefined)el.selectedIndex=v.selectedIndex;else el.value=v;}else el.value=v||"";});if(d.radioGroups)Object.keys(d.radioGroups).forEach(function(name){var radio=document.querySelector("input[type=radio][name="+JSON.stringify(name)+"][value="+JSON.stringify(d.radioGroups[name])+"]");if(radio)radio.checked=true;});document.querySelectorAll("textarea").forEach(function(ta){if(ta.value){autoGrow(ta);}else if(ta.placeholder){ta.value=ta.placeholder;autoGrow(ta);ta.value="";}});updateProgress();showToast("Loaded: "+f.name,"success");}catch(err){showToast("Error: "+err.message,"error");}};r.readAsText(f);ev.target.value="";}
+function clearAll(){if(!confirm("Clear ALL data? This cannot be undone."))return;document.querySelectorAll("input[data-field],textarea[data-field]").forEach(function(el){if(el.type==="checkbox"||el.type==="radio")el.checked=false;else el.value="";});document.querySelectorAll("select[data-field]").forEach(function(el){el.selectedIndex=0;});document.querySelectorAll("input[type=radio]").forEach(function(el){el.checked=false;});document.querySelectorAll("[id$=_extras]").forEach(function(c){c.innerHTML="";});document.querySelectorAll("textarea[data-field]").forEach(function(ta){if(ta.placeholder){ta.value=ta.placeholder;autoGrow(ta);ta.value="";}});updateProgress();showToast("All data cleared","success");}
+var addedCount=0;
+function addItem(cId,label){addedCount++;var c=document.getElementById(cId);if(!c)return;var div=document.createElement("div");div.className="added-item";var hdr=document.createElement("div");hdr.style.cssText="display:flex;justify-content:space-between;align-items:start;gap:8px;margin-bottom:8px;";var lbl=document.createElement("div");lbl.className="field-label";lbl.textContent=label+" (Added)";var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.onclick=function(){div.remove();updateProgress();};hdr.appendChild(lbl);hdr.appendChild(rm);var ta=document.createElement("textarea");ta.setAttribute("data-field","added_item_"+addedCount);ta.placeholder="Enter details";ta.rows=2;ta.style.cssText="resize:vertical;min-height:40px;width:100%;";ta.addEventListener("input",function(){autoGrow(ta);});div.appendChild(hdr);div.appendChild(ta);c.appendChild(div);updateProgress();}
+function addScopeRow(extrasId){addedCount++;var id=addedCount;var c=document.getElementById(extrasId);if(!c)return;var div=document.createElement("div");div.className="added-item";var wrap=document.createElement("div");wrap.style.cssText="display:flex;gap:8px;align-items:start;";var chk=document.createElement("input");chk.type="checkbox";chk.setAttribute("data-field","added_scope_"+id+"_chk");chk.style.cssText="width:auto;margin-top:10px;accent-color:var(--copper);flex-shrink:0;";var mid=document.createElement("div");mid.style.flex="1";var lbl=document.createElement("div");lbl.className="field-label";lbl.textContent="Custom Scope Item";var ta1=document.createElement("textarea");ta1.setAttribute("data-field","added_scope_"+id+"_item");ta1.placeholder="Scope item description";ta1.rows=2;ta1.style.cssText="margin-bottom:6px;resize:vertical;min-height:40px;width:100%;";ta1.addEventListener("input",function(){autoGrow(ta1);});var ta2=document.createElement("textarea");ta2.setAttribute("data-field","added_scope_"+id+"_note");ta2.placeholder="Notes / specifications";ta2.rows=3;ta2.style.cssText="resize:vertical;min-height:60px;width:100%;overflow:auto;";ta2.addEventListener("input",function(){autoGrow(ta2);});var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.style.flexShrink="0";rm.onclick=function(){div.remove();updateProgress();};mid.appendChild(lbl);mid.appendChild(ta1);mid.appendChild(ta2);wrap.appendChild(chk);wrap.appendChild(mid);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();}
+function addRespRow(){addedCount++;var name="added_resp_"+addedCount;var c=document.getElementById("s04_resp_extras");if(!c)return;var div=document.createElement("div");div.className="added-item";var wrap=document.createElement("div");wrap.style.cssText="display:flex;gap:8px;align-items:start;flex-wrap:wrap;";var ta=document.createElement("textarea");ta.setAttribute("data-field",name+"_item");ta.placeholder="Responsibility item";ta.rows=1;ta.style.cssText="flex:1;min-width:200px;resize:vertical;min-height:34px;";ta.addEventListener("input",function(){autoGrow(ta);});var rw=document.createElement("div");rw.style.cssText="display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-top:4px;";["contractor","owner","shared"].forEach(function(v){var lbl=document.createElement("label");lbl.style.cssText="font-size:12px;white-space:nowrap;display:flex;align-items:center;gap:3px;";var rb=document.createElement("input");rb.type="radio";rb.name=name;rb.value=v;rb.style.cssText="width:auto;accent-color:var(--copper);";lbl.appendChild(rb);lbl.appendChild(document.createTextNode(v.charAt(0).toUpperCase()+v.slice(1)));rw.appendChild(lbl);});var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.onclick=function(){div.remove();updateProgress();};wrap.appendChild(ta);wrap.appendChild(rw);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();}
+function addClarityItem(){addedCount++;var id=addedCount;var c=document.getElementById("s05_clarity_extras");if(!c)return;var div=document.createElement("div");div.className="clarity-card added-item";div.style.marginTop="10px";var hdr=document.createElement("div");hdr.style.cssText="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 14px;background:var(--cream);border-bottom:1px solid var(--section-divider);";var ta=document.createElement("textarea");ta.setAttribute("data-field","added_clar_"+id+"_title");ta.placeholder="Scope item to clarify";ta.rows=1;ta.style.cssText="flex:1;resize:vertical;min-height:30px;border:none;background:transparent;font-size:13px;";ta.addEventListener("input",function(){autoGrow(ta);});var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.onclick=function(){div.remove();updateProgress();};hdr.appendChild(ta);hdr.appendChild(rm);var row=document.createElement("div");row.className="clarity-row";["Included","Excluded","Owner Furnished","Change Order"].forEach(function(lbl,i){var cell=document.createElement("div");cell.className="clarity-cell";var sp=document.createElement("span");sp.textContent=lbl;var ck=document.createElement("input");ck.type="checkbox";ck.setAttribute("data-field","added_clar_"+id+"_"+i);ck.style.cssText="accent-color:var(--copper);width:18px;height:18px;";cell.appendChild(sp);cell.appendChild(ck);row.appendChild(cell);});div.appendChild(hdr);div.appendChild(row);c.appendChild(div);updateProgress();}
+function addMatRow(){addedCount++;var id=addedCount;var tb=document.getElementById("mat_tbody");if(!tb)return;var tr=document.createElement("tr");var condOpts=[["","--"],["Intact","Intact"],["Damaged","Damaged"],["Friable","Friable"],["N/A","N/A"]];var resultOpts=[["","--"],["Positive","Positive"],["Negative","Negative"],["Not tested","Not tested"],["Encapsulated","Encapsulated"]];var decisionOpts=[["","--"],["Remove","Remove"],["Encapsulate","Encapsulate"],["Monitor","Monitor"],["N/A","N/A"]];var i1=document.createElement("input");i1.type="text";i1.setAttribute("data-field","mat_custom_"+id+"_name");i1.placeholder="Material type";i1.style.width="100%";var i2=document.createElement("input");i2.type="text";i2.setAttribute("data-field","mat_custom_"+id+"_loc");i2.placeholder="Location";var i3=document.createElement("input");i3.type="text";i3.setAttribute("data-field","mat_custom_"+id+"_qty");i3.placeholder="Qty";var s1=document.createElement("select");s1.setAttribute("data-field","mat_custom_"+id+"_cond");condOpts.forEach(function(o){var op=document.createElement("option");op.value=o[0];op.textContent=o[1];s1.appendChild(op);});var s2=document.createElement("select");s2.setAttribute("data-field","mat_custom_"+id+"_result");resultOpts.forEach(function(o){var op=document.createElement("option");op.value=o[0];op.textContent=o[1];s2.appendChild(op);});var s3=document.createElement("select");s3.setAttribute("data-field","mat_custom_"+id+"_decision");decisionOpts.forEach(function(o){var op=document.createElement("option");op.value=o[0];op.textContent=o[1];s3.appendChild(op);});var ta=document.createElement("textarea");ta.setAttribute("data-field","mat_custom_"+id+"_notes");ta.placeholder="Notes";ta.rows=1;ta.style.cssText="min-height:30px;width:100%;resize:vertical;overflow:auto;";ta.oninput=function(){autoGrow(this);};[i1,i2,i3,s1,s2,s3,ta].forEach(function(el){var td=document.createElement("td");td.appendChild(el);tr.appendChild(td);});var tdr=document.createElement("td");var rm=document.createElement("button");rm.className="remove-row-btn";rm.innerHTML="&times;";rm.onclick=function(){tr.remove();updateProgress();};tdr.appendChild(rm);tr.appendChild(tdr);tb.appendChild(tr);updateProgress();}
+function addPhotoItem(){addedCount++;var id=addedCount;var c=document.getElementById("s07_photo_extras");if(!c)return;var div=document.createElement("div");div.className="added-item";var wrap=document.createElement("div");wrap.style.cssText="display:flex;gap:8px;align-items:start;";var chk=document.createElement("input");chk.type="checkbox";chk.setAttribute("data-field","added_photo_"+id+"_chk");chk.style.cssText="width:auto;accent-color:var(--copper);margin-top:8px;flex-shrink:0;";var ta=document.createElement("textarea");ta.setAttribute("data-field","added_photo_"+id+"_desc");ta.placeholder="Photo description";ta.rows=1;ta.style.cssText="flex:1;resize:vertical;min-height:34px;";ta.addEventListener("input",function(){autoGrow(ta);});var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.style.flexShrink="0";rm.onclick=function(){div.remove();updateProgress();};wrap.appendChild(chk);wrap.appendChild(ta);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();}
+window.addEventListener("scroll",function(){var sections=document.querySelectorAll(".section-block");var links=document.querySelectorAll(".section-nav a");var current="";sections.forEach(function(s){if(window.scrollY>=s.offsetTop-120)current=s.id;});links.forEach(function(l){l.classList.toggle("active",l.getAttribute("href")==="#"+current);});});
+</script>
+</body></html>

@@ -1,0 +1,2121 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Utah Bid Scopes — Gutters &amp; Downspouts (E-04) Field Data Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+
+:root {
+  --warmblack: #3a4a58;
+  --charcoal: #4d5d6b;
+  --walnut: #3d454d;
+  --copper: #3b82b6;
+  --copper-light: #5a9fd4;
+  --copper-glow: rgba(59, 130, 182, 0.08);
+  --cream: #f5f7f9;
+  --warm-white: #ffffff;
+  --sand: #e8ecf0;
+  --sand-light: #f0f3f6;
+  --stone: #b8c4ce;
+  --text-primary: #2c3338;
+  --text-secondary: #5f6b73;
+  --text-helper: #8b959e;
+  --field-bg: #ffffff;
+  --field-border: #d1d7dd;
+  --section-divider: #e8ecf0;
+  --alert-bg: #f0f6fc;
+  --alert-border: #3b82b6;
+}
+@media print {
+  .no-print{display:none!important;}
+  .helper-text{display:block!important;font-size:8pt;color:#666;}
+  .document-header,.field-group-header,.ai-note,.photo-item,.document-footer{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .add-item-btn,.remove-row-btn,.remove-item-btn{display:none!important;}
+  .toast,.export-overlay{display:none!important;}
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'IBM Plex Sans',sans-serif;font-weight:400;font-size:14px;line-height:1.55;color:var(--text-primary);background:var(--sand-light);}
+.document-container{max-width:900px;margin:0 auto;background:var(--warm-white);box-shadow:0 2px 40px rgba(0,0,0,0.08);}
+.document-header{background:var(--warm-white);color:var(--text-primary);padding:40px 48px 36px;position:relative;overflow:hidden;border-bottom:3px solid var(--copper);}
+.document-header::before{content:'';position:absolute;top:0;right:0;width:260px;height:100%;background:linear-gradient(135deg,transparent 40%,rgba(59,130,182,0.04));pointer-events:none;}
+.brand-line{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--copper);margin-bottom:14px;}
+.document-title{font-family:'DM Serif Display',serif;font-size:32px;font-weight:400;line-height:1.2;color:var(--copper);margin-bottom:8px;}
+.document-subtitle{font-size:14px;font-weight:300;color:var(--text-secondary);max-width:520px;}
+.doc-id-strip{display:flex;gap:24px;margin-top:20px;padding-top:16px;border-top:1px solid var(--section-divider);flex-wrap:wrap;}
+.doc-id-item{font-family:'IBM Plex Mono',monospace;font-size:11px;flex-shrink:0;}
+.doc-id-item:last-child{flex:1;}
+.doc-id-item label{color:var(--text-secondary);display:block;margin-bottom:2px;}
+.doc-id-item input{color:var(--text-primary);background:transparent;border:none;border-bottom:1px solid var(--field-border);font-family:inherit;font-size:inherit;padding:2px 0;width:140px;outline:none;}
+.doc-id-item:last-child input{width:100%;}
+.doc-id-item input::placeholder{color:var(--text-helper);}
+.doc-id-item input:focus{border-bottom-color:var(--copper);}
+.toolbar{position:sticky;top:0;z-index:100;background:var(--warm-white);border-bottom:1px solid var(--section-divider);padding:8px 24px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.tb{font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;padding:6px 14px;border:1px solid var(--field-border);border-radius:4px;background:var(--warm-white);color:var(--text-secondary);cursor:pointer;transition:all 0.15s;white-space:nowrap;}
+.tb:hover{border-color:var(--copper);color:var(--copper);}
+.tb.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.tb-save{background:var(--copper);color:#fff;border-color:var(--copper);display:flex;align-items:center;gap:6px;}
+.tb-save:hover{background:#2d6da0;}
+.progress-bar{display:flex;gap:3px;align-items:center;margin-left:auto;}
+.progress-pip{width:8px;height:8px;border-radius:50%;background:var(--sand);transition:background 0.3s;}
+.progress-pip.filled{background:var(--copper);}
+.progress-text{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--stone);margin-left:6px;}
+.section-nav{position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:4px;max-height:80vh;overflow-y:auto;}
+.section-nav a{display:block;width:28px;height:28px;border-radius:50%;background:var(--warm-white);border:1px solid var(--section-divider);color:var(--text-secondary);font-size:10px;font-weight:600;text-align:center;line-height:28px;text-decoration:none;transition:all 0.15s;}
+.section-nav a:hover,.section-nav a.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.content-area{padding:0 48px 48px;}
+.section-block{padding-top:32px;}
+.section-header{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--copper);margin-bottom:20px;}
+.section-number{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--copper);background:var(--copper-glow);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.section-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--charcoal);}
+.field-group{margin-bottom:24px;border:1px solid var(--section-divider);border-radius:6px;overflow:hidden;}
+.field-group-header{background:var(--copper);color:#fff;padding:10px 16px;font-weight:600;font-size:13px;letter-spacing:0.3px;}
+.field-group-body{padding:16px;}
+.field-row{display:flex;gap:16px;margin-bottom:12px;}
+.field-row.single{flex-direction:column;}
+.field-unit{flex:1;min-width:0;}
+.field-label{font-size:12px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:4px;}
+.helper-text{display:none;font-size:11px;color:var(--text-helper);margin-top:2px;font-style:italic;}
+.helpers-visible .helper-text{display:block;}
+input,select,textarea{width:100%;padding:8px 10px;font-family:'IBM Plex Sans',sans-serif;font-size:13px;border:1px solid var(--field-border);border-radius:4px;background:var(--field-bg);color:var(--text-primary);transition:border-color 0.15s,box-shadow 0.15s;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--copper);box-shadow:0 0 0 3px rgba(59,130,182,0.1);}
+textarea{resize:vertical;min-height:60px;}
+.option-grid{display:flex;flex-wrap:wrap;gap:8px;}
+.option-grid label{display:flex;align-items:center;gap:6px;font-size:13px;padding:7px 14px;border:1px solid var(--field-border);border-radius:4px;cursor:pointer;transition:all 0.15s;background:var(--field-bg);}
+.option-grid label:hover{border-color:var(--copper);background:var(--copper-glow);}
+.option-grid input[type="radio"],.option-grid input[type="checkbox"]{accent-color:var(--copper);width:auto;}
+.photo-checklist{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.photo-item{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;background:var(--cream);border-radius:5px;border:1px solid var(--section-divider);}
+.photo-item input[type="checkbox"]{accent-color:var(--copper);margin-top:3px;width:auto;}
+.ai-note{background:var(--alert-bg);border-left:3px solid var(--alert-border);padding:10px 14px;margin:12px 0;border-radius:0 5px 5px 0;font-size:12px;color:var(--text-secondary);}
+.ai-note strong{color:var(--copper);font-size:11px;text-transform:uppercase;letter-spacing:0.5px;}
+.measure-table,.inventory-table{width:100%;border-collapse:collapse;font-size:13px;}
+.measure-table th,.inventory-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-secondary);padding:8px 10px;background:var(--cream);border-bottom:2px solid var(--sand);}
+.measure-table td,.inventory-table td{padding:6px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.measure-table input,.inventory-table input,.inventory-table select{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:13px;background:transparent;}
+.measure-table input:focus,.inventory-table input:focus,.inventory-table select:focus{box-shadow:none;border-bottom-color:var(--copper);}
+.scope-table{width:100%;border-collapse:collapse;font-size:13px;}
+.scope-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.scope-table td{padding:6px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.scope-table td:first-child{width:30px;text-align:center;}
+.scope-table input[type="checkbox"]{accent-color:var(--copper);width:auto;}
+.scope-table textarea{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:13px;background:transparent;min-height:24px;resize:vertical;}
+.scope-table textarea:focus{box-shadow:none;border-bottom-color:var(--copper);}
+.resp-table{width:100%;border-collapse:collapse;font-size:13px;}
+.resp-table th{text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.resp-table th:first-child{text-align:left;}
+.resp-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.resp-table td:not(:first-child){text-align:center;}
+.resp-table input[type="radio"]{accent-color:var(--copper);width:auto;}
+.clarity-table{width:100%;border-collapse:collapse;font-size:13px;}
+.clarity-table th{text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.clarity-table th:first-child{text-align:left;}
+.clarity-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.clarity-table td:not(:first-child){text-align:center;}
+.clarity-table input[type="checkbox"]{accent-color:var(--copper);width:auto;}
+.add-item-btn{display:flex;align-items:center;gap:6px;margin-top:12px;padding:8px 16px;font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;color:var(--copper);background:transparent;border:1px dashed var(--copper);border-radius:5px;cursor:pointer;transition:all 0.15s;width:100%;justify-content:center;}
+.add-item-btn:hover{background:var(--copper-glow);border-style:solid;}
+.add-item-btn svg{width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2;}
+.remove-row-btn,.remove-item-btn{background:none;border:none;color:#c0392b;cursor:pointer;font-size:16px;padding:2px 6px;opacity:0.4;transition:opacity 0.15s;line-height:1;}
+.remove-row-btn:hover,.remove-item-btn:hover{opacity:1;}
+.added-item{border:1px solid var(--section-divider);border-radius:5px;padding:14px 16px;margin-top:10px;background:var(--cream);position:relative;animation:slideIn 0.2s ease;}
+@keyframes slideIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+.sig-line{border-bottom:1px solid var(--charcoal);min-height:36px;margin:8px 0 4px;width:100%;}
+.sig-label{font-size:10px;color:var(--text-helper);text-transform:uppercase;letter-spacing:0.5px;}
+.export-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;justify-content:center;align-items:center;}
+.export-overlay.show{display:flex;}
+.export-panel{background:#fff;border-radius:10px;padding:32px;max-width:480px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.3);max-height:90vh;overflow-y:auto;}
+.export-title{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:8px;}
+.export-subtitle{font-size:13px;color:var(--text-secondary);margin-bottom:20px;}
+.gap-list{max-height:180px;overflow-y:auto;font-size:12px;color:#c0392b;margin:8px 0 16px;padding:8px;background:#fef6f6;border-radius:5px;}
+.export-option{display:flex;gap:14px;padding:14px;border:1px solid var(--section-divider);border-radius:8px;cursor:pointer;transition:all 0.15s;margin-bottom:10px;}
+.export-option:hover{border-color:var(--copper);background:var(--copper-glow);}
+.export-icon{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0;}
+.export-icon.json{background:#e8f5e9;color:#2e7d32;}
+.export-icon.pdf{background:#fce4ec;color:#c62828;}
+.export-text h3{font-size:14px;margin-bottom:2px;}
+.export-text p{font-size:12px;color:var(--text-secondary);}
+.export-cancel{width:100%;padding:10px;border:1px solid var(--section-divider);border-radius:6px;background:transparent;color:var(--text-secondary);cursor:pointer;font-size:13px;margin-top:6px;}
+.toast{position:fixed;bottom:24px;right:24px;padding:12px 20px;border-radius:6px;color:#fff;font-size:13px;font-weight:500;z-index:300;animation:slideIn 0.3s ease;display:none;}
+.toast.success{background:#2e7d32;display:block;}
+.toast.error{background:#c62828;display:block;}
+.document-footer{padding:24px 48px;background:var(--cream);color:var(--text-secondary);font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:2px solid var(--copper);}
+
+/* Mobile table scroll */
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px;}
+.table-scroll table{min-width:600px;}
+.scope-table td:first-child,.scope-table th:first-child{min-width:30px;}
+.scope-table td:nth-child(2),.scope-table th:nth-child(2){min-width:200px;}
+.scope-table td:nth-child(3),.scope-table th:nth-child(3){min-width:180px;}
+.measure-table td,.measure-table th{min-width:80px;word-wrap:break-word;overflow-wrap:break-word;}
+.measure-table td:first-child,.measure-table th:first-child{min-width:160px;}
+select{min-width:0;max-width:100%;text-overflow:ellipsis;}
+.field-unit{min-width:140px;}
+td select,td input,td textarea{min-width:60px;}
+.inventory-table td,.inventory-table th{min-width:80px;word-wrap:break-word;overflow-wrap:break-word;}
+.inventory-table td:first-child,.inventory-table th:first-child{min-width:100px;}
+.resp-table td:first-child,.resp-table th:first-child{min-width:200px;}
+.clarity-table td:first-child,.clarity-table th:first-child{min-width:200px;}
+@media(max-width:768px){
+  .table-scroll{margin:0 -8px;padding:0 8px;}
+  .table-scroll table{min-width:500px;}
+  .field-unit{min-width:100%;}
+  td select{font-size:12px;padding:6px 4px;}
+  .document-header{padding:28px 24px 24px;}
+  .document-title{font-size:24px;}
+  .content-area{padding:0 16px 32px;}
+  .field-row{flex-direction:column;}
+  .photo-checklist{grid-template-columns:1fr;}
+  .section-nav{display:none;}
+  .document-footer{flex-direction:column;padding:20px 24px;}
+  .doc-id-strip{gap:16px;}
+  .doc-id-item input{width:120px;}
+  .scope-table,.resp-table,.clarity-table{font-size:11px;}
+}
+
+
+</style></head>
+<body><div class="document-container" id="docContainer">
+<header class="document-header">
+  <div class="brand-line">UtahBidScopes™ by UtahHomeandGarden.com</div>
+  <h1 class="document-title">Gutters &amp; Downspouts &mdash; Field Data Collection</h1>
+  <p class="document-subtitle">Category E-04 | Utah License: S280 / S300. Seamless gutters, gutter guards, downspouts, and rainwater drainage systems.</p>
+  <div class="doc-id-strip">
+    <div class="doc-id-item"><label>DOC ID</label><div class="helper-text">Auto-assigned or use your tracking system.</div>
+  <input type="text" data-field="doc_id" placeholder="UBS-E04-XXXX"></div>
+    <div class="doc-id-item"><label>DATE</label><div class="helper-text">Date of on-site data collection.</div>
+  <input type="date" data-field="doc_date"></div>
+    <div class="doc-id-item"><label>COLLECTOR</label><div class="helper-text">Person collecting data on-site.</div>
+  <input type="text" data-field="collector_name" placeholder="Name"></div>
+  </div>
+</header>
+<div class="toolbar no-print">
+  <button class="tb" onclick="toggleHelpers()" id="helperBtn">Show Helpers</button>
+  <button class="tb" onclick="document.getElementById('loadInput').click()">Load File</button>
+  <input type="file" id="loadInput" accept=".ubsfield" style="display:none" onchange="loadFromFile(event)">
+  <button class="tb tb-save" onclick="openExport()">💾 Save &amp; Export</button>
+  <button class="tb" onclick="clearAll()">Clear All</button>
+  <div class="progress-bar" id="progressBar"></div>
+  <span class="progress-text" id="progressText">0%</span>
+</div>
+<nav class="section-nav no-print">
+  <a href="#s01" title="Section 1">1</a>
+  <a href="#s02" title="Section 2">2</a>
+  <a href="#s03" title="Section 3">3</a>
+  <a href="#s04" title="Section 4">4</a>
+  <a href="#s05" title="Section 5">5</a>
+  <a href="#s06" title="Section 6">6</a>
+  <a href="#s07" title="Section 7">7</a>
+  <a href="#sA" title="Section A">A</a>
+  <a href="#sB" title="Section B">B</a>
+  <a href="#sC" title="Section C">C</a>
+  <a href="#sD" title="Section D">D</a>
+  <a href="#sE" title="Section E">E</a>
+  <a href="#s08" title="Section 8">8</a>
+  <a href="#s09" title="Section 9">9</a>
+  <a href="#s10" title="Section 10">10</a>
+  <a href="#s11" title="Section 11">11</a>
+</nav>
+<div class="content-area">
+<div class="section-block" id="s01" data-section="s01">
+  <div class="section-header"><div class="section-number">1</div><h2 class="section-title">Homeowner &amp; Project Overview</h2></div>
+<div class="field-group"><div class="field-group-header">Homeowner Contact</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Homeowner Name(s)</div>
+  <div class="helper-text">All owners on title if applicable.</div>
+  <textarea data-field="ho_name" placeholder="Full name(s)" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Phone</div>
+  <div class="helper-text">Best number for scheduling site visits.</div>
+  <textarea data-field="ho_phone" placeholder="(801) 555-0000" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+<div class="field-unit">
+  <div class="field-label">Email</div>
+  <div class="helper-text">Used for sending bid scope documents.</div>
+  <textarea data-field="ho_email" placeholder="email@example.com" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Preferred Contact Method</div>
+  <div class="helper-text">How does the homeowner prefer to be reached?</div>
+  <select data-field="ho_contact_method">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Phone">Phone</option>
+    <option value="Text">Text</option>
+    <option value="Email">Email</option>
+    <option value="No Preference">No Preference</option>
+  </select>
+</div>
+</div>
+
+<div id="s01_contact_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_contact_extras','Contact')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Contact</button>
+</div></div>
+<div class="field-group"><div class="field-group-header">Collector Credentials</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Company Name</div>
+  <div class="helper-text">Company performing the field data collection.</div>
+  <textarea data-field="coll_company" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">DOPL License #</div>
+  <div class="helper-text">Utah S280 (Roofing) or S300 (Sheet Metal) license.</div>
+  <textarea data-field="coll_dopl" placeholder="If applicable" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+<div class="field-unit">
+  <div class="field-label">Role / Title</div>
+  <div class="helper-text">Your role — estimator, installer, field rep, etc.</div>
+  <textarea data-field="coll_role" placeholder="e.g. Estimator, Installer" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+
+<div id="s01_cred_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_cred_extras','Credential')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Credential</button>
+</div></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Contact info and credentials establish chain of custody. Gutter contractors may hold S280 (Roofing) or S300 (Sheet Metal) license. GPS and timestamp on save prove on-site data collection.</div>
+</div>
+<div class="section-block" id="s02" data-section="s02">
+  <div class="section-header"><div class="section-number">2</div><h2 class="section-title">Property &amp; Building Profile</h2></div>
+<div class="field-group"><div class="field-group-header">Property Information</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Property Address</div>
+  <div class="helper-text">Full street address.</div>
+  <textarea data-field="property_address" placeholder="Street address" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">City / Zip Code</div>
+  <div class="helper-text">City and ZIP for jurisdiction lookup.</div>
+  <textarea data-field="city_zip" placeholder="City, UT ZIP" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">County</div>
+  <div class="helper-text">Determines building department and code variations.</div>
+  <select data-field="county">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Salt Lake">Salt Lake</option>
+    <option value="Utah">Utah</option>
+    <option value="Davis">Davis</option>
+    <option value="Weber">Weber</option>
+    <option value="Cache">Cache</option>
+    <option value="Washington">Washington</option>
+    <option value="Iron">Iron</option>
+    <option value="Summit">Summit</option>
+    <option value="Wasatch">Wasatch</option>
+    <option value="Tooele">Tooele</option>
+    <option value="Box Elder">Box Elder</option>
+    <option value="Other">Other</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Property Type</div>
+  <div class="helper-text">Affects access, height, and design considerations.</div>
+  <select data-field="property_type">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Single-Family">Single-Family</option>
+    <option value="Multi-Family">Multi-Family</option>
+    <option value="Townhome">Townhome</option>
+    <option value="Condo">Condo</option>
+    <option value="Commercial">Commercial</option>
+    <option value="Other">Other</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Year Built</div>
+  <div class="helper-text">Older homes may have non-standard fascia or soffit configurations.</div>
+  <textarea data-field="year_built" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Number of Stories</div>
+  <div class="helper-text">Directly affects labor pricing, safety requirements, and equipment needs.</div>
+  <select data-field="num_stories">
+    <option value="-- Select --">-- Select --</option>
+    <option value="1">1</option>
+    <option value="1.5">1.5</option>
+    <option value="2">2</option>
+    <option value="2.5">2.5</option>
+    <option value="3">3</option>
+    <option value="Other">Other</option>
+  </select>
+</div>
+<div class="field-unit">
+  <div class="field-label">Maximum Roof Height (approx ft)</div>
+  <div class="helper-text">Determines ladder vs. lift requirements.</div>
+  <input type="number" data-field="max_height" placeholder="Approximate feet">
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">HOA Restrictions?</div>
+  <div class="helper-text">Some HOAs restrict gutter material, color, or downspout routing.</div>
+  <select data-field="hoa_yn">
+    <option value="-- Select --">-- Select --</option>
+    <option value="No">No</option>
+    <option value="Yes">Yes</option>
+    <option value="Unknown">Unknown</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">HOA Requirements</div>
+  <div class="helper-text">Specific restrictions on material, color, downspout location, or guard type.</div>
+  <textarea data-field="hoa_requirements" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+
+<div id="s02_prop_extras"></div>
+<button class="add-item-btn" onclick="addItem('s02_prop_extras','Property Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Property Detail</button>
+</div></div>
+<div class="field-group"><div class="field-group-header">Project Overview</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Project Type</div>
+  <div class="helper-text">New install vs. replacement vs. repair — fundamentally different scope.</div>
+  <select data-field="project_type">
+    <option value="-- Select --">-- Select --</option>
+    <option value="New Installation (No Existing Gutters)">New Installation (No Existing Gutters)</option>
+    <option value="Full Replacement">Full Replacement</option>
+    <option value="Partial Replacement / Extension">Partial Replacement / Extension</option>
+    <option value="Repair Only">Repair Only</option>
+    <option value="Gutter Guard Addition Only">Gutter Guard Addition Only</option>
+    <option value="Other">Other</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Budget Range</div>
+  <div class="helper-text">Calibrates material and guard recommendations.</div>
+  <select data-field="budget_range">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Under $1,000">Under $1,000</option>
+    <option value="$1,000-$2,500">$1,000-$2,500</option>
+    <option value="$2,500-$5,000">$2,500-$5,000</option>
+    <option value="$5,000-$10,000">$5,000-$10,000</option>
+    <option value="$10,000-$20,000">$10,000-$20,000</option>
+    <option value="$20,000+ (Copper/Premium)">$20,000+ (Copper/Premium)</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Desired Start Date</div>
+  <div class="helper-text">Scheduling — spring and fall are peak gutter seasons.</div>
+  <textarea data-field="start_date" placeholder="Month / Year" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+<div class="field-unit">
+  <div class="field-label">Timeline Constraints</div>
+  <div class="helper-text">Event, sale, or season driving urgency.</div>
+  <textarea data-field="timeline_constraints" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Insurance Claim?</div>
+  <div class="helper-text">Storm damage or ice dam damage may be covered.</div>
+  <select data-field="insurance_claim">
+    <option value="-- Select --">-- Select --</option>
+    <option value="No">No</option>
+    <option value="Yes - Filed">Yes - Filed</option>
+    <option value="Yes - Pending">Yes - Pending</option>
+    <option value="Yes - Approved">Yes - Approved</option>
+    <option value="Planning to File">Planning to File</option>
+  </select>
+</div>
+</div>
+
+<div id="s02_proj_extras"></div>
+<button class="add-item-btn" onclick="addItem('s02_proj_extras','Project Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Project Detail</button>
+</div></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Project type determines scope structure. Budget range calibrates material tier (aluminum vs. steel vs. copper). Number of stories is the primary labor cost variable for gutters — 2+ stories significantly increases pricing.</div>
+</div>
+<div class="section-block" id="s03" data-section="s03">
+  <div class="section-header"><div class="section-number">3</div><h2 class="section-title">Existing Gutter Assessment</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> This section documents the current gutter system condition. If replacement, the existing system's failures inform what to improve. If new installation, skip to Section 4.</div>
+<div class="field-group"><div class="field-group-header">Existing System Assessment</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Existing Gutters Present?</div>
+  <div class="helper-text">If no existing gutters, skip to Section 4.</div>
+  <select data-field="existing_gutters">
+    <option value="-- Select --">-- Select --</option>
+    <option value="No - New Installation">No - New Installation</option>
+    <option value="Yes - Full System">Yes - Full System</option>
+    <option value="Yes - Partial System">Yes - Partial System</option>
+    <option value="Yes - Failed/Falling Off">Yes - Failed/Falling Off</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Existing Gutter Type</div>
+  <div class="helper-text">What's currently installed?</div>
+  <select data-field="existing_type">
+    <option value="-- Select --">-- Select --</option>
+    <option value="K-Style Seamless Aluminum">K-Style Seamless Aluminum</option>
+    <option value="K-Style Sectional Aluminum">K-Style Sectional Aluminum</option>
+    <option value="Half-Round">Half-Round</option>
+    <option value="Box/Commercial">Box/Commercial</option>
+    <option value="Galvanized Steel">Galvanized Steel</option>
+    <option value="Copper">Copper</option>
+    <option value="Vinyl">Vinyl</option>
+    <option value="Unknown">Unknown</option>
+    <option value="N/A">N/A</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Existing Gutter Size</div>
+  <div class="helper-text">5-inch or 6-inch — or non-standard?</div>
+  <select data-field="existing_size">
+    <option value="-- Select --">-- Select --</option>
+    <option value="5 Inch">5 Inch</option>
+    <option value="6 Inch">6 Inch</option>
+    <option value="4 Inch (Undersized)">4 Inch (Undersized)</option>
+    <option value="Non-Standard">Non-Standard</option>
+    <option value="Unknown">Unknown</option>
+    <option value="N/A">N/A</option>
+  </select>
+</div>
+<div class="field-unit">
+  <div class="field-label">Existing Gutter Age (years)</div>
+  <div class="helper-text">How old is the current gutter system?</div>
+  <textarea data-field="existing_age" placeholder="Approximate years" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Existing Gutter Condition</div>
+  <div class="helper-text">Overall condition assessment.</div>
+  <select data-field="existing_condition">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Good - Minor Issues Only">Good - Minor Issues Only</option>
+    <option value="Fair - Functional but Aging">Fair - Functional but Aging</option>
+    <option value="Poor - Multiple Failures">Poor - Multiple Failures</option>
+    <option value="Failed - Not Functioning">Failed - Not Functioning</option>
+    <option value="N/A">N/A</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Existing Gutter Problems</div>
+  <div class="helper-text">What's wrong? Sagging, leaking, pulling away, overflow, damage.</div>
+  <textarea data-field="existing_problems" placeholder="Describe all problems — location, type, severity"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Existing Hanger Type</div>
+  <div class="helper-text">How are the current gutters attached? This affects removal and replacement.</div>
+  <select data-field="existing_hanger">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Hidden Hangers">Hidden Hangers</option>
+    <option value="Spike and Ferrule">Spike and Ferrule</option>
+    <option value="Strap/Roof Mount">Strap/Roof Mount</option>
+    <option value="Unknown">Unknown</option>
+    <option value="N/A">N/A</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Existing Hanger Spacing</div>
+  <div class="helper-text">Are they too far apart? 36-inch spacing is common but inadequate for Utah snow.</div>
+  <select data-field="existing_hanger_spacing">
+    <option value="-- Select --">-- Select --</option>
+    <option value="16 Inch">16 Inch</option>
+    <option value="24 Inch">24 Inch</option>
+    <option value="36 Inch (Too Wide for Utah)">36 Inch (Too Wide for Utah)</option>
+    <option value="Inconsistent">Inconsistent</option>
+    <option value="Unknown">Unknown</option>
+    <option value="N/A">N/A</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Existing Downspout Count</div>
+  <div class="helper-text">How many downspouts are currently installed?</div>
+  <input type="number" data-field="existing_ds_count" placeholder="">
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Existing Downspout Size</div>
+  <div class="helper-text">2x3 or 3x4?</div>
+  <select data-field="existing_ds_size">
+    <option value="-- Select --">-- Select --</option>
+    <option value="2x3 (Standard)">2x3 (Standard)</option>
+    <option value="3x4 (Large)">3x4 (Large)</option>
+    <option value="Round">Round</option>
+    <option value="Non-Standard">Non-Standard</option>
+    <option value="Unknown">Unknown</option>
+    <option value="N/A">N/A</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Existing Gutter Guards?</div>
+  <div class="helper-text">What guard type is currently installed, if any?</div>
+  <select data-field="existing_guards">
+    <option value="-- Select --">-- Select --</option>
+    <option value="None">None</option>
+    <option value="Micro-Mesh">Micro-Mesh</option>
+    <option value="Screen">Screen</option>
+    <option value="Reverse Curve">Reverse Curve</option>
+    <option value="Foam Insert">Foam Insert</option>
+    <option value="Brush Insert">Brush Insert</option>
+    <option value="Other">Other</option>
+    <option value="Unknown">Unknown</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Guard Condition / Effectiveness</div>
+  <div class="helper-text">Are existing guards working? Common complaint: pine needles bypass screens.</div>
+  <textarea data-field="guard_effectiveness" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+
+<div id="s03_existing_extras"></div>
+<button class="add-item-btn" onclick="addItem('s03_existing_extras','Existing Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Existing Detail</button>
+</div></div>
+</div>
+<div class="section-block" id="s04" data-section="s04">
+  <div class="section-header"><div class="section-number">4</div><h2 class="section-title">Measurements &amp; Site Conditions</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Linear footage is the primary cost driver for gutters — material and labor are priced per linear foot. Downspout count and routing affect drainage design. Every inside/outside corner requires hand fabrication. The AI uses these measurements to generate material quantities and validate downspout adequacy.</div>
+<div class="field-group"><div class="field-group-header">Gutter &amp; Downspout Measurements</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Total Gutter Length (linear feet)</div>
+  <div class="helper-text">Primary cost driver — measure every gutter run.</div>
+  <input type="number" data-field="total_gutter_lf" placeholder="Total linear feet">
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Front Runs (linear feet)</div>
+  <div class="helper-text">Front-facing gutter sections.</div>
+  <input type="number" data-field="front_lf" placeholder="">
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Back Runs (linear feet)</div>
+  <div class="helper-text">Rear-facing gutter sections.</div>
+  <input type="number" data-field="back_lf" placeholder="">
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Side Runs (linear feet)</div>
+  <div class="helper-text">Side-facing gutter sections.</div>
+  <input type="number" data-field="side_lf" placeholder="">
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Inside Corners (count)</div>
+  <div class="helper-text">Each requires hand fabrication — mitered, strip-mitered, or box.</div>
+  <input type="number" data-field="inside_corners" placeholder="">
+</div>
+<div class="field-unit">
+  <div class="field-label">Outside Corners (count)</div>
+  <div class="helper-text">Each requires hand fabrication.</div>
+  <input type="number" data-field="outside_corners" placeholder="">
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">End Caps (count)</div>
+  <div class="helper-text">Left and right end caps — riveted and sealed.</div>
+  <input type="number" data-field="end_caps" placeholder="">
+</div>
+<div class="field-unit">
+  <div class="field-label">Outlet Tubes (count)</div>
+  <div class="helper-text">One per downspout location.</div>
+  <input type="number" data-field="outlet_tubes" placeholder="">
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Number of Downspout Runs Needed</div>
+  <div class="helper-text">One downspout per 35-40 linear feet of gutter is the minimum in Utah.</div>
+  <input type="number" data-field="ds_runs_needed" placeholder="">
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Downspout Run Details</div>
+  <div class="helper-text">Describe each run: location, length, routing, obstacles.</div>
+  <textarea data-field="ds_run_details" placeholder="DS1: Front left, 18 ft, straight down to splash block
+DS2: Back right, 24 ft, two elbows around window"></textarea>
+</div>
+</div>
+
+<div id="s04_measure_extras"></div>
+<button class="add-item-btn" onclick="addItem('s04_measure_extras','Measurement')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Measurement</button>
+</div></div>
+<div class="field-group"><div class="field-group-header">Roof &amp; Drainage Factors</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Roof Pitch</div>
+  <div class="helper-text">Steep roofs deliver water faster and may need 6-inch gutters. Also affects snow slide volume.</div>
+  <select data-field="roof_pitch">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Low (2-4/12)">Low (2-4/12)</option>
+    <option value="Moderate (5-7/12)">Moderate (5-7/12)</option>
+    <option value="Steep (8-10/12)">Steep (8-10/12)</option>
+    <option value="Very Steep (11-12/12+)">Very Steep (11-12/12+)</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Total Roof Area Draining to Gutters (approx sq ft)</div>
+  <div class="helper-text">Larger roof area = more water volume = may need upsized gutters.</div>
+  <input type="number" data-field="roof_drain_area" placeholder="Approximate sq ft">
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Roof Material</div>
+  <div class="helper-text">Metal roofs shed water and snow faster — sizing and snow guard considerations.</div>
+  <select data-field="roof_material">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Asphalt Shingle">Asphalt Shingle</option>
+    <option value="Metal Standing Seam">Metal Standing Seam</option>
+    <option value="Metal Panel">Metal Panel</option>
+    <option value="Tile">Tile</option>
+    <option value="Shake">Shake</option>
+    <option value="Flat/Membrane">Flat/Membrane</option>
+    <option value="Other">Other</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Snow Guards on Roof?</div>
+  <div class="helper-text">Essential on steep metal roofs to prevent snow avalanche from tearing off gutters.</div>
+  <select data-field="snow_guards">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Yes - Installed">Yes - Installed</option>
+    <option value="No - Needed">No - Needed</option>
+    <option value="No - Not Needed">No - Not Needed</option>
+    <option value="N/A">N/A</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Snow Guard Notes</div>
+  <div class="helper-text">Type, coverage, coordination with gutter installer needed?</div>
+  <textarea data-field="snow_guard_notes" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+
+<div id="s04_roof_extras"></div>
+<button class="add-item-btn" onclick="addItem('s04_roof_extras','Roof Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Roof Detail</button>
+</div></div>
+<div class="field-group"><div class="field-group-header">Fascia, Soffit &amp; Drip Edge</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Fascia Board Condition</div>
+  <div class="helper-text">Rot behind gutters is extremely common and only visible during gutter removal. This is the #1 hidden cost.</div>
+  <select data-field="fascia_condition">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Good - Solid">Good - Solid</option>
+    <option value="Fair - Minor Soft Spots">Fair - Minor Soft Spots</option>
+    <option value="Poor - Rot Visible">Poor - Rot Visible</option>
+    <option value="Cannot Assess Until Removal">Cannot Assess Until Removal</option>
+    <option value="No Fascia (Open Rafter Tails)">No Fascia (Open Rafter Tails)</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Fascia Material</div>
+  <div class="helper-text">Wood, composite, aluminum wrap — affects attachment method.</div>
+  <select data-field="fascia_material">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Wood (Painted)">Wood (Painted)</option>
+    <option value="Wood (Wrapped in Aluminum)">Wood (Wrapped in Aluminum)</option>
+    <option value="Composite/PVC">Composite/PVC</option>
+    <option value="No Fascia (Open Rafter)">No Fascia (Open Rafter)</option>
+    <option value="Unknown">Unknown</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Fascia Notes</div>
+  <div class="helper-text">Location and extent of damage, thickness, paint condition.</div>
+  <textarea data-field="fascia_notes" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Soffit Condition at Gutter Line</div>
+  <div class="helper-text">Soffit damage at the gutter line indicates water intrusion or ice damage.</div>
+  <select data-field="soffit_condition">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Good">Good</option>
+    <option value="Fair">Fair</option>
+    <option value="Poor - Damage Visible">Poor - Damage Visible</option>
+    <option value="N/A">N/A</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Drip Edge Present?</div>
+  <div class="helper-text">Gutter must tuck behind drip edge for proper water flow. Missing drip edge = water behind fascia.</div>
+  <select data-field="drip_edge">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Yes - Metal Drip Edge Present">Yes - Metal Drip Edge Present</option>
+    <option value="No - Not Installed">No - Not Installed</option>
+    <option value="Partial">Partial</option>
+    <option value="Unknown">Unknown</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Rafter Tail Condition</div>
+  <div class="helper-text">Rafter tails are the structural support for fascia and gutters. Rot = structural problem.</div>
+  <select data-field="rafter_tail_condition">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Good">Good</option>
+    <option value="Fair">Fair</option>
+    <option value="Poor - Rot at Some Tails">Poor - Rot at Some Tails</option>
+    <option value="Cannot Assess Until Removal">Cannot Assess Until Removal</option>
+  </select>
+</div>
+</div>
+
+<div id="s04_fascia_extras"></div>
+<button class="add-item-btn" onclick="addItem('s04_fascia_extras','Fascia Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Fascia Detail</button>
+</div></div>
+<div class="field-group"><div class="field-group-header">Downspout Drainage &amp; Foundation</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Current Downspout Discharge</div>
+  <div class="helper-text">Where does water currently go when it exits the downspout?</div>
+  <select data-field="current_discharge">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Splash Block on Grade">Splash Block on Grade</option>
+    <option value="Surface Extension (Flexible)">Surface Extension (Flexible)</option>
+    <option value="Underground Pipe">Underground Pipe</option>
+    <option value="Directly onto Foundation">Directly onto Foundation</option>
+    <option value="No Downspouts Currently">No Downspouts Currently</option>
+    <option value="Mixed">Mixed</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Foundation Drainage Concerns?</div>
+  <div class="helper-text">Gutters are the #1 solution for foundation moisture problems. Water must be directed away from foundation.</div>
+  <select data-field="foundation_concerns">
+    <option value="-- Select --">-- Select --</option>
+    <option value="No Concerns">No Concerns</option>
+    <option value="Yes - Wet Basement/Crawlspace">Yes - Wet Basement/Crawlspace</option>
+    <option value="Yes - Foundation Cracking">Yes - Foundation Cracking</option>
+    <option value="Yes - Erosion at Foundation">Yes - Erosion at Foundation</option>
+    <option value="Yes - Multiple Issues">Yes - Multiple Issues</option>
+    <option value="Unknown">Unknown</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Foundation Concern Details</div>
+  <div class="helper-text">Describe water intrusion, erosion, or cracking and which side of the house.</div>
+  <textarea data-field="foundation_details" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Desired Downspout Discharge Method</div>
+  <div class="helper-text">Underground drainage to a popup emitter or dry well is the permanent solution for Utah clay soil.</div>
+  <select data-field="desired_discharge">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Splash Block (Basic)">Splash Block (Basic)</option>
+    <option value="Surface Extension (4-6 ft from foundation)">Surface Extension (4-6 ft from foundation)</option>
+    <option value="Underground to Popup Emitter">Underground to Popup Emitter</option>
+    <option value="Underground to Dry Well">Underground to Dry Well</option>
+    <option value="Underground to Storm Drain">Underground to Storm Drain</option>
+    <option value="Rain Barrel / Cistern">Rain Barrel / Cistern</option>
+    <option value="No Preference">No Preference</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Underground Drainage Obstacles</div>
+  <div class="helper-text">Sprinkler lines, gas lines, roots, concrete — what's in the path?</div>
+  <textarea data-field="underground_obstacles" placeholder="Describe any known obstacles in the underground drainage path" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Landscape Grading at Discharge</div>
+  <div class="helper-text">Positive grade away from foundation at each downspout discharge point?</div>
+  <select data-field="grading">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Good - Positive Grade">Good - Positive Grade</option>
+    <option value="Fair - Flat">Fair - Flat</option>
+    <option value="Poor - Slopes Toward Foundation">Poor - Slopes Toward Foundation</option>
+    <option value="Mixed">Mixed</option>
+    <option value="Cannot Assess">Cannot Assess</option>
+  </select>
+</div>
+</div>
+
+<div id="s04_drain_extras"></div>
+<button class="add-item-btn" onclick="addItem('s04_drain_extras','Drainage Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Drainage Detail</button>
+</div></div>
+</div>
+<div class="section-block" id="s05" data-section="s05">
+  <div class="section-header"><div class="section-number">5</div><h2 class="section-title">Utah-Specific Conditions</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Utah gutters must handle spring snowmelt surges, ice loading during freeze-thaw, and snow slide forces on steep roofs. Standard 36-inch hanger spacing used in mild climates is too wide — Utah requires 16-24 inch spacing. Undersized gutters overflow during peak snowmelt. The AI uses these conditions to specify gutter size, hanger spacing, and material gauge.</div>
+<div class="field-group"><div class="field-group-header">Utah Environmental Factors</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Ice Dam History?</div>
+  <div class="helper-text">Ice dam buildup in gutters — gutters don't cause ice dams but concentrate the damage.</div>
+  <select data-field="ice_dam_history">
+    <option value="-- Select --">-- Select --</option>
+    <option value="No History">No History</option>
+    <option value="Yes - Minor (Icicles)">Yes - Minor (Icicles)</option>
+    <option value="Yes - Moderate (Ice in Gutters)">Yes - Moderate (Ice in Gutters)</option>
+    <option value="Yes - Severe (Gutter Damage from Ice)">Yes - Severe (Gutter Damage from Ice)</option>
+    <option value="Unknown">Unknown</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Ice Dam Details</div>
+  <div class="helper-text">Location, severity, any previous prevention attempts (heat cables, ventilation work).</div>
+  <textarea data-field="ice_dam_details" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Snow Slide Risk?</div>
+  <div class="helper-text">Steep roofs (especially metal) can avalanche snow directly onto gutters, tearing them off.</div>
+  <select data-field="snow_slide_risk">
+    <option value="-- Select --">-- Select --</option>
+    <option value="No Risk (Low Slope)">No Risk (Low Slope)</option>
+    <option value="Low (Moderate Pitch Asphalt)">Low (Moderate Pitch Asphalt)</option>
+    <option value="Moderate (Steep Asphalt)">Moderate (Steep Asphalt)</option>
+    <option value="High (Metal Roof, No Snow Guards)">High (Metal Roof, No Snow Guards)</option>
+    <option value="Mitigated (Snow Guards Installed)">Mitigated (Snow Guards Installed)</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Wind Exposure</div>
+  <div class="helper-text">Canyon winds can lift gutters. Affects hanger spacing and attachment method.</div>
+  <select data-field="wind_exposure">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Sheltered">Sheltered</option>
+    <option value="Normal">Normal</option>
+    <option value="Exposed (Open Area)">Exposed (Open Area)</option>
+    <option value="High (Canyon/Ridgeline)">High (Canyon/Ridgeline)</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Debris Type at Property</div>
+  <div class="helper-text">Debris type determines the best gutter guard recommendation.</div>
+  <select data-field="debris_type">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Minimal Debris">Minimal Debris</option>
+    <option value="Pine Needles (Hardest to Block)">Pine Needles (Hardest to Block)</option>
+    <option value="Cottonwood Seeds/Fluff">Cottonwood Seeds/Fluff</option>
+    <option value="Deciduous Leaves (Large)">Deciduous Leaves (Large)</option>
+    <option value="Mixed Debris">Mixed Debris</option>
+    <option value="Heavy Debris (Multiple Types)">Heavy Debris (Multiple Types)</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Debris Details</div>
+  <div class="helper-text">Which trees are nearby? Overhanging branches? Seasonal debris patterns.</div>
+  <textarea data-field="debris_details" placeholder="e.g. Large pine tree overhangs south side, cottonwood in neighbor's yard" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Sprinkler Overspray on Gutters?</div>
+  <div class="helper-text">Sprinklers hitting gutters cause mineral buildup, staining, and premature oxidation.</div>
+  <select data-field="sprinkler_overspray">
+    <option value="-- Select --">-- Select --</option>
+    <option value="No">No</option>
+    <option value="Yes">Yes</option>
+    <option value="Unknown">Unknown</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Elevation (Approx. Feet)</div>
+  <div class="helper-text">Higher elevation = more UV degradation on paint finishes.</div>
+  <input type="number" data-field="elevation_ft" placeholder="e.g. 4500">
+</div>
+</div>
+
+<div id="s05_utah_extras"></div>
+<button class="add-item-btn" onclick="addItem('s05_utah_extras','Utah Condition')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Utah Condition</button>
+</div></div>
+</div>
+<div class="section-block" id="s06" data-section="s06">
+  <div class="section-header"><div class="section-number">6</div><h2 class="section-title">Material Selection &amp; Preferences</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Material, gauge, profile, and size determine the entire bid scope. Aluminum is standard residential. Steel is more durable but heavier. Copper is premium — aesthetic and longevity. Gutter size (5 vs. 6 inch) is driven by roof area, pitch, and snowmelt volume. The AI cannot generate a material specification without this section.</div>
+<div class="field-group"><div class="field-group-header">Gutter Material &amp; Specifications</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Gutter Material</div>
+  <div class="helper-text">Primary material selection — drives cost, weight, and durability.</div>
+  <select data-field="gutter_material">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Aluminum (Standard Residential)">Aluminum (Standard Residential)</option>
+    <option value="Galvanized Steel">Galvanized Steel</option>
+    <option value="Galvalume Steel">Galvalume Steel</option>
+    <option value="Copper">Copper</option>
+    <option value="Zinc">Zinc</option>
+    <option value="Vinyl">Vinyl</option>
+    <option value="No Preference">No Preference</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Material Gauge</div>
+  <div class="helper-text">Heavier gauge = more durable, resists denting and ladder damage. Standard aluminum is .027, heavy is .032.</div>
+  <select data-field="material_gauge">
+    <option value="-- Select --">-- Select --</option>
+    <option value=".027 Aluminum (Standard)">.027 Aluminum (Standard)</option>
+    <option value=".032 Aluminum (Heavy Duty)">.032 Aluminum (Heavy Duty)</option>
+    <option value=".027 Steel (Standard)">.027 Steel (Standard)</option>
+    <option value="26 Gauge Steel">26 Gauge Steel</option>
+    <option value="24 Gauge Steel">24 Gauge Steel</option>
+    <option value="16 oz Copper">16 oz Copper</option>
+    <option value="20 oz Copper">20 oz Copper</option>
+    <option value="No Preference">No Preference</option>
+    <option value="N/A">N/A</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Gutter Profile</div>
+  <div class="helper-text">K-style is most common. Half-round is aesthetic choice (requires different mounting hardware).</div>
+  <select data-field="gutter_profile">
+    <option value="-- Select --">-- Select --</option>
+    <option value="K-Style (Most Common)">K-Style (Most Common)</option>
+    <option value="Half-Round">Half-Round</option>
+    <option value="Box/Commercial">Box/Commercial</option>
+    <option value="No Preference">No Preference</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Gutter Size</div>
+  <div class="helper-text">5-inch handles most homes. 6-inch for large roof areas, steep pitch, or heavy snowmelt.</div>
+  <select data-field="gutter_size">
+    <option value="-- Select --">-- Select --</option>
+    <option value="5 Inch (Standard)">5 Inch (Standard)</option>
+    <option value="6 Inch (High Volume)">6 Inch (High Volume)</option>
+    <option value="7 Inch (Commercial)">7 Inch (Commercial)</option>
+    <option value="No Preference">No Preference</option>
+  </select>
+</div>
+<div class="field-unit">
+  <div class="field-label">Downspout Size</div>
+  <div class="helper-text">Must match gutter capacity. 3x4 downspouts with 6-inch gutters.</div>
+  <select data-field="ds_size">
+    <option value="-- Select --">-- Select --</option>
+    <option value="2x3 (Standard for 5")">2x3 (Standard for 5")</option>
+    <option value="3x4 (For 6" or High Volume)">3x4 (For 6" or High Volume)</option>
+    <option value="Round 3"">Round 3"</option>
+    <option value="Round 4"">Round 4"</option>
+    <option value="No Preference">No Preference</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Seamless vs. Sectional</div>
+  <div class="helper-text">Seamless is standard for residential — fabricated on-site, no field seams to leak.</div>
+  <select data-field="seamless">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Seamless (Recommended)">Seamless (Recommended)</option>
+    <option value="Sectional">Sectional</option>
+    <option value="No Preference">No Preference</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Color Preference</div>
+  <div class="helper-text">Factory-baked finish matches siding or trim. Limited color changes after installation.</div>
+  <textarea data-field="color_pref" placeholder="Color name or match to siding/trim" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Hanger Type Preference</div>
+  <div class="helper-text">Hidden hangers are superior to spike-and-ferrule. Support from inside the gutter.</div>
+  <select data-field="hanger_type">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Hidden Hanger (Recommended)">Hidden Hanger (Recommended)</option>
+    <option value="Spike and Ferrule">Spike and Ferrule</option>
+    <option value="Strap/Roof Mount">Strap/Roof Mount</option>
+    <option value="No Preference">No Preference</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Hanger Spacing Preference</div>
+  <div class="helper-text">16-24 inch spacing for Utah snow loads. 36-inch is too wide — gutters will sag.</div>
+  <select data-field="hanger_spacing">
+    <option value="-- Select --">-- Select --</option>
+    <option value="16 Inch (Heavy Snow Areas)">16 Inch (Heavy Snow Areas)</option>
+    <option value="24 Inch (Standard Utah)">24 Inch (Standard Utah)</option>
+    <option value="No Preference">No Preference</option>
+  </select>
+</div>
+</div>
+
+<div id="s06_material_extras"></div>
+<button class="add-item-btn" onclick="addItem('s06_material_extras','Material Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Material Detail</button>
+</div></div>
+<div class="field-group"><div class="field-group-header">Gutter Guard Preferences</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Gutter Guards Desired?</div>
+  <div class="helper-text">Guards reduce but don't eliminate cleaning. Type matters — some worsen ice dams.</div>
+  <select data-field="guards_desired">
+    <option value="-- Select --">-- Select --</option>
+    <option value="No">No</option>
+    <option value="Yes">Yes</option>
+    <option value="Considering">Considering</option>
+    <option value="Owner to Decide">Owner to Decide</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Guard Type Preference</div>
+  <div class="helper-text">Micro-mesh performs best for Utah pine needles. Reverse curve struggles with fine debris.</div>
+  <select data-field="guard_type">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Micro-Mesh (Best for Pine Needles)">Micro-Mesh (Best for Pine Needles)</option>
+    <option value="Screen">Screen</option>
+    <option value="Reverse Curve">Reverse Curve</option>
+    <option value="Foam Insert">Foam Insert</option>
+    <option value="Brush Insert">Brush Insert</option>
+    <option value="No Preference">No Preference</option>
+    <option value="N/A">N/A</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Guard Brand Preference</div>
+  <div class="helper-text">Specific brand if known — LeafFilter, Gutter Helmet, MasterShield, etc.</div>
+  <textarea data-field="guard_brand" placeholder="If specified" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Guard Snow/Ice Compatibility</div>
+  <div class="helper-text">Some guard types trap ice and worsen ice dam formation.</div>
+  <select data-field="guard_ice_compat">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Not Concerned">Not Concerned</option>
+    <option value="Important - Ice Dam Area">Important - Ice Dam Area</option>
+    <option value="Critical - Heavy Ice History">Critical - Heavy Ice History</option>
+    <option value="N/A">N/A</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Guard Notes</div>
+  <div class="helper-text">Coverage area, cleaning access needs, warranty requirements.</div>
+  <textarea data-field="guard_notes" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+
+<div id="s06_guard_extras"></div>
+<button class="add-item-btn" onclick="addItem('s06_guard_extras','Guard Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Guard Detail</button>
+</div></div>
+</div>
+<div class="section-block" id="s07" data-section="s07">
+  <div class="section-header"><div class="section-number">7</div><h2 class="section-title">Heat Cable &amp; Additional Systems</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Heat cables in gutters and downspouts prevent ice blockage but do NOT solve ice dams (that requires ventilation and insulation). Heat cables are a band-aid — the AI flags heat cable-only scope as incomplete when ice dam history is present. Rain barrels are increasingly popular in Utah for water conservation.</div>
+<div class="field-group"><div class="field-group-header">Heat Cable System</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Heat Cable Desired?</div>
+  <div class="helper-text">Prevents ice blockage in gutters and downspouts. Does NOT prevent ice dams on the roof.</div>
+  <select data-field="heat_cable">
+    <option value="-- Select --">-- Select --</option>
+    <option value="No">No</option>
+    <option value="Yes - In Gutters Only">Yes - In Gutters Only</option>
+    <option value="Yes - In Gutters and Downspouts">Yes - In Gutters and Downspouts</option>
+    <option value="Yes - In Gutters, Downspouts, and Roof Edge">Yes - In Gutters, Downspouts, and Roof Edge</option>
+    <option value="Considering">Considering</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Heat Cable Type</div>
+  <div class="helper-text">Self-regulating cables adjust heat output based on temperature — more efficient and safer.</div>
+  <select data-field="heat_cable_type">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Self-Regulating (Recommended)">Self-Regulating (Recommended)</option>
+    <option value="Constant Wattage">Constant Wattage</option>
+    <option value="No Preference">No Preference</option>
+    <option value="N/A">N/A</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Heat Cable Length Needed</div>
+  <div class="helper-text">Total linear feet of heat cable — in gutters plus down each downspout.</div>
+  <input type="number" data-field="heat_cable_lf" placeholder="Linear feet">
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Dedicated Electrical Circuit Available?</div>
+  <div class="helper-text">Heat cables require a dedicated circuit near the roofline. GFI protected.</div>
+  <select data-field="electrical_circuit">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Yes - Available">Yes - Available</option>
+    <option value="No - Need Electrician">No - Need Electrician</option>
+    <option value="Unknown">Unknown</option>
+    <option value="N/A">N/A</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Heat Cable Notes</div>
+  <div class="helper-text">Location, coverage, electrical access details.</div>
+  <textarea data-field="heat_cable_notes" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+
+<div id="s07_heat_extras"></div>
+<button class="add-item-btn" onclick="addItem('s07_heat_extras','Heat Cable Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Heat Cable Detail</button>
+</div></div>
+<div class="field-group"><div class="field-group-header">Additional Drainage Systems</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Rain Barrel / Cistern Desired?</div>
+  <div class="helper-text">Water collection at one or more downspout locations.</div>
+  <select data-field="rain_barrel">
+    <option value="-- Select --">-- Select --</option>
+    <option value="No">No</option>
+    <option value="Yes - One Location">Yes - One Location</option>
+    <option value="Yes - Multiple Locations">Yes - Multiple Locations</option>
+    <option value="Considering">Considering</option>
+    <option value="N/A">N/A</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Rain Barrel Details</div>
+  <div class="helper-text">Size, location, overflow routing.</div>
+  <textarea data-field="rain_barrel_details" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Underground Drainage Desired?</div>
+  <div class="helper-text">Buried PVC pipe from downspout to popup emitter, dry well, or storm drain.</div>
+  <select data-field="underground_drain">
+    <option value="-- Select --">-- Select --</option>
+    <option value="No">No</option>
+    <option value="Yes - Some Downspouts">Yes - Some Downspouts</option>
+    <option value="Yes - All Downspouts">Yes - All Downspouts</option>
+    <option value="Already Exists - Connect To">Already Exists - Connect To</option>
+    <option value="Considering">Considering</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Underground Drainage Details</div>
+  <div class="helper-text">Pipe material, route, discharge point, obstacles.</div>
+  <textarea data-field="underground_details" placeholder="Describe each underground run — route, length, discharge point"></textarea>
+</div>
+</div>
+
+<div id="s07_drain_extras"></div>
+<button class="add-item-btn" onclick="addItem('s07_drain_extras','Drainage Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Drainage Detail</button>
+</div></div>
+</div>
+<div class="section-block" id="sA" data-section="sA">
+  <div class="section-header"><div class="section-number">A</div><h2 class="section-title">A. Removal &amp; Prep</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Removal scope reveals hidden conditions — especially fascia rot behind gutters. Fascia replacement during gutter installation is far cheaper than as a separate project later. The AI flags fascia condition as the #1 hidden cost for gutter replacement.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; A. Removal &amp; Prep</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_a">
+<thead><tr><th style="width:30px">✓</th><th>Scope Item</th><th style="width:40%">Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="scope_a_0_chk"></td>
+<td>Remove existing gutters and downspouts</td>
+<td><textarea data-field="scope_a_0_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_1_chk"></td>
+<td>Remove existing gutter guards/screens</td>
+<td><textarea data-field="scope_a_1_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_2_chk"></td>
+<td>Fascia board inspection (rot assessment — only fully visible during gutter removal)</td>
+<td><textarea data-field="scope_a_2_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_3_chk"></td>
+<td>Rafter tail inspection (structural support for fascia and gutters)</td>
+<td><textarea data-field="scope_a_3_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_4_chk"></td>
+<td>Drip edge verification (gutter must integrate with drip edge for proper water flow)</td>
+<td><textarea data-field="scope_a_4_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_5_chk"></td>
+<td>Fascia board replacement (if rot discovered behind existing gutters — now is the time)</td>
+<td><textarea data-field="scope_a_5_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_6_chk"></td>
+<td>Soffit repair at gutter line (if damaged or sagging)</td>
+<td><textarea data-field="scope_a_6_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_7_chk"></td>
+<td>Existing gutter bracket removal and patching (fill old screw holes in fascia)</td>
+<td><textarea data-field="scope_a_7_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_8_chk"></td>
+<td>Drip edge installation or replacement (gutter must tuck behind drip edge)</td>
+<td><textarea data-field="scope_a_8_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_9_chk"></td>
+<td>Roof edge inspection during gutter removal (shingle condition at eave)</td>
+<td><textarea data-field="scope_a_9_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_10_chk"></td>
+<td>Landscape protection during gutter work (tarps, board protection for plants below)</td>
+<td><textarea data-field="scope_a_10_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_11_chk"></td>
+<td>Disposal of old gutters and downspouts</td>
+<td><textarea data-field="scope_a_11_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+</tbody></table>
+<div id="scope_a_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('scope_a','scope_a_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+<div id="scope_a_extras_notes"></div>
+<button class="add-item-btn" onclick="addItem('scope_a_extras_notes','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button>
+</div>
+
+</div></div>
+</div>
+<div class="section-block" id="sB" data-section="sB">
+  <div class="section-header"><div class="section-number">B</div><h2 class="section-title">B. Gutter Installation</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Gutter installation specifications drive performance. Hanger spacing is the most commonly cut corner — 36-inch spacing fails under Utah snow loads. Hidden hangers at 24-inch (or 16-inch in heavy snow areas) are the standard. Slope must be verified with a level. Corner fabrication quality determines leak resistance.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; B. Gutter Installation</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_b">
+<thead><tr><th style="width:30px">✓</th><th>Scope Item</th><th style="width:40%">Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="scope_b_0_chk"></td>
+<td>Seamless gutter fabrication on-site (machine roll-forming at property)</td>
+<td><textarea data-field="scope_b_0_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_1_chk"></td>
+<td>Gutter hanger type specification (hidden hanger recommended over spike-and-ferrule)</td>
+<td><textarea data-field="scope_b_1_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_2_chk"></td>
+<td>Hanger spacing specification (24 inch OC standard, 16 inch for heavy snow — never 36 inch in Utah)</td>
+<td><textarea data-field="scope_b_2_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_3_chk"></td>
+<td>Gutter slope verification (minimum 1/16 inch per foot toward downspouts — verify with level)</td>
+<td><textarea data-field="scope_b_3_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_4_chk"></td>
+<td>Inside corner fabrication (mitered, strip-mitered, or box — specify method)</td>
+<td><textarea data-field="scope_b_4_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_5_chk"></td>
+<td>Outside corner fabrication (same quality as inside corners)</td>
+<td><textarea data-field="scope_b_5_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_6_chk"></td>
+<td>End cap installation and sealing (riveted AND sealed — caulk alone fails in Utah freeze-thaw)</td>
+<td><textarea data-field="scope_b_6_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_7_chk"></td>
+<td>Gutter seam sealant specification (tripolymer sealant — never silicone for gutters)</td>
+<td><textarea data-field="scope_b_7_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_8_chk"></td>
+<td>Outlet tube installation at each downspout location</td>
+<td><textarea data-field="scope_b_8_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_9_chk"></td>
+<td>Splash guard at valley discharge points (where high-volume water hits gutter)</td>
+<td><textarea data-field="scope_b_9_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_10_chk"></td>
+<td>Gutter integration with existing drip edge (proper tuck-behind for water flow)</td>
+<td><textarea data-field="scope_b_10_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_11_chk"></td>
+<td>Heat cable tray pre-installation (clips for future heat cable if desired)</td>
+<td><textarea data-field="scope_b_11_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_12_chk"></td>
+<td>Gutter slope specification (1/4 inch per 10 feet toward downspout — verify with level)</td>
+<td><textarea data-field="scope_b_12_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_13_chk"></td>
+<td>Hidden hanger vs. spike-and-ferrule specification (hidden hangers are structurally superior)</td>
+<td><textarea data-field="scope_b_13_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+</tbody></table>
+<div id="scope_b_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('scope_b','scope_b_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+<div id="scope_b_extras_notes"></div>
+<button class="add-item-btn" onclick="addItem('scope_b_extras_notes','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button>
+</div>
+
+</div></div>
+</div>
+<div class="section-block" id="sC" data-section="sC">
+  <div class="section-header"><div class="section-number">C</div><h2 class="section-title">C. Downspouts &amp; Drainage</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Downspout sizing, count, and discharge method determine whether the gutter system actually protects the foundation. Utah clay soil makes surface drainage less effective — underground drainage to a popup emitter or dry well is the permanent solution. The AI validates downspout count against gutter length (1 per 35-40 linear feet minimum).</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; C. Downspouts &amp; Drainage</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_c">
+<thead><tr><th style="width:30px">✓</th><th>Scope Item</th><th style="width:40%">Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="scope_c_0_chk"></td>
+<td>Downspout installation (2x3 standard, 3x4 for 6-inch gutters or high-volume areas)</td>
+<td><textarea data-field="scope_c_0_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_1_chk"></td>
+<td>Downspout strap/bracket attachment to wall (maximum 6 ft spacing for Utah wind/ice)</td>
+<td><textarea data-field="scope_c_1_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_2_chk"></td>
+<td>Downspout elbows (A-style at top, B-style at bottom — color matched)</td>
+<td><textarea data-field="scope_c_2_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_3_chk"></td>
+<td>Downspout extension at grade (minimum 4-6 feet from foundation)</td>
+<td><textarea data-field="scope_c_3_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_4_chk"></td>
+<td>Splash block at each downspout discharge point</td>
+<td><textarea data-field="scope_c_4_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_5_chk"></td>
+<td>Popup emitter / buried extension (if underground drainage specified)</td>
+<td><textarea data-field="scope_c_5_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_6_chk"></td>
+<td>Underground drain pipe connection (4-inch solid PVC or corrugated — specify)</td>
+<td><textarea data-field="scope_c_6_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_7_chk"></td>
+<td>Underground pipe material specification (solid PVC preferred over corrugated in Utah)</td>
+<td><textarea data-field="scope_c_7_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_8_chk"></td>
+<td>Cleanout access for underground drains (for maintenance and winterizing)</td>
+<td><textarea data-field="scope_c_8_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_9_chk"></td>
+<td>Downspout size specification (2x3 standard, 3x4 for 6-inch gutters or high volume)</td>
+<td><textarea data-field="scope_c_9_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_10_chk"></td>
+<td>Downspout strap spacing specification (maximum 6 ft — Utah wind and ice loading)</td>
+<td><textarea data-field="scope_c_10_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_11_chk"></td>
+<td>Downspout elbow configuration (A-B-C elbows at top, bottom extension at grade)</td>
+<td><textarea data-field="scope_c_11_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_12_chk"></td>
+<td>Underground drain connection method (PVC adapter, sealed at connection point)</td>
+<td><textarea data-field="scope_c_12_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_13_chk"></td>
+<td>Pop-up emitter placement (minimum 5 ft from foundation, daylight to grade)</td>
+<td><textarea data-field="scope_c_13_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_14_chk"></td>
+<td>Rain barrel or cistern diversion at specified downspout locations</td>
+<td><textarea data-field="scope_c_14_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_15_chk"></td>
+<td>Splash block alternative specification (temporary or permanent surface solution)</td>
+<td><textarea data-field="scope_c_15_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+</tbody></table>
+<div id="scope_c_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('scope_c','scope_c_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+<div id="scope_c_extras_notes"></div>
+<button class="add-item-btn" onclick="addItem('scope_c_extras_notes','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button>
+</div>
+
+</div></div>
+</div>
+<div class="section-block" id="sD" data-section="sD">
+  <div class="section-header"><div class="section-number">D</div><h2 class="section-title">D. Gutter Guards</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Guard type selection is critical in Utah. Micro-mesh guards perform best for pine needles and fine debris. Screen guards let pine needles through. Reverse-curve guards can struggle with small debris and may worsen ice dam formation. Some guard installation methods void roof warranties. The AI recommends guard type based on debris profile from Section 5.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; D. Gutter Guards</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_d">
+<thead><tr><th style="width:30px">✓</th><th>Scope Item</th><th style="width:40%">Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="scope_d_0_chk"></td>
+<td>Guard type specification (micro-mesh, screen, reverse-curve, foam, brush — specify brand)</td>
+<td><textarea data-field="scope_d_0_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_1_chk"></td>
+<td>Full perimeter gutter guard coverage</td>
+<td><textarea data-field="scope_d_1_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_2_chk"></td>
+<td>Guard attachment method (clip, screw, adhesive — specify)</td>
+<td><textarea data-field="scope_d_2_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_3_chk"></td>
+<td>Guard compatibility with gutter size and profile verified</td>
+<td><textarea data-field="scope_d_3_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_4_chk"></td>
+<td>Guard performance rating for local debris type (pine needles are the toughest test)</td>
+<td><textarea data-field="scope_d_4_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_5_chk"></td>
+<td>Snow and ice compatibility assessment (some guards worsen ice dam formation)</td>
+<td><textarea data-field="scope_d_5_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_6_chk"></td>
+<td>Guard warranty documentation</td>
+<td><textarea data-field="scope_d_6_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_7_chk"></td>
+<td>Guard compatibility with gutter profile specification (K-style vs. half-round — different guards)</td>
+<td><textarea data-field="scope_d_7_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_8_chk"></td>
+<td>Guard snow load rating (Utah snow loads can crush lightweight guards)</td>
+<td><textarea data-field="scope_d_8_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_9_chk"></td>
+<td>Guard installation method confirmation (does not void roof shingle warranty)</td>
+<td><textarea data-field="scope_d_9_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_10_chk"></td>
+<td>Pine needle compatibility verified (micro-mesh is best for pine needle environments)</td>
+<td><textarea data-field="scope_d_10_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_11_chk"></td>
+<td>Guard cleaning access (can guard be lifted for occasional cleaning without damage?)</td>
+<td><textarea data-field="scope_d_11_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_12_chk"></td>
+<td>Guard color match to gutter (if visible from ground)</td>
+<td><textarea data-field="scope_d_12_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+</tbody></table>
+<div id="scope_d_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('scope_d','scope_d_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+<div id="scope_d_extras_notes"></div>
+<button class="add-item-btn" onclick="addItem('scope_d_extras_notes','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button>
+</div>
+
+</div></div>
+</div>
+<div class="section-block" id="sE" data-section="sE">
+  <div class="section-header"><div class="section-number">E</div><h2 class="section-title">E. Completion &amp; Closeout</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> The water flow test is the most important completion step — run water at the highest point of each gutter run and verify flow to all downspouts with no ponding or overflow. Foundation grading check at each discharge point verifies the system is protecting the foundation.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; E. Completion &amp; Closeout</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_e">
+<thead><tr><th style="width:30px">✓</th><th>Scope Item</th><th style="width:40%">Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="scope_e_0_chk"></td>
+<td>Water flow test (run water at high point of each run — verify flow to all downspouts)</td>
+<td><textarea data-field="scope_e_0_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_1_chk"></td>
+<td>Leak check at all seams, corners, and end caps</td>
+<td><textarea data-field="scope_e_1_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_2_chk"></td>
+<td>Final alignment check (straight, proper slope, no sag)</td>
+<td><textarea data-field="scope_e_2_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_3_chk"></td>
+<td>Cleanup of all debris, old materials, and packaging</td>
+<td><textarea data-field="scope_e_3_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_4_chk"></td>
+<td>Downspout flow test (verify no blockage from construction debris)</td>
+<td><textarea data-field="scope_e_4_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_5_chk"></td>
+<td>Foundation grading check (positive drainage away from foundation at each discharge point)</td>
+<td><textarea data-field="scope_e_5_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_6_chk"></td>
+<td>Old gutter disposal included</td>
+<td><textarea data-field="scope_e_6_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_7_chk"></td>
+<td>Warranty documentation (material and workmanship — separate warranties)</td>
+<td><textarea data-field="scope_e_7_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_8_chk"></td>
+<td>Warranty registration with manufacturer (gutter, guard, and sealant warranties)</td>
+<td><textarea data-field="scope_e_8_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_9_chk"></td>
+<td>Maintenance instructions provided (cleaning schedule, guard care, inspection frequency)</td>
+<td><textarea data-field="scope_e_9_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_10_chk"></td>
+<td>Before and after photo documentation</td>
+<td><textarea data-field="scope_e_10_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_11_chk"></td>
+<td>Annual maintenance schedule provided (spring and fall cleaning, guard inspection)</td>
+<td><textarea data-field="scope_e_11_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_12_chk"></td>
+<td>Heat cable system test (if installed — verify operation before completion)</td>
+<td><textarea data-field="scope_e_12_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_13_chk"></td>
+<td>Underground drainage flow test (if installed — verify no blockage)</td>
+<td><textarea data-field="scope_e_13_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+</tbody></table>
+<div id="scope_e_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('scope_e','scope_e_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+<div id="scope_e_extras_notes"></div>
+<button class="add-item-btn" onclick="addItem('scope_e_extras_notes','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button>
+</div>
+
+</div></div>
+</div>
+<div class="section-block" id="s08" data-section="s08">
+  <div class="section-header"><div class="section-number">8</div><h2 class="section-title">Responsibility Allocation</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Gutter projects often overlap with roofing (drip edge, shingle edge), landscaping (drainage, grading), and electrical (heat cables). Clear responsibility allocation prevents scope gaps.</div>
+<div class="field-group"><div class="field-group-header">Responsibility Matrix</div><div class="field-group-body">
+<div class="table-scroll"><table class="resp-table" id="resp_matrix">
+<thead><tr><th>Responsibility</th><th>Contractor</th><th>Owner</th><th>Shared</th></tr></thead>
+<tbody>
+<tr><td>Gutter material and color selection</td>
+<td><input type="radio" name="resp_material_color" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_material_color" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_material_color" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Gutter guard type selection</td>
+<td><input type="radio" name="resp_guard_type" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_guard_type" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_guard_type" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Underground drainage design and installation</td>
+<td><input type="radio" name="resp_underground" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_underground" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_underground" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Fascia repair (if rot discovered during removal)</td>
+<td><input type="radio" name="resp_fascia" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_fascia" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_fascia" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Soffit repair at gutter line</td>
+<td><input type="radio" name="resp_soffit" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_soffit" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_soffit" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Drip edge installation or replacement</td>
+<td><input type="radio" name="resp_drip_edge" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_drip_edge" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_drip_edge" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Snow guard installation (separate trade if adding)</td>
+<td><input type="radio" name="resp_snow_guard" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_snow_guard" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_snow_guard" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Foundation drainage design (if systemic water issue)</td>
+<td><input type="radio" name="resp_foundation" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_foundation" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_foundation" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Landscape restoration around downspouts</td>
+<td><input type="radio" name="resp_landscape" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_landscape" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_landscape" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Downspout underground drain connection</td>
+<td><input type="radio" name="resp_ds_underground" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_ds_underground" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_ds_underground" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Heat cable installation (in gutters and downspouts)</td>
+<td><input type="radio" name="resp_heat_cable" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_heat_cable" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_heat_cable" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Landscape grading at downspout discharge points</td>
+<td><input type="radio" name="resp_grading" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_grading" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_grading" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+</tbody></table></div>
+<div id="s08_resp_extras"></div>
+<button class="add-item-btn" onclick="addRespRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Responsibility</button>
+</div></div>
+</div>
+<div class="section-block" id="s09" data-section="s09">
+  <div class="section-header"><div class="section-number">9</div><h2 class="section-title">Scope Clarity Grid</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Gutter bids vary widely in what's included. Some contractors quote gutter-only and charge extra for downspouts, corners, removal, and disposal. This grid ensures every cost item is explicitly addressed.</div>
+<div class="field-group"><div class="field-group-header">Scope Clarity Grid</div><div class="field-group-body">
+<div class="table-scroll"><table class="clarity-table" id="clarity_grid">
+<thead><tr><th>Item</th><th>Incl.</th><th>Excl.</th><th>Owner</th><th>C.O.</th></tr></thead>
+<tbody>
+<tr><td>Remove existing gutters and disposal</td>
+<td><input type="checkbox" data-field="scg_removal_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_removal_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_removal_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_removal_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Fascia repair (per linear foot or per board)</td>
+<td><input type="checkbox" data-field="scg_fascia_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_fascia_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_fascia_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_fascia_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>All seamless gutter material</td>
+<td><input type="checkbox" data-field="scg_gutter_material_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_gutter_material_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_gutter_material_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_gutter_material_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>All hangers (type and spacing specified)</td>
+<td><input type="checkbox" data-field="scg_hangers_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_hangers_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_hangers_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_hangers_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>All corners (inside and outside)</td>
+<td><input type="checkbox" data-field="scg_corners_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_corners_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_corners_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_corners_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>All downspouts (size specified)</td>
+<td><input type="checkbox" data-field="scg_downspouts_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_downspouts_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_downspouts_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_downspouts_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>All elbows and extensions</td>
+<td><input type="checkbox" data-field="scg_elbows_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_elbows_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_elbows_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_elbows_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Splash blocks at each downspout</td>
+<td><input type="checkbox" data-field="scg_splash_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_splash_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_splash_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_splash_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Underground drainage pipe</td>
+<td><input type="checkbox" data-field="scg_underground_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_underground_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_underground_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_underground_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Popup emitters or dry well</td>
+<td><input type="checkbox" data-field="scg_popup_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_popup_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_popup_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_popup_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Gutter guards (type and coverage specified)</td>
+<td><input type="checkbox" data-field="scg_guards_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_guards_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_guards_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_guards_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Water flow testing</td>
+<td><input type="checkbox" data-field="scg_flow_test_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_flow_test_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_flow_test_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_flow_test_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Cleanup and disposal</td>
+<td><input type="checkbox" data-field="scg_cleanup_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_cleanup_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_cleanup_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_cleanup_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Heat cable system</td>
+<td><input type="checkbox" data-field="scg_heat_cable_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_heat_cable_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_heat_cable_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_heat_cable_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Drip edge installation or replacement</td>
+<td><input type="checkbox" data-field="scg_drip_edge_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_drip_edge_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_drip_edge_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_drip_edge_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Rain barrel / cistern installation</td>
+<td><input type="checkbox" data-field="scg_rain_barrel_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_rain_barrel_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_rain_barrel_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_rain_barrel_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+</tbody></table></div>
+<div id="s09_clarity_extras"></div>
+<button class="add-item-btn" onclick="addClarityRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Clarity Item</button>
+</div></div>
+</div>
+<div class="section-block" id="s10" data-section="s10">
+  <div class="section-header"><div class="section-number">10</div><h2 class="section-title">Photo Documentation</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Gutter photos document existing conditions, fascia rot, drainage problems, and installation quality. Before-and-after photos protect both contractor and homeowner. The AI cross-references photos with measurement data.</div>
+<div class="field-group"><div class="field-group-header">Required Photos — Gutters &amp; Downspouts</div><div class="field-group-body">
+<div class="photo-checklist">
+<div class="photo-item"><input type="checkbox" data-field="photo_0"><span>Overall house — all four sides showing roofline and gutter area</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_1"><span>Each existing gutter run — showing condition, sag, damage</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_2"><span>Each existing downspout — condition, routing, discharge point</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_3"><span>Fascia condition behind existing gutters (visible damage areas)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_4"><span>Soffit condition at gutter line</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_5"><span>Drip edge condition (if visible)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_6"><span>Existing gutter guards (if present — type and condition)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_7"><span>Foundation drainage — each downspout discharge area</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_8"><span>Erosion or water damage at foundation from gutter overflow</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_9"><span>Ice dam evidence at eaves (if present)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_10"><span>Snow guard presence or absence on steep roof sections</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_11"><span>Valley discharge points (high-volume water impact areas)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_12"><span>Debris accumulation areas (pine needles, leaves)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_13"><span>Each corner detail on existing gutters (leak points)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_14"><span>Overhanging tree branches near gutter line</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_15"><span>Underground drainage access points (if existing)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_16"><span>Property access for gutter fabrication truck/equipment</span></div>
+</div>
+
+<div id="s10_photo_extras"></div>
+<button class="add-item-btn" onclick="addPhotoItem()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Photo Item</button>
+<div id="s10_extras"></div>
+<button class="add-item-btn" onclick="addItem('s10_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button>
+</div></div>
+</div>
+<div class="section-block" id="s11" data-section="s11">
+  <div class="section-header"><div class="section-number">11</div><h2 class="section-title">Signatures &amp; Verification</h2></div>
+<div class="field-group"><div class="field-group-header">Data Collector</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Collector Name</div>
+  <div class="helper-text">Person who collected the data on-site.</div>
+  <textarea data-field="sig_collector_name" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Company</div>
+  <div class="helper-text">Company they represent.</div>
+  <textarea data-field="sig_collector_company" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+<div class="field-unit">
+  <div class="field-label">DOPL License #</div>
+  <div class="helper-text">S280 or S300 license number if applicable.</div>
+  <textarea data-field="sig_collector_dopl" placeholder="If applicable" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Data Collector Signature</div></div>
+<div class="field-unit"><div class="field-label">Date</div><div class="helper-text">Date of collection.</div>
+  <input type="date" data-field="sig_collector_date"></div></div>
+
+<div id="s11_coll_extras"></div>
+<button class="add-item-btn" onclick="addItem('s11_coll_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button>
+</div></div>
+<div class="field-group"><div class="field-group-header">Homeowner Acknowledgment</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Homeowner Name</div>
+  <div class="helper-text">Homeowner acknowledging data accuracy.</div>
+  <textarea data-field="sig_ho_name" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Homeowner Signature</div></div>
+<div class="field-unit"><div class="field-label">Date</div><div class="helper-text">Date of acknowledgment.</div>
+  <input type="date" data-field="sig_ho_date"></div></div>
+
+<div id="s11_ho_extras"></div>
+<button class="add-item-btn" onclick="addItem('s11_ho_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button>
+</div></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> GPS coordinates and timestamp are captured automatically on save. This proves data was collected on-site at the property.</div>
+</div>
+</div>
+<footer class="document-footer">
+  <span>Gutters &amp; Downspouts (E-04) Field Data Collection v1.0</span>
+  <span>UtahBidScopes.com</span>
+  <span>&copy; 2026 Utah Home and Garden Ltd Co.</span>
+</footer>
+<div class="export-overlay" id="exportOverlay">
+  <div class="export-panel">
+    <div class="export-title">Save &amp; Export</div>
+    <div class="export-subtitle" id="exportSummary">Completeness summary loading...</div>
+    <div class="gap-list" id="gapList" style="display:none"></div>
+    <div class="export-option" onclick="saveJSON()">
+      <div class="export-icon json">{ }</div>
+      <div class="export-text"><h3>Save Project Data (.ubsfield)</h3><p>Structured data file. Reload anytime to continue.</p></div>
+    </div>
+    <div class="export-option" onclick="exportPDF()">
+      <div class="export-icon pdf">PDF</div>
+      <div class="export-text"><h3>Export as PDF</h3><p>Clean, print-ready PDF with all fields and helper text.</p></div>
+    </div>
+    <button class="export-cancel" onclick="closeExport()">Cancel</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+
+
+// AUTO-GROW for textareas
+function autoGrow(e){var t=e.target||e;t.style.height='auto';t.style.height=t.scrollHeight+'px';}
+document.addEventListener('input',function(e){if(e.target.tagName==='TEXTAREA'){autoGrow(e);}});
+
+// Auto-size all textareas on load
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('textarea').forEach(function(ta){
+    if(ta.value) autoGrow({target:ta});
+  });
+});
+
+// HELPERS TOGGLE
+var helpersOn=false;
+function toggleHelpers(){
+  helpersOn=!helpersOn;
+  document.body.classList.toggle('helpers-visible',helpersOn);
+  document.getElementById('helperBtn').textContent=helpersOn?'Hide Helpers':'Show Helpers';
+  document.getElementById('helperBtn').classList.toggle('active',helpersOn);
+}
+
+// PROGRESS
+function updateProgress(){
+  var sections=document.querySelectorAll('.section-block');
+  var bar=document.getElementById('progressBar');
+  bar.innerHTML='';
+  var total=0,filled=0;
+  sections.forEach(function(sec){
+    var inputs=sec.querySelectorAll('input[data-field],select[data-field],textarea[data-field]');
+    var secFilled=false;
+    inputs.forEach(function(i){
+      if(i.type==='checkbox'||i.type==='radio'){
+        if(i.checked){secFilled=true;filled++;}
+        total++;
+      } else if(i.tagName==='SELECT'){
+        total++;
+        if(i.selectedIndex>0){secFilled=true;filled++;}
+      } else {
+        total++;
+        if(i.value&&i.value.trim()){secFilled=true;filled++;}
+      }
+    });
+    var pip=document.createElement('div');
+    pip.className='progress-pip'+(secFilled?' filled':'');
+    bar.appendChild(pip);
+  });
+  var pct=total?Math.round(filled/total*100):0;
+  document.getElementById('progressText').textContent=pct+'%';
+}
+document.addEventListener('input',updateProgress);
+document.addEventListener('change',updateProgress);
+setTimeout(updateProgress,500);
+
+// TOAST
+function showToast(msg,type){
+  var t=document.getElementById('toast');
+  t.textContent=msg;t.className='toast '+type;
+  setTimeout(function(){t.className='toast';},3000);
+}
+
+// FILENAME
+function getFilenameBase(){
+  var addr=document.querySelector('[data-field="property_address"]');
+  var d=document.querySelector('[data-field="doc_date"]');
+  var a=(addr&&addr.value?addr.value:'property').replace(/[^a-zA-Z0-9]/g,'_').substring(0,30);
+  var dt=d&&d.value?d.value:new Date().toISOString().slice(0,10);
+  return 'UBS_E04_Gutters_'+a+'_'+dt;
+}
+
+// EXPORT PANEL
+function openExport(){
+  var gaps=buildGaps();
+  var el=document.getElementById('exportSummary');
+  var gl=document.getElementById('gapList');
+  if(gaps.length===0){
+    el.textContent='All sections have data. Ready to export.';
+    gl.style.display='none';
+  } else {
+    el.textContent=gaps.length+' gap(s) detected. The AI will mark these TBD.';
+    gl.innerHTML=gaps.map(function(g){return '<div>\u26a0 '+g+'</div>';}).join('');
+    gl.style.display='block';
+  }
+  document.getElementById('exportOverlay').classList.add('show');
+}
+function closeExport(){document.getElementById('exportOverlay').classList.remove('show');}
+
+function buildGaps(){
+  var gaps=[];
+  var chk=function(fid,msg){
+    var el=document.querySelector('[data-field="'+fid+'"]');
+    if(!el)return;
+    if(el.tagName==='SELECT'){if(el.selectedIndex<=0)gaps.push(msg);}
+    else if(!el.value||!el.value.trim())gaps.push(msg);
+  };
+  chk('property_address','Property address not captured — document cannot be linked to a specific property.');
+  chk('project_type','Project type not captured — scope structure (new vs. replacement vs. repair) cannot be determined.');
+  chk('total_gutter_lf','Total gutter length not captured — material quantities cannot be calculated.');
+  chk('ds_runs_needed','Number of downspout runs not captured — drainage design cannot be completed.');
+  chk('gutter_material','Gutter material not captured — material specification cannot be generated.');
+  chk('gutter_size','Gutter size not captured — system capacity cannot be verified.');
+  chk('ds_size','Downspout size not captured — drainage capacity cannot be matched to gutters.');
+  chk('hanger_type','Hanger type not captured — attachment specification cannot be generated.');
+  chk('hanger_spacing','Hanger spacing not captured — structural adequacy for Utah snow loads cannot be verified.');
+  chk('fascia_condition','Fascia condition not captured — hidden cost of fascia repair cannot be assessed.');
+  chk('drip_edge','Drip edge status not captured — gutter integration cannot be specified.');
+  chk('roof_pitch','Roof pitch not captured — gutter sizing and snow slide risk cannot be assessed.');
+  chk('ice_dam_history','Ice dam history not captured — heat cable and guard recommendations may be incomplete.');
+  chk('debris_type','Debris type not captured — gutter guard recommendation cannot be made.');
+  chk('budget_range','Budget range not captured — material tier recommendations cannot be calibrated.');
+  chk('desired_discharge','Downspout discharge method not captured — drainage design cannot be completed.');
+  // Check scope sections
+  var scopeIds=["scope_a","scope_b","scope_c","scope_d","scope_e"];
+  var scopeNames=["Removal & Prep","Gutter Installation","Downspouts & Drainage","Gutter Guards","Completion & Closeout"];
+  scopeIds.forEach(function(sid,idx){
+    var checks=document.querySelectorAll('[data-field^="'+sid+'_"][data-field$="_chk"]:checked');
+    if(checks.length===0) gaps.push('No scope items checked in '+scopeNames[idx]+' — entire section will be excluded from bid scope.');
+  });
+  return gaps;
+}
+
+// SAVE JSON
+function saveJSON(){
+  var data={version:'1.0',trade:'E-04 Gutters & Downspouts',timestamp:new Date().toISOString(),fields:{},checkboxGroups:{},radioGroups:{},addedItems:{}};
+  if(navigator.geolocation){
+    try{navigator.geolocation.getCurrentPosition(function(pos){
+      data.gps={lat:pos.coords.latitude,lng:pos.coords.longitude,accuracy:pos.coords.accuracy};
+    });}catch(e){}
+  }
+  document.querySelectorAll('input[data-field],select[data-field],textarea[data-field]').forEach(function(el){
+    var f=el.getAttribute('data-field');
+    if(el.type==='checkbox') data.fields[f]=el.checked;
+    else if(el.type==='radio'){if(el.checked) data.fields[f]=el.value;}
+    else if(el.tagName==='SELECT') data.fields[f]={selectedIndex:el.selectedIndex,value:el.value};
+    else data.fields[f]=el.value;
+  });
+  document.querySelectorAll('input[type="radio"]:checked').forEach(function(el){
+    if(el.name) data.radioGroups[el.name]=el.value;
+  });
+  document.querySelectorAll('[id$="_extras"]').forEach(function(container){
+    if(container.children.length>0){
+      var items=[];
+      container.querySelectorAll('.added-item').forEach(function(item){
+        var inputs={};
+        item.querySelectorAll('input,textarea,select').forEach(function(inp){
+          var f=inp.getAttribute('data-field')||inp.name||'';
+          if(inp.type==='checkbox') inputs[f]=inp.checked;
+          else if(inp.type==='radio'){if(inp.checked) inputs[f]=inp.value;}
+          else inputs[f]=inp.value;
+        });
+        items.push(inputs);
+      });
+      if(items.length) data.addedItems[container.id]=items;
+    }
+  });
+  var fn=getFilenameBase()+'.ubsfield';
+  var jsonStr=JSON.stringify(data,null,2);
+  closeExport();
+  downloadFile(jsonStr,fn);
+}
+
+// DOWNLOAD FILE (with Samsung/Android fallbacks)
+function downloadFile(jsonStr,fn){
+  var isMobile=/Android|iPhone|iPad|iPod|Samsung/i.test(navigator.userAgent)||window.innerWidth<768;
+  if(!isMobile){
+    try{
+      var blob=new Blob([jsonStr],{type:'application/json'});
+      var url=URL.createObjectURL(blob);
+      var a=document.createElement('a');a.href=url;a.download=fn;
+      document.body.appendChild(a);a.click();
+      setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url);},1000);
+      showToast('Saved: '+fn,'success');
+      return;
+    }catch(e){}
+  }
+  mobileSave(jsonStr,fn);
+}
+function mobileSave(jsonStr,fn){
+  var w=window.open('','_blank');
+  if(w){
+    w.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+fn+'</title>'+
+    '<style>*{margin:0;padding:0;box-sizing:border-box;}body{font-family:-apple-system,sans-serif;padding:20px;background:#f5f7f9;}'+
+    '.header{background:#3b82b6;color:#fff;padding:16px 20px;border-radius:8px 8px 0 0;font-weight:600;font-size:16px;}'+
+    '.actions{background:#fff;padding:16px 20px;border-bottom:1px solid #e0e0e0;display:flex;gap:10px;flex-wrap:wrap;}'+
+    '.btn{padding:12px 24px;border:none;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer;flex:1;min-width:140px;text-align:center;}'+
+    '.btn-copy{background:#3b82b6;color:#fff;}.btn-copy:active{background:#2a6a9a;}'+
+    '.btn-email{background:#4d5d6b;color:#fff;}.btn-email:active{background:#3a4a58;}'+
+    '.msg{padding:12px 20px;background:#e8f5e9;color:#2e7d32;font-size:14px;display:none;font-weight:500;}'+
+    '.instructions{background:#fff;padding:16px 20px;font-size:13px;color:#666;border-bottom:1px solid #e0e0e0;}'+
+    '.instructions b{color:#333;}'+
+    '.data{background:#fff;padding:16px 20px;border-radius:0 0 8px 8px;overflow:auto;max-height:50vh;}'+
+    'pre{font-size:11px;white-space:pre-wrap;word-break:break-all;color:#333;user-select:all;-webkit-user-select:all;}</style></head>'+
+    '<body><div class="header">\u2705 '+fn+'</div>'+
+    '<div class="actions">'+
+    '<button class="btn btn-copy" onclick="copyData()">\uD83D\uDCCB Copy to Clipboard</button>'+
+    '<button class="btn btn-email" onclick="emailData()">\uD83D\uDCE7 Email to Myself</button>'+
+    '</div>'+
+    '<div class="msg" id="msg">Copied! Paste into a file and save as .ubsfield</div>'+
+    '<div class="instructions"><b>Samsung users:</b> Tap <b>Copy</b> above, then paste into Notes, Google Drive, or an email. The file extension should be <b>.ubsfield</b> — you can rename it later. Or use <b>Email</b> to send it to yourself.</div>'+
+    '<div class="data"><pre id="jsonData">'+jsonStr.replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</pre></div>'+
+    '<script>'+
+    'function copyData(){var t=document.getElementById("jsonData").textContent;navigator.clipboard.writeText(t).then(function(){document.getElementById("msg").style.display="block";setTimeout(function(){document.getElementById("msg").style.display="none";},3000);}).catch(function(){var r=document.createRange();r.selectNode(document.getElementById("jsonData"));window.getSelection().removeAllRanges();window.getSelection().addRange(r);document.execCommand("copy");document.getElementById("msg").style.display="block";});}'+
+    'function emailData(){var t=document.getElementById("jsonData").textContent;var s="UtahBidScopes Field Data - Gutters & Downspouts";var b=encodeURIComponent(t);window.location.href="mailto:?subject="+encodeURIComponent(s)+"&body="+b;}'+
+    '<\/script></body></html>');
+    w.document.close();
+    showToast('Save page opened — copy or email your data','success');
+  } else {
+    navigator.clipboard.writeText(jsonStr).then(function(){
+      showToast('Data copied to clipboard — paste into a file and save as .ubsfield','success');
+    }).catch(function(){
+      showToast('Please allow popups for this site and try again','error');
+    });
+  }
+}
+
+function exportPDF(){
+  closeExport();
+  document.body.classList.add('helpers-visible');
+  setTimeout(function(){
+    try{window.print();}catch(e){showToast('Use your browser\'s Share or Print option to save as PDF','error');}
+  },500);
+}
+
+// LOAD FILE
+function loadFromFile(ev){
+  var f=ev.target.files[0];if(!f)return;
+  var r=new FileReader();r.onload=function(e){
+    try{
+      var d=JSON.parse(e.target.result);
+      if(d.fields){
+        Object.keys(d.fields).forEach(function(fid){
+          var el=document.querySelector('[data-field="'+fid+'"]');
+          if(!el)return;
+          var v=d.fields[fid];
+          if(el.type==='checkbox') el.checked=!!v;
+          else if(el.type==='radio') el.checked=(el.value===v);
+          else if(el.tagName==='SELECT'){
+            if(typeof v==='object'&&v.selectedIndex!==undefined) el.selectedIndex=v.selectedIndex;
+            else el.value=v;
+          } else el.value=v||'';
+        });
+      }
+      if(d.radioGroups){
+        Object.keys(d.radioGroups).forEach(function(name){
+          var radio=document.querySelector('input[type="radio"][name="'+name+'"][value="'+d.radioGroups[name]+'"]');
+          if(radio) radio.checked=true;
+        });
+      }
+      updateProgress();
+      showToast('Loaded: '+f.name,'success');
+    }catch(err){showToast('Error loading file: '+err.message,'error');}
+  };r.readAsText(f);
+  ev.target.value='';
+}
+
+// CLEAR ALL
+function clearAll(){
+  if(!confirm('Clear ALL data? This cannot be undone.'))return;
+  document.querySelectorAll('input[data-field],textarea[data-field]').forEach(function(el){
+    if(el.type==='checkbox'||el.type==='radio') el.checked=false;
+    else el.value='';
+  });
+  document.querySelectorAll('select[data-field]').forEach(function(el){el.selectedIndex=0;});
+  document.querySelectorAll('input[type="radio"]').forEach(function(el){el.checked=false;});
+  document.querySelectorAll('[id$="_extras"]').forEach(function(c){c.innerHTML='';});
+  updateProgress();
+  showToast('All data cleared','success');
+}
+
+// ADD ITEM (generic text field)
+var addedCount=0;
+function addItem(containerId,label){
+  addedCount++;
+  var c=document.getElementById(containerId);
+  var div=document.createElement('div');div.className='added-item';
+  var ta=document.createElement('div');
+  ta.innerHTML='<div style="display:flex;justify-content:space-between;align-items:start;gap:8px;"><div style="flex:1"><div class="field-label">'+label+' (Added)</div></div><button class="remove-item-btn" style="flex-shrink:0">&times;</button></div>';
+  var field=document.createElement('textarea');
+  field.setAttribute('data-field','added_'+addedCount);
+  field.placeholder='Enter details';
+  field.rows=2;
+  field.style.cssText='resize:vertical;min-height:40px;width:100%;';
+  field.addEventListener('input',autoGrow);
+  ta.querySelector('.field-label').parentElement.appendChild(field);
+  ta.querySelector('.remove-item-btn').onclick=function(){div.remove();updateProgress();};
+  div.appendChild(ta.firstElementChild);
+  c.appendChild(div);
+  updateProgress();
+}
+
+// ADD SCOPE ROW (for scope tables)
+function addScopeRow(tableId,extrasId){
+  addedCount++;
+  var id=addedCount;
+  var c=document.getElementById(extrasId);
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');
+  wrap.style.cssText='display:flex;gap:8px;align-items:start;';
+  var chk=document.createElement('input');chk.type='checkbox';chk.setAttribute('data-field','added_scope_'+id+'_chk');chk.style.cssText='width:auto;margin-top:10px;accent-color:var(--copper);';
+  var mid=document.createElement('div');mid.style.flex='1';
+  var lbl=document.createElement('div');lbl.className='field-label';lbl.textContent='Custom Scope Item';
+  var ta1=document.createElement('textarea');ta1.setAttribute('data-field','added_scope_'+id+'_item');ta1.placeholder='Scope item description';ta1.rows=1;ta1.style.cssText='margin-bottom:6px;resize:vertical;min-height:30px;width:100%;';ta1.addEventListener('input',autoGrow);
+  var ta2=document.createElement('textarea');ta2.setAttribute('data-field','added_scope_'+id+'_note');ta2.placeholder='Notes / specifications';ta2.rows=2;ta2.style.cssText='resize:vertical;min-height:40px;width:100%;';ta2.addEventListener('input',autoGrow);
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};
+  mid.appendChild(lbl);mid.appendChild(ta1);mid.appendChild(ta2);
+  wrap.appendChild(chk);wrap.appendChild(mid);wrap.appendChild(rm);
+  div.appendChild(wrap);c.appendChild(div);
+  updateProgress();
+}
+
+// ADD RESPONSIBILITY ROW
+function addRespRow(){
+  addedCount++;
+  var name='added_resp_'+addedCount;
+  var c=document.getElementById('s09_resp_extras');
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;flex-wrap:wrap;';
+  var ta=document.createElement('textarea');ta.setAttribute('data-field',name+'_item');ta.placeholder='Responsibility item';ta.rows=1;ta.style.cssText='flex:1;min-width:200px;resize:vertical;min-height:30px;';ta.addEventListener('input',autoGrow);
+  var radios='<label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="contractor" style="width:auto;accent-color:var(--copper);"> Contractor</label><label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="owner" style="width:auto;accent-color:var(--copper);"> Owner</label><label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="shared" style="width:auto;accent-color:var(--copper);"> Shared</label>';
+  var radioWrap=document.createElement('div');radioWrap.style.cssText='display:flex;gap:8px;align-items:center;';radioWrap.innerHTML=radios;
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(ta);wrap.appendChild(radioWrap);wrap.appendChild(rm);
+  div.appendChild(wrap);c.appendChild(div);
+  updateProgress();
+}
+
+// ADD CLARITY ROW
+function addClarityRow(){
+  addedCount++;
+  var id=addedCount;
+  var c=document.getElementById('s10_clarity_extras');
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:center;flex-wrap:wrap;';
+  var ta=document.createElement('textarea');ta.setAttribute('data-field','added_clarity_'+id+'_item');ta.placeholder='Scope item';ta.rows=1;ta.style.cssText='flex:2;min-width:200px;resize:vertical;min-height:30px;';ta.addEventListener('input',autoGrow);
+  var checks='<label style="font-size:11px;white-space:nowrap;"><input type="checkbox" data-field="added_clarity_'+id+'_incl" style="width:auto;accent-color:var(--copper);"> Incl</label><label style="font-size:11px;white-space:nowrap;"><input type="checkbox" data-field="added_clarity_'+id+'_excl" style="width:auto;accent-color:var(--copper);"> Excl</label><label style="font-size:11px;white-space:nowrap;"><input type="checkbox" data-field="added_clarity_'+id+'_owner" style="width:auto;accent-color:var(--copper);"> Owner</label><label style="font-size:11px;white-space:nowrap;"><input type="checkbox" data-field="added_clarity_'+id+'_co" style="width:auto;accent-color:var(--copper);"> C.O.</label>';
+  var checkWrap=document.createElement('div');checkWrap.style.cssText='display:flex;gap:6px;align-items:center;';checkWrap.innerHTML=checks;
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(ta);wrap.appendChild(checkWrap);wrap.appendChild(rm);
+  div.appendChild(wrap);c.appendChild(div);
+  updateProgress();
+}
+
+// ADD PHOTO ITEM
+function addPhotoItem(){
+  addedCount++;
+  var id=addedCount;
+  var c=document.getElementById('s11_photo_extras');
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;';
+  var chk=document.createElement('input');chk.type='checkbox';chk.setAttribute('data-field','added_photo_'+id+'_chk');chk.style.cssText='width:auto;accent-color:var(--copper);margin-top:8px;';
+  var ta=document.createElement('textarea');ta.setAttribute('data-field','added_photo_'+id+'_desc');ta.placeholder='Photo description';ta.rows=1;ta.style.cssText='flex:1;resize:vertical;min-height:34px;overflow:hidden;';ta.addEventListener('input',autoGrow);
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(chk);wrap.appendChild(ta);wrap.appendChild(rm);
+  div.appendChild(wrap);c.appendChild(div);
+  updateProgress();
+}
+
+// SECTION NAV ACTIVE STATE
+window.addEventListener('scroll',function(){
+  var sections=document.querySelectorAll('.section-block');
+  var links=document.querySelectorAll('.section-nav a');
+  var current='';
+  sections.forEach(function(s){
+    if(window.scrollY>=s.offsetTop-120) current=s.id;
+  });
+  links.forEach(function(l){
+    l.classList.toggle('active',l.getAttribute('href')==='#'+current);
+  });
+});
+
+
+</script>
+</body></html>

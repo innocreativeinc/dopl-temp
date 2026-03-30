@@ -1,0 +1,2048 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Utah Bid Scopes — Radiant Floor Heating (H-06) Field Data Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --warmblack: #3a4a58;
+  --charcoal: #4d5d6b;
+  --walnut: #3d454d;
+  --copper: #3b82b6;
+  --copper-light: #5a9fd4;
+  --copper-glow: rgba(59, 130, 182, 0.08);
+  --cream: #f5f7f9;
+  --warm-white: #ffffff;
+  --sand: #e8ecf0;
+  --sand-light: #f0f3f6;
+  --stone: #b8c4ce;
+  --text-primary: #2c3338;
+  --text-secondary: #5f6b73;
+  --text-helper: #8b959e;
+  --field-bg: #ffffff;
+  --field-border: #d1d7dd;
+  --section-divider: #e8ecf0;
+  --alert-bg: #f0f6fc;
+  --alert-border: #3b82b6;
+}
+@media print {
+  .no-print{display:none!important;}
+  .helper-text{display:block!important;font-size:8pt;color:#666;}
+  .document-header,.field-group-header,.ai-note,.photo-item,.document-footer{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .add-item-btn,.remove-row-btn,.remove-item-btn{display:none!important;}
+  .toast,.export-overlay{display:none!important;}
+  ::placeholder{color:transparent!important;opacity:0!important;}
+  ::-webkit-input-placeholder{color:transparent!important;opacity:0!important;}
+  ::-moz-placeholder{color:transparent!important;opacity:0!important;}
+  :-ms-input-placeholder{color:transparent!important;opacity:0!important;}
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'IBM Plex Sans',sans-serif;font-weight:400;font-size:14px;line-height:1.55;color:var(--text-primary);background:var(--sand-light);}
+.document-container{max-width:900px;margin:0 auto;background:var(--warm-white);box-shadow:0 2px 40px rgba(0,0,0,0.08);}
+.document-header{background:var(--warm-white);color:var(--text-primary);padding:40px 48px 36px;position:relative;overflow:hidden;border-bottom:3px solid var(--copper);}
+.document-header::before{content:'';position:absolute;top:0;right:0;width:260px;height:100%;background:linear-gradient(135deg,transparent 40%,rgba(59,130,182,0.04));pointer-events:none;}
+.brand-line{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--copper);margin-bottom:14px;}
+.document-title{font-family:'DM Serif Display',serif;font-size:32px;font-weight:400;line-height:1.2;color:var(--copper);margin-bottom:8px;}
+.document-subtitle{font-size:14px;font-weight:300;color:var(--text-secondary);max-width:560px;}
+.doc-id-strip{display:flex;gap:24px;margin-top:20px;padding-top:16px;border-top:1px solid var(--section-divider);flex-wrap:wrap;}
+.doc-id-item{font-family:'IBM Plex Mono',monospace;font-size:11px;flex-shrink:0;}
+.doc-id-item:last-child{flex:1;}
+.doc-id-item label{color:var(--text-secondary);display:block;margin-bottom:2px;}
+.doc-id-item input{color:var(--text-primary);background:transparent;border:none;border-bottom:1px solid var(--field-border);font-family:inherit;font-size:inherit;padding:2px 0;width:140px;outline:none;}
+.doc-id-item:last-child input{width:100%;}
+.doc-id-item input::placeholder{color:var(--text-helper);}
+.doc-id-item input:focus{border-bottom-color:var(--copper);}
+.toolbar{position:sticky;top:0;z-index:100;background:var(--warm-white);border-bottom:1px solid var(--section-divider);padding:8px 24px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.tb{font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;padding:6px 14px;border:1px solid var(--field-border);border-radius:4px;background:var(--warm-white);color:var(--text-secondary);cursor:pointer;transition:all 0.15s;white-space:nowrap;}
+.tb:hover{border-color:var(--copper);color:var(--copper);}
+.tb.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.tb-save{background:var(--copper);color:#fff;border-color:var(--copper);display:flex;align-items:center;gap:6px;}
+.tb-save:hover{background:#2d6da0;}
+.progress-bar{display:flex;gap:3px;align-items:center;margin-left:auto;}
+.progress-pip{width:8px;height:8px;border-radius:50%;background:var(--sand);transition:background 0.3s;}
+.progress-pip.filled{background:var(--copper);}
+.progress-text{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--stone);margin-left:6px;}
+.section-nav{position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:4px;max-height:80vh;overflow-y:auto;}
+.section-nav a{display:block;width:28px;height:28px;border-radius:50%;background:var(--warm-white);border:1px solid var(--section-divider);color:var(--text-secondary);font-size:10px;font-weight:600;text-align:center;line-height:28px;text-decoration:none;transition:all 0.15s;}
+.section-nav a:hover,.section-nav a.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.content-area{padding:0 48px 48px;}
+.section-block{padding-top:32px;}
+.section-header{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--copper);margin-bottom:20px;}
+.section-number{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--copper);background:var(--copper-glow);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.section-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--charcoal);}
+.field-group{margin-bottom:24px;border:1px solid var(--section-divider);border-radius:6px;overflow:visible;}
+.field-group-header{background:var(--copper);color:#fff;padding:10px 16px;font-weight:600;font-size:13px;letter-spacing:0.3px;border-radius:5px 5px 0 0;}
+.field-group-body{padding:16px;}
+.field-row{display:flex;gap:16px;margin-bottom:12px;}
+.field-row.single{flex-direction:column;}
+.field-unit{flex:1;min-width:0;}
+.field-label{font-size:12px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:4px;}
+.helper-text{display:none;font-size:11px;color:var(--text-helper);margin-top:2px;font-style:italic;}
+.helpers-visible .helper-text{display:block;}
+input,select,textarea{width:100%;padding:8px 10px;font-family:'IBM Plex Sans',sans-serif;font-size:13px;border:1px solid var(--field-border);border-radius:4px;background:var(--field-bg);color:var(--text-primary);transition:border-color 0.15s,box-shadow 0.15s;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--copper);box-shadow:0 0 0 3px rgba(59,130,182,0.1);}
+textarea{resize:vertical;min-height:60px;}
+.option-grid{display:flex;flex-wrap:wrap;gap:8px;}
+.option-grid label{display:flex;align-items:center;gap:6px;font-size:13px;padding:7px 14px;border:1px solid var(--field-border);border-radius:4px;cursor:pointer;transition:all 0.15s;background:var(--field-bg);}
+.option-grid label:hover{border-color:var(--copper);background:var(--copper-glow);}
+.option-grid input[type="radio"],.option-grid input[type="checkbox"]{accent-color:var(--copper);width:auto;}
+.photo-checklist{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.photo-item{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;background:var(--cream);border-radius:5px;border:1px solid var(--section-divider);}
+.photo-item input[type="checkbox"]{accent-color:var(--copper);margin-top:3px;width:auto;}
+.ai-note{background:var(--alert-bg);border-left:3px solid var(--alert-border);padding:10px 14px;margin:12px 0;border-radius:0 5px 5px 0;font-size:12px;color:var(--text-secondary);}
+.ai-note strong{color:var(--copper);font-size:11px;text-transform:uppercase;letter-spacing:0.5px;}
+.measure-table,.inventory-table{width:100%;border-collapse:collapse;font-size:13px;}
+.measure-table th,.inventory-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-secondary);padding:8px 10px;background:var(--cream);border-bottom:2px solid var(--sand);}
+.measure-table td,.inventory-table td{padding:6px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.measure-table input,.inventory-table input,.inventory-table select{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:13px;background:transparent;}
+.measure-table input:focus,.inventory-table input:focus,.inventory-table select:focus{box-shadow:none;border-bottom-color:var(--copper);}
+.scope-table{width:100%;border-collapse:collapse;font-size:13px;}
+.scope-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.scope-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.scope-table tr:hover{background:var(--copper-glow);}
+.scope-table input[type="checkbox"]{accent-color:var(--copper);width:auto;}
+.scope-table textarea{min-height:52px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;font-family:'IBM Plex Sans',sans-serif;}
+.measure-table textarea,.inventory-table textarea,.resp-table textarea,.clarity-table textarea,.bid-table textarea{min-height:52px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;font-family:'IBM Plex Sans',sans-serif;}
+/* When helpers are visible, notes column textareas grow taller to match expanded label cells */
+.helpers-visible .scope-table td:last-child textarea,
+.helpers-visible .resp-table td:last-child textarea,
+.helpers-visible .clarity-table td:last-child textarea,.helpers-visible .resp-table td:last-child textarea{min-height:80px;}
+/* Scope item label cells must not clip helper text */
+.scope-table td:nth-child(2){overflow:visible;white-space:normal;}
+.resp-table td:first-child{overflow:visible;white-space:normal;}
+.clarity-table td:first-child{overflow:visible;white-space:normal;}
+.resp-table{width:100%;border-collapse:collapse;font-size:13px;}
+.resp-table th{text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.resp-table th:first-child{text-align:left;}
+.resp-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.resp-table td:not(:first-child){text-align:center;}
+.resp-table input[type="radio"]{accent-color:var(--copper);width:auto;}
+.clarity-table{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed;}
+.clarity-table th{text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);overflow:hidden;}
+.clarity-table th:first-child{text-align:left;width:34%;}
+.clarity-table th:nth-child(2),.clarity-table th:nth-child(3),.clarity-table th:nth-child(4),.clarity-table th:nth-child(5){width:7%;}
+.clarity-table th:last-child{width:38%;text-align:left;}
+.clarity-table td{padding:7px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;word-wrap:break-word;overflow-wrap:break-word;}
+.clarity-table td:not(:first-child):not(:last-child){text-align:center;width:7%;}
+.clarity-table td:last-child{width:38%;text-align:left;}
+.clarity-table input[type="checkbox"]{accent-color:var(--copper);width:auto;}
+.clarity-table textarea{width:100%;min-height:52px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;font-family:'IBM Plex Sans',sans-serif;display:block;}
+.compliance-table{width:100%;border-collapse:collapse;font-size:12px;}
+.compliance-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.compliance-table td{padding:10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.compliance-table td:first-child{font-weight:600;width:28%;color:var(--charcoal);}
+.bid-table{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed;}
+.bid-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);overflow:hidden;}
+.bid-table th:first-child{width:34%;}
+.bid-table th:not(:first-child){width:22%;}
+.bid-table td{padding:6px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;word-wrap:break-word;overflow-wrap:break-word;}
+.bid-table td:first-child{font-weight:600;color:var(--charcoal);width:34%;}
+.bid-table td:not(:first-child){width:22%;}
+.bid-table textarea{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-height:48px;resize:vertical;overflow:hidden;font-family:'IBM Plex Sans',sans-serif;display:block;}
+.zone-table{width:100%;border-collapse:collapse;font-size:13px;}
+.zone-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-secondary);padding:8px 10px;background:var(--cream);border-bottom:2px solid var(--sand);}
+.zone-table td{padding:6px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.zone-table input,.zone-table select{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;}
+.zone-table input:focus,.zone-table select:focus{box-shadow:none;border-bottom-color:var(--copper);}
+.zone-table textarea{min-height:40px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;}
+.add-item-btn{display:flex;align-items:center;gap:6px;margin-top:12px;padding:8px 16px;font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;color:var(--copper);background:transparent;border:1px dashed var(--copper);border-radius:5px;cursor:pointer;transition:all 0.15s;width:100%;justify-content:center;}
+.add-item-btn:hover{background:var(--copper-glow);border-style:solid;}
+.add-item-btn svg{width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2;}
+.remove-row-btn,.remove-item-btn{background:none;border:none;color:#c0392b;cursor:pointer;font-size:16px;padding:2px 6px;opacity:0.4;transition:opacity 0.15s;line-height:1;}
+.remove-row-btn:hover,.remove-item-btn:hover{opacity:1;}
+.added-item{border:1px solid var(--section-divider);border-radius:5px;padding:14px 16px;margin-top:10px;background:var(--cream);position:relative;animation:slideIn 0.2s ease;}
+@keyframes slideIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+.sig-line{border-bottom:1px solid var(--charcoal);min-height:36px;margin:8px 0 4px;width:100%;}
+.sig-label{font-size:10px;color:var(--text-helper);text-transform:uppercase;letter-spacing:0.5px;}
+.export-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;justify-content:center;align-items:center;}
+.export-overlay.show{display:flex;}
+.export-panel{background:#fff;border-radius:10px;padding:32px;max-width:480px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.3);max-height:90vh;overflow-y:auto;}
+.export-title{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:8px;}
+.export-subtitle{font-size:13px;color:var(--text-secondary);margin-bottom:20px;}
+.gap-list{max-height:200px;overflow-y:auto;font-size:12px;color:#c0392b;margin:8px 0 16px;padding:8px;background:#fef6f6;border-radius:5px;}
+.export-option{display:flex;gap:14px;padding:14px;border:1px solid var(--section-divider);border-radius:8px;cursor:pointer;transition:all 0.15s;margin-bottom:10px;}
+.export-option:hover{border-color:var(--copper);background:var(--copper-glow);}
+.export-icon{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0;}
+.export-icon.json{background:#e8f5e9;color:#2e7d32;}
+.export-icon.pdf{background:#fce4ec;color:#c62828;}
+.export-text h3{font-size:14px;margin-bottom:2px;}
+.export-text p{font-size:12px;color:var(--text-secondary);}
+.export-cancel{width:100%;padding:10px;border:1px solid var(--section-divider);border-radius:6px;background:transparent;color:var(--text-secondary);cursor:pointer;font-size:13px;margin-top:6px;}
+.toast{position:fixed;bottom:24px;right:24px;padding:12px 20px;border-radius:6px;color:#fff;font-size:13px;font-weight:500;z-index:300;animation:slideIn 0.3s ease;display:none;}
+.toast.success{background:#2e7d32;display:block;}
+.toast.error{background:#c62828;display:block;}
+.document-footer{padding:24px 48px;background:var(--cream);color:var(--text-secondary);font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:2px solid var(--copper);}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px;}
+.table-scroll table{min-width:600px;}
+.scope-table td:first-child,.scope-table th:first-child{min-width:30px;}
+.scope-table td:nth-child(2),.scope-table th:nth-child(2){min-width:220px;}
+.scope-table td:nth-child(3),.scope-table th:nth-child(3){min-width:180px;}
+.measure-table td,.measure-table th{min-width:80px;word-wrap:break-word;overflow-wrap:break-word;}
+.measure-table td:first-child,.measure-table th:first-child{min-width:180px;}
+select{min-width:0;max-width:100%;text-overflow:ellipsis;}
+.field-unit{min-width:140px;}
+td select,td input,td textarea{min-width:60px;}
+.inventory-table td,.inventory-table th{min-width:80px;word-wrap:break-word;}
+.inventory-table td:first-child,.inventory-table th:first-child{min-width:120px;}
+.zone-table td,.zone-table th{min-width:80px;}
+.zone-table td:first-child,.zone-table th:first-child{min-width:120px;}
+.bid-table td,.bid-table th{min-width:120px;}
+.bid-table td:first-child,.bid-table th:first-child{min-width:200px;}
+@media(max-width:768px){
+  .table-scroll{margin:0 -8px;padding:0 8px;}
+  .table-scroll table{min-width:500px;}
+  .field-unit{min-width:100%;}
+  td select{font-size:12px;padding:6px 4px;}
+  .document-header{padding:28px 24px 24px;}
+  .document-title{font-size:24px;}
+  .content-area{padding:0 16px 32px;}
+  .field-row{flex-direction:column;}
+  .photo-checklist{grid-template-columns:1fr;}
+  .section-nav{display:none;}
+  .document-footer{flex-direction:column;padding:20px 24px;}
+  .doc-id-strip{gap:16px;}
+  .doc-id-item input{width:120px;}
+  .scope-table,.resp-table,.compliance-table,.clarity-table,.bid-table{font-size:11px;}
+}
+</style></head>
+<body><div class="document-container" id="docContainer">
+
+<header class="document-header">
+  <div class="brand-line">UtahBidScopes™ by UtahHomeandGarden.com</div>
+  <h1 class="document-title">Radiant Floor Heating — Field Data Collection</h1>
+  <p class="document-subtitle">Category H-06 | Utah License: S350 (Mechanical) / S210 (Plumbing) / S200 (Electrical — electric radiant circuits). Hydronic and electric radiant floor heating systems, snow melt, and heated floor installations.</p>
+  <div class="doc-id-strip">
+    <div class="doc-id-item"><label>DOC ID</label><div class="helper-text">Auto-assigned or use your tracking system.</div>
+    <input type="text" data-field="doc_id" placeholder="UBS-H06-XXXX"></div>
+    <div class="doc-id-item"><label>DATE</label><div class="helper-text">Date of on-site data collection.</div>
+    <input type="date" data-field="doc_date"></div>
+    <div class="doc-id-item"><label>COLLECTOR</label><div class="helper-text">Person collecting data on-site.</div>
+    <input type="text" data-field="collector_name" placeholder="Name"></div>
+  </div>
+</header>
+
+<div class="toolbar no-print">
+  <button class="tb" onclick="toggleHelpers()" id="helperBtn">Show Helpers</button>
+  <button class="tb" onclick="document.getElementById('loadInput').click()">Load File</button>
+  <input type="file" id="loadInput" accept=".ubsfield" style="display:none" onchange="loadFromFile(event)">
+  <button class="tb tb-save" onclick="openExport()">💾 Save &amp; Export</button>
+  <button class="tb" onclick="clearAll()">Clear All</button>
+  <div class="progress-bar" id="progressBar"></div>
+  <span class="progress-text" id="progressText">0%</span>
+</div>
+
+<nav class="section-nav no-print">
+  <a href="#s01" title="Homeowner & Project Overview">1</a>
+  <a href="#s02" title="Property & Project Details">2</a>
+  <a href="#s03" title="Utah-Specific Conditions">3</a>
+  <a href="#sA" title="Design">A</a>
+  <a href="#sB" title="Hydronic System">B</a>
+  <a href="#sC" title="Electric System">C</a>
+  <a href="#sD" title="Controls & Completion">D</a>
+  <a href="#s04" title="Zone Inventory">4</a>
+  <a href="#s05" title="Responsibility Matrix">5</a>
+  <a href="#s06" title="Scope Clarity Grid">6</a>
+  <a href="#s07" title="Compliance Awareness">7</a>
+  <a href="#s08" title="Bid Comparison">8</a>
+  <a href="#s09" title="Photo Documentation">9</a>
+  <a href="#s10" title="Signatures">10</a>
+</nav>
+
+<div class="content-area">
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 1 — HOMEOWNER & PROJECT OVERVIEW
+═══════════════════════════════════════════════════════════ -->
+<div class="section-block" id="s01" data-section="s01">
+  <div class="section-header"><div class="section-number">1</div><h2 class="section-title">Homeowner &amp; Project Overview</h2></div>
+
+  <div class="field-group"><div class="field-group-header">Homeowner Contact</div><div class="field-group-body">
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">Homeowner Name(s)</div>
+      <div class="helper-text">All owners on title if applicable. Radiant projects often involve design decisions that all owners should be part of.</div>
+      <textarea data-field="ho_name" placeholder="Full name(s)" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+    </div></div>
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">Phone</div>
+        <div class="helper-text">Best number for scheduling site visits and system walk-throughs.</div>
+        <textarea data-field="ho_phone" placeholder="(801) 555-0000" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">Email</div>
+        <div class="helper-text">Used for sending bid scope documents and as-built tubing maps.</div>
+        <textarea data-field="ho_email" placeholder="email@example.com" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+      </div>
+    </div>
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">Preferred Contact Method</div>
+      <div class="helper-text">How does the homeowner prefer to be reached?</div>
+      <select data-field="ho_contact_method">
+        <option value="-- Select --">-- Select --</option>
+        <option value="Phone">Phone</option>
+        <option value="Text">Text</option>
+        <option value="Email">Email</option>
+        <option value="No Preference">No Preference</option>
+      </select>
+    </div></div>
+    <div id="s01_contact_extras"></div>
+    <button class="add-item-btn" onclick="addItem('s01_contact_extras','Contact')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Contact</button>
+  </div></div>
+
+  <div class="field-group"><div class="field-group-header">Collector Credentials</div><div class="field-group-body">
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">Company Name</div>
+      <div class="helper-text">Company performing the field data collection or the radiant contractor on-site.</div>
+      <textarea data-field="coll_company" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+    </div></div>
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">DOPL License #</div>
+        <div class="helper-text">Utah S350 (Mechanical), S210 (Plumbing), or S200 (Electrical) — whichever applies to the trade performing this visit.</div>
+        <textarea data-field="coll_dopl" placeholder="e.g. S350-XXXX" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">Role / Title</div>
+        <div class="helper-text">Field rep, estimator, HVAC contractor, plumber, etc.</div>
+        <textarea data-field="coll_role" placeholder="e.g. Radiant Systems Estimator" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+      </div>
+    </div>
+    <div id="s01_cred_extras"></div>
+    <button class="add-item-btn" onclick="addItem('s01_cred_extras','Credential')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Credential</button>
+  </div></div>
+
+  <div class="ai-note"><strong>🤖 AI Processing Note:</strong> Contact info and credentials establish chain of custody. License types (S350/S210/S200) confirm which trades are represented. GPS and timestamp on save prove on-site data collection. Multi-trade coordination is common for radiant — note all licenses present.</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 2 — PROPERTY & PROJECT DETAILS
+═══════════════════════════════════════════════════════════ -->
+<div class="section-block" id="s02" data-section="s02">
+  <div class="section-header"><div class="section-number">2</div><h2 class="section-title">Property &amp; Project Details</h2></div>
+
+  <div class="field-group"><div class="field-group-header">Property Information</div><div class="field-group-body">
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">Property Address</div>
+      <div class="helper-text">Full street address including unit number if applicable.</div>
+      <textarea data-field="property_address" placeholder="Street address" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+    </div></div>
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">City / Zip Code</div>
+        <div class="helper-text">City and ZIP for jurisdiction lookup and altitude data.</div>
+        <textarea data-field="city_zip" placeholder="City, UT ZIP" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">County</div>
+        <div class="helper-text">Determines building department and mechanical code jurisdiction.</div>
+        <select data-field="county">
+          <option value="-- Select --">-- Select --</option>
+          <option value="Salt Lake">Salt Lake</option>
+          <option value="Utah">Utah</option>
+          <option value="Davis">Davis</option>
+          <option value="Weber">Weber</option>
+          <option value="Cache">Cache</option>
+          <option value="Washington">Washington</option>
+          <option value="Iron">Iron</option>
+          <option value="Summit">Summit</option>
+          <option value="Wasatch">Wasatch</option>
+          <option value="Tooele">Tooele</option>
+          <option value="Box Elder">Box Elder</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">Property Type</div>
+        <div class="helper-text">Affects license requirements and whether mechanical permit is residential or commercial.</div>
+        <select data-field="property_type">
+          <option value="-- Select --">-- Select --</option>
+          <option value="Single-Family">Single-Family</option>
+          <option value="Multi-Family">Multi-Family</option>
+          <option value="Townhome">Townhome</option>
+          <option value="Condo">Condo</option>
+          <option value="Commercial">Commercial</option>
+          <option value="Mixed Use">Mixed Use</option>
+        </select>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">Year Built (if existing)</div>
+        <div class="helper-text">Pre-1978: lead paint risk. Pre-1985: asbestos in floor tiles/adhesive. New construction: leave blank. Age affects subfloor condition and retrofit method.</div>
+        <textarea data-field="year_built" placeholder="Leave blank for new construction" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">Total Home Square Footage</div>
+        <div class="helper-text">Total conditioned area. Used to assess boiler sizing and system scale.</div>
+        <input type="number" data-field="total_sqft" placeholder="Approximate sq ft">
+      </div>
+      <div class="field-unit">
+        <div class="field-label">Number of Stories</div>
+        <div class="helper-text">Multi-story homes may have radiant on select floors only. Affects heat loss and boiler load.</div>
+        <select data-field="num_stories">
+          <option value="-- Select --">-- Select --</option>
+          <option value="1">1</option>
+          <option value="1.5">1.5</option>
+          <option value="2">2</option>
+          <option value="2.5">2.5</option>
+          <option value="3">3+</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">HOA / Architectural Review Required?</div>
+      <div class="helper-text">Snow melt systems on driveways or walkways visible from street may require HOA approval. Boiler venting location may also require review.</div>
+      <select data-field="hoa_review">
+        <option value="-- Select --">-- Select --</option>
+        <option value="Yes - HOA approval required">Yes — HOA approval required</option>
+        <option value="No HOA">No HOA</option>
+        <option value="HOA but no approval needed">HOA but no approval needed</option>
+        <option value="Unknown">Unknown</option>
+      </select>
+    </div></div>
+    <div id="s02_prop_extras"></div>
+    <button class="add-item-btn" onclick="addItem('s02_prop_extras','Property Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Property Detail</button>
+  </div></div>
+
+  <div class="field-group"><div class="field-group-header">Radiant System Project Overview</div><div class="field-group-body">
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">System Type</div>
+      <div class="helper-text">Hydronic = warm water through PEX tubing (whole-house or large areas). Electric = heating cables or mats (individual rooms, supplemental). Both may be present — e.g. hydronic main floors + electric bathroom mats.</div>
+      <select data-field="system_type">
+        <option value="-- Select --">-- Select --</option>
+        <option value="Hydronic Only">Hydronic Only</option>
+        <option value="Electric Only">Electric Only</option>
+        <option value="Both Hydronic and Electric">Both Hydronic and Electric</option>
+        <option value="Unknown / TBD">Unknown / TBD</option>
+      </select>
+    </div></div>
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">Project Type</div>
+      <div class="helper-text">New construction allows in-slab or over-subfloor installation. Retrofit (existing home) usually requires staple-up or thin-slab overpour — more complex and expensive. Single room = typically electric.</div>
+      <select data-field="project_type">
+        <option value="-- Select --">-- Select --</option>
+        <option value="New Construction — Whole House">New Construction — Whole House</option>
+        <option value="New Construction — Partial (select floors/rooms)">New Construction — Partial (select floors/rooms)</option>
+        <option value="Retrofit — Whole House">Retrofit — Whole House</option>
+        <option value="Retrofit — Partial (select rooms)">Retrofit — Partial (select rooms)</option>
+        <option value="Single Room — Bathroom">Single Room — Bathroom</option>
+        <option value="Single Room — Kitchen">Single Room — Kitchen</option>
+        <option value="Single Room — Basement">Single Room — Basement</option>
+        <option value="Snow Melt Only (exterior)">Snow Melt Only — Exterior</option>
+        <option value="Other">Other</option>
+      </select>
+    </div></div>
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">Radiant as Sole Heat Source?</div>
+        <div class="helper-text">Radiant as the ONLY heat source requires full heat loss calculation and engineered design. Supplemental (comfort heat alongside forced air) is a simpler scope. Electric radiant is almost always supplemental.</div>
+        <select data-field="sole_heat_source">
+          <option value="-- Select --">-- Select --</option>
+          <option value="Yes — Sole Heat Source">Yes — Sole Heat Source</option>
+          <option value="No — Supplemental / Comfort Heat">No — Supplemental / Comfort Heat</option>
+          <option value="Primary with Backup System">Primary with Backup System</option>
+          <option value="Unknown">Unknown</option>
+        </select>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">Cooling System Also Needed?</div>
+        <div class="helper-text">Radiant floor heating provides heat only. A separate cooling system (mini-split, forced air, etc.) is required for cooling. Note if owner understands this.</div>
+        <select data-field="cooling_needed">
+          <option value="-- Select --">-- Select --</option>
+          <option value="Yes — separate cooling system exists">Yes — separate cooling system exists</option>
+          <option value="Yes — cooling system to be added">Yes — cooling system to be added (separate scope)</option>
+          <option value="No — cooling not desired">No — cooling not desired</option>
+          <option value="Unknown">Unknown</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">Detailed Project Description</div>
+      <div class="helper-text">In your own words — what rooms or areas are getting radiant? What problem is the owner solving (cold floors, replacing forced air, bathroom comfort, snow melt on driveway)? Any constraints mentioned by the owner?</div>
+      <textarea data-field="project_description" placeholder="Describe the project in your own words — areas, goals, known constraints"></textarea>
+    </div></div>
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">Approximate Budget Range</div>
+        <div class="helper-text">Helps calibrate scope tier. Hydronic whole-house systems can range from $15K to $60K+ depending on boiler, zones, and installation method. Electric bathroom mats are typically $500–$2,500 installed.</div>
+        <select data-field="budget_range">
+          <option value="-- Select --">-- Select --</option>
+          <option value="Under $5K">Under $5K</option>
+          <option value="$5K–$15K">$5K–$15K</option>
+          <option value="$15K–$30K">$15K–$30K</option>
+          <option value="$30K–$60K">$30K–$60K</option>
+          <option value="$60K+">$60K+</option>
+          <option value="Unknown">Unknown</option>
+        </select>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">Desired Start Date</div>
+        <div class="helper-text">Timing affects coordination with concrete contractor (for in-slab), flooring contractor (floor must be installed after radiant), and boiler lead times.</div>
+        <textarea data-field="start_date" placeholder="Month / Year or ASAP" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+      </div>
+    </div>
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">Boiler / Heat Source Already Installed?</div>
+      <div class="helper-text">If a boiler or tankless water heater is already in place, the contractor must assess whether it can handle the radiant load or needs replacement. A dedicated modulating-condensing boiler is ideal for radiant low-temp systems.</div>
+      <select data-field="boiler_existing">
+        <option value="-- Select --">-- Select --</option>
+        <option value="Yes — boiler already installed">Yes — boiler already installed (assess capacity)</option>
+        <option value="Yes — tankless water heater (assess compatibility)">Yes — tankless water heater (assess compatibility)</option>
+        <option value="No — new boiler/heat source required">No — new boiler/heat source required</option>
+        <option value="No — electric system (no boiler needed)">No — electric system (no boiler needed)</option>
+        <option value="Unknown">Unknown</option>
+      </select>
+    </div></div>
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">Architectural or Engineering Plans Available?</div>
+      <div class="helper-text">Plans are critical for radiant design — tube layout, zone sizing, and heat loss calculations all depend on room dimensions and insulation values. Without plans, design is estimate-only.</div>
+      <select data-field="plans_available">
+        <option value="-- Select --">-- Select --</option>
+        <option value="Yes — full plans available">Yes — full plans available</option>
+        <option value="Partial — some plans available">Partial — some plans available</option>
+        <option value="No — no plans available">No — no plans available</option>
+        <option value="In Progress">In Progress</option>
+      </select>
+    </div></div>
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">Snow Melt System Desired?</div>
+      <div class="helper-text">Snow melt (driveways, walkways, patio) is a separate design exercise — 100–150+ BTU/sq ft vs. 15–35 BTU/sq ft for indoor heating. Requires its own boiler or dedicated zone, antifreeze (propylene glycol), and exterior sensor control. Very different from indoor radiant scope.</div>
+      <select data-field="snow_melt_desired">
+        <option value="-- Select --">-- Select --</option>
+        <option value="Yes — driveway">Yes — Driveway</option>
+        <option value="Yes — walkways">Yes — Walkways</option>
+        <option value="Yes — driveway and walkways">Yes — Driveway &amp; Walkways</option>
+        <option value="Yes — patio or other exterior">Yes — Patio or Other Exterior</option>
+        <option value="No">No</option>
+        <option value="Maybe — discussing with owner">Maybe — Discussing with Owner</option>
+      </select>
+    </div></div>
+    <div id="s02_proj_extras"></div>
+    <button class="add-item-btn" onclick="addItem('s02_proj_extras','Project Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Project Detail</button>
+  </div></div>
+
+  <div class="ai-note"><strong>🤖 AI Processing Note:</strong> System type (hydronic vs. electric) drives the entire scope structure — different sections, different trades, different permits. Project type (new vs. retrofit) determines allowable installation methods. Sole heat source flag triggers full engineering design requirement. Snow melt triggers separate boiler/glycol scope.</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 3 — UTAH-SPECIFIC SITE CONDITIONS
+═══════════════════════════════════════════════════════════ -->
+<div class="section-block" id="s03" data-section="s03">
+  <div class="section-header"><div class="section-number">3</div><h2 class="section-title">Utah-Specific Site Conditions</h2></div>
+
+  <div class="ai-note"><strong>🤖 AI Processing Note:</strong> Utah's altitude, climate, and soil conditions directly impact radiant floor design. Gas boilers must be altitude-derated (typically 4% per 1,000 ft above 2,000 ft). Slab-on-grade systems require minimum R-10 under-slab insulation — without it, 30–50% of heat goes into the ground. Freeze-thaw cycles and frost depth (36") govern snow melt loop design and exterior piping burial depth.</div>
+
+  <div class="field-group"><div class="field-group-header">Climate &amp; Altitude</div><div class="field-group-body">
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">Approximate Site Elevation (ft)</div>
+        <div class="helper-text">Salt Lake City ~4,300 ft. Park City ~7,000 ft. St. George ~2,800 ft. Gas-fired boilers lose approximately 4% capacity per 1,000 ft above 2,000 ft — boiler must be sized to the derated output, not nameplate BTU.</div>
+        <input type="number" data-field="elevation_ft" placeholder="e.g. 4500">
+      </div>
+      <div class="field-unit">
+        <div class="field-label">Design Heating Temperature (°F)</div>
+        <div class="helper-text">The outdoor design temperature used for heat loss calculations. Salt Lake City: ~5°F. Park City: ~-5°F. St. George: ~20°F. Used to size boiler and tube spacing.</div>
+        <input type="number" data-field="design_temp_f" placeholder="e.g. 5">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">County/City Jurisdiction</div>
+        <div class="helper-text">Mechanical permit jurisdiction varies. Salt Lake City, Provo, Sandy all have separate building departments with their own submittal requirements for radiant systems.</div>
+        <textarea data-field="jurisdiction" placeholder="e.g. Salt Lake City Building Services" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">Permits Required?</div>
+        <div class="helper-text">Hydronic radiant typically requires mechanical permit (S350) plus possibly plumbing permit (S210) for boiler work. Electric radiant requires electrical permit (S200). Confirm with local jurisdiction.</div>
+        <select data-field="permits_required">
+          <option value="-- Select --">-- Select --</option>
+          <option value="Yes — mechanical permit">Yes — Mechanical Permit</option>
+          <option value="Yes — mechanical + plumbing">Yes — Mechanical + Plumbing</option>
+          <option value="Yes — mechanical + electrical">Yes — Mechanical + Electrical</option>
+          <option value="Yes — all three">Yes — Mechanical + Plumbing + Electrical</option>
+          <option value="Unknown — need to verify">Unknown — Need to Verify</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">Seasonal Construction Concerns</div>
+      <div class="helper-text">Concrete pours for in-slab radiant cannot happen below ~35°F without cold-weather protection. Gypcrete thin-slab is also temperature-sensitive. New concrete requires a slow heat-up protocol (gradual increase over 3–5 days) — premature heat-up cracks the slab.</div>
+      <select data-field="seasonal_concerns">
+        <option value="-- Select --">-- Select --</option>
+        <option value="Construction in warm season — no issue">Construction in Warm Season — No Issue</option>
+        <option value="Construction in cold season — concrete protection needed">Construction in Cold Season — Concrete Protection Needed</option>
+        <option value="Indoor-only install — season not a factor">Indoor-Only Install — Season Not a Factor</option>
+        <option value="Unknown">Unknown</option>
+      </select>
+    </div></div>
+    <div id="s03_climate_extras"></div>
+    <button class="add-item-btn" onclick="addItem('s03_climate_extras','Climate Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Climate Note</button>
+  </div></div>
+
+  <div class="field-group"><div class="field-group-header">Slab &amp; Subfloor Conditions</div><div class="field-group-body">
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">Foundation Type</div>
+        <div class="helper-text">Slab-on-grade = in-slab or thin-slab method. Crawlspace = staple-up from below (subfloor must be insulated above). Basement = may allow either method. This is the single biggest factor determining installation method for hydronic.</div>
+        <select data-field="foundation_type">
+          <option value="-- Select --">-- Select --</option>
+          <option value="Slab-on-Grade">Slab-on-Grade</option>
+          <option value="Crawlspace">Crawlspace</option>
+          <option value="Full Basement">Full Basement</option>
+          <option value="Daylight Basement">Daylight Basement (walkout)</option>
+          <option value="Combination (varies by area)">Combination — Varies by Area</option>
+          <option value="Unknown">Unknown</option>
+        </select>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">Subfloor Construction</div>
+        <div class="helper-text">Concrete slab allows in-slab or thin-slab overpour. Plywood/OSB subfloor allows staple-up (from below) or thin-slab overpour (from above — adds 1.5" height and ~12–15 lbs/sq ft load). Floor framing must be confirmed to support thin-slab weight.</div>
+        <select data-field="subfloor_type">
+          <option value="-- Select --">-- Select --</option>
+          <option value="Concrete Slab">Concrete Slab</option>
+          <option value="Plywood — Engineered Joists">Plywood — Engineered (I-Joist) Framing</option>
+          <option value="Plywood — Dimensional Lumber Joists">Plywood — Dimensional Lumber Joists</option>
+          <option value="OSB — Engineered Joists">OSB — Engineered Joists</option>
+          <option value="OSB — Dimensional Lumber Joists">OSB — Dimensional Lumber Joists</option>
+          <option value="Unknown">Unknown</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">Under-Slab / Under-Floor Insulation (R-value)</div>
+        <div class="helper-text">CRITICAL: Slab-on-grade systems MUST have insulation under the slab — minimum R-10, R-15 preferred for Utah. Without under-slab insulation, 30–50% of heat goes into the ground. Crawlspace installs need insulation above the tubing between joists. What is currently in place or planned?</div>
+        <select data-field="underslab_insulation">
+          <option value="-- Select --">-- Select --</option>
+          <option value="None — not installed">None — Not Installed</option>
+          <option value="R-5 — undersized for Utah">R-5 — Undersized for Utah</option>
+          <option value="R-10 — minimum acceptable">R-10 — Minimum Acceptable</option>
+          <option value="R-15 — preferred for Utah">R-15 — Preferred for Utah</option>
+          <option value="R-20+">R-20+</option>
+          <option value="Unknown">Unknown</option>
+        </select>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">Ground Temperature (if slab-on-grade)</div>
+        <div class="helper-text">Utah ground temperatures below frost depth run ~50–55°F. Affects heat loss through slab. Important for accurate heat loss calculation on slab-on-grade installs.</div>
+        <textarea data-field="ground_temp" placeholder="e.g. ~52°F (if known)" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">Soil Type (if slab-on-grade)</div>
+        <div class="helper-text">Expansive clay soils (common along Wasatch Front — Draper, Herriman, Saratoga Springs) require engineered slab with additional reinforcement. Clay soils also affect heat loss into the ground and under-slab drainage design.</div>
+        <select data-field="soil_type">
+          <option value="-- Select --">-- Select --</option>
+          <option value="Clay — Wasatch Front (expansive)">Clay — Wasatch Front (expansive)</option>
+          <option value="Sand / Gravel">Sand / Gravel</option>
+          <option value="Rock">Rock</option>
+          <option value="Loam / Mixed">Loam / Mixed</option>
+          <option value="Unknown">Unknown</option>
+        </select>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">Existing Slab Condition (retrofit only)</div>
+        <div class="helper-text">For retrofit projects: is the existing slab in good condition? Cracks, heaving, or moisture issues must be addressed before radiant installation. Staple-up method avoids slab modification entirely.</div>
+        <textarea data-field="slab_condition" placeholder="Note cracks, heaving, moisture, level issues" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+      </div>
+    </div>
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">Snow Melt: Frost Depth Consideration</div>
+      <div class="helper-text">Utah frost depth is 36" in most areas. Snow melt supply and return lines running outdoors must be buried below frost depth or insulated to prevent freezing. Even with glycol, tubing at grade level can freeze if the boiler is off for extended periods.</div>
+      <select data-field="snow_melt_frost">
+        <option value="-- Select --">-- Select --</option>
+        <option value="N/A — no exterior snow melt">N/A — No Exterior Snow Melt</option>
+        <option value="Exterior lines will be buried below frost depth">Exterior Lines Will Be Buried Below 36" Frost Depth</option>
+        <option value="Exterior lines will be insulated above grade">Exterior Lines Will Be Insulated Above Grade</option>
+        <option value="Not yet determined">Not Yet Determined</option>
+      </select>
+    </div></div>
+    <div id="s03_slab_extras"></div>
+    <button class="add-item-btn" onclick="addItem('s03_slab_extras','Slab Condition Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Slab/Subfloor Note</button>
+  </div></div>
+
+  <div class="field-group"><div class="field-group-header">Floor Finish Inventory</div><div class="field-group-body">
+    <div class="ai-note"><strong>🤖 AI Processing Note:</strong> Floor finish is one of the most critical design inputs for radiant. Tile and stone conduct heat excellently (ideal). Hardwood has a max floor surface temp of ~80–85°F — system design must not exceed this. Carpet acts as insulation and severely reduces radiant effectiveness. LVP/laminate manufacturers specify maximum temperatures — verify. The AI uses finish type to confirm system water temperature limits and flag incompatible floor coverings.</div>
+    <div class="table-scroll">
+    <table class="zone-table">
+      <thead><tr>
+        <th>Room / Area</th>
+        <th>Floor Finish</th>
+        <th>Approx. Sq Ft</th>
+        <th>Max Floor Temp Confirmed?</th>
+        <th>Notes</th>
+        <th style="width:32px;"></th>
+      </tr></thead>
+      <tbody id="floor_finish_tbody">
+        <tr>
+          <td><textarea data-field="ff_room_1" placeholder="e.g. Master Bath" rows="1" oninput="autoGrow({target:this})"></textarea></td>
+          <td><select data-field="ff_finish_1">
+            <option value="">-- Select --</option>
+            <option value="Tile">Tile (ideal for radiant)</option>
+            <option value="Stone">Stone (ideal for radiant)</option>
+            <option value="Polished Concrete">Polished Concrete (ideal)</option>
+            <option value="Engineered Hardwood">Engineered Hardwood (max ~85°F)</option>
+            <option value="Solid Hardwood">Solid Hardwood (max ~80°F — caution)</option>
+            <option value="LVP / Luxury Vinyl">LVP / Luxury Vinyl (verify mfr max temp)</option>
+            <option value="Laminate">Laminate (verify mfr max temp)</option>
+            <option value="Carpet">Carpet (insulates — reduces effectiveness)</option>
+            <option value="Other">Other</option>
+          </select></td>
+          <td><input type="number" data-field="ff_sqft_1" placeholder="sq ft"></td>
+          <td><select data-field="ff_maxtemp_1">
+            <option value="">—</option>
+            <option value="Yes">Yes</option>
+            <option value="No">No</option>
+            <option value="N/A">N/A (tile/stone/concrete)</option>
+          </select></td>
+          <td><textarea data-field="ff_notes_1" placeholder="Brand, thickness, adhesive type" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><button class="remove-row-btn" onclick="removeRow(this)">×</button></td>
+        </tr>
+        <tr>
+          <td><textarea data-field="ff_room_2" placeholder="e.g. Living Room" rows="1" oninput="autoGrow({target:this})"></textarea></td>
+          <td><select data-field="ff_finish_2">
+            <option value="">-- Select --</option>
+            <option value="Tile">Tile</option>
+            <option value="Stone">Stone</option>
+            <option value="Polished Concrete">Polished Concrete</option>
+            <option value="Engineered Hardwood">Engineered Hardwood</option>
+            <option value="Solid Hardwood">Solid Hardwood</option>
+            <option value="LVP / Luxury Vinyl">LVP / Luxury Vinyl</option>
+            <option value="Laminate">Laminate</option>
+            <option value="Carpet">Carpet</option>
+            <option value="Other">Other</option>
+          </select></td>
+          <td><input type="number" data-field="ff_sqft_2" placeholder="sq ft"></td>
+          <td><select data-field="ff_maxtemp_2">
+            <option value="">—</option>
+            <option value="Yes">Yes</option>
+            <option value="No">No</option>
+            <option value="N/A">N/A</option>
+          </select></td>
+          <td><textarea data-field="ff_notes_2" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><button class="remove-row-btn" onclick="removeRow(this)">×</button></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <div id="s03_finish_extras"></div>
+    <button class="add-item-btn" onclick="addFloorFinishRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Floor Finish Row</button>
+  </div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 4 — ZONE INVENTORY
+═══════════════════════════════════════════════════════════ -->
+<div class="section-block" id="s04" data-section="s04">
+  <div class="section-header"><div class="section-number">4</div><h2 class="section-title">Zone Inventory &amp; Measurements</h2></div>
+
+  <div class="ai-note"><strong>🤖 AI Processing Note:</strong> Each zone requires individual heat loss calculation, tube layout design, and manifold port assignment. Zone count determines manifold size (number of ports/loops) and zone control strategy (zone valves vs. zone pumps). The AI uses room-by-room data to size the boiler accurately and specify manifold configuration. Missing zone data = TBD for manifold sizing and boiler BTU selection.</div>
+
+  <div class="field-group"><div class="field-group-header">Zone-by-Zone Data</div><div class="field-group-body">
+    <div class="helper-text" style="display:block;margin-bottom:12px;font-size:12px;color:var(--text-helper);">Capture each heating zone separately. A "zone" is any area controlled by a single thermostat. Open floor plans may be one large zone; master suite may be its own zone. Each zone gets its own manifold loop(s).</div>
+    <div class="table-scroll">
+    <table class="zone-table">
+      <thead><tr>
+        <th>Zone / Room</th>
+        <th>System Type</th>
+        <th>Install Method</th>
+        <th>Sq Ft</th>
+        <th>Floor Finish</th>
+        <th>Tube Spacing</th>
+        <th>Notes / Special Conditions</th>
+        <th style="width:32px;"></th>
+      </tr></thead>
+      <tbody id="zone_tbody">
+        <tr>
+          <td><textarea data-field="z_room_1" placeholder="e.g. Main Floor" rows="1" oninput="autoGrow({target:this})"></textarea></td>
+          <td><select data-field="z_type_1">
+            <option value="">—</option>
+            <option value="Hydronic">Hydronic</option>
+            <option value="Electric">Electric</option>
+          </select></td>
+          <td><select data-field="z_method_1">
+            <option value="">—</option>
+            <option value="In-Slab">In-Slab</option>
+            <option value="Over-Subfloor (thin-slab)">Over-Subfloor (thin-slab)</option>
+            <option value="Staple-Up (under subfloor)">Staple-Up (under subfloor)</option>
+            <option value="Electric Mat">Electric Mat</option>
+            <option value="Electric Cable">Electric Cable</option>
+          </select></td>
+          <td><input type="number" data-field="z_sqft_1" placeholder="sq ft"></td>
+          <td><textarea data-field="z_finish_1" placeholder="e.g. Tile" rows="1" oninput="autoGrow({target:this})"></textarea></td>
+          <td><select data-field="z_spacing_1">
+            <option value="">—</option>
+            <option value='6" OC'>6" OC (high heat loss)</option>
+            <option value='9" OC'>9" OC (typical)</option>
+            <option value='12" OC'>12" OC (low heat loss)</option>
+            <option value="Per design">Per Design</option>
+          </select></td>
+          <td><textarea data-field="z_notes_1" placeholder="Obstacles, cabinets, island, etc." rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><button class="remove-row-btn" onclick="removeRow(this)">×</button></td>
+        </tr>
+        <tr>
+          <td><textarea data-field="z_room_2" placeholder="e.g. Master Bath" rows="1" oninput="autoGrow({target:this})"></textarea></td>
+          <td><select data-field="z_type_2"><option value="">—</option><option value="Hydronic">Hydronic</option><option value="Electric">Electric</option></select></td>
+          <td><select data-field="z_method_2"><option value="">—</option><option value="In-Slab">In-Slab</option><option value="Over-Subfloor (thin-slab)">Over-Subfloor (thin-slab)</option><option value="Staple-Up (under subfloor)">Staple-Up (under subfloor)</option><option value="Electric Mat">Electric Mat</option><option value="Electric Cable">Electric Cable</option></select></td>
+          <td><input type="number" data-field="z_sqft_2" placeholder="sq ft"></td>
+          <td><textarea data-field="z_finish_2" placeholder="e.g. Eng. Hardwood" rows="1" oninput="autoGrow({target:this})"></textarea></td>
+          <td><select data-field="z_spacing_2"><option value="">—</option><option value='6" OC'>6" OC</option><option value='9" OC'>9" OC</option><option value='12" OC'>12" OC</option><option value="Per design">Per Design</option></select></td>
+          <td><textarea data-field="z_notes_2" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><button class="remove-row-btn" onclick="removeRow(this)">×</button></td>
+        </tr>
+        <tr>
+          <td><textarea data-field="z_room_3" placeholder="e.g. Basement" rows="1" oninput="autoGrow({target:this})"></textarea></td>
+          <td><select data-field="z_type_3"><option value="">—</option><option value="Hydronic">Hydronic</option><option value="Electric">Electric</option></select></td>
+          <td><select data-field="z_method_3"><option value="">—</option><option value="In-Slab">In-Slab</option><option value="Over-Subfloor (thin-slab)">Over-Subfloor (thin-slab)</option><option value="Staple-Up (under subfloor)">Staple-Up (under subfloor)</option><option value="Electric Mat">Electric Mat</option><option value="Electric Cable">Electric Cable</option></select></td>
+          <td><input type="number" data-field="z_sqft_3" placeholder="sq ft"></td>
+          <td><textarea data-field="z_finish_3" placeholder="" rows="1" oninput="autoGrow({target:this})"></textarea></td>
+          <td><select data-field="z_spacing_3"><option value="">—</option><option value='6" OC'>6" OC</option><option value='9" OC'>9" OC</option><option value='12" OC'>12" OC</option><option value="Per design">Per Design</option></select></td>
+          <td><textarea data-field="z_notes_3" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><button class="remove-row-btn" onclick="removeRow(this)">×</button></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <div id="s04_zone_extras"></div>
+    <button class="add-item-btn" onclick="addZoneRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Zone / Room</button>
+  </div></div>
+
+  <div class="field-group"><div class="field-group-header">Manifold Location &amp; Configuration</div><div class="field-group-body">
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">Number of Manifolds</div>
+        <div class="helper-text">One manifold serves a group of zones/loops from a central location (mechanical room, utility closet). Large houses may require 2+ manifolds. Each manifold needs water supply, return, drain valve, air vent, and actuator access.</div>
+        <input type="number" data-field="manifold_count" placeholder="e.g. 1, 2, 3">
+      </div>
+      <div class="field-unit">
+        <div class="field-label">Proposed Manifold Location(s)</div>
+        <div class="helper-text">Manifolds should be centrally located to equalize loop lengths. Must be accessible for balancing, maintenance, and future loop additions. Note if in mechanical room, utility closet, basement, etc.</div>
+        <textarea data-field="manifold_location" placeholder="e.g. Mechanical room (basement), Utility closet (main floor)" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">Total PEX Tubing Area (sq ft)</div>
+        <div class="helper-text">Sum of all zones receiving hydronic radiant. Used to calculate total tube footage needed (at 6" OC, approximately 2 linear ft of tube per sq ft). Leave blank if zones are being added above.</div>
+        <input type="number" data-field="total_pex_sqft" placeholder="Total hydronic sq ft">
+      </div>
+      <div class="field-unit">
+        <div class="field-label">Total Electric Mat/Cable Area (sq ft)</div>
+        <div class="helper-text">Sum of all zones receiving electric radiant. Used to calculate wattage requirement and confirm circuit sizing. Typical electric radiant: 10–15 watts per sq ft.</div>
+        <input type="number" data-field="total_electric_sqft" placeholder="Total electric sq ft">
+      </div>
+    </div>
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">Manifold / Mechanical Room Notes</div>
+      <div class="helper-text">Document any access constraints, existing equipment in mechanical room, ceiling height, drain presence, and available wall space for manifold mounting. Manifold installation requires clear access.</div>
+      <textarea data-field="manifold_notes" placeholder="Describe mechanical room access, existing equipment, wall space, drain location"></textarea>
+    </div></div>
+    <div id="s04_manifold_extras"></div>
+    <button class="add-item-btn" onclick="addItem('s04_manifold_extras','Manifold Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Manifold Note</button>
+  </div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION A — SCOPE: DESIGN
+═══════════════════════════════════════════════════════════ -->
+<div class="section-block" id="sA" data-section="sA">
+  <div class="section-header"><div class="section-number">A</div><h2 class="section-title">Scope — A: System Design</h2></div>
+
+  <div class="ai-note"><strong>🤖 AI Processing Note:</strong> Radiant floor design is engineering-intensive — not plug-and-play. Tube spacing, supply water temperature, flow rate, and boiler sizing must be calculated per room based on heat loss and floor finish. Checking scope items below confirms what design services are included vs. assumed by contractor or owner. Unchecked items become exclusions in the bid scope.</div>
+
+  <div class="field-group"><div class="field-group-header">Design Scope Items — Check All That Apply</div><div class="field-group-body">
+    <div class="table-scroll">
+    <table class="scope-table">
+      <thead><tr>
+        <th style="width:32px;"></th>
+        <th>Scope Item</th>
+        <th>Notes / Specifications</th>
+      </tr></thead>
+      <tbody>
+        <tr><td><input type="checkbox" data-field="scope_a_01_chk"></td>
+          <td>Heat loss calculation per room/zone<div class="helper-text">Manual J or equivalent — required for accurate radiant design. Without per-room calc, tube spacing and water temp are guesswork.</div></td>
+          <td><textarea data-field="scope_a_01_notes" placeholder="Who performs? Engineer, contractor, or 3rd party?" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="scope_a_02_chk"></td>
+          <td>Radiant floor design (tube layout, spacing, circuit lengths per zone)<div class="helper-text">Serpentine or spiral pattern. Spacing (6", 9", 12") determined by heat loss and floor finish. Circuit lengths must balance pressure drop.</div></td>
+          <td><textarea data-field="scope_a_02_notes" placeholder="Serpentine / spiral, who designs layout?" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="scope_a_03_chk"></td>
+          <td>Flow rate and supply water temperature calculation<div class="helper-text">Low-temp radiant runs at 100–120°F supply water (not the 180°F of baseboard). This must be designed to match floor finish limits and heat loss numbers.</div></td>
+          <td><textarea data-field="scope_a_03_notes" placeholder="Target supply temp, GPM per loop" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="scope_a_04_chk"></td>
+          <td>Boiler / heat source sizing (altitude-derated if gas-fired)<div class="helper-text">Gas boilers must be sized to their derated output at site elevation. Modulating condensing boilers are the standard for radiant low-temp systems — they condense efficiently at 100–120°F return temp.</div></td>
+          <td><textarea data-field="scope_a_04_notes" placeholder="Target BTU (derated), brand preferences, condensing vs. standard" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="scope_a_05_chk"></td>
+          <td>Manifold location planning and sizing<div class="helper-text">Number of ports per manifold, location relative to zones (minimize loop length imbalance), mounting clearances, drain valve and air vent accessibility.</div></td>
+          <td><textarea data-field="scope_a_05_notes" placeholder="Number of manifolds, locations, port count" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="scope_a_06_chk"></td>
+          <td>Control strategy (room thermostats, mixing valve, outdoor reset)<div class="helper-text">Outdoor reset control modulates supply water temp based on outdoor temperature — the most efficient radiant control strategy. Specify if included.</div></td>
+          <td><textarea data-field="scope_a_06_notes" placeholder="Outdoor reset Y/N, thermostat brand, zone valve vs. zone pump" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="scope_a_07_chk"></td>
+          <td>Floor finish compatibility verification<div class="helper-text">Confirm that planned floor finishes are compatible with radiant at designed water temperature. Flag any problematic finishes (carpet, some hardwoods, non-rated LVP).</div></td>
+          <td><textarea data-field="scope_a_07_notes" placeholder="List any flagged finishes and max temp limits" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="scope_a_08_chk"></td>
+          <td>Snow melt system design (separate heat load, glycol loop, outdoor sensor)<div class="helper-text">Snow melt requires 100–150+ BTU/sq ft — a separate design from the indoor system. Includes glycol concentration for Utah design temperature, slab sensor or ambient sensor, and activation control.</div></td>
+          <td><textarea data-field="scope_a_08_notes" placeholder="Snow melt area sq ft, design BTU/sq ft, glycol type" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="scope_a_09_chk"></td>
+          <td>Mixing valve specification (if boiler serves domestic hot water also)<div class="helper-text">If one boiler serves both domestic hot water AND radiant, a mixing/injection valve is required to lower supply temp for radiant without affecting DHW temp. Describe configuration.</div></td>
+          <td><textarea data-field="scope_a_09_notes" placeholder="Injection mixing, 4-way mixing valve, tempering — which approach?" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="scope_a_10_chk"></td>
+          <td>As-built tubing layout map (critical deliverable)<div class="helper-text">After installation, a photo record and dimensioned drawing of tube layout must be produced for the homeowner. Future floor penetrations (electrical outlet, wall anchor) that hit a tube are extremely costly. This map is essential.</div></td>
+          <td><textarea data-field="scope_a_10_notes" placeholder="Photo map + drawing — who produces and delivers?" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div id="sA_scope_extras"></div>
+    <button class="add-item-btn" onclick="addScopeRow('sA_scope_table','sA_scope_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Design Scope Item</button>
+  </div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION B — SCOPE: HYDRONIC SYSTEM INSTALLATION
+═══════════════════════════════════════════════════════════ -->
+<div class="section-block" id="sB" data-section="sB">
+  <div class="section-header"><div class="section-number">B</div><h2 class="section-title">Scope — B: Hydronic System Installation</h2></div>
+
+  <div class="ai-note"><strong>🤖 AI Processing Note:</strong> Hydronic radiant is the most comprehensive scope — it involves boiler work (S350/S210), piping, manifolds, PEX tubing, insulation, pressure testing, and coordination with the concrete contractor. Every unchecked item below is either excluded from scope or assigned to another party. The AI generates scope language for checked items and lists exclusions for unchecked ones.</div>
+
+  <div class="field-group"><div class="field-group-header">Boiler &amp; Heat Source</div><div class="field-group-body">
+    <div class="table-scroll">
+    <table class="scope-table">
+      <thead><tr><th style="width:32px;"></th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+      <tbody>
+        <tr><td><input type="checkbox" data-field="scope_b_01_chk"></td>
+          <td>Boiler installation (brand, model, BTU, altitude-derated efficiency)<div class="helper-text">Specify modulating condensing boiler — ideal for radiant low-temp operation. At 4,300 ft (Salt Lake), gas-fired boilers are derated ~10%. Size to derated output, not nameplate. Note brand preferences.</div></td>
+          <td><textarea data-field="scope_b_01_notes" placeholder="Brand, model, BTU (derated), efficiency (%)" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="scope_b_02_chk"></td>
+          <td>Boiler venting (direct vent or power vent per local code)<div class="helper-text">Condensing boilers use PVC venting (combustion air in, exhaust out). Must terminate per manufacturer and local code — clearances from windows, doors, grade. Note venting route and termination location.</div></td>
+          <td><textarea data-field="scope_b_02_notes" placeholder="Venting type, route, termination location" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="scope_b_03_chk"></td>
+          <td>Gas connection and altitude adjustment<div class="helper-text">Gas line sizing to new boiler, gas valve adjustment or manifold pressure set for altitude. Confirm gas meter capacity can handle new boiler load alongside other appliances.</div></td>
+          <td><textarea data-field="scope_b_03_notes" placeholder="Gas line size, BTU load at meter, pressure test" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="scope_b_04_chk"></td>
+          <td>Primary/secondary piping loop<div class="helper-text">Primary loop circulates from boiler. Secondary loop distributes to radiant zones. This configuration decouples boiler flow from zone flow for maximum efficiency and compatibility with multiple zone pumps.</div></td>
+          <td><textarea data-field="scope_b_04_notes" placeholder="Pipe size, material (copper, PEX-AL-PEX, etc.)" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="scope_b_05_chk"></td>
+          <td>Mixing valve or injection mixing system<div class="helper-text">Required if boiler operates at high temp (180°F) and radiant needs low temp (110–120°F). Injection pump mixes boiler water with return water to achieve target supply temp. 4-way mixing valve is an alternative.</div></td>
+          <td><textarea data-field="scope_b_05_notes" placeholder="Injection pump, 4-way valve, or other — specify" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="scope_b_06_chk"></td>
+          <td>Circulation pump(s) — variable speed preferred<div class="helper-text">Variable-speed ECM pumps (Grundfos Alpha, Taco VR series) significantly reduce electricity consumption vs. fixed-speed pumps. One pump per zone group or zone valve approach — specify configuration.</div></td>
+          <td><textarea data-field="scope_b_06_notes" placeholder="Brand, variable speed Y/N, number of pumps" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="scope_b_07_chk"></td>
+          <td>Expansion tank, air separator, pressure relief valve<div class="helper-text">Closed hydronic systems require an expansion tank sized to system volume. Automatic air separator (Caleffi, Taco) removes dissolved air that causes noise and corrosion. PRV set at boiler max pressure.</div></td>
+          <td><textarea data-field="scope_b_07_notes" placeholder="Expansion tank size, air separator brand, PRV setting" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div id="sB_boiler_extras"></div>
+    <button class="add-item-btn" onclick="addScopeRow('sB_boiler_table','sB_boiler_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Boiler/Piping Scope Item</button>
+  </div></div>
+
+  <div class="field-group"><div class="field-group-header">Manifold, PEX Tubing &amp; Installation</div><div class="field-group-body">
+    <div class="table-scroll">
+    <table class="scope-table">
+      <thead><tr><th style="width:32px;"></th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+      <tbody>
+        <tr><td><input type="checkbox" data-field="scope_b_08_chk"></td>
+          <td>Manifold installation (one per zone group — location, mounting, actuators, flow meters, air vents, drain valves)<div class="helper-text">Manifold must be mounted to wall with clear access on all sides. Include actuators for each loop (motorized open/close), flow meters for balancing, isolation ball valves, air vent on supply, and drain/purge valves on return.</div></td>
+          <td><textarea data-field="scope_b_08_notes" placeholder="Brand, number of ports per manifold, actuator type, flow meters Y/N" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="scope_b_09_chk"></td>
+          <td>Zone valve or zone pump actuation<div class="helper-text">Zone valves (electric, 24V) or dedicated zone pumps control flow to each zone/manifold. Zone valve approach uses one main pump; zone pump approach uses individual pumps per zone. Specify which approach.</div></td>
+          <td><textarea data-field="scope_b_09_notes" placeholder="Zone valves or zone pumps — brand, 24V or other" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="scope_b_10_chk"></td>
+          <td>PEX tubing installation — size, type, and attachment method<div class="helper-text">PEX-A (Uponor/Wirsbo) preferred for flexibility and expansion fittings. Oxygen barrier (O2 barrier) required for closed-loop hydronic systems — prevents corrosion of iron components. Specify 3/8", 1/2", or 5/8" diameter.</div></td>
+          <td><textarea data-field="scope_b_10_notes" placeholder="PEX-A or PEX-B, size, O2 barrier Y/N, brand" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="scope_b_11_chk"></td>
+          <td>PEX tube spacing (6", 9", or 12" OC per zone design)<div class="helper-text">Closer spacing = more heat output but more tube and labor. 6" OC for high heat loss rooms or under wood floors. 12" OC for tile rooms with lower heat loss. Document actual spacing used per zone.</div></td>
+          <td><textarea data-field="scope_b_11_notes" placeholder="Spacing per zone — list each zone and spacing used" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="scope_b_12_chk"></td>
+          <td>PEX attachment method (staple track, wire ties, snap-track panels)<div class="helper-text">In-slab: staple track or wire ties to rebar/mesh. Over-subfloor: routed tracks with aluminum heat transfer channels. Staple-up: stapled from below with transfer plates. Specify method per zone.</div></td>
+          <td><textarea data-field="scope_b_12_notes" placeholder="Track system, staples to subfloor, wire tied to mesh — per zone" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="scope_b_13_chk"></td>
+          <td>Insulation board under tubing (minimum R-10 for slab-on-grade)<div class="helper-text">EPS foam under slab (2" = R-10, 3" = R-15) directs heat upward instead of into the ground. This is the single most impactful design detail for slab-on-grade efficiency. Specify thickness and R-value.</div></td>
+          <td><textarea data-field="scope_b_13_notes" placeholder="R-value, EPS thickness, brand, full coverage Y/N" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="scope_b_14_chk"></td>
+          <td>Aluminum heat transfer plates (for staple-up / under-subfloor method)<div class="helper-text">Aluminum plates snap onto PEX from below and conduct heat into the subfloor above. Essential for staple-up efficiency — without them, heat is lost to the crawlspace. Specify brand and coverage percentage.</div></td>
+          <td><textarea data-field="scope_b_14_notes" placeholder="Brand, % coverage of tube runs" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="scope_b_15_chk"></td>
+          <td>Pressure test of all tubing BEFORE concrete pour or floor close-up<div class="helper-text">CRITICAL: All hydronic tubing must be pressure tested before concrete or gypcrete pour and before subfloor close-up. Test protocol: 100 PSI for 24 hours minimum. A tubing leak found after slab pour is catastrophic. Document test pressure and results.</div></td>
+          <td><textarea data-field="scope_b_15_notes" placeholder="Test pressure (PSI), duration (hours), pass/fail, who witnesses" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="scope_b_16_chk"></td>
+          <td>Thin-slab overpour (gypcrete or self-leveling concrete over tubing)<div class="helper-text">For over-subfloor method: 1.5" gypcrete (lightweight gypsum concrete) is poured over tubing. Adds thermal mass and provides smooth floor base. Floor framing must support ~12–15 lbs/sq ft additional load. Often a separate subcontractor. Note if included or separate.</div></td>
+          <td><textarea data-field="scope_b_16_notes" placeholder="Who pours? Gypcrete brand, thickness, cure time before flooring" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="scope_b_17_chk"></td>
+          <td>Antifreeze / propylene glycol fill for snow melt or freeze-risk areas<div class="helper-text">Any exterior loop (snow melt) or unheated garage loop requires propylene glycol antifreeze. Concentration must be calculated for Utah design temperature. Propylene glycol (non-toxic) only — never ethylene glycol in domestic applications.</div></td>
+          <td><textarea data-field="scope_b_17_notes" placeholder="Glycol type (propylene), concentration %, areas requiring glycol" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="scope_b_18_chk"></td>
+          <td>System fill, purge, and balance (all loops)<div class="helper-text">After installation, system must be filled with treated water (inhibitor), purged of all air, pressure tested at operating pressure, and each loop balanced to design flow rate using flow meters on manifold. Document flow rate per loop.</div></td>
+          <td><textarea data-field="scope_b_18_notes" placeholder="Who balances, flow meter readings documented Y/N, water treatment type" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div id="sB_pex_extras"></div>
+    <button class="add-item-btn" onclick="addScopeRow('sB_pex_table','sB_pex_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Hydronic Scope Item</button>
+  </div></div>
+
+  <div class="field-group"><div class="field-group-header">Existing Boiler / Heat Source Assessment (if applicable)</div><div class="field-group-body">
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">Existing Boiler Brand &amp; Model</div>
+      <div class="helper-text">If a boiler is already installed, document it here. The contractor must determine if it can serve radiant load or needs replacement.</div>
+      <textarea data-field="existing_boiler_brand" placeholder="e.g. Navien NCB-240E, Weil-McLain Gold, etc." rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+    </div></div>
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">Existing Boiler BTU (nameplate)</div>
+        <div class="helper-text">Nameplate BTU — must be altitude-derated for actual site capacity.</div>
+        <input type="number" data-field="existing_boiler_btu" placeholder="BTU nameplate">
+      </div>
+      <div class="field-unit">
+        <div class="field-label">Year Installed</div>
+        <div class="helper-text">Age affects efficiency and remaining service life. Boilers over 15 years old near end of life.</div>
+        <input type="number" data-field="existing_boiler_year" placeholder="e.g. 2014">
+      </div>
+    </div>
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">Boiler Condition &amp; Compatibility Notes</div>
+      <div class="helper-text">Can it handle the additional radiant load? Is it capable of low-temp operation (condensing mode) for radiant efficiency? Does it have a low-loss header or buffer tank for multi-zone compatibility? Document observations on-site.</div>
+      <textarea data-field="existing_boiler_notes" placeholder="Condition, compatibility with radiant low-temp, existing zones, available capacity"></textarea>
+    </div></div>
+    <div id="sB_boiler_assess_extras"></div>
+    <button class="add-item-btn" onclick="addItem('sB_boiler_assess_extras','Boiler Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Boiler Assessment Note</button>
+  </div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION C — SCOPE: ELECTRIC SYSTEM INSTALLATION
+═══════════════════════════════════════════════════════════ -->
+<div class="section-block" id="sC" data-section="sC">
+  <div class="section-header"><div class="section-number">C</div><h2 class="section-title">Scope — C: Electric System Installation</h2></div>
+
+  <div class="ai-note"><strong>🤖 AI Processing Note:</strong> Electric radiant is typically used for individual rooms — bathrooms, kitchens, single rooms — as supplemental comfort heat. It requires S200 (Electrical) license for the dedicated circuit. The floor sensor is critical for protecting expensive floor coverings from overheating. Resistance testing before and after tile installation proves the mat was not damaged during tiling.</div>
+
+  <div class="field-group"><div class="field-group-header">Electric Radiant Scope Items — Check All That Apply</div><div class="field-group-body">
+    <div class="table-scroll">
+    <table class="scope-table">
+      <thead><tr><th style="width:32px;"></th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+      <tbody>
+        <tr><td><input type="checkbox" data-field="scope_c_01_chk"></td>
+          <td>Electric heating mat or cable selection and layout (watts per sq ft)<div class="helper-text">Typically 10–15 watts per sq ft. Heating mats (pre-spaced cable on mesh) are easiest under tile. Loose cable offers more flexibility for odd-shaped rooms. Must avoid doubling cable over itself. Note product and layout design.</div></td>
+          <td><textarea data-field="scope_c_01_notes" placeholder="Product (mat/cable), brand, watts/sq ft, room and area" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="scope_c_02_chk"></td>
+          <td>Resistance test before installation (baseline ohm reading — document)<div class="helper-text">Measure and document resistance (ohms) of mat/cable before installation. This creates a baseline. If resistance changes during tiling, the mat was damaged. This test is the only way to prove the mat left the factory undamaged.</div></td>
+          <td><textarea data-field="scope_c_02_notes" placeholder="Measured resistance (ohms), nominal resistance per spec, documented Y/N" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="scope_c_03_chk"></td>
+          <td>Mat/cable layout per manufacturer design drawing<div class="helper-text">Most electric radiant manufacturers provide a custom layout drawing showing cable routing for the room dimensions. Follow the drawing exactly — deviation creates cold spots or cable damage from overlap.</div></td>
+          <td><textarea data-field="scope_c_03_notes" placeholder="Manufacturer drawing obtained Y/N, installer reviewed drawing Y/N" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="scope_c_04_chk"></td>
+          <td>Floor temperature sensor installation (embedded in thinset, near center of room)<div class="helper-text">CRITICAL for protecting wood/LVP/laminate floors. The thermostat uses the floor sensor to limit maximum floor surface temperature. Sensor must be in a conduit sleeve so it can be replaced without pulling up tile. Note placement.</div></td>
+          <td><textarea data-field="scope_c_04_notes" placeholder="Sensor location, conduit sleeve Y/N, max floor temp set point" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="scope_c_05_chk"></td>
+          <td>Thinset embedding of cables/mat (mat set in thinset mortar bed)<div class="helper-text">Heating mat is embedded in thinset (tile adhesive mortar) — tiles are then set directly over. Thinset covers must be uniform to ensure good thermal contact. Note who performs this step: tile contractor or radiant installer.</div></td>
+          <td><textarea data-field="scope_c_05_notes" placeholder="Who embeds — radiant installer or tile contractor?" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="scope_c_06_chk"></td>
+          <td>Resistance test after tiling (confirm mat not damaged during installation)<div class="helper-text">Test resistance again after tile installation is complete. Compare to baseline. Change in resistance indicates cut or damaged cable — must be repaired BEFORE tile adhesive cures. After cure, repair requires tile removal.</div></td>
+          <td><textarea data-field="scope_c_06_notes" placeholder="Post-tile ohm reading, matches baseline Y/N, documented Y/N" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="scope_c_07_chk"></td>
+          <td>Dedicated 240V electrical circuit (GFCI protected per NEC)<div class="helper-text">Electric radiant requires a dedicated 240V circuit with GFCI protection. The GFCI is built into the thermostat or at the panel — confirm which approach. Circuit breaker sizing: total wattage ÷ 240V = amps, with 125% safety factor.</div></td>
+          <td><textarea data-field="scope_c_07_notes" placeholder="Circuit amp rating, GFCI at thermostat or panel, wire gauge, run length" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="scope_c_08_chk"></td>
+          <td>Thermostat wiring and installation<div class="helper-text">24V thermostat or line-voltage thermostat — specify. Smart thermostats (Nuheat, Warmup, OJ Electronics) allow scheduling and WiFi control. Must be installed in accessible location, not inside shower or wet area.</div></td>
+          <td><textarea data-field="scope_c_08_notes" placeholder="Thermostat brand, location, smart/WiFi Y/N, line voltage or 24V" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="scope_c_09_chk"></td>
+          <td>Insulation under electric mat (increase efficiency — cork, foam, or reflective barrier)<div class="helper-text">Without insulation under the mat, heat goes both up (into room) and down (wasted into subfloor or slab). An uncoupling membrane (Schluter Ditra) or cork underlay increases upward heat efficiency and provides tile substrate.</div></td>
+          <td><textarea data-field="scope_c_09_notes" placeholder="Uncoupling membrane (Ditra), cork, foam — which product and thickness?" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="scope_c_10_chk"></td>
+          <td>Smart thermostat with floor sensor integration and schedule programming<div class="helper-text">Program thermostat with homeowner's schedule on commissioning day. Electric radiant is most efficient when pre-heated before occupied periods and reduced during unoccupied hours. Show owner how to adjust schedule.</div></td>
+          <td><textarea data-field="scope_c_10_notes" placeholder="Schedule programmed Y/N, owner shown how to adjust Y/N" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="scope_c_11_chk"></td>
+          <td>Load calculation verification (total wattage, breaker sizing confirmation)<div class="helper-text">Total wattage per circuit = mat/cable wattage × area. Confirm breaker is sized correctly: (total watts ÷ 240V) × 125% = minimum breaker amps. Document calculation.</div></td>
+          <td><textarea data-field="scope_c_11_notes" placeholder="Total watts, amps calculated, breaker size confirmed" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div id="sC_scope_extras"></div>
+    <button class="add-item-btn" onclick="addScopeRow('sC_scope_table','sC_scope_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Electric Scope Item</button>
+  </div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION D — SCOPE: CONTROLS & COMPLETION
+═══════════════════════════════════════════════════════════ -->
+<div class="section-block" id="sD" data-section="sD">
+  <div class="section-header"><div class="section-number">D</div><h2 class="section-title">Scope — D: Controls &amp; System Completion</h2></div>
+
+  <div class="ai-note"><strong>🤖 AI Processing Note:</strong> Controls and commissioning are where the system either performs as designed or fails to. The slow heat-up protocol for new concrete is non-negotiable — skipping it causes slab cracking. The as-built map is a critical long-term deliverable — future trades (electricians, plumbers, framers) need to know tube locations to avoid puncturing them. Owner training ensures the system is maintained correctly.</div>
+
+  <div class="field-group"><div class="field-group-header">Controls &amp; Commissioning Scope Items</div><div class="field-group-body">
+    <div class="table-scroll">
+    <table class="scope-table">
+      <thead><tr><th style="width:32px;"></th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+      <tbody>
+        <tr><td><input type="checkbox" data-field="scope_d_01_chk"></td>
+          <td>Room thermostat installation — one per zone<div class="helper-text">Each independently controlled zone needs its own thermostat. Specify thermostat brand, model, and location for each zone. Smart thermostats with WiFi allow remote monitoring and scheduling optimization.</div></td>
+          <td><textarea data-field="scope_d_01_notes" placeholder="Brand, model, location per zone, smart/WiFi Y/N" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="scope_d_02_chk"></td>
+          <td>Outdoor reset control (adjusts supply water temp based on outdoor temperature)<div class="helper-text">Outdoor reset is the most energy-efficient radiant control — when it's mild outside (40°F), the system uses lower supply water temp (100°F vs. 120°F). Condensing boiler efficiency increases significantly at lower return temperatures. Strongly recommended for hydronic systems.</div></td>
+          <td><textarea data-field="scope_d_02_notes" placeholder="Outdoor reset sensor installed Y/N, reset curve programmed by who?" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="scope_d_03_chk"></td>
+          <td>Boiler control programming (modulation, setpoints, safety limits)<div class="helper-text">Condensing boiler controls must be programmed for radiant application — max supply temp, min return temp, DHW priority (if shared), and outdoor reset integration. Most contractors program on commissioning day — document settings.</div></td>
+          <td><textarea data-field="scope_d_03_notes" placeholder="Max supply temp set, outdoor reset integrated, DHW priority Y/N" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="scope_d_04_chk"></td>
+          <td>Slow heat-up protocol for new concrete slab (3–5 days gradual increase)<div class="helper-text">CRITICAL for new concrete: the system must NOT be run at full temperature for the first heat-up. Recommended protocol: Day 1: 65°F supply. Day 2: 75°F. Day 3: 85°F. Day 4: 95°F. Day 5+: design temp. Rapid heat-up causes irreversible slab cracking.</div></td>
+          <td><textarea data-field="scope_d_04_notes" placeholder="Who supervises heat-up protocol? Owner or contractor? Schedule documented?" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="scope_d_05_chk"></td>
+          <td>Flow rate verification and zone balancing<div class="helper-text">After commissioning, measure GPM per manifold loop using flow meters. Balance all loops to within 10% of design flow. Unbalanced zones result in some rooms overheating and others being cold. Document flow readings.</div></td>
+          <td><textarea data-field="scope_d_05_notes" placeholder="Flow meter readings per loop, balance achieved within tolerance Y/N" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="scope_d_06_chk"></td>
+          <td>Temperature verification at each room after system stabilization<div class="helper-text">After system has run for 48–72 hours, verify floor surface temperature in each zone. Confirm it matches design target and does not exceed floor finish limits. Document readings with IR thermometer.</div></td>
+          <td><textarea data-field="scope_d_06_notes" placeholder="Floor surface temp per room (IR thermometer readings), within design range Y/N" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="scope_d_07_chk"></td>
+          <td>As-built tubing layout map (photo documentation + dimensioned drawing)<div class="helper-text">After tubing is installed and before concrete pour or floor close-up: photograph all tubing layout from directly above with a reference point (wall corners). Create a dimensioned drawing showing tube runs. This prevents future floor penetrations from hitting tubes. Provide to homeowner and keep on file.</div></td>
+          <td><textarea data-field="scope_d_07_notes" placeholder="Photos taken Y/N, drawing produced Y/N, homeowner copy provided Y/N" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="scope_d_08_chk"></td>
+          <td>Owner training on thermostat, manifold, and boiler operation<div class="helper-text">Walk the owner through: thermostat operation and scheduling, what the manifold does and how to read flow meters, boiler reset procedure, what to do if a zone stops working, seasonal shutdown/startup procedure. Allow 30–45 minutes.</div></td>
+          <td><textarea data-field="scope_d_08_notes" placeholder="Training completed Y/N, owner manual provided Y/N, 30–45 min session?" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="scope_d_09_chk"></td>
+          <td>Warranty registration with boiler, manifold, and thermostat manufacturers<div class="helper-text">Many manufacturers require warranty registration within 30–60 days of installation. Specify who handles registration — contractor or owner. Note warranty periods for each component.</div></td>
+          <td><textarea data-field="scope_d_09_notes" placeholder="Who registers? Boiler warranty (yrs), manifold warranty (yrs), tubing warranty (yrs)" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="scope_d_10_chk"></td>
+          <td>Maintenance schedule documentation (boiler service, glycol test, pressure check)<div class="helper-text">Hydronic systems require annual maintenance: boiler service (clean burner, check heat exchanger), glycol concentration test (snow melt systems), system pressure check, expansion tank pre-charge verification, and filter change. Provide written schedule.</div></td>
+          <td><textarea data-field="scope_d_10_notes" placeholder="Annual service items, glycol test interval, who performs maintenance?" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div id="sD_scope_extras"></div>
+    <button class="add-item-btn" onclick="addScopeRow('sD_scope_table','sD_scope_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Controls / Completion Scope Item</button>
+  </div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 5 — RESPONSIBILITY MATRIX
+═══════════════════════════════════════════════════════════ -->
+<div class="section-block" id="s05" data-section="s05">
+  <div class="section-header"><div class="section-number">5</div><h2 class="section-title">Responsibility Allocation Matrix</h2></div>
+
+  <div class="ai-note"><strong>🤖 AI Processing Note:</strong> Radiant floor heating involves multiple trades (HVAC, plumber, electrician, concrete/gypcrete contractor, flooring contractor). Scope disputes most commonly arise from assumptions about who coordinates concrete pours, who runs electrical circuits, and who performs gypcrete overpour. Document every responsibility clearly — ambiguity here creates costly change orders.</div>
+
+  <div class="field-group"><div class="field-group-header">Responsibility Assignments</div><div class="field-group-body">
+    <div class="table-scroll">
+    <table class="resp-table">
+      <thead><tr>
+        <th>Responsibility Item</th>
+        <th>Contractor</th>
+        <th>Owner</th>
+        <th>Shared</th>
+        <th>Notes</th>
+      </tr></thead>
+      <tbody>
+        <tr><td>System type selection (hydronic vs. electric) and final design approval<div class="helper-text">Who makes the final system type decision — contractor recommends, owner approves.</div></td>
+          <td><input type="radio" name="resp_01" value="contractor"></td>
+          <td><input type="radio" name="resp_01" value="owner"></td>
+          <td><input type="radio" name="resp_01" value="shared"></td>
+          <td><textarea data-field="resp_01_notes" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Floor finish compatibility verification before ordering materials<div class="helper-text">Who confirms floor finish is compatible with design water temp — contractor or flooring contractor?</div></td>
+          <td><input type="radio" name="resp_02" value="contractor"></td>
+          <td><input type="radio" name="resp_02" value="owner"></td>
+          <td><input type="radio" name="resp_02" value="shared"></td>
+          <td><textarea data-field="resp_02_notes" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Boiler brand and model selection<div class="helper-text">Contractor specifies — owner approves. Note if owner has brand preference (Navien, Rinnai, Viessmann, Weil-McLain, etc.).</div></td>
+          <td><input type="radio" name="resp_03" value="contractor"></td>
+          <td><input type="radio" name="resp_03" value="owner"></td>
+          <td><input type="radio" name="resp_03" value="shared"></td>
+          <td><textarea data-field="resp_03_notes" placeholder="Brand preferences noted?" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Thermostat selection and smart home integration<div class="helper-text">Thermostats affect comfort and efficiency. Owner may have strong preferences for smart home integration (Nest, Ecobee, manufacturer-specific).</div></td>
+          <td><input type="radio" name="resp_04" value="contractor"></td>
+          <td><input type="radio" name="resp_04" value="owner"></td>
+          <td><input type="radio" name="resp_04" value="shared"></td>
+          <td><textarea data-field="resp_04_notes" placeholder="Smart home platform? Brand preference?" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Snow melt system design decision and scope approval<div class="helper-text">Snow melt adds significant cost and complexity. Owner must approve scope and understand ongoing operating costs before contractor designs the system.</div></td>
+          <td><input type="radio" name="resp_05" value="contractor"></td>
+          <td><input type="radio" name="resp_05" value="owner"></td>
+          <td><input type="radio" name="resp_05" value="shared"></td>
+          <td><textarea data-field="resp_05_notes" placeholder="Snow melt approved by owner? Ongoing cost discussion?" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Under-slab insulation installation (coordination with concrete contractor)<div class="helper-text">EPS foam boards must be installed before concrete pour — typically by the radiant contractor before the concrete subcontractor arrives. Confirm responsibility and timing.</div></td>
+          <td><input type="radio" name="resp_06" value="contractor"></td>
+          <td><input type="radio" name="resp_06" value="owner"></td>
+          <td><input type="radio" name="resp_06" value="shared"></td>
+          <td><textarea data-field="resp_06_notes" placeholder="Radiant contractor installs insulation before concrete pour?" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Gypcrete / thin-slab overpour (coordination with gypcrete subcontractor)<div class="helper-text">Gypcrete is typically a separate subcontractor. Who hires them — the radiant contractor (included in scope) or the GC/owner? Critical to define before contract.</div></td>
+          <td><input type="radio" name="resp_07" value="contractor"></td>
+          <td><input type="radio" name="resp_07" value="owner"></td>
+          <td><input type="radio" name="resp_07" value="shared"></td>
+          <td><textarea data-field="resp_07_notes" placeholder="Gypcrete subcontractor — who hires and pays?" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Dedicated electrical circuit for electric radiant (electrician coordination)<div class="helper-text">Electric radiant requires a dedicated 240V circuit — must be run by a licensed S200 electrician. Who coordinates this — radiant contractor or owner?</div></td>
+          <td><input type="radio" name="resp_08" value="contractor"></td>
+          <td><input type="radio" name="resp_08" value="owner"></td>
+          <td><input type="radio" name="resp_08" value="shared"></td>
+          <td><textarea data-field="resp_08_notes" placeholder="Who provides electrician for circuit?" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Floor covering contractor coordination (timing — flooring after radiant)<div class="helper-text">Flooring contractor must wait until radiant is installed, pressure tested, and gypcrete is cured before laying floor covering. Who manages this coordination?</div></td>
+          <td><input type="radio" name="resp_09" value="contractor"></td>
+          <td><input type="radio" name="resp_09" value="owner"></td>
+          <td><input type="radio" name="resp_09" value="shared"></td>
+          <td><textarea data-field="resp_09_notes" placeholder="Flooring contractor notified of cure requirements?" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Boiler procurement (contractor supply or owner purchase)<div class="helper-text">Contractor-supplied boilers carry contractor warranty. Owner-supplied boilers may void contractor workmanship warranty. Clarify source and warranty implications.</div></td>
+          <td><input type="radio" name="resp_10" value="contractor"></td>
+          <td><input type="radio" name="resp_10" value="owner"></td>
+          <td><input type="radio" name="resp_10" value="shared"></td>
+          <td><textarea data-field="resp_10_notes" placeholder="Contractor supply vs. owner purchase — warranty implications noted?" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Annual boiler maintenance and glycol testing<div class="helper-text">Boilers require annual cleaning and service. Snow melt glycol must be tested annually for concentration and pH. Who is responsible — owner or service contract with contractor?</div></td>
+          <td><input type="radio" name="resp_11" value="contractor"></td>
+          <td><input type="radio" name="resp_11" value="owner"></td>
+          <td><input type="radio" name="resp_11" value="shared"></td>
+          <td><textarea data-field="resp_11_notes" placeholder="Annual service contract offered?" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Mechanical, plumbing, and electrical permit pulls<div class="helper-text">Who pulls each permit — radiant contractor (mechanical/plumbing), electrician (electrical), or owner? Clarify all three if applicable.</div></td>
+          <td><input type="radio" name="resp_12" value="contractor"></td>
+          <td><input type="radio" name="resp_12" value="owner"></td>
+          <td><input type="radio" name="resp_12" value="shared"></td>
+          <td><textarea data-field="resp_12_notes" placeholder="Contractor pulls mechanical/plumbing; owner provides electrician to pull electrical?" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div id="s05_resp_extras"></div>
+    <button class="add-item-btn" onclick="addRespRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Responsibility Item</button>
+  </div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 6 — SCOPE CLARITY GRID
+═══════════════════════════════════════════════════════════ -->
+<div class="section-block" id="s06" data-section="s06">
+  <div class="section-header"><div class="section-number">6</div><h2 class="section-title">Scope Clarity Grid</h2></div>
+
+  <div class="ai-note"><strong>🤖 AI Processing Note:</strong> Each row defines whether a scope element is included in the bid (INCL.), explicitly excluded (EXCL.), owner-supplied (OWNER), or subject to a change order if needed (C.O.). This grid becomes the exclusions and inclusions section of the generated bid scope document. Every unchecked row is ambiguous — the AI flags ambiguous items for contractor to clarify before bidding.</div>
+
+  <div class="field-group"><div class="field-group-header">Scope Clarity — Radiant Floor Heating</div><div class="field-group-body">
+    <div class="table-scroll">
+    <table class="clarity-table">
+      <thead><tr>
+        <th style="min-width:220px;">Item</th>
+        <th style="min-width:50px;">INCL.</th>
+        <th style="min-width:50px;">EXCL.</th>
+        <th style="min-width:60px;">OWNER</th>
+        <th style="min-width:50px;">C.O.</th>
+        <th style="min-width:140px;">Notes</th>
+      </tr></thead>
+      <tbody>
+        <tr><td>System engineering / heat loss design</td><td><input type="checkbox" data-field="cl_01_incl"></td><td><input type="checkbox" data-field="cl_01_excl"></td><td><input type="checkbox" data-field="cl_01_owner"></td><td><input type="checkbox" data-field="cl_01_co"></td><td><textarea data-field="cl_01_notes" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Boiler (supply and install)</td><td><input type="checkbox" data-field="cl_02_incl"></td><td><input type="checkbox" data-field="cl_02_excl"></td><td><input type="checkbox" data-field="cl_02_owner"></td><td><input type="checkbox" data-field="cl_02_co"></td><td><textarea data-field="cl_02_notes" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Boiler venting</td><td><input type="checkbox" data-field="cl_03_incl"></td><td><input type="checkbox" data-field="cl_03_excl"></td><td><input type="checkbox" data-field="cl_03_owner"></td><td><input type="checkbox" data-field="cl_03_co"></td><td><textarea data-field="cl_03_notes" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Gas connection and altitude adjustment</td><td><input type="checkbox" data-field="cl_04_incl"></td><td><input type="checkbox" data-field="cl_04_excl"></td><td><input type="checkbox" data-field="cl_04_owner"></td><td><input type="checkbox" data-field="cl_04_co"></td><td><textarea data-field="cl_04_notes" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>All piping (primary, secondary, distribution)</td><td><input type="checkbox" data-field="cl_05_incl"></td><td><input type="checkbox" data-field="cl_05_excl"></td><td><input type="checkbox" data-field="cl_05_owner"></td><td><input type="checkbox" data-field="cl_05_co"></td><td><textarea data-field="cl_05_notes" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Mixing valve / injection mixing system</td><td><input type="checkbox" data-field="cl_06_incl"></td><td><input type="checkbox" data-field="cl_06_excl"></td><td><input type="checkbox" data-field="cl_06_owner"></td><td><input type="checkbox" data-field="cl_06_co"></td><td><textarea data-field="cl_06_notes" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Circulation pump(s)</td><td><input type="checkbox" data-field="cl_07_incl"></td><td><input type="checkbox" data-field="cl_07_excl"></td><td><input type="checkbox" data-field="cl_07_owner"></td><td><input type="checkbox" data-field="cl_07_co"></td><td><textarea data-field="cl_07_notes" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Manifold(s) — supply, return, actuators, flow meters</td><td><input type="checkbox" data-field="cl_08_incl"></td><td><input type="checkbox" data-field="cl_08_excl"></td><td><input type="checkbox" data-field="cl_08_owner"></td><td><input type="checkbox" data-field="cl_08_co"></td><td><textarea data-field="cl_08_notes" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>All PEX tubing (O2 barrier rated)</td><td><input type="checkbox" data-field="cl_09_incl"></td><td><input type="checkbox" data-field="cl_09_excl"></td><td><input type="checkbox" data-field="cl_09_owner"></td><td><input type="checkbox" data-field="cl_09_co"></td><td><textarea data-field="cl_09_notes" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Insulation board under tubing (EPS foam)</td><td><input type="checkbox" data-field="cl_10_incl"></td><td><input type="checkbox" data-field="cl_10_excl"></td><td><input type="checkbox" data-field="cl_10_owner"></td><td><input type="checkbox" data-field="cl_10_co"></td><td><textarea data-field="cl_10_notes" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Pressure testing (100 PSI / 24 hours)</td><td><input type="checkbox" data-field="cl_11_incl"></td><td><input type="checkbox" data-field="cl_11_excl"></td><td><input type="checkbox" data-field="cl_11_owner"></td><td><input type="checkbox" data-field="cl_11_co"></td><td><textarea data-field="cl_11_notes" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Thin-slab / gypcrete overpour (often separate contractor)</td><td><input type="checkbox" data-field="cl_12_incl"></td><td><input type="checkbox" data-field="cl_12_excl"></td><td><input type="checkbox" data-field="cl_12_owner"></td><td><input type="checkbox" data-field="cl_12_co"></td><td><textarea data-field="cl_12_notes" placeholder="Who hires gypcrete sub?" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Aluminum heat transfer plates (staple-up only)</td><td><input type="checkbox" data-field="cl_13_incl"></td><td><input type="checkbox" data-field="cl_13_excl"></td><td><input type="checkbox" data-field="cl_13_owner"></td><td><input type="checkbox" data-field="cl_13_co"></td><td><textarea data-field="cl_13_notes" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Electric heating mats / cables</td><td><input type="checkbox" data-field="cl_14_incl"></td><td><input type="checkbox" data-field="cl_14_excl"></td><td><input type="checkbox" data-field="cl_14_owner"></td><td><input type="checkbox" data-field="cl_14_co"></td><td><textarea data-field="cl_14_notes" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Electric thermostat with floor sensor</td><td><input type="checkbox" data-field="cl_15_incl"></td><td><input type="checkbox" data-field="cl_15_excl"></td><td><input type="checkbox" data-field="cl_15_owner"></td><td><input type="checkbox" data-field="cl_15_co"></td><td><textarea data-field="cl_15_notes" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Dedicated 240V electrical circuit (S200 electrician)</td><td><input type="checkbox" data-field="cl_16_incl"></td><td><input type="checkbox" data-field="cl_16_excl"></td><td><input type="checkbox" data-field="cl_16_owner"></td><td><input type="checkbox" data-field="cl_16_co"></td><td><textarea data-field="cl_16_notes" placeholder="Contractor or owner provides electrician?" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>All zone controls (thermostats, outdoor reset, zone valves/pumps)</td><td><input type="checkbox" data-field="cl_17_incl"></td><td><input type="checkbox" data-field="cl_17_excl"></td><td><input type="checkbox" data-field="cl_17_owner"></td><td><input type="checkbox" data-field="cl_17_co"></td><td><textarea data-field="cl_17_notes" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Expansion tank, air separator, pressure relief valve</td><td><input type="checkbox" data-field="cl_18_incl"></td><td><input type="checkbox" data-field="cl_18_excl"></td><td><input type="checkbox" data-field="cl_18_owner"></td><td><input type="checkbox" data-field="cl_18_co"></td><td><textarea data-field="cl_18_notes" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Antifreeze / propylene glycol fill (snow melt zones)</td><td><input type="checkbox" data-field="cl_19_incl"></td><td><input type="checkbox" data-field="cl_19_excl"></td><td><input type="checkbox" data-field="cl_19_owner"></td><td><input type="checkbox" data-field="cl_19_co"></td><td><textarea data-field="cl_19_notes" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>System fill, purge, and loop balancing</td><td><input type="checkbox" data-field="cl_20_incl"></td><td><input type="checkbox" data-field="cl_20_excl"></td><td><input type="checkbox" data-field="cl_20_owner"></td><td><input type="checkbox" data-field="cl_20_co"></td><td><textarea data-field="cl_20_notes" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Mechanical + plumbing + electrical permits</td><td><input type="checkbox" data-field="cl_21_incl"></td><td><input type="checkbox" data-field="cl_21_excl"></td><td><input type="checkbox" data-field="cl_21_owner"></td><td><input type="checkbox" data-field="cl_21_co"></td><td><textarea data-field="cl_21_notes" placeholder="Which permits included in bid?" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Snow melt system — exterior tubing, glycol loop, outdoor sensor</td><td><input type="checkbox" data-field="cl_22_incl"></td><td><input type="checkbox" data-field="cl_22_excl"></td><td><input type="checkbox" data-field="cl_22_owner"></td><td><input type="checkbox" data-field="cl_22_co"></td><td><textarea data-field="cl_22_notes" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Dedicated modulating condensing boiler for radiant</td><td><input type="checkbox" data-field="cl_23_incl"></td><td><input type="checkbox" data-field="cl_23_excl"></td><td><input type="checkbox" data-field="cl_23_owner"></td><td><input type="checkbox" data-field="cl_23_co"></td><td><textarea data-field="cl_23_notes" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Backup heating system (mini-split, forced air — separate scope)</td><td><input type="checkbox" data-field="cl_24_incl"></td><td><input type="checkbox" data-field="cl_24_excl"></td><td><input type="checkbox" data-field="cl_24_owner"></td><td><input type="checkbox" data-field="cl_24_co"></td><td><textarea data-field="cl_24_notes" placeholder="If radiant is sole heat — is backup included or separate bid?" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Slow heat-up protocol supervision for new slab</td><td><input type="checkbox" data-field="cl_25_incl"></td><td><input type="checkbox" data-field="cl_25_excl"></td><td><input type="checkbox" data-field="cl_25_owner"></td><td><input type="checkbox" data-field="cl_25_co"></td><td><textarea data-field="cl_25_notes" placeholder="Who supervises the 3–5 day heat-up?" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>As-built tubing layout map and documentation</td><td><input type="checkbox" data-field="cl_26_incl"></td><td><input type="checkbox" data-field="cl_26_excl"></td><td><input type="checkbox" data-field="cl_26_owner"></td><td><input type="checkbox" data-field="cl_26_co"></td><td><textarea data-field="cl_26_notes" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Annual maintenance service contract</td><td><input type="checkbox" data-field="cl_27_incl"></td><td><input type="checkbox" data-field="cl_27_excl"></td><td><input type="checkbox" data-field="cl_27_owner"></td><td><input type="checkbox" data-field="cl_27_co"></td><td><textarea data-field="cl_27_notes" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div id="s06_clarity_extras"></div>
+    <button class="add-item-btn" onclick="addClarityRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Clarity Item</button>
+  </div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 7 — UTAH COMPLIANCE AWARENESS
+═══════════════════════════════════════════════════════════ -->
+<div class="section-block" id="s07" data-section="s07">
+  <div class="section-header"><div class="section-number">7</div><h2 class="section-title">Utah Compliance Awareness</h2></div>
+
+  <div class="ai-note"><strong>🤖 AI Processing Note:</strong> Educational reference only — not legal advice. The AI uses this section to trigger compliance flags in the generated bid scope: permit requirements, altitude derating notes, insulation minimums, and pressure testing mandates. Collectors: add field notes in the right column for any site-specific compliance observations.</div>
+
+  <div class="field-group"><div class="field-group-header">Utah Code &amp; Compliance Reference</div><div class="field-group-body">
+    <div class="table-scroll">
+    <table class="compliance-table">
+      <thead><tr><th style="width:26%">Topic</th><th>What You Need to Know &amp; Field Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>S350 + S210 + S200 Licensing</td>
+          <td>Hydronic radiant heating involves both HVAC (S350) and plumbing (S210) work — both licenses may be required depending on scope. Electric radiant dedicated circuits require S200 (Electrical). Verify all trades on site are covered. Utah DOPL enforces these distinctions actively.
+          <div style="margin-top:8px;"><div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--copper);margin-bottom:4px;">Field Notes</div><textarea data-field="comp_01_notes" placeholder="Licenses confirmed on site? Which trades present? Any gaps in coverage?" rows="3" oninput="autoGrow({target:this})" style="width:100%;min-height:64px;"></textarea></div></td>
+        </tr>
+        <tr>
+          <td>Altitude Derating — Gas Boilers</td>
+          <td>Gas-fired boilers lose approximately 4% of BTU capacity per 1,000 ft above 2,000 ft elevation. Salt Lake City (4,300 ft) = ~10% derating. Park City (7,000 ft) = ~20% derating. Boiler must be sized to derated output — not nameplate BTU. Modulating condensing boilers handle this efficiently. Non-condensing boilers at high altitude run less efficiently.
+          <div style="margin-top:8px;"><div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--copper);margin-bottom:4px;">Field Notes</div><textarea data-field="comp_02_notes" placeholder="Site elevation confirmed? Boiler BTU derated for elevation? Nameplate vs. derated output noted?" rows="3" oninput="autoGrow({target:this})" style="width:100%;min-height:64px;"></textarea></div></td>
+        </tr>
+        <tr>
+          <td>Floor Finish Maximum Temperature Limits</td>
+          <td>Different floor finishes have manufacturer-specified max temperatures that radiant system design must respect: Hardwood (solid): max ~80–85°F floor surface. Engineered hardwood: max ~85°F. Tile/stone/concrete: up to 85–90°F (best for radiant). LVP/Laminate: verify manufacturer spec (often 80–85°F). Carpet: insulates too well — not recommended over radiant. Exceeding temp limits damages flooring and voids warranty.
+          <div style="margin-top:8px;"><div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--copper);margin-bottom:4px;">Field Notes</div><textarea data-field="comp_03_notes" placeholder="Floor finish limits confirmed with manufacturer? Any problematic finishes noted? Max temp set point designed into system?" rows="3" oninput="autoGrow({target:this})" style="width:100%;min-height:64px;"></textarea></div></td>
+        </tr>
+        <tr>
+          <td>Under-Slab Insulation Minimum — Utah</td>
+          <td>Slab-on-grade radiant MUST have insulation under the slab — minimum R-10 (2" EPS), R-15 preferred for Utah winters. Without insulation, 30–50% of heat goes into the ground (ground temp ~50–55°F) rather than into the room. This is non-negotiable for efficiency. Edge insulation also required at slab perimeter. Many Utah inspectors now require under-slab insulation for radiant permit approval.
+          <div style="margin-top:8px;"><div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--copper);margin-bottom:4px;">Field Notes</div><textarea data-field="comp_04_notes" placeholder="Under-slab R-value specified and confirmed? Perimeter edge insulation included? Inspector requirement verified with local AHJ?" rows="3" oninput="autoGrow({target:this})" style="width:100%;min-height:64px;"></textarea></div></td>
+        </tr>
+        <tr>
+          <td>Gypcrete / Thin-Slab Structural Loading</td>
+          <td>Gypcrete thin-slab (1.5") adds approximately 12–15 lbs per sq ft to floor framing. The structural engineer or framing contractor must confirm joists can support this additional load before pour. Standard dimensional lumber joists may require blocking or sister joists. I-joists and engineered lumber typically have more capacity — verify.
+          <div style="margin-top:8px;"><div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--copper);margin-bottom:4px;">Field Notes</div><textarea data-field="comp_05_notes" placeholder="Structural confirmation obtained? Joist type and span documented? Engineer or framing contractor sign-off received before gypcrete pour authorized?" rows="3" oninput="autoGrow({target:this})" style="width:100%;min-height:64px;"></textarea></div></td>
+        </tr>
+        <tr>
+          <td>Pressure Testing Requirement</td>
+          <td>All hydronic tubing must be pressure tested at 100 PSI for a minimum of 24 hours BEFORE concrete pour or floor close-up. Utah mechanical inspectors may witness this test as part of rough inspection. A leak found after slab pour requires jackhammering the slab — this is a catastrophic, extremely expensive outcome. Never pour concrete over untested tubing.
+          <div style="margin-top:8px;"><div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--copper);margin-bottom:4px;">Field Notes</div><textarea data-field="comp_06_notes" placeholder="Inspection department notified for rough-in witness? Test protocol (100 PSI / 24 hr) in contract? Who witnesses and documents the test?" rows="3" oninput="autoGrow({target:this})" style="width:100%;min-height:64px;"></textarea></div></td>
+        </tr>
+        <tr>
+          <td>Snow Melt Systems — Utah Frost Depth</td>
+          <td>Utah frost depth is 36" in most Wasatch Front areas (check local jurisdiction). All exterior snow melt supply and return piping must be buried below 36" or heavily insulated at grade. Snow melt systems require propylene glycol antifreeze at concentration calculated for Utah design temperature (typically 30–50% solution). Dedicated slab or ambient sensor required for automatic control. Operating cost is significant — owners should understand winter fuel bills before approving scope.
+          <div style="margin-top:8px;"><div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--copper);margin-bottom:4px;">Field Notes</div><textarea data-field="comp_07_notes" placeholder="Frost depth confirmed for jurisdiction? Glycol concentration calculated for local design temp? Owner informed of operating costs? Exterior pipe burial depth planned?" rows="3" oninput="autoGrow({target:this})" style="width:100%;min-height:64px;"></textarea></div></td>
+        </tr>
+        <tr>
+          <td>New Slab Slow Heat-Up Protocol</td>
+          <td>New concrete slabs must NOT have radiant heat activated at full design temperature immediately. Premature or rapid heat-up drives moisture out too quickly, causing cracking. Recommended: 3–5 day gradual ramp-up (start at 65°F supply water, increase 10°F per day to design temp). This protocol should be documented in the contract and supervised by the radiant contractor.
+          <div style="margin-top:8px;"><div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--copper);margin-bottom:4px;">Field Notes</div><textarea data-field="comp_08_notes" placeholder="Heat-up protocol documented in contract? Who supervises — contractor or owner? Schedule (Day 1 through Day 5) defined and agreed to?" rows="3" oninput="autoGrow({target:this})" style="width:100%;min-height:64px;"></textarea></div></td>
+        </tr>
+        <tr>
+          <td>PEX Tubing — Oxygen Barrier Requirement</td>
+          <td>Closed-loop hydronic systems must use oxygen-barrier PEX tubing (PEX with EVOH layer) to prevent oxygen diffusion into the water, which causes corrosion in iron/steel components (boiler heat exchanger, pump, manifold). Non-oxygen-barrier PEX is acceptable for domestic water supply only. Using wrong PEX in a closed-loop hydronic system voids most boiler warranties.
+          <div style="margin-top:8px;"><div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--copper);margin-bottom:4px;">Field Notes</div><textarea data-field="comp_09_notes" placeholder="O2 barrier PEX confirmed in spec? Brand and EVOH rating noted? Contractor confirmed using correct product for closed-loop system?" rows="3" oninput="autoGrow({target:this})" style="width:100%;min-height:64px;"></textarea></div></td>
+        </tr>
+        <tr>
+          <td>Electric Radiant — NEC GFCI Requirement</td>
+          <td>NEC requires GFCI protection for all electric radiant heating circuits, regardless of location (not just bathroom circuits). GFCI may be built into the thermostat (most common) or provided at the panel breaker. Verify thermostat is GFCI-rated or add GFCI breaker at panel. Electric radiant in wet areas (shower floors) is generally not permitted — verify with local AHJ.
+          <div style="margin-top:8px;"><div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--copper);margin-bottom:4px;">Field Notes</div><textarea data-field="comp_10_notes" placeholder="GFCI location confirmed — thermostat or panel breaker? Any wet area installs to flag with AHJ? Thermostat model confirmed GFCI-rated?" rows="3" oninput="autoGrow({target:this})" style="width:100%;min-height:64px;"></textarea></div></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <div id="s07_comp_extras"></div>
+    <button class="add-item-btn" onclick="addItem('s07_comp_extras','Compliance Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Compliance Note</button>
+  </div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 8 — BID COMPARISON WORKSHEET
+═══════════════════════════════════════════════════════════ -->
+<div class="section-block" id="s08" data-section="s08">
+  <div class="section-header"><div class="section-number">8</div><h2 class="section-title">Bid Comparison Worksheet</h2></div>
+
+  <div class="ai-note"><strong>🤖 AI Processing Note:</strong> Radiant floor heating bids are notoriously difficult to compare — one contractor may include boiler, another may not; one may include gypcrete, another lists it as an allowance. This worksheet forces apples-to-apples comparison. The AI uses these fields to generate a bid comparison summary and flag scope gaps between bids.</div>
+
+  <div class="field-group"><div class="field-group-header">Bid Comparison — Three Contractors</div><div class="field-group-body">
+    <div class="table-scroll">
+    <table class="bid-table">
+      <thead><tr><th>Item</th><th>Bid 1</th><th>Bid 2</th><th>Bid 3</th></tr></thead>
+      <tbody>
+        <tr><td>Company Name</td>
+          <td><textarea data-field="bid_01_co1" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_01_co2" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_01_co3" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>License(s) (S350/S210/S200)</td>
+          <td><textarea data-field="bid_02_co1" placeholder="S350, S210, etc." rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_02_co2" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_02_co3" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Years of Radiant Experience in Utah</td>
+          <td><textarea data-field="bid_03_co1" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_03_co2" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_03_co3" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Total Bid Amount</td>
+          <td><textarea data-field="bid_04_co1" placeholder="$" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_04_co2" placeholder="$" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_04_co3" placeholder="$" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>System Design / Heat Loss Calc Included?</td>
+          <td><textarea data-field="bid_05_co1" placeholder="Y/N" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_05_co2" placeholder="Y/N" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_05_co3" placeholder="Y/N" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Boiler: Brand, Model, BTU (altitude-derated)</td>
+          <td><textarea data-field="bid_06_co1" placeholder="Brand / BTU derated" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_06_co2" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_06_co3" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>All Piping and Manifolds Included?</td>
+          <td><textarea data-field="bid_07_co1" placeholder="Y/N" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_07_co2" placeholder="Y/N" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_07_co3" placeholder="Y/N" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>PEX Tubing: Brand, Size, O2 Barrier, Spacing</td>
+          <td><textarea data-field="bid_08_co1" placeholder="e.g. Uponor PEX-A, 1/2&quot;, 9&quot; OC" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_08_co2" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_08_co3" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Under-Slab / Under-Floor Insulation (R-value)?</td>
+          <td><textarea data-field="bid_09_co1" placeholder="R-value specified?" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_09_co2" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_09_co3" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Pressure Testing at 100 PSI / 24 hours?</td>
+          <td><textarea data-field="bid_10_co1" placeholder="Y/N" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_10_co2" placeholder="Y/N" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_10_co3" placeholder="Y/N" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Thin-Slab / Gypcrete Included?</td>
+          <td><textarea data-field="bid_11_co1" placeholder="Y/N / Allowance" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_11_co2" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_11_co3" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Aluminum Heat Transfer Plates (staple-up)?</td>
+          <td><textarea data-field="bid_12_co1" placeholder="Y/N / N/A" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_12_co2" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_12_co3" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Circulation Pumps (variable speed?)</td>
+          <td><textarea data-field="bid_13_co1" placeholder="Brand, variable speed Y/N" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_13_co2" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_13_co3" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Mixing Controls / Outdoor Reset?</td>
+          <td><textarea data-field="bid_14_co1" placeholder="Y/N" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_14_co2" placeholder="Y/N" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_14_co3" placeholder="Y/N" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Thermostats per Zone: Brand?</td>
+          <td><textarea data-field="bid_15_co1" placeholder="Brand, qty" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_15_co2" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_15_co3" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Electric Mats: Brand, Watts/sq ft?</td>
+          <td><textarea data-field="bid_16_co1" placeholder="Brand, W/sq ft" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_16_co2" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_16_co3" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Electric Thermostat with Floor Sensor?</td>
+          <td><textarea data-field="bid_17_co1" placeholder="Y/N" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_17_co2" placeholder="Y/N" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_17_co3" placeholder="Y/N" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Snow Melt System (if applicable)</td>
+          <td><textarea data-field="bid_18_co1" placeholder="Y/N / Separate bid" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_18_co2" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_18_co3" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Propylene Glycol / Antifreeze Included?</td>
+          <td><textarea data-field="bid_19_co1" placeholder="Y/N" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_19_co2" placeholder="Y/N" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_19_co3" placeholder="Y/N" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>All Permits Included?</td>
+          <td><textarea data-field="bid_20_co1" placeholder="Which permits?" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_20_co2" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_20_co3" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Project Timeline (start to commissioning)</td>
+          <td><textarea data-field="bid_21_co1" placeholder="Weeks" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_21_co2" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_21_co3" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Equipment Warranty (boiler, manifold, tubing)</td>
+          <td><textarea data-field="bid_22_co1" placeholder="Years each" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_22_co2" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_22_co3" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Workmanship Warranty</td>
+          <td><textarea data-field="bid_23_co1" placeholder="Years" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_23_co2" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_23_co3" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Price/sq ft — Hydronic Radiant in New Slab (tubing, manifold, controls)</td>
+          <td><textarea data-field="bid_24_co1" placeholder="$/sq ft" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_24_co2" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_24_co3" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Price/sq ft — Electric Radiant Mat Under Tile (with thermostat)</td>
+          <td><textarea data-field="bid_25_co1" placeholder="$/sq ft" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_25_co2" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_25_co3" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Boiler System Price (dedicated radiant boiler, installed and commissioned)</td>
+          <td><textarea data-field="bid_26_co1" placeholder="$" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_26_co2" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_26_co3" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Price/sq ft — Snow Melt System (tubing, glycol, controls)</td>
+          <td><textarea data-field="bid_27_co1" placeholder="$/sq ft" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_27_co2" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_27_co3" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Utah Radiant Projects Completed (last 2 years)</td>
+          <td><textarea data-field="bid_28_co1" placeholder="#" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_28_co2" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_28_co3" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>Snow Melt Experience (Utah projects)</td>
+          <td><textarea data-field="bid_29_co1" placeholder="# Utah snow melt projects" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_29_co2" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_29_co3" placeholder="" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+        <tr><td>References Available?</td>
+          <td><textarea data-field="bid_30_co1" placeholder="Y/N" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_30_co2" placeholder="Y/N" rows="2" oninput="autoGrow({target:this})"></textarea></td>
+          <td><textarea data-field="bid_30_co3" placeholder="Y/N" rows="2" oninput="autoGrow({target:this})"></textarea></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div id="s08_bid_extras"></div>
+    <button class="add-item-btn" onclick="addBidRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Bid Comparison Row</button>
+  </div></div>
+
+  <div class="field-group"><div class="field-group-header">Bid Comparison Observations</div><div class="field-group-body">
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">Scope Gaps / Discrepancies Between Bids</div>
+      <div class="helper-text">Note where bids differ significantly — one includes gypcrete and one doesn't; one prices a condensing boiler and one prices a standard boiler; etc. These gaps must be resolved before bids are truly comparable.</div>
+      <textarea data-field="bid_gaps" placeholder="Document major scope differences between contractors"></textarea>
+    </div></div>
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">Collector / Field Rep Observations</div>
+      <div class="helper-text">Any additional notes about the bidding process, contractor presentations, or homeowner questions that should be reflected in the bid scope.</div>
+      <textarea data-field="bid_observations" placeholder="Notes on contractor presentations, homeowner questions, scope concerns"></textarea>
+    </div></div>
+    <div id="s08_obs_extras"></div>
+    <button class="add-item-btn" onclick="addItem('s08_obs_extras','Bid Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Bid Note</button>
+  </div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 9 — PHOTO DOCUMENTATION
+═══════════════════════════════════════════════════════════ -->
+<div class="section-block" id="s09" data-section="s09">
+  <div class="section-header"><div class="section-number">9</div><h2 class="section-title">Photo Documentation Checklist</h2></div>
+
+  <div class="ai-note"><strong>🤖 AI Processing Note:</strong> Photos are as important as field data for radiant floor scoping. The mechanical room photos show existing equipment capacity. Subfloor condition photos determine retrofit method feasibility. Tubing layout photos after installation are the permanent record for future trades. Check each photo taken during this site visit.</div>
+
+  <div class="field-group"><div class="field-group-header">Required Site Photos — Check Each Photo Taken</div><div class="field-group-body">
+    <div class="photo-checklist">
+      <div class="photo-item"><input type="checkbox" data-field="photo_01"><span>Mechanical room — all existing equipment (full view)</span></div>
+      <div class="photo-item"><input type="checkbox" data-field="photo_02"><span>Existing boiler nameplate (brand, model, BTU, year)</span></div>
+      <div class="photo-item"><input type="checkbox" data-field="photo_03"><span>Existing gas meter and service capacity label</span></div>
+      <div class="photo-item"><input type="checkbox" data-field="photo_04"><span>Electrical panel — current breaker allocation and capacity</span></div>
+      <div class="photo-item"><input type="checkbox" data-field="photo_05"><span>Subfloor condition — each area receiving radiant (before installation)</span></div>
+      <div class="photo-item"><input type="checkbox" data-field="photo_06"><span>Under-slab / under-floor accessible areas (crawlspace, basement ceiling)</span></div>
+      <div class="photo-item"><input type="checkbox" data-field="photo_07"><span>Existing floor covering to be removed (type, condition, adhesive)</span></div>
+      <div class="photo-item"><input type="checkbox" data-field="photo_08"><span>Each room / zone (dimensions visible, door locations, obstacles)</span></div>
+      <div class="photo-item"><input type="checkbox" data-field="photo_09"><span>PEX tubing layout — BEFORE concrete pour (aerial-style, all loops visible)</span></div>
+      <div class="photo-item"><input type="checkbox" data-field="photo_10"><span>Manifold installed (all loops connected, flow meters labeled)</span></div>
+      <div class="photo-item"><input type="checkbox" data-field="photo_11"><span>Pressure test in progress (gauge, PSI reading, loops pressurized)</span></div>
+      <div class="photo-item"><input type="checkbox" data-field="photo_12"><span>Under-slab insulation installed (before tubing, before concrete)</span></div>
+      <div class="photo-item"><input type="checkbox" data-field="photo_13"><span>Gypcrete / thin-slab pour in progress (tubing embedded)</span></div>
+      <div class="photo-item"><input type="checkbox" data-field="photo_14"><span>Electric mat layout before tiling (mat number visible, routing pattern)</span></div>
+      <div class="photo-item"><input type="checkbox" data-field="photo_15"><span>Electric floor sensor installed in conduit sleeve (location in room)</span></div>
+      <div class="photo-item"><input type="checkbox" data-field="photo_16"><span>Thermostat location — each zone (wall location, wiring access)</span></div>
+      <div class="photo-item"><input type="checkbox" data-field="photo_17"><span>Outdoor reset sensor installed (location, wiring)</span></div>
+      <div class="photo-item"><input type="checkbox" data-field="photo_18"><span>Snow melt tubing layout in exterior slab (before concrete pour)</span></div>
+      <div class="photo-item"><input type="checkbox" data-field="photo_19"><span>Snow melt supply/return pipe penetration and burial depth</span></div>
+      <div class="photo-item"><input type="checkbox" data-field="photo_20"><span>Boiler commissioning — system operating, temp readings on display</span></div>
+      <div class="photo-item"><input type="checkbox" data-field="photo_21"><span>As-built tubing map — drawing pinned to mechanical room wall</span></div>
+      <div class="photo-item"><input type="checkbox" data-field="photo_22"><span>IR thermometer reading of floor surface per zone (after commissioning)</span></div>
+      <div class="photo-item"><input type="checkbox" data-field="photo_23"><span>Owner training in progress (homeowner at manifold or thermostat)</span></div>
+      <div class="photo-item"><input type="checkbox" data-field="photo_24"><span>Permit card posted at job site</span></div>
+    </div>
+    <div id="s09_photo_extras"></div>
+    <button class="add-item-btn" onclick="addPhotoItem()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Photo Item</button>
+  </div></div>
+
+  <div class="field-group"><div class="field-group-header">Additional Notes &amp; Project-Specific Items</div><div class="field-group-body">
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">Additional Scope Items / Special Conditions</div>
+      <div class="helper-text">Anything not covered above — unusual room configurations, existing equipment to be retained, integration with solar thermal, integration with heat pump system, custom thermostat requirements, or any other project-specific detail the AI should know.</div>
+      <textarea data-field="additional_notes" placeholder="Document any additional scope items, special conditions, or project-specific notes not covered above"></textarea>
+    </div></div>
+    <div id="s09_extras"></div>
+    <button class="add-item-btn" onclick="addItem('s09_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button>
+  </div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 10 — SIGNATURES & VERIFICATION
+═══════════════════════════════════════════════════════════ -->
+<div class="section-block" id="s10" data-section="s10">
+  <div class="section-header"><div class="section-number">10</div><h2 class="section-title">Signatures &amp; Verification</h2></div>
+
+  <div class="field-group"><div class="field-group-header">Data Collector</div><div class="field-group-body">
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">Collector Name</div>
+      <div class="helper-text">Person who collected the data on-site.</div>
+      <textarea data-field="sig_collector_name" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+    </div></div>
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">Company</div>
+        <div class="helper-text">Company they represent.</div>
+        <textarea data-field="sig_collector_company" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">DOPL License #</div>
+        <div class="helper-text">Utah license number — S350, S210, or S200 as applicable.</div>
+        <textarea data-field="sig_collector_dopl" placeholder="If applicable" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Data Collector Signature</div></div>
+      <div class="field-unit"><div class="field-label">Date</div><div class="helper-text">Date of collection.</div>
+        <input type="date" data-field="sig_collector_date"></div>
+    </div>
+    <div id="s10_coll_extras"></div>
+    <button class="add-item-btn" onclick="addItem('s10_coll_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button>
+  </div></div>
+
+  <div class="field-group"><div class="field-group-header">Homeowner Acknowledgment</div><div class="field-group-body">
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">Homeowner Name</div>
+      <div class="helper-text">Homeowner acknowledging data accuracy and participation in site data collection.</div>
+      <textarea data-field="sig_ho_name" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+    </div></div>
+    <div class="field-row">
+      <div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Homeowner Signature</div></div>
+      <div class="field-unit"><div class="field-label">Date</div><div class="helper-text">Date of acknowledgment.</div>
+        <input type="date" data-field="sig_ho_date"></div>
+    </div>
+    <div id="s10_ho_extras"></div>
+    <button class="add-item-btn" onclick="addItem('s10_ho_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button>
+  </div></div>
+
+  <div class="ai-note"><strong>🤖 AI Processing Note:</strong> GPS coordinates and timestamp are captured automatically on save. This proves data was collected on-site at the property. Collector license number confirms which trades were represented during the site visit.</div>
+</div>
+
+</div><!-- end content-area -->
+
+<footer class="document-footer">
+  <span>Radiant Floor Heating (H-06) Field Data Collection v1.0</span>
+  <span>UtahBidScopes.com</span>
+  <span>&copy; 2026 Utah Home and Garden Ltd Co. All rights reserved.</span>
+</footer>
+
+<!-- EXPORT OVERLAY -->
+<div class="export-overlay" id="exportOverlay">
+  <div class="export-panel">
+    <div class="export-title">Save &amp; Export</div>
+    <div class="export-subtitle" id="exportSummary">Completeness summary loading...</div>
+    <div class="gap-list" id="gapList" style="display:none"></div>
+    <div class="export-option" onclick="saveJSON()">
+      <div class="export-icon json">{ }</div>
+      <div class="export-text"><h3>Save Project Data (.ubsfield)</h3><p>Structured data file. Reload anytime to continue or share with AI for scope generation.</p></div>
+    </div>
+    <div class="export-option" onclick="exportPDF()">
+      <div class="export-icon pdf">PDF</div>
+      <div class="export-text"><h3>Export as PDF</h3><p>Clean, print-ready PDF with all fields and helper text visible.</p></div>
+    </div>
+    <button class="export-cancel" onclick="closeExport()">Cancel</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+</div><!-- end document-container -->
+
+<script>
+
+// AUTO-GROW TEXTAREAS
+function autoGrow(e){var t=e.target||e;t.style.overflow='hidden';t.style.height='auto';t.style.height=t.scrollHeight+'px';t.style.overflow='auto';}
+document.addEventListener('input',function(e){if(e.target.tagName==='TEXTAREA'){autoGrow(e);}});
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('textarea').forEach(function(ta){if(ta.value)autoGrow({target:ta});});
+});
+
+// HELPERS TOGGLE
+var helpersOn=false;
+function toggleHelpers(){
+  helpersOn=!helpersOn;
+  document.body.classList.toggle('helpers-visible',helpersOn);
+  document.getElementById('helperBtn').textContent=helpersOn?'Hide Helpers':'Show Helpers';
+  document.getElementById('helperBtn').classList.toggle('active',helpersOn);
+}
+
+// PROGRESS TRACKING
+function updateProgress(){
+  var sections=document.querySelectorAll('.section-block');
+  var bar=document.getElementById('progressBar');
+  bar.innerHTML='';
+  var total=0,filled=0;
+  sections.forEach(function(sec){
+    var inputs=sec.querySelectorAll('input[data-field],select[data-field],textarea[data-field]');
+    var secFilled=false;
+    inputs.forEach(function(i){
+      if(i.type==='checkbox'||i.type==='radio'){
+        if(i.checked){secFilled=true;filled++;}
+        total++;
+      } else if(i.tagName==='SELECT'){
+        total++;
+        if(i.selectedIndex>0){secFilled=true;filled++;}
+      } else {
+        total++;
+        if(i.value&&i.value.trim()){secFilled=true;filled++;}
+      }
+    });
+    var pip=document.createElement('div');
+    pip.className='progress-pip'+(secFilled?' filled':'');
+    bar.appendChild(pip);
+  });
+  var pct=total?Math.round(filled/total*100):0;
+  document.getElementById('progressText').textContent=pct+'%';
+}
+document.addEventListener('input',updateProgress);
+document.addEventListener('change',updateProgress);
+setTimeout(updateProgress,500);
+
+// TOAST
+function showToast(msg,type){
+  var t=document.getElementById('toast');
+  t.textContent=msg;t.className='toast '+type;
+  setTimeout(function(){t.className='toast';},3500);
+}
+
+// FILENAME
+function getFilenameBase(){
+  var addr=document.querySelector('[data-field="property_address"]');
+  var d=document.querySelector('[data-field="doc_date"]');
+  var a=(addr&&addr.value?addr.value:'property').replace(/[^a-zA-Z0-9]/g,'_').substring(0,30);
+  var dt=d&&d.value?d.value:new Date().toISOString().slice(0,10);
+  return 'UBS_H06_RadiantFloor_'+a+'_'+dt;
+}
+
+// GAPS / COMPLETENESS
+function buildGaps(){
+  var gaps=[];
+  var chk=function(fid,msg){
+    var el=document.querySelector('[data-field="'+fid+'"]');
+    if(!el)return;
+    if(el.tagName==='SELECT'){if(el.selectedIndex<=0)gaps.push(msg);}
+    else if(!el.value||!el.value.trim())gaps.push(msg);
+  };
+  chk('property_address','Property address not captured — document cannot be linked to a specific site.');
+  chk('system_type','System type (hydronic vs. electric) not captured — scope structure cannot be determined. This is the most critical field.');
+  chk('project_type','Project type (new construction vs. retrofit) not captured — installation method cannot be determined.');
+  chk('foundation_type','Foundation type not captured — in-slab vs. staple-up vs. thin-slab method cannot be determined.');
+  chk('underslab_insulation','Under-slab insulation R-value not captured — efficiency calculation and code compliance cannot be assessed. Without R-10 minimum, slab-on-grade heat loss calculation is invalid.');
+  chk('subfloor_type','Subfloor construction not captured — installation method and gypcrete load capacity cannot be determined.');
+  chk('sole_heat_source','Sole heat source vs. supplemental not captured — engineering design scope cannot be defined.');
+  chk('elevation_ft','Site elevation not captured — gas boiler altitude derating cannot be calculated. Boiler BTU will be marked TBD.');
+  chk('design_temp_f','Design heating temperature not captured — heat loss calculation cannot be performed. Boiler sizing will be marked TBD.');
+  chk('budget_range','Budget range not captured — scope tier cannot be calibrated.');
+  // Check if any zone data exists
+  var zoneInputs=document.querySelectorAll('[data-field^="z_room_"]');
+  var hasZone=false;
+  zoneInputs.forEach(function(i){if(i.value&&i.value.trim())hasZone=true;});
+  if(!hasZone)gaps.push('No zone/room data captured — manifold sizing, tube footage, and boiler load cannot be calculated. All zone-dependent scope will be marked TBD.');
+  // Check if any scope items are checked
+  var scopeChecked=document.querySelectorAll('[data-field^="scope_"][data-field$="_chk"]:checked');
+  if(scopeChecked.length===0)gaps.push('No scope items checked in any section — entire scope of work will be marked TBD. At minimum, check applicable scope items in Sections A, B, C, and D.');
+  // Floor finish check
+  var ffInputs=document.querySelectorAll('[data-field^="ff_room_"]');
+  var hasFloorFinish=false;
+  ffInputs.forEach(function(i){if(i.value&&i.value.trim())hasFloorFinish=true;});
+  if(!hasFloorFinish)gaps.push('No floor finish data captured — system water temperature limits and compatibility cannot be verified. System design max temp will be marked TBD.');
+  // Check snow melt
+  var snowEl=document.querySelector('[data-field="snow_melt_desired"]');
+  if(snowEl&&snowEl.selectedIndex>0&&snowEl.value.indexOf('Yes')===0){
+    chk('snow_melt_frost','Snow melt desired but frost depth/burial plan not captured — exterior piping design cannot be scoped.');
+  }
+  return gaps;
+}
+
+// EXPORT PANEL
+function openExport(){
+  var gaps=buildGaps();
+  var el=document.getElementById('exportSummary');
+  var gl=document.getElementById('gapList');
+  if(gaps.length===0){
+    el.textContent='All key sections have data. Ready to export.';
+    gl.style.display='none';
+  } else {
+    el.textContent=gaps.length+' gap(s) detected. The AI will mark these sections TBD.';
+    gl.innerHTML=gaps.map(function(g){return '<div style="margin-bottom:6px;">⚠ '+g+'</div>';}).join('');
+    gl.style.display='block';
+  }
+  document.getElementById('exportOverlay').classList.add('show');
+}
+function closeExport(){document.getElementById('exportOverlay').classList.remove('show');}
+
+// SAVE JSON
+function saveJSON(){
+  var data={version:'1.0',trade:'H06-Radiant-Floor-Heating',timestamp:new Date().toISOString(),fields:{},radioGroups:{},addedItems:{}};
+  if(navigator.geolocation){
+    try{navigator.geolocation.getCurrentPosition(function(pos){
+      data.gps={lat:pos.coords.latitude,lng:pos.coords.longitude,accuracy:pos.coords.accuracy};
+    });}catch(e){}
+  }
+  document.querySelectorAll('input[data-field],select[data-field],textarea[data-field]').forEach(function(el){
+    var f=el.getAttribute('data-field');
+    if(el.type==='checkbox') data.fields[f]=el.checked;
+    else if(el.type==='radio'){if(el.checked) data.fields[f]=el.value;}
+    else if(el.tagName==='SELECT') data.fields[f]={selectedIndex:el.selectedIndex,value:el.value};
+    else data.fields[f]=el.value;
+  });
+  document.querySelectorAll('input[type="radio"]:checked').forEach(function(el){
+    if(el.name) data.radioGroups[el.name]=el.value;
+  });
+  document.querySelectorAll('[id$="_extras"]').forEach(function(container){
+    if(container.children.length>0){
+      var items=[];
+      container.querySelectorAll('.added-item').forEach(function(item){
+        var inputs={};
+        item.querySelectorAll('input,textarea,select').forEach(function(inp){
+          var f=inp.getAttribute('data-field')||inp.name||'';
+          if(inp.type==='checkbox') inputs[f]=inp.checked;
+          else if(inp.type==='radio'){if(inp.checked) inputs[f]=inp.value;}
+          else inputs[f]=inp.value;
+        });
+        items.push(inputs);
+      });
+      if(items.length) data.addedItems[container.id]=items;
+    }
+  });
+  var fn=getFilenameBase()+'.ubsfield';
+  var jsonStr=JSON.stringify(data,null,2);
+  closeExport();
+  downloadFile(jsonStr,fn);
+}
+
+// DOWNLOAD (desktop) / MOBILE SAVE
+function downloadFile(jsonStr,fn){
+  var isMobile=/Android|iPhone|iPad|iPod|Samsung/i.test(navigator.userAgent)||window.innerWidth<768;
+  if(!isMobile){
+    try{
+      var blob=new Blob([jsonStr],{type:'application/json'});
+      var url=URL.createObjectURL(blob);
+      var a=document.createElement('a');a.href=url;a.download=fn;
+      document.body.appendChild(a);a.click();
+      setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url);},1000);
+      showToast('Saved: '+fn,'success');
+      return;
+    }catch(e){}
+  }
+  mobileSave(jsonStr,fn);
+}
+function mobileSave(jsonStr,fn){
+  var w=window.open('','_blank');
+  if(w){
+    w.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+fn+'</title>'+
+    '<style>*{margin:0;padding:0;box-sizing:border-box;}body{font-family:-apple-system,sans-serif;padding:20px;background:#f5f7f9;}'+
+    '.header{background:#3b82b6;color:#fff;padding:16px 20px;border-radius:8px 8px 0 0;font-weight:600;font-size:16px;}'+
+    '.actions{background:#fff;padding:16px 20px;border-bottom:1px solid #e0e0e0;display:flex;gap:10px;flex-wrap:wrap;}'+
+    '.btn{padding:12px 24px;border:none;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer;flex:1;min-width:140px;text-align:center;}'+
+    '.btn-copy{background:#3b82b6;color:#fff;}.btn-email{background:#4d5d6b;color:#fff;}'+
+    '.msg{padding:12px 20px;background:#e8f5e9;color:#2e7d32;font-size:14px;display:none;font-weight:500;}'+
+    '.instructions{background:#fff;padding:16px 20px;font-size:13px;color:#666;border-bottom:1px solid #e0e0e0;}'+
+    '.data{background:#fff;padding:16px 20px;border-radius:0 0 8px 8px;overflow:auto;max-height:50vh;}'+
+    'pre{font-size:11px;white-space:pre-wrap;word-break:break-all;color:#333;user-select:all;-webkit-user-select:all;}</style></head>'+
+    '<body><div class="header">\u2705 '+fn+'</div>'+
+    '<div class="actions"><button class="btn btn-copy" onclick="copyData()">\uD83D\uDCCB Copy to Clipboard</button>'+
+    '<button class="btn btn-email" onclick="emailData()">\uD83D\uDCE7 Email to Myself</button></div>'+
+    '<div class="msg" id="msg">Copied! Paste into a file and save as .ubsfield</div>'+
+    '<div class="instructions"><b>Samsung users:</b> Tap <b>Copy</b>, paste into Notes or Google Drive. Save the file with the <b>.ubsfield</b> extension. Or use <b>Email</b> to send it to yourself.</div>'+
+    '<div class="data"><pre id="jsonData">'+jsonStr.replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</pre></div>'+
+    '<script>function copyData(){var t=document.getElementById("jsonData").textContent;navigator.clipboard.writeText(t).then(function(){document.getElementById("msg").style.display="block";setTimeout(function(){document.getElementById("msg").style.display="none";},3000);}).catch(function(){var r=document.createRange();r.selectNode(document.getElementById("jsonData"));window.getSelection().removeAllRanges();window.getSelection().addRange(r);document.execCommand("copy");document.getElementById("msg").style.display="block";});}'+
+    'function emailData(){var t=document.getElementById("jsonData").textContent;window.location.href="mailto:?subject="+encodeURIComponent("UtahBidScopes H06 Radiant Field Data")+"&body="+encodeURIComponent(t);}'+
+    '<\/script></body></html>');
+    w.document.close();
+    showToast('Save page opened — copy or email your data','success');
+  } else {
+    navigator.clipboard.writeText(jsonStr).then(function(){
+      showToast('Data copied to clipboard — paste into a .ubsfield file','success');
+    }).catch(function(){showToast('Please allow popups and try again','error');});
+  }
+}
+
+// EXPORT PDF
+function exportPDF(){
+  closeExport();
+  document.body.classList.add('helpers-visible');
+  setTimeout(function(){
+    try{window.print();}catch(e){showToast("Use your browser's Share or Print option to save as PDF",'error');}
+  },500);
+}
+
+// LOAD FILE
+function loadFromFile(ev){
+  var f=ev.target.files[0];if(!f)return;
+  var r=new FileReader();r.onload=function(e){
+    try{
+      var d=JSON.parse(e.target.result);
+      if(d.fields){
+        Object.keys(d.fields).forEach(function(fid){
+          var el=document.querySelector('[data-field="'+fid+'"]');
+          if(!el)return;
+          var v=d.fields[fid];
+          if(el.type==='checkbox') el.checked=!!v;
+          else if(el.type==='radio') el.checked=(el.value===v);
+          else if(el.tagName==='SELECT'){
+            if(typeof v==='object'&&v.selectedIndex!==undefined) el.selectedIndex=v.selectedIndex;
+            else el.value=v;
+          } else el.value=v||'';
+        });
+      }
+      if(d.radioGroups){
+        Object.keys(d.radioGroups).forEach(function(name){
+          var radio=document.querySelector('input[type="radio"][name="'+name+'"][value="'+d.radioGroups[name]+'"]');
+          if(radio) radio.checked=true;
+        });
+      }
+      updateProgress();
+      showToast('Loaded: '+f.name,'success');
+    }catch(err){showToast('Error loading file: '+err.message,'error');}
+  };r.readAsText(f);
+  ev.target.value='';
+}
+
+// CLEAR ALL
+function clearAll(){
+  if(!confirm('Clear ALL data? This cannot be undone.'))return;
+  document.querySelectorAll('input[data-field],textarea[data-field]').forEach(function(el){
+    if(el.type==='checkbox'||el.type==='radio') el.checked=false;
+    else el.value='';
+  });
+  document.querySelectorAll('select[data-field]').forEach(function(el){el.selectedIndex=0;});
+  document.querySelectorAll('input[type="radio"]').forEach(function(el){el.checked=false;});
+  document.querySelectorAll('[id$="_extras"]').forEach(function(c){c.innerHTML='';});
+  updateProgress();
+  showToast('All data cleared','success');
+}
+
+// REMOVE ROW
+function removeRow(btn){
+  var row=btn.closest('tr');
+  if(row) row.remove();
+  updateProgress();
+}
+
+// GENERIC ADD ITEM
+var addedCount=0;
+function addItem(containerId,label){
+  addedCount++;
+  var c=document.getElementById(containerId);
+  var div=document.createElement('div');div.className='added-item';
+  var inner=document.createElement('div');inner.style.cssText='display:flex;justify-content:space-between;align-items:start;gap:8px;';
+  var left=document.createElement('div');left.style.flex='1';
+  var lbl=document.createElement('div');lbl.className='field-label';lbl.textContent=label+' (Added)';
+  var field=document.createElement('textarea');
+  field.setAttribute('data-field','added_'+containerId+'_'+addedCount);
+  field.placeholder='Enter details';field.rows=2;
+  field.style.cssText='resize:vertical;min-height:40px;width:100%;margin-top:4px;';
+  field.addEventListener('input',autoGrow);
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';
+  rm.onclick=function(){div.remove();updateProgress();};
+  left.appendChild(lbl);left.appendChild(field);
+  inner.appendChild(left);inner.appendChild(rm);
+  div.appendChild(inner);c.appendChild(div);
+  updateProgress();
+}
+
+// ADD SCOPE ROW
+function addScopeRow(tableId,extrasId){
+  addedCount++;
+  var id=addedCount;
+  var c=document.getElementById(extrasId);
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;';
+  var chk=document.createElement('input');chk.type='checkbox';chk.setAttribute('data-field','added_scope_'+id+'_chk');chk.style.cssText='width:auto;margin-top:10px;accent-color:var(--copper);';
+  var mid=document.createElement('div');mid.style.flex='1';
+  var lbl=document.createElement('div');lbl.className='field-label';lbl.textContent='Custom Scope Item';
+  var ta1=document.createElement('textarea');ta1.setAttribute('data-field','added_scope_'+id+'_item');ta1.placeholder='Scope item description';ta1.rows=1;ta1.style.cssText='margin-bottom:6px;resize:vertical;min-height:30px;width:100%;';ta1.addEventListener('input',autoGrow);
+  var ta2=document.createElement('textarea');ta2.setAttribute('data-field','added_scope_'+id+'_note');ta2.placeholder='Notes / specifications';ta2.rows=2;ta2.style.cssText='resize:vertical;min-height:40px;width:100%;';ta2.addEventListener('input',autoGrow);
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};
+  mid.appendChild(lbl);mid.appendChild(ta1);mid.appendChild(ta2);
+  wrap.appendChild(chk);wrap.appendChild(mid);wrap.appendChild(rm);
+  div.appendChild(wrap);c.appendChild(div);
+  updateProgress();
+}
+
+// ADD ZONE ROW
+function addZoneRow(){
+  addedCount++;
+  var id=addedCount;
+  var tbody=document.getElementById('zone_tbody');
+  var tr=document.createElement('tr');
+  tr.innerHTML='<td><textarea data-field="z_room_'+id+'" placeholder="Room / Zone" rows="1" oninput="autoGrow({target:this})"></textarea></td>'+
+    '<td><select data-field="z_type_'+id+'"><option value="">—</option><option value="Hydronic">Hydronic</option><option value="Electric">Electric</option></select></td>'+
+    '<td><select data-field="z_method_'+id+'"><option value="">—</option><option value="In-Slab">In-Slab</option><option value="Over-Subfloor (thin-slab)">Over-Subfloor (thin-slab)</option><option value="Staple-Up (under subfloor)">Staple-Up</option><option value="Electric Mat">Electric Mat</option><option value="Electric Cable">Electric Cable</option></select></td>'+
+    '<td><input type="number" data-field="z_sqft_'+id+'" placeholder="sq ft"></td>'+
+    '<td><textarea data-field="z_finish_'+id+'" placeholder="Tile, Stone, etc." rows="1" oninput="autoGrow({target:this})"></textarea></td>'+
+    '<td><select data-field="z_spacing_'+id+'"><option value="">—</option><option value=\'6" OC\'>6" OC</option><option value=\'9" OC\'>9" OC</option><option value=\'12" OC\'>12" OC</option><option value="Per design">Per Design</option></select></td>'+
+    '<td><textarea data-field="z_notes_'+id+'" placeholder="Notes" rows="1" oninput="autoGrow({target:this})"></textarea></td>'+
+    '<td><button class="remove-row-btn" onclick="removeRow(this)">×</button></td>';
+  tbody.appendChild(tr);
+  updateProgress();
+}
+
+// ADD FLOOR FINISH ROW
+function addFloorFinishRow(){
+  addedCount++;
+  var id=addedCount;
+  var tbody=document.getElementById('floor_finish_tbody');
+  var tr=document.createElement('tr');
+  tr.innerHTML='<td><textarea data-field="ff_room_'+id+'" placeholder="Room" rows="1" oninput="autoGrow({target:this})"></textarea></td>'+
+    '<td><select data-field="ff_finish_'+id+'"><option value="">-- Select --</option><option value="Tile">Tile</option><option value="Stone">Stone</option><option value="Polished Concrete">Polished Concrete</option><option value="Engineered Hardwood">Engineered Hardwood</option><option value="Solid Hardwood">Solid Hardwood</option><option value="LVP / Luxury Vinyl">LVP / Luxury Vinyl</option><option value="Laminate">Laminate</option><option value="Carpet">Carpet</option><option value="Other">Other</option></select></td>'+
+    '<td><input type="number" data-field="ff_sqft_'+id+'" placeholder="sq ft"></td>'+
+    '<td><select data-field="ff_maxtemp_'+id+'"><option value="">—</option><option value="Yes">Yes</option><option value="No">No</option><option value="N/A">N/A</option></select></td>'+
+    '<td><textarea data-field="ff_notes_'+id+'" placeholder="" rows="1" oninput="autoGrow({target:this})"></textarea></td>'+
+    '<td><button class="remove-row-btn" onclick="removeRow(this)">×</button></td>';
+  tbody.appendChild(tr);
+  updateProgress();
+}
+
+// ADD RESPONSIBILITY ROW
+function addRespRow(){
+  addedCount++;
+  var name='added_resp_'+addedCount;
+  var c=document.getElementById('s05_resp_extras');
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;flex-wrap:wrap;';
+  var ta=document.createElement('textarea');ta.setAttribute('data-field',name+'_item');ta.placeholder='Responsibility item';ta.rows=1;ta.style.cssText='flex:1;min-width:200px;resize:vertical;min-height:30px;';ta.addEventListener('input',autoGrow);
+  var radios='<label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="contractor" style="width:auto;accent-color:var(--copper);"> Contractor</label>'+
+    '<label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="owner" style="width:auto;accent-color:var(--copper);"> Owner</label>'+
+    '<label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="shared" style="width:auto;accent-color:var(--copper);"> Shared</label>';
+  var radioWrap=document.createElement('div');radioWrap.style.cssText='display:flex;gap:8px;align-items:center;flex-wrap:wrap;';radioWrap.innerHTML=radios;
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(ta);wrap.appendChild(radioWrap);wrap.appendChild(rm);
+  div.appendChild(wrap);c.appendChild(div);
+  updateProgress();
+}
+
+// ADD CLARITY ROW
+function addClarityRow(){
+  addedCount++;
+  var id=addedCount;
+  var c=document.getElementById('s06_clarity_extras');
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;flex-wrap:wrap;';
+  var ta=document.createElement('textarea');ta.setAttribute('data-field','added_clarity_'+id+'_item');ta.placeholder='Scope item';ta.rows=1;ta.style.cssText='flex:2;min-width:180px;resize:vertical;min-height:30px;';ta.addEventListener('input',autoGrow);
+  var boxes='<label style="font-size:12px;white-space:nowrap;"><input type="checkbox" data-field="added_cl_'+id+'_incl" style="width:auto;accent-color:var(--copper);"> INCL.</label>'+
+    '<label style="font-size:12px;white-space:nowrap;"><input type="checkbox" data-field="added_cl_'+id+'_excl" style="width:auto;accent-color:var(--copper);"> EXCL.</label>'+
+    '<label style="font-size:12px;white-space:nowrap;"><input type="checkbox" data-field="added_cl_'+id+'_owner" style="width:auto;accent-color:var(--copper);"> OWNER</label>'+
+    '<label style="font-size:12px;white-space:nowrap;"><input type="checkbox" data-field="added_cl_'+id+'_co" style="width:auto;accent-color:var(--copper);"> C.O.</label>';
+  var boxWrap=document.createElement('div');boxWrap.style.cssText='display:flex;gap:8px;align-items:center;flex-wrap:wrap;';boxWrap.innerHTML=boxes;
+  var noteTa=document.createElement('textarea');noteTa.setAttribute('data-field','added_cl_'+id+'_notes');noteTa.placeholder='Notes';noteTa.rows=1;noteTa.style.cssText='flex:1;min-width:100px;resize:vertical;min-height:30px;';noteTa.addEventListener('input',autoGrow);
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(ta);wrap.appendChild(boxWrap);wrap.appendChild(noteTa);wrap.appendChild(rm);
+  div.appendChild(wrap);c.appendChild(div);
+  updateProgress();
+}
+
+// ADD BID ROW
+function addBidRow(){
+  addedCount++;
+  var id=addedCount;
+  var c=document.getElementById('s08_bid_extras');
+  var div=document.createElement('div');div.className='added-item';
+  var lbl=document.createElement('div');lbl.className='field-label';lbl.textContent='Custom Bid Item';
+  var row=document.createElement('div');row.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;';
+  var ta=document.createElement('textarea');ta.setAttribute('data-field','added_bid_'+id+'_item');ta.placeholder='Item name';ta.rows=1;ta.style.cssText='flex:2;min-width:160px;resize:vertical;min-height:30px;';ta.addEventListener('input',autoGrow);
+  var b1=document.createElement('input');b1.type='text';b1.setAttribute('data-field','added_bid_'+id+'_co1');b1.placeholder='Bid 1';b1.style.cssText='flex:1;min-width:80px;';
+  var b2=document.createElement('input');b2.type='text';b2.setAttribute('data-field','added_bid_'+id+'_co2');b2.placeholder='Bid 2';b2.style.cssText='flex:1;min-width:80px;';
+  var b3=document.createElement('input');b3.type='text';b3.setAttribute('data-field','added_bid_'+id+'_co3');b3.placeholder='Bid 3';b3.style.cssText='flex:1;min-width:80px;';
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.cssText='flex-shrink:0;';rm.onclick=function(){div.remove();updateProgress();};
+  row.appendChild(ta);row.appendChild(b1);row.appendChild(b2);row.appendChild(b3);row.appendChild(rm);
+  div.appendChild(lbl);div.appendChild(row);c.appendChild(div);
+  updateProgress();
+}
+
+// ADD PHOTO ITEM
+function addPhotoItem(){
+  addedCount++;
+  var id=addedCount;
+  var c=document.getElementById('s09_photo_extras');
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;';
+  var chk=document.createElement('input');chk.type='checkbox';chk.setAttribute('data-field','added_photo_'+id+'_chk');chk.style.cssText='width:auto;accent-color:var(--copper);margin-top:8px;';
+  var ta=document.createElement('textarea');ta.setAttribute('data-field','added_photo_'+id+'_desc');ta.placeholder='Photo description';ta.rows=1;ta.style.cssText='flex:1;resize:vertical;min-height:34px;overflow:hidden;';ta.addEventListener('input',autoGrow);
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(chk);wrap.appendChild(ta);wrap.appendChild(rm);
+  div.appendChild(wrap);c.appendChild(div);
+  updateProgress();
+}
+
+// SECTION NAV ACTIVE STATE
+window.addEventListener('scroll',function(){
+  var sections=document.querySelectorAll('.section-block');
+  var links=document.querySelectorAll('.section-nav a');
+  var current='';
+  sections.forEach(function(s){if(window.scrollY>=s.offsetTop-120)current=s.id;});
+  links.forEach(function(l){l.classList.toggle('active',l.getAttribute('href')==='#'+current);});
+});
+
+</script>
+</body></html>

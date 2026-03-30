@@ -1,0 +1,2198 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Utah Bid Scopes — Commercial Plumbing (F-02) Field Data Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+
+:root {
+  --warmblack: #3a4a58;
+  --charcoal: #4d5d6b;
+  --walnut: #3d454d;
+  --copper: #3b82b6;
+  --copper-light: #5a9fd4;
+  --copper-glow: rgba(59, 130, 182, 0.08);
+  --cream: #f5f7f9;
+  --warm-white: #ffffff;
+  --sand: #e8ecf0;
+  --sand-light: #f0f3f6;
+  --stone: #b8c4ce;
+  --text-primary: #2c3338;
+  --text-secondary: #5f6b73;
+  --text-helper: #8b959e;
+  --field-bg: #ffffff;
+  --field-border: #d1d7dd;
+  --section-divider: #e8ecf0;
+  --alert-bg: #f0f6fc;
+  --alert-border: #3b82b6;
+}
+@media print {
+  .no-print{display:none!important;}
+  .helper-text{display:block!important;font-size:8pt;color:#666;}
+  .document-header,.field-group-header,.ai-note,.photo-item,.document-footer{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .add-item-btn,.remove-row-btn,.remove-item-btn{display:none!important;}
+  .toast,.export-overlay{display:none!important;}
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'IBM Plex Sans',sans-serif;font-weight:400;font-size:14px;line-height:1.55;color:var(--text-primary);background:var(--sand-light);}
+.document-container{max-width:900px;margin:0 auto;background:var(--warm-white);box-shadow:0 2px 40px rgba(0,0,0,0.08);}
+.document-header{background:var(--warm-white);color:var(--text-primary);padding:40px 48px 36px;position:relative;overflow:hidden;border-bottom:3px solid var(--copper);}
+.document-header::before{content:'';position:absolute;top:0;right:0;width:260px;height:100%;background:linear-gradient(135deg,transparent 40%,rgba(59,130,182,0.04));pointer-events:none;}
+.brand-line{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--copper);margin-bottom:14px;}
+.document-title{font-family:'DM Serif Display',serif;font-size:32px;font-weight:400;line-height:1.2;color:var(--copper);margin-bottom:8px;}
+.document-subtitle{font-size:14px;font-weight:300;color:var(--text-secondary);max-width:520px;}
+.doc-id-strip{display:flex;gap:24px;margin-top:20px;padding-top:16px;border-top:1px solid var(--section-divider);flex-wrap:wrap;}
+.doc-id-item{font-family:'IBM Plex Mono',monospace;font-size:11px;flex-shrink:0;}
+.doc-id-item:last-child{flex:1;}
+.doc-id-item label{color:var(--text-secondary);display:block;margin-bottom:2px;}
+.doc-id-item input{color:var(--text-primary);background:transparent;border:none;border-bottom:1px solid var(--field-border);font-family:inherit;font-size:inherit;padding:2px 0;width:140px;outline:none;}
+.doc-id-item:last-child input{width:100%;}
+.doc-id-item input::placeholder{color:var(--text-helper);}
+.doc-id-item input:focus{border-bottom-color:var(--copper);}
+.toolbar{position:sticky;top:0;z-index:100;background:var(--warm-white);border-bottom:1px solid var(--section-divider);padding:8px 24px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.tb{font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;padding:6px 14px;border:1px solid var(--field-border);border-radius:4px;background:var(--warm-white);color:var(--text-secondary);cursor:pointer;transition:all 0.15s;white-space:nowrap;}
+.tb:hover{border-color:var(--copper);color:var(--copper);}
+.tb.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.tb-save{background:var(--copper);color:#fff;border-color:var(--copper);display:flex;align-items:center;gap:6px;}
+.tb-save:hover{background:#2d6da0;}
+.progress-bar{display:flex;gap:3px;align-items:center;margin-left:auto;}
+.progress-pip{width:8px;height:8px;border-radius:50%;background:var(--sand);transition:background 0.3s;}
+.progress-pip.filled{background:var(--copper);}
+.progress-text{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--stone);margin-left:6px;}
+.section-nav{position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:4px;max-height:80vh;overflow-y:auto;}
+.section-nav a{display:block;width:28px;height:28px;border-radius:50%;background:var(--warm-white);border:1px solid var(--section-divider);color:var(--text-secondary);font-size:10px;font-weight:600;text-align:center;line-height:28px;text-decoration:none;transition:all 0.15s;}
+.section-nav a:hover,.section-nav a.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.content-area{padding:0 48px 48px;}
+.section-block{padding-top:32px;}
+.section-header{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--copper);margin-bottom:20px;}
+.section-number{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--copper);background:var(--copper-glow);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.section-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--charcoal);}
+.field-group{margin-bottom:24px;border:1px solid var(--section-divider);border-radius:6px;overflow:hidden;}
+.field-group-header{background:var(--copper);color:#fff;padding:10px 16px;font-weight:600;font-size:13px;letter-spacing:0.3px;}
+.field-group-body{padding:16px;}
+.field-row{display:flex;gap:16px;margin-bottom:12px;}
+.field-row.single{flex-direction:column;}
+.field-unit{flex:1;min-width:0;}
+.field-label{font-size:12px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:4px;}
+.helper-text{display:none;font-size:11px;color:var(--text-helper);margin-top:2px;font-style:italic;}
+.helpers-visible .helper-text{display:block;}
+input,select,textarea{width:100%;padding:8px 10px;font-family:'IBM Plex Sans',sans-serif;font-size:13px;border:1px solid var(--field-border);border-radius:4px;background:var(--field-bg);color:var(--text-primary);transition:border-color 0.15s,box-shadow 0.15s;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--copper);box-shadow:0 0 0 3px rgba(59,130,182,0.1);}
+textarea{resize:vertical;min-height:60px;}
+.option-grid{display:flex;flex-wrap:wrap;gap:8px;}
+.option-grid label{display:flex;align-items:center;gap:6px;font-size:13px;padding:7px 14px;border:1px solid var(--field-border);border-radius:4px;cursor:pointer;transition:all 0.15s;background:var(--field-bg);}
+.option-grid label:hover{border-color:var(--copper);background:var(--copper-glow);}
+.option-grid input[type="radio"],.option-grid input[type="checkbox"]{accent-color:var(--copper);width:auto;}
+.photo-checklist{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.photo-item{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;background:var(--cream);border-radius:5px;border:1px solid var(--section-divider);}
+.photo-item input[type="checkbox"]{accent-color:var(--copper);margin-top:3px;width:auto;}
+.ai-note{background:var(--alert-bg);border-left:3px solid var(--alert-border);padding:10px 14px;margin:12px 0;border-radius:0 5px 5px 0;font-size:12px;color:var(--text-secondary);}
+.ai-note strong{color:var(--copper);font-size:11px;text-transform:uppercase;letter-spacing:0.5px;}
+.measure-table,.inventory-table{width:100%;border-collapse:collapse;font-size:13px;}
+.measure-table th,.inventory-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-secondary);padding:8px 10px;background:var(--cream);border-bottom:2px solid var(--sand);}
+.measure-table td,.inventory-table td{padding:6px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.measure-table input,.inventory-table input,.inventory-table select{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:13px;background:transparent;}
+.measure-table input:focus,.inventory-table input:focus,.inventory-table select:focus{box-shadow:none;border-bottom-color:var(--copper);}
+.scope-table{width:100%;border-collapse:collapse;font-size:13px;}
+.scope-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.scope-table td{padding:6px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.scope-table td:first-child{width:30px;text-align:center;}
+.scope-table input[type="checkbox"]{accent-color:var(--copper);width:auto;}
+.scope-table textarea{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:13px;background:transparent;min-height:24px;resize:vertical;}
+.scope-table textarea:focus{box-shadow:none;border-bottom-color:var(--copper);}
+.resp-table{width:100%;border-collapse:collapse;font-size:13px;}
+.resp-table th{text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.resp-table th:first-child{text-align:left;}
+.resp-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.resp-table td:not(:first-child){text-align:center;}
+.resp-table input[type="radio"]{accent-color:var(--copper);width:auto;}
+.clarity-table{width:100%;border-collapse:collapse;font-size:13px;}
+.clarity-table th{text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.clarity-table th:first-child{text-align:left;}
+.clarity-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.clarity-table td:not(:first-child){text-align:center;}
+.clarity-table input[type="checkbox"]{accent-color:var(--copper);width:auto;}
+.add-item-btn{display:flex;align-items:center;gap:6px;margin-top:12px;padding:8px 16px;font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;color:var(--copper);background:transparent;border:1px dashed var(--copper);border-radius:5px;cursor:pointer;transition:all 0.15s;width:100%;justify-content:center;}
+.add-item-btn:hover{background:var(--copper-glow);border-style:solid;}
+.add-item-btn svg{width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2;}
+.remove-row-btn,.remove-item-btn{background:none;border:none;color:#c0392b;cursor:pointer;font-size:16px;padding:2px 6px;opacity:0.4;transition:opacity 0.15s;line-height:1;}
+.remove-row-btn:hover,.remove-item-btn:hover{opacity:1;}
+.added-item{border:1px solid var(--section-divider);border-radius:5px;padding:14px 16px;margin-top:10px;background:var(--cream);position:relative;animation:slideIn 0.2s ease;}
+@keyframes slideIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+.sig-line{border-bottom:1px solid var(--charcoal);min-height:36px;margin:8px 0 4px;width:100%;}
+.sig-label{font-size:10px;color:var(--text-helper);text-transform:uppercase;letter-spacing:0.5px;}
+.export-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;justify-content:center;align-items:center;}
+.export-overlay.show{display:flex;}
+.export-panel{background:#fff;border-radius:10px;padding:32px;max-width:480px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.3);max-height:90vh;overflow-y:auto;}
+.export-title{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:8px;}
+.export-subtitle{font-size:13px;color:var(--text-secondary);margin-bottom:20px;}
+.gap-list{max-height:180px;overflow-y:auto;font-size:12px;color:#c0392b;margin:8px 0 16px;padding:8px;background:#fef6f6;border-radius:5px;}
+.export-option{display:flex;gap:14px;padding:14px;border:1px solid var(--section-divider);border-radius:8px;cursor:pointer;transition:all 0.15s;margin-bottom:10px;}
+.export-option:hover{border-color:var(--copper);background:var(--copper-glow);}
+.export-icon{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0;}
+.export-icon.json{background:#e8f5e9;color:#2e7d32;}
+.export-icon.pdf{background:#fce4ec;color:#c62828;}
+.export-text h3{font-size:14px;margin-bottom:2px;}
+.export-text p{font-size:12px;color:var(--text-secondary);}
+.export-cancel{width:100%;padding:10px;border:1px solid var(--section-divider);border-radius:6px;background:transparent;color:var(--text-secondary);cursor:pointer;font-size:13px;margin-top:6px;}
+.toast{position:fixed;bottom:24px;right:24px;padding:12px 20px;border-radius:6px;color:#fff;font-size:13px;font-weight:500;z-index:300;animation:slideIn 0.3s ease;display:none;}
+.toast.success{background:#2e7d32;display:block;}
+.toast.error{background:#c62828;display:block;}
+.document-footer{padding:24px 48px;background:var(--cream);color:var(--text-secondary);font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:2px solid var(--copper);}
+
+/* Mobile table scroll */
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px;}
+.table-scroll table{min-width:600px;}
+.scope-table td:first-child,.scope-table th:first-child{min-width:30px;}
+.scope-table td:nth-child(2),.scope-table th:nth-child(2){min-width:200px;}
+.scope-table td:nth-child(3),.scope-table th:nth-child(3){min-width:180px;}
+.measure-table td,.measure-table th{min-width:80px;word-wrap:break-word;overflow-wrap:break-word;}
+.measure-table td:first-child,.measure-table th:first-child{min-width:160px;}
+select{min-width:0;max-width:100%;text-overflow:ellipsis;}
+.field-unit{min-width:140px;}
+td select,td input,td textarea{min-width:60px;}
+.inventory-table td,.inventory-table th{min-width:80px;word-wrap:break-word;overflow-wrap:break-word;}
+.inventory-table td:first-child,.inventory-table th:first-child{min-width:100px;}
+.resp-table td:first-child,.resp-table th:first-child{min-width:200px;}
+.clarity-table td:first-child,.clarity-table th:first-child{min-width:200px;}
+@media(max-width:768px){
+  .table-scroll{margin:0 -8px;padding:0 8px;}
+  .table-scroll table{min-width:500px;}
+  .field-unit{min-width:100%;}
+  td select{font-size:12px;padding:6px 4px;}
+  .document-header{padding:28px 24px 24px;}
+  .document-title{font-size:24px;}
+  .content-area{padding:0 16px 32px;}
+  .field-row{flex-direction:column;}
+  .photo-checklist{grid-template-columns:1fr;}
+  .section-nav{display:none;}
+  .document-footer{flex-direction:column;padding:20px 24px;}
+  .doc-id-strip{gap:16px;}
+  .doc-id-item input{width:120px;}
+  .scope-table,.resp-table,.clarity-table{font-size:11px;}
+}
+
+
+</style></head>
+<body><div class="document-container" id="docContainer">
+<header class="document-header">
+  <div class="brand-line">UtahBidScopes™ by UtahHomeandGarden.com</div>
+  <h1 class="document-title">Commercial Plumbing &mdash; Field Data Collection</h1>
+  <p class="document-subtitle">Category F-02 | Utah License: S210. Commercial plumbing systems, tenant improvements, and multi-unit plumbing.</p>
+  <div class="doc-id-strip">
+    <div class="doc-id-item"><label>DOC ID</label><div class="helper-text">Auto-assigned or use your tracking system.</div>
+  <input type="text" data-field="doc_id" placeholder="UBS-F02-XXXX"></div>
+    <div class="doc-id-item"><label>DATE</label><div class="helper-text">Date of on-site data collection.</div>
+  <input type="date" data-field="doc_date"></div>
+    <div class="doc-id-item"><label>COLLECTOR</label><div class="helper-text">Person collecting data on-site.</div>
+  <input type="text" data-field="collector_name" placeholder="Name"></div>
+  </div>
+</header>
+<div class="toolbar no-print">
+  <button class="tb" onclick="toggleHelpers()" id="helperBtn">Show Helpers</button>
+  <button class="tb" onclick="document.getElementById('loadInput').click()">Load File</button>
+  <input type="file" id="loadInput" accept=".ubsfield" style="display:none" onchange="loadFromFile(event)">
+  <button class="tb tb-save" onclick="openExport()">💾 Save &amp; Export</button>
+  <button class="tb" onclick="clearAll()">Clear All</button>
+  <div class="progress-bar" id="progressBar"></div>
+  <span class="progress-text" id="progressText">0%</span>
+</div>
+<nav class="section-nav no-print">
+  <a href="#s01" title="Section 1">1</a>
+  <a href="#s02" title="Section 2">2</a>
+  <a href="#s03" title="Section 3">3</a>
+  <a href="#s04" title="Section 4">4</a>
+  <a href="#s05" title="Section 5">5</a>
+  <a href="#s06" title="Section 6">6</a>
+  <a href="#s07" title="Section 7">7</a>
+  <a href="#s08" title="Section 8">8</a>
+  <a href="#sA" title="Section A">A</a>
+  <a href="#sB" title="Section B">B</a>
+  <a href="#sC" title="Section C">C</a>
+  <a href="#sD" title="Section D">D</a>
+  <a href="#s09" title="Section 9">9</a>
+  <a href="#s10" title="Section 10">10</a>
+  <a href="#s11" title="Section 11">11</a>
+  <a href="#s12" title="Section 12">12</a>
+</nav>
+<div class="content-area">
+<div class="section-block" id="s01" data-section="s01">
+  <div class="section-header"><div class="section-number">1</div><h2 class="section-title">Property Owner / Manager &amp; Project Overview</h2></div>
+<div class="field-group"><div class="field-group-header">Owner / Manager Contact</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Property Owner / Management Company</div>
+  <div class="helper-text">Entity responsible for the commercial property.</div>
+  <textarea data-field="owner_name" placeholder="Company or individual name" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Contact Name</div>
+  <div class="helper-text">Primary contact person for the project.</div>
+  <textarea data-field="contact_name" placeholder="Full name" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+<div class="field-unit">
+  <div class="field-label">Title / Role</div>
+  <div class="helper-text">Decision-maker, property manager, GC, etc.</div>
+  <textarea data-field="contact_role" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Phone</div>
+  <div class="helper-text">Best number for scheduling and coordination.</div>
+  <textarea data-field="contact_phone" placeholder="(801) 555-0000" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+<div class="field-unit">
+  <div class="field-label">Email</div>
+  <div class="helper-text">For bid scope documents and submittals.</div>
+  <textarea data-field="contact_email" placeholder="email@example.com" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">General Contractor (if applicable)</div>
+  <div class="helper-text">GC coordinating the project — plumber reports to GC.</div>
+  <textarea data-field="gc_name" placeholder="Company name and contact" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Architect / Engineer</div>
+  <div class="helper-text">Design professional — plumbing drawings and specifications.</div>
+  <textarea data-field="architect" placeholder="Company name and contact" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+
+<div id="s01_contact_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_contact_extras','Contact')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Contact</button>
+</div></div>
+<div class="field-group"><div class="field-group-header">Collector Credentials</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Company Name</div>
+  <div class="helper-text">Plumbing company performing the field data collection.</div>
+  <textarea data-field="coll_company" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">DOPL License #</div>
+  <div class="helper-text">Utah S210 plumbing license required for commercial work.</div>
+  <textarea data-field="coll_dopl" placeholder="S210 license number" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+<div class="field-unit">
+  <div class="field-label">Role / Title</div>
+  <div class="helper-text">Master plumber, estimator, project manager, etc.</div>
+  <textarea data-field="coll_role" placeholder="e.g. Master Plumber, Commercial Estimator" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Backflow Tester Certification?</div>
+  <div class="helper-text">Certified to test backflow prevention devices — required for annual testing.</div>
+  <select data-field="backflow_cert">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Yes - Certified">Yes - Certified</option>
+    <option value="No">No</option>
+    <option value="N/A">N/A</option>
+  </select>
+</div>
+</div>
+
+<div id="s01_cred_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_cred_extras','Credential')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Credential</button>
+</div></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Commercial plumbing projects involve multiple decision-makers: property owner, property manager, general contractor, architect/engineer. Clear chain of command prevents scope confusion. Backflow tester certification is separate from plumbing license — annual testing is mandatory.</div>
+</div>
+<div class="section-block" id="s02" data-section="s02">
+  <div class="section-header"><div class="section-number">2</div><h2 class="section-title">Building &amp; Project Profile</h2></div>
+<div class="field-group"><div class="field-group-header">Building Information</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Property Address</div>
+  <div class="helper-text">Full street address of the commercial building.</div>
+  <textarea data-field="property_address" placeholder="Street address" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">City / Zip Code</div>
+  <div class="helper-text">City and ZIP — affects utility requirements and health department jurisdiction.</div>
+  <textarea data-field="city_zip" placeholder="City, UT ZIP" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">County</div>
+  <div class="helper-text">Determines building department and code jurisdiction.</div>
+  <select data-field="county">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Salt Lake">Salt Lake</option>
+    <option value="Utah">Utah</option>
+    <option value="Davis">Davis</option>
+    <option value="Weber">Weber</option>
+    <option value="Cache">Cache</option>
+    <option value="Washington">Washington</option>
+    <option value="Iron">Iron</option>
+    <option value="Summit">Summit</option>
+    <option value="Wasatch">Wasatch</option>
+    <option value="Tooele">Tooele</option>
+    <option value="Box Elder">Box Elder</option>
+    <option value="Other">Other</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Building Type</div>
+  <div class="helper-text">Drives plumbing code requirements — food service, medical, and industrial have additional requirements.</div>
+  <select data-field="building_type">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Office">Office</option>
+    <option value="Retail">Retail</option>
+    <option value="Restaurant / Food Service">Restaurant / Food Service</option>
+    <option value="Medical / Dental Office">Medical / Dental Office</option>
+    <option value="Industrial / Warehouse">Industrial / Warehouse</option>
+    <option value="Multi-Unit Residential">Multi-Unit Residential</option>
+    <option value="Hotel / Hospitality">Hotel / Hospitality</option>
+    <option value="Education / School">Education / School</option>
+    <option value="Religious / Assembly">Religious / Assembly</option>
+    <option value="Mixed Use">Mixed Use</option>
+    <option value="Other">Other</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Total Square Footage</div>
+  <div class="helper-text">Total building area — affects pipe sizing and fixture count requirements.</div>
+  <input type="number" data-field="total_sqft" placeholder="">
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Tenant Space Square Footage (if TI)</div>
+  <div class="helper-text">If tenant improvement, the specific suite or space.</div>
+  <input type="number" data-field="tenant_sqft" placeholder="">
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Number of Stories</div>
+  <div class="helper-text">Affects water pressure, booster pump needs, and pipe routing.</div>
+  <select data-field="num_stories">
+    <option value="-- Select --">-- Select --</option>
+    <option value="1">1</option>
+    <option value="2">2</option>
+    <option value="3">3</option>
+    <option value="4">4</option>
+    <option value="5+">5+</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Building Age</div>
+  <div class="helper-text">Older buildings may have undersized or deteriorated plumbing infrastructure.</div>
+  <textarea data-field="building_age" placeholder="Year built or approximate age" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Occupancy During Work?</div>
+  <div class="helper-text">Will the building be occupied? Affects shut-off coordination and noise restrictions.</div>
+  <select data-field="occupancy">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Yes - Fully Occupied">Yes - Fully Occupied</option>
+    <option value="Yes - Partially Occupied">Yes - Partially Occupied</option>
+    <option value="No - Vacant / Pre-Occupancy">No - Vacant / Pre-Occupancy</option>
+    <option value="New Construction">New Construction</option>
+  </select>
+</div>
+</div>
+
+<div id="s02_bldg_extras"></div>
+<button class="add-item-btn" onclick="addItem('s02_bldg_extras','Building Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Building Detail</button>
+</div></div>
+<div class="field-group"><div class="field-group-header">Project Overview</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Project Type</div>
+  <div class="helper-text">Fundamentally different scope for each type.</div>
+  <select data-field="project_type">
+    <option value="-- Select --">-- Select --</option>
+    <option value="New Construction - Full Plumbing">New Construction - Full Plumbing</option>
+    <option value="Tenant Improvement (TI) Buildout">Tenant Improvement (TI) Buildout</option>
+    <option value="Remodel / Renovation">Remodel / Renovation</option>
+    <option value="Addition">Addition</option>
+    <option value="Repair / Service">Repair / Service</option>
+    <option value="Multi-Unit Residential">Multi-Unit Residential</option>
+    <option value="Other">Other</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Scope Description</div>
+  <div class="helper-text">Brief description of what plumbing work is needed.</div>
+  <textarea data-field="scope_description" placeholder="Describe the commercial plumbing project — what spaces, what work, what's the goal?"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Number of Restrooms</div>
+  <div class="helper-text">Total restroom count in scope.</div>
+  <input type="number" data-field="restroom_count" placeholder="">
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Total Fixture Count (approximate)</div>
+  <div class="helper-text">Drives IPC fixture unit calculations, pipe sizing, and permit scope.</div>
+  <input type="number" data-field="fixture_count" placeholder="">
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Budget Range</div>
+  <div class="helper-text">Calibrates material tier and scope recommendations.</div>
+  <select data-field="budget_range">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Under $10,000">Under $10,000</option>
+    <option value="$10,000-$25,000">$10,000-$25,000</option>
+    <option value="$25,000-$50,000">$25,000-$50,000</option>
+    <option value="$50,000-$100,000">$50,000-$100,000</option>
+    <option value="$100,000-$250,000">$100,000-$250,000</option>
+    <option value="$250,000-$500,000">$250,000-$500,000</option>
+    <option value="$500,000+">$500,000+</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Desired Start Date</div>
+  <div class="helper-text">Scheduling — coordinate with GC and other trades.</div>
+  <textarea data-field="start_date" placeholder="Month / Year" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+<div class="field-unit">
+  <div class="field-label">Completion Deadline</div>
+  <div class="helper-text">Hard deadline? Tenant opening date, certificate of occupancy target.</div>
+  <textarea data-field="deadline" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Plans / Specifications Available?</div>
+  <div class="helper-text">Are there engineered plumbing drawings?</div>
+  <select data-field="plans_available">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Yes - Full Engineered Plans">Yes - Full Engineered Plans</option>
+    <option value="Yes - Architectural Only (No MEP)">Yes - Architectural Only (No MEP)</option>
+    <option value="Partial">Partial</option>
+    <option value="No - Design-Build">No - Design-Build</option>
+    <option value="In Progress">In Progress</option>
+  </select>
+</div>
+</div>
+
+<div id="s02_proj_extras"></div>
+<button class="add-item-btn" onclick="addItem('s02_proj_extras','Project Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Project Detail</button>
+</div></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Building type drives code requirements. Food service requires grease interceptors. Medical/dental requires specialty waste systems. Multi-unit residential has different fixture unit calculations than commercial. Fixture count drives IPC pipe sizing calculations — this is the most important number for engineering the system.</div>
+</div>
+<div class="section-block" id="s03" data-section="s03">
+  <div class="section-header"><div class="section-number">3</div><h2 class="section-title">Existing Building Systems</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> For tenant improvements and remodels, the existing plumbing infrastructure determines what's available and what needs to be added. Existing pipe size, condition, and capacity are the primary constraints. A building that was previously retail and is being converted to restaurant needs significant plumbing upgrades (grease interceptor, additional fixtures, hot water capacity).</div>
+<div class="field-group"><div class="field-group-header">Existing Infrastructure</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Existing Plumbing Available?</div>
+  <div class="helper-text">Is there existing plumbing infrastructure in the space?</div>
+  <select data-field="existing_plumbing">
+    <option value="-- Select --">-- Select --</option>
+    <option value="No - New Construction / Shell">No - New Construction / Shell</option>
+    <option value="Yes - Previous Tenant Plumbing">Yes - Previous Tenant Plumbing</option>
+    <option value="Yes - Core Building Plumbing Only">Yes - Core Building Plumbing Only</option>
+    <option value="Partial - Some Infrastructure">Partial - Some Infrastructure</option>
+    <option value="Unknown">Unknown</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Existing Supply Pipe Material</div>
+  <div class="helper-text">What material are the existing supply lines?</div>
+  <select data-field="existing_supply">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Copper">Copper</option>
+    <option value="PEX">PEX</option>
+    <option value="CPVC">CPVC</option>
+    <option value="Galvanized (Replace)">Galvanized (Replace)</option>
+    <option value="Mixed">Mixed</option>
+    <option value="Unknown">Unknown</option>
+    <option value="N/A">N/A</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Existing Supply Pipe Size</div>
+  <div class="helper-text">Main supply entering the space — affects fixture capacity.</div>
+  <select data-field="existing_supply_size">
+    <option value="-- Select --">-- Select --</option>
+    <option value="3/4 Inch">3/4 Inch</option>
+    <option value="1 Inch">1 Inch</option>
+    <option value="1.5 Inch">1.5 Inch</option>
+    <option value="2 Inch">2 Inch</option>
+    <option value="Larger">Larger</option>
+    <option value="Unknown">Unknown</option>
+    <option value="N/A">N/A</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Existing DWV Material</div>
+  <div class="helper-text">Drain/waste/vent pipe material.</div>
+  <select data-field="existing_dwv">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Cast Iron">Cast Iron</option>
+    <option value="PVC">PVC</option>
+    <option value="ABS">ABS</option>
+    <option value="Mixed">Mixed</option>
+    <option value="Unknown">Unknown</option>
+    <option value="N/A">N/A</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Existing DWV Condition</div>
+  <div class="helper-text">Condition assessment — camera inspection recommended for older systems.</div>
+  <select data-field="existing_dwv_condition">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Good">Good</option>
+    <option value="Fair">Fair</option>
+    <option value="Poor - Repair/Replace Needed">Poor - Repair/Replace Needed</option>
+    <option value="Unknown - Needs Inspection">Unknown - Needs Inspection</option>
+    <option value="N/A">N/A</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Existing Water Heater?</div>
+  <div class="helper-text">Is there a water heater for this space?</div>
+  <select data-field="existing_wh">
+    <option value="-- Select --">-- Select --</option>
+    <option value="No">No</option>
+    <option value="Yes - Tank (Gas)">Yes - Tank (Gas)</option>
+    <option value="Yes - Tank (Electric)">Yes - Tank (Electric)</option>
+    <option value="Yes - Tankless">Yes - Tankless</option>
+    <option value="Yes - Boiler/Commercial">Yes - Boiler/Commercial</option>
+    <option value="Central Building System">Central Building System</option>
+    <option value="N/A">N/A</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Existing Backflow Preventer?</div>
+  <div class="helper-text">Is there an existing backflow device on the service?</div>
+  <select data-field="existing_backflow">
+    <option value="-- Select --">-- Select --</option>
+    <option value="No">No</option>
+    <option value="Yes - RP (Reduced Pressure)">Yes - RP (Reduced Pressure)</option>
+    <option value="Yes - DCVA (Double Check)">Yes - DCVA (Double Check)</option>
+    <option value="Yes - PVB (Pressure Vacuum Breaker)">Yes - PVB (Pressure Vacuum Breaker)</option>
+    <option value="Unknown">Unknown</option>
+    <option value="N/A">N/A</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Existing Grease Interceptor?</div>
+  <div class="helper-text">For food service spaces — is there an existing grease interceptor?</div>
+  <select data-field="existing_grease">
+    <option value="-- Select --">-- Select --</option>
+    <option value="No">No</option>
+    <option value="Yes - Adequate Size">Yes - Adequate Size</option>
+    <option value="Yes - Undersized">Yes - Undersized</option>
+    <option value="Yes - Needs Replacement">Yes - Needs Replacement</option>
+    <option value="N/A">N/A</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Existing Infrastructure Notes</div>
+  <div class="helper-text">Detailed notes on what exists, condition, and capacity limitations.</div>
+  <textarea data-field="existing_notes" placeholder="Describe existing plumbing infrastructure — pipe sizes, locations, condition, capacity concerns"></textarea>
+</div>
+</div>
+
+<div id="s03_existing_extras"></div>
+<button class="add-item-btn" onclick="addItem('s03_existing_extras','Existing Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Existing Detail</button>
+</div></div>
+</div>
+<div class="section-block" id="s04" data-section="s04">
+  <div class="section-header"><div class="section-number">4</div><h2 class="section-title">Water Service &amp; Code Requirements</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Commercial water service sizing is based on IPC fixture unit calculations — not guesswork. Backflow prevention is mandatory on all commercial water services in Utah. The device type (RP, DCVA, PVB) depends on the hazard level. Annual testing by a certified tester is required by the water utility. The building owner is responsible — not the plumber — but the plumber should specify and install.</div>
+<div class="field-group"><div class="field-group-header">Water Service &amp; Backflow</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Water Service Entrance Size</div>
+  <div class="helper-text">Existing or required service size based on fixture unit demand.</div>
+  <select data-field="water_service_size">
+    <option value="-- Select --">-- Select --</option>
+    <option value="1 Inch">1 Inch</option>
+    <option value="1.5 Inch">1.5 Inch</option>
+    <option value="2 Inch">2 Inch</option>
+    <option value="3 Inch">3 Inch</option>
+    <option value="4 Inch">4 Inch</option>
+    <option value="6 Inch">6 Inch</option>
+    <option value="Needs Sizing Calculation">Needs Sizing Calculation</option>
+    <option value="Unknown">Unknown</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Water Meter Size</div>
+  <div class="helper-text">Must match service demand — undersized meter causes pressure drop.</div>
+  <select data-field="meter_size">
+    <option value="-- Select --">-- Select --</option>
+    <option value="3/4 Inch">3/4 Inch</option>
+    <option value="1 Inch">1 Inch</option>
+    <option value="1.5 Inch">1.5 Inch</option>
+    <option value="2 Inch">2 Inch</option>
+    <option value="3 Inch">3 Inch</option>
+    <option value="4 Inch">4 Inch</option>
+    <option value="Needs Sizing">Needs Sizing</option>
+    <option value="Unknown">Unknown</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Water Pressure (PSI)</div>
+  <div class="helper-text">Measured at service entrance. Over 80 PSI requires PRV.</div>
+  <input type="number" data-field="water_pressure" placeholder="PSI">
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">PRV Required?</div>
+  <div class="helper-text">Pressure reducing valve — required by code if pressure exceeds 80 PSI.</div>
+  <select data-field="prv_required">
+    <option value="-- Select --">-- Select --</option>
+    <option value="No - Pressure Under 80 PSI">No - Pressure Under 80 PSI</option>
+    <option value="Yes - Required">Yes - Required</option>
+    <option value="Yes - Already Installed">Yes - Already Installed</option>
+    <option value="Unknown">Unknown</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Backflow Preventer Required?</div>
+  <div class="helper-text">Mandatory on all commercial services in Utah.</div>
+  <select data-field="backflow_required">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Yes - Required (All Commercial)">Yes - Required (All Commercial)</option>
+    <option value="Already Installed">Already Installed</option>
+    <option value="Needs Upgrade">Needs Upgrade</option>
+    <option value="Unknown">Unknown</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Backflow Preventer Type</div>
+  <div class="helper-text">Type determined by hazard level. RP for high hazard (food service, medical). DCVA for low hazard (office).</div>
+  <select data-field="backflow_type">
+    <option value="-- Select --">-- Select --</option>
+    <option value="RP (Reduced Pressure - High Hazard)">RP (Reduced Pressure - High Hazard)</option>
+    <option value="DCVA (Double Check - Low Hazard)">DCVA (Double Check - Low Hazard)</option>
+    <option value="PVB (Pressure Vacuum Breaker)">PVB (Pressure Vacuum Breaker)</option>
+    <option value="Needs Hazard Assessment">Needs Hazard Assessment</option>
+    <option value="N/A">N/A</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Backflow Preventer Location</div>
+  <div class="helper-text">Indoor vs. outdoor vault — outdoor vaults require freeze protection in Utah.</div>
+  <select data-field="backflow_location">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Indoor Mechanical Room">Indoor Mechanical Room</option>
+    <option value="Outdoor Vault (Heated - Utah Freeze Protection)">Outdoor Vault (Heated - Utah Freeze Protection)</option>
+    <option value="Underground Vault">Underground Vault</option>
+    <option value="TBD">TBD</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Sewer Connection Size</div>
+  <div class="helper-text">Must handle peak flow from all fixtures.</div>
+  <select data-field="sewer_size">
+    <option value="-- Select --">-- Select --</option>
+    <option value="4 Inch">4 Inch</option>
+    <option value="6 Inch">6 Inch</option>
+    <option value="8 Inch">8 Inch</option>
+    <option value="Needs Sizing">Needs Sizing</option>
+    <option value="Unknown">Unknown</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Sewer Connection Location</div>
+  <div class="helper-text">Where does the building connect to the municipal sewer?</div>
+  <textarea data-field="sewer_location" placeholder="Describe location — front of building, side, distance to main" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Cross-Connection Control Plan Required?</div>
+  <div class="helper-text">Utah municipalities require cross-connection control programs for commercial.</div>
+  <select data-field="cross_connection">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Yes - Required">Yes - Required</option>
+    <option value="Already in Place">Already in Place</option>
+    <option value="Needs Development">Needs Development</option>
+    <option value="Unknown">Unknown</option>
+  </select>
+</div>
+</div>
+
+<div id="s04_service_extras"></div>
+<button class="add-item-btn" onclick="addItem('s04_service_extras','Service Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Service Detail</button>
+</div></div>
+<div class="field-group"><div class="field-group-header">Code Requirements</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">ADA Restrooms Required?</div>
+  <div class="helper-text">Commercial restrooms must meet ADA requirements.</div>
+  <select data-field="ada_required">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Yes - All Restrooms ADA">Yes - All Restrooms ADA</option>
+    <option value="Yes - Designated ADA Restrooms">Yes - Designated ADA Restrooms</option>
+    <option value="Existing Compliant">Existing Compliant</option>
+    <option value="Unknown">Unknown</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">ADA Requirements Notes</div>
+  <div class="helper-text">Specific ADA requirements: mounting heights, clearances, grab bars, insulated pipes under accessible lavatories, lever handles.</div>
+  <textarea data-field="ada_notes" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Grease Interceptor Required?</div>
+  <div class="helper-text">Required for ALL food service establishments in Utah. Sizing per health department.</div>
+  <select data-field="grease_required">
+    <option value="-- Select --">-- Select --</option>
+    <option value="No - Not Food Service">No - Not Food Service</option>
+    <option value="Yes - Required">Yes - Required</option>
+    <option value="Already Installed - Adequate">Already Installed - Adequate</option>
+    <option value="Already Installed - Needs Upgrade">Already Installed - Needs Upgrade</option>
+    <option value="Needs Sizing Calculation">Needs Sizing Calculation</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Grease Interceptor Size (GPM)</div>
+  <div class="helper-text">Flow rate determined by health department based on fixture count and type.</div>
+  <input type="number" data-field="grease_gpm" placeholder="GPM">
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Grease Interceptor Location</div>
+  <div class="helper-text">Must be accessible for pumping — typically every 90 days.</div>
+  <textarea data-field="grease_location" placeholder="Interior/exterior, distance from kitchen, access for pumping truck" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Health Department Approval Needed?</div>
+  <div class="helper-text">Food service and medical spaces require health department plumbing approval.</div>
+  <select data-field="health_dept">
+    <option value="-- Select --">-- Select --</option>
+    <option value="No">No</option>
+    <option value="Yes - Food Service">Yes - Food Service</option>
+    <option value="Yes - Medical/Dental">Yes - Medical/Dental</option>
+    <option value="Yes - Both">Yes - Both</option>
+    <option value="Unknown">Unknown</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Seismic Bracing Required?</div>
+  <div class="helper-text">Utah Seismic Design Category D — commercial pipe runs require seismic bracing per code.</div>
+  <select data-field="seismic_bracing">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Yes - Required (Commercial Standard)">Yes - Required (Commercial Standard)</option>
+    <option value="Already Addressed in Plans">Already Addressed in Plans</option>
+    <option value="Unknown">Unknown</option>
+  </select>
+</div>
+</div>
+
+<div id="s04_code_extras"></div>
+<button class="add-item-btn" onclick="addItem('s04_code_extras','Code Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Code Detail</button>
+</div></div>
+</div>
+<div class="section-block" id="s05" data-section="s05">
+  <div class="section-header"><div class="section-number">5</div><h2 class="section-title">Commercial Fixture Inventory</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Commercial fixture counts drive IPC fixture unit calculations, which determine pipe sizing for the entire system. Each fixture type has a different fixture unit value. ADA-compliant fixtures have specific requirements: mounting heights, clearances, insulated pipes under lavatories, and lever handles. Sensor faucets and flush valves require electrical coordination.</div>
+<div class="field-group"><div class="field-group-header">Fixture Count &amp; Types</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Commercial Toilets (Flush Valve)</div>
+  <div class="helper-text">Wall-hung flush valve toilets — standard commercial.</div>
+  <input type="number" data-field="toilet_fv_count" placeholder="">
+</div>
+<div class="field-unit">
+  <div class="field-label">Toilet Specifications</div>
+  <div class="helper-text">Flush valve brand, GPF (gallons per flush), ADA count.</div>
+  <textarea data-field="toilet_fv_specs" placeholder="e.g. Sloan Royal 1.28 GPF, 2 ADA-height" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Commercial Toilets (Tank)</div>
+  <div class="helper-text">Tank-type toilets — sometimes used in small commercial.</div>
+  <input type="number" data-field="toilet_tank_count" placeholder="">
+</div>
+<div class="field-unit">
+  <div class="field-label">Urinals</div>
+  <div class="helper-text">Wall-hung urinals with flush valve.</div>
+  <input type="number" data-field="urinal_count" placeholder="">
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Urinal Specifications</div>
+  <div class="helper-text">Flush valve brand, GPF, waterless option, ADA-height count.</div>
+  <textarea data-field="urinal_specs" placeholder="e.g. Sloan 0.5 GPF, 1 ADA-height" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Lavatories (Bathroom Sinks)</div>
+  <div class="helper-text">Count of restroom sinks.</div>
+  <input type="number" data-field="lav_count" placeholder="">
+</div>
+<div class="field-unit">
+  <div class="field-label">Lavatory Type</div>
+  <div class="helper-text">Wall-hung, countertop, undermount — ADA clearance below.</div>
+  <select data-field="lav_type">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Wall-Hung">Wall-Hung</option>
+    <option value="Countertop with Undermount">Countertop with Undermount</option>
+    <option value="Countertop with Drop-In">Countertop with Drop-In</option>
+    <option value="Pedestal">Pedestal</option>
+    <option value="Multiple Types">Multiple Types</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Faucet Type</div>
+  <div class="helper-text">Sensor, metering, or manual — affects electrical and battery needs.</div>
+  <select data-field="faucet_type">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Sensor (Battery)">Sensor (Battery)</option>
+    <option value="Sensor (Hardwired)">Sensor (Hardwired)</option>
+    <option value="Metering (Push)">Metering (Push)</option>
+    <option value="Manual Lever">Manual Lever</option>
+    <option value="Mixed">Mixed</option>
+    <option value="TBD">TBD</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Kitchen / Food Prep Sinks</div>
+  <div class="helper-text">Commercial kitchen sinks — 3-compartment, prep, hand wash.</div>
+  <input type="number" data-field="kitchen_sink_count" placeholder="">
+</div>
+<div class="field-unit">
+  <div class="field-label">Kitchen Sink Details</div>
+  <div class="helper-text">Compartment count, size, pre-rinse sprayer, grease waste connection.</div>
+  <textarea data-field="kitchen_sink_details" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Mop / Utility Sinks</div>
+  <div class="helper-text">Floor-mounted mop sinks with vacuum breaker and hose bib.</div>
+  <input type="number" data-field="mop_sink_count" placeholder="">
+</div>
+<div class="field-unit">
+  <div class="field-label">Drinking Fountains / Bottle Fillers</div>
+  <div class="helper-text">ADA bi-level fountains, bottle fillers — need drain, water, and often electrical.</div>
+  <input type="number" data-field="fountain_count" placeholder="">
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Break Room Sinks</div>
+  <div class="helper-text">Staff break room sinks with faucet.</div>
+  <input type="number" data-field="break_sink_count" placeholder="">
+</div>
+<div class="field-unit">
+  <div class="field-label">Break Room Dishwasher</div>
+  <div class="helper-text">Commercial or residential dishwasher — hot water booster may be needed.</div>
+  <select data-field="break_dishwasher">
+    <option value="-- Select --">-- Select --</option>
+    <option value="No">No</option>
+    <option value="Yes - Residential">Yes - Residential</option>
+    <option value="Yes - Commercial">Yes - Commercial</option>
+    <option value="TBD">TBD</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Floor Drains</div>
+  <div class="helper-text">Count and locations — restrooms, kitchens, mechanical rooms, loading areas.</div>
+  <input type="number" data-field="floor_drain_count" placeholder="">
+</div>
+<div class="field-unit">
+  <div class="field-label">Cleanout Count</div>
+  <div class="helper-text">Access points for drain maintenance.</div>
+  <input type="number" data-field="cleanout_count" placeholder="">
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Emergency Eyewash / Shower</div>
+  <div class="helper-text">Required in industrial, lab, and some commercial spaces. ANSI Z358.1 compliant.</div>
+  <select data-field="eyewash">
+    <option value="-- Select --">-- Select --</option>
+    <option value="No">No</option>
+    <option value="Yes - Eyewash Only">Yes - Eyewash Only</option>
+    <option value="Yes - Eyewash + Shower">Yes - Eyewash + Shower</option>
+    <option value="TBD">TBD</option>
+    <option value="N/A">N/A</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Additional Fixtures</div>
+  <div class="helper-text">Any specialty fixtures not listed above.</div>
+  <textarea data-field="additional_fixtures" placeholder="Ice makers, beverage systems, lab sinks, dental chairs, specialty equipment"></textarea>
+</div>
+</div>
+
+<div id="s05_fixture_extras"></div>
+<button class="add-item-btn" onclick="addItem('s05_fixture_extras','Fixture')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Fixture</button>
+</div></div>
+</div>
+<div class="section-block" id="s06" data-section="s06">
+  <div class="section-header"><div class="section-number">6</div><h2 class="section-title">Water Heating &amp; Specialty Systems</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Commercial water heating is sized by gallons-per-hour demand — not tank size alone. Restaurants and medical offices have much higher hot water demand than offices. Specialty systems (medical gas, acid waste, rainwater harvesting) require specialized certifications and materials beyond standard plumbing.</div>
+<div class="field-group"><div class="field-group-header">Water Heating</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Water Heater Type</div>
+  <div class="helper-text">Commercial water heating system.</div>
+  <select data-field="wh_type">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Gas Tank (Commercial)">Gas Tank (Commercial)</option>
+    <option value="Gas Tankless">Gas Tankless</option>
+    <option value="Electric Tank">Electric Tank</option>
+    <option value="Electric Tankless">Electric Tankless</option>
+    <option value="Boiler System">Boiler System</option>
+    <option value="Point-of-Use (Multiple Units)">Point-of-Use (Multiple Units)</option>
+    <option value="Central Building System (Not in Scope)">Central Building System (Not in Scope)</option>
+    <option value="TBD">TBD</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Hot Water Demand (GPH)</div>
+  <div class="helper-text">Gallons per hour at peak demand — calculated from fixture count and type.</div>
+  <input type="number" data-field="hot_water_gph" placeholder="Gallons per hour">
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Water Heater Capacity</div>
+  <div class="helper-text">Tank gallons or tankless GPM.</div>
+  <textarea data-field="wh_capacity" placeholder="e.g. 75 gallon commercial tank, or 199k BTU tankless" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Hot Water Temperature Requirement</div>
+  <div class="helper-text">Standard 120°F, food service may need 140°F+ at dishwasher.</div>
+  <select data-field="hot_water_temp">
+    <option value="-- Select --">-- Select --</option>
+    <option value="120°F (Standard)">120°F (Standard)</option>
+    <option value="140°F (Food Service)">140°F (Food Service)</option>
+    <option value="180°F (Dishwasher Booster)">180°F (Dishwasher Booster)</option>
+    <option value="Multiple Temperatures">Multiple Temperatures</option>
+    <option value="TBD">TBD</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Hot Water Recirculation Required?</div>
+  <div class="helper-text">Large buildings need recirculation for instant hot water at distant fixtures.</div>
+  <select data-field="recirc_required">
+    <option value="-- Select --">-- Select --</option>
+    <option value="No">No</option>
+    <option value="Yes">Yes</option>
+    <option value="Already Installed">Already Installed</option>
+    <option value="TBD">TBD</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Expansion Tank Required?</div>
+  <div class="helper-text">Required when backflow preventer or check valve creates closed system.</div>
+  <select data-field="expansion_tank">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Yes - Required">Yes - Required</option>
+    <option value="Already Installed">Already Installed</option>
+    <option value="Unknown">Unknown</option>
+  </select>
+</div>
+</div>
+
+<div id="s06_wh_extras"></div>
+<button class="add-item-btn" onclick="addItem('s06_wh_extras','Water Heater Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Water Heater Detail</button>
+</div></div>
+<div class="field-group"><div class="field-group-header">Specialty Systems</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Medical Gas Piping?</div>
+  <div class="helper-text">Dental vacuum, compressed air, nitrous oxide — requires specialty certification.</div>
+  <select data-field="medical_gas">
+    <option value="-- Select --">-- Select --</option>
+    <option value="No">No</option>
+    <option value="Yes - Dental Vacuum">Yes - Dental Vacuum</option>
+    <option value="Yes - Compressed Air">Yes - Compressed Air</option>
+    <option value="Yes - Nitrous Oxide">Yes - Nitrous Oxide</option>
+    <option value="Yes - Multiple Systems">Yes - Multiple Systems</option>
+    <option value="N/A">N/A</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Medical Gas Details</div>
+  <div class="helper-text">Specific systems, locations, certifications required.</div>
+  <textarea data-field="medical_gas_details" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Acid Waste System?</div>
+  <div class="helper-text">Laboratory or dental acid waste — polypropylene or glass pipe required.</div>
+  <select data-field="acid_waste">
+    <option value="-- Select --">-- Select --</option>
+    <option value="No">No</option>
+    <option value="Yes - Lab Waste">Yes - Lab Waste</option>
+    <option value="Yes - Dental Waste">Yes - Dental Waste</option>
+    <option value="N/A">N/A</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Compressed Air Piping?</div>
+  <div class="helper-text">Non-medical compressed air for industrial or dental use.</div>
+  <select data-field="compressed_air">
+    <option value="-- Select --">-- Select --</option>
+    <option value="No">No</option>
+    <option value="Yes">Yes</option>
+    <option value="N/A">N/A</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Condensate Drain Piping?</div>
+  <div class="helper-text">HVAC condensate drainage — coordinate with HVAC contractor.</div>
+  <select data-field="condensate">
+    <option value="-- Select --">-- Select --</option>
+    <option value="No">No</option>
+    <option value="Yes - In Plumbing Scope">Yes - In Plumbing Scope</option>
+    <option value="Yes - By HVAC Contractor">Yes - By HVAC Contractor</option>
+    <option value="TBD">TBD</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Roof Drain Piping?</div>
+  <div class="helper-text">Internal roof drainage system — if building has internal roof drains.</div>
+  <select data-field="roof_drains">
+    <option value="-- Select --">-- Select --</option>
+    <option value="No - External Gutters">No - External Gutters</option>
+    <option value="Yes - Internal Roof Drains">Yes - Internal Roof Drains</option>
+    <option value="N/A">N/A</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Sewage Ejector Pump?</div>
+  <div class="helper-text">Required for below-grade fixtures (basement restrooms, floor drains).</div>
+  <select data-field="ejector_pump">
+    <option value="-- Select --">-- Select --</option>
+    <option value="No">No</option>
+    <option value="Yes">Yes</option>
+    <option value="Already Installed">Already Installed</option>
+    <option value="TBD">TBD</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Booster Pump?</div>
+  <div class="helper-text">Required if building height or long service run reduces pressure below code minimum.</div>
+  <select data-field="booster_pump">
+    <option value="-- Select --">-- Select --</option>
+    <option value="No">No</option>
+    <option value="Yes">Yes</option>
+    <option value="Already Installed">Already Installed</option>
+    <option value="TBD">TBD</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Rainwater Harvesting / Reclaimed Water?</div>
+  <div class="helper-text">Collection, storage, treatment for irrigation or toilet flushing.</div>
+  <select data-field="rainwater">
+    <option value="-- Select --">-- Select --</option>
+    <option value="No">No</option>
+    <option value="Yes - Considering">Yes - Considering</option>
+    <option value="Yes - In Scope">Yes - In Scope</option>
+    <option value="N/A">N/A</option>
+  </select>
+</div>
+</div>
+
+<div id="s06_specialty_extras"></div>
+<button class="add-item-btn" onclick="addItem('s06_specialty_extras','Specialty Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Specialty Detail</button>
+</div></div>
+</div>
+<div class="section-block" id="s07" data-section="s07">
+  <div class="section-header"><div class="section-number">7</div><h2 class="section-title">Utah-Specific Commercial Conditions</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Commercial plumbing in Utah faces the same hard water and freeze challenges as residential, plus seismic bracing requirements (SDC-D), backflow prevention mandates, and grease interceptor requirements for food service. The AI flags any commercial scope without backflow prevention as non-compliant.</div>
+<div class="field-group"><div class="field-group-header">Utah Commercial Conditions</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Water Hardness (gpg)</div>
+  <div class="helper-text">Utah commercial buildings face same hard water scale issues as residential.</div>
+  <input type="number" data-field="water_hardness" placeholder="gpg">
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Water Treatment in Scope?</div>
+  <div class="helper-text">Commercial water softening or filtration for the building or tenant space.</div>
+  <select data-field="water_treatment">
+    <option value="-- Select --">-- Select --</option>
+    <option value="No">No</option>
+    <option value="Yes - Softener">Yes - Softener</option>
+    <option value="Yes - Filtration">Yes - Filtration</option>
+    <option value="Yes - Both">Yes - Both</option>
+    <option value="TBD">TBD</option>
+    <option value="N/A">N/A</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Freeze-Risk Areas</div>
+  <div class="helper-text">Exterior walls, loading docks, unheated spaces — pipe insulation or heat tape needed.</div>
+  <textarea data-field="freeze_risk" placeholder="List all freeze-risk areas in the commercial space" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Freeze Protection Method</div>
+  <div class="helper-text">How will pipes in freeze-risk areas be protected?</div>
+  <select data-field="freeze_method">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Pipe Insulation">Pipe Insulation</option>
+    <option value="Heat Tape">Heat Tape</option>
+    <option value="Reroute to Interior">Reroute to Interior</option>
+    <option value="Combination">Combination</option>
+    <option value="N/A">N/A</option>
+    <option value="TBD">TBD</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Fire Sprinkler Coordination</div>
+  <div class="helper-text">Combined or separate water service entry? Plumber coordinates with fire sprinkler contractor.</div>
+  <select data-field="fire_sprinkler">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Not in Plumbing Scope">Not in Plumbing Scope</option>
+    <option value="Combined Service Entry">Combined Service Entry</option>
+    <option value="Separate Service Entry">Separate Service Entry</option>
+    <option value="Coordination Only">Coordination Only</option>
+    <option value="N/A">N/A</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Fire Sprinkler Notes</div>
+  <div class="helper-text">Coordination requirements, contractor information, connection points.</div>
+  <textarea data-field="fire_sprinkler_notes" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">BIM / Trade Coordination Required?</div>
+  <div class="helper-text">Building Information Modeling or formal trade coordination for routing.</div>
+  <select data-field="bim_coordination">
+    <option value="-- Select --">-- Select --</option>
+    <option value="No">No</option>
+    <option value="Yes - BIM Required">Yes - BIM Required</option>
+    <option value="Yes - Field Coordination">Yes - Field Coordination</option>
+    <option value="TBD">TBD</option>
+  </select>
+</div>
+</div>
+
+<div id="s07_utah_extras"></div>
+<button class="add-item-btn" onclick="addItem('s07_utah_extras','Utah Condition')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Utah Condition</button>
+</div></div>
+</div>
+<div class="section-block" id="s08" data-section="s08">
+  <div class="section-header"><div class="section-number">8</div><h2 class="section-title">Pipe Material &amp; Method Specifications</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Commercial pipe material selection follows IPC requirements. Copper and PEX are common for supply. Cast iron provides sound reduction in multi-story (important for occupied buildings). DWV sizing is based on fixture unit calculations. Insulation is required on hot water, chilled water, and condensate lines in commercial applications.</div>
+<div class="field-group"><div class="field-group-header">Material &amp; Method Specifications</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Supply Pipe Material</div>
+  <div class="helper-text">Commercial supply pipe specification.</div>
+  <select data-field="supply_material">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Copper (Type L)">Copper (Type L)</option>
+    <option value="Copper (Type K)">Copper (Type K)</option>
+    <option value="PEX">PEX</option>
+    <option value="CPVC">CPVC</option>
+    <option value="Stainless Steel">Stainless Steel</option>
+    <option value="Per Engineer Specification">Per Engineer Specification</option>
+    <option value="TBD">TBD</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">DWV Pipe Material</div>
+  <div class="helper-text">Drain/waste/vent material specification.</div>
+  <select data-field="dwv_material">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Cast Iron (Sound Reduction)">Cast Iron (Sound Reduction)</option>
+    <option value="PVC (Schedule 40)">PVC (Schedule 40)</option>
+    <option value="ABS">ABS</option>
+    <option value="Cast Iron Below Grade, PVC Above">Cast Iron Below Grade, PVC Above</option>
+    <option value="Per Engineer Specification">Per Engineer Specification</option>
+    <option value="TBD">TBD</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Pipe Insulation Specification</div>
+  <div class="helper-text">Required on hot water, chilled water, and condensate in commercial.</div>
+  <select data-field="pipe_insulation">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Hot Water Lines Only">Hot Water Lines Only</option>
+    <option value="Hot + Cold in Exterior Walls">Hot + Cold in Exterior Walls</option>
+    <option value="All Lines Per Mechanical Spec">All Lines Per Mechanical Spec</option>
+    <option value="Full Insulation (Energy Code)">Full Insulation (Energy Code)</option>
+    <option value="Per Engineer Specification">Per Engineer Specification</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Pipe Insulation Details</div>
+  <div class="helper-text">Thickness, material, vapor barrier requirements.</div>
+  <textarea data-field="insulation_details" placeholder="e.g. 1-inch fiberglass with ASJ jacket on all hot water" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Seismic Bracing Specification</div>
+  <div class="helper-text">Required in Utah SDC-D for all commercial pipe runs over specified sizes.</div>
+  <select data-field="seismic_spec">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Per IPC/ASCE 7 Requirements">Per IPC/ASCE 7 Requirements</option>
+    <option value="Per Engineer Specification">Per Engineer Specification</option>
+    <option value="Contractor to Design">Contractor to Design</option>
+    <option value="TBD">TBD</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Access Panels Required?</div>
+  <div class="helper-text">Valve and cleanout access panels — coordinate locations with architect.</div>
+  <select data-field="access_panels">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Yes - Locations on Plans">Yes - Locations on Plans</option>
+    <option value="Yes - Contractor to Coordinate">Yes - Contractor to Coordinate</option>
+    <option value="TBD">TBD</option>
+    <option value="N/A">N/A</option>
+  </select>
+</div>
+</div>
+
+<div id="s08_material_extras"></div>
+<button class="add-item-btn" onclick="addItem('s08_material_extras','Material Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Material Detail</button>
+</div></div>
+</div>
+<div class="section-block" id="sA" data-section="sA">
+  <div class="section-header"><div class="section-number">A</div><h2 class="section-title">A. Design &amp; Rough-In</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Commercial rough-in must be inspected before close-up — coordinate with building department for required inspections. Riser diagrams and isometric drawings may be required for permit. BIM or field coordination with HVAC and electrical prevents routing conflicts in ceiling and wall cavities.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; A. Design &amp; Rough-In</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_a">
+<thead><tr><th style="width:30px">✓</th><th>Scope Item</th><th style="width:40%">Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="scope_a_0_chk"></td>
+<td>Plumbing design per IPC fixture unit calculations</td>
+<td><textarea data-field="scope_a_0_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_1_chk"></td>
+<td>Isometric drawings and riser diagrams for permit submittal</td>
+<td><textarea data-field="scope_a_1_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_2_chk"></td>
+<td>Under-slab DWV rough-in (drain, waste, vent to each fixture location)</td>
+<td><textarea data-field="scope_a_2_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_3_chk"></td>
+<td>Wall rough-in — supply and DWV to each fixture location</td>
+<td><textarea data-field="scope_a_3_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_4_chk"></td>
+<td>Roof vent penetrations (flashed and sealed)</td>
+<td><textarea data-field="scope_a_4_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_5_chk"></td>
+<td>Water service connection sizing and installation</td>
+<td><textarea data-field="scope_a_5_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_6_chk"></td>
+<td>Sewer connection sizing and installation</td>
+<td><textarea data-field="scope_a_6_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_7_chk"></td>
+<td>Backflow preventer installation on water service (type per hazard assessment)</td>
+<td><textarea data-field="scope_a_7_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_8_chk"></td>
+<td>PRV installation (if pressure exceeds 80 PSI)</td>
+<td><textarea data-field="scope_a_8_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_9_chk"></td>
+<td>Water heater(s) rough-in (supply, gas/electric, vent, drain, expansion tank)</td>
+<td><textarea data-field="scope_a_9_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_10_chk"></td>
+<td>Grease interceptor rough-in (if food service — piping to interceptor location)</td>
+<td><textarea data-field="scope_a_10_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_11_chk"></td>
+<td>Floor drain installation (restrooms, kitchen, mechanical room, loading area)</td>
+<td><textarea data-field="scope_a_11_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_12_chk"></td>
+<td>Cleanout access installation (at required intervals and direction changes)</td>
+<td><textarea data-field="scope_a_12_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_13_chk"></td>
+<td>Fire sprinkler coordination (connection points, combined vs. separate service)</td>
+<td><textarea data-field="scope_a_13_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_14_chk"></td>
+<td>Pipe sizing calculations (hydraulic design per fixture unit count — documented)</td>
+<td><textarea data-field="scope_a_14_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_15_chk"></td>
+<td>Rough-in coordination with other trades (HVAC, electrical, fire — BIM or field)</td>
+<td><textarea data-field="scope_a_15_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_16_chk"></td>
+<td>Seismic bracing of pipe runs (per Utah SDC-D requirements for commercial)</td>
+<td><textarea data-field="scope_a_16_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_17_chk"></td>
+<td>Insulation specification implementation (hot water, chilled water, condensate lines)</td>
+<td><textarea data-field="scope_a_17_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_18_chk"></td>
+<td>Access panel locations for valves and cleanouts (coordinated with architect)</td>
+<td><textarea data-field="scope_a_18_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_19_chk"></td>
+<td>Backflow preventer vault or enclosure (heated if outdoor — Utah freeze protection)</td>
+<td><textarea data-field="scope_a_19_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+</tbody></table>
+<div id="scope_a_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('scope_a','scope_a_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+<div id="scope_a_extras_notes"></div>
+<button class="add-item-btn" onclick="addItem('scope_a_extras_notes','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button>
+</div>
+
+</div></div>
+</div>
+<div class="section-block" id="sB" data-section="sB">
+  <div class="section-header"><div class="section-number">B</div><h2 class="section-title">B. Fixtures &amp; Equipment</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Commercial fixture installation includes ADA compliance verification, sensor faucet/flush valve electrical coordination, and specialty equipment connections. Food service requires grease waste connections to interceptor. Medical/dental requires specialty waste and vacuum systems.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; B. Fixtures &amp; Equipment</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_b">
+<thead><tr><th style="width:30px">✓</th><th>Scope Item</th><th style="width:40%">Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="scope_b_0_chk"></td>
+<td>Commercial toilets — flush valve type (brand, GPF, ADA-height units specified)</td>
+<td><textarea data-field="scope_b_0_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_1_chk"></td>
+<td>Commercial urinals — flush valve type (brand, GPF, waterless option, ADA-height)</td>
+<td><textarea data-field="scope_b_1_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_2_chk"></td>
+<td>Commercial lavatories with specified faucet type (sensor, metering, or manual lever)</td>
+<td><textarea data-field="scope_b_2_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_3_chk"></td>
+<td>ADA-compliant fixtures (mounting heights, clearances, insulated pipes under lavatories)</td>
+<td><textarea data-field="scope_b_3_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_4_chk"></td>
+<td>Drinking fountain / bottle filler (ADA bi-level, filtered, chilled — drain and electrical)</td>
+<td><textarea data-field="scope_b_4_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_5_chk"></td>
+<td>Break room sink and dishwasher connection (hot water booster if commercial dishwasher)</td>
+<td><textarea data-field="scope_b_5_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_6_chk"></td>
+<td>Janitorial mop sink (floor-mounted with vacuum breaker and hose bib)</td>
+<td><textarea data-field="scope_b_6_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_7_chk"></td>
+<td>Floor drains and cleanouts (all locations per plan)</td>
+<td><textarea data-field="scope_b_7_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_8_chk"></td>
+<td>Emergency eyewash / shower station (ANSI Z358.1 compliant — if required)</td>
+<td><textarea data-field="scope_b_8_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_9_chk"></td>
+<td>Water heater(s) installation — complete (unit, connections, expansion tank, venting)</td>
+<td><textarea data-field="scope_b_9_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_10_chk"></td>
+<td>Booster pump installation (if required for upper floors or long service runs)</td>
+<td><textarea data-field="scope_b_10_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_11_chk"></td>
+<td>Grease interceptor installation (vault, piping, sampling port — health department compliant)</td>
+<td><textarea data-field="scope_b_11_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_12_chk"></td>
+<td>Backflow preventer testing and initial certification</td>
+<td><textarea data-field="scope_b_12_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_13_chk"></td>
+<td>Sensor faucets and flush valves — electrical coordination (battery vs. hardwired)</td>
+<td><textarea data-field="scope_b_13_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_14_chk"></td>
+<td>Water bottle filling station (filtered, chilled — electrical and drain required)</td>
+<td><textarea data-field="scope_b_14_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_15_chk"></td>
+<td>Commercial dishwasher connection (hot water booster, drain air gap per code)</td>
+<td><textarea data-field="scope_b_15_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_16_chk"></td>
+<td>Ice maker and beverage system connections (filtration, drain, electrical coordination)</td>
+<td><textarea data-field="scope_b_16_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_17_chk"></td>
+<td>Mop sink with vacuum breaker and hose bib (each janitorial closet)</td>
+<td><textarea data-field="scope_b_17_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+</tbody></table>
+<div id="scope_b_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('scope_b','scope_b_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+<div id="scope_b_extras_notes"></div>
+<button class="add-item-btn" onclick="addItem('scope_b_extras_notes','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button>
+</div>
+
+</div></div>
+</div>
+<div class="section-block" id="sC" data-section="sC">
+  <div class="section-header"><div class="section-number">C</div><h2 class="section-title">C. Specialty Systems</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Specialty systems require certifications and materials beyond standard plumbing. Medical gas piping requires separate certification. Acid waste requires polypropylene or glass pipe. Rainwater harvesting requires treatment before use. These systems are often bid separately from base plumbing.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; C. Specialty Systems</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_c">
+<thead><tr><th style="width:30px">✓</th><th>Scope Item</th><th style="width:40%">Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="scope_c_0_chk"></td>
+<td>Medical gas piping — dental vacuum system (requires specialty certification)</td>
+<td><textarea data-field="scope_c_0_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_1_chk"></td>
+<td>Medical gas piping — compressed air system</td>
+<td><textarea data-field="scope_c_1_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_2_chk"></td>
+<td>Medical gas piping — nitrous oxide system (requires specialty certification)</td>
+<td><textarea data-field="scope_c_2_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_3_chk"></td>
+<td>Lab waste and vent — acid-resistant piping (polypropylene or glass pipe)</td>
+<td><textarea data-field="scope_c_3_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_4_chk"></td>
+<td>Compressed air piping (non-medical — industrial or dental use)</td>
+<td><textarea data-field="scope_c_4_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_5_chk"></td>
+<td>Process water piping (specialized industrial use)</td>
+<td><textarea data-field="scope_c_5_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_6_chk"></td>
+<td>Condensate drain piping (HVAC coordination — specify responsibility)</td>
+<td><textarea data-field="scope_c_6_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_7_chk"></td>
+<td>Roof drain piping (internal drainage system — if applicable)</td>
+<td><textarea data-field="scope_c_7_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_8_chk"></td>
+<td>Sewage ejector pump system (below-grade fixtures — primary pump)</td>
+<td><textarea data-field="scope_c_8_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_9_chk"></td>
+<td>Grease trap / interceptor installation (vault, piping, sampling port, access for pumping)</td>
+<td><textarea data-field="scope_c_9_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_10_chk"></td>
+<td>Acid waste system (polypropylene or glass pipe — lab or dental)</td>
+<td><textarea data-field="scope_c_10_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_11_chk"></td>
+<td>Rainwater harvesting system (collection, storage, treatment, distribution)</td>
+<td><textarea data-field="scope_c_11_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_12_chk"></td>
+<td>Reclaimed water system (purple pipe — for toilet flushing or irrigation if available)</td>
+<td><textarea data-field="scope_c_12_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_13_chk"></td>
+<td>Booster pump system (multi-story or long service run pressure boost)</td>
+<td><textarea data-field="scope_c_13_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+</tbody></table>
+<div id="scope_c_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('scope_c','scope_c_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+<div id="scope_c_extras_notes"></div>
+<button class="add-item-btn" onclick="addItem('scope_c_extras_notes','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button>
+</div>
+
+</div></div>
+</div>
+<div class="section-block" id="sD" data-section="sD">
+  <div class="section-header"><div class="section-number">D</div><h2 class="section-title">D. Completion &amp; Closeout</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Commercial completion includes pressure testing, DWV testing, backflow certification filing with the water utility, health department final inspection (food service/medical), as-built drawings, and maintenance manuals. Building maintenance staff training on shut-offs, backflow testing schedule, and grease trap pumping is a professional best practice.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; D. Completion &amp; Closeout</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_d">
+<thead><tr><th style="width:30px">✓</th><th>Scope Item</th><th style="width:40%">Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="scope_d_0_chk"></td>
+<td>Pressure testing — all supply lines (specified PSI for specified duration)</td>
+<td><textarea data-field="scope_d_0_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_1_chk"></td>
+<td>DWV testing — all drain/waste/vent lines (water or air test per code)</td>
+<td><textarea data-field="scope_d_1_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_2_chk"></td>
+<td>Backflow preventer certification and test report filed with water utility</td>
+<td><textarea data-field="scope_d_2_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_3_chk"></td>
+<td>Cross-connection control compliance documentation</td>
+<td><textarea data-field="scope_d_3_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_4_chk"></td>
+<td>As-built drawings provided (updated from rough-in to reflect actual installation)</td>
+<td><textarea data-field="scope_d_4_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_5_chk"></td>
+<td>All building department inspections (rough-in, underground, final)</td>
+<td><textarea data-field="scope_d_5_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_6_chk"></td>
+<td>Warranty documentation (workmanship and equipment)</td>
+<td><textarea data-field="scope_d_6_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_7_chk"></td>
+<td>Health department final inspection (food service, medical — scheduled and passed)</td>
+<td><textarea data-field="scope_d_7_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_8_chk"></td>
+<td>Maintenance manual for building owner (valve locations, shut-off procedures, annual maintenance)</td>
+<td><textarea data-field="scope_d_8_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_9_chk"></td>
+<td>Training for building maintenance staff (backflow testing schedule, grease trap pumping, shut-offs)</td>
+<td><textarea data-field="scope_d_9_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_10_chk"></td>
+<td>Photo documentation of all concealed rough-in (before close-up — for future reference)</td>
+<td><textarea data-field="scope_d_10_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_11_chk"></td>
+<td>Cleanup of all construction debris</td>
+<td><textarea data-field="scope_d_11_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_12_chk"></td>
+<td>Punchlist walk with GC / owner (verify all fixtures operational, no leaks)</td>
+<td><textarea data-field="scope_d_12_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+</tbody></table>
+<div id="scope_d_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('scope_d','scope_d_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+<div id="scope_d_extras_notes"></div>
+<button class="add-item-btn" onclick="addItem('scope_d_extras_notes','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button>
+</div>
+
+</div></div>
+</div>
+<div class="section-block" id="s09" data-section="s09">
+  <div class="section-header"><div class="section-number">9</div><h2 class="section-title">Responsibility Allocation</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Commercial plumbing responsibility is complex — owner, GC, architect, plumber, HVAC contractor, fire sprinkler contractor, health department, and water utility all have roles. Clear allocation prevents the 'I thought they were handling that' problem.</div>
+<div class="field-group"><div class="field-group-header">Responsibility Matrix</div><div class="field-group-body">
+<div class="table-scroll"><table class="resp-table" id="resp_matrix">
+<thead><tr><th>Responsibility</th><th>Contractor</th><th>Owner</th><th>Shared</th></tr></thead>
+<tbody><tr><td>Fixture selection and procurement</td>
+<td><input type="radio" name="resp_fixture_select" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_fixture_select" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_fixture_select" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>ADA compliance verification</td>
+<td><input type="radio" name="resp_ada" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_ada" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_ada" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Grease interceptor sizing (by engineer)</td>
+<td><input type="radio" name="resp_grease_sizing" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_grease_sizing" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_grease_sizing" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Backflow device testing schedule (annual — owner responsibility)</td>
+<td><input type="radio" name="resp_backflow_test" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_backflow_test" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_backflow_test" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Cross-connection control plan development</td>
+<td><input type="radio" name="resp_cross_conn" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_cross_conn" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_cross_conn" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Fire sprinkler coordination and connection</td>
+<td><input type="radio" name="resp_fire_sprinkler" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_fire_sprinkler" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_fire_sprinkler" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Architectural and engineering plans</td>
+<td><input type="radio" name="resp_plans" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_plans" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_plans" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Health department approval (food service / medical)</td>
+<td><input type="radio" name="resp_health_dept" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_health_dept" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_health_dept" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Grease trap sizing, procurement, and installation</td>
+<td><input type="radio" name="resp_grease_procure" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_grease_procure" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_grease_procure" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Backflow preventer procurement and annual testing</td>
+<td><input type="radio" name="resp_backflow_procure" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_backflow_procure" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_backflow_procure" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Water heater procurement and sizing</td>
+<td><input type="radio" name="resp_wh" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_wh" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_wh" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>ADA fixture compliance verification</td>
+<td><input type="radio" name="resp_ada_verify" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_ada_verify" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_ada_verify" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>BIM coordination / trade coordination</td>
+<td><input type="radio" name="resp_bim" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_bim" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_bim" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Building maintenance staff training</td>
+<td><input type="radio" name="resp_staff_training" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_staff_training" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_staff_training" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+</tbody></table></div>
+<div id="s09_resp_extras"></div>
+<button class="add-item-btn" onclick="addRespRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Responsibility</button>
+</div></div>
+</div>
+<div class="section-block" id="s10" data-section="s10">
+  <div class="section-header"><div class="section-number">10</div><h2 class="section-title">Scope Clarity Grid</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Commercial plumbing bids must explicitly address backflow prevention, grease interceptors, ADA compliance, specialty piping, permit fees, and inspection coordination. These items are commonly assumed but not included in base bids.</div>
+<div class="field-group"><div class="field-group-header">Scope Clarity Grid</div><div class="field-group-body">
+<div class="table-scroll"><table class="clarity-table" id="clarity_grid">
+<thead><tr><th>Item</th><th>Incl.</th><th>Excl.</th><th>Owner</th><th>C.O.</th></tr></thead>
+<tbody><tr><td>All rough-in piping (supply and DWV)</td>
+<td><input type="checkbox" data-field="scg_roughin_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_roughin_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_roughin_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_roughin_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>All fixtures (supply and install)</td>
+<td><input type="checkbox" data-field="scg_fixtures_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_fixtures_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_fixtures_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_fixtures_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Backflow preventer (supply, install, initial test)</td>
+<td><input type="checkbox" data-field="scg_backflow_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_backflow_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_backflow_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_backflow_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Grease interceptor (supply, install, health dept approval)</td>
+<td><input type="checkbox" data-field="scg_grease_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_grease_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_grease_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_grease_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Water heater(s) (supply and install)</td>
+<td><input type="checkbox" data-field="scg_wh_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_wh_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_wh_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_wh_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Floor drains and cleanouts</td>
+<td><input type="checkbox" data-field="scg_floor_drains_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_floor_drains_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_floor_drains_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_floor_drains_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>ADA-compliant fixtures and installation</td>
+<td><input type="checkbox" data-field="scg_ada_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_ada_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_ada_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_ada_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Specialty piping (medical gas, acid waste)</td>
+<td><input type="checkbox" data-field="scg_specialty_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_specialty_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_specialty_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_specialty_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Permit fees</td>
+<td><input type="checkbox" data-field="scg_permit_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_permit_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_permit_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_permit_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>All inspections (rough, underground, final)</td>
+<td><input type="checkbox" data-field="scg_inspections_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_inspections_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_inspections_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_inspections_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>As-built drawings</td>
+<td><input type="checkbox" data-field="scg_asbuilt_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_asbuilt_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_asbuilt_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_asbuilt_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Testing and certification (pressure, DWV, backflow)</td>
+<td><input type="checkbox" data-field="scg_testing_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_testing_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_testing_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_testing_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Grease interceptor (full — supply, install, health dept)</td>
+<td><input type="checkbox" data-field="scg_grease_full_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_grease_full_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_grease_full_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_grease_full_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Backflow preventer upgrade or installation</td>
+<td><input type="checkbox" data-field="scg_backflow_upgrade_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_backflow_upgrade_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_backflow_upgrade_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_backflow_upgrade_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Booster pump system (multi-story)</td>
+<td><input type="checkbox" data-field="scg_booster_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_booster_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_booster_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_booster_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Sewage ejector pump system (below-grade)</td>
+<td><input type="checkbox" data-field="scg_ejector_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_ejector_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_ejector_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_ejector_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Medical gas or specialty piping</td>
+<td><input type="checkbox" data-field="scg_medical_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_medical_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_medical_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_medical_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Rainwater harvesting or reclaimed water</td>
+<td><input type="checkbox" data-field="scg_rainwater_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_rainwater_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_rainwater_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_rainwater_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Annual backflow testing service contract</td>
+<td><input type="checkbox" data-field="scg_backflow_annual_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_backflow_annual_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_backflow_annual_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_backflow_annual_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Grease trap pumping service contract</td>
+<td><input type="checkbox" data-field="scg_grease_pump_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_grease_pump_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_grease_pump_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_grease_pump_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+</tbody></table></div>
+<div id="s10_clarity_extras"></div>
+<button class="add-item-btn" onclick="addClarityRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Clarity Item</button>
+</div></div>
+</div>
+<div class="section-block" id="s11" data-section="s11">
+  <div class="section-header"><div class="section-number">11</div><h2 class="section-title">Photo Documentation</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Commercial plumbing photos document existing infrastructure capacity, utility connections, fixture locations, and specialty system requirements. For TI projects, photos of existing plumbing infrastructure are critical for determining what can be reused.</div>
+<div class="field-group"><div class="field-group-header">Required Photos — Commercial Plumbing</div><div class="field-group-body">
+<div class="photo-checklist">
+<div class="photo-item"><input type="checkbox" data-field="photo_0"><span>Building exterior — water service entrance and meter location</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_1"><span>Sewer connection point and cleanout access</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_2"><span>Existing backflow preventer (if present — type and condition)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_3"><span>Existing water heater(s) — nameplate, condition, connections</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_4"><span>Mechanical room / utility room — overall layout</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_5"><span>Existing pipe infrastructure (supply — material, size, condition)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_6"><span>Existing DWV infrastructure (drain pipes — material, size, condition)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_7"><span>Each restroom — layout, fixture locations, ADA clearances</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_8"><span>Kitchen / food service area (if applicable — sink locations, grease waste)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_9"><span>Grease interceptor (if existing — size, location, access for pumping)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_10"><span>Ceiling cavity / above-ceiling (pipe routing space available)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_11"><span>Floor slab — existing penetrations, floor drains, cleanouts</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_12"><span>Break room / staff areas (sink, dishwasher, ice maker locations)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_13"><span>Loading dock / service areas (floor drains, hose bibs)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_14"><span>Specialty areas (medical, dental, lab — existing piping)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_15"><span>Freeze-risk areas (exterior walls, loading docks, unheated spaces)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_16"><span>Fire sprinkler riser / connection (for coordination)</span></div>
+</div>
+
+<div id="s11_photo_extras"></div>
+<button class="add-item-btn" onclick="addPhotoItem()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Photo Item</button>
+<div id="s11_extras"></div>
+<button class="add-item-btn" onclick="addItem('s11_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button>
+</div></div>
+</div>
+<div class="section-block" id="s12" data-section="s12">
+  <div class="section-header"><div class="section-number">12</div><h2 class="section-title">Signatures &amp; Verification</h2></div>
+<div class="field-group"><div class="field-group-header">Data Collector</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Collector Name</div>
+  <div class="helper-text">Person who collected the data on-site.</div>
+  <textarea data-field="sig_collector_name" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Company</div>
+  <div class="helper-text">Plumbing company.</div>
+  <textarea data-field="sig_collector_company" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+<div class="field-unit">
+  <div class="field-label">DOPL License #</div>
+  <div class="helper-text">S210 plumbing license number.</div>
+  <textarea data-field="sig_collector_dopl" placeholder="S210 license number" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Data Collector Signature</div></div>
+<div class="field-unit"><div class="field-label">Date</div><div class="helper-text">Date of collection.</div>
+  <input type="date" data-field="sig_collector_date"></div></div>
+
+<div id="s12_coll_extras"></div>
+<button class="add-item-btn" onclick="addItem('s12_coll_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button>
+</div></div>
+<div class="field-group"><div class="field-group-header">Owner / Manager Acknowledgment</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Property Owner / Manager Name</div>
+  <div class="helper-text">Person acknowledging data accuracy.</div>
+  <textarea data-field="sig_owner_name" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Title / Role</div>
+  <div class="helper-text">Their authority — owner, property manager, GC project manager.</div>
+  <textarea data-field="sig_owner_role" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Owner / Manager Signature</div></div>
+<div class="field-unit"><div class="field-label">Date</div><div class="helper-text">Date of acknowledgment.</div>
+  <input type="date" data-field="sig_owner_date"></div></div>
+
+<div id="s12_owner_extras"></div>
+<button class="add-item-btn" onclick="addItem('s12_owner_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button>
+</div></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> GPS coordinates and timestamp are captured automatically on save. This proves data was collected on-site at the property.</div>
+</div>
+</div>
+<footer class="document-footer">
+  <span>Commercial Plumbing (F-02) Field Data Collection v1.0</span>
+  <span>UtahBidScopes.com</span>
+  <span>&copy; 2026 Utah Home and Garden Ltd Co.</span>
+</footer>
+<div class="export-overlay" id="exportOverlay">
+  <div class="export-panel">
+    <div class="export-title">Save &amp; Export</div>
+    <div class="export-subtitle" id="exportSummary">Completeness summary loading...</div>
+    <div class="gap-list" id="gapList" style="display:none"></div>
+    <div class="export-option" onclick="saveJSON()">
+      <div class="export-icon json">{ }</div>
+      <div class="export-text"><h3>Save Project Data (.ubsfield)</h3><p>Structured data file. Reload anytime to continue.</p></div>
+    </div>
+    <div class="export-option" onclick="exportPDF()">
+      <div class="export-icon pdf">PDF</div>
+      <div class="export-text"><h3>Export as PDF</h3><p>Clean, print-ready PDF with all fields and helper text.</p></div>
+    </div>
+    <button class="export-cancel" onclick="closeExport()">Cancel</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+
+
+// AUTO-GROW for textareas
+function autoGrow(e){var t=e.target||e;t.style.height='auto';t.style.height=t.scrollHeight+'px';}
+document.addEventListener('input',function(e){if(e.target.tagName==='TEXTAREA'){autoGrow(e);}});
+
+// Auto-size all textareas on load
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('textarea').forEach(function(ta){
+    if(ta.value) autoGrow({target:ta});
+  });
+});
+
+// HELPERS TOGGLE
+var helpersOn=false;
+function toggleHelpers(){
+  helpersOn=!helpersOn;
+  document.body.classList.toggle('helpers-visible',helpersOn);
+  document.getElementById('helperBtn').textContent=helpersOn?'Hide Helpers':'Show Helpers';
+  document.getElementById('helperBtn').classList.toggle('active',helpersOn);
+}
+
+// PROGRESS
+function updateProgress(){
+  var sections=document.querySelectorAll('.section-block');
+  var bar=document.getElementById('progressBar');
+  bar.innerHTML='';
+  var total=0,filled=0;
+  sections.forEach(function(sec){
+    var inputs=sec.querySelectorAll('input[data-field],select[data-field],textarea[data-field]');
+    var secFilled=false;
+    inputs.forEach(function(i){
+      if(i.type==='checkbox'||i.type==='radio'){
+        if(i.checked){secFilled=true;filled++;}
+        total++;
+      } else if(i.tagName==='SELECT'){
+        total++;
+        if(i.selectedIndex>0){secFilled=true;filled++;}
+      } else {
+        total++;
+        if(i.value&&i.value.trim()){secFilled=true;filled++;}
+      }
+    });
+    var pip=document.createElement('div');
+    pip.className='progress-pip'+(secFilled?' filled':'');
+    bar.appendChild(pip);
+  });
+  var pct=total?Math.round(filled/total*100):0;
+  document.getElementById('progressText').textContent=pct+'%';
+}
+document.addEventListener('input',updateProgress);
+document.addEventListener('change',updateProgress);
+setTimeout(updateProgress,500);
+
+// TOAST
+function showToast(msg,type){
+  var t=document.getElementById('toast');
+  t.textContent=msg;t.className='toast '+type;
+  setTimeout(function(){t.className='toast';},3000);
+}
+
+// FILENAME
+function getFilenameBase(){
+  var addr=document.querySelector('[data-field="property_address"]');
+  var d=document.querySelector('[data-field="doc_date"]');
+  var a=(addr&&addr.value?addr.value:'property').replace(/[^a-zA-Z0-9]/g,'_').substring(0,30);
+  var dt=d&&d.value?d.value:new Date().toISOString().slice(0,10);
+  return 'UBS_F02_CommPlumb_'+a+'_'+dt;
+}
+
+// EXPORT PANEL
+function openExport(){
+  var gaps=buildGaps();
+  var el=document.getElementById('exportSummary');
+  var gl=document.getElementById('gapList');
+  if(gaps.length===0){
+    el.textContent='All sections have data. Ready to export.';
+    gl.style.display='none';
+  } else {
+    el.textContent=gaps.length+' gap(s) detected. The AI will mark these TBD.';
+    gl.innerHTML=gaps.map(function(g){return '<div>\u26a0 '+g+'</div>';}).join('');
+    gl.style.display='block';
+  }
+  document.getElementById('exportOverlay').classList.add('show');
+}
+function closeExport(){document.getElementById('exportOverlay').classList.remove('show');}
+
+function buildGaps(){
+  var gaps=[];
+  var chk=function(fid,msg){
+    var el=document.querySelector('[data-field="'+fid+'"]');
+    if(!el)return;
+    if(el.tagName==='SELECT'){if(el.selectedIndex<=0)gaps.push(msg);}
+    else if(!el.value||!el.value.trim())gaps.push(msg);
+  };
+  chk('property_address','Property address not captured — document cannot be linked to a specific property.');
+  chk('building_type','Building type not captured — code requirements (food service, medical, ADA) cannot be determined.');
+  chk('project_type','Project type not captured — scope structure cannot be determined.');
+  chk('fixture_count','Fixture count not captured — IPC fixture unit calculations and pipe sizing cannot be performed.');
+  chk('water_service_size','Water service size not captured — supply capacity cannot be verified.');
+  chk('water_pressure','Water pressure not captured — PRV and booster pump requirements unknown.');
+  chk('backflow_required','Backflow preventer status not captured — mandatory code compliance cannot be verified.');
+  chk('backflow_type','Backflow preventer type not captured — device specification cannot be generated.');
+  chk('sewer_size','Sewer connection size not captured — drainage capacity cannot be verified.');
+  chk('ada_required','ADA requirement status not captured — fixture specifications may be non-compliant.');
+  chk('grease_required','Grease interceptor requirement not captured — food service compliance unknown.');
+  chk('supply_material','Supply pipe material not captured — material specification cannot be generated.');
+  chk('dwv_material','DWV pipe material not captured — drainage specification cannot be generated.');
+  chk('budget_range','Budget range not captured — scope tier recommendations cannot be calibrated.');
+  chk('plans_available','Plans availability not captured — design responsibility unclear.');
+  // Check scope sections
+  var scopeIds=["scope_a","scope_b","scope_c","scope_d"];
+  var scopeNames=["Design & Rough-In","Fixtures & Equipment","Specialty Systems","Completion & Closeout"];
+  scopeIds.forEach(function(sid,idx){
+    var checks=document.querySelectorAll('[data-field^="'+sid+'_"][data-field$="_chk"]:checked');
+    if(checks.length===0) gaps.push('No scope items checked in '+scopeNames[idx]+' — entire section will be excluded from bid scope.');
+  });
+  return gaps;
+}
+
+// SAVE JSON
+function saveJSON(){
+  var data={version:'1.0',trade:'F-02 Commercial Plumbing',timestamp:new Date().toISOString(),fields:{},checkboxGroups:{},radioGroups:{},addedItems:{}};
+  if(navigator.geolocation){
+    try{navigator.geolocation.getCurrentPosition(function(pos){
+      data.gps={lat:pos.coords.latitude,lng:pos.coords.longitude,accuracy:pos.coords.accuracy};
+    });}catch(e){}
+  }
+  document.querySelectorAll('input[data-field],select[data-field],textarea[data-field]').forEach(function(el){
+    var f=el.getAttribute('data-field');
+    if(el.type==='checkbox') data.fields[f]=el.checked;
+    else if(el.type==='radio'){if(el.checked) data.fields[f]=el.value;}
+    else if(el.tagName==='SELECT') data.fields[f]={selectedIndex:el.selectedIndex,value:el.value};
+    else data.fields[f]=el.value;
+  });
+  document.querySelectorAll('input[type="radio"]:checked').forEach(function(el){
+    if(el.name) data.radioGroups[el.name]=el.value;
+  });
+  document.querySelectorAll('[id$="_extras"]').forEach(function(container){
+    if(container.children.length>0){
+      var items=[];
+      container.querySelectorAll('.added-item').forEach(function(item){
+        var inputs={};
+        item.querySelectorAll('input,textarea,select').forEach(function(inp){
+          var f=inp.getAttribute('data-field')||inp.name||'';
+          if(inp.type==='checkbox') inputs[f]=inp.checked;
+          else if(inp.type==='radio'){if(inp.checked) inputs[f]=inp.value;}
+          else inputs[f]=inp.value;
+        });
+        items.push(inputs);
+      });
+      if(items.length) data.addedItems[container.id]=items;
+    }
+  });
+  var fn=getFilenameBase()+'.ubsfield';
+  var jsonStr=JSON.stringify(data,null,2);
+  closeExport();
+  downloadFile(jsonStr,fn);
+}
+
+// DOWNLOAD FILE (with Samsung/Android fallbacks)
+function downloadFile(jsonStr,fn){
+  var isMobile=/Android|iPhone|iPad|iPod|Samsung/i.test(navigator.userAgent)||window.innerWidth<768;
+  if(!isMobile){
+    try{
+      var blob=new Blob([jsonStr],{type:'application/json'});
+      var url=URL.createObjectURL(blob);
+      var a=document.createElement('a');a.href=url;a.download=fn;
+      document.body.appendChild(a);a.click();
+      setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url);},1000);
+      showToast('Saved: '+fn,'success');
+      return;
+    }catch(e){}
+  }
+  mobileSave(jsonStr,fn);
+}
+function mobileSave(jsonStr,fn){
+  var w=window.open('','_blank');
+  if(w){
+    w.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+fn+'</title>'+
+    '<style>*{margin:0;padding:0;box-sizing:border-box;}body{font-family:-apple-system,sans-serif;padding:20px;background:#f5f7f9;}'+
+    '.header{background:#3b82b6;color:#fff;padding:16px 20px;border-radius:8px 8px 0 0;font-weight:600;font-size:16px;}'+
+    '.actions{background:#fff;padding:16px 20px;border-bottom:1px solid #e0e0e0;display:flex;gap:10px;flex-wrap:wrap;}'+
+    '.btn{padding:12px 24px;border:none;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer;flex:1;min-width:140px;text-align:center;}'+
+    '.btn-copy{background:#3b82b6;color:#fff;}.btn-copy:active{background:#2a6a9a;}'+
+    '.btn-email{background:#4d5d6b;color:#fff;}.btn-email:active{background:#3a4a58;}'+
+    '.msg{padding:12px 20px;background:#e8f5e9;color:#2e7d32;font-size:14px;display:none;font-weight:500;}'+
+    '.instructions{background:#fff;padding:16px 20px;font-size:13px;color:#666;border-bottom:1px solid #e0e0e0;}'+
+    '.instructions b{color:#333;}'+
+    '.data{background:#fff;padding:16px 20px;border-radius:0 0 8px 8px;overflow:auto;max-height:50vh;}'+
+    'pre{font-size:11px;white-space:pre-wrap;word-break:break-all;color:#333;user-select:all;-webkit-user-select:all;}</style></head>'+
+    '<body><div class="header">\u2705 '+fn+'</div>'+
+    '<div class="actions">'+
+    '<button class="btn btn-copy" onclick="copyData()">\uD83D\uDCCB Copy to Clipboard</button>'+
+    '<button class="btn btn-email" onclick="emailData()">\uD83D\uDCE7 Email to Myself</button>'+
+    '</div>'+
+    '<div class="msg" id="msg">Copied! Paste into a file and save as .ubsfield</div>'+
+    '<div class="instructions"><b>Samsung users:</b> Tap <b>Copy</b> above, then paste into Notes, Google Drive, or an email. The file extension should be <b>.ubsfield</b> — you can rename it later. Or use <b>Email</b> to send it to yourself.</div>'+
+    '<div class="data"><pre id="jsonData">'+jsonStr.replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</pre></div>'+
+    '<script>'+
+    'function copyData(){var t=document.getElementById("jsonData").textContent;navigator.clipboard.writeText(t).then(function(){document.getElementById("msg").style.display="block";setTimeout(function(){document.getElementById("msg").style.display="none";},3000);}).catch(function(){var r=document.createRange();r.selectNode(document.getElementById("jsonData"));window.getSelection().removeAllRanges();window.getSelection().addRange(r);document.execCommand("copy");document.getElementById("msg").style.display="block";});}'+
+    'function emailData(){var t=document.getElementById("jsonData").textContent;var s="UtahBidScopes Field Data - Commercial Plumbing";var b=encodeURIComponent(t);window.location.href="mailto:?subject="+encodeURIComponent(s)+"&body="+b;}'+
+    '<\/script></body></html>');
+    w.document.close();
+    showToast('Save page opened — copy or email your data','success');
+  } else {
+    navigator.clipboard.writeText(jsonStr).then(function(){
+      showToast('Data copied to clipboard — paste into a file and save as .ubsfield','success');
+    }).catch(function(){
+      showToast('Please allow popups for this site and try again','error');
+    });
+  }
+}
+
+function exportPDF(){
+  closeExport();
+  document.body.classList.add('helpers-visible');
+  setTimeout(function(){
+    try{window.print();}catch(e){showToast('Use your browser\'s Share or Print option to save as PDF','error');}
+  },500);
+}
+
+// LOAD FILE
+function loadFromFile(ev){
+  var f=ev.target.files[0];if(!f)return;
+  var r=new FileReader();r.onload=function(e){
+    try{
+      var d=JSON.parse(e.target.result);
+      if(d.fields){
+        Object.keys(d.fields).forEach(function(fid){
+          var el=document.querySelector('[data-field="'+fid+'"]');
+          if(!el)return;
+          var v=d.fields[fid];
+          if(el.type==='checkbox') el.checked=!!v;
+          else if(el.type==='radio') el.checked=(el.value===v);
+          else if(el.tagName==='SELECT'){
+            if(typeof v==='object'&&v.selectedIndex!==undefined) el.selectedIndex=v.selectedIndex;
+            else el.value=v;
+          } else el.value=v||'';
+        });
+      }
+      if(d.radioGroups){
+        Object.keys(d.radioGroups).forEach(function(name){
+          var radio=document.querySelector('input[type="radio"][name="'+name+'"][value="'+d.radioGroups[name]+'"]');
+          if(radio) radio.checked=true;
+        });
+      }
+      updateProgress();
+      showToast('Loaded: '+f.name,'success');
+    }catch(err){showToast('Error loading file: '+err.message,'error');}
+  };r.readAsText(f);
+  ev.target.value='';
+}
+
+// CLEAR ALL
+function clearAll(){
+  if(!confirm('Clear ALL data? This cannot be undone.'))return;
+  document.querySelectorAll('input[data-field],textarea[data-field]').forEach(function(el){
+    if(el.type==='checkbox'||el.type==='radio') el.checked=false;
+    else el.value='';
+  });
+  document.querySelectorAll('select[data-field]').forEach(function(el){el.selectedIndex=0;});
+  document.querySelectorAll('input[type="radio"]').forEach(function(el){el.checked=false;});
+  document.querySelectorAll('[id$="_extras"]').forEach(function(c){c.innerHTML='';});
+  updateProgress();
+  showToast('All data cleared','success');
+}
+
+// ADD ITEM (generic text field)
+var addedCount=0;
+function addItem(containerId,label){
+  addedCount++;
+  var c=document.getElementById(containerId);
+  var div=document.createElement('div');div.className='added-item';
+  var ta=document.createElement('div');
+  ta.innerHTML='<div style="display:flex;justify-content:space-between;align-items:start;gap:8px;"><div style="flex:1"><div class="field-label">'+label+' (Added)</div></div><button class="remove-item-btn" style="flex-shrink:0">&times;</button></div>';
+  var field=document.createElement('textarea');
+  field.setAttribute('data-field','added_'+addedCount);
+  field.placeholder='Enter details';
+  field.rows=2;
+  field.style.cssText='resize:vertical;min-height:40px;width:100%;';
+  field.addEventListener('input',autoGrow);
+  ta.querySelector('.field-label').parentElement.appendChild(field);
+  ta.querySelector('.remove-item-btn').onclick=function(){div.remove();updateProgress();};
+  div.appendChild(ta.firstElementChild);
+  c.appendChild(div);
+  updateProgress();
+}
+
+// ADD SCOPE ROW (for scope tables)
+function addScopeRow(tableId,extrasId){
+  addedCount++;
+  var id=addedCount;
+  var c=document.getElementById(extrasId);
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');
+  wrap.style.cssText='display:flex;gap:8px;align-items:start;';
+  var chk=document.createElement('input');chk.type='checkbox';chk.setAttribute('data-field','added_scope_'+id+'_chk');chk.style.cssText='width:auto;margin-top:10px;accent-color:var(--copper);';
+  var mid=document.createElement('div');mid.style.flex='1';
+  var lbl=document.createElement('div');lbl.className='field-label';lbl.textContent='Custom Scope Item';
+  var ta1=document.createElement('textarea');ta1.setAttribute('data-field','added_scope_'+id+'_item');ta1.placeholder='Scope item description';ta1.rows=1;ta1.style.cssText='margin-bottom:6px;resize:vertical;min-height:30px;width:100%;';ta1.addEventListener('input',autoGrow);
+  var ta2=document.createElement('textarea');ta2.setAttribute('data-field','added_scope_'+id+'_note');ta2.placeholder='Notes / specifications';ta2.rows=2;ta2.style.cssText='resize:vertical;min-height:40px;width:100%;';ta2.addEventListener('input',autoGrow);
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};
+  mid.appendChild(lbl);mid.appendChild(ta1);mid.appendChild(ta2);
+  wrap.appendChild(chk);wrap.appendChild(mid);wrap.appendChild(rm);
+  div.appendChild(wrap);c.appendChild(div);
+  updateProgress();
+}
+
+// ADD RESPONSIBILITY ROW
+function addRespRow(){
+  addedCount++;
+  var name='added_resp_'+addedCount;
+  var c=document.getElementById('s09_resp_extras');
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;flex-wrap:wrap;';
+  var ta=document.createElement('textarea');ta.setAttribute('data-field',name+'_item');ta.placeholder='Responsibility item';ta.rows=1;ta.style.cssText='flex:1;min-width:200px;resize:vertical;min-height:30px;';ta.addEventListener('input',autoGrow);
+  var radios='<label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="contractor" style="width:auto;accent-color:var(--copper);"> Contractor</label><label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="owner" style="width:auto;accent-color:var(--copper);"> Owner</label><label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="shared" style="width:auto;accent-color:var(--copper);"> Shared</label>';
+  var radioWrap=document.createElement('div');radioWrap.style.cssText='display:flex;gap:8px;align-items:center;';radioWrap.innerHTML=radios;
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(ta);wrap.appendChild(radioWrap);wrap.appendChild(rm);
+  div.appendChild(wrap);c.appendChild(div);
+  updateProgress();
+}
+
+// ADD CLARITY ROW
+function addClarityRow(){
+  addedCount++;
+  var id=addedCount;
+  var c=document.getElementById('s10_clarity_extras');
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:center;flex-wrap:wrap;';
+  var ta=document.createElement('textarea');ta.setAttribute('data-field','added_clarity_'+id+'_item');ta.placeholder='Scope item';ta.rows=1;ta.style.cssText='flex:2;min-width:200px;resize:vertical;min-height:30px;';ta.addEventListener('input',autoGrow);
+  var checks='<label style="font-size:11px;white-space:nowrap;"><input type="checkbox" data-field="added_clarity_'+id+'_incl" style="width:auto;accent-color:var(--copper);"> Incl</label><label style="font-size:11px;white-space:nowrap;"><input type="checkbox" data-field="added_clarity_'+id+'_excl" style="width:auto;accent-color:var(--copper);"> Excl</label><label style="font-size:11px;white-space:nowrap;"><input type="checkbox" data-field="added_clarity_'+id+'_owner" style="width:auto;accent-color:var(--copper);"> Owner</label><label style="font-size:11px;white-space:nowrap;"><input type="checkbox" data-field="added_clarity_'+id+'_co" style="width:auto;accent-color:var(--copper);"> C.O.</label>';
+  var checkWrap=document.createElement('div');checkWrap.style.cssText='display:flex;gap:6px;align-items:center;';checkWrap.innerHTML=checks;
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(ta);wrap.appendChild(checkWrap);wrap.appendChild(rm);
+  div.appendChild(wrap);c.appendChild(div);
+  updateProgress();
+}
+
+// ADD PHOTO ITEM
+function addPhotoItem(){
+  addedCount++;
+  var id=addedCount;
+  var c=document.getElementById('s11_photo_extras');
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;';
+  var chk=document.createElement('input');chk.type='checkbox';chk.setAttribute('data-field','added_photo_'+id+'_chk');chk.style.cssText='width:auto;accent-color:var(--copper);margin-top:8px;';
+  var ta=document.createElement('textarea');ta.setAttribute('data-field','added_photo_'+id+'_desc');ta.placeholder='Photo description';ta.rows=1;ta.style.cssText='flex:1;resize:vertical;min-height:34px;overflow:hidden;';ta.addEventListener('input',autoGrow);
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(chk);wrap.appendChild(ta);wrap.appendChild(rm);
+  div.appendChild(wrap);c.appendChild(div);
+  updateProgress();
+}
+
+// SECTION NAV ACTIVE STATE
+window.addEventListener('scroll',function(){
+  var sections=document.querySelectorAll('.section-block');
+  var links=document.querySelectorAll('.section-nav a');
+  var current='';
+  sections.forEach(function(s){
+    if(window.scrollY>=s.offsetTop-120) current=s.id;
+  });
+  links.forEach(function(l){
+    l.classList.toggle('active',l.getAttribute('href')==='#'+current);
+  });
+});
+
+
+</script>
+</body></html>

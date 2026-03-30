@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Utah Bid Scopes &mdash; Built-Ins &amp; Millwork (M-05) Field Data Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--copper:#3b82b6;--copper-light:#5a9fd4;--copper-glow:rgba(59,130,182,0.08);--charcoal:#4d5d6b;--cream:#f5f7f9;--warm-white:#ffffff;--sand:#e8ecf0;--sand-light:#f0f3f6;--stone:#b8c4ce;--text-primary:#2c3338;--text-secondary:#5f6b73;--text-helper:#8b959e;--field-bg:#ffffff;--field-border:#d1d7dd;--section-divider:#e8ecf0;--alert-bg:#f0f6fc;--alert-border:#3b82b6;}
+@media print{.no-print{display:none!important;}.helper-text{display:block!important;font-size:8pt;color:#666;}.document-header,.field-group-header,.ai-note,.photo-item,.document-footer{-webkit-print-color-adjust:exact;print-color-adjust:exact;}.add-item-btn,.remove-row-btn,.remove-item-btn{display:none!important;}.toast,.export-overlay{display:none!important;}input::placeholder,textarea::placeholder{color:transparent!important;}}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'IBM Plex Sans',sans-serif;font-weight:400;font-size:14px;line-height:1.55;color:var(--text-primary);background:var(--sand-light);}
+.document-container{max-width:900px;margin:0 auto;background:var(--warm-white);box-shadow:0 2px 40px rgba(0,0,0,0.08);}
+.document-header{background:var(--warm-white);padding:40px 48px 36px;position:relative;overflow:hidden;border-bottom:3px solid var(--copper);}
+.document-header::before{content:'';position:absolute;top:0;right:0;width:260px;height:100%;background:linear-gradient(135deg,transparent 40%,rgba(59,130,182,0.04));pointer-events:none;}
+.brand-line{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--copper);margin-bottom:14px;}
+.document-title{font-family:'DM Serif Display',serif;font-size:32px;font-weight:400;line-height:1.2;color:var(--copper);margin-bottom:8px;}
+.document-subtitle{font-size:14px;font-weight:300;color:var(--text-secondary);max-width:520px;}
+.doc-id-strip{display:flex;gap:24px;margin-top:20px;padding-top:16px;border-top:1px solid var(--section-divider);flex-wrap:wrap;}
+.doc-id-item{font-family:'IBM Plex Mono',monospace;font-size:11px;flex-shrink:0;}.doc-id-item:last-child{flex:1;}
+.doc-id-item label{color:var(--text-secondary);display:block;margin-bottom:2px;}
+.doc-id-item input{color:var(--text-primary);background:transparent;border:none;border-bottom:1px solid var(--field-border);font-family:inherit;font-size:inherit;padding:2px 0;width:140px;outline:none;}
+.doc-id-item:last-child input{width:100%;}.doc-id-item input::placeholder{color:var(--text-helper);}.doc-id-item input:focus{border-bottom-color:var(--copper);}
+.toolbar{position:sticky;top:0;z-index:100;background:var(--warm-white);border-bottom:1px solid var(--section-divider);padding:8px 24px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.tb{font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;padding:6px 14px;border:1px solid var(--field-border);border-radius:4px;background:var(--warm-white);color:var(--text-secondary);cursor:pointer;transition:all 0.15s;white-space:nowrap;}
+.tb:hover{border-color:var(--copper);color:var(--copper);}.tb.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.tb-save{background:var(--copper);color:#fff;border-color:var(--copper);}.tb-save:hover{background:#2d6da0;}
+.progress-bar{display:flex;gap:3px;align-items:center;margin-left:auto;}
+.progress-pip{width:8px;height:8px;border-radius:50%;background:var(--sand);transition:background 0.3s;}.progress-pip.filled{background:var(--copper);}
+.progress-text{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--stone);margin-left:6px;}
+.section-nav{position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:4px;max-height:80vh;overflow-y:auto;}
+.section-nav a{display:block;width:28px;height:28px;border-radius:50%;background:var(--warm-white);border:1px solid var(--section-divider);color:var(--text-secondary);font-size:10px;font-weight:600;text-align:center;line-height:28px;text-decoration:none;transition:all 0.15s;}
+.section-nav a:hover,.section-nav a.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.content-area{padding:0 48px 48px;}
+.section-block{padding-top:32px;}
+.section-header{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--copper);margin-bottom:20px;}
+.section-number{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--copper);background:var(--copper-glow);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.section-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--charcoal);}
+.field-group{margin-bottom:24px;border:1px solid var(--section-divider);border-radius:6px;overflow:hidden;}
+.field-group-header{background:var(--copper);color:#fff;padding:10px 16px;font-weight:600;font-size:13px;letter-spacing:0.3px;}
+.field-group-body{padding:16px;}
+.field-row{display:flex;gap:16px;margin-bottom:12px;}
+.field-unit{flex:1;min-width:140px;}
+.field-label{font-size:12px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:4px;}
+.helper-text{display:none;font-size:11px;color:var(--text-helper);margin-top:2px;font-style:italic;margin-bottom:4px;}
+.helpers-visible .helper-text{display:block;}
+input,select,textarea{width:100%;padding:8px 10px;font-family:'IBM Plex Sans',sans-serif;font-size:13px;border:1px solid var(--field-border);border-radius:4px;background:var(--field-bg);color:var(--text-primary);transition:border-color 0.15s,box-shadow 0.15s;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--copper);box-shadow:0 0 0 3px rgba(59,130,182,0.1);}
+textarea{resize:vertical;min-height:60px;overflow:auto;}
+.photo-checklist{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.photo-item{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;background:var(--cream);border-radius:5px;border:1px solid var(--section-divider);}
+.photo-item input[type=checkbox]{accent-color:var(--copper);margin-top:3px;width:auto;}
+.ai-note{background:var(--alert-bg);border-left:3px solid var(--alert-border);padding:10px 14px;margin:12px 0;border-radius:0 5px 5px 0;font-size:12px;color:var(--text-secondary);}
+.ai-note strong{color:var(--copper);font-size:11px;text-transform:uppercase;letter-spacing:0.5px;}
+.warn-box{background:#fff8e1;border-left:3px solid #f59e0b;padding:12px 16px;border-radius:0 6px 6px 0;font-size:12px;color:#78350f;margin:12px 0;}
+.warn-box strong{display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;color:#d97706;}
+.scope-table{width:100%;border-collapse:collapse;font-size:13px;}
+.scope-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.scope-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.scope-table tr:hover{background:var(--copper-glow);}
+.scope-table input[type=checkbox]{accent-color:var(--copper);width:auto;}
+.scope-table textarea{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-height:60px;resize:vertical;overflow:auto;}
+.scope-table td:first-child{min-width:34px;width:34px;}.scope-table td:nth-child(2){min-width:240px;}.scope-table td:nth-child(3){min-width:220px;}
+.resp-table{width:100%;border-collapse:collapse;font-size:13px;}
+.resp-table th{text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.resp-table th:first-child{text-align:left;}.resp-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:middle;}
+.resp-table td:not(:first-child){text-align:center;}.resp-table input[type=radio]{accent-color:var(--copper);width:auto;}
+.clarity-card{border:1px solid var(--section-divider);border-radius:6px;margin-bottom:10px;overflow:hidden;}
+.clarity-card-title{background:var(--cream);padding:9px 14px;font-size:13px;font-weight:500;color:var(--charcoal);border-bottom:1px solid var(--section-divider);}
+.clarity-row{display:flex;flex-wrap:wrap;}
+.clarity-cell{flex:1;min-width:80px;padding:10px 14px;display:flex;flex-direction:column;align-items:center;gap:5px;border-right:1px solid var(--section-divider);}
+.clarity-cell:last-child{border-right:none;}
+.clarity-cell span{font-size:10px;color:var(--text-secondary);font-weight:600;text-transform:uppercase;letter-spacing:0.4px;}
+.clarity-cell input[type=checkbox]{accent-color:var(--copper);width:18px;height:18px;}
+.elem-table{width:100%;border-collapse:collapse;font-size:13px;}
+.elem-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.elem-table td{padding:6px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.elem-table td:first-child{min-width:130px;}.elem-table td:nth-child(2){min-width:120px;}.elem-table td:nth-child(3){min-width:90px;}.elem-table td:nth-child(4){min-width:100px;}.elem-table td:last-child{min-width:180px;}
+.elem-table input[type=text]{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;}
+.elem-table select{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;}
+.elem-table textarea{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;min-height:60px;resize:vertical;overflow:auto;}
+.add-item-btn{display:flex;align-items:center;gap:6px;margin-top:12px;padding:8px 16px;font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;color:var(--copper);background:transparent;border:1px dashed var(--copper);border-radius:5px;cursor:pointer;transition:all 0.15s;width:100%;justify-content:center;}
+.add-item-btn:hover{background:var(--copper-glow);border-style:solid;}
+.add-item-btn svg{width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2;}
+.remove-row-btn,.remove-item-btn{background:none;border:none;color:#c0392b;cursor:pointer;font-size:16px;padding:2px 6px;opacity:0.4;transition:opacity 0.15s;line-height:1;}
+.remove-row-btn:hover,.remove-item-btn:hover{opacity:1;}
+.added-item{border:1px solid var(--section-divider);border-radius:5px;padding:14px 16px;margin-top:10px;background:var(--cream);animation:slideIn 0.2s ease;}
+@keyframes slideIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+.sig-line{border-bottom:1px solid var(--charcoal);min-height:36px;margin:8px 0 4px;width:100%;}
+.sig-label{font-size:10px;color:var(--text-helper);text-transform:uppercase;letter-spacing:0.5px;}
+.export-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;justify-content:center;align-items:center;}
+.export-overlay.show{display:flex;}
+.export-panel{background:#fff;border-radius:10px;padding:32px;max-width:480px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.3);max-height:90vh;overflow-y:auto;}
+.export-title{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:8px;}
+.export-subtitle{font-size:13px;color:var(--text-secondary);margin-bottom:20px;}
+.gap-list{max-height:200px;overflow-y:auto;font-size:12px;color:#c0392b;margin:8px 0 16px;padding:8px;background:#fef6f6;border-radius:5px;line-height:1.6;}
+.export-option{display:flex;gap:14px;padding:14px;border:1px solid var(--section-divider);border-radius:8px;cursor:pointer;transition:all 0.15s;margin-bottom:10px;}
+.export-option:hover{border-color:var(--copper);background:var(--copper-glow);}
+.export-icon{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0;}
+.export-icon.json{background:#e8f5e9;color:#2e7d32;}.export-icon.pdf{background:#fce4ec;color:#c62828;}
+.export-text h3{font-size:14px;margin-bottom:2px;}.export-text p{font-size:12px;color:var(--text-secondary);}
+.export-cancel{width:100%;padding:10px;border:1px solid var(--section-divider);border-radius:6px;background:transparent;color:var(--text-secondary);cursor:pointer;font-size:13px;margin-top:6px;}
+.toast{position:fixed;bottom:24px;right:24px;padding:12px 20px;border-radius:6px;color:#fff;font-size:13px;font-weight:500;z-index:300;animation:slideIn 0.3s ease;display:none;}
+.toast.success{background:#2e7d32;display:block;}.toast.error{background:#c62828;display:block;}
+.document-footer{padding:24px 48px;background:var(--cream);color:var(--text-secondary);font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:2px solid var(--copper);}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px;}
+select{min-width:0;max-width:100%;}td select,td input,td textarea{min-width:60px;}
+@media(max-width:768px){.document-header{padding:28px 24px 24px;}.document-title{font-size:24px;}.content-area{padding:0 16px 32px;}.field-row{flex-direction:column;}.photo-checklist{grid-template-columns:1fr;}.section-nav{display:none;}.document-footer{flex-direction:column;padding:20px 24px;}.doc-id-strip{gap:16px;}.doc-id-item input{width:120px;}.clarity-row{flex-direction:column;}.clarity-cell{flex-direction:row;justify-content:space-between;border-right:none;border-bottom:1px solid var(--section-divider);}}
+</style></head>
+<body><div class="document-container" id="docContainer">
+<header class="document-header">
+  <div class="brand-line">UtahBidScopes&trade; by UtahHomeandGarden.com</div>
+  <h1 class="document-title">Built-Ins &amp; Millwork &mdash; Field Data Collection</h1>
+  <p class="document-subtitle">Category M-05 | Utah License: S220. Built-in bookshelves, entertainment centers, window seats, custom millwork, and architectural woodwork.</p>
+  <div class="doc-id-strip">
+    <div class="doc-id-item"><label>DOC ID</label><div class="helper-text">Auto-assigned or enter your tracking ID.</div><input type="text" data-field="doc_id" placeholder="UBS-M05-XXXX"></div>
+    <div class="doc-id-item"><label>DATE</label><div class="helper-text">Date of on-site data collection.</div><input type="date" data-field="doc_date"></div>
+    <div class="doc-id-item"><label>COLLECTOR</label><div class="helper-text">Full name of person collecting data on-site.</div><input type="text" data-field="collector_name" placeholder="Full name"></div>
+  </div>
+</header>
+<div class="toolbar no-print">
+  <button class="tb" onclick="toggleHelpers()" id="helperBtn">Show Helpers</button>
+  <button class="tb" onclick="document.getElementById('loadInput').click()">Load File</button>
+  <input type="file" id="loadInput" accept=".ubsfield" style="display:none" onchange="loadFromFile(event)">
+  <button class="tb tb-save" onclick="openExport()">&#x1F4BE; Save &amp; Export</button>
+  <button class="tb" onclick="clearAll()">Clear All</button>
+  <div class="progress-bar" id="progressBar"></div>
+  <span class="progress-text" id="progressText">0%</span>
+</div>
+<nav class="section-nav no-print">
+  <a href="#s01" title="1: Property">1</a>
+  <a href="#s02" title="2: Contact">2</a>
+  <a href="#s03" title="3: Utah Conditions">3</a>
+  <a href="#sA" title="A: Design">A</a>
+  <a href="#sB" title="B: Fabrication">B</a>
+  <a href="#sC" title="C: Installation">C</a>
+  <a href="#sD" title="D: Completion">D</a>
+  <a href="#s04" title="4: Responsibility">4</a>
+  <a href="#s05" title="5: Scope Clarity">5</a>
+  <a href="#s06" title="6: Project Elements">6</a>
+  <a href="#s07" title="7: Photos">7</a>
+  <a href="#s08" title="8: Signatures">8</a>
+</nav>
+<div class="content-area">
+
+<!-- SECTION 1 -->
+<div class="section-block" id="s01" data-section="s01">
+<div class="section-header"><div class="section-number">1</div><h2 class="section-title">Property &amp; Project Overview</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Project type(s), material selection (paint-grade vs. stain-grade), and finish method (shop vs. field) are the three foundational data points. Project type determines structural requirements (bookshelf load = books are very heavy), electrical coordination needs (entertainment center = wire management and outlets), and construction approach. Material determines wood movement behavior in Utah dry climate. Finish method is the primary quality differentiator between millwork contractors.</div>
+
+<div class="field-group"><div class="field-group-header">Property Information</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Property Address</div><div class="helper-text">Full street address. Elevation flags UV intensity for stained finish fading in south-facing rooms. Regional context notes whether this is a mountain home (higher humidity cycling) or valley home.</div><textarea data-field="property_address" placeholder="Street address" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">City / Zip</div><div class="helper-text">City and ZIP. Helps flag elevation and regional humidity baseline for wood movement recommendations in large assemblies.</div><textarea data-field="property_city_zip" placeholder="City, UT  XXXXX" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Primary Project Type(s)</div><div class="helper-text">Select all that apply -- multiple project types may be in one job. Each has different structural, electrical, and design requirements. Bookcase / library: very heavy when loaded with books (30-50 lbs per 36-inch shelf). Entertainment center: requires wire management, ventilation, TV mount accommodation, outlet planning. Window seat: requires storage access design, cushion and hinge plan. Mudroom bench: hooks, cubbies, boot storage, heavy-use finish. Fireplace surround: heat-adjacent, non-combustible clearances. Wainscoting / paneling: wall-mounted, less structural concern but scribe and paint skill intensive.</div>
+<select data-field="project_type"><option value="">-- Select Primary Type --</option><option>Floor-to-ceiling bookcase / library wall</option><option>Entertainment center / media wall</option><option>Window seat with storage</option><option>Mudroom bench and locker system</option><option>Home office built-in (desk, shelves, cabinets)</option><option>Fireplace surround and built-in flanking</option><option>Wainscoting / board and batten / paneling</option><option>Architectural beams (decorative)</option><option>Custom bar / beverage station</option><option>Multiple elements (detail in Section 6)</option></select></div>
+<div class="field-unit"><div class="field-label">Location in Home</div><div class="helper-text">Room location determines structural constraints (exterior wall = insulation behind built-in, HVAC register conflicts possible), aesthetic context (living room = high finish quality, utility room = functional focus), and UV exposure (south-facing rooms fade stained finishes faster at Utah elevations). Document specific wall -- which wall in which room.</div>
+<textarea data-field="location_in_home" placeholder="e.g. Living room -- north wall, floor to ceiling. Office -- east wall, 8 ft wide. Master bedroom -- window seat, south wall." rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Overall Dimensions</div><div class="helper-text">Width x height x depth for the total built-in footprint. Width is most important for wood movement calculations -- a 12-foot wide painted MDF assembly will expand and contract seasonally and requires strategic joint placement. Height determines structural anchoring requirements (tall units must be anchored to studs). Depth affects room usability.</div>
+<textarea data-field="overall_dims" placeholder="e.g. 12 ft wide x 9 ft tall x 16 inches deep. Or: multiple elements -- see Section 6." rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Design Style</div><div class="helper-text">Traditional: raised panels, crown molding, furniture-style details, often stained. Craftsman: clean lines, exposed joinery detail, simple crown, often painted. Modern / transitional: minimal profiles, handleless or simple hardware, slab doors, usually painted white or gray. Rustic: reclaimed wood, natural edges, exposed hardware. The style determines molding profiles, door style, hardware, and finish -- all of which affect fabrication complexity and cost.</div>
+<select data-field="design_style"><option value="">-- Select --</option><option>Traditional (raised panels, crown, ornate molding)</option><option>Craftsman (clean lines, simple crown, exposed joinery)</option><option>Modern / Transitional (minimal profiles, slab fronts)</option><option>Rustic / Farmhouse (reclaimed wood, natural character)</option><option>Contemporary (handleless, integrated lighting focus)</option><option>Matching existing home style (identify below)</option></select></div>
+</div>
+<div id="s01_prop_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_prop_extras','Property Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Property Detail</button>
+</div></div>
+
+<div class="field-group"><div class="field-group-header">Material, Finish &amp; Construction Approach</div><div class="field-group-body">
+<div class="warn-box"><strong>&#x26A0; Paint-Grade vs. Stain-Grade: The Right Choice for Utah</strong>Paint-grade (MDF and paint-grade plywood): best for painted built-ins. MDF is the most dimensionally stable option -- it does not shrink or expand with humidity changes the way solid wood does. This makes it ideal for large painted assemblies in Utah's dramatic seasonal humidity cycling. Cannot be stained (no grain). Any color possible. Most popular choice for Utah homes. Stain-grade (hardwood plywood, solid hardwood edges): required when the natural grain is part of the aesthetic. More expensive, more affected by humidity cycling, requires more careful joint design to allow seasonal movement. Choose stain-grade for its beauty, not for stability -- MDF is the stable choice. Mixed: MDF boxes with hardwood face frames and solid wood details is a common premium approach that balances stability with natural wood character.</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Primary Material</div><div class="helper-text">MDF (paint-grade): most dimensionally stable, best for large painted assemblies. No visible grain -- cannot stain. Paint-grade plywood: slightly more stable than solid wood, paintable or veneerable, good for structural components. Stain-grade hardwood plywood: shows grain, requires more humidity management. Solid hardwood: most natural appearance, most affected by humidity cycling in Utah. Reclaimed: character wood, variable moisture content requires acclimation.</div>
+<select data-field="primary_material"><option value="">-- Select --</option><option>MDF (paint-grade -- most stable, recommended for painted work)</option><option>Paint-grade plywood (structural + painted)</option><option>Hardwood plywood -- stain-grade (shows grain)</option><option>Solid hardwood (stain-grade, most natural, most movement)</option><option>Mixed: MDF boxes + solid hardwood face frames and edges</option><option>Reclaimed wood (character, requires acclimation)</option><option>TBD based on finish decision</option></select></div>
+<div class="field-unit"><div class="field-label">Finish Type</div><div class="helper-text">Painted: any color, MDF or paint-grade plywood, most popular for Utah homes currently. Stained: natural grain visible, hardwood required, periodic UV-related fade in south-facing rooms. Clear-coated natural: no stain, natural wood color with clear protective coat. Lacquered: spray-applied lacquer for a hard, smooth painted finish (premium). Two-tone: common combination (painted body, stained or natural top / doors).</div>
+<select data-field="finish_type"><option value="">-- Select --</option><option>Painted (any color -- MDF or paint-grade plywood)</option><option>Stained (natural grain -- hardwood required)</option><option>Clear-coated natural (no stain, wood color protected)</option><option>Lacquered (spray-applied, hard smooth painted finish)</option><option>Two-tone (painted body + stained or natural elements)</option><option>TBD</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Finish Color / Stain</div><div class="helper-text">For painted: specify color name and brand if known (e.g., SW Alabaster, BM White Dove, SW Accessible Beige). Painted white or off-white built-ins are the most popular in Utah. For stained: describe wood tone direction (light natural, mid-tone walnut, dark espresso). Always require a finish sample on the actual material before approval -- color on a chip looks different on a full assembly in the room's light.</div>
+<textarea data-field="finish_color" placeholder="e.g. SW Alabaster white painted. Or: Medium walnut stain. Or: TBD -- want sample in room first." rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Shop vs. Field Finishing</div><div class="helper-text">Shop finishing (primary method): components primed and painted or stained in the woodworker's shop before delivery. Spray booth environment produces smoother, cleaner finish -- no dust contamination. Faster. Field touch-up after installation is still needed. Field finishing (secondary): entire assembly painted after installation -- requires protecting the surrounding room, more dust contamination risk, harder to achieve smooth spray finish in-place. Best practice: shop prime and first coat, field final coat to touch up installation marks.</div>
+<select data-field="finish_method"><option value="">-- Select --</option><option>Shop-finished (prime + base coat in spray booth, field touch-up)</option><option>Shop-primed only (all finish coats applied in field)</option><option>Fully field-finished (all coats applied after installation)</option><option>TBD based on contractor method</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Integrated Lighting?</div><div class="helper-text">LED lighting inside built-ins dramatically elevates the look and function. Options: LED strip lighting under shelves (plug-in or hardwired), puck lights inside cabinet sections, adjustable spotlights on picture light rails. Hardwired lighting requires a licensed electrician (S200) and should be planned before fabrication -- adding circuits after the unit is installed is expensive and disruptive. Document interest for electrical coordination planning.</div>
+<select data-field="integrated_lighting"><option value="">-- Select --</option><option>Yes - Hardwired (requires licensed electrician -- plan before fabrication)</option><option>Yes - Plug-in LED strips (outlet needed in or near unit)</option><option>Yes - Battery-operated (no electrical coordination needed)</option><option>No integrated lighting</option><option>TBD</option></select></div>
+<div class="field-unit"><div class="field-label">Integrated Electrical (Outlets / USB)?</div><div class="helper-text">Outlets inside bookshelves (for lamps and chargers), USB ports, and TV outlet locations in entertainment centers are best planned before fabrication. An electrician rough-ins the circuits before the built-in is installed. Trying to add outlets to a completed built-in requires cutting into it or routing conduit externally. If there is any chance the owner wants an outlet inside the unit, plan and rough-in now.</div>
+<select data-field="integrated_electrical"><option value="">-- Select --</option><option>Yes - Outlets inside unit (electrician rough-in before install)</option><option>Yes - USB ports inside unit</option><option>Yes - TV outlet and cable management (entertainment center)</option><option>No electrical inside unit</option><option>TBD</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Budget Range</div><div class="helper-text">Basic painted MDF bookcase wall (8-12 ft): $3,000-8,000. Mid-range entertainment center: $4,000-10,000. Custom stain-grade library wall: $8,000-20,000+. Window seat with storage: $1,500-4,000. Fireplace surround with built-in flanking: $5,000-15,000. Wainscoting (per linear ft): $15-50/lft installed. Architectural beams: $300-800 each. High-end custom millwork is priced per hour of craftsman time -- $75-150/hour shop + $75-125/hour installation.</div>
+<select data-field="budget_range"><option value="">-- Select --</option><option>Under $5,000</option><option>$5,000 - $10,000</option><option>$10,000 - $20,000</option><option>$20,000 - $40,000</option><option>$40,000+</option><option>TBD</option></select></div>
+<div class="field-unit"><div class="field-label">Desired Start Date</div><div class="helper-text">Custom millwork lead times: simple painted MDF units = 2-4 weeks fabrication. Mid-range shop-built units = 4-8 weeks. Complex hardwood units with many doors and drawers = 8-14 weeks. Allow time for design approval, electrical rough-in (if needed), and delivery. Installation typically takes 1-3 days depending on complexity.</div>
+<input type="date" data-field="desired_start"></div>
+</div>
+<div id="s01_material_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_material_extras','Material / Finish Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Material / Finish Detail</button>
+</div></div>
+</div>
+
+<!-- SECTION 2 -->
+<div class="section-block" id="s02" data-section="s02">
+<div class="section-header"><div class="section-number">2</div><h2 class="section-title">Homeowner Contact &amp; Preferences</h2></div>
+<div class="field-group"><div class="field-group-header">Contact Information</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Homeowner Name</div><textarea data-field="ho_name" placeholder="Full name" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Phone</div><div class="helper-text">Best number for design consultations and finish sample approvals. Built-in design often requires multiple in-person consultations to get proportion, detail, and functionality right -- phone contact for quick decisions is essential.</div><textarea data-field="ho_phone" placeholder="(801) 555-0000" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Email</div><div class="helper-text">Email for sending design elevation drawings and 3D renderings for approval before fabrication begins.</div><textarea data-field="ho_email" placeholder="email@example.com" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Preferred Contact</div>
+<select data-field="ho_contact_pref"><option value="">-- Select --</option><option>Phone call</option><option>Text message</option><option>Email</option><option>No preference</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Primary Function / Use</div><div class="helper-text">What will primarily be stored or displayed? Books (very heavy -- 30-50 lbs per shelf, must specify to contractor so shelving thickness and span limits can be calculated), electronics and AV equipment (ventilation critical, wire management required), decorative display (lighter loads, open shelving preferred), clothing and linens (drawers and closed storage), TV and media (cable management, outlet placement, component ventilation).</div>
+<textarea data-field="primary_use" placeholder="e.g. Books and display (heavy -- over 500 books estimated). Or: TV + AV equipment + display. Or: Window seat storage + reading nook." rows="2" oninput="autoGrow(this)"></textarea></div>
+<div class="field-unit"><div class="field-label">Reference Inspiration</div><div class="helper-text">Does the homeowner have photos, Pinterest boards, or specific projects they admire? Getting reference images before design begins saves significant back-and-forth. Note any specific details -- specific molding profiles, proportion preferences, whether they want doors or open shelving, hardware style. Reference photos are the most efficient way to communicate aesthetic goals for custom millwork.</div>
+<textarea data-field="reference_inspiration" placeholder="e.g. Pinterest board shared. Loves the look of Craftsman built-ins with simple crown. Wants no doors -- all open shelving. Reference photo: [describe]" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Contact / Project Notes</div>
+<textarea data-field="ho_contact_notes" placeholder="Electrician scheduling first for outlet rough-in. Room is currently being painted -- built-in installs after paint. Dog-proof lower section preferred (solid doors at bottom)." rows="2" oninput="autoGrow(this)"></textarea></div></div>
+<div id="s02_extras"></div>
+<button class="add-item-btn" onclick="addItem('s02_extras','Contact Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Contact Detail</button>
+</div></div>
+</div>
+
+<!-- SECTION 3: UTAH CONDITIONS -->
+<div class="section-block" id="s03" data-section="s03">
+<div class="section-header"><div class="section-number">3</div><h2 class="section-title">Utah-Specific Site Conditions</h2></div>
+<div class="warn-box"><strong>&#x26A0; Wood Movement in Large Built-In Assemblies</strong>A floor-to-ceiling bookcase spanning 12 feet will experience seasonal width change as Utah's humidity cycles from 8-15% RH in winter to 40-60% RH in summer. For painted MDF assemblies: MDF is the most stable choice -- it moves very little. For stained hardwood assemblies: seasonal movement must be accommodated in the design with floating panels, expansion gaps, and strategic joint placement at locations that won't show. Hairline paint cracks at panel joints are normal in large painted assemblies during the first winter -- a 30-day touch-up visit addresses these as part of the scope.</div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Indoor humidity, exterior wall installation (insulation behind unit), fireplace proximity (heat + movement), HVAC register conflict, and structural load (books are very heavy) are the five Utah-specific conditions that most affect built-in design and construction. Missing these fields = AI cannot generate wood movement allowance language, seismic anchoring requirements, or exterior wall insulation advisory.</div>
+
+<div class="field-group"><div class="field-group-header">Structural &amp; Environmental Conditions</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Indoor Humidity Level</div><div class="helper-text">Humidity is the primary force acting on wood in large assemblies. Utah winter indoor humidity without humidification: 8-15% RH. Summer without AC dehumidification: 40-60% RH. This 30-50% swing causes significant seasonal movement. A whole-house humidifier maintaining 30-40% RH year-round dramatically reduces seasonal wood movement and prevents hairline paint cracks at joints. Document humidity status for AI material and joint design recommendations.</div>
+<select data-field="indoor_humidity"><option value="">-- Select --</option><option>35-50% RH year-round (humidifier maintained -- any material suitable)</option><option>20-35% RH winter (some movement expected -- MDF recommended for painted)</option><option>Under 20% RH winter (significant movement -- MDF strongly recommended)</option><option>Unknown</option></select></div>
+<div class="field-unit"><div class="field-label">Whole-House Humidifier?</div><div class="helper-text">A whole-house humidifier maintaining 30-40% RH is the single most effective way to protect wood built-ins from seasonal cracking and movement in Utah. Without humidity control, even the best-constructed stained hardwood built-in will develop visible seasonal movement indicators within the first year. For homes without humidifiers, MDF (painted) is strongly recommended over solid hardwood for large assemblies.</div>
+<select data-field="humidifier"><option value="">-- Select --</option><option>Yes - Whole-house humidifier (maintained 30-40% RH)</option><option>Yes - Portable units (inconsistent)</option><option>No humidifier</option><option>Unknown</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Exterior Wall Installation?</div><div class="helper-text">CRITICAL: A built-in installed against an exterior wall must address insulation behind it. Blocking the insulation with a solid-back built-in can cause cold spots, moisture condensation on the wall behind the unit, and mold in extreme cases. Solutions: maintain a 1-inch air gap between the back of the unit and the exterior wall, add rigid foam insulation before installation, or use open-back shelving (no back panel) on exterior walls. Document for AI insulation advisory generation.</div>
+<select data-field="exterior_wall"><option value="">-- Select --</option><option>Yes - Exterior wall (insulation and air gap plan required)</option><option>No - Interior wall only</option><option>Mixed (some sections on exterior wall)</option><option>Unknown</option></select></div>
+<div class="field-unit"><div class="field-label">HVAC Register in or Near Installation Area?</div><div class="helper-text">Blocking a supply or return air register with a built-in creates HVAC efficiency problems and may cause the register area to overheat. Registers within the built-in footprint must either be relocated (requires HVAC contractor), incorporated into the design as a decorative grille integrated into a shelf section, or routed around the unit. Document register location for AI design accommodation recommendation.</div>
+<select data-field="hvac_register"><option value="">-- Select --</option><option>Yes - Register within footprint (must be relocated or incorporated)</option><option>Yes - Register adjacent (design accommodation needed)</option><option>No registers in area</option><option>Unknown -- check before design</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Fireplace Proximity?</div><div class="helper-text">Built-ins adjacent to fireplaces face two challenges: heat and non-combustible clearance requirements. Radiant heat from a fireplace causes accelerated wood movement and can degrade finish near the firebox. Building code requires non-combustible clearances around gas and wood fireplace openings -- typically 6 inches minimum from firebox opening to combustible material. A fireplace surround built-in requires documented code compliance for combustible clearances. Document for AI code clearance advisory.</div>
+<select data-field="fireplace_proximity"><option value="">-- Select --</option><option>Yes - Adjacent to gas fireplace (non-combustible clearance required)</option><option>Yes - Adjacent to wood-burning fireplace (stricter clearances)</option><option>Yes - Across the room (aesthetic coordination, no clearance issue)</option><option>No fireplace</option></select></div>
+<div class="field-unit"><div class="field-label">Item Weight / Load Assessment</div><div class="helper-text">Books are the heaviest commonly stored item: a standard 36-inch shelf holds 30-50 lbs of books. A 12-foot, floor-to-ceiling bookcase with 10 shelves holds 600-1,000 lbs. This affects: shelf thickness (3/4-inch minimum, max 36-inch unsupported span), shelf material (plywood resists sagging better than MDF under sustained load), back panel structural attachment, and floor loading verification for upper-story installations. Heavy collections must be disclosed to the contractor.</div>
+<select data-field="load_type"><option value="">-- Select --</option><option>Books (very heavy -- 30-50 lbs per shelf, specify collection size)</option><option>Electronics and AV equipment (moderate, ventilation required)</option><option>Decorative display (light, standard shelving adequate)</option><option>Mixed (books + display + some electronics)</option><option>Other heavy items (describe in notes)</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Children or Pets? (Anti-Tip Anchoring)</div><div class="helper-text">Tall freestanding or semi-freestanding built-in units (bookcases not fully secured to wall framing) present a tip-over hazard, especially with climbing children. All tall units must be anchored to wall studs -- not just drywall. Anti-tip brackets are required for any unit over 48 inches tall in homes with young children. Document for AI safety anchoring language.</div>
+<select data-field="children_pets"><option value="">-- Select --</option><option>Yes - Young children present (anti-tip anchoring mandatory)</option><option>Yes - Pets only</option><option>No children or pets</option></select></div>
+<div class="field-unit"><div class="field-label">Wall Condition</div><div class="helper-text">Built-ins require level, plumb, and flat wall surfaces for clean installation. Out-of-plumb walls (more common in older Utah homes) require scribe molding to fill irregular gaps. Walls with wallpaper behind where the unit will go need the wallpaper removed before installation. Walls with tile (fireplace surround areas) need measurement from the tile face, not the wall. Document known conditions.</div>
+<select data-field="wall_condition"><option value="">-- Select --</option><option>Good -- drywall, generally plumb and flat</option><option>Minor issues -- some out-of-plumb, scribing needed</option><option>Significant issues -- old plaster, tile, or very out-of-plumb</option><option>Unknown -- assess on-site</option></select></div>
+</div>
+<div id="s03_extras"></div>
+<button class="add-item-btn" onclick="addItem('s03_extras','Site Condition Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Site Condition Detail</button>
+</div></div>
+</div>
+
+<!-- SECTION A: DESIGN -->
+<div class="section-block" id="sA" data-section="sA">
+<div class="section-header"><div class="section-number">A</div><h2 class="section-title">A. Design &amp; Engineering</h2></div>
+<div class="warn-box"><strong>&#x26A0; Plan Electrical Before Fabrication &mdash; Not After</strong>The single most expensive mistake in built-in projects is deciding you want an outlet inside the bookcase or under-cabinet lighting after the unit is installed. Adding electrical to a completed built-in requires cutting into it, routing conduit externally (visible), or building a new section. An electrician (S200) rough-in before installation costs $150-400. An outlet added to a completed built-in costs $500-1,500 and disrupts the finish. If there is any chance the owner wants outlets, USB, or hardwired lighting inside the unit, rough-in the circuits before the millwork is delivered.</div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Design approval before fabrication, electrical coordination timing, HVAC register accommodation, and scribe plan for out-of-plumb walls are the four design items most commonly missed in built-in projects. The AI generates an explicit pre-fabrication checklist from these fields -- all four must be resolved before the shop begins cutting material.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; A. Design &amp; Engineering</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_a">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sa_0_c"></td><td>On-site measurement of all walls, ceiling heights, out-of-plumb conditions, and obstructions (vents, outlets, switches, beams)</td><td><textarea data-field="sa_0_n" placeholder="Measured by: contractor / designer. Ceiling height confirmed. Out-of-plumb documented. Obstructions noted." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_1_c"></td><td>Design elevation drawings: each wall shown to scale with heights, widths, door/drawer locations, and all dimensions labeled</td><td><textarea data-field="sa_1_n" placeholder="Elevation drawings: each wall. Section drawings: shelf depth, molding profiles. Details: any specialty element." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_2_c"></td><td>3D rendering provided (if offered): homeowner can visualize finished result before fabrication commitment</td><td><textarea data-field="sa_2_n" placeholder="3D rendering software used. Scale and accuracy. Owner can request revisions before design approval." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_3_c"></td><td>Material and finish specification documented: species or board type, finish product and color, coats, sheen</td><td><textarea data-field="sa_3_n" placeholder="Material: MDF / hardwood plywood / solid wood. Finish: paint / stain / clear. Brand and product specified." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_4_c"></td><td>Hardware specification: hinges (brand, soft-close), drawer slides (brand, full-extension), pulls or knobs (style and finish)</td><td><textarea data-field="sa_4_n" placeholder="Hinges: Blum concealed soft-close. Slides: Blum Tandem full-extension. Pulls: specify brand, style, finish, CTC." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_5_c"></td><td>Electrical coordination: outlets, USB, and lighting circuits rough-in by licensed electrician (S200) BEFORE fabrication delivery</td><td><textarea data-field="sa_5_n" placeholder="Electrician engaged. Outlet locations: confirmed on design. Lighting circuit: type, switch location. Rough-in date before delivery." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_6_c"></td><td>HVAC register plan: registers within footprint relocated or incorporated as decorative grille in shelf section</td><td><textarea data-field="sa_6_n" placeholder="Register location documented. Solution: relocate (HVAC contractor) OR integrate as decorative grille section. Not blocked." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_7_c"></td><td>Exterior wall plan: insulation and air gap behind built-in (if on exterior wall) designed before fabrication</td><td><textarea data-field="sa_7_n" placeholder="Exterior wall: 1-inch air gap behind unit confirmed. OR rigid foam installed before unit. OR open back on exterior sections." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_8_c"></td><td>Structural assessment: stud locations for anchoring, floor loading for heavy book collections (upper story)</td><td><textarea data-field="sa_8_n" placeholder="Studs located and marked. Anchoring plan: lag bolts into studs. Floor loading: upper story -- framing reviewed if books heavy." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_9_c"></td><td>Fireplace clearance documentation: non-combustible clearance from firebox opening to combustible built-in material confirmed</td><td><textarea data-field="sa_9_n" placeholder="Firebox type: gas / wood. Required clearance from IRC confirmed. Design shows compliant clearance. Documented." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_10_c"></td><td>Entertainment center: TV size, mount type, wire management plan, ventilation for AV equipment, component dimensions confirmed</td><td><textarea data-field="sa_10_n" placeholder="TV: brand, model, size. Mount: fixed / tilting / full-motion. Wire chase routing. AV equipment: list for component sizing." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_11_c"></td><td>Lighting plan: LED strip, puck lights, or picture lights -- location, switch control, dimmer, color temperature</td><td><textarea data-field="sa_11_n" placeholder="LED type: strip / puck. Location: under shelves / inside cabinets / top of unit. Dimmer: yes/no. Color temp: 2700K / 3000K." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_12_c"></td><td>Design approval signed by homeowner before any material is ordered or fabrication begins</td><td><textarea data-field="sa_12_n" placeholder="Design approval document signed. Date: ___. All revisions complete. Fabrication may begin after signature." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sA_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sA_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION B: FABRICATION -->
+<div class="section-block" id="sB" data-section="sB">
+<div class="section-header"><div class="section-number">B</div><h2 class="section-title">B. Fabrication</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Joinery method, back panel quality, drawer construction, and shop vs. field finishing are the four fabrication quality indicators that most differentiate custom millwork contractors. A contractor who uses pocket screws throughout vs. one who uses dadoes, rabbets, and mortise-and-tenon joinery will produce assemblies with dramatically different structural longevity. Back panel quality (1/4-inch plywood rabbeted into grooves vs. stapled hardboard) is the most commonly hidden quality compromise.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; B. Fabrication</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_b">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sb_0_c"></td><td>Shop fabrication of all components: boxes, doors, drawers, shelves, trim, molding, crown, base, scribe</td><td><textarea data-field="sb_0_n" placeholder="All components fabricated in shop. Material sourced and verified before cutting. Lead time documented." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_1_c"></td><td>Box construction material and thickness: 3/4-inch MDF or plywood (specify) for sides, top, bottom, and fixed shelves</td><td><textarea data-field="sb_1_n" placeholder="Box material: 3/4 MDF (painted) or 3/4 hardwood plywood (stained). Face frame: solid wood species and dimensions." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_2_c"></td><td>Joinery method documented: dado and rabbet joints for shelves and back (stronger than butt joints), fastener type specified</td><td><textarea data-field="sb_2_n" placeholder="Joinery: dado joints for shelves into sides. Rabbet for back panel. Glued and nailed. Pocket screws for face frames." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_3_c"></td><td>Back panel: 1/4-inch plywood rabbeted into groove in sides and top (not stapled hardboard or cardboard)</td><td><textarea data-field="sb_3_n" placeholder="Back panel: 1/4-inch plywood. Rabbeted into groove in sides and top. Glued. No cardboard or thin hardboard." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_4_c"></td><td>Adjustable shelf construction: pin-and-hole system (shelf pin holes drilled on 32mm centers), 3/4-inch shelves</td><td><textarea data-field="sb_4_n" placeholder="Shelf pin holes drilled 32mm centers. Number of adjustable positions. Shelf pin type: steel 5mm or 1/4-inch shelf pins." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_5_c"></td><td>Adjustable shelf load capacity: maximum span without center support (max 36 inches for heavy books, 30 inches for plywood)</td><td><textarea data-field="sb_5_n" placeholder="Shelf span: X inches. Center support required if over 36 inches for books. Shelf thickness: 3/4-inch minimum." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_6_c"></td><td>Door construction: slab, shaker, or raised panel -- material and joinery specified (stile-and-rail dimensions, center panel)</td><td><textarea data-field="sb_6_n" placeholder="Door style: shaker (recessed panel). Material: MDF or solid wood. Stile and rail width. Center panel: MDF or plywood." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_7_c"></td><td>Drawer construction: dovetail or doweled hardwood box (not stapled particleboard) -- full-extension soft-close slides</td><td><textarea data-field="sb_7_n" placeholder="Drawer box: hardwood (Baltic birch or solid wood). Joinery: dovetail or doweled. Slides: Blum full-extension soft-close." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_8_c"></td><td>Crown molding and trim fabrication: profile specified, corners mitered or coped, species matches face frames</td><td><textarea data-field="sb_8_n" placeholder="Crown profile: specify. Material: solid wood (same species as face frames). Inside corners: coped. Outside: mitered." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_9_c"></td><td>Base and plinth fabrication: material and profile specified, floor-scribing allowance included</td><td><textarea data-field="sb_9_n" placeholder="Plinth height. Material. Profile matches design style. Floor-scribing allowance (typically 1/4-inch) at base for uneven floors." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_10_c"></td><td>Shop finishing: prime and base coat applied in spray booth (before delivery) -- controlled environment, no dust contamination</td><td><textarea data-field="sb_10_n" placeholder="Shop finish: primer coat (shellac-based or water-based bonding primer). Base coat (cabinet-grade paint) spray-applied in booth." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_11_c"></td><td>Wood grain matching for visible components (stained work): grain direction and pattern matched across adjacent pieces</td><td><textarea data-field="sb_11_n" placeholder="Grain direction: confirmed vertical or horizontal per design. Adjacent door and face frame panels grain-matched." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_12_c"></td><td>Pre-finished components protected for transport: blanket-wrapped, corner-protected, secured to prevent damage</td><td><textarea data-field="sb_12_n" placeholder="All shop-finished surfaces wrapped in moving blankets. Corners protected. Components labeled with location." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_13_c"></td><td>Quality inspection at shop before delivery: finish quality, door square, drawers, hardware fitment</td><td><textarea data-field="sb_13_n" placeholder="Shop inspection checklist completed. Finish: no drips or runs. Doors: square and flat. Any defects corrected before loading." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sB_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sB_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION C: INSTALLATION -->
+<div class="section-block" id="sC" data-section="sC">
+<div class="section-header"><div class="section-number">C</div><h2 class="section-title">C. Installation</h2></div>
+<div class="warn-box"><strong>&#x26A0; Stud Anchoring Is Mandatory -- Not Optional</strong>Custom built-ins -- especially tall bookshelves fully loaded with books -- are among the heaviest items in a home. They must be anchored to wall studs with lag bolts or structural screws, not just drywall anchors. Drywall anchors will fail under the sustained load of books and are a serious safety hazard in Utah's Seismic Design Category D. Confirm stud locations before installation and require the contractor to document stud anchor locations in the photo record. Anti-tip anchoring for any unit over 48 inches tall is mandatory in homes with young children.</div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Stud anchoring (SDC-D seismic), level and plumb verification, scribe molding at walls, and field touch-up finishing are the four installation quality checkpoints unique to built-in millwork. A built-in installed out of level cannot have level doors and drawers -- the door gaps will be uneven regardless of hinge adjustment.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; C. Installation</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_c">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sc_0_c"></td><td>Delivery from shop: blanket-wrapped, door and elevator measurements confirmed, staging area cleared</td><td><textarea data-field="sc_0_n" placeholder="Delivery path confirmed (doorways, hallway, stairs). Staging area: which room. Floor protection: moving blankets or hardboard." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_1_c"></td><td>Wall preparation: locate and mark all studs, establish level reference lines with laser level</td><td><textarea data-field="sc_1_n" placeholder="Stud finder: all stud locations marked. Laser level: horizontal reference line at installed height. Documented with photo." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_2_c"></td><td>Base/plinth installation: level and shimmed across full width before any box is set</td><td><textarea data-field="sc_2_n" placeholder="Plinth level confirmed (torpedo level). Shimmed at low points. High point of floor found. Plinth anchored." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_3_c"></td><td>Unit installation: each section level and plumb, shimmed at floor and wall -- secured to studs with structural screws or lag bolts</td><td><textarea data-field="sc_3_n" placeholder="Each section plumb (laser). Shimmed at floor. Wall anchors: structural screws into studs, minimum 1.5 inches into stud." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_4_c"></td><td>Multiple unit alignment: sections joined at face and back, aligned front-to-back and level across full width</td><td><textarea data-field="sc_4_n" placeholder="Sections ganged together with screws at face frame and back. Aligned: front flush, tops level across run." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_5_c"></td><td>Scribe molding at walls: scribe rail cut to follow irregular wall contour, no visible gap between unit and wall</td><td><textarea data-field="sc_5_n" placeholder="Scribe rail cut with compass scribe to follow wall contour. Tight fit at wall. Glued and pinned in place." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_6_c"></td><td>Crown molding installation: level, mitered corners tight, scribed to ceiling, caulked and touched up</td><td><textarea data-field="sc_6_n" placeholder="Crown level. Inside corners: coped (not mitered). Outside: mitered. Scribed to ceiling. Gaps caulked and painted." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_7_c"></td><td>Base molding installation: scribed to floor, mitered at corners, caulked at floor joint</td><td><textarea data-field="sc_7_n" placeholder="Base molding scribed to floor. Mitered at outside corners. Caulk at floor joint (allows for floor movement)." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_8_c"></td><td>All doors hung and adjusted: even reveals, no binding, soft-close engaged</td><td><textarea data-field="sc_8_n" placeholder="Hinge adjustment: left-right, up-down, in-out. Even reveals confirmed. Soft-close catches on every door." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_9_c"></td><td>All drawers installed and adjusted: full extension, smooth, soft-close, level</td><td><textarea data-field="sc_9_n" placeholder="Slides installed level. Drawer boxes fit without rub. Full extension smooth. Soft-close engages. No bind." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_10_c"></td><td>Anti-tip anchoring: all units over 48 inches secured to wall studs (safety requirement -- especially with children)</td><td><textarea data-field="sc_10_n" placeholder="Anti-tip: top of unit secured to wall with bracket into stud. Confirmed load bearing. Child safety consideration." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_11_c"></td><td>Integrated lighting connected and tested: all LEDs on, no dead sections, dimmer functioning, switch location confirmed</td><td><textarea data-field="sc_11_n" placeholder="LED connections: all sections lit. Dimmer switch functional. Color temperature uniform. No hot spots or dead sections." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_12_c"></td><td>Wire management complete (entertainment center): all cables routed through concealed chase, outlets confirmed functional</td><td><textarea data-field="sc_12_n" placeholder="Wire chase routing complete. All outlets confirmed functional. TV mount location confirmed. Component ventilation verified." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_13_c"></td><td>Field touch-up finishing: any installation marks, handling damage, or gap caulking painted and blended to match shop finish</td><td><textarea data-field="sc_13_n" placeholder="Touch-up paint: same product and color as shop finish. Scribe and caulk lines painted. No visible raw wood at gaps." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_14_c"></td><td>Caulk at all wall-to-unit joints (painted units): paintable caulk, smooth bead, painted to match</td><td><textarea data-field="sc_14_n" placeholder="Paintable caulk applied at: unit-to-wall joint, unit-to-ceiling, crown-to-ceiling. Smooth tooled bead. Painted." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sC_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sC_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION D: COMPLETION -->
+<div class="section-block" id="sD" data-section="sD">
+<div class="section-header"><div class="section-number">D</div><h2 class="section-title">D. Completion &amp; Handoff</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> A 30-day touch-up visit is unique to built-in millwork among all M instruments. Paint cracks at wall joints and panel seams during the first heating season are normal in Utah's dry climate -- not a workmanship defect -- but they must be addressed. The contractor must include a 30-day return visit in the scope to caulk and touch up these seasonal first-winter cracks. Missing this visit = the most common source of customer dissatisfaction with otherwise excellent built-in work.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; D. Completion</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_d">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sd_0_c"></td><td>Final walkthrough: every door, drawer, shelf, light, and outlet operated by homeowner -- all confirmed functional</td><td><textarea data-field="sd_0_n" placeholder="Walkthrough date. Owner operated every door, drawer, adjusted a shelf, tested lights and outlets. Punch list documented." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_1_c"></td><td>All shelving placed and adjustability demonstrated (owner knows how to move shelf pins)</td><td><textarea data-field="sd_1_n" placeholder="All adjustable shelves placed. Owner shown how to move shelf pins and reposition shelves independently." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_2_c"></td><td>Load guidance provided: maximum shelf load per span, especially for book shelves and upper-story installations</td><td><textarea data-field="sd_2_n" placeholder="Written load guidance: max load per shelf (lbs). Max span without center support. Upper-story floor loading limit." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_3_c"></td><td>Job site cleanup: all packaging, cutoffs, sawdust, tools removed from room and home</td><td><textarea data-field="sd_3_n" placeholder="All packaging removed. Sawdust vacuumed from floor, shelves, and interior. Tools removed. Floor protection removed." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_4_c"></td><td>Touch-up materials left with homeowner: matching paint (labeled), stain (labeled), touch-up brush, extra shelf pins</td><td><textarea data-field="sd_4_n" placeholder="Touch-up kit: paint (labeled with color and product name), touch-up brush, wood filler, extra shelf pins (20+)." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_5_c"></td><td>Care instructions: cleaning products safe for finish, humidity management for wood components</td><td><textarea data-field="sd_5_n" placeholder="Painted: mild soap, no abrasives. Stained: furniture polish, no water on bare wood. Humidity: 30-40% RH recommended year-round." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_6_c"></td><td>Utah seasonal crack advisory: first-winter hairline cracks at joints are normal -- 30-day touch-up visit addresses them</td><td><textarea data-field="sd_6_n" placeholder="Owner informed: small paint cracks at joints in first heating season are normal wood movement. Return visit scheduled." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_7_c"></td><td>30-day return visit scheduled: caulk and touch-up first-winter seasonal cracks after first heating season</td><td><textarea data-field="sd_7_n" placeholder="Return visit: date or commitment in writing. Purpose: address first-winter joint movement cracks, hinge adjustment." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_8_c"></td><td>Warranty documentation: craftsmanship warranty and any material warranty provided in writing</td><td><textarea data-field="sd_8_n" placeholder="Craftsmanship warranty: contractor, term (typically 1 year), coverage. Material warranty: wood product, hardware." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_9_c"></td><td>Photo documentation: before (existing wall), during fabrication (shop), and after installation (all angles)</td><td><textarea data-field="sd_9_n" placeholder="Photos: existing wall condition, shop fabrication progress, installation in stages, final completed unit from multiple angles." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sD_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sD_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION 4: RESPONSIBILITY -->
+<div class="section-block" id="s04" data-section="s04">
+<div class="section-header"><div class="section-number">4</div><h2 class="section-title">Responsibility Allocation Matrix</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Built-in responsibility gaps most commonly arise around: who coordinates the electrician and what timeline, who handles wall painting before installation (easier with empty walls), who provides TV mount and AV equipment specs for entertainment centers, and who manages humidity after installation to protect wood components. All must be explicit before fabrication begins.</div>
+<div class="field-group"><div class="field-group-header">Who Is Responsible?</div><div class="field-group-body">
+<div class="table-scroll"><table class="resp-table" id="resp_table">
+<thead><tr><th style="min-width:260px;">Responsibility</th><th style="min-width:100px;">Contractor</th><th style="min-width:100px;">Owner</th><th style="min-width:100px;">Shared</th></tr></thead>
+<tbody>
+<tr><td>Design selection and approval (drawings and rendering sign-off)</td><td><input type="radio" name="resp_0" value="contractor"></td><td><input type="radio" name="resp_0" value="owner"></td><td><input type="radio" name="resp_0" value="shared"></td></tr>
+<tr><td>Material and finish decisions (paint-grade vs. stain-grade, color)</td><td><input type="radio" name="resp_1" value="contractor"></td><td><input type="radio" name="resp_1" value="owner"></td><td><input type="radio" name="resp_1" value="shared"></td></tr>
+<tr><td>Electrical coordination (licensing a licensed S200 electrician for rough-in)</td><td><input type="radio" name="resp_2" value="contractor"></td><td><input type="radio" name="resp_2" value="owner"></td><td><input type="radio" name="resp_2" value="shared"></td></tr>
+<tr><td>HVAC register relocation (requires HVAC contractor if register moves)</td><td><input type="radio" name="resp_3" value="contractor"></td><td><input type="radio" name="resp_3" value="owner"></td><td><input type="radio" name="resp_3" value="shared"></td></tr>
+<tr><td>Wall painting before installation (easier with empty walls)</td><td><input type="radio" name="resp_4" value="contractor"></td><td><input type="radio" name="resp_4" value="owner"></td><td><input type="radio" name="resp_4" value="shared"></td></tr>
+<tr><td>Room clearing and furniture protection before installation</td><td><input type="radio" name="resp_5" value="contractor"></td><td><input type="radio" name="resp_5" value="owner"></td><td><input type="radio" name="resp_5" value="shared"></td></tr>
+<tr><td>TV and AV equipment specifications provided to contractor for entertainment center sizing</td><td><input type="radio" name="resp_6" value="contractor"></td><td><input type="radio" name="resp_6" value="owner"></td><td><input type="radio" name="resp_6" value="shared"></td></tr>
+<tr><td>TV mounting and AV equipment setup (typically separate or owner responsibility)</td><td><input type="radio" name="resp_7" value="contractor"></td><td><input type="radio" name="resp_7" value="owner"></td><td><input type="radio" name="resp_7" value="shared"></td></tr>
+<tr><td>Ongoing humidity management (humidifier for wood components year-round)</td><td><input type="radio" name="resp_8" value="contractor"></td><td><input type="radio" name="resp_8" value="owner"></td><td><input type="radio" name="resp_8" value="shared"></td></tr>
+<tr><td>Hardware selection and purchase (if owner-supplied)</td><td><input type="radio" name="resp_9" value="contractor"></td><td><input type="radio" name="resp_9" value="owner"></td><td><input type="radio" name="resp_9" value="shared"></td></tr>
+<tr><td>Items to store (weight and size disclosed to contractor for shelf design)</td><td><input type="radio" name="resp_10" value="contractor"></td><td><input type="radio" name="resp_10" value="owner"></td><td><input type="radio" name="resp_10" value="shared"></td></tr>
+</tbody></table></div>
+<div id="s04_resp_extras"></div>
+<button class="add-item-btn" onclick="addRespRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Responsibility Item</button>
+</div></div>
+</div>
+
+<!-- SECTION 5: SCOPE CLARITY -->
+<div class="section-block" id="s05" data-section="s05">
+<div class="section-header"><div class="section-number">5</div><h2 class="section-title">Scope Clarity Grid</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Built-in bids have five commonly excluded items: (1) design fee -- often refundable if project proceeds but must be confirmed, (2) electrical work -- almost always a separate licensed trade, (3) interior LED lighting -- often quoted as an add-on, (4) hardware supply -- sometimes owner-supplied, (5) 30-day return touch-up visit for first-winter seasonal cracks. This grid forces explicit decisions on all 25 items.</div>
+<div class="field-group"><div class="field-group-header">Item-by-Item Scope Clarification</div><div class="field-group-body">
+<div class="clarity-card"><div class="clarity-card-title">Design fee (credited toward project or charged separately?)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_design_fee_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_design_fee_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_design_fee_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_design_fee_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Design drawings: elevations, sections, and details per element</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_design_drawings_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_design_drawings_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_design_drawings_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_design_drawings_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">All fabrication: boxes, doors, drawers, shelves, trim, molding</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_fabrication_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_fabrication_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_fabrication_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_fabrication_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Material specified (MDF / paint-grade plywood / stain-grade hardwood -- per element)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_material_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_material_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_material_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_material_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Finish: type, color, coats -- shop-applied or field-applied (specify)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_finish_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_finish_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_finish_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_finish_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Shop finishing (priming and base coat in spray booth) vs. field finishing</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_shop_finish_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_shop_finish_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_shop_finish_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_shop_finish_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">All hardware (hinges, slides, pulls, knobs -- supply and installation)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_hardware_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_hardware_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_hardware_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_hardware_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Delivery from shop to site</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_delivery_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_delivery_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_delivery_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_delivery_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Installation labor</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_install_labor_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_install_labor_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_install_labor_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_install_labor_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Wall preparation (locate studs, level reference lines, patch and paint)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_wall_prep_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_wall_prep_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_wall_prep_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_wall_prep_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Scribing to walls and ceiling (irregular wall surface accommodation)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_scribing_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_scribing_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_scribing_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_scribing_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Stud anchoring for all tall and heavy units (SDC-D seismic)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_stud_anchor_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_stud_anchor_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_stud_anchor_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_stud_anchor_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Anti-tip anchoring for freestanding tall units (child safety)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_anti_tip_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_anti_tip_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_anti_tip_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_anti_tip_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Integrated LED lighting (supply and installation)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_lighting_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_lighting_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_lighting_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_lighting_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Electrical coordination (outlets, USB, lighting circuits -- separate electrician)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_electrical_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_electrical_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_electrical_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_electrical_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Crown molding (fabrication and installation)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_crown_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_crown_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_crown_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_crown_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Base molding and plinth (fabrication and installation)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_base_molding_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_base_molding_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_base_molding_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_base_molding_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Scribe molding and trim at walls and ceiling</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_scribe_molding_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_scribe_molding_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_scribe_molding_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_scribe_molding_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Caulk at all wall joints (painted units)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_caulk_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_caulk_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_caulk_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_caulk_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Touch-up painting or finishing after installation</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_touchup_finish_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_touchup_finish_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_touchup_finish_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_touchup_finish_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Existing built-in removal (if applicable)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_existing_removal_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_existing_removal_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_existing_removal_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_existing_removal_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Wire management (entertainment centers and office built-ins)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_wire_mgmt_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_wire_mgmt_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_wire_mgmt_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_wire_mgmt_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">HVAC register accommodation (grille integrated into design -- not blocked)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_hvac_register_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_hvac_register_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_hvac_register_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_hvac_register_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Touch-up materials left with homeowner (matching paint, stain, extra shelf pins)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_touchup_kit_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_touchup_kit_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_touchup_kit_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_touchup_kit_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Post-install adjustment visit (2-4 weeks -- seasonal wood movement)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_adjustment_visit_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_adjustment_visit_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_adjustment_visit_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_adjustment_visit_co"></div></div></div>
+
+<div id="s05_clarity_extras"></div>
+<button class="add-item-btn" onclick="addClarityItem()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Clarity Item</button>
+</div></div>
+</div>
+
+<!-- SECTION 6: PROJECT ELEMENT TABLE -->
+<div class="section-block" id="s06" data-section="s06">
+<div class="section-header"><div class="section-number">6</div><h2 class="section-title">Project Element Log</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> The element log gives the AI the dimensions, material, and special requirements for each component of the project. A project with multiple elements (library wall + window seat + office desk) generates separate scope language for each. Missing dimensions = AI cannot calculate material quantities, identify structural anchoring requirements, or flag shelf span limits for books.</div>
+<div class="field-group"><div class="field-group-header">Individual Element Details</div><div class="field-group-body">
+<div class="table-scroll"><table class="elem-table" id="elem_table">
+<thead><tr><th style="min-width:130px;">Element</th><th style="min-width:120px;">Dimensions (WxHxD)</th><th style="min-width:90px;">Material</th><th style="min-width:100px;">Special Features</th><th style="min-width:180px;">Notes / Load / Electrical</th></tr></thead>
+<tbody id="elem_tbody">
+<tr><td><select data-field="el_0_type"><option value="">-- Type --</option><option>Bookcase section</option><option>Entertainment center</option><option>Window seat</option><option>Mudroom section</option><option>Office desk / shelving</option><option>Fireplace surround</option><option>Bar / beverage station</option><option>Cabinet section</option><option>Wainscoting run</option><option>Decorative beam</option><option>Other</option></select></td><td><input type="text" data-field="el_0_dims" placeholder="e.g. 48w x 96h x 14d"></td><td><select data-field="el_0_mat"><option value="">--</option><option>MDF painted</option><option>Plywood painted</option><option>Hardwood stained</option><option>Mixed</option><option>Reclaimed</option></select></td><td><textarea data-field="el_0_feat" placeholder="Doors, drawers, LED, TV opening" rows="3" oninput="autoGrow(this)"></textarea></td><td><textarea data-field="el_0_notes" placeholder="Heavy books -- max 30-in shelf span. LED strip under shelves. Outlet inside." rows="3" oninput="autoGrow(this)"></textarea></td></tr>
+<tr><td><select data-field="el_1_type"><option value="">-- Type --</option><option>Bookcase section</option><option>Entertainment center</option><option>Window seat</option><option>Mudroom section</option><option>Office desk / shelving</option><option>Fireplace surround</option><option>Bar / beverage station</option><option>Cabinet section</option><option>Wainscoting run</option><option>Decorative beam</option><option>Other</option></select></td><td><input type="text" data-field="el_1_dims" placeholder="e.g. 60w x 20h x 22d"></td><td><select data-field="el_1_mat"><option value="">--</option><option>MDF painted</option><option>Plywood painted</option><option>Hardwood stained</option><option>Mixed</option><option>Reclaimed</option></select></td><td><textarea data-field="el_1_feat" placeholder="Hinged lid, storage below" rows="3" oninput="autoGrow(this)"></textarea></td><td><textarea data-field="el_1_notes" placeholder="Window seat -- hinged lid storage, cushion by owner, 22-in deep for storage access" rows="3" oninput="autoGrow(this)"></textarea></td></tr>
+<tr><td><select data-field="el_2_type"><option value="">-- Type --</option><option>Bookcase section</option><option>Entertainment center</option><option>Window seat</option><option>Mudroom section</option><option>Office desk / shelving</option><option>Fireplace surround</option><option>Bar / beverage station</option><option>Cabinet section</option><option>Wainscoting run</option><option>Decorative beam</option><option>Other</option></select></td><td><input type="text" data-field="el_2_dims" placeholder="e.g. 144w x 8h x 0.75d"></td><td><select data-field="el_2_mat"><option value="">--</option><option>MDF painted</option><option>Plywood painted</option><option>Hardwood stained</option><option>Mixed</option><option>Reclaimed</option></select></td><td><textarea data-field="el_2_feat" placeholder="Board and batten, chair rail" rows="3" oninput="autoGrow(this)"></textarea></td><td><textarea data-field="el_2_notes" placeholder="Wainscoting -- 36-in height, board-and-batten style, painted white to match trim" rows="3" oninput="autoGrow(this)"></textarea></td></tr>
+</tbody></table></div>
+<div id="elem_extras"></div>
+<button class="add-item-btn" onclick="addElemRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Element</button>
+<div class="field-row" style="margin-top:16px;">
+<div class="field-unit"><div class="field-label">Total Linear Feet of Built-In</div><div class="helper-text">Sum of all built-in wall coverage in linear feet. Primary metric for pricing comparison on large projects. Note wall height for floor-to-ceiling units.</div><textarea data-field="total_linear_ft" placeholder="e.g. 24 linear feet (3 sections x 8 ft each), floor to 9-ft ceiling" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Project Notes</div><div class="helper-text">Any elements requiring special coordination, sequencing requirements (paint before install, electrical before delivery), or trades that need scheduling.</div><textarea data-field="project_notes" placeholder="Electrician rough-in first. Wall painted before install. TV and AV equipment specs pending -- delivery by owner before template." rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+</div></div>
+</div>
+
+<!-- SECTION 7: PHOTOS -->
+<div class="section-block" id="s07" data-section="s07">
+<div class="section-header"><div class="section-number">7</div><h2 class="section-title">Photo Documentation</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Shop fabrication photos are unique to this trade -- they document joinery quality, back panel construction, and finish application that are hidden once installed. These are the most important quality verification photos for custom millwork. Stud anchor location photos document seismic compliance. Return visit touch-up photos complete the documentation cycle.</div>
+<div class="field-group"><div class="field-group-header">Required Photos</div><div class="field-group-body">
+<div class="photo-checklist">
+<div class="photo-item"><input type="checkbox" data-field="photo_0"><span>Before: existing wall and room condition (all angles)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_1"><span>Before: HVAC registers, outlets, and obstructions in footprint</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_2"><span>Design drawing / rendering approved (signed by homeowner)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_3"><span>Shop: fabrication in progress (joinery and construction quality)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_4"><span>Shop: back panel quality (rabbeted plywood, not stapled hardboard)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_5"><span>Shop: finish application (spray booth, primer and base coat)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_6"><span>Shop: pre-delivery quality inspection</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_7"><span>Installation: stud locations marked and documented</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_8"><span>Installation: stud anchor screws or lag bolts (documented)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_9"><span>Installation: unit level and plumb check (laser level visible)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_10"><span>Installation: scribe molding fit at walls and ceiling</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_11"><span>After: completed installation -- full view, multiple angles</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_12"><span>After: door and drawer alignment (even reveals, soft-close)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_13"><span>After: integrated lighting on (all LEDs lit, no dead sections)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_14"><span>After: crown molding detail and ceiling-to-unit fit</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_15"><span>30-day return: seasonal joint cracks documented and touched up</span></div>
+</div>
+<div id="s07_photo_extras"></div>
+<button class="add-item-btn" onclick="addPhotoItem()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Photo Item</button>
+<div class="field-row" style="margin-top:16px;"><div class="field-unit"><div class="field-label">Photo Notes</div>
+<textarea data-field="photo_notes" placeholder="Shop photos show dovetail drawer construction. Stud anchor locations documented at 2 studs per section. 30-day return scheduled Nov 15." rows="2" oninput="autoGrow(this)"></textarea></div></div>
+</div></div>
+</div>
+
+<!-- SECTION 8: SIGNATURES -->
+<div class="section-block" id="s08" data-section="s08">
+<div class="section-header"><div class="section-number">8</div><h2 class="section-title">Signatures &amp; Verification</h2></div>
+<div class="field-group"><div class="field-group-header">Data Collector</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Collector Name</div><textarea data-field="sig_collector_name" placeholder="Full name" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Company</div><textarea data-field="sig_collector_company" placeholder="Company name" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Utah DOPL License # (S220)</div><div class="helper-text">Custom millwork and built-in installation falls under S220 (Carpentry). Verify at dopl.utah.gov. Ask every bidding contractor: do you fabricate in your own shop or subcontract fabrication? A shop-building contractor can control quality at every step. A contractor who subcontracts fabrication to a third party introduces a quality gap that can be hard to manage.</div><textarea data-field="sig_collector_dopl" placeholder="e.g. S220-XXXXXX" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Shop-Built or Field-Built?</div><div class="helper-text">Shop-built (preferred): all components fabricated in a controlled shop environment, delivered, and installed. Better finish quality, faster installation, more predictable outcome. Field-built: constructed on-site in the home. Can accommodate unusual shapes and out-of-plumb walls more easily, but shop finish quality is difficult to achieve in the field. Many contractors combine both: shop-built boxes, field-scribed trim. Document to flag quality expectations in AI output.</div>
+<select data-field="sig_build_method"><option value="">-- Select --</option><option>Shop-built (fabricated in shop, delivered, installed)</option><option>Field-built (constructed on-site)</option><option>Hybrid (shop boxes, field trim and finish)</option><option>Unknown -- ask contractor</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Data Collector Signature</div></div>
+<div class="field-unit"><div class="field-label">Date</div><input type="date" data-field="sig_collector_date"></div>
+</div>
+<div id="s08_coll_extras"></div>
+<button class="add-item-btn" onclick="addItem('s08_coll_extras','Collector Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Collector Note</button>
+</div></div>
+<div class="field-group"><div class="field-group-header">Homeowner Acknowledgment</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit"><div class="field-label">Homeowner Name</div><textarea data-field="sig_ho_name" placeholder="Homeowner full name" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div></div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Homeowner Signature</div></div>
+<div class="field-unit"><div class="field-label">Date</div><input type="date" data-field="sig_ho_date"></div>
+</div>
+<div id="s08_ho_extras"></div>
+<button class="add-item-btn" onclick="addItem('s08_ho_extras','Acknowledgment Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Acknowledgment Note</button>
+</div></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> GPS and timestamp auto-captured on Save. Project type(s), material (paint-grade vs. stain-grade), shop vs. field build method, and electrical coordination timing are the four most critical data points for generating a quality-differentiated built-in bid scope. Missing electrical timing = the most expensive single mistake in built-in projects.</div>
+</div>
+
+</div><!-- /content-area -->
+<footer class="document-footer">
+  <span>Built-Ins &amp; Millwork (M-05) Field Data Collection v1.0</span>
+  <span>UtahBidScopes.com</span>
+  <span>&copy; 2026 Utah Home and Garden Ltd Co. All rights reserved.</span>
+</footer>
+<div class="export-overlay" id="exportOverlay">
+  <div class="export-panel">
+    <div class="export-title">Save &amp; Export</div>
+    <div class="export-subtitle" id="exportSummary">Completeness summary loading...</div>
+    <div class="gap-list" id="gapList" style="display:none"></div>
+    <div class="export-option" onclick="saveJSON()"><div class="export-icon json">{ }</div><div class="export-text"><h3>Save Project Data (.ubsfield)</h3><p>Structured data file. Reload anytime to continue or send to AI processing.</p></div></div>
+    <div class="export-option" onclick="exportPDF()"><div class="export-icon pdf">PDF</div><div class="export-text"><h3>Export as PDF</h3><p>Clean, print-ready PDF with all fields and helper text visible.</p></div></div>
+    <button class="export-cancel" onclick="closeExport()">Cancel</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+function autoGrow(el){if(el&&el.style){el.style.height="auto";el.style.height=el.scrollHeight+"px";}}
+document.addEventListener("input",function(e){if(e.target.tagName==="TEXTAREA")autoGrow(e.target);});
+document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll("textarea").forEach(function(ta){if(ta.value){autoGrow(ta);}else if(ta.placeholder){ta.value=ta.placeholder;autoGrow(ta);ta.value="";}});});
+var helpersOn=false;
+function toggleHelpers(){helpersOn=!helpersOn;document.body.classList.toggle("helpers-visible",helpersOn);var b=document.getElementById("helperBtn");b.textContent=helpersOn?"Hide Helpers":"Show Helpers";b.classList.toggle("active",helpersOn);}
+function updateProgress(){
+  var sections=document.querySelectorAll(".section-block");var bar=document.getElementById("progressBar");bar.innerHTML="";
+  var total=0,filled=0;
+  sections.forEach(function(sec){
+    var inputs=sec.querySelectorAll("input[data-field],select[data-field],textarea[data-field]");var secFilled=false;
+    inputs.forEach(function(i){
+      if(i.type==="checkbox"||i.type==="radio"){if(i.checked){secFilled=true;filled++;}total++;}
+      else if(i.tagName==="SELECT"){total++;if(i.selectedIndex>0){secFilled=true;filled++;}}
+      else{total++;if(i.value&&i.value.trim()){secFilled=true;filled++;}}
+    });
+    var pip=document.createElement("div");pip.className="progress-pip"+(secFilled?" filled":"");bar.appendChild(pip);
+  });
+  var pct=total?Math.round(filled/total*100):0;document.getElementById("progressText").textContent=pct+"%";
+}
+document.addEventListener("input",updateProgress);document.addEventListener("change",updateProgress);setTimeout(updateProgress,500);
+function showToast(msg,type){var t=document.getElementById("toast");t.textContent=msg;t.className="toast "+type;setTimeout(function(){t.className="toast";},4000);}
+function openExport(){
+  var gaps=[];
+  function chk(f,msg){var el=document.querySelector("[data-field="+JSON.stringify(f)+"]");if(!el||!(el.tagName==="SELECT"?el.selectedIndex>0:el.value.trim()))gaps.push(msg);}
+  chk("project_type","Project type not captured -- structural requirements and scope sections cannot be determined. Marked TBD.");
+  chk("primary_material","Material not captured -- wood movement advisory and finish method recommendations cannot be generated. Marked TBD.");
+  chk("finish_method","Finish method (shop vs. field) not captured -- primary quality differentiator in bid comparison. Marked TBD.");
+  chk("integrated_electrical","Electrical integration not captured -- pre-fabrication rough-in requirement cannot be flagged. Marked TBD.");
+  chk("exterior_wall","Exterior wall status not captured -- insulation and air gap advisory cannot be generated. Marked TBD.");
+  chk("load_type","Load type not captured -- shelf span and structural anchoring requirements cannot be specified. Marked TBD.");
+  chk("sig_build_method","Shop-built vs. field-built not captured -- quality expectation language cannot be generated. Marked TBD.");
+  var allInputs=document.querySelectorAll("input[data-field],select[data-field],textarea[data-field]");
+  var total=allInputs.length,filled=0;
+  allInputs.forEach(function(el){if(el.type==="checkbox"||el.type==="radio"){if(el.checked)filled++;}else if(el.tagName==="SELECT"){if(el.selectedIndex>0)filled++;}else{if(el.value&&el.value.trim())filled++;}});
+  var pct=total?Math.round(filled/total*100):0;
+  var summary=pct+"% complete -- "+filled+" of "+total+" fields captured.";
+  if(gaps.length)summary+=" "+gaps.length+" critical gap"+(gaps.length>1?"s":"")+" identified.";
+  document.getElementById("exportSummary").textContent=summary;
+  var gl=document.getElementById("gapList");
+  if(gaps.length){gl.innerHTML=gaps.map(function(g){return "<div style='margin-bottom:5px;'>"+g+"</div>";}).join("");gl.style.display="block";}
+  else{gl.innerHTML="";gl.style.display="none";}
+  document.getElementById("exportOverlay").classList.add("show");
+}
+function closeExport(){document.getElementById("exportOverlay").classList.remove("show");}
+function collectData(){
+  var fields={},radioGroups={};
+  document.querySelectorAll("[data-field]").forEach(function(el){
+    var f=el.getAttribute("data-field");
+    if(el.type==="checkbox")fields[f]=el.checked;
+    else if(el.type==="radio"){if(el.checked)radioGroups[el.name]=el.value;}
+    else if(el.tagName==="SELECT")fields[f]={value:el.value,selectedIndex:el.selectedIndex};
+    else fields[f]=el.value;
+  });
+  return{meta:{doc:"UBS-M05 Built-Ins and Millwork Field Data",version:"1.0",timestamp:new Date().toISOString(),gps:{lat:null,lon:null}},fields:fields,radioGroups:radioGroups};
+}
+function saveJSON(){
+  closeExport();var data=collectData();
+  var addr=document.querySelector("[data-field=property_address]");
+  var slug=addr&&addr.value.trim()?addr.value.trim().replace(/[^a-zA-Z0-9]/g,"-").substring(0,30):"M05";
+  var fn="UBS-M05-"+slug+"-"+new Date().toISOString().slice(0,10)+".ubsfield";
+  var str=JSON.stringify(data,null,2);
+  if(navigator.geolocation){navigator.geolocation.getCurrentPosition(function(pos){data.meta.gps={lat:pos.coords.latitude,lon:pos.coords.longitude};str=JSON.stringify(data,null,2);doSave(str,fn);},function(){doSave(str,fn);},{timeout:5000});}
+  else{doSave(str,fn);}
+}
+function doSave(str,fn){
+  if(navigator.share&&navigator.canShare){try{var file=new File([str],fn,{type:"application/json"});if(navigator.canShare({files:[file]})){navigator.share({files:[file],title:fn});showToast("Share menu opened","success");return;}}catch(e){}}
+  if(!(/Android|iPhone|iPad/i.test(navigator.userAgent))||window.innerWidth>=768){
+    try{var blob=new Blob([str],{type:"application/json"});var url=URL.createObjectURL(blob);var a=document.createElement("a");a.href=url;a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url);},1000);showToast("Saved: "+fn,"success");return;}catch(e){}
+  }
+  mobileSave(str,fn);
+}
+function mobileSave(str,fn){
+  var escaped=str.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  var content="<!DOCTYPE html><html><head><meta charset=UTF-8><meta name=viewport content=width=device-width,initial-scale=1><title>"+fn+"</title>"
+    +"<style>*{margin:0;padding:0;box-sizing:border-box;}body{font-family:-apple-system,sans-serif;padding:20px;background:#f5f7f9;}"
+    +".hdr{background:#3b82b6;color:#fff;padding:16px 20px;border-radius:8px 8px 0 0;font-weight:600;}"
+    +".acts{background:#fff;padding:16px;display:flex;gap:10px;flex-wrap:wrap;border-bottom:1px solid #e0e0e0;}"
+    +".btn{padding:12px 20px;border:none;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer;flex:1;min-width:130px;}"
+    +".bc{background:#3b82b6;color:#fff;}.be{background:#4d5d6b;color:#fff;}"
+    +".msg{padding:12px 16px;background:#e8f5e9;color:#2e7d32;font-size:14px;display:none;}"
+    +".inst{background:#fff;padding:12px 16px;font-size:13px;color:#666;border-bottom:1px solid #e0e0e0;}"
+    +".data{background:#fff;padding:16px;border-radius:0 0 8px 8px;overflow:auto;max-height:50vh;}"
+    +"pre{font-size:11px;white-space:pre-wrap;word-break:break-all;user-select:all;-webkit-user-select:all;}"
+    +"</style></head><body>"
+    +"<div class=hdr>"+fn+"</div>"
+    +"<div class=acts><button class='btn bc' id=cbtn>Copy</button><button class='btn be' id=ebtn>Email</button></div>"
+    +"<div class=msg id=cmsg>Copied! Save as .ubsfield</div>"
+    +"<div class=inst><b>Samsung:</b> Tap Copy, paste into Drive or email. Save with .ubsfield extension.</div>"
+    +"<div class=data><pre id=dta>"+escaped+"</pre></div>"
+    +"</body></html>";
+  var w=window.open("","_blank");
+  if(w){
+    w.document.open();w.document.write(content);w.document.close();
+    setTimeout(function(){
+      try{
+        w.document.getElementById("cbtn").onclick=function(){
+          w.navigator.clipboard.writeText(w.document.getElementById("dta").textContent).then(function(){var m=w.document.getElementById("cmsg");m.style.display="block";setTimeout(function(){m.style.display="none";},3000);}).catch(function(){var r=w.document.createRange();r.selectNode(w.document.getElementById("dta"));w.getSelection().removeAllRanges();w.getSelection().addRange(r);w.document.execCommand("copy");});
+        };
+        w.document.getElementById("ebtn").onclick=function(){w.location.href="mailto:?subject="+encodeURIComponent("UBS-M05 Built-Ins Millwork Field Data")+"&body="+encodeURIComponent(w.document.getElementById("dta").textContent);};
+      }catch(e){}
+    },300);
+    showToast("Save page opened","success");
+  }else{
+    navigator.clipboard.writeText(str).then(function(){showToast("Copied to clipboard","success");}).catch(function(){showToast("Allow popups and try again","error");});
+  }
+}
+function exportPDF(){closeExport();document.body.classList.add("helpers-visible");setTimeout(function(){try{window.print();}catch(e){showToast("Use browser Print to save as PDF","error");}},500);}
+function loadFromFile(ev){
+  var f=ev.target.files[0];if(!f)return;
+  var r=new FileReader();r.onload=function(e){
+    try{
+      var d=JSON.parse(e.target.result);
+      if(d.fields)Object.keys(d.fields).forEach(function(fid){var el=document.querySelector("[data-field="+JSON.stringify(fid)+"]");if(!el)return;var v=d.fields[fid];if(el.type==="checkbox")el.checked=!!v;else if(el.type==="radio")el.checked=(el.value===v);else if(el.tagName==="SELECT"){if(typeof v==="object"&&v.selectedIndex!==undefined)el.selectedIndex=v.selectedIndex;else el.value=v;}else el.value=v||"";});
+      if(d.radioGroups)Object.keys(d.radioGroups).forEach(function(name){var radio=document.querySelector("input[type=radio][name="+JSON.stringify(name)+"][value="+JSON.stringify(d.radioGroups[name])+"]");if(radio)radio.checked=true;});
+      document.querySelectorAll("textarea").forEach(function(ta){if(ta.value)autoGrow(ta);});
+      updateProgress();showToast("Loaded: "+f.name,"success");
+    }catch(err){showToast("Error: "+err.message,"error");}
+  };r.readAsText(f);ev.target.value="";
+}
+function clearAll(){
+  if(!confirm("Clear ALL data? This cannot be undone."))return;
+  document.querySelectorAll("input[data-field],textarea[data-field]").forEach(function(el){if(el.type==="checkbox"||el.type==="radio")el.checked=false;else el.value="";});
+  document.querySelectorAll("select[data-field]").forEach(function(el){el.selectedIndex=0;});
+  document.querySelectorAll("input[type=radio]").forEach(function(el){el.checked=false;});
+  document.querySelectorAll("[id$=_extras]").forEach(function(c){c.innerHTML="";});
+  updateProgress();showToast("All data cleared","success");
+}
+var addedCount=0;
+function addItem(cId,label){
+  addedCount++;var c=document.getElementById(cId);if(!c)return;
+  var div=document.createElement("div");div.className="added-item";
+  var hdr=document.createElement("div");hdr.style.cssText="display:flex;justify-content:space-between;align-items:start;gap:8px;margin-bottom:8px;";
+  var lbl=document.createElement("div");lbl.className="field-label";lbl.textContent=label+" (Added)";
+  var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.onclick=function(){div.remove();updateProgress();};
+  hdr.appendChild(lbl);hdr.appendChild(rm);
+  var ta=document.createElement("textarea");ta.setAttribute("data-field","added_item_"+addedCount);ta.placeholder="Enter details";ta.rows=2;ta.style.cssText="resize:vertical;min-height:40px;width:100%;";ta.addEventListener("input",function(){autoGrow(ta);});
+  div.appendChild(hdr);div.appendChild(ta);c.appendChild(div);updateProgress();
+}
+function addScopeRow(extrasId){
+  addedCount++;var id=addedCount;var c=document.getElementById(extrasId);if(!c)return;
+  var div=document.createElement("div");div.className="added-item";
+  var wrap=document.createElement("div");wrap.style.cssText="display:flex;gap:8px;align-items:start;";
+  var chk=document.createElement("input");chk.type="checkbox";chk.setAttribute("data-field","added_scope_"+id+"_chk");chk.style.cssText="width:auto;margin-top:10px;accent-color:var(--copper);flex-shrink:0;";
+  var mid=document.createElement("div");mid.style.flex="1";
+  var lbl=document.createElement("div");lbl.className="field-label";lbl.textContent="Custom Scope Item";
+  var ta1=document.createElement("textarea");ta1.setAttribute("data-field","added_scope_"+id+"_item");ta1.placeholder="Scope item description";ta1.rows=2;ta1.style.cssText="margin-bottom:6px;resize:vertical;min-height:40px;width:100%;";ta1.addEventListener("input",function(){autoGrow(ta1);});
+  var ta2=document.createElement("textarea");ta2.setAttribute("data-field","added_scope_"+id+"_note");ta2.placeholder="Notes / specifications";ta2.rows=3;ta2.style.cssText="resize:vertical;min-height:60px;width:100%;overflow:auto;";ta2.addEventListener("input",function(){autoGrow(ta2);});
+  var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.style.flexShrink="0";rm.onclick=function(){div.remove();updateProgress();};
+  mid.appendChild(lbl);mid.appendChild(ta1);mid.appendChild(ta2);wrap.appendChild(chk);wrap.appendChild(mid);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+function addRespRow(){
+  addedCount++;var name="added_resp_"+addedCount;var c=document.getElementById("s04_resp_extras");if(!c)return;
+  var div=document.createElement("div");div.className="added-item";
+  var wrap=document.createElement("div");wrap.style.cssText="display:flex;gap:8px;align-items:start;flex-wrap:wrap;";
+  var ta=document.createElement("textarea");ta.setAttribute("data-field",name+"_item");ta.placeholder="Responsibility item";ta.rows=1;ta.style.cssText="flex:1;min-width:200px;resize:vertical;min-height:34px;";ta.addEventListener("input",function(){autoGrow(ta);});
+  var rw=document.createElement("div");rw.style.cssText="display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-top:4px;";
+  ["contractor","owner","shared"].forEach(function(v){
+    var lbl=document.createElement("label");lbl.style.cssText="font-size:12px;white-space:nowrap;display:flex;align-items:center;gap:3px;";
+    var rb=document.createElement("input");rb.type="radio";rb.name=name;rb.value=v;rb.style.cssText="width:auto;accent-color:var(--copper);";
+    lbl.appendChild(rb);lbl.appendChild(document.createTextNode(v.charAt(0).toUpperCase()+v.slice(1)));rw.appendChild(lbl);
+  });
+  var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(ta);wrap.appendChild(rw);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+function addClarityItem(){
+  addedCount++;var id=addedCount;var c=document.getElementById("s05_clarity_extras");if(!c)return;
+  var div=document.createElement("div");div.className="clarity-card added-item";div.style.marginTop="10px";
+  var hdr=document.createElement("div");hdr.style.cssText="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 14px;background:var(--cream);border-bottom:1px solid var(--section-divider);";
+  var ta=document.createElement("textarea");ta.setAttribute("data-field","added_clar_"+id+"_title");ta.placeholder="Scope item to clarify";ta.rows=1;ta.style.cssText="flex:1;resize:vertical;min-height:30px;border:none;background:transparent;font-size:13px;";ta.addEventListener("input",function(){autoGrow(ta);});
+  var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.onclick=function(){div.remove();updateProgress();};
+  hdr.appendChild(ta);hdr.appendChild(rm);
+  var row=document.createElement("div");row.className="clarity-row";
+  ["Included","Excluded","Owner Furnished","Change Order"].forEach(function(lbl,i){
+    var cell=document.createElement("div");cell.className="clarity-cell";
+    var sp=document.createElement("span");sp.textContent=lbl;
+    var ck=document.createElement("input");ck.type="checkbox";ck.setAttribute("data-field","added_clar_"+id+"_"+i);ck.style.cssText="accent-color:var(--copper);width:18px;height:18px;";
+    cell.appendChild(sp);cell.appendChild(ck);row.appendChild(cell);
+  });
+  div.appendChild(hdr);div.appendChild(row);c.appendChild(div);updateProgress();
+}
+function addElemRow(){
+  addedCount++;var id=addedCount;var tb=document.getElementById("elem_tbody");if(!tb)return;var tr=document.createElement("tr");
+  var typeOpts=[["","-- Type --"],["Bookcase section","Bookcase section"],["Entertainment center","Entertainment center"],["Window seat","Window seat"],["Mudroom section","Mudroom section"],["Office desk / shelving","Office desk / shelving"],["Fireplace surround","Fireplace surround"],["Bar / beverage station","Bar / beverage station"],["Cabinet section","Cabinet section"],["Wainscoting run","Wainscoting run"],["Decorative beam","Decorative beam"],["Other","Other"]];
+  var matOpts=[["","--"],["MDF painted","MDF painted"],["Plywood painted","Plywood painted"],["Hardwood stained","Hardwood stained"],["Mixed","Mixed"],["Reclaimed","Reclaimed"]];
+  var s1=document.createElement("select");s1.setAttribute("data-field","el_"+id+"_type");typeOpts.forEach(function(o){var op=document.createElement("option");op.value=o[0];op.textContent=o[1];s1.appendChild(op);});
+  var i1=document.createElement("input");i1.type="text";i1.setAttribute("data-field","el_"+id+"_dims");i1.placeholder="WxHxD";
+  var s2=document.createElement("select");s2.setAttribute("data-field","el_"+id+"_mat");matOpts.forEach(function(o){var op=document.createElement("option");op.value=o[0];op.textContent=o[1];s2.appendChild(op);});
+  var ta1=document.createElement("textarea");ta1.setAttribute("data-field","el_"+id+"_feat");ta1.placeholder="Key features";ta1.rows=3;ta1.oninput=function(){autoGrow(this);};
+  var ta2=document.createElement("textarea");ta2.setAttribute("data-field","el_"+id+"_notes");ta2.placeholder="Notes, load, electrical";ta2.rows=3;ta2.oninput=function(){autoGrow(this);};
+  [s1,i1,s2,ta1,ta2].forEach(function(el){var td=document.createElement("td");td.appendChild(el);tr.appendChild(td);});
+  var tdr=document.createElement("td");var rm=document.createElement("button");rm.className="remove-row-btn";rm.innerHTML="&times;";rm.onclick=function(){tr.remove();updateProgress();};tdr.appendChild(rm);tr.appendChild(tdr);
+  tb.appendChild(tr);updateProgress();
+}
+function addPhotoItem(){
+  addedCount++;var id=addedCount;var c=document.getElementById("s07_photo_extras");if(!c)return;
+  var div=document.createElement("div");div.className="added-item";
+  var wrap=document.createElement("div");wrap.style.cssText="display:flex;gap:8px;align-items:start;";
+  var chk=document.createElement("input");chk.type="checkbox";chk.setAttribute("data-field","added_photo_"+id+"_chk");chk.style.cssText="width:auto;accent-color:var(--copper);margin-top:8px;flex-shrink:0;";
+  var ta=document.createElement("textarea");ta.setAttribute("data-field","added_photo_"+id+"_desc");ta.placeholder="Photo description";ta.rows=1;ta.style.cssText="flex:1;resize:vertical;min-height:34px;";ta.addEventListener("input",function(){autoGrow(ta);});
+  var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.style.flexShrink="0";rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(chk);wrap.appendChild(ta);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+window.addEventListener("scroll",function(){
+  var sections=document.querySelectorAll(".section-block");var links=document.querySelectorAll(".section-nav a");var current="";
+  sections.forEach(function(s){if(window.scrollY>=s.offsetTop-120)current=s.id;});
+  links.forEach(function(l){l.classList.toggle("active",l.getAttribute("href")==="#"+current);});
+});
+</script>
+</body></html>

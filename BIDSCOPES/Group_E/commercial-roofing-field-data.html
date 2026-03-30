@@ -1,0 +1,2433 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Utah Bid Scopes — Commercial Roofing (E-02) Field Data Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+
+:root {
+  --warmblack: #3a4a58;
+  --charcoal: #4d5d6b;
+  --walnut: #3d454d;
+  --copper: #3b82b6;
+  --copper-light: #5a9fd4;
+  --copper-glow: rgba(59, 130, 182, 0.08);
+  --cream: #f5f7f9;
+  --warm-white: #ffffff;
+  --sand: #e8ecf0;
+  --sand-light: #f0f3f6;
+  --stone: #b8c4ce;
+  --text-primary: #2c3338;
+  --text-secondary: #5f6b73;
+  --text-helper: #8b959e;
+  --field-bg: #ffffff;
+  --field-border: #d1d7dd;
+  --section-divider: #e8ecf0;
+  --alert-bg: #f0f6fc;
+  --alert-border: #3b82b6;
+}
+@media print {
+  .no-print{display:none!important;}
+  .helper-text{display:block!important;font-size:8pt;color:#666;}
+  .document-header,.field-group-header,.ai-note,.photo-item,.document-footer{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .add-item-btn,.remove-row-btn,.remove-item-btn{display:none!important;}
+  .toast,.export-overlay{display:none!important;}
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'IBM Plex Sans',sans-serif;font-weight:400;font-size:14px;line-height:1.55;color:var(--text-primary);background:var(--sand-light);}
+.document-container{max-width:900px;margin:0 auto;background:var(--warm-white);box-shadow:0 2px 40px rgba(0,0,0,0.08);}
+.document-header{background:var(--warm-white);color:var(--text-primary);padding:40px 48px 36px;position:relative;overflow:hidden;border-bottom:3px solid var(--copper);}
+.document-header::before{content:'';position:absolute;top:0;right:0;width:260px;height:100%;background:linear-gradient(135deg,transparent 40%,rgba(59,130,182,0.04));pointer-events:none;}
+.brand-line{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--copper);margin-bottom:14px;}
+.document-title{font-family:'DM Serif Display',serif;font-size:32px;font-weight:400;line-height:1.2;color:var(--copper);margin-bottom:8px;}
+.document-subtitle{font-size:14px;font-weight:300;color:var(--text-secondary);max-width:520px;}
+.doc-id-strip{display:flex;gap:24px;margin-top:20px;padding-top:16px;border-top:1px solid var(--section-divider);flex-wrap:wrap;}
+.doc-id-item{font-family:'IBM Plex Mono',monospace;font-size:11px;flex-shrink:0;}
+.doc-id-item:last-child{flex:1;}
+.doc-id-item label{color:var(--text-secondary);display:block;margin-bottom:2px;}
+.doc-id-item input{color:var(--text-primary);background:transparent;border:none;border-bottom:1px solid var(--field-border);font-family:inherit;font-size:inherit;padding:2px 0;width:140px;outline:none;}
+.doc-id-item:last-child input{width:100%;}
+.doc-id-item input::placeholder{color:var(--text-helper);}
+.doc-id-item input:focus{border-bottom-color:var(--copper);}
+.toolbar{position:sticky;top:0;z-index:100;background:var(--warm-white);border-bottom:1px solid var(--section-divider);padding:8px 24px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.tb{font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;padding:6px 14px;border:1px solid var(--field-border);border-radius:4px;background:var(--warm-white);color:var(--text-secondary);cursor:pointer;transition:all 0.15s;white-space:nowrap;}
+.tb:hover{border-color:var(--copper);color:var(--copper);}
+.tb.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.tb-save{background:var(--copper);color:#fff;border-color:var(--copper);display:flex;align-items:center;gap:6px;}
+.tb-save:hover{background:#2d6da0;}
+.progress-bar{display:flex;gap:3px;align-items:center;margin-left:auto;}
+.progress-pip{width:8px;height:8px;border-radius:50%;background:var(--sand);transition:background 0.3s;}
+.progress-pip.filled{background:var(--copper);}
+.progress-text{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--stone);margin-left:6px;}
+.section-nav{position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:4px;max-height:80vh;overflow-y:auto;}
+.section-nav a{display:block;width:28px;height:28px;border-radius:50%;background:var(--warm-white);border:1px solid var(--section-divider);color:var(--text-secondary);font-size:10px;font-weight:600;text-align:center;line-height:28px;text-decoration:none;transition:all 0.15s;}
+.section-nav a:hover,.section-nav a.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.content-area{padding:0 48px 48px;}
+.section-block{padding-top:32px;}
+.section-header{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--copper);margin-bottom:20px;}
+.section-number{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--copper);background:var(--copper-glow);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.section-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--charcoal);}
+.field-group{margin-bottom:24px;border:1px solid var(--section-divider);border-radius:6px;overflow:hidden;}
+.field-group-header{background:var(--copper);color:#fff;padding:10px 16px;font-weight:600;font-size:13px;letter-spacing:0.3px;}
+.field-group-body{padding:16px;}
+.field-row{display:flex;gap:16px;margin-bottom:12px;}
+.field-row.single{flex-direction:column;}
+.field-unit{flex:1;min-width:0;}
+.field-label{font-size:12px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:4px;}
+.helper-text{display:none;font-size:11px;color:var(--text-helper);margin-top:2px;font-style:italic;}
+.helpers-visible .helper-text{display:block;}
+input,select,textarea{width:100%;padding:8px 10px;font-family:'IBM Plex Sans',sans-serif;font-size:13px;border:1px solid var(--field-border);border-radius:4px;background:var(--field-bg);color:var(--text-primary);transition:border-color 0.15s,box-shadow 0.15s;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--copper);box-shadow:0 0 0 3px rgba(59,130,182,0.1);}
+textarea{resize:vertical;min-height:60px;}
+.option-grid{display:flex;flex-wrap:wrap;gap:8px;}
+.option-grid label{display:flex;align-items:center;gap:6px;font-size:13px;padding:7px 14px;border:1px solid var(--field-border);border-radius:4px;cursor:pointer;transition:all 0.15s;background:var(--field-bg);}
+.option-grid label:hover{border-color:var(--copper);background:var(--copper-glow);}
+.option-grid input[type="radio"],.option-grid input[type="checkbox"]{accent-color:var(--copper);width:auto;}
+.photo-checklist{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.photo-item{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;background:var(--cream);border-radius:5px;border:1px solid var(--section-divider);}
+.photo-item input[type="checkbox"]{accent-color:var(--copper);margin-top:3px;width:auto;}
+.ai-note{background:var(--alert-bg);border-left:3px solid var(--alert-border);padding:10px 14px;margin:12px 0;border-radius:0 5px 5px 0;font-size:12px;color:var(--text-secondary);}
+.ai-note strong{color:var(--copper);font-size:11px;text-transform:uppercase;letter-spacing:0.5px;}
+.measure-table,.inventory-table{width:100%;border-collapse:collapse;font-size:13px;}
+.measure-table th,.inventory-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-secondary);padding:8px 10px;background:var(--cream);border-bottom:2px solid var(--sand);}
+.measure-table td,.inventory-table td{padding:6px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.measure-table input,.inventory-table input,.inventory-table select{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:13px;background:transparent;}
+.measure-table input:focus,.inventory-table input:focus,.inventory-table select:focus{box-shadow:none;border-bottom-color:var(--copper);}
+.scope-table{width:100%;border-collapse:collapse;font-size:13px;}
+.scope-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.scope-table td{padding:6px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.scope-table td:first-child{width:30px;text-align:center;}
+.scope-table input[type="checkbox"]{accent-color:var(--copper);width:auto;}
+.scope-table textarea{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:13px;background:transparent;min-height:24px;resize:vertical;}
+.scope-table textarea:focus{box-shadow:none;border-bottom-color:var(--copper);}
+.resp-table{width:100%;border-collapse:collapse;font-size:13px;}
+.resp-table th{text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.resp-table th:first-child{text-align:left;}
+.resp-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.resp-table td:not(:first-child){text-align:center;}
+.resp-table input[type="radio"]{accent-color:var(--copper);width:auto;}
+.clarity-table{width:100%;border-collapse:collapse;font-size:13px;}
+.clarity-table th{text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.clarity-table th:first-child{text-align:left;}
+.clarity-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.clarity-table td:not(:first-child){text-align:center;}
+.clarity-table input[type="checkbox"]{accent-color:var(--copper);width:auto;}
+.add-item-btn{display:flex;align-items:center;gap:6px;margin-top:12px;padding:8px 16px;font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;color:var(--copper);background:transparent;border:1px dashed var(--copper);border-radius:5px;cursor:pointer;transition:all 0.15s;width:100%;justify-content:center;}
+.add-item-btn:hover{background:var(--copper-glow);border-style:solid;}
+.add-item-btn svg{width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2;}
+.remove-row-btn,.remove-item-btn{background:none;border:none;color:#c0392b;cursor:pointer;font-size:16px;padding:2px 6px;opacity:0.4;transition:opacity 0.15s;line-height:1;}
+.remove-row-btn:hover,.remove-item-btn:hover{opacity:1;}
+.added-item{border:1px solid var(--section-divider);border-radius:5px;padding:14px 16px;margin-top:10px;background:var(--cream);position:relative;animation:slideIn 0.2s ease;}
+@keyframes slideIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+.sig-line{border-bottom:1px solid var(--charcoal);min-height:36px;margin:8px 0 4px;width:100%;}
+.sig-label{font-size:10px;color:var(--text-helper);text-transform:uppercase;letter-spacing:0.5px;}
+.export-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;justify-content:center;align-items:center;}
+.export-overlay.show{display:flex;}
+.export-panel{background:#fff;border-radius:10px;padding:32px;max-width:480px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.3);max-height:90vh;overflow-y:auto;}
+.export-title{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:8px;}
+.export-subtitle{font-size:13px;color:var(--text-secondary);margin-bottom:20px;}
+.gap-list{max-height:180px;overflow-y:auto;font-size:12px;color:#c0392b;margin:8px 0 16px;padding:8px;background:#fef6f6;border-radius:5px;}
+.export-option{display:flex;gap:14px;padding:14px;border:1px solid var(--section-divider);border-radius:8px;cursor:pointer;transition:all 0.15s;margin-bottom:10px;}
+.export-option:hover{border-color:var(--copper);background:var(--copper-glow);}
+.export-icon{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0;}
+.export-icon.json{background:#e8f5e9;color:#2e7d32;}
+.export-icon.pdf{background:#fce4ec;color:#c62828;}
+.export-text h3{font-size:14px;margin-bottom:2px;}
+.export-text p{font-size:12px;color:var(--text-secondary);}
+.export-cancel{width:100%;padding:10px;border:1px solid var(--section-divider);border-radius:6px;background:transparent;color:var(--text-secondary);cursor:pointer;font-size:13px;margin-top:6px;}
+.toast{position:fixed;bottom:24px;right:24px;padding:12px 20px;border-radius:6px;color:#fff;font-size:13px;font-weight:500;z-index:300;animation:slideIn 0.3s ease;display:none;}
+.toast.success{background:#2e7d32;display:block;}
+.toast.error{background:#c62828;display:block;}
+.document-footer{padding:24px 48px;background:var(--cream);color:var(--text-secondary);font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:2px solid var(--copper);}
+
+/* Mobile table scroll */
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px;}
+.table-scroll table{min-width:600px;}
+.scope-table td:first-child,.scope-table th:first-child{min-width:30px;}
+.scope-table td:nth-child(2),.scope-table th:nth-child(2){min-width:200px;}
+.scope-table td:nth-child(3),.scope-table th:nth-child(3){min-width:180px;}
+.measure-table td,.measure-table th{min-width:80px;word-wrap:break-word;overflow-wrap:break-word;}
+.measure-table td:first-child,.measure-table th:first-child{min-width:160px;}
+select{min-width:0;max-width:100%;text-overflow:ellipsis;}
+.field-unit{min-width:140px;}
+td select,td input,td textarea{min-width:60px;}
+.inventory-table td,.inventory-table th{min-width:80px;word-wrap:break-word;overflow-wrap:break-word;}
+.inventory-table td:first-child,.inventory-table th:first-child{min-width:100px;}
+.resp-table td:first-child,.resp-table th:first-child{min-width:200px;}
+.clarity-table td:first-child,.clarity-table th:first-child{min-width:200px;}
+@media(max-width:768px){
+  .table-scroll{margin:0 -8px;padding:0 8px;}
+  .table-scroll table{min-width:500px;}
+  .field-unit{min-width:100%;}
+  td select{font-size:12px;padding:6px 4px;}
+  .document-header{padding:28px 24px 24px;}
+  .document-title{font-size:24px;}
+  .content-area{padding:0 16px 32px;}
+  .field-row{flex-direction:column;}
+  .photo-checklist{grid-template-columns:1fr;}
+  .section-nav{display:none;}
+  .document-footer{flex-direction:column;padding:20px 24px;}
+  .doc-id-strip{gap:16px;}
+  .doc-id-item input{width:120px;}
+  .scope-table,.resp-table,.clarity-table{font-size:11px;}
+}
+
+
+</style></head>
+<body><div class="document-container" id="docContainer">
+<header class="document-header">
+  <div class="brand-line">UtahBidScopes™ by UtahHomeandGarden.com</div>
+  <h1 class="document-title">Commercial Roofing &mdash; Field Data Collection</h1>
+  <p class="document-subtitle">Category E-02 | Utah License: S280. Low-slope, flat roof, TPO, EPDM, PVC, BUR, modified bitumen, and SPF commercial roofing systems.</p>
+  <div class="doc-id-strip">
+    <div class="doc-id-item"><label>DOC ID</label><div class="helper-text">Auto-assigned or use your tracking system.</div>
+  <input type="text" data-field="doc_id" placeholder="UBS-E02-XXXX"></div>
+    <div class="doc-id-item"><label>DATE</label><div class="helper-text">Date of on-site data collection.</div>
+  <input type="date" data-field="doc_date"></div>
+    <div class="doc-id-item"><label>COLLECTOR</label><div class="helper-text">Person collecting data on-site.</div>
+  <input type="text" data-field="collector_name" placeholder="Name"></div>
+  </div>
+</header>
+<div class="toolbar no-print">
+  <button class="tb" onclick="toggleHelpers()" id="helperBtn">Show Helpers</button>
+  <button class="tb" onclick="document.getElementById('loadInput').click()">Load File</button>
+  <input type="file" id="loadInput" accept=".ubsfield" style="display:none" onchange="loadFromFile(event)">
+  <button class="tb tb-save" onclick="openExport()">💾 Save &amp; Export</button>
+  <button class="tb" onclick="clearAll()">Clear All</button>
+  <div class="progress-bar" id="progressBar"></div>
+  <span class="progress-text" id="progressText">0%</span>
+</div>
+<nav class="section-nav no-print">
+  <a href="#s01" title="Section 1">1</a>
+  <a href="#s02" title="Section 2">2</a>
+  <a href="#s03" title="Section 3">3</a>
+  <a href="#s04" title="Section 4">4</a>
+  <a href="#s05" title="Section 5">5</a>
+  <a href="#s06" title="Section 6">6</a>
+  <a href="#s07" title="Section 7">7</a>
+  <a href="#s08" title="Section 8">8</a>
+  <a href="#sA" title="Section A">A</a>
+  <a href="#sB" title="Section B">B</a>
+  <a href="#sC" title="Section C">C</a>
+  <a href="#sD" title="Section D">D</a>
+  <a href="#sE" title="Section E">E</a>
+  <a href="#sF" title="Section F">F</a>
+  <a href="#s09" title="Section 9">9</a>
+  <a href="#s10" title="Section 10">10</a>
+  <a href="#s11" title="Section 11">11</a>
+  <a href="#s12" title="Section 12">12</a>
+</nav>
+<div class="content-area">
+<div class="section-block" id="s01" data-section="s01">
+  <div class="section-header"><div class="section-number">1</div><h2 class="section-title">Building Owner &amp; Project Overview</h2></div>
+<div class="field-group"><div class="field-group-header">Building Owner / Manager Contact</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Owner / Property Manager Name</div>
+  <div class="helper-text">Primary contact for the building. May be a property management company.</div>
+  <textarea data-field="owner_name" placeholder="Full name or company" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Phone</div>
+  <div class="helper-text">Best number for scheduling roof access and site visits.</div>
+  <textarea data-field="owner_phone" placeholder="(801) 555-0000" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+<div class="field-unit">
+  <div class="field-label">Email</div>
+  <div class="helper-text">Used for sending bid scope documents and reports.</div>
+  <textarea data-field="owner_email" placeholder="email@example.com" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Preferred Contact Method</div>
+  <div class="helper-text">How does the owner/manager prefer to be reached?</div>
+  <select data-field="owner_contact_method">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Phone">Phone</option>
+    <option value="Text">Text</option>
+    <option value="Email">Email</option>
+    <option value="No Preference">No Preference</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Building Manager / Facility Contact</div>
+  <div class="helper-text">On-site contact who can provide roof access and building info.</div>
+  <textarea data-field="facility_contact" placeholder="Name and phone if different from owner" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+
+<div id="s01_contact_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_contact_extras','Contact')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Contact</button>
+</div></div>
+<div class="field-group"><div class="field-group-header">Collector Credentials</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Company Name</div>
+  <div class="helper-text">Company performing the field data collection.</div>
+  <textarea data-field="coll_company" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">DOPL License #</div>
+  <div class="helper-text">Utah Division of Professional Licensing — S280 for commercial roofing.</div>
+  <textarea data-field="coll_dopl" placeholder="If applicable" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+<div class="field-unit">
+  <div class="field-label">Role / Title</div>
+  <div class="helper-text">Your role — estimator, project manager, field rep, etc.</div>
+  <textarea data-field="coll_role" placeholder="e.g. Estimator, Project Manager" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+
+<div id="s01_cred_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_cred_extras','Credential')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Credential</button>
+</div></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Contact info and credentials establish chain of custody. Building manager contact is critical for scheduling roof access on commercial properties. GPS and timestamp on save prove on-site data collection.</div>
+</div>
+<div class="section-block" id="s02" data-section="s02">
+  <div class="section-header"><div class="section-number">2</div><h2 class="section-title">Property &amp; Building Profile</h2></div>
+<div class="field-group"><div class="field-group-header">Property Information</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Property Address</div>
+  <div class="helper-text">Full street address including suite/unit if applicable.</div>
+  <textarea data-field="property_address" placeholder="Street address" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">City / Zip Code</div>
+  <div class="helper-text">City and ZIP for jurisdiction and code lookup.</div>
+  <textarea data-field="city_zip" placeholder="City, UT ZIP" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">County</div>
+  <div class="helper-text">Determines building department and code variations.</div>
+  <select data-field="county">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Salt Lake">Salt Lake</option>
+    <option value="Utah">Utah</option>
+    <option value="Davis">Davis</option>
+    <option value="Weber">Weber</option>
+    <option value="Cache">Cache</option>
+    <option value="Washington">Washington</option>
+    <option value="Iron">Iron</option>
+    <option value="Summit">Summit</option>
+    <option value="Wasatch">Wasatch</option>
+    <option value="Tooele">Tooele</option>
+    <option value="Box Elder">Box Elder</option>
+    <option value="Other">Other</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Building Type</div>
+  <div class="helper-text">Affects occupancy classification, access logistics, and noise/debris constraints.</div>
+  <select data-field="building_type">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Office">Office</option>
+    <option value="Retail">Retail</option>
+    <option value="Warehouse">Warehouse</option>
+    <option value="Industrial">Industrial</option>
+    <option value="Multi-Unit Residential">Multi-Unit Residential</option>
+    <option value="Restaurant">Restaurant</option>
+    <option value="Medical/Healthcare">Medical/Healthcare</option>
+    <option value="School/Education">School/Education</option>
+    <option value="Church/Religious">Church/Religious</option>
+    <option value="Government">Government</option>
+    <option value="Mixed Use">Mixed Use</option>
+    <option value="Other">Other</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Year Built</div>
+  <div class="helper-text">Pre-1980: asbestos risk in BUR systems. Age affects deck condition and insulation type.</div>
+  <textarea data-field="year_built" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Number of Stories</div>
+  <div class="helper-text">Affects access logistics, crane requirements, and material staging.</div>
+  <select data-field="num_stories">
+    <option value="-- Select --">-- Select --</option>
+    <option value="1">1</option>
+    <option value="2">2</option>
+    <option value="3">3</option>
+    <option value="4">4</option>
+    <option value="5+">5+</option>
+  </select>
+</div>
+<div class="field-unit">
+  <div class="field-label">Building Height (approx ft)</div>
+  <div class="helper-text">Determines equipment needs and safety requirements.</div>
+  <input type="number" data-field="building_height" placeholder="">
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Total Building Sq Ft</div>
+  <div class="helper-text">Overall building footprint for scale reference.</div>
+  <input type="number" data-field="total_bldg_sqft" placeholder="Approximate">
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Elevation (Approx. Feet)</div>
+  <div class="helper-text">UV intensity increases 20-25% at Utah altitude. Affects membrane selection and adhesive performance.</div>
+  <input type="number" data-field="elevation_ft" placeholder="e.g. 4500">
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Parcel Number / Tax ID</div>
+  <div class="helper-text">For permit applications and building department records.</div>
+  <textarea data-field="parcel_number" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+
+<div id="s02_prop_extras"></div>
+<button class="add-item-btn" onclick="addItem('s02_prop_extras','Property Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Property Detail</button>
+</div></div>
+<div class="field-group"><div class="field-group-header">Occupancy &amp; Operations</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Building Occupied During Work?</div>
+  <div class="helper-text">Occupied buildings require noise control, debris containment, and phased work plans.</div>
+  <select data-field="occupied_during">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Yes - Fully Occupied">Yes - Fully Occupied</option>
+    <option value="Yes - Partially Occupied">Yes - Partially Occupied</option>
+    <option value="No - Vacant">No - Vacant</option>
+    <option value="Varies by Area">Varies by Area</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Occupancy Hours</div>
+  <div class="helper-text">When are tenants/staff present? Affects work scheduling.</div>
+  <textarea data-field="occupancy_hours" placeholder="e.g. M-F 8am-6pm, Restaurant open evenings" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Noise / Vibration Restrictions</div>
+  <div class="helper-text">Some tenants have strict noise requirements (medical, recording studios, etc.).</div>
+  <textarea data-field="noise_restrictions" placeholder="Describe any restrictions" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Interior Operations Below Roof</div>
+  <div class="helper-text">What's directly below the roof area? Sensitive equipment, inventory, patients?</div>
+  <textarea data-field="interior_operations" placeholder="e.g. Server room, restaurant kitchen, retail floor" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+
+<div id="s02_occupancy_extras"></div>
+<button class="add-item-btn" onclick="addItem('s02_occupancy_extras','Occupancy Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Occupancy Detail</button>
+</div></div>
+<div class="field-group"><div class="field-group-header">Project Overview</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Project Type</div>
+  <div class="helper-text">Determines scope structure — fundamentally different approaches.</div>
+  <select data-field="project_type">
+    <option value="-- Select --">-- Select --</option>
+    <option value="New Construction">New Construction</option>
+    <option value="Full Tear-Off & Replace">Full Tear-Off & Replace</option>
+    <option value="Recover / Overlay">Recover / Overlay</option>
+    <option value="Repair Only">Repair Only</option>
+    <option value="Maintenance Program">Maintenance Program</option>
+    <option value="Coating / Restoration">Coating / Restoration</option>
+    <option value="Other">Other</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Budget Range</div>
+  <div class="helper-text">Used to calibrate system recommendations. Not shared with contractors.</div>
+  <select data-field="budget_range">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Under $25K">Under $25K</option>
+    <option value="$25K-$50K">$25K-$50K</option>
+    <option value="$50K-$100K">$50K-$100K</option>
+    <option value="$100K-$250K">$100K-$250K</option>
+    <option value="$250K-$500K">$250K-$500K</option>
+    <option value="$500K-$1M">$500K-$1M</option>
+    <option value="$1M+">$1M+</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Desired Start Date</div>
+  <div class="helper-text">Scheduling — weather windows matter for membrane installation.</div>
+  <textarea data-field="start_date" placeholder="Month / Year" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+<div class="field-unit">
+  <div class="field-label">Desired Completion Date</div>
+  <div class="helper-text">Deadline constraints — tenant move-in, lease requirements, etc.</div>
+  <textarea data-field="completion_date" placeholder="Month / Year" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Insurance Claim?</div>
+  <div class="helper-text">Storm damage — adjuster coordination affects documentation scope.</div>
+  <select data-field="insurance_claim">
+    <option value="-- Select --">-- Select --</option>
+    <option value="No">No</option>
+    <option value="Yes - Filed">Yes - Filed</option>
+    <option value="Yes - Pending">Yes - Pending</option>
+    <option value="Yes - Approved">Yes - Approved</option>
+    <option value="Planning to File">Planning to File</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Insurance Claim Number</div>
+  <div class="helper-text">For claim coordination and documentation.</div>
+  <textarea data-field="insurance_claim_number" placeholder="If applicable" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Warranty Level Desired</div>
+  <div class="helper-text">NDL (No Dollar Limit) warranties require manufacturer inspection during installation.</div>
+  <select data-field="warranty_level">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Standard (10-15 year)">Standard (10-15 year)</option>
+    <option value="Extended (20 year)">Extended (20 year)</option>
+    <option value="NDL - No Dollar Limit (20-30 year)">NDL - No Dollar Limit (20-30 year)</option>
+    <option value="No Preference">No Preference</option>
+    <option value="Owner to Decide">Owner to Decide</option>
+  </select>
+</div>
+</div>
+
+<div id="s02_proj_extras"></div>
+<button class="add-item-btn" onclick="addItem('s02_proj_extras','Project Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Project Detail</button>
+</div></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Project type determines scope structure. Occupied buildings trigger phasing plan and interior protection scope. Warranty level drives manufacturer inspection requirements and installation specifications. Budget range calibrates system recommendations (TPO vs. PVC vs. premium systems).</div>
+</div>
+<div class="section-block" id="s03" data-section="s03">
+  <div class="section-header"><div class="section-number">3</div><h2 class="section-title">Existing Roof Assessment</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> This section documents the current roof system. Existing system type, age, and condition determine whether tear-off, recover, or repair is appropriate. Core cut and moisture scan data are the most critical diagnostic tools for commercial roofs — without them, hidden insulation damage drives unexpected costs.</div>
+<div class="field-group"><div class="field-group-header">Existing System</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Current Roof System Type</div>
+  <div class="helper-text">What membrane system is currently installed?</div>
+  <select data-field="current_system">
+    <option value="-- Select --">-- Select --</option>
+    <option value="TPO">TPO</option>
+    <option value="EPDM">EPDM</option>
+    <option value="PVC">PVC</option>
+    <option value="Modified Bitumen">Modified Bitumen</option>
+    <option value="Built-Up (BUR)">Built-Up (BUR)</option>
+    <option value="Metal">Metal</option>
+    <option value="Spray Polyurethane Foam (SPF)">Spray Polyurethane Foam (SPF)</option>
+    <option value="Ballasted">Ballasted</option>
+    <option value="Coating Over Existing">Coating Over Existing</option>
+    <option value="Unknown">Unknown</option>
+    <option value="Multiple Systems">Multiple Systems</option>
+    <option value="Other">Other</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">System Age (years)</div>
+  <div class="helper-text">How old is the current roof system?</div>
+  <textarea data-field="system_age" placeholder="Approximate years" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+<div class="field-unit">
+  <div class="field-label">Original Manufacturer</div>
+  <div class="helper-text">Affects warranty history and compatibility for recover.</div>
+  <textarea data-field="system_manufacturer" placeholder="If known" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Membrane Thickness (if known)</div>
+  <div class="helper-text">Thicker membranes last longer. 60 mil is standard, 80 mil is premium.</div>
+  <textarea data-field="membrane_thickness" placeholder="e.g. 60 mil TPO" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Overall Condition Rating</div>
+  <div class="helper-text">Quick assessment of the existing system.</div>
+  <select data-field="roof_condition">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Good - Cosmetic Issues Only">Good - Cosmetic Issues Only</option>
+    <option value="Fair - Aging but Functional">Fair - Aging but Functional</option>
+    <option value="Poor - Active Problems">Poor - Active Problems</option>
+    <option value="Failed - Multiple Active Leaks">Failed - Multiple Active Leaks</option>
+    <option value="End of Life - Full Replacement Needed">End of Life - Full Replacement Needed</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Number of Existing Layers</div>
+  <div class="helper-text">Determines recover eligibility. Most codes allow max 2 roof systems before mandatory tear-off.</div>
+  <select data-field="existing_layers">
+    <option value="-- Select --">-- Select --</option>
+    <option value="1 System">1 System</option>
+    <option value="2 Systems (Max for Recover)">2 Systems (Max for Recover)</option>
+    <option value="3+ Systems (Tear-Off Required)">3+ Systems (Tear-Off Required)</option>
+    <option value="Unknown">Unknown</option>
+  </select>
+</div>
+</div>
+
+<div id="s03_system_extras"></div>
+<button class="add-item-btn" onclick="addItem('s03_system_extras','System Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add System Detail</button>
+</div></div>
+<div class="field-group"><div class="field-group-header">Condition Assessment</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Known Active Leaks?</div>
+  <div class="helper-text">Active leaks indicate membrane failure and potential insulation damage.</div>
+  <select data-field="active_leaks">
+    <option value="-- Select --">-- Select --</option>
+    <option value="No Known Leaks">No Known Leaks</option>
+    <option value="Yes - 1-2 Locations">Yes - 1-2 Locations</option>
+    <option value="Yes - 3-5 Locations">Yes - 3-5 Locations</option>
+    <option value="Yes - Widespread">Yes - Widespread</option>
+    <option value="Unknown">Unknown</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Leak Locations</div>
+  <div class="helper-text">Describe or mark on roof diagram — indicates wet insulation zones.</div>
+  <textarea data-field="leak_locations" placeholder="Describe locations — e.g., above server room, northwest corner near drain"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Ponding Water Areas?</div>
+  <div class="helper-text">Standing water should drain within 48 hours. Ponding damages membrane and adds structural load.</div>
+  <select data-field="ponding_water">
+    <option value="-- Select --">-- Select --</option>
+    <option value="No Ponding Observed">No Ponding Observed</option>
+    <option value="Minor - Small Areas">Minor - Small Areas</option>
+    <option value="Moderate - Multiple Areas">Moderate - Multiple Areas</option>
+    <option value="Severe - Large Standing Water">Severe - Large Standing Water</option>
+    <option value="Unknown">Unknown</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Ponding Location Details</div>
+  <div class="helper-text">Map ponding zones — these drive tapered insulation scope.</div>
+  <textarea data-field="ponding_details" placeholder="Describe ponding locations, approximate area, and depth"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Membrane Condition Details</div>
+  <div class="helper-text">Splits, seam failures, blistering, punctures, UV degradation, shrinkage.</div>
+  <textarea data-field="membrane_condition" placeholder="Describe specific membrane issues — type, location, severity"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Seam Condition</div>
+  <div class="helper-text">Heat-welded seams (TPO/PVC) or adhesive seams (EPDM) — condition assessment.</div>
+  <select data-field="seam_condition">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Good - Intact">Good - Intact</option>
+    <option value="Fair - Minor Separation">Fair - Minor Separation</option>
+    <option value="Poor - Multiple Failures">Poor - Multiple Failures</option>
+    <option value="Cannot Assess">Cannot Assess</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Previous Repairs Visible?</div>
+  <div class="helper-text">Patches, coatings, caulk repairs — indicates problem history.</div>
+  <textarea data-field="previous_repairs" placeholder="Describe repair types and locations" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Interior Leak Evidence</div>
+  <div class="helper-text">Ceiling stains, active drips, mold below roof — from inside the building.</div>
+  <select data-field="interior_evidence">
+    <option value="-- Select --">-- Select --</option>
+    <option value="None Observed">None Observed</option>
+    <option value="Minor Staining">Minor Staining</option>
+    <option value="Active Drips">Active Drips</option>
+    <option value="Mold/Moisture Damage">Mold/Moisture Damage</option>
+    <option value="Cannot Inspect Interior">Cannot Inspect Interior</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Interior Leak Details</div>
+  <div class="helper-text">Specific locations, severity, tenant complaints.</div>
+  <textarea data-field="interior_leak_details" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+
+<div id="s03_condition_extras"></div>
+<button class="add-item-btn" onclick="addItem('s03_condition_extras','Condition Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Condition Detail</button>
+</div></div>
+<div class="field-group"><div class="field-group-header">Core Samples &amp; Moisture Scan</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Core Samples Taken?</div>
+  <div class="helper-text">Core cuts reveal existing layers, insulation type/condition, deck type, and moisture presence.</div>
+  <select data-field="core_samples">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Not Yet">Not Yet</option>
+    <option value="Yes - By Collector">Yes - By Collector</option>
+    <option value="Yes - By Previous Inspector">Yes - By Previous Inspector</option>
+    <option value="Scheduled">Scheduled</option>
+    <option value="Not Applicable (New Construction)">Not Applicable (New Construction)</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Core Sample Results</div>
+  <div class="helper-text">Document each core — location, layers found, insulation type, moisture, deck type.</div>
+  <textarea data-field="core_results" placeholder="Core 1: Location, layers, insulation type, moisture Y/N, deck type"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Infrared / Nuclear Moisture Scan Done?</div>
+  <div class="helper-text">Identifies wet insulation beneath intact membrane — invisible from surface.</div>
+  <select data-field="moisture_scan">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Not Yet">Not Yet</option>
+    <option value="Yes - Infrared">Yes - Infrared</option>
+    <option value="Yes - Nuclear">Yes - Nuclear</option>
+    <option value="Scheduled">Scheduled</option>
+    <option value="Not Applicable">Not Applicable</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Moisture Scan Results</div>
+  <div class="helper-text">Percentage of wet insulation, locations, severity.</div>
+  <textarea data-field="moisture_results" placeholder="Describe wet areas — location, approximate sq ft, severity"></textarea>
+</div>
+</div>
+
+<div id="s03_core_extras"></div>
+<button class="add-item-btn" onclick="addItem('s03_core_extras','Diagnostic Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Diagnostic Detail</button>
+</div></div>
+</div>
+<div class="section-block" id="s04" data-section="s04">
+  <div class="section-header"><div class="section-number">4</div><h2 class="section-title">Roof Measurements &amp; Geometry</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Roof area in square feet is the primary cost driver for commercial roofing. Unlike residential (measured in squares), commercial is priced per square foot. Perimeter length drives edge metal quantities. Multiple roof levels require separate measurements.</div>
+<div class="field-group"><div class="field-group-header">Roof Measurements</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Total Roof Area (sq ft)</div>
+  <div class="helper-text">Primary cost driver — material and labor quantity. Include all roof sections.</div>
+  <input type="number" data-field="roof_sqft" placeholder="Total square feet">
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Number of Roof Sections / Levels</div>
+  <div class="helper-text">Multi-level roofs require separate measurements and transitions.</div>
+  <input type="number" data-field="roof_sections" placeholder="e.g. 3">
+</div>
+<div class="field-unit">
+  <div class="field-label">Roof Type</div>
+  <div class="helper-text">Flat, low-slope, or combination.</div>
+  <select data-field="roof_type">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Flat (0-1/4:12)">Flat (0-1/4:12)</option>
+    <option value="Low Slope (1/4:12 to 2:12)">Low Slope (1/4:12 to 2:12)</option>
+    <option value="Combination">Combination</option>
+    <option value="Steep Sections Present">Steep Sections Present</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Roof Section Details</div>
+  <div class="helper-text">For multi-section roofs: describe each section with area, height, and current system.</div>
+  <textarea data-field="section_details" placeholder="Section 1: 5,000 sf, main building, TPO
+Section 2: 2,000 sf, addition, EPDM"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Total Perimeter Length (linear ft)</div>
+  <div class="helper-text">Drives edge metal, coping, and gravel stop quantities.</div>
+  <input type="number" data-field="perimeter_length" placeholder="">
+</div>
+<div class="field-unit">
+  <div class="field-label">Total Wall Height at Roof (avg ft)</div>
+  <div class="helper-text">Parapet wall height — affects flashing scope.</div>
+  <input type="number" data-field="parapet_height" placeholder="">
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Parapet Wall Condition</div>
+  <div class="helper-text">Parapet walls need coping and flashing. Deteriorated walls = water entry path.</div>
+  <select data-field="parapet_condition">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Good">Good</option>
+    <option value="Fair">Fair</option>
+    <option value="Poor - Cracking/Deterioration">Poor - Cracking/Deterioration</option>
+    <option value="No Parapet (Edge Metal Only)">No Parapet (Edge Metal Only)</option>
+    <option value="Mixed">Mixed</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Current Slope / Drainage Direction</div>
+  <div class="helper-text">Is there existing positive slope, or is the roof dead-flat?</div>
+  <select data-field="current_slope">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Positive Slope - Drains Well">Positive Slope - Drains Well</option>
+    <option value="Minimal Slope - Slow Drainage">Minimal Slope - Slow Drainage</option>
+    <option value="Flat - No Slope">Flat - No Slope</option>
+    <option value="Reverse Slope - Ponding">Reverse Slope - Ponding</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Roof Access</div>
+  <div class="helper-text">How do crews and materials get to the roof?</div>
+  <select data-field="roof_access">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Interior Stairwell">Interior Stairwell</option>
+    <option value="Roof Hatch">Roof Hatch</option>
+    <option value="Fixed Ladder">Fixed Ladder</option>
+    <option value="No Fixed Access (Ladder Required)">No Fixed Access (Ladder Required)</option>
+    <option value="Multiple Access Points">Multiple Access Points</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Roof Access Details</div>
+  <div class="helper-text">Location, size limitations, key/code requirements.</div>
+  <textarea data-field="access_details" placeholder="e.g. Roof hatch on north side, 3x3 opening, keyed" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Material Staging Area</div>
+  <div class="helper-text">Where will materials be staged? Ground vs. roof. Crane needed?</div>
+  <select data-field="staging">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Ground Level - Lift Required">Ground Level - Lift Required</option>
+    <option value="Roof Level - Hatch/Crane">Roof Level - Hatch/Crane</option>
+    <option value="Adjacent Roof Level">Adjacent Roof Level</option>
+    <option value="Street/Parking Lot">Street/Parking Lot</option>
+    <option value="Limited Space">Limited Space</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Crane Access?</div>
+  <div class="helper-text">Heavy insulation and membrane rolls may require crane. Is there crane access?</div>
+  <select data-field="crane_access">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Not Needed">Not Needed</option>
+    <option value="Yes - Clear Access">Yes - Clear Access</option>
+    <option value="Possible - Limited">Possible - Limited</option>
+    <option value="No - Too Confined">No - Too Confined</option>
+    <option value="TBD">TBD</option>
+  </select>
+</div>
+</div>
+
+<div id="s04_measure_extras"></div>
+<button class="add-item-btn" onclick="addItem('s04_measure_extras','Measurement')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Measurement</button>
+</div></div>
+</div>
+<div class="section-block" id="s05" data-section="s05">
+  <div class="section-header"><div class="section-number">5</div><h2 class="section-title">Rooftop Equipment &amp; Penetrations</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Every rooftop unit, penetration, and pipe requires specific flashing scope. HVAC units on curbs are the most complex and expensive flashing details on a commercial roof. Missing equipment data means flashing scope will be incomplete — the #1 source of commercial roof leaks.</div>
+<div class="field-group"><div class="field-group-header">HVAC &amp; Mechanical Equipment</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Number of HVAC / RTUs on Roof</div>
+  <div class="helper-text">Each rooftop unit needs curb flashing. Curbs must be minimum 8 inches above membrane.</div>
+  <input type="number" data-field="hvac_count" placeholder="">
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">HVAC Unit Details</div>
+  <div class="helper-text">Size, condition, curb height, isolation needed. Note any that will be replaced during roofing.</div>
+  <textarea data-field="hvac_details" placeholder="Unit 1: 5-ton, south side, curb 10 inches, good condition
+Unit 2: 3-ton, center, curb 6 inches — needs raising"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Exhaust Fan Count</div>
+  <div class="helper-text">Kitchen, bathroom, industrial exhaust — each needs flashing.</div>
+  <input type="number" data-field="exhaust_fan_count" placeholder="">
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Exhaust Fan Details</div>
+  <div class="helper-text">Sizes, types, condition. Note any vibration concerns.</div>
+  <textarea data-field="exhaust_details" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">HVAC Units to be Protected During Work?</div>
+  <div class="helper-text">Operating HVAC during tear-off requires protection from debris and dust.</div>
+  <select data-field="hvac_protection">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Yes - All Units Operating">Yes - All Units Operating</option>
+    <option value="Yes - Some Units">Yes - Some Units</option>
+    <option value="No - Can Be Shut Down">No - Can Be Shut Down</option>
+    <option value="N/A">N/A</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">HVAC Coordination Required?</div>
+  <div class="helper-text">Will HVAC contractor need to disconnect/reconnect units during roofing?</div>
+  <select data-field="hvac_coordination">
+    <option value="-- Select --">-- Select --</option>
+    <option value="No">No</option>
+    <option value="Yes - Disconnect/Reconnect">Yes - Disconnect/Reconnect</option>
+    <option value="Yes - Raising Curbs">Yes - Raising Curbs</option>
+    <option value="Yes - Unit Replacement During Re-Roof">Yes - Unit Replacement During Re-Roof</option>
+    <option value="Unknown">Unknown</option>
+  </select>
+</div>
+</div>
+
+<div id="s05_hvac_extras"></div>
+<button class="add-item-btn" onclick="addItem('s05_hvac_extras','HVAC Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add HVAC Detail</button>
+</div></div>
+<div class="field-group"><div class="field-group-header">Penetrations &amp; Other Equipment</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Pipe Penetrations (count)</div>
+  <div class="helper-text">Plumbing vents, gas lines, conduit — each needs flashing.</div>
+  <input type="number" data-field="pipe_pen_count" placeholder="">
+</div>
+<div class="field-unit">
+  <div class="field-label">Conduit Penetrations (count)</div>
+  <div class="helper-text">Electrical conduit, data lines, solar connections.</div>
+  <input type="number" data-field="conduit_pen_count" placeholder="">
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Skylight / Smoke Hatch Count</div>
+  <div class="helper-text">Each needs curb flashing — similar to HVAC curbs.</div>
+  <input type="number" data-field="skylight_count" placeholder="">
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Roof Access Hatches</div>
+  <div class="helper-text">Count and condition — may need replacement during re-roof.</div>
+  <input type="number" data-field="hatch_count" placeholder="">
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Gas Lines on Roof?</div>
+  <div class="helper-text">Gas lines to HVAC units need clearance and proper support.</div>
+  <select data-field="gas_lines">
+    <option value="-- Select --">-- Select --</option>
+    <option value="No">No</option>
+    <option value="Yes">Yes</option>
+    <option value="Unknown">Unknown</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Lightning Protection System?</div>
+  <div class="helper-text">Must be coordinated with roofing — cables embedded in membrane or above.</div>
+  <select data-field="lightning_protection">
+    <option value="-- Select --">-- Select --</option>
+    <option value="No">No</option>
+    <option value="Yes">Yes</option>
+    <option value="Unknown">Unknown</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Rooftop Solar Panels?</div>
+  <div class="helper-text">Removal/reinstall coordination with licensed electrician.</div>
+  <select data-field="solar_panels">
+    <option value="-- Select --">-- Select --</option>
+    <option value="No">No</option>
+    <option value="Yes">Yes</option>
+    <option value="Planned">Planned</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Solar Panel Details</div>
+  <div class="helper-text">Count, mounting type, installer, warranty concerns.</div>
+  <textarea data-field="solar_details" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Other Rooftop Equipment</div>
+  <div class="helper-text">Satellite dishes, antennas, signage, fall protection anchors, etc.</div>
+  <textarea data-field="other_equipment" placeholder="Describe all additional rooftop equipment"></textarea>
+</div>
+</div>
+
+<div id="s05_pen_extras"></div>
+<button class="add-item-btn" onclick="addItem('s05_pen_extras','Penetration Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Penetration Detail</button>
+</div></div>
+<div class="field-group"><div class="field-group-header">Curb &amp; Walkpad Assessment</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Equipment Curb Heights Adequate?</div>
+  <div class="helper-text">Code requires minimum 8 inches above membrane. Low curbs must be raised.</div>
+  <select data-field="curb_heights">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Yes - All 8"+">Yes - All 8"+</option>
+    <option value="Some Below 8" - Need Raising">Some Below 8" - Need Raising</option>
+    <option value="Most Below 8"">Most Below 8"</option>
+    <option value="Cannot Assess">Cannot Assess</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Equipment Isolation Curbs Needed?</div>
+  <div class="helper-text">Vibrating equipment (HVAC compressors) can damage membrane without isolation.</div>
+  <select data-field="isolation_curbs">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Not Needed">Not Needed</option>
+    <option value="Yes - Some Units">Yes - Some Units</option>
+    <option value="Yes - All Units">Yes - All Units</option>
+    <option value="Unknown">Unknown</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Walkway Pads Needed?</div>
+  <div class="helper-text">Walkpads protect membrane around equipment that requires regular maintenance access.</div>
+  <select data-field="walkpads_needed">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Not Needed">Not Needed</option>
+    <option value="Yes - To HVAC Units">Yes - To HVAC Units</option>
+    <option value="Yes - To All Equipment">Yes - To All Equipment</option>
+    <option value="Yes - Full Traffic Path">Yes - Full Traffic Path</option>
+    <option value="Unknown">Unknown</option>
+  </select>
+</div>
+</div>
+
+<div id="s05_curb_extras"></div>
+<button class="add-item-btn" onclick="addItem('s05_curb_extras','Curb Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Curb Detail</button>
+</div></div>
+</div>
+<div class="section-block" id="s06" data-section="s06">
+  <div class="section-header"><div class="section-number">6</div><h2 class="section-title">Drainage Assessment</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Drainage is the #1 longevity factor for commercial flat roofs. Ponding water + Utah freeze-thaw = membrane damage, structural loading, and accelerated failure. The AI uses drainage data to specify tapered insulation systems and drain modifications. Without this section, drainage design cannot be scoped.</div>
+<div class="field-group"><div class="field-group-header">Drainage System</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Primary Drainage Type</div>
+  <div class="helper-text">How does water currently leave the roof?</div>
+  <select data-field="drain_type_primary">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Internal Roof Drains">Internal Roof Drains</option>
+    <option value="Scuppers">Scuppers</option>
+    <option value="Gutters">Gutters</option>
+    <option value="Combination">Combination</option>
+    <option value="No Formal Drainage">No Formal Drainage</option>
+    <option value="Unknown">Unknown</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Internal Drain Count</div>
+  <div class="helper-text">Number of internal roof drains (each needs flashing and connection verification).</div>
+  <input type="number" data-field="internal_drain_count" placeholder="">
+</div>
+<div class="field-unit">
+  <div class="field-label">Scupper Count</div>
+  <div class="helper-text">Number of scuppers (wall openings for water exit).</div>
+  <input type="number" data-field="scupper_count" placeholder="">
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Drain Condition</div>
+  <div class="helper-text">Are existing drains functional? Clogged, damaged, undersized?</div>
+  <select data-field="drain_condition">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Good - Clear and Functional">Good - Clear and Functional</option>
+    <option value="Fair - Some Need Cleaning/Repair">Fair - Some Need Cleaning/Repair</option>
+    <option value="Poor - Multiple Clogged/Damaged">Poor - Multiple Clogged/Damaged</option>
+    <option value="Failed - Not Draining">Failed - Not Draining</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Drain Details</div>
+  <div class="helper-text">Size, location, condition of each drain and scupper. Note any that need replacement.</div>
+  <textarea data-field="drain_details" placeholder="Drain 1: 4-inch, center of main roof, clogged
+Scupper 1: 6x6, west wall, functional"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Secondary / Overflow Drainage?</div>
+  <div class="helper-text">Code requires secondary drainage (overflow scuppers or drains) on commercial roofs.</div>
+  <select data-field="overflow_drainage">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Yes - Overflow Scuppers">Yes - Overflow Scuppers</option>
+    <option value="Yes - Secondary Drains">Yes - Secondary Drains</option>
+    <option value="No - None Present">No - None Present</option>
+    <option value="Unknown">Unknown</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Ponding Water Areas</div>
+  <div class="helper-text">Where does water stand for more than 48 hours after rain?</div>
+  <textarea data-field="ponding_areas" placeholder="Describe ponding zones — location, approximate area (sq ft), estimated depth"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Additional Drains Needed?</div>
+  <div class="helper-text">Will the new system require additional drains or scuppers to eliminate ponding?</div>
+  <select data-field="add_drains">
+    <option value="-- Select --">-- Select --</option>
+    <option value="No">No</option>
+    <option value="Yes - Additional Drains">Yes - Additional Drains</option>
+    <option value="Yes - Additional Scuppers">Yes - Additional Scuppers</option>
+    <option value="Yes - Both">Yes - Both</option>
+    <option value="TBD - Needs Engineering">TBD - Needs Engineering</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Tapered Insulation Needed?</div>
+  <div class="helper-text">Creates positive slope (1/4 inch per foot minimum) to eliminate ponding. Major cost item.</div>
+  <select data-field="tapered_insulation">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Not Needed - Adequate Slope">Not Needed - Adequate Slope</option>
+    <option value="Yes - Partial Areas">Yes - Partial Areas</option>
+    <option value="Yes - Entire Roof">Yes - Entire Roof</option>
+    <option value="TBD - Needs Drainage Study">TBD - Needs Drainage Study</option>
+  </select>
+</div>
+</div>
+
+<div id="s06_drain_extras"></div>
+<button class="add-item-btn" onclick="addItem('s06_drain_extras','Drainage Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Drainage Detail</button>
+</div></div>
+</div>
+<div class="section-block" id="s07" data-section="s07">
+  <div class="section-header"><div class="section-number">7</div><h2 class="section-title">Deck &amp; Structural Assessment</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Deck type determines attachment method (mechanically fastened vs. adhered). Structural capacity determines whether heavier systems (tapered insulation, ballasted) are feasible. Adding insulation weight may require structural engineer review — the AI flags this when weight increases exceed typical tolerances.</div>
+<div class="field-group"><div class="field-group-header">Roof Deck &amp; Structure</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Deck Type</div>
+  <div class="helper-text">Determines insulation and membrane attachment method.</div>
+  <select data-field="deck_type">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Metal (Steel)">Metal (Steel)</option>
+    <option value="Concrete">Concrete</option>
+    <option value="Wood (Plywood/OSB)">Wood (Plywood/OSB)</option>
+    <option value="Tectum/Lightweight Concrete">Tectum/Lightweight Concrete</option>
+    <option value="Gypsum">Gypsum</option>
+    <option value="Unknown">Unknown</option>
+    <option value="Other">Other</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Deck Condition</div>
+  <div class="helper-text">Assessed via core cuts, visual inspection from below, or observation during tear-off.</div>
+  <select data-field="deck_condition">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Good - Structurally Sound">Good - Structurally Sound</option>
+    <option value="Fair - Minor Issues">Fair - Minor Issues</option>
+    <option value="Poor - Needs Repair">Poor - Needs Repair</option>
+    <option value="Cannot Assess Yet">Cannot Assess Yet</option>
+    <option value="N/A (New Construction)">N/A (New Construction)</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Deck Condition Details</div>
+  <div class="helper-text">Rust, corrosion, rot, deflection, damage locations.</div>
+  <textarea data-field="deck_details" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Structural Capacity Concern?</div>
+  <div class="helper-text">Adding tapered insulation or switching to heavier system may exceed structural capacity.</div>
+  <select data-field="structural_concern">
+    <option value="-- Select --">-- Select --</option>
+    <option value="No Concern">No Concern</option>
+    <option value="Possible - Adding Weight">Possible - Adding Weight</option>
+    <option value="Yes - Engineer Review Needed">Yes - Engineer Review Needed</option>
+    <option value="Already Reviewed - Adequate">Already Reviewed - Adequate</option>
+    <option value="Already Reviewed - Reinforcement Needed">Already Reviewed - Reinforcement Needed</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Structural Engineer Report Available?</div>
+  <div class="helper-text">Has a structural assessment been done for the new system weight?</div>
+  <select data-field="structural_report">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Not Needed">Not Needed</option>
+    <option value="Not Yet - Needs Assessment">Not Yet - Needs Assessment</option>
+    <option value="Yes - Available">Yes - Available</option>
+    <option value="In Progress">In Progress</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Interior Deck Accessible?</div>
+  <div class="helper-text">Can the underside of the roof deck be inspected from inside the building?</div>
+  <select data-field="deck_accessible_below">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Yes - Open Ceiling">Yes - Open Ceiling</option>
+    <option value="Yes - Drop Ceiling (Removable)">Yes - Drop Ceiling (Removable)</option>
+    <option value="No - Finished Ceiling">No - Finished Ceiling</option>
+    <option value="Partial Access">Partial Access</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Deck Inspection from Below Notes</div>
+  <div class="helper-text">Moisture stains, deflection, rust, corroded fasteners, daylight visible.</div>
+  <textarea data-field="deck_below_notes" placeholder="Describe underside condition"></textarea>
+</div>
+</div>
+
+<div id="s07_deck_extras"></div>
+<button class="add-item-btn" onclick="addItem('s07_deck_extras','Deck Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Deck Detail</button>
+</div></div>
+</div>
+<div class="section-block" id="s08" data-section="s08">
+  <div class="section-header"><div class="section-number">8</div><h2 class="section-title">Utah-Specific Conditions &amp; Energy Code</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Commercial roofing in Utah faces extreme thermal cycling (-20°F to 170°F+ surface temps), UV degradation at altitude, snow ponding, and wind uplift. Energy code requires specific R-values for commercial re-roofing. The AI cross-references all of these to specify the appropriate membrane system, insulation, and installation method.</div>
+<div class="field-group"><div class="field-group-header">Utah Environmental Factors</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Snow Load at Location (psf)</div>
+  <div class="helper-text">Affects structural design and drainage urgency. Valley: 30-50 psf. Benches: 50-70 psf. Mountains: 80-150+ psf.</div>
+  <input type="number" data-field="snow_load" placeholder="psf">
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Thermal Cycling History</div>
+  <div class="helper-text">Membrane splitting or seam failure from expansion/contraction cycles.</div>
+  <select data-field="thermal_cycling">
+    <option value="-- Select --">-- Select --</option>
+    <option value="No Known Issues">No Known Issues</option>
+    <option value="Minor - Some Seam Movement">Minor - Some Seam Movement</option>
+    <option value="Moderate - Seam Failures">Moderate - Seam Failures</option>
+    <option value="Severe - Membrane Splitting">Severe - Membrane Splitting</option>
+    <option value="Unknown">Unknown</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">UV Exposure Level</div>
+  <div class="helper-text">Utah altitude increases UV 20-25%. Affects membrane selection and degradation rate.</div>
+  <select data-field="uv_exposure">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Normal">Normal</option>
+    <option value="Elevated (5000+ ft, light-colored membrane)">Elevated (5000+ ft, light-colored membrane)</option>
+    <option value="Extreme (6000+ ft, dark membrane, full exposure)">Extreme (6000+ ft, dark membrane, full exposure)</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Wind Exposure</div>
+  <div class="helper-text">Commercial roofs require wind uplift calculations per ASCE 7. Corner/perimeter zones need more fasteners.</div>
+  <select data-field="wind_exposure">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Normal">Normal</option>
+    <option value="Elevated (Open Area, Taller Building)">Elevated (Open Area, Taller Building)</option>
+    <option value="High (Canyon Mouth, Ridgeline)">High (Canyon Mouth, Ridgeline)</option>
+    <option value="Extreme (Documented High Winds)">Extreme (Documented High Winds)</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Hail History</div>
+  <div class="helper-text">Recent hail damage may warrant impact-resistant membrane.</div>
+  <select data-field="hail_history">
+    <option value="-- Select --">-- Select --</option>
+    <option value="No History">No History</option>
+    <option value="Minor Hail History">Minor Hail History</option>
+    <option value="Recent Hail Damage">Recent Hail Damage</option>
+    <option value="Frequent Hail Area">Frequent Hail Area</option>
+    <option value="Unknown">Unknown</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Hail Notes</div>
+  <div class="helper-text">Date of last event, damage documentation, insurance status.</div>
+  <textarea data-field="hail_notes" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+
+<div id="s08_env_extras"></div>
+<button class="add-item-btn" onclick="addItem('s08_env_extras','Environmental Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Environmental Detail</button>
+</div></div>
+<div class="field-group"><div class="field-group-header">Energy Code &amp; Compliance</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Energy Code R-Value Requirement</div>
+  <div class="helper-text">Utah IECC requires minimum R-25 to R-30 for low-slope commercial roofs (Climate Zone 5/6). Re-roofing triggers compliance.</div>
+  <select data-field="energy_rvalue">
+    <option value="-- Select --">-- Select --</option>
+    <option value="R-25 (Minimum)">R-25 (Minimum)</option>
+    <option value="R-30">R-30</option>
+    <option value="R-35">R-35</option>
+    <option value="R-40+">R-40+</option>
+    <option value="TBD - Needs Code Review">TBD - Needs Code Review</option>
+    <option value="Existing Meets Code">Existing Meets Code</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Current Insulation R-Value (if known)</div>
+  <div class="helper-text">From core cuts or existing documentation. Determines how much needs to be added.</div>
+  <textarea data-field="current_rvalue" placeholder="e.g. R-15 polyiso" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Cool Roof Requirement?</div>
+  <div class="helper-text">Some Utah jurisdictions require high solar reflectance for commercial roofs.</div>
+  <select data-field="cool_roof">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Not Required">Not Required</option>
+    <option value="Required by Code">Required by Code</option>
+    <option value="Desired by Owner">Desired by Owner</option>
+    <option value="Unknown">Unknown</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Fire Rating Requirement</div>
+  <div class="helper-text">UL Class A assembly may be required by code or insurance.</div>
+  <select data-field="fire_rating">
+    <option value="-- Select --">-- Select --</option>
+    <option value="UL Class A Required">UL Class A Required</option>
+    <option value="UL Class B Acceptable">UL Class B Acceptable</option>
+    <option value="No Specific Requirement">No Specific Requirement</option>
+    <option value="Unknown">Unknown</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Building Code Fire Rating Details</div>
+  <div class="helper-text">FM Global requirements, insurance mandates, or local code specifics.</div>
+  <textarea data-field="fire_details" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Local Jurisdiction</div>
+  <div class="helper-text">Building department for permit and energy code enforcement.</div>
+  <textarea data-field="local_jurisdiction" placeholder="City or county building department" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Wind Uplift Zone Requirements</div>
+  <div class="helper-text">ASCE 7 wind uplift zones — corners and perimeters need higher attachment rates.</div>
+  <textarea data-field="wind_uplift_notes" placeholder="e.g. Corner zones: 120 psf, Perimeter: 90 psf, Field: 60 psf" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+
+<div id="s08_code_extras"></div>
+<button class="add-item-btn" onclick="addItem('s08_code_extras','Code Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Code Detail</button>
+</div></div>
+</div>
+<div class="section-block" id="s85" data-section="s85">
+  <div class="section-header"><div class="section-number">8b</div><h2 class="section-title">System Selection &amp; Preferences</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> System selection for commercial roofing is driven by building use, budget, warranty requirements, and Utah climate conditions. TPO and PVC handle thermal cycling well with heat-welded seams. EPDM is cost-effective for large areas. Modified bitumen and BUR offer multi-ply redundancy. The AI cannot generate a material specification without this section.</div>
+<div class="field-group"><div class="field-group-header">System Selection</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Preferred System Type</div>
+  <div class="helper-text">Primary membrane system — or open to recommendation based on conditions.</div>
+  <select data-field="system_pref">
+    <option value="-- Select --">-- Select --</option>
+    <option value="TPO (Thermoplastic Polyolefin)">TPO (Thermoplastic Polyolefin)</option>
+    <option value="EPDM (Rubber)">EPDM (Rubber)</option>
+    <option value="PVC (Polyvinyl Chloride)">PVC (Polyvinyl Chloride)</option>
+    <option value="Modified Bitumen">Modified Bitumen</option>
+    <option value="Built-Up Roofing (BUR)">Built-Up Roofing (BUR)</option>
+    <option value="Spray Polyurethane Foam (SPF)">Spray Polyurethane Foam (SPF)</option>
+    <option value="Metal">Metal</option>
+    <option value="Coating / Restoration">Coating / Restoration</option>
+    <option value="No Preference - Contractor Recommend">No Preference - Contractor Recommend</option>
+    <option value="Other">Other</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Membrane Thickness Preference</div>
+  <div class="helper-text">Thicker = more durable, longer life. 60 mil is standard, 80 mil is premium for TPO/PVC.</div>
+  <select data-field="thickness_pref">
+    <option value="-- Select --">-- Select --</option>
+    <option value="45 mil (Economy)">45 mil (Economy)</option>
+    <option value="60 mil (Standard)">60 mil (Standard)</option>
+    <option value="80 mil (Premium)">80 mil (Premium)</option>
+    <option value="No Preference">No Preference</option>
+    <option value="N/A - Not Membrane System">N/A - Not Membrane System</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Membrane Color</div>
+  <div class="helper-text">White = highest reflectivity (cool roof). Tan/gray = less reflective but hide dirt.</div>
+  <select data-field="membrane_color">
+    <option value="-- Select --">-- Select --</option>
+    <option value="White">White</option>
+    <option value="Tan">Tan</option>
+    <option value="Gray">Gray</option>
+    <option value="No Preference">No Preference</option>
+    <option value="Other">Other</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Attachment Method Preference</div>
+  <div class="helper-text">Mechanically attached is most common. Fully adhered is quieter (wind flutter). Ballasted adds weight.</div>
+  <select data-field="attachment_pref">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Mechanically Attached">Mechanically Attached</option>
+    <option value="Fully Adhered">Fully Adhered</option>
+    <option value="Ballasted">Ballasted</option>
+    <option value="No Preference">No Preference</option>
+    <option value="Per Manufacturer Recommendation">Per Manufacturer Recommendation</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Manufacturer Preference</div>
+  <div class="helper-text">Specific manufacturer if known. Carlisle, Firestone, GAF, Johns Manville, Sika/Sarnafil, etc.</div>
+  <textarea data-field="manufacturer_pref" placeholder="e.g. Carlisle SynTec, Firestone, GAF" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Insulation Type Preference</div>
+  <div class="helper-text">Polyiso is most common. XPS/EPS for ballasted or below-membrane applications.</div>
+  <select data-field="insulation_pref">
+    <option value="-- Select --">-- Select --</option>
+    <option value="Polyiso (Most Common)">Polyiso (Most Common)</option>
+    <option value="XPS (Extruded Polystyrene)">XPS (Extruded Polystyrene)</option>
+    <option value="EPS (Expanded Polystyrene)">EPS (Expanded Polystyrene)</option>
+    <option value="Hybrid System">Hybrid System</option>
+    <option value="No Preference">No Preference</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Cover Board Preference</div>
+  <div class="helper-text">Cover board protects insulation from membrane foot traffic and improves fire rating.</div>
+  <select data-field="cover_board_pref">
+    <option value="-- Select --">-- Select --</option>
+    <option value="HD Polyiso">HD Polyiso</option>
+    <option value="Gypsum (DensDeck)">Gypsum (DensDeck)</option>
+    <option value="Wood Fiber">Wood Fiber</option>
+    <option value="No Preference">No Preference</option>
+    <option value="Per Manufacturer Spec">Per Manufacturer Spec</option>
+  </select>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">System Notes</div>
+  <div class="helper-text">Any additional system preferences, constraints, or owner requirements.</div>
+  <textarea data-field="system_notes" placeholder=""></textarea>
+</div>
+</div>
+
+<div id="s85_system_extras"></div>
+<button class="add-item-btn" onclick="addItem('s85_system_extras','System Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add System Detail</button>
+</div></div>
+</div>
+<div class="section-block" id="sA" data-section="sA">
+  <div class="section-header"><div class="section-number">A</div><h2 class="section-title">A. Assessment &amp; Design</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Assessment and design scope items define what diagnostic and planning work is included before construction begins. Core cuts, moisture scans, and structural verification are the most critical pre-construction items for commercial roofing — they determine hidden conditions that drive cost.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; A. Assessment &amp; Design</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_a">
+<thead><tr><th style="width:30px">✓</th><th>Scope Item</th><th style="width:40%">Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="scope_a_0_chk"></td>
+<td>Roof survey and core sample (determine existing layers, insulation, deck type)</td>
+<td><textarea data-field="scope_a_0_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_1_chk"></td>
+<td>Moisture scan (infrared or nuclear — locate wet insulation)</td>
+<td><textarea data-field="scope_a_1_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_2_chk"></td>
+<td>Drainage assessment (identify ponding, slope, drain adequacy)</td>
+<td><textarea data-field="scope_a_2_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_3_chk"></td>
+<td>Structural capacity verification (for added weight of new system)</td>
+<td><textarea data-field="scope_a_3_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_4_chk"></td>
+<td>System recommendation based on building conditions and budget</td>
+<td><textarea data-field="scope_a_4_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_5_chk"></td>
+<td>Energy code compliance design (R-value calculation for IECC)</td>
+<td><textarea data-field="scope_a_5_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_6_chk"></td>
+<td>Permit application and management</td>
+<td><textarea data-field="scope_a_6_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_7_chk"></td>
+<td>HVAC coordination plan (work around rooftop units)</td>
+<td><textarea data-field="scope_a_7_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_8_chk"></td>
+<td>Roof core cut analysis (existing insulation type, moisture content, deck condition)</td>
+<td><textarea data-field="scope_a_8_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_9_chk"></td>
+<td>Infrared moisture scan (identify wet insulation zones before tear-off)</td>
+<td><textarea data-field="scope_a_9_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_10_chk"></td>
+<td>Structural engineer review (if adding insulation weight or tapered system)</td>
+<td><textarea data-field="scope_a_10_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_11_chk"></td>
+<td>Phasing plan for occupied building (work in sections, maintain weather-tight each night)</td>
+<td><textarea data-field="scope_a_11_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_12_chk"></td>
+<td>Temporary roof protection between work phases (night seal protocol)</td>
+<td><textarea data-field="scope_a_12_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_13_chk"></td>
+<td>Interior protection plan (cover equipment, inventory below work area)</td>
+<td><textarea data-field="scope_a_13_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_14_chk"></td>
+<td>Wind uplift calculation per ASCE 7 (corner, perimeter, and field zones)</td>
+<td><textarea data-field="scope_a_14_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_15_chk"></td>
+<td>Tapered insulation drainage design (slope calculations, cricket layout)</td>
+<td><textarea data-field="scope_a_15_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+</tbody></table>
+<div id="scope_a_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('scope_a','scope_a_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+<div id="scope_a_extras_notes"></div>
+<button class="add-item-btn" onclick="addItem('scope_a_extras_notes','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button>
+</div>
+
+</div></div>
+</div>
+<div class="section-block" id="sB" data-section="sB">
+  <div class="section-header"><div class="section-number">B</div><h2 class="section-title">B. Tear-Off &amp; Deck Prep</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Tear-off scope is driven by core cut and moisture scan data. Wet insulation must be removed even in recover projects. Deck repair varies dramatically by deck type (steel, concrete, wood). Hazmat assessment is required for pre-1980 BUR systems that may contain asbestos.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; B. Tear-Off &amp; Deck Prep</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_b">
+<thead><tr><th style="width:30px">✓</th><th>Scope Item</th><th style="width:40%">Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="scope_b_0_chk"></td>
+<td>Remove existing membrane and insulation (full tear-off to deck)</td>
+<td><textarea data-field="scope_b_0_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_1_chk"></td>
+<td>Inspect roof deck (steel, concrete, or wood — condition assessment)</td>
+<td><textarea data-field="scope_b_1_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_2_chk"></td>
+<td>Repair roof deck as needed (specify method per deck type)</td>
+<td><textarea data-field="scope_b_2_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_3_chk"></td>
+<td>Clean and prepare deck surface for new system</td>
+<td><textarea data-field="scope_b_3_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_4_chk"></td>
+<td>Temporary waterproofing during multi-day projects (night seal)</td>
+<td><textarea data-field="scope_b_4_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_5_chk"></td>
+<td>Wet insulation removal and disposal (identified by core cuts or IR scan)</td>
+<td><textarea data-field="scope_b_5_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_6_chk"></td>
+<td>Deck repair specification (steel: weld plates, concrete: patch, wood: replace sheathing)</td>
+<td><textarea data-field="scope_b_6_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_7_chk"></td>
+<td>Tear-off disposal method (dumpster size, location, recycling options)</td>
+<td><textarea data-field="scope_b_7_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_8_chk"></td>
+<td>Phased tear-off plan (never expose more roof than can be covered in one day)</td>
+<td><textarea data-field="scope_b_8_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_9_chk"></td>
+<td>Existing rooftop equipment protection during tear-off (cover, disconnect if needed)</td>
+<td><textarea data-field="scope_b_9_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_10_chk"></td>
+<td>Hazmat assessment (asbestos in old BUR systems — pre-1980 buildings)</td>
+<td><textarea data-field="scope_b_10_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_11_chk"></td>
+<td>Temporary HVAC protection during tear-off (dust/debris containment)</td>
+<td><textarea data-field="scope_b_11_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_12_chk"></td>
+<td>Deck fastener assessment (pull-out test for mechanical attachment)</td>
+<td><textarea data-field="scope_b_12_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+</tbody></table>
+<div id="scope_b_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('scope_b','scope_b_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+<div id="scope_b_extras_notes"></div>
+<button class="add-item-btn" onclick="addItem('scope_b_extras_notes','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button>
+</div>
+
+</div></div>
+</div>
+<div class="section-block" id="sC" data-section="sC">
+  <div class="section-header"><div class="section-number">C</div><h2 class="section-title">C. Insulation &amp; Cover Board</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Insulation is a major cost component of commercial roofing — often 30-40% of the project. Energy code compliance is triggered by re-roofing. Tapered insulation systems for drainage are the single most effective way to prevent ponding water damage in Utah. The AI cross-references drainage data from Section 6 to specify tapered layouts.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; C. Insulation &amp; Cover Board</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_c">
+<thead><tr><th style="width:30px">✓</th><th>Scope Item</th><th style="width:40%">Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="scope_c_0_chk"></td>
+<td>Polyiso insulation board (R-value per energy code: R-25 to R-30+)</td>
+<td><textarea data-field="scope_c_0_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_1_chk"></td>
+<td>Insulation attachment method (adhered, mechanically fastened, or ballasted)</td>
+<td><textarea data-field="scope_c_1_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_2_chk"></td>
+<td>Tapered insulation system for positive drainage (1/4 inch per foot minimum)</td>
+<td><textarea data-field="scope_c_2_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_3_chk"></td>
+<td>Cover board over insulation (HD polyiso, gypsum/DensDeck, or wood fiber)</td>
+<td><textarea data-field="scope_c_3_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_4_chk"></td>
+<td>Insulation at roof edges and curbs (continuous — no thermal bridges)</td>
+<td><textarea data-field="scope_c_4_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_5_chk"></td>
+<td>Insulation R-value to meet current Utah IECC energy code requirements</td>
+<td><textarea data-field="scope_c_5_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_6_chk"></td>
+<td>Vapor retarder under insulation (if required by dew point calculation)</td>
+<td><textarea data-field="scope_c_6_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_7_chk"></td>
+<td>Cover board specification (type, thickness — per system and fire requirements)</td>
+<td><textarea data-field="scope_c_7_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_8_chk"></td>
+<td>Insulation at penetrations and curbs (continuous — no thermal bridges)</td>
+<td><textarea data-field="scope_c_8_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_9_chk"></td>
+<td>Tapered insulation cricket design (around equipment curbs and drains)</td>
+<td><textarea data-field="scope_c_9_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_10_chk"></td>
+<td>Multi-layer insulation with staggered joints (to minimize thermal bridging)</td>
+<td><textarea data-field="scope_c_10_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+</tbody></table>
+<div id="scope_c_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('scope_c','scope_c_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+<div id="scope_c_extras_notes"></div>
+<button class="add-item-btn" onclick="addItem('scope_c_extras_notes','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button>
+</div>
+
+</div></div>
+</div>
+<div class="section-block" id="sD" data-section="sD">
+  <div class="section-header"><div class="section-number">D</div><h2 class="section-title">D. Membrane Installation</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Membrane type, thickness, and attachment method must match manufacturer specifications for warranty compliance. Heat-welded seams (TPO/PVC) are tested with spark test or vacuum box. Seam quality is the #1 warranty claim item. The AI generates membrane specifications based on system selection and Utah environmental factors.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; D. Membrane Installation</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_d">
+<thead><tr><th style="width:30px">✓</th><th>Scope Item</th><th style="width:40%">Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="scope_d_0_chk"></td>
+<td>TPO membrane installation (specify thickness: 45, 60, or 80 mil)</td>
+<td><textarea data-field="scope_d_0_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_1_chk"></td>
+<td>EPDM membrane installation (45 or 60 mil, adhered or ballasted)</td>
+<td><textarea data-field="scope_d_1_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_2_chk"></td>
+<td>PVC membrane installation (50, 60, or 80 mil)</td>
+<td><textarea data-field="scope_d_2_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_3_chk"></td>
+<td>Modified bitumen installation (2 or 3 ply — torch, cold-adhered, or self-adhered)</td>
+<td><textarea data-field="scope_d_3_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_4_chk"></td>
+<td>BUR system installation (ply count — hot asphalt or cold-applied)</td>
+<td><textarea data-field="scope_d_4_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_5_chk"></td>
+<td>SPF application (spray polyurethane foam — thickness and density specification)</td>
+<td><textarea data-field="scope_d_5_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_6_chk"></td>
+<td>Field membrane attachment (adhered, mechanically fastened, or ballasted)</td>
+<td><textarea data-field="scope_d_6_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_7_chk"></td>
+<td>Seam welding — TPO/PVC (hot-air welded per manufacturer specifications)</td>
+<td><textarea data-field="scope_d_7_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_8_chk"></td>
+<td>Seam treatment — EPDM (adhesive or seam tape per manufacturer specifications)</td>
+<td><textarea data-field="scope_d_8_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_9_chk"></td>
+<td>Membrane reinforcement at stress points (corners, direction changes, equipment)</td>
+<td><textarea data-field="scope_d_9_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_10_chk"></td>
+<td>Seam welding verification (test per manufacturer — spark, vacuum box, or peel test)</td>
+<td><textarea data-field="scope_d_10_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_11_chk"></td>
+<td>Membrane color specification (white, tan, gray — affects reflectivity and cool roof compliance)</td>
+<td><textarea data-field="scope_d_11_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_12_chk"></td>
+<td>Membrane thickness specification (thicker = more durable in Utah UV/thermal conditions)</td>
+<td><textarea data-field="scope_d_12_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_13_chk"></td>
+<td>Field seam testing protocol documentation</td>
+<td><textarea data-field="scope_d_13_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_14_chk"></td>
+<td>Penetration detail method (prefab boots vs. field-fabricated — per manufacturer)</td>
+<td><textarea data-field="scope_d_14_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+</tbody></table>
+<div id="scope_d_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('scope_d','scope_d_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+<div id="scope_d_extras_notes"></div>
+<button class="add-item-btn" onclick="addItem('scope_d_extras_notes','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button>
+</div>
+
+</div></div>
+</div>
+<div class="section-block" id="sE" data-section="sE">
+  <div class="section-header"><div class="section-number">E</div><h2 class="section-title">E. Flashing &amp; Details</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Flashing and detail work is where commercial roofs succeed or fail. Every penetration, edge, drain, and equipment curb needs specific detailing. Edge metal must be FM Global rated in many commercial applications. The AI generates flashing specifications based on the equipment inventory from Section 5.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; E. Flashing &amp; Details</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_e">
+<thead><tr><th style="width:30px">✓</th><th>Scope Item</th><th style="width:40%">Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="scope_e_0_chk"></td>
+<td>Perimeter edge metal (gravel stop, drip edge, coping — specify type and gauge)</td>
+<td><textarea data-field="scope_e_0_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_1_chk"></td>
+<td>Wall flashing and counter-flashing (at all parapet walls)</td>
+<td><textarea data-field="scope_e_1_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_2_chk"></td>
+<td>Pipe and conduit penetration flashing (each penetration individually detailed)</td>
+<td><textarea data-field="scope_e_2_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_3_chk"></td>
+<td>HVAC curb flashing (minimum 8 inches above membrane per code)</td>
+<td><textarea data-field="scope_e_3_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_4_chk"></td>
+<td>Skylight curb flashing</td>
+<td><textarea data-field="scope_e_4_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_5_chk"></td>
+<td>Drain installation or re-flashing (each drain individually)</td>
+<td><textarea data-field="scope_e_5_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_6_chk"></td>
+<td>Scupper installation or repair (sizing per code — primary and secondary)</td>
+<td><textarea data-field="scope_e_6_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_7_chk"></td>
+<td>Expansion joint covers (at building structural joints and direction changes)</td>
+<td><textarea data-field="scope_e_7_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_8_chk"></td>
+<td>Equipment support and walkpad placement (to all service equipment)</td>
+<td><textarea data-field="scope_e_8_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_9_chk"></td>
+<td>Access hatch flashing</td>
+<td><textarea data-field="scope_e_9_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_10_chk"></td>
+<td>Coping cap specification (metal type, gauge, color, fastening method)</td>
+<td><textarea data-field="scope_e_10_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_11_chk"></td>
+<td>Scupper and overflow drain sizing (per code — primary and secondary drainage)</td>
+<td><textarea data-field="scope_e_11_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_12_chk"></td>
+<td>Expansion joint detail specification</td>
+<td><textarea data-field="scope_e_12_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_13_chk"></td>
+<td>Equipment curb flashing height verification (minimum 8 inches per code)</td>
+<td><textarea data-field="scope_e_13_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_14_chk"></td>
+<td>Edge metal specification (gravel stop, drip edge, fascia — FM Global rated?)</td>
+<td><textarea data-field="scope_e_14_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_15_chk"></td>
+<td>Lightning protection integration (if required — coordinate with electrician)</td>
+<td><textarea data-field="scope_e_15_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_16_chk"></td>
+<td>Fall protection anchor installation (permanent tie-off points)</td>
+<td><textarea data-field="scope_e_16_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+</tbody></table>
+<div id="scope_e_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('scope_e','scope_e_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+<div id="scope_e_extras_notes"></div>
+<button class="add-item-btn" onclick="addItem('scope_e_extras_notes','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button>
+</div>
+
+</div></div>
+</div>
+<div class="section-block" id="sF" data-section="sF">
+  <div class="section-header"><div class="section-number">F</div><h2 class="section-title">F. Completion &amp; Closeout</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Completion scope includes warranty registration, manufacturer inspection (required for NDL warranties), drainage verification, and preventive maintenance setup. As-built documentation is critical for commercial roofs — it maps every seam, penetration, and detail for future maintenance.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; F. Completion &amp; Closeout</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_f">
+<thead><tr><th style="width:30px">✓</th><th>Scope Item</th><th style="width:40%">Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="scope_f_0_chk"></td>
+<td>Final inspection and leak test (flood test or hose test)</td>
+<td><textarea data-field="scope_f_0_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_f_1_chk"></td>
+<td>Warranty documentation and registration with manufacturer</td>
+<td><textarea data-field="scope_f_1_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_f_2_chk"></td>
+<td>Manufacturer inspection scheduling (required for NDL warranty)</td>
+<td><textarea data-field="scope_f_2_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_f_3_chk"></td>
+<td>Maintenance program setup (inspection schedule, drain cleaning protocol)</td>
+<td><textarea data-field="scope_f_3_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_f_4_chk"></td>
+<td>Photo documentation of all details and completed system</td>
+<td><textarea data-field="scope_f_4_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_f_5_chk"></td>
+<td>As-built drawings (membrane seam map, penetration locations, insulation R-value)</td>
+<td><textarea data-field="scope_f_5_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_f_6_chk"></td>
+<td>Building department inspection</td>
+<td><textarea data-field="scope_f_6_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_f_7_chk"></td>
+<td>Final drainage verification (water test all drains and scuppers)</td>
+<td><textarea data-field="scope_f_7_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_f_8_chk"></td>
+<td>Roof access safety provisions (permanent ladder, hatch, guardrail installation)</td>
+<td><textarea data-field="scope_f_8_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_f_9_chk"></td>
+<td>As-built documentation package (membrane details, insulation map, warranty docs)</td>
+<td><textarea data-field="scope_f_9_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_f_10_chk"></td>
+<td>Preventive maintenance plan provided (semi-annual inspection, drain cleaning schedule)</td>
+<td><textarea data-field="scope_f_10_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_f_11_chk"></td>
+<td>Debris cleanup and site restoration</td>
+<td><textarea data-field="scope_f_11_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_f_12_chk"></td>
+<td>Interior inspection post-completion (verify no new leaks, ceiling damage repaired)</td>
+<td><textarea data-field="scope_f_12_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+</tbody></table>
+<div id="scope_f_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('scope_f','scope_f_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+<div id="scope_f_extras_notes"></div>
+<button class="add-item-btn" onclick="addItem('scope_f_extras_notes','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button>
+</div>
+
+</div></div>
+</div>
+<div class="section-block" id="s09" data-section="s09">
+  <div class="section-header"><div class="section-number">9</div><h2 class="section-title">Responsibility Allocation</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Commercial roofing projects involve more coordination parties than residential. HVAC contractors, structural engineers, building managers, and tenants all have roles. Clear responsibility allocation prevents delays and disputes.</div>
+<div class="field-group"><div class="field-group-header">Responsibility Matrix</div><div class="field-group-body">
+<div class="table-scroll"><table class="resp-table" id="resp_matrix">
+<thead><tr><th>Responsibility</th><th>Contractor</th><th>Owner</th><th>Shared</th></tr></thead>
+<tbody>
+<tr><td>System selection (membrane type, manufacturer)</td>
+<td><input type="radio" name="resp_system" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_system" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_system" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>HVAC contractor coordination (disconnect/reconnect)</td>
+<td><input type="radio" name="resp_hvac_coord" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_hvac_coord" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_hvac_coord" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Structural engineer review (if weight concern)</td>
+<td><input type="radio" name="resp_structural" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_structural" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_structural" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Permit fees</td>
+<td><input type="radio" name="resp_permit" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_permit" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_permit" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Occupant / tenant notification</td>
+<td><input type="radio" name="resp_occupant" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_occupant" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_occupant" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Rooftop equipment protection during work</td>
+<td><input type="radio" name="resp_equip_protect" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_equip_protect" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_equip_protect" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Energy code compliance verification</td>
+<td><input type="radio" name="resp_energy_code" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_energy_code" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_energy_code" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Business continuity planning during work</td>
+<td><input type="radio" name="resp_business_cont" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_business_cont" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_business_cont" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>HVAC unit protection and reconnection</td>
+<td><input type="radio" name="resp_hvac_protect" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_hvac_protect" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_hvac_protect" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Interior ceiling repair from past leaks</td>
+<td><input type="radio" name="resp_interior_repair" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_interior_repair" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_interior_repair" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Structural reinforcement (if adding insulation weight)</td>
+<td><input type="radio" name="resp_structural_reinf" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_structural_reinf" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_structural_reinf" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Rooftop walkway pads (for maintenance access)</td>
+<td><input type="radio" name="resp_walkpads" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_walkpads" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_walkpads" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Fall protection anchors (permanent tie-off points)</td>
+<td><input type="radio" name="resp_fall_protect" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_fall_protect" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_fall_protect" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Roof access hatch replacement or addition</td>
+<td><input type="radio" name="resp_hatch" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_hatch" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_hatch" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+</tbody></table></div>
+<div id="s09_resp_extras"></div>
+<button class="add-item-btn" onclick="addRespRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Responsibility</button>
+</div></div>
+</div>
+<div class="section-block" id="s10" data-section="s10">
+  <div class="section-header"><div class="section-number">10</div><h2 class="section-title">Scope Clarity Grid</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> This grid eliminates ambiguity about what is and isn't in the commercial roofing bid. Items marked Excluded or Change Order are explicitly called out. This prevents disputes over assumed inclusions — especially critical for commercial contracts.</div>
+<div class="field-group"><div class="field-group-header">Scope Clarity Grid</div><div class="field-group-body">
+<div class="table-scroll"><table class="clarity-table" id="clarity_grid">
+<thead><tr><th>Item</th><th>Incl.</th><th>Excl.</th><th>Owner</th><th>C.O.</th></tr></thead>
+<tbody>
+<tr><td>Core sample / moisture scan</td>
+<td><input type="checkbox" data-field="scg_core_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_core_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_core_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_core_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Full tear-off and disposal</td>
+<td><input type="checkbox" data-field="scg_tearoff_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_tearoff_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_tearoff_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_tearoff_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Deck repair</td>
+<td><input type="checkbox" data-field="scg_deck_repair_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_deck_repair_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_deck_repair_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_deck_repair_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>All insulation (type, R-value, tapered system)</td>
+<td><input type="checkbox" data-field="scg_insulation_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_insulation_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_insulation_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_insulation_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Cover board</td>
+<td><input type="checkbox" data-field="scg_coverboard_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_coverboard_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_coverboard_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_coverboard_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>All membrane material</td>
+<td><input type="checkbox" data-field="scg_membrane_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_membrane_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_membrane_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_membrane_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>All perimeter edge metal</td>
+<td><input type="checkbox" data-field="scg_edge_metal_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_edge_metal_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_edge_metal_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_edge_metal_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>All flashing and details</td>
+<td><input type="checkbox" data-field="scg_flashing_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_flashing_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_flashing_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_flashing_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Drain installation / repair</td>
+<td><input type="checkbox" data-field="scg_drains_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_drains_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_drains_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_drains_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>HVAC curb flashing</td>
+<td><input type="checkbox" data-field="scg_hvac_flash_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_hvac_flash_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_hvac_flash_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_hvac_flash_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Walkpads</td>
+<td><input type="checkbox" data-field="scg_walkpads_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_walkpads_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_walkpads_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_walkpads_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Dumpster and disposal</td>
+<td><input type="checkbox" data-field="scg_dumpster_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_dumpster_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_dumpster_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_dumpster_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Crane (if needed for material hoist)</td>
+<td><input type="checkbox" data-field="scg_crane_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_crane_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_crane_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_crane_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Permit fees</td>
+<td><input type="checkbox" data-field="scg_permit_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_permit_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_permit_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_permit_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Manufacturer inspection (for warranty)</td>
+<td><input type="checkbox" data-field="scg_mfr_inspect_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_mfr_inspect_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_mfr_inspect_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_mfr_inspect_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Temporary waterproofing during project</td>
+<td><input type="checkbox" data-field="scg_temp_waterproof_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_temp_waterproof_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_temp_waterproof_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_temp_waterproof_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>HVAC work coordination</td>
+<td><input type="checkbox" data-field="scg_hvac_coord_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_hvac_coord_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_hvac_coord_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_hvac_coord_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Structural modifications</td>
+<td><input type="checkbox" data-field="scg_structural_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_structural_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_structural_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_structural_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Fall protection anchors</td>
+<td><input type="checkbox" data-field="scg_fall_protect_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_fall_protect_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_fall_protect_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_fall_protect_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Roof access hatch replacement</td>
+<td><input type="checkbox" data-field="scg_hatch_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_hatch_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_hatch_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_hatch_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Interior ceiling and insulation repair</td>
+<td><input type="checkbox" data-field="scg_interior_repair_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_interior_repair_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_interior_repair_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_interior_repair_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Lightning protection integration</td>
+<td><input type="checkbox" data-field="scg_lightning_incl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_lightning_excl" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_lightning_owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="checkbox" data-field="scg_lightning_co" style="width:auto;accent-color:var(--copper);"></td></tr>
+</tbody></table></div>
+<div id="s10_clarity_extras"></div>
+<button class="add-item-btn" onclick="addClarityRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Clarity Item</button>
+</div></div>
+</div>
+<div class="section-block" id="s11" data-section="s11">
+  <div class="section-header"><div class="section-number">11</div><h2 class="section-title">Photo Documentation</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Commercial roof photos are essential for bid accuracy and insurance claims. Overhead/drone shots show drainage patterns. Close-ups of seams, flashings, and equipment document specific conditions. The AI uses photos to cross-reference field data and flag inconsistencies.</div>
+<div class="field-group"><div class="field-group-header">Required Photos — Commercial Roofing</div><div class="field-group-body">
+<div class="photo-checklist">
+<div class="photo-item"><input type="checkbox" data-field="photo_0"><span>Overall roof — aerial/drone view showing entire roof area</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_1"><span>Each roof section/level (if multi-level)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_2"><span>Membrane condition — close-up of typical field area</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_3"><span>Membrane seams — close-up showing seam condition</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_4"><span>All ponding water areas (if present after rain)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_5"><span>Each internal drain — condition, debris, flashing</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_6"><span>Each scupper — condition, size, drainage</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_7"><span>Perimeter edge metal / coping condition</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_8"><span>Parapet wall condition (from roof side)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_9"><span>Each HVAC unit on roof — showing curb height and flashing</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_10"><span>All pipe and conduit penetrations — flashing condition</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_11"><span>Exhaust fans — condition and flashing</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_12"><span>Core sample locations (if taken) — label each</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_13"><span>Existing damage areas — membrane splits, blisters, punctures</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_14"><span>Interior leak evidence — ceiling stains, damage from below</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_15"><span>Roof access point — hatch, ladder, stairwell</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_16"><span>Material staging area — ground and roof</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_17"><span>Building exterior — all sides showing roof edge condition</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_18"><span>Existing walkpads or traffic paths on membrane</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_19"><span>Solar panels on roof (if present)</span></div>
+</div>
+
+<div id="s11_photo_extras"></div>
+<button class="add-item-btn" onclick="addPhotoItem()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Photo Item</button>
+<div id="s11_extras"></div>
+<button class="add-item-btn" onclick="addItem('s11_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button>
+</div></div>
+</div>
+<div class="section-block" id="s12" data-section="s12">
+  <div class="section-header"><div class="section-number">12</div><h2 class="section-title">Signatures &amp; Verification</h2></div>
+<div class="field-group"><div class="field-group-header">Data Collector</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Collector Name</div>
+  <div class="helper-text">Person who collected the data on-site.</div>
+  <textarea data-field="sig_collector_name" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Company</div>
+  <div class="helper-text">Company they represent.</div>
+  <textarea data-field="sig_collector_company" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+<div class="field-unit">
+  <div class="field-label">DOPL License #</div>
+  <div class="helper-text">S280 license number if applicable.</div>
+  <textarea data-field="sig_collector_dopl" placeholder="If applicable" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Data Collector Signature</div></div>
+<div class="field-unit"><div class="field-label">Date</div><div class="helper-text">Date of collection.</div>
+  <input type="date" data-field="sig_collector_date"></div></div>
+
+<div id="s12_coll_extras"></div>
+<button class="add-item-btn" onclick="addItem('s12_coll_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button>
+</div></div>
+<div class="field-group"><div class="field-group-header">Building Owner / Manager Acknowledgment</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Building Owner / Manager Name</div>
+  <div class="helper-text">Person acknowledging data accuracy.</div>
+  <textarea data-field="sig_owner_name" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Building Owner / Manager Signature</div></div>
+<div class="field-unit"><div class="field-label">Date</div><div class="helper-text">Date of acknowledgment.</div>
+  <input type="date" data-field="sig_owner_date"></div></div>
+
+<div id="s12_owner_extras"></div>
+<button class="add-item-btn" onclick="addItem('s12_owner_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button>
+</div></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> GPS coordinates and timestamp are captured automatically on save. This proves data was collected on-site at the property.</div>
+</div>
+</div>
+<footer class="document-footer">
+  <span>Commercial Roofing (E-02) Field Data Collection v1.0</span>
+  <span>UtahBidScopes.com</span>
+  <span>&copy; 2026 Utah Home and Garden Ltd Co.</span>
+</footer>
+<div class="export-overlay" id="exportOverlay">
+  <div class="export-panel">
+    <div class="export-title">Save &amp; Export</div>
+    <div class="export-subtitle" id="exportSummary">Completeness summary loading...</div>
+    <div class="gap-list" id="gapList" style="display:none"></div>
+    <div class="export-option" onclick="saveJSON()">
+      <div class="export-icon json">{ }</div>
+      <div class="export-text"><h3>Save Project Data (.ubsfield)</h3><p>Structured data file. Reload anytime to continue.</p></div>
+    </div>
+    <div class="export-option" onclick="exportPDF()">
+      <div class="export-icon pdf">PDF</div>
+      <div class="export-text"><h3>Export as PDF</h3><p>Clean, print-ready PDF with all fields and helper text.</p></div>
+    </div>
+    <button class="export-cancel" onclick="closeExport()">Cancel</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+
+
+// AUTO-GROW for textareas
+function autoGrow(e){var t=e.target||e;t.style.height='auto';t.style.height=t.scrollHeight+'px';}
+document.addEventListener('input',function(e){if(e.target.tagName==='TEXTAREA'){autoGrow(e);}});
+
+// Auto-size all textareas on load
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('textarea').forEach(function(ta){
+    if(ta.value) autoGrow({target:ta});
+  });
+});
+
+// HELPERS TOGGLE
+var helpersOn=false;
+function toggleHelpers(){
+  helpersOn=!helpersOn;
+  document.body.classList.toggle('helpers-visible',helpersOn);
+  document.getElementById('helperBtn').textContent=helpersOn?'Hide Helpers':'Show Helpers';
+  document.getElementById('helperBtn').classList.toggle('active',helpersOn);
+}
+
+// PROGRESS
+function updateProgress(){
+  var sections=document.querySelectorAll('.section-block');
+  var bar=document.getElementById('progressBar');
+  bar.innerHTML='';
+  var total=0,filled=0;
+  sections.forEach(function(sec){
+    var inputs=sec.querySelectorAll('input[data-field],select[data-field],textarea[data-field]');
+    var secFilled=false;
+    inputs.forEach(function(i){
+      if(i.type==='checkbox'||i.type==='radio'){
+        if(i.checked){secFilled=true;filled++;}
+        total++;
+      } else if(i.tagName==='SELECT'){
+        total++;
+        if(i.selectedIndex>0){secFilled=true;filled++;}
+      } else {
+        total++;
+        if(i.value&&i.value.trim()){secFilled=true;filled++;}
+      }
+    });
+    var pip=document.createElement('div');
+    pip.className='progress-pip'+(secFilled?' filled':'');
+    bar.appendChild(pip);
+  });
+  var pct=total?Math.round(filled/total*100):0;
+  document.getElementById('progressText').textContent=pct+'%';
+}
+document.addEventListener('input',updateProgress);
+document.addEventListener('change',updateProgress);
+setTimeout(updateProgress,500);
+
+// TOAST
+function showToast(msg,type){
+  var t=document.getElementById('toast');
+  t.textContent=msg;t.className='toast '+type;
+  setTimeout(function(){t.className='toast';},3000);
+}
+
+// FILENAME
+function getFilenameBase(){
+  var addr=document.querySelector('[data-field="property_address"]');
+  var d=document.querySelector('[data-field="doc_date"]');
+  var a=(addr&&addr.value?addr.value:'property').replace(/[^a-zA-Z0-9]/g,'_').substring(0,30);
+  var dt=d&&d.value?d.value:new Date().toISOString().slice(0,10);
+  return 'UBS_E02_CommRoof_'+a+'_'+dt;
+}
+
+// EXPORT PANEL
+function openExport(){
+  var gaps=buildGaps();
+  var el=document.getElementById('exportSummary');
+  var gl=document.getElementById('gapList');
+  if(gaps.length===0){
+    el.textContent='All sections have data. Ready to export.';
+    gl.style.display='none';
+  } else {
+    el.textContent=gaps.length+' gap(s) detected. The AI will mark these TBD.';
+    gl.innerHTML=gaps.map(function(g){return '<div>\u26a0 '+g+'</div>';}).join('');
+    gl.style.display='block';
+  }
+  document.getElementById('exportOverlay').classList.add('show');
+}
+function closeExport(){document.getElementById('exportOverlay').classList.remove('show');}
+
+function buildGaps(){
+  var gaps=[];
+  var chk=function(fid,msg){
+    var el=document.querySelector('[data-field="'+fid+'"]');
+    if(!el)return;
+    if(el.tagName==='SELECT'){if(el.selectedIndex<=0)gaps.push(msg);}
+    else if(!el.value||!el.value.trim())gaps.push(msg);
+  };
+  chk('property_address','Property address not captured — document cannot be linked to a specific property.');
+  chk('project_type','Project type not captured — scope structure (tear-off vs. recover vs. repair) cannot be determined.');
+  chk('building_type','Building type not captured — occupancy classification and access logistics cannot be determined.');
+  chk('year_built','Year built not captured — hazmat flags (asbestos in BUR) cannot be applied.');
+  chk('roof_sqft','Roof area (sq ft) not captured — material and labor quantities cannot be calculated.');
+  chk('current_system','Current roof system not captured — tear-off and compatibility scope cannot be determined.');
+  chk('existing_layers','Number of existing layers not captured — recover eligibility cannot be assessed.');
+  chk('system_pref','System type preference not captured — membrane specification cannot be generated.');
+  chk('budget_range','Budget range not captured — system recommendations cannot be calibrated.');
+  chk('snow_load','Snow load not captured — structural adequacy and drainage urgency cannot be determined.');
+  chk('wind_exposure','Wind exposure not captured — wind uplift zones and attachment rates cannot be specified.');
+  chk('energy_rvalue','Energy code R-value not captured — insulation specification cannot meet code compliance.');
+  chk('drain_type_primary','Drainage type not captured — drainage design scope cannot be determined.');
+  chk('deck_type','Deck type not captured — attachment method cannot be specified.');
+  chk('occupied_during','Occupancy status not captured — phasing and protection scope cannot be determined.');
+  // Check scope sections
+  var scopeIds=["scope_a","scope_b","scope_c","scope_d","scope_e","scope_f"];
+  var scopeNames=["Assessment & Design","Tear-Off & Deck Prep","Insulation & Cover Board","Membrane Installation","Flashing & Details","Completion & Closeout"];
+  scopeIds.forEach(function(sid,idx){
+    var checks=document.querySelectorAll('[data-field^="'+sid+'_"][data-field$="_chk"]:checked');
+    if(checks.length===0) gaps.push('No scope items checked in '+scopeNames[idx]+' — entire section will be excluded from bid scope.');
+  });
+  return gaps;
+}
+
+// SAVE JSON
+function saveJSON(){
+  var data={version:'1.0',trade:'E-02 Commercial Roofing',timestamp:new Date().toISOString(),fields:{},checkboxGroups:{},radioGroups:{},addedItems:{}};
+  if(navigator.geolocation){
+    try{navigator.geolocation.getCurrentPosition(function(pos){
+      data.gps={lat:pos.coords.latitude,lng:pos.coords.longitude,accuracy:pos.coords.accuracy};
+    });}catch(e){}
+  }
+  document.querySelectorAll('input[data-field],select[data-field],textarea[data-field]').forEach(function(el){
+    var f=el.getAttribute('data-field');
+    if(el.type==='checkbox') data.fields[f]=el.checked;
+    else if(el.type==='radio'){if(el.checked) data.fields[f]=el.value;}
+    else if(el.tagName==='SELECT') data.fields[f]={selectedIndex:el.selectedIndex,value:el.value};
+    else data.fields[f]=el.value;
+  });
+  document.querySelectorAll('input[type="radio"]:checked').forEach(function(el){
+    if(el.name) data.radioGroups[el.name]=el.value;
+  });
+  document.querySelectorAll('[id$="_extras"]').forEach(function(container){
+    if(container.children.length>0){
+      var items=[];
+      container.querySelectorAll('.added-item').forEach(function(item){
+        var inputs={};
+        item.querySelectorAll('input,textarea,select').forEach(function(inp){
+          var f=inp.getAttribute('data-field')||inp.name||'';
+          if(inp.type==='checkbox') inputs[f]=inp.checked;
+          else if(inp.type==='radio'){if(inp.checked) inputs[f]=inp.value;}
+          else inputs[f]=inp.value;
+        });
+        items.push(inputs);
+      });
+      if(items.length) data.addedItems[container.id]=items;
+    }
+  });
+  var fn=getFilenameBase()+'.ubsfield';
+  var jsonStr=JSON.stringify(data,null,2);
+  closeExport();
+  downloadFile(jsonStr,fn);
+}
+
+// DOWNLOAD FILE (with Samsung/Android fallbacks)
+function downloadFile(jsonStr,fn){
+  var isMobile=/Android|iPhone|iPad|iPod|Samsung/i.test(navigator.userAgent)||window.innerWidth<768;
+  if(!isMobile){
+    try{
+      var blob=new Blob([jsonStr],{type:'application/json'});
+      var url=URL.createObjectURL(blob);
+      var a=document.createElement('a');a.href=url;a.download=fn;
+      document.body.appendChild(a);a.click();
+      setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url);},1000);
+      showToast('Saved: '+fn,'success');
+      return;
+    }catch(e){}
+  }
+  mobileSave(jsonStr,fn);
+}
+function mobileSave(jsonStr,fn){
+  var w=window.open('','_blank');
+  if(w){
+    w.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+fn+'</title>'+
+    '<style>*{margin:0;padding:0;box-sizing:border-box;}body{font-family:-apple-system,sans-serif;padding:20px;background:#f5f7f9;}'+
+    '.header{background:#3b82b6;color:#fff;padding:16px 20px;border-radius:8px 8px 0 0;font-weight:600;font-size:16px;}'+
+    '.actions{background:#fff;padding:16px 20px;border-bottom:1px solid #e0e0e0;display:flex;gap:10px;flex-wrap:wrap;}'+
+    '.btn{padding:12px 24px;border:none;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer;flex:1;min-width:140px;text-align:center;}'+
+    '.btn-copy{background:#3b82b6;color:#fff;}.btn-copy:active{background:#2a6a9a;}'+
+    '.btn-email{background:#4d5d6b;color:#fff;}.btn-email:active{background:#3a4a58;}'+
+    '.msg{padding:12px 20px;background:#e8f5e9;color:#2e7d32;font-size:14px;display:none;font-weight:500;}'+
+    '.instructions{background:#fff;padding:16px 20px;font-size:13px;color:#666;border-bottom:1px solid #e0e0e0;}'+
+    '.instructions b{color:#333;}'+
+    '.data{background:#fff;padding:16px 20px;border-radius:0 0 8px 8px;overflow:auto;max-height:50vh;}'+
+    'pre{font-size:11px;white-space:pre-wrap;word-break:break-all;color:#333;user-select:all;-webkit-user-select:all;}</style></head>'+
+    '<body><div class="header">\u2705 '+fn+'</div>'+
+    '<div class="actions">'+
+    '<button class="btn btn-copy" onclick="copyData()">\uD83D\uDCCB Copy to Clipboard</button>'+
+    '<button class="btn btn-email" onclick="emailData()">\uD83D\uDCE7 Email to Myself</button>'+
+    '</div>'+
+    '<div class="msg" id="msg">Copied! Paste into a file and save as .ubsfield</div>'+
+    '<div class="instructions"><b>Samsung users:</b> Tap <b>Copy</b> above, then paste into Notes, Google Drive, or an email. The file extension should be <b>.ubsfield</b> — you can rename it later. Or use <b>Email</b> to send it to yourself.</div>'+
+    '<div class="data"><pre id="jsonData">'+jsonStr.replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</pre></div>'+
+    '<script>'+
+    'function copyData(){var t=document.getElementById("jsonData").textContent;navigator.clipboard.writeText(t).then(function(){document.getElementById("msg").style.display="block";setTimeout(function(){document.getElementById("msg").style.display="none";},3000);}).catch(function(){var r=document.createRange();r.selectNode(document.getElementById("jsonData"));window.getSelection().removeAllRanges();window.getSelection().addRange(r);document.execCommand("copy");document.getElementById("msg").style.display="block";});}'+
+    'function emailData(){var t=document.getElementById("jsonData").textContent;var s="UtahBidScopes Field Data - Commercial Roofing";var b=encodeURIComponent(t);window.location.href="mailto:?subject="+encodeURIComponent(s)+"&body="+b;}'+
+    '<\/script></body></html>');
+    w.document.close();
+    showToast('Save page opened — copy or email your data','success');
+  } else {
+    navigator.clipboard.writeText(jsonStr).then(function(){
+      showToast('Data copied to clipboard — paste into a file and save as .ubsfield','success');
+    }).catch(function(){
+      showToast('Please allow popups for this site and try again','error');
+    });
+  }
+}
+
+function exportPDF(){
+  closeExport();
+  document.body.classList.add('helpers-visible');
+  setTimeout(function(){
+    try{window.print();}catch(e){showToast('Use your browser\'s Share or Print option to save as PDF','error');}
+  },500);
+}
+
+// LOAD FILE
+function loadFromFile(ev){
+  var f=ev.target.files[0];if(!f)return;
+  var r=new FileReader();r.onload=function(e){
+    try{
+      var d=JSON.parse(e.target.result);
+      if(d.fields){
+        Object.keys(d.fields).forEach(function(fid){
+          var el=document.querySelector('[data-field="'+fid+'"]');
+          if(!el)return;
+          var v=d.fields[fid];
+          if(el.type==='checkbox') el.checked=!!v;
+          else if(el.type==='radio') el.checked=(el.value===v);
+          else if(el.tagName==='SELECT'){
+            if(typeof v==='object'&&v.selectedIndex!==undefined) el.selectedIndex=v.selectedIndex;
+            else el.value=v;
+          } else el.value=v||'';
+        });
+      }
+      if(d.radioGroups){
+        Object.keys(d.radioGroups).forEach(function(name){
+          var radio=document.querySelector('input[type="radio"][name="'+name+'"][value="'+d.radioGroups[name]+'"]');
+          if(radio) radio.checked=true;
+        });
+      }
+      updateProgress();
+      showToast('Loaded: '+f.name,'success');
+    }catch(err){showToast('Error loading file: '+err.message,'error');}
+  };r.readAsText(f);
+  ev.target.value='';
+}
+
+// CLEAR ALL
+function clearAll(){
+  if(!confirm('Clear ALL data? This cannot be undone.'))return;
+  document.querySelectorAll('input[data-field],textarea[data-field]').forEach(function(el){
+    if(el.type==='checkbox'||el.type==='radio') el.checked=false;
+    else el.value='';
+  });
+  document.querySelectorAll('select[data-field]').forEach(function(el){el.selectedIndex=0;});
+  document.querySelectorAll('input[type="radio"]').forEach(function(el){el.checked=false;});
+  document.querySelectorAll('[id$="_extras"]').forEach(function(c){c.innerHTML='';});
+  updateProgress();
+  showToast('All data cleared','success');
+}
+
+// ADD ITEM (generic text field)
+var addedCount=0;
+function addItem(containerId,label){
+  addedCount++;
+  var c=document.getElementById(containerId);
+  var div=document.createElement('div');div.className='added-item';
+  var ta=document.createElement('div');
+  ta.innerHTML='<div style="display:flex;justify-content:space-between;align-items:start;gap:8px;"><div style="flex:1"><div class="field-label">'+label+' (Added)</div></div><button class="remove-item-btn" style="flex-shrink:0">&times;</button></div>';
+  var field=document.createElement('textarea');
+  field.setAttribute('data-field','added_'+addedCount);
+  field.placeholder='Enter details';
+  field.rows=2;
+  field.style.cssText='resize:vertical;min-height:40px;width:100%;';
+  field.addEventListener('input',autoGrow);
+  ta.querySelector('.field-label').parentElement.appendChild(field);
+  ta.querySelector('.remove-item-btn').onclick=function(){div.remove();updateProgress();};
+  div.appendChild(ta.firstElementChild);
+  c.appendChild(div);
+  updateProgress();
+}
+
+// ADD SCOPE ROW (for scope tables)
+function addScopeRow(tableId,extrasId){
+  addedCount++;
+  var id=addedCount;
+  var c=document.getElementById(extrasId);
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');
+  wrap.style.cssText='display:flex;gap:8px;align-items:start;';
+  var chk=document.createElement('input');chk.type='checkbox';chk.setAttribute('data-field','added_scope_'+id+'_chk');chk.style.cssText='width:auto;margin-top:10px;accent-color:var(--copper);';
+  var mid=document.createElement('div');mid.style.flex='1';
+  var lbl=document.createElement('div');lbl.className='field-label';lbl.textContent='Custom Scope Item';
+  var ta1=document.createElement('textarea');ta1.setAttribute('data-field','added_scope_'+id+'_item');ta1.placeholder='Scope item description';ta1.rows=1;ta1.style.cssText='margin-bottom:6px;resize:vertical;min-height:30px;width:100%;';ta1.addEventListener('input',autoGrow);
+  var ta2=document.createElement('textarea');ta2.setAttribute('data-field','added_scope_'+id+'_note');ta2.placeholder='Notes / specifications';ta2.rows=2;ta2.style.cssText='resize:vertical;min-height:40px;width:100%;';ta2.addEventListener('input',autoGrow);
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};
+  mid.appendChild(lbl);mid.appendChild(ta1);mid.appendChild(ta2);
+  wrap.appendChild(chk);wrap.appendChild(mid);wrap.appendChild(rm);
+  div.appendChild(wrap);c.appendChild(div);
+  updateProgress();
+}
+
+// ADD RESPONSIBILITY ROW
+function addRespRow(){
+  addedCount++;
+  var name='added_resp_'+addedCount;
+  var c=document.getElementById('s09_resp_extras');
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;flex-wrap:wrap;';
+  var ta=document.createElement('textarea');ta.setAttribute('data-field',name+'_item');ta.placeholder='Responsibility item';ta.rows=1;ta.style.cssText='flex:1;min-width:200px;resize:vertical;min-height:30px;';ta.addEventListener('input',autoGrow);
+  var radios='<label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="contractor" style="width:auto;accent-color:var(--copper);"> Contractor</label><label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="owner" style="width:auto;accent-color:var(--copper);"> Owner</label><label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="shared" style="width:auto;accent-color:var(--copper);"> Shared</label>';
+  var radioWrap=document.createElement('div');radioWrap.style.cssText='display:flex;gap:8px;align-items:center;';radioWrap.innerHTML=radios;
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(ta);wrap.appendChild(radioWrap);wrap.appendChild(rm);
+  div.appendChild(wrap);c.appendChild(div);
+  updateProgress();
+}
+
+// ADD CLARITY ROW
+function addClarityRow(){
+  addedCount++;
+  var id=addedCount;
+  var c=document.getElementById('s10_clarity_extras');
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:center;flex-wrap:wrap;';
+  var ta=document.createElement('textarea');ta.setAttribute('data-field','added_clarity_'+id+'_item');ta.placeholder='Scope item';ta.rows=1;ta.style.cssText='flex:2;min-width:200px;resize:vertical;min-height:30px;';ta.addEventListener('input',autoGrow);
+  var checks='<label style="font-size:11px;white-space:nowrap;"><input type="checkbox" data-field="added_clarity_'+id+'_incl" style="width:auto;accent-color:var(--copper);"> Incl</label><label style="font-size:11px;white-space:nowrap;"><input type="checkbox" data-field="added_clarity_'+id+'_excl" style="width:auto;accent-color:var(--copper);"> Excl</label><label style="font-size:11px;white-space:nowrap;"><input type="checkbox" data-field="added_clarity_'+id+'_owner" style="width:auto;accent-color:var(--copper);"> Owner</label><label style="font-size:11px;white-space:nowrap;"><input type="checkbox" data-field="added_clarity_'+id+'_co" style="width:auto;accent-color:var(--copper);"> C.O.</label>';
+  var checkWrap=document.createElement('div');checkWrap.style.cssText='display:flex;gap:6px;align-items:center;';checkWrap.innerHTML=checks;
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(ta);wrap.appendChild(checkWrap);wrap.appendChild(rm);
+  div.appendChild(wrap);c.appendChild(div);
+  updateProgress();
+}
+
+// ADD PHOTO ITEM
+function addPhotoItem(){
+  addedCount++;
+  var id=addedCount;
+  var c=document.getElementById('s11_photo_extras');
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;';
+  var chk=document.createElement('input');chk.type='checkbox';chk.setAttribute('data-field','added_photo_'+id+'_chk');chk.style.cssText='width:auto;accent-color:var(--copper);margin-top:8px;';
+  var ta=document.createElement('textarea');ta.setAttribute('data-field','added_photo_'+id+'_desc');ta.placeholder='Photo description';ta.rows=1;ta.style.cssText='flex:1;resize:vertical;min-height:34px;overflow:hidden;';ta.addEventListener('input',autoGrow);
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(chk);wrap.appendChild(ta);wrap.appendChild(rm);
+  div.appendChild(wrap);c.appendChild(div);
+  updateProgress();
+}
+
+// SECTION NAV ACTIVE STATE
+window.addEventListener('scroll',function(){
+  var sections=document.querySelectorAll('.section-block');
+  var links=document.querySelectorAll('.section-nav a');
+  var current='';
+  sections.forEach(function(s){
+    if(window.scrollY>=s.offsetTop-120) current=s.id;
+  });
+  links.forEach(function(l){
+    l.classList.toggle('active',l.getAttribute('href')==='#'+current);
+  });
+});
+
+
+</script>
+</body></html>

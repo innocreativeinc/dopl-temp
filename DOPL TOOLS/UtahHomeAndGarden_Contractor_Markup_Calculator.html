@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contractor Markup & Margin Calculator | UtahHomeAndGarden.com</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Barlow:wght@300;400;500;600;700&family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:#1b3a5c; --navy2:#234b78; --orange:#e8750a; --green:#1e7a4a;
+    --red:#c0392b; --amber:#b86d00; --blue:#2d5f96; --teal:#1a7a7a;
+    --white:#fff; --bg:#f4f6f9; --border:#dde3ec; --border2:#c4cdd9;
+    --text:#2e3d4f; --mid:#536070; --muted:#8fa3bc;
+    --green-bg:#eaf5ef; --green-border:#aad8bc;
+    --red-bg:#fdf0f0; --red-border:#f0bfbf;
+    --stripe:#f8f9fb; --card-bg:#fff;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:'Barlow',sans-serif;font-size:15px;line-height:1.6;}
+
+  /* HEADER */
+  .site-header{background:var(--white);border-bottom:4px solid var(--orange);box-shadow:0 2px 10px rgba(27,58,92,0.08);}
+  .header-top{display:flex;align-items:center;justify-content:center;gap:18px;padding:13px 32px;border-bottom:1px solid var(--border);flex-wrap:wrap;}
+  .logo{width:44px;height:44px;background:var(--orange);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:14px;color:#fff;flex-shrink:0;}
+  .brand{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:20px;color:var(--navy);}
+  .brand-sub{font-size:10px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:1.3px;margin-top:1px;}
+  .header-hero{padding:22px 32px 20px;text-align:center;}
+  .hero-badge{display:inline-flex;align-items:center;gap:6px;background:var(--orange);color:#fff;font-family:'Barlow',sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;padding:3px 11px;border-radius:3px;margin-bottom:10px;}
+  .hero-title{font-family:'Barlow Condensed',sans-serif;font-size:40px;font-weight:900;line-height:1.0;color:var(--navy);text-transform:uppercase;}
+  .hero-title span{color:var(--orange);}
+  .hero-sub{font-size:14px;color:var(--mid);margin-top:7px;max-width:600px;margin-left:auto;margin-right:auto;}
+
+  /* MAIN LAYOUT */
+  .main{max-width:1080px;margin:0 auto;padding:28px 20px 60px;}
+
+  /* MODE TABS */
+  .mode-tabs{display:flex;gap:0;background:var(--white);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:24px;box-shadow:0 1px 4px rgba(27,58,92,0.06);}
+  .mode-tab{flex:1;padding:14px 10px;text-align:center;cursor:pointer;border-right:1px solid var(--border);transition:all .14s;}
+  .mode-tab:last-child{border-right:none;}
+  .mode-tab.active{background:var(--navy);color:#fff;}
+  .mode-tab:not(.active):hover{background:var(--stripe);}
+  .mode-tab .mt-icon{font-size:22px;margin-bottom:4px;}
+  .mode-tab .mt-label{font-family:'Barlow',sans-serif;font-size:15px;font-weight:800;text-transform:uppercase;display:block;}
+  .mode-tab .mt-sub{font-size:11px;color:var(--muted);display:block;}
+  .mode-tab.active .mt-sub{color:rgba(255,255,255,0.6);}
+
+  /* CALC PANELS */
+  .calc-panel{display:none;}
+  .calc-panel.active{display:block;}
+  .panel-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;}
+  @media(max-width:700px){.panel-grid{grid-template-columns:1fr;}.mode-tab .mt-sub{display:none;}}
+
+  /* CARDS */
+  .calc-card{background:var(--white);border:1px solid var(--border);border-radius:8px;overflow:hidden;box-shadow:0 1px 4px rgba(27,58,92,0.06);}
+  .calc-card-header{background:#f0f4f9;border-bottom:1px solid var(--border);padding:12px 18px;display:flex;align-items:center;gap:8px;}
+  .card-icon{font-size:18px;}
+  .card-title{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;text-transform:uppercase;color:var(--navy);letter-spacing:0.3px;}
+  .calc-card-body{padding:18px;}
+
+  /* INPUTS */
+  .field{margin-bottom:14px;}
+  .field label{display:block;font-size:11.5px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:5px;}
+  .input-wrap{position:relative;}
+  .input-prefix,.input-suffix{position:absolute;top:50%;transform:translateY(-50%);font-family:'Source Code Pro',monospace;font-size:14px;font-weight:600;color:var(--muted);}
+  .input-prefix{left:11px;}
+  .input-suffix{right:11px;}
+  .inp{width:100%;border:1.5px solid var(--border2);border-radius:5px;padding:10px 11px;font-family:'Source Code Pro',monospace;font-size:16px;font-weight:600;color:var(--text);background:var(--white);outline:none;transition:border-color .14s;}
+  .inp:focus{border-color:var(--orange);}
+  .inp.has-prefix{padding-left:28px;}
+  .inp.has-suffix{padding-right:28px;}
+
+  /* SLIDER */
+  .slider-wrap{display:flex;align-items:center;gap:10px;}
+  .slider-wrap input[type=range]{flex:1;accent-color:var(--orange);cursor:pointer;height:4px;}
+  .slider-val{font-family:'Source Code Pro',monospace;font-size:16px;font-weight:600;color:var(--orange);min-width:52px;text-align:right;}
+
+  /* CALC BTN */
+  .calc-btn{width:100%;background:var(--orange);color:#fff;border:none;border-radius:6px;padding:12px;font-family:'Barlow Condensed',sans-serif;font-size:19px;font-weight:800;text-transform:uppercase;letter-spacing:1px;cursor:pointer;transition:background .14s;margin-top:6px;}
+  .calc-btn:hover{background:#c45f00;}
+  .reset-btn{width:100%;background:var(--white);color:var(--mid);border:1px solid var(--border);border-radius:5px;padding:8px;font-family:'Barlow',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all .14s;margin-top:6px;}
+  .reset-btn:hover{border-color:var(--red);color:var(--red);}
+
+  /* RESULTS */
+  .results-card{background:var(--white);border:1px solid var(--border);border-radius:8px;overflow:hidden;box-shadow:0 1px 4px rgba(27,58,92,0.06);}
+  .results-header{background:var(--navy);padding:12px 18px;display:flex;align-items:center;gap:8px;}
+  .results-header .card-title{color:#fff;}
+
+  .result-big{padding:20px 18px;border-bottom:1px solid var(--border);text-align:center;}
+  .rb-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin-bottom:4px;}
+  .rb-value{font-family:'Barlow Condensed',sans-serif;font-size:52px;font-weight:900;line-height:1;color:var(--green);}
+  .rb-value.negative{color:var(--red);}
+  .rb-sub{font-size:12px;color:var(--muted);margin-top:4px;}
+
+  .result-rows{padding:0;}
+  .result-row{display:flex;justify-content:space-between;align-items:center;padding:10px 18px;border-bottom:1px solid var(--border);}
+  .result-row:last-child{border-bottom:none;}
+  .result-row:nth-child(even){background:var(--stripe);}
+  .rr-label{font-size:13px;color:var(--mid);font-weight:500;}
+  .rr-value{font-family:'Source Code Pro',monospace;font-size:14px;font-weight:600;color:var(--text);}
+  .rr-value.positive{color:var(--green);}
+  .rr-value.negative{color:var(--red);}
+  .rr-value.highlight{color:var(--orange);font-size:15px;}
+
+  /* VISUAL BAR */
+  .breakdown-bar{padding:16px 18px;border-top:1px solid var(--border);}
+  .bb-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:8px;}
+  .bb-bar{height:28px;border-radius:4px;overflow:hidden;display:flex;}
+  .bb-cost{background:#3a7fc1;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;transition:width .4s;}
+  .bb-profit{background:var(--green);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;transition:width .4s;}
+  .bb-overhead{background:var(--amber);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;transition:width .4s;}
+  .bb-legend{display:flex;gap:12px;margin-top:8px;flex-wrap:wrap;}
+  .bb-leg{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--mid);}
+  .bb-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0;}
+
+  /* REFERENCE TABLE */
+  .ref-table-wrap{margin-top:20px;}
+  .ref-header{display:flex;align-items:center;gap:8px;margin-bottom:12px;}
+  .ref-title{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:800;text-transform:uppercase;color:var(--navy);}
+  .ref-table{width:100%;border-collapse:collapse;background:var(--white);border:1px solid var(--border);border-radius:8px;overflow:hidden;font-size:13px;box-shadow:0 1px 4px rgba(27,58,92,0.06);}
+  .ref-table thead th{background:var(--navy);color:#fff;font-family:'Barlow',sans-serif;font-size:13px;font-weight:700;letter-spacing:0.5px;padding:9px 14px;text-align:left;}
+  .ref-table tbody tr{border-bottom:1px solid var(--border);}
+  .ref-table tbody tr:nth-child(even){background:var(--stripe);}
+  .ref-table tbody tr:hover{background:#edf4fc;cursor:pointer;}
+  .ref-table tbody td{padding:8px 14px;color:var(--text);}
+  .ref-table tbody td:first-child{font-weight:600;color:var(--navy);}
+  .ref-table .markup-val{font-family:'Source Code Pro',monospace;font-weight:600;color:var(--blue);}
+  .ref-table .margin-val{font-family:'Source Code Pro',monospace;font-weight:600;color:var(--green);}
+  .ref-table .sell-val{font-family:'Source Code Pro',monospace;font-weight:600;color:var(--orange);}
+  .ref-table tbody tr:hover td{color:var(--navy);}
+
+  /* QUICK REFERENCE CARD */
+  .quick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:20px;}
+  .quick-card{background:var(--white);border:1px solid var(--border);border-radius:6px;padding:14px 16px;text-align:center;cursor:pointer;transition:all .14s;box-shadow:0 1px 3px rgba(27,58,92,0.05);}
+  .quick-card:hover{border-color:var(--orange);box-shadow:0 2px 8px rgba(27,58,92,0.1);}
+  .qc-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:4px;}
+  .qc-markup{font-family:'Barlow Condensed',sans-serif;font-size:30px;font-weight:900;color:var(--navy);line-height:1;}
+  .qc-margin{font-size:12px;color:var(--green);font-weight:700;margin-top:2px;}
+  .qc-example{font-size:11px;color:var(--muted);margin-top:4px;}
+
+  /* INFO BOXES */
+  .info-box{background:#edf4fb;border:1px solid #b0cfe8;border-left:4px solid var(--blue);border-radius:5px;padding:12px 16px;margin-top:16px;}
+  .info-box h4{font-family:'Barlow',sans-serif;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:6px;letter-spacing:0.4px;}
+  .info-box p,.info-box li{font-size:12.5px;color:var(--mid);line-height:1.6;}
+  .info-box ul{margin:0 0 0 14px;}
+
+  .warn-box{background:#fdf5e0;border:1px solid #f0d898;border-left:4px solid var(--amber);border-radius:5px;padding:12px 16px;margin-top:12px;}
+  .warn-box p{font-size:12.5px;color:#7a4500;line-height:1.6;}
+  .warn-box strong{color:var(--amber);}
+
+  @media(max-width:600px){
+    .hero-title{font-size:28px;}
+    .main{padding:16px 12px 48px;}
+    .rb-value{font-size:40px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-top">
+    <div class="logo">UHAG</div>
+    <div>
+      <div class="brand">UtahHomeAndGarden.com</div>
+      <div class="brand-sub">Contractor Tools Platform</div>
+    </div>
+    <div style="width:1px;height:32px;background:var(--border);"></div>
+    <div style="font-size:13px;color:var(--mid);font-weight:500;">Also at <strong style="color:var(--navy);">UtahBidScopes.com</strong></div>
+  </div>
+  <div class="header-hero">
+    <div class="hero-badge">💰 Business Tool</div>
+    <h1 class="hero-title">Contractor Markup &amp; <span>Margin Calculator</span></h1>
+    <p class="hero-sub">Calculate sell price from cost, work backwards from sell price, and understand the real difference between markup and margin.</p>
+  </div>
+</header>
+
+<div class="main">
+
+  <!-- MODE TABS -->
+  <div class="mode-tabs">
+    <div class="mode-tab active" id="tab-markup" onclick="setMode('markup')">
+      <div class="mt-icon">📊</div>
+      <span class="mt-label">Cost → Sell Price</span>
+      <span class="mt-sub">Apply markup % to get sell price</span>
+    </div>
+    <div class="mode-tab" id="tab-reverse" onclick="setMode('reverse')">
+      <div class="mt-icon">🔄</div>
+      <span class="mt-label">Sell Price → Check</span>
+      <span class="mt-sub">Work backwards from sell price</span>
+    </div>
+    <div class="mode-tab" id="tab-overhead" onclick="setMode('overhead')">
+      <div class="mt-icon">🏗️</div>
+      <span class="mt-label">Full Job Costing</span>
+      <span class="mt-sub">Labor + materials + overhead + profit</span>
+    </div>
+    <div class="mode-tab" id="tab-ref" onclick="setMode('ref')">
+      <div class="mt-icon">📋</div>
+      <span class="mt-label">Quick Reference</span>
+      <span class="mt-sub">Markup vs margin table</span>
+    </div>
+  </div>
+
+  <div style="text-align:right;margin-bottom:10px;">
+    <button onclick="loadSampleData()" style="background:#fff8f0;color:var(--orange);border:1.5px solid #f5cfa0;border-radius:5px;padding:7px 18px;font-family:'Barlow',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all .14s;" onmouseover="this.style.background='var(--orange)';this.style.color='#fff'" onmouseout="this.style.background='#fff8f0';this.style.color='var(--orange)'">🎯 Load Sample Data</button>
+  </div>
+
+  <!-- ═══ MODE 1: MARKUP ═══ -->
+  <div class="calc-panel active" id="panel-markup">
+    <div class="panel-grid">
+      <div>
+        <div class="calc-card">
+          <div class="calc-card-header">
+            <span class="card-icon">💵</span>
+            <span class="card-title">Enter Your Cost</span>
+          </div>
+          <div class="calc-card-body">
+            <div class="field">
+              <label>Total Job Cost (Labor + Materials)</label>
+              <div class="input-wrap">
+                <span class="input-prefix">$</span>
+                <input class="inp has-prefix" type="number" id="m-cost" placeholder="0.00" step="0.01" min="0" oninput="calcMarkup()">
+              </div>
+            </div>
+            <div class="field">
+              <label>Markup Percentage</label>
+              <div class="slider-wrap">
+                <input type="range" id="m-markup-slider" min="0" max="200" value="30" step="1" oninput="syncMarkupSlider()">
+                <div class="slider-val" id="m-markup-slider-val">30%</div>
+              </div>
+              <div class="input-wrap" style="margin-top:8px;">
+                <input class="inp has-suffix" type="number" id="m-markup" placeholder="30" step="0.5" min="0" value="30" oninput="syncMarkupInput()">
+                <span class="input-suffix">%</span>
+              </div>
+            </div>
+            <div class="info-box">
+              <h4>Markup vs. Margin — Know the Difference</h4>
+              <ul>
+                <li><strong>Markup %</strong> = Profit ÷ Cost × 100 &nbsp;(based on cost)</li>
+                <li><strong>Margin %</strong> = Profit ÷ Sell Price × 100 &nbsp;(based on sell)</li>
+                <li>A 30% markup does NOT give you a 30% margin</li>
+                <li>30% markup = only <strong>23.1% margin</strong></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="results-card">
+          <div class="results-header">
+            <span class="card-icon" style="font-size:18px;">📈</span>
+            <span class="card-title">Results</span>
+          </div>
+          <div class="result-big">
+            <div class="rb-label">Sell Price / Bid Price</div>
+            <div class="rb-value" id="m-sell">$0.00</div>
+            <div class="rb-sub">What to charge the customer</div>
+          </div>
+          <div class="result-rows">
+            <div class="result-row">
+              <span class="rr-label">Your Cost</span>
+              <span class="rr-value" id="m-cost-out">$0.00</span>
+            </div>
+            <div class="result-row">
+              <span class="rr-label">Markup Amount ($ Profit)</span>
+              <span class="rr-value positive" id="m-profit">$0.00</span>
+            </div>
+            <div class="result-row">
+              <span class="rr-label">Markup %</span>
+              <span class="rr-value highlight" id="m-markup-pct">0.0%</span>
+            </div>
+            <div class="result-row">
+              <span class="rr-label">Gross Margin %</span>
+              <span class="rr-value highlight" id="m-margin-pct">0.0%</span>
+            </div>
+            <div class="result-row">
+              <span class="rr-label">Profit on $100 Invested</span>
+              <span class="rr-value positive" id="m-per100">$0.00</span>
+            </div>
+          </div>
+          <div class="breakdown-bar">
+            <div class="bb-title">Sell Price Breakdown</div>
+            <div class="bb-bar">
+              <div class="bb-cost" id="m-bar-cost" style="width:70%">Cost</div>
+              <div class="bb-profit" id="m-bar-profit" style="width:30%">Profit</div>
+            </div>
+            <div class="bb-legend">
+              <div class="bb-leg"><div class="bb-dot" style="background:#3a7fc1;"></div><span id="m-leg-cost">Cost 70%</span></div>
+              <div class="bb-leg"><div class="bb-dot" style="background:var(--green);"></div><span id="m-leg-profit">Profit 30%</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ MODE 2: REVERSE ═══ -->
+  <div class="calc-panel" id="panel-reverse">
+    <div class="panel-grid">
+      <div>
+        <div class="calc-card">
+          <div class="calc-card-header">
+            <span class="card-icon">🔄</span>
+            <span class="card-title">Start from Sell Price</span>
+          </div>
+          <div class="calc-card-body">
+            <div class="field">
+              <label>Sell Price / Contract Amount</label>
+              <div class="input-wrap">
+                <span class="input-prefix">$</span>
+                <input class="inp has-prefix" type="number" id="r-sell" placeholder="0.00" step="0.01" min="0" oninput="calcReverse()">
+              </div>
+            </div>
+            <div class="field">
+              <label>Target Gross Margin</label>
+              <div class="slider-wrap">
+                <input type="range" id="r-margin-slider" min="0" max="80" value="25" step="0.5" oninput="syncRevSlider()">
+                <div class="slider-val" id="r-margin-slider-val">25%</div>
+              </div>
+              <div class="input-wrap" style="margin-top:8px;">
+                <input class="inp has-suffix" type="number" id="r-margin" placeholder="25" step="0.5" min="0" max="99" value="25" oninput="syncRevInput()">
+                <span class="input-suffix">%</span>
+              </div>
+            </div>
+            <div class="warn-box">
+              <p><strong>⚠ Important:</strong> Margin is based on <em>sell price</em>. If someone says "I want 25% profit," they often mean <em>markup</em> (25% of cost) — but that's only 20% margin. Confirm which method you're using before bidding.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="results-card">
+          <div class="results-header">
+            <span class="card-icon" style="font-size:18px;">🔍</span>
+            <span class="card-title">What You Can Afford to Spend</span>
+          </div>
+          <div class="result-big">
+            <div class="rb-label">Maximum Allowable Cost</div>
+            <div class="rb-value" id="r-cost">$0.00</div>
+            <div class="rb-sub">Stay under this to hit your margin target</div>
+          </div>
+          <div class="result-rows">
+            <div class="result-row">
+              <span class="rr-label">Contract / Sell Price</span>
+              <span class="rr-value" id="r-sell-out">$0.00</span>
+            </div>
+            <div class="result-row">
+              <span class="rr-label">Max Allowable Cost</span>
+              <span class="rr-value positive" id="r-cost-out">$0.00</span>
+            </div>
+            <div class="result-row">
+              <span class="rr-label">Gross Profit ($)</span>
+              <span class="rr-value positive" id="r-profit">$0.00</span>
+            </div>
+            <div class="result-row">
+              <span class="rr-label">Gross Margin %</span>
+              <span class="rr-value highlight" id="r-margin-pct">0.0%</span>
+            </div>
+            <div class="result-row">
+              <span class="rr-label">Equivalent Markup %</span>
+              <span class="rr-value highlight" id="r-markup-pct">0.0%</span>
+            </div>
+          </div>
+          <div class="breakdown-bar">
+            <div class="bb-title">Contract Amount Breakdown</div>
+            <div class="bb-bar">
+              <div class="bb-cost" id="r-bar-cost" style="width:75%">Cost</div>
+              <div class="bb-profit" id="r-bar-profit" style="width:25%">Profit</div>
+            </div>
+            <div class="bb-legend">
+              <div class="bb-leg"><div class="bb-dot" style="background:#3a7fc1;"></div><span id="r-leg-cost">Cost 75%</span></div>
+              <div class="bb-leg"><div class="bb-dot" style="background:var(--green);"></div><span id="r-leg-profit">Profit 25%</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ MODE 3: OVERHEAD / FULL COSTING ═══ -->
+  <div class="calc-panel" id="panel-overhead">
+    <div class="panel-grid">
+      <div>
+        <div class="calc-card">
+          <div class="calc-card-header">
+            <span class="card-icon">🏗️</span>
+            <span class="card-title">Full Job Cost Breakdown</span>
+          </div>
+          <div class="calc-card-body">
+            <div class="field">
+              <label>Direct Labor Cost</label>
+              <div class="input-wrap"><span class="input-prefix">$</span>
+              <input class="inp has-prefix" type="number" id="o-labor" placeholder="0.00" min="0" oninput="calcOverhead()"></div>
+            </div>
+            <div class="field">
+              <label>Materials Cost</label>
+              <div class="input-wrap"><span class="input-prefix">$</span>
+              <input class="inp has-prefix" type="number" id="o-materials" placeholder="0.00" min="0" oninput="calcOverhead()"></div>
+            </div>
+            <div class="field">
+              <label>Subcontractor Costs</label>
+              <div class="input-wrap"><span class="input-prefix">$</span>
+              <input class="inp has-prefix" type="number" id="o-subs" placeholder="0.00" min="0" oninput="calcOverhead()"></div>
+            </div>
+            <div class="field">
+              <label>Equipment / Rental</label>
+              <div class="input-wrap"><span class="input-prefix">$</span>
+              <input class="inp has-prefix" type="number" id="o-equip" placeholder="0.00" min="0" oninput="calcOverhead()"></div>
+            </div>
+            <div class="field">
+              <label>Other Direct Costs</label>
+              <div class="input-wrap"><span class="input-prefix">$</span>
+              <input class="inp has-prefix" type="number" id="o-other" placeholder="0.00" min="0" oninput="calcOverhead()"></div>
+            </div>
+            <hr style="border:none;border-top:1px solid var(--border);margin:12px 0;">
+            <div class="field">
+              <label>Overhead Rate <span style="font-size:10px;color:var(--muted);font-weight:400;">(% of direct costs)</span></label>
+              <div class="slider-wrap">
+                <input type="range" id="o-overhead-slider" min="0" max="60" value="15" step="0.5" oninput="syncOhSlider()">
+                <div class="slider-val" id="o-overhead-slider-val">15%</div>
+              </div>
+              <div class="input-wrap" style="margin-top:8px;">
+                <input class="inp has-suffix" type="number" id="o-overhead" value="15" min="0" max="100" step="0.5" oninput="syncOhInput()">
+                <span class="input-suffix">%</span>
+              </div>
+              <div style="font-size:11px;color:var(--muted);margin-top:3px;">Typical range: 10–25% for residential contractors</div>
+            </div>
+            <div class="field">
+              <label>Target Net Profit Margin</label>
+              <div class="slider-wrap">
+                <input type="range" id="o-profit-slider" min="0" max="40" value="10" step="0.5" oninput="syncProfSlider()">
+                <div class="slider-val" id="o-profit-slider-val">10%</div>
+              </div>
+              <div class="input-wrap" style="margin-top:8px;">
+                <input class="inp has-suffix" type="number" id="o-profit" value="10" min="0" max="100" step="0.5" oninput="syncProfInput()">
+                <span class="input-suffix">%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="results-card">
+          <div class="results-header">
+            <span class="card-icon" style="font-size:18px;">💼</span>
+            <span class="card-title">Full Job Price Breakdown</span>
+          </div>
+          <div class="result-big">
+            <div class="rb-label">Recommended Bid / Sell Price</div>
+            <div class="rb-value" id="o-sell">$0.00</div>
+            <div class="rb-sub" id="o-sell-sub">Based on your costs + overhead + profit</div>
+          </div>
+          <div class="result-rows">
+            <div class="result-row"><span class="rr-label">Total Direct Costs</span><span class="rr-value" id="o-direct-out">$0.00</span></div>
+            <div class="result-row"><span class="rr-label">Overhead ($)</span><span class="rr-value" id="o-overhead-out">$0.00</span></div>
+            <div class="result-row"><span class="rr-label">Total Cost (Direct + OH)</span><span class="rr-value" id="o-totalcost">$0.00</span></div>
+            <div class="result-row"><span class="rr-label">Net Profit Target ($)</span><span class="rr-value positive" id="o-profit-out">$0.00</span></div>
+            <div class="result-row"><span class="rr-label">Effective Markup % on Cost</span><span class="rr-value highlight" id="o-markup-pct">0.0%</span></div>
+            <div class="result-row"><span class="rr-label">Effective Gross Margin %</span><span class="rr-value highlight" id="o-margin-pct">0.0%</span></div>
+          </div>
+          <div class="breakdown-bar">
+            <div class="bb-title">Sell Price Breakdown</div>
+            <div class="bb-bar">
+              <div class="bb-cost" id="o-bar-cost" style="width:65%">Direct</div>
+              <div class="bb-overhead" id="o-bar-oh" style="width:15%">OH</div>
+              <div class="bb-profit" id="o-bar-profit" style="width:20%">Profit</div>
+            </div>
+            <div class="bb-legend">
+              <div class="bb-leg"><div class="bb-dot" style="background:#3a7fc1;"></div><span id="o-leg-cost">Direct 65%</span></div>
+              <div class="bb-leg"><div class="bb-dot" style="background:var(--amber);"></div><span id="o-leg-oh">Overhead 15%</span></div>
+              <div class="bb-leg"><div class="bb-dot" style="background:var(--green);"></div><span id="o-leg-profit">Profit 20%</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ MODE 4: REFERENCE ═══ -->
+  <div class="calc-panel" id="panel-ref">
+    <p style="font-size:14px;color:var(--mid);margin-bottom:16px;">Click any row to load that markup into the calculator. Based on a <strong style="color:var(--navy);">$10,000</strong> cost for reference.</p>
+
+    <table class="ref-table">
+      <thead>
+        <tr>
+          <th>Markup %</th>
+          <th>Gross Margin %</th>
+          <th>Sell Price (on $10K cost)</th>
+          <th>Profit (on $10K cost)</th>
+          <th>Profit per $100 spent</th>
+          <th>Common Use</th>
+        </tr>
+      </thead>
+      <tbody id="refTableBody"></tbody>
+    </table>
+
+    <div class="quick-grid" id="quickGrid"></div>
+
+    <div class="info-box" style="margin-top:24px;">
+      <h4>Understanding Markup vs. Margin — The Formula</h4>
+      <ul>
+        <li><strong>Markup % → Margin %:</strong> Margin = Markup ÷ (1 + Markup) × 100</li>
+        <li><strong>Margin % → Markup %:</strong> Markup = Margin ÷ (1 − Margin) × 100</li>
+        <li><strong>Sell Price from Cost:</strong> Sell = Cost × (1 + Markup%/100)</li>
+        <li><strong>Sell Price from Margin:</strong> Sell = Cost ÷ (1 − Margin%/100)</li>
+      </ul>
+    </div>
+
+    <div class="warn-box">
+      <p><strong>⚠ Common Mistake:</strong> Many contractors say they want "20% profit" and then apply a 20% markup — but 20% markup is only a <strong>16.7% gross margin</strong>. If you want 20% of your sell price to be profit (20% gross margin), you need to apply a <strong>25% markup</strong> to your cost.</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function setMode(mode) {
+  ['markup','reverse','overhead','ref'].forEach(m => {
+    document.getElementById('tab-'+m).classList.toggle('active', m===mode);
+    document.getElementById('panel-'+m).classList.toggle('active', m===mode);
+  });
+}
+
+// ── MARKUP MODE ──
+function syncMarkupSlider() {
+  const v = document.getElementById('m-markup-slider').value;
+  document.getElementById('m-markup-slider-val').textContent = v + '%';
+  document.getElementById('m-markup').value = v;
+  calcMarkup();
+}
+function syncMarkupInput() {
+  const v = parseFloat(document.getElementById('m-markup').value) || 0;
+  document.getElementById('m-markup-slider').value = Math.min(v, 200);
+  document.getElementById('m-markup-slider-val').textContent = v + '%';
+  calcMarkup();
+}
+function calcMarkup() {
+  const cost = parseFloat(document.getElementById('m-cost').value) || 0;
+  const markup = parseFloat(document.getElementById('m-markup').value) || 0;
+  const sell = cost * (1 + markup/100);
+  const profit = sell - cost;
+  const margin = sell > 0 ? (profit/sell*100) : 0;
+  const per100 = markup;
+  const costPct = sell > 0 ? cost/sell*100 : 70;
+  const profPct = 100 - costPct;
+
+  document.getElementById('m-sell').textContent = '$' + sell.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  document.getElementById('m-cost-out').textContent = '$' + cost.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  document.getElementById('m-profit').textContent = '+$' + profit.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  document.getElementById('m-markup-pct').textContent = markup.toFixed(1) + '%';
+  document.getElementById('m-margin-pct').textContent = margin.toFixed(1) + '%';
+  document.getElementById('m-per100').textContent = '+$' + per100.toFixed(2);
+  document.getElementById('m-bar-cost').style.width = costPct.toFixed(1) + '%';
+  document.getElementById('m-bar-profit').style.width = profPct.toFixed(1) + '%';
+  document.getElementById('m-bar-cost').textContent = costPct > 12 ? 'Cost ' + costPct.toFixed(0) + '%' : '';
+  document.getElementById('m-bar-profit').textContent = profPct > 8 ? 'Profit ' + profPct.toFixed(0) + '%' : '';
+  document.getElementById('m-leg-cost').textContent = 'Cost ' + costPct.toFixed(1) + '%';
+  document.getElementById('m-leg-profit').textContent = 'Profit ' + profPct.toFixed(1) + '%';
+  document.getElementById('m-sell').classList.toggle('negative', sell < 0);
+}
+
+// ── REVERSE MODE ──
+function syncRevSlider() {
+  const v = document.getElementById('r-margin-slider').value;
+  document.getElementById('r-margin-slider-val').textContent = v + '%';
+  document.getElementById('r-margin').value = v;
+  calcReverse();
+}
+function syncRevInput() {
+  const v = parseFloat(document.getElementById('r-margin').value) || 0;
+  document.getElementById('r-margin-slider').value = Math.min(v, 80);
+  document.getElementById('r-margin-slider-val').textContent = v + '%';
+  calcReverse();
+}
+function calcReverse() {
+  const sell = parseFloat(document.getElementById('r-sell').value) || 0;
+  const margin = parseFloat(document.getElementById('r-margin').value) || 0;
+  const cost = margin < 100 ? sell * (1 - margin/100) : 0;
+  const profit = sell - cost;
+  const markup = cost > 0 ? (profit/cost*100) : 0;
+  const costPct = sell > 0 ? cost/sell*100 : 75;
+  const profPct = 100 - costPct;
+
+  document.getElementById('r-cost').textContent = '$' + cost.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  document.getElementById('r-sell-out').textContent = '$' + sell.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  document.getElementById('r-cost-out').textContent = '$' + cost.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  document.getElementById('r-profit').textContent = '+$' + profit.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  document.getElementById('r-margin-pct').textContent = margin.toFixed(1) + '%';
+  document.getElementById('r-markup-pct').textContent = markup.toFixed(1) + '%';
+  document.getElementById('r-bar-cost').style.width = costPct.toFixed(1) + '%';
+  document.getElementById('r-bar-profit').style.width = profPct.toFixed(1) + '%';
+  document.getElementById('r-bar-cost').textContent = costPct > 12 ? 'Cost ' + costPct.toFixed(0) + '%' : '';
+  document.getElementById('r-bar-profit').textContent = profPct > 8 ? 'Profit ' + profPct.toFixed(0) + '%' : '';
+  document.getElementById('r-leg-cost').textContent = 'Cost ' + costPct.toFixed(1) + '%';
+  document.getElementById('r-leg-profit').textContent = 'Profit ' + profPct.toFixed(1) + '%';
+}
+
+// ── OVERHEAD MODE ──
+function syncOhSlider(){const v=document.getElementById('o-overhead-slider').value;document.getElementById('o-overhead-slider-val').textContent=v+'%';document.getElementById('o-overhead').value=v;calcOverhead();}
+function syncOhInput(){const v=parseFloat(document.getElementById('o-overhead').value)||0;document.getElementById('o-overhead-slider').value=Math.min(v,60);document.getElementById('o-overhead-slider-val').textContent=v+'%';calcOverhead();}
+function syncProfSlider(){const v=document.getElementById('o-profit-slider').value;document.getElementById('o-profit-slider-val').textContent=v+'%';document.getElementById('o-profit').value=v;calcOverhead();}
+function syncProfInput(){const v=parseFloat(document.getElementById('o-profit').value)||0;document.getElementById('o-profit-slider').value=Math.min(v,40);document.getElementById('o-profit-slider-val').textContent=v+'%';calcOverhead();}
+
+function calcOverhead() {
+  const labor = parseFloat(document.getElementById('o-labor').value) || 0;
+  const mats = parseFloat(document.getElementById('o-materials').value) || 0;
+  const subs = parseFloat(document.getElementById('o-subs').value) || 0;
+  const equip = parseFloat(document.getElementById('o-equip').value) || 0;
+  const other = parseFloat(document.getElementById('o-other').value) || 0;
+  const ohPct = parseFloat(document.getElementById('o-overhead').value) || 0;
+  const profPct = parseFloat(document.getElementById('o-profit').value) || 0;
+
+  const direct = labor + mats + subs + equip + other;
+  const overhead = direct * ohPct / 100;
+  const totalCost = direct + overhead;
+  const netProfit = profPct < 100 ? totalCost / (1 - profPct/100) - totalCost : 0;
+  const sell = totalCost + netProfit;
+  const markup = totalCost > 0 ? (sell-totalCost)/totalCost*100 : 0;
+  const margin = sell > 0 ? (sell-totalCost)/sell*100 : 0;
+
+  const dPct = sell > 0 ? direct/sell*100 : 65;
+  const ohPctOfSell = sell > 0 ? overhead/sell*100 : 15;
+  const prPct = sell > 0 ? netProfit/sell*100 : 20;
+
+  const fmt = n => '$' + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  document.getElementById('o-sell').textContent = fmt(sell);
+  document.getElementById('o-direct-out').textContent = fmt(direct);
+  document.getElementById('o-overhead-out').textContent = fmt(overhead);
+  document.getElementById('o-totalcost').textContent = fmt(totalCost);
+  document.getElementById('o-profit-out').textContent = '+' + fmt(netProfit);
+  document.getElementById('o-markup-pct').textContent = markup.toFixed(1) + '%';
+  document.getElementById('o-margin-pct').textContent = margin.toFixed(1) + '%';
+
+  document.getElementById('o-bar-cost').style.width = dPct.toFixed(0) + '%';
+  document.getElementById('o-bar-oh').style.width = ohPctOfSell.toFixed(0) + '%';
+  document.getElementById('o-bar-profit').style.width = prPct.toFixed(0) + '%';
+  document.getElementById('o-bar-cost').textContent = dPct > 10 ? 'Direct ' + dPct.toFixed(0)+'%' : '';
+  document.getElementById('o-bar-oh').textContent = ohPctOfSell > 6 ? 'OH ' + ohPctOfSell.toFixed(0)+'%' : '';
+  document.getElementById('o-bar-profit').textContent = prPct > 6 ? 'Profit ' + prPct.toFixed(0)+'%' : '';
+  document.getElementById('o-leg-cost').textContent = 'Direct ' + dPct.toFixed(1)+'%';
+  document.getElementById('o-leg-oh').textContent = 'Overhead ' + ohPctOfSell.toFixed(1)+'%';
+  document.getElementById('o-leg-profit').textContent = 'Profit ' + prPct.toFixed(1)+'%';
+}
+
+// ── REFERENCE TABLE ──
+const REF_DATA = [
+  { markup:10,  note:'Very low — below industry minimum for most trades' },
+  { markup:15,  note:'Low — tight margin, common on large commercial bids' },
+  { markup:20,  note:'Below average for most residential work' },
+  { markup:25,  note:'Minimum recommended for small residential contractors' },
+  { markup:30,  note:'Common for general residential — still leaves room for error' },
+  { markup:33.3,note:'Gives exactly 25% gross margin' },
+  { markup:40,  note:'Solid for specialty trades (plumbing, electrical, HVAC)' },
+  { markup:43,  note:'Gives 30% gross margin' },
+  { markup:50,  note:'Common for service/repair work and specialty contractors' },
+  { markup:60,  note:'Good for complex or high-risk specialty work' },
+  { markup:67,  note:'Gives 40% gross margin' },
+  { markup:75,  note:'High — appropriate for very specialized or high-overhead shops' },
+  { markup:100, note:'Double the cost — common in service industries and custom work' },
+];
+
+function buildRefTable() {
+  const tbody = document.getElementById('refTableBody');
+  const base = 10000;
+  tbody.innerHTML = REF_DATA.map(r => {
+    const sell = base * (1 + r.markup/100);
+    const profit = sell - base;
+    const margin = profit/sell*100;
+    return `<tr onclick="loadMarkup(${r.markup})">
+      <td class="markup-val">${r.markup.toFixed(1)}%</td>
+      <td class="margin-val">${margin.toFixed(1)}%</td>
+      <td class="sell-val">$${sell.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g,',')}</td>
+      <td class="markup-val">+$${profit.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g,',')}</td>
+      <td>$${r.markup.toFixed(2)}</td>
+      <td style="font-size:12px;color:var(--mid);">${r.note}</td>
+    </tr>`;
+  }).join('');
+
+  // Quick cards
+  const qg = document.getElementById('quickGrid');
+  const quick = [10,20,25,30,40,50,67,100];
+  qg.innerHTML = quick.map(m => {
+    const margin = m/(1+m/100);
+    const sell = (10000 * (1+m/100)).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+    return `<div class="quick-card" onclick="loadMarkup(${m})">
+      <div class="qc-label">Markup</div>
+      <div class="qc-markup">${m}%</div>
+      <div class="qc-margin">${margin.toFixed(1)}% gross margin</div>
+      <div class="qc-example">$10K cost → $${sell}</div>
+    </div>`;
+  }).join('');
+}
+
+function loadMarkup(m) {
+  setMode('markup');
+  document.getElementById('m-markup').value = m;
+  document.getElementById('m-markup-slider').value = Math.min(m, 200);
+  document.getElementById('m-markup-slider-val').textContent = m + '%';
+  calcMarkup();
+}
+
+buildRefTable();
+calcMarkup();
+calcReverse();
+calcOverhead();
+
+// ─── SAMPLE DATA ─────────────────────────────────────────────
+const MC_SAMPLES = [
+  { // Roofing job — standard residential markup
+    mode:'markup', cost:'14800', markup:'35',
+    label:'Roofing — Andersen Residence', note:'Residential reroof, material-heavy trade. 35% markup = 25.9% margin.'
+  },
+  { // Commercial electrical — tighter margin due to competition
+    mode:'markup', cost:'32000', markup:'22',
+    label:'Electrical TI — Commercial Office', note:'Commercial tenant improvement, competitive bid. 22% markup = 18% margin.'
+  },
+  { // Full job costing — landscaping with overhead
+    mode:'overhead',
+    labor:'6800', materials:'9200', subs:'4500', equip:'800', other:'400',
+    overhead:'18', profit:'12',
+    label:'Landscaping — Full Job Cost Breakdown', note:'Shows labor + materials + subs + 18% OH + 12% net profit target.'
+  },
+  { // Reverse — working backwards from a $45K bid
+    mode:'reverse', sell:'45000', margin:'28',
+    label:'Concrete — Max Cost from Bid Price', note:'Working back from a $45K bid price at 28% gross margin target.'
+  },
+];
+
+function loadSampleData() {
+  const idx = (parseInt(localStorage.getItem('mc-sample-idx') || '0')) % MC_SAMPLES.length;
+  localStorage.setItem('mc-sample-idx', idx + 1);
+  const s = MC_SAMPLES[idx];
+
+  setMode(s.mode);
+
+  if (s.mode === 'markup') {
+    document.getElementById('m-cost').value = s.cost;
+    document.getElementById('m-markup').value = s.markup;
+    document.getElementById('m-markup-slider').value = Math.min(parseFloat(s.markup), 200);
+    document.getElementById('m-markup-slider-val').textContent = s.markup + '%';
+    calcMarkup();
+  } else if (s.mode === 'reverse') {
+    document.getElementById('r-sell').value = s.sell;
+    document.getElementById('r-margin').value = s.margin;
+    document.getElementById('r-margin-slider').value = Math.min(parseFloat(s.margin), 80);
+    document.getElementById('r-margin-slider-val').textContent = s.margin + '%';
+    calcReverse();
+  } else if (s.mode === 'overhead') {
+    document.getElementById('o-labor').value     = s.labor;
+    document.getElementById('o-materials').value = s.materials;
+    document.getElementById('o-subs').value       = s.subs;
+    document.getElementById('o-equip').value      = s.equip;
+    document.getElementById('o-other').value      = s.other;
+    document.getElementById('o-overhead').value   = s.overhead;
+    document.getElementById('o-profit').value     = s.profit;
+    document.getElementById('o-overhead-slider').value = s.overhead;
+    document.getElementById('o-overhead-slider-val').textContent = s.overhead + '%';
+    document.getElementById('o-profit-slider').value = s.profit;
+    document.getElementById('o-profit-slider-val').textContent = s.profit + '%';
+    calcOverhead();
+  }
+}
+</script>
+</body>
+</html>

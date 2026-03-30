@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Utah Bid Scopes — Solar & Photovoltaic (G-03) Field Data Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--warmblack:#3a4a58;--charcoal:#4d5d6b;--walnut:#3d454d;--copper:#3b82b6;--copper-light:#5a9fd4;--copper-glow:rgba(59,130,182,0.08);--cream:#f5f7f9;--warm-white:#ffffff;--sand:#e8ecf0;--sand-light:#f0f3f6;--stone:#b8c4ce;--text-primary:#2c3338;--text-secondary:#5f6b73;--text-helper:#8b959e;--field-bg:#ffffff;--field-border:#d1d7dd;--section-divider:#e8ecf0;--alert-bg:#f0f6fc;--alert-border:#3b82b6;}
+@media print{.no-print{display:none!important;}.helper-text{display:block!important;font-size:8pt;color:#666;}.document-header,.field-group-header,.ai-note,.photo-item,.document-footer{-webkit-print-color-adjust:exact;print-color-adjust:exact;}.add-item-btn,.remove-row-btn,.remove-item-btn{display:none!important;}.toast,.export-overlay{display:none!important;}}
+*{margin:0;padding:0;box-sizing:border-box;}body{font-family:'IBM Plex Sans',sans-serif;font-weight:400;font-size:14px;line-height:1.55;color:var(--text-primary);background:var(--sand-light);}
+.document-container{max-width:900px;margin:0 auto;background:var(--warm-white);box-shadow:0 2px 40px rgba(0,0,0,0.08);}
+.document-header{background:var(--warm-white);color:var(--text-primary);padding:40px 48px 36px;position:relative;overflow:hidden;border-bottom:3px solid var(--copper);}.document-header::before{content:'';position:absolute;top:0;right:0;width:260px;height:100%;background:linear-gradient(135deg,transparent 40%,rgba(59,130,182,0.04));pointer-events:none;}
+.brand-line{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--copper);margin-bottom:14px;}
+.document-title{font-family:'DM Serif Display',serif;font-size:32px;font-weight:400;line-height:1.2;color:var(--copper);margin-bottom:8px;}
+.document-subtitle{font-size:14px;font-weight:300;color:var(--text-secondary);max-width:520px;}
+.doc-id-strip{display:flex;gap:24px;margin-top:20px;padding-top:16px;border-top:1px solid var(--section-divider);flex-wrap:wrap;}
+.doc-id-item{font-family:'IBM Plex Mono',monospace;font-size:11px;flex-shrink:0;}.doc-id-item:last-child{flex:1;}
+.doc-id-item label{color:var(--text-secondary);display:block;margin-bottom:2px;}
+.doc-id-item input{color:var(--text-primary);background:transparent;border:none;border-bottom:1px solid var(--field-border);font-family:inherit;font-size:inherit;padding:2px 0;width:140px;outline:none;}.doc-id-item:last-child input{width:100%;}.doc-id-item input::placeholder{color:var(--text-helper);}.doc-id-item input:focus{border-bottom-color:var(--copper);}
+.toolbar{position:sticky;top:0;z-index:100;background:var(--warm-white);border-bottom:1px solid var(--section-divider);padding:8px 24px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.tb{font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;padding:6px 14px;border:1px solid var(--field-border);border-radius:4px;background:var(--warm-white);color:var(--text-secondary);cursor:pointer;transition:all 0.15s;white-space:nowrap;}.tb:hover{border-color:var(--copper);color:var(--copper);}.tb.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.tb-save{background:var(--copper);color:#fff;border-color:var(--copper);display:flex;align-items:center;gap:6px;}.tb-save:hover{background:#2d6da0;}
+.progress-bar{display:flex;gap:3px;align-items:center;margin-left:auto;}.progress-pip{width:8px;height:8px;border-radius:50%;background:var(--sand);transition:background 0.3s;}.progress-pip.filled{background:var(--copper);}.progress-text{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--stone);margin-left:6px;}
+.section-nav{position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:4px;max-height:80vh;overflow-y:auto;}.section-nav a{display:block;width:28px;height:28px;border-radius:50%;background:var(--warm-white);border:1px solid var(--section-divider);color:var(--text-secondary);font-size:10px;font-weight:600;text-align:center;line-height:28px;text-decoration:none;transition:all 0.15s;}.section-nav a:hover,.section-nav a.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.content-area{padding:0 48px 48px;}.section-block{padding-top:32px;}
+.section-header{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--copper);margin-bottom:20px;}
+.section-number{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--copper);background:var(--copper-glow);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.section-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--charcoal);}
+.field-group{margin-bottom:24px;border:1px solid var(--section-divider);border-radius:6px;overflow:hidden;}
+.field-group-header{background:var(--copper);color:#fff;padding:10px 16px;font-weight:600;font-size:13px;letter-spacing:0.3px;}
+.field-group-body{padding:16px;}.field-row{display:flex;gap:16px;margin-bottom:12px;}.field-unit{flex:1;min-width:0;}
+.field-label{font-size:12px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:4px;}
+.helper-text{display:none;font-size:11px;color:var(--text-helper);margin-top:2px;font-style:italic;}.helpers-visible .helper-text{display:block;}
+input,select,textarea{width:100%;padding:8px 10px;font-family:'IBM Plex Sans',sans-serif;font-size:13px;border:1px solid var(--field-border);border-radius:4px;background:var(--field-bg);color:var(--text-primary);transition:border-color 0.15s,box-shadow 0.15s;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--copper);box-shadow:0 0 0 3px rgba(59,130,182,0.1);}textarea{resize:vertical;min-height:60px;}
+.photo-checklist{display:grid;grid-template-columns:1fr 1fr;gap:10px;}.photo-item{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;background:var(--cream);border-radius:5px;border:1px solid var(--section-divider);}.photo-item input[type="checkbox"]{accent-color:var(--copper);margin-top:3px;width:auto;}
+.ai-note{background:var(--alert-bg);border-left:3px solid var(--alert-border);padding:10px 14px;margin:12px 0;border-radius:0 5px 5px 0;font-size:12px;color:var(--text-secondary);}.ai-note strong{color:var(--copper);font-size:11px;text-transform:uppercase;letter-spacing:0.5px;}
+.scope-table{width:100%;border-collapse:collapse;font-size:13px;}.scope-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}.scope-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}.scope-table tr:hover{background:var(--copper-glow);}.scope-table input[type="checkbox"]{accent-color:var(--copper);width:auto;}.scope-table textarea{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-height:30px;resize:vertical;overflow:hidden;}
+.resp-table{width:100%;border-collapse:collapse;font-size:13px;}.resp-table th{text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}.resp-table th:first-child{text-align:left;}.resp-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}.resp-table td:not(:first-child){text-align:center;}.resp-table input[type="radio"]{accent-color:var(--copper);width:auto;}
+.clarity-table{width:100%;border-collapse:collapse;font-size:13px;}.clarity-table th{text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}.clarity-table th:first-child{text-align:left;}.clarity-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}.clarity-table td:not(:first-child){text-align:center;}.clarity-table input[type="radio"]{accent-color:var(--copper);width:auto;}
+.compliance-table{width:100%;border-collapse:collapse;font-size:12px;}.compliance-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}.compliance-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}.compliance-table td:first-child{font-weight:600;width:25%;color:var(--charcoal);}
+.add-item-btn{display:flex;align-items:center;gap:6px;margin-top:12px;padding:8px 16px;font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;color:var(--copper);background:transparent;border:1px dashed var(--copper);border-radius:5px;cursor:pointer;transition:all 0.15s;width:100%;justify-content:center;}.add-item-btn:hover{background:var(--copper-glow);border-style:solid;}.add-item-btn svg{width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2;}
+.remove-row-btn,.remove-item-btn{background:none;border:none;color:#c0392b;cursor:pointer;font-size:16px;padding:2px 6px;opacity:0.4;transition:opacity 0.15s;line-height:1;}.remove-row-btn:hover,.remove-item-btn:hover{opacity:1;}
+.added-item{border:1px solid var(--section-divider);border-radius:5px;padding:14px 16px;margin-top:10px;background:var(--cream);position:relative;animation:slideIn 0.2s ease;}
+@keyframes slideIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+.sig-line{border-bottom:1px solid var(--charcoal);min-height:36px;margin:8px 0 4px;width:100%;}.sig-label{font-size:10px;color:var(--text-helper);text-transform:uppercase;letter-spacing:0.5px;}
+.export-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;justify-content:center;align-items:center;}.export-overlay.show{display:flex;}
+.export-panel{background:#fff;border-radius:10px;padding:32px;max-width:480px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.3);max-height:90vh;overflow-y:auto;}
+.export-title{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:8px;}.export-subtitle{font-size:13px;color:var(--text-secondary);margin-bottom:20px;}
+.gap-list{max-height:180px;overflow-y:auto;font-size:12px;color:#c0392b;margin:8px 0 16px;padding:8px;background:#fef6f6;border-radius:5px;}
+.export-option{display:flex;gap:14px;padding:14px;border:1px solid var(--section-divider);border-radius:8px;cursor:pointer;transition:all 0.15s;margin-bottom:10px;}.export-option:hover{border-color:var(--copper);background:var(--copper-glow);}
+.export-icon{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0;}.export-icon.json{background:#e8f5e9;color:#2e7d32;}.export-icon.pdf{background:#fce4ec;color:#c62828;}
+.export-text h3{font-size:14px;margin-bottom:2px;}.export-text p{font-size:12px;color:var(--text-secondary);}
+.export-cancel{width:100%;padding:10px;border:1px solid var(--section-divider);border-radius:6px;background:transparent;color:var(--text-secondary);cursor:pointer;font-size:13px;margin-top:6px;}
+.toast{position:fixed;bottom:24px;right:24px;padding:12px 20px;border-radius:6px;color:#fff;font-size:13px;font-weight:500;z-index:300;animation:slideIn 0.3s ease;display:none;}.toast.success{background:#2e7d32;display:block;}.toast.error{background:#c62828;display:block;}
+.document-footer{padding:24px 48px;background:var(--cream);color:var(--text-secondary);font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:2px solid var(--copper);}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px;}.table-scroll table{min-width:600px;}
+@media(max-width:768px){.table-scroll{margin:0 -8px;padding:0 8px;}.table-scroll table{min-width:500px;}.field-unit{min-width:100%;}td select{font-size:12px;padding:6px 4px;}.document-header{padding:28px 24px 24px;}.document-title{font-size:24px;}.content-area{padding:0 16px 32px;}.field-row{flex-direction:column;}.photo-checklist{grid-template-columns:1fr;}.section-nav{display:none;}.document-footer{flex-direction:column;padding:20px 24px;}.doc-id-strip{gap:16px;}.doc-id-item input{width:120px;}.scope-table,.resp-table,.clarity-table,.compliance-table{font-size:11px;}}
+</style></head>
+<body><div class="document-container" id="docContainer">
+<header class="document-header">
+  <div class="brand-line">UtahBidScopes™ by UtahHomeandGarden.com</div>
+  <h1 class="document-title">Solar &amp; Photovoltaic — Field Data Collection</h1>
+  <p class="document-subtitle">Category G-03 | Utah License: S200 / S280. Residential and commercial solar panel installation, battery storage, and grid-tied systems.</p>
+  <div class="doc-id-strip">
+    <div class="doc-id-item"><label>DOC ID</label><div class="helper-text">Auto-assigned or use your tracking system.</div><input type="text" data-field="doc_id" placeholder="UBS-G03-XXXX"></div>
+    <div class="doc-id-item"><label>DATE</label><div class="helper-text">Date of on-site data collection.</div><input type="date" data-field="doc_date"></div>
+    <div class="doc-id-item"><label>COLLECTOR</label><div class="helper-text">Person collecting data on-site.</div><input type="text" data-field="collector_name" placeholder="Name"></div>
+  </div>
+</header>
+<div class="toolbar no-print">
+  <button class="tb" onclick="toggleHelpers()" id="helperBtn">Show Helpers</button>
+  <button class="tb" onclick="document.getElementById('loadInput').click()">Load File</button>
+  <input type="file" id="loadInput" accept=".ubsfield" style="display:none" onchange="loadFromFile(event)">
+  <button class="tb tb-save" onclick="openExport()">💾 Save &amp; Export</button>
+  <button class="tb" onclick="clearAll()">Clear All</button>
+  <div class="progress-bar" id="progressBar"></div>
+  <span class="progress-text" id="progressText">0%</span>
+</div>
+<nav class="section-nav no-print">
+  <a href="#s01" title="Section 1">1</a>
+  <a href="#s02" title="Section 2">2</a>
+  <a href="#s03" title="Section 3">3</a>
+  <a href="#s04" title="Section 4">4</a>
+  <a href="#s05" title="Section 5">5</a>
+  <a href="#sA" title="Section A">A</a>
+  <a href="#sB" title="Section B">B</a>
+  <a href="#sC" title="Section C">C</a>
+  <a href="#sD" title="Section D">D</a>
+  <a href="#s06" title="Section 6">6</a>
+  <a href="#s07" title="Section 7">7</a>
+  <a href="#s08" title="Section 8">8</a>
+  <a href="#s09" title="Section 9">9</a>
+  <a href="#s10" title="Section 10">10</a>
+</nav>
+<div class="content-area">
+<div class="section-block" id="s01" data-section="s01">
+  <div class="section-header"><div class="section-number">1</div><h2 class="section-title">Homeowner &amp; Project Overview</h2></div>
+<div class="field-group"><div class="field-group-header">Homeowner Contact</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Homeowner Name(s)</div>
+  <div class="helper-text">All owners on title. Solar incentives (federal ITC) are claimed by the property owner — must match tax filing.</div>
+  <textarea data-field="ho_name" placeholder="Full name(s)" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Phone</div>
+  <div class="helper-text">Best number for scheduling. Solar projects involve site assessment, installation (1–3 days), inspection, and utility interconnection.</div>
+  <textarea data-field="ho_phone" placeholder="(801) 555-0000" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div><div class="field-unit">
+  <div class="field-label">Email</div>
+  <div class="helper-text">Used for bid scope documents, permit updates, interconnection status, and monitoring system setup.</div>
+  <textarea data-field="ho_email" placeholder="email@example.com" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Preferred Contact Method</div>
+  <div class="helper-text">How does the homeowner prefer to be reached?</div>
+  <select data-field="ho_contact_method"><option value="-- Select --">-- Select --</option><option value="Phone">Phone</option><option value="Text">Text</option><option value="Email">Email</option><option value="No Preference">No Preference</option></select>
+</div></div>
+<div id="s01_contact_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_contact_extras','Contact')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Contact</button></div></div>
+<div class="field-group"><div class="field-group-header">Collector Credentials</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Company Name</div>
+  <div class="helper-text">Solar installation company performing the field data collection.</div>
+  <textarea data-field="coll_company" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">DOPL License # (S200 Electrical)</div>
+  <div class="helper-text">Utah S200 Electrical license required for all solar wiring and interconnection.</div>
+  <textarea data-field="coll_s200" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div><div class="field-unit">
+  <div class="field-label">DOPL License # (S280 Roofing)</div>
+  <div class="helper-text">S280 Roofing license required for roof penetrations. If the installer doesn’t hold S280, they must subcontract a licensed roofer for roof-mount installations.</div>
+  <textarea data-field="coll_s280" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">NABCEP Certification?</div>
+  <div class="helper-text">North American Board of Certified Energy Practitioners. Not required but indicates professional solar training. Widely recognized as the gold standard for solar installer qualification.</div>
+  <select data-field="nabcep"><option value="-- Select --">-- Select --</option><option value="Yes">Yes</option><option value="No">No</option><option value="In Progress">In Progress</option></select>
+</div><div class="field-unit">
+  <div class="field-label">Role / Title</div>
+  <div class="helper-text">Your role on this project. Note if you are the designer, installer, or sales representative — homeowners should understand who they’re working with.</div>
+  <textarea data-field="coll_role" placeholder="e.g. Solar Designer, Lead Installer, Sales Consultant" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div id="s01_cred_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_cred_extras','Credential')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Credential</button></div></div>
+<div class="field-group"><div class="field-group-header">Budget &amp; Financing</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Budget Range</div>
+  <div class="helper-text">Approximate budget before incentives. Typical Utah residential: $15,000–$30,000 for 6–12 kW system. Battery adds $10,000–$20,000. The key metric is cost per watt: competitive Utah pricing is $2.50–$3.50/W before incentives.</div>
+  <select data-field="budget_range"><option value="-- Select --">-- Select --</option><option value="Under $10,000">Under $10,000</option><option value="$10,000–$15,000">$10,000–$15,000</option><option value="$15,000–$25,000">$15,000–$25,000</option><option value="$25,000–$35,000">$25,000–$35,000</option><option value="$35,000–$50,000">$35,000–$50,000</option><option value="$50,000+">$50,000+</option><option value="Not Sure">Not Sure</option></select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Financing Method</div>
+  <div class="helper-text">Cash purchase gives the best return and full ownership of incentives. Solar loans allow $0-down with ownership. Leases and PPAs: the leasing company owns the system and claims the tax credit — homeowner just buys the power. Leases can complicate home sales.</div>
+  <select data-field="financing_method"><option value="-- Select --">-- Select --</option><option value="Cash Purchase">Cash Purchase</option><option value="Solar Loan">Solar Loan</option><option value="Home Equity Loan / HELOC">Home Equity Loan / HELOC</option><option value="Lease">Lease</option><option value="Power Purchase Agreement (PPA)">Power Purchase Agreement (PPA)</option><option value="Undecided">Undecided</option></select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Desired Start Window</div>
+  <div class="helper-text">When the homeowner wants installation to begin. Typical timeline from contract to Permission to Operate (PTO): 6–12 weeks. Utility interconnection can take 2–6 weeks after installation. Plan for seasonal solar production optimization — spring install captures summer production.</div>
+  <select data-field="timeline"><option value="-- Select --">-- Select --</option><option value="ASAP">ASAP</option><option value="Within 1 Month">Within 1 Month</option><option value="Within 3 Months">Within 3 Months</option><option value="Within 6 Months">Within 6 Months</option><option value="Flexible">Flexible</option><option value="Planning Phase">Planning Phase</option></select>
+</div></div>
+<div id="s01_budget_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_budget_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button></div></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Financing method affects incentive eligibility. Cash and loan buyers claim the federal ITC. Lease and PPA customers do NOT — the leasing company claims it. Cost per watt is the most honest comparison metric across bids. GPS and timestamp prove on-site data collection.</div>
+</div>
+<div class="section-block" id="s02" data-section="s02">
+  <div class="section-header"><div class="section-number">2</div><h2 class="section-title">Property &amp; Roof Assessment</h2></div>
+<div class="field-group"><div class="field-group-header">Property Information</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Property Address</div>
+  <div class="helper-text">Full street address. Used for satellite imagery, shade analysis, and utility account lookup.</div>
+  <textarea data-field="property_address" placeholder="Street address" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">City / Zip Code</div>
+  <div class="helper-text">Determines building department, permit requirements, utility service area, and any local solar ordinances.</div>
+  <textarea data-field="city_zip" placeholder="City, UT ZIP" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div><div class="field-unit">
+  <div class="field-label">County</div>
+  <div class="helper-text">Determines building department jurisdiction and permit process.</div>
+  <select data-field="county"><option value="-- Select --">-- Select --</option><option value="Salt Lake">Salt Lake</option><option value="Utah">Utah</option><option value="Davis">Davis</option><option value="Weber">Weber</option><option value="Cache">Cache</option><option value="Washington">Washington</option><option value="Iron">Iron</option><option value="Summit">Summit</option><option value="Wasatch">Wasatch</option><option value="Tooele">Tooele</option><option value="Box Elder">Box Elder</option><option value="Other">Other</option></select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Property Type</div>
+  <div class="helper-text">Property type affects system design, permitting, and incentive eligibility. Condos and townhomes may require HOA approval and have limited roof access. Commercial systems have different NEC requirements.</div>
+  <select data-field="property_type"><option value="-- Select --">-- Select --</option><option value="Single-Family">Single-Family</option><option value="Townhome">Townhome</option><option value="Condo">Condo</option><option value="Multi-Family">Multi-Family</option><option value="Commercial">Commercial</option><option value="Agricultural">Agricultural</option><option value="Other">Other</option></select>
+</div><div class="field-unit">
+  <div class="field-label">Year Built</div>
+  <div class="helper-text">Older homes may have undersized electrical panels (100A or less) that need upgrading before solar. Roof age is also important — replacing a roof after solar installation requires removing and reinstalling panels ($1,500–$5,000+).</div>
+  <textarea data-field="year_built" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div id="s02_prop_extras"></div>
+<button class="add-item-btn" onclick="addItem('s02_prop_extras','Property Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Property Detail</button></div></div>
+<div class="field-group"><div class="field-group-header">Roof Assessment (Critical)</div><div class="field-group-body">
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Roof condition, orientation, and pitch directly determine solar production and system viability. A roof with less than 7–10 years of remaining life should be replaced BEFORE solar installation. Removing panels for a reroof later costs $1,500–$5,000+.</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Roof Orientation (Primary Array)</div>
+  <div class="helper-text">South-facing is ideal in Utah (highest production). Southwest and west produce 5–15% less. East produces morning power. Flat roofs allow tilted racking to optimize orientation. The AI adjusts production estimates based on orientation.</div>
+  <select data-field="roof_orientation"><option value="-- Select --">-- Select --</option><option value="South">South</option><option value="South-Southwest">South-Southwest</option><option value="South-Southeast">South-Southeast</option><option value="Southwest">Southwest</option><option value="Southeast">Southeast</option><option value="West">West</option><option value="East">East</option><option value="Flat">Flat</option><option value="Multiple Orientations">Multiple Orientations</option></select>
+</div><div class="field-unit">
+  <div class="field-label">Roof Pitch (Degrees)</div>
+  <div class="helper-text">Ideal pitch for Utah solar: 20–40° (approximately 5:12 to 10:12). Steeper pitches shed snow faster but reduce summer production slightly. Flat roofs: panels are tilted with racking. Very steep roofs (>45°) are more difficult and expensive to install on.</div>
+  <textarea data-field="roof_pitch" placeholder="e.g. 25° or 6:12" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Roof Material</div>
+  <div class="helper-text">Roof material affects mounting method and cost. Asphalt shingle: standard lag bolt with flashing. Metal standing seam: clamp attachment (no penetrations — ideal). Tile: tile hook system (more expensive). Flat membrane: ballasted or attached racking.</div>
+  <select data-field="roof_material"><option value="-- Select --">-- Select --</option><option value="Asphalt Shingle">Asphalt Shingle</option><option value="Architectural Shingle">Architectural Shingle</option><option value="Metal Standing Seam">Metal Standing Seam</option><option value="Metal Corrugated">Metal Corrugated</option><option value="Concrete Tile">Concrete Tile</option><option value="Clay Tile">Clay Tile</option><option value="TPO / Flat Membrane">TPO / Flat Membrane</option><option value="EPDM / Rubber">EPDM / Rubber</option><option value="Wood Shake">Wood Shake</option><option value="Other">Other</option></select>
+</div><div class="field-unit">
+  <div class="field-label">Roof Age (Years)</div>
+  <div class="helper-text">CRITICAL: If the roof has less than 7–10 years of life remaining, replace it BEFORE solar installation. Solar panels last 25–30+ years. Removing panels for a reroof costs $1,500–$5,000+. This is the most common mistake in solar installations.</div>
+  <textarea data-field="roof_age" placeholder="e.g. 8 years" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Roof Condition</div>
+  <div class="helper-text">Assess shingle condition: curling, missing shingles, granule loss, flashing condition, signs of leaks. Any roof issue should be addressed BEFORE panels are installed. Document specific concerns.</div>
+  <select data-field="roof_condition"><option value="-- Select --">-- Select --</option><option value="Excellent — New or Like-New">Excellent — New or Like-New</option><option value="Good — 5–15 Years Remaining">Good — 5–15 Years Remaining</option><option value="Fair — Needs Attention Soon">Fair — Needs Attention Soon</option><option value="Poor — Replace Before Solar">Poor — Replace Before Solar</option><option value="Unknown">Unknown</option></select>
+</div><div class="field-unit">
+  <div class="field-label">Available Roof Area (Sq Ft)</div>
+  <div class="helper-text">Usable roof area for solar panels — excluding vents, skylights, dormers, chimneys, setbacks, and shaded areas. Each panel is approximately 18 sq ft. A 10 kW system needs approximately 500–600 sq ft of usable roof area.</div>
+  <textarea data-field="roof_area" placeholder="e.g. 400 sq ft usable" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Number of Roof Planes for Solar</div>
+  <div class="helper-text">How many separate roof sections will have panels? Multiple planes may require different string configurations or microinverters. Document orientation and pitch of each plane.</div>
+  <textarea data-field="roof_planes" placeholder="e.g. 2 planes: south main roof + west garage" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div id="s02_roof_extras"></div>
+<button class="add-item-btn" onclick="addItem('s02_roof_extras','Roof Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Roof Detail</button></div></div>
+<div class="field-group"><div class="field-group-header">Shading Assessment</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Shading Issues Present?</div>
+  <div class="helper-text">Shading is the #1 production killer. Even partial shade on one panel can reduce output of the entire string (with string inverters). Microinverters or power optimizers mitigate shade impact. A professional shade analysis (Aurora, Helioscope, Suneye) is essential.</div>
+  <select data-field="shading"><option value="-- Select --">-- Select --</option><option value="No — Full Sun All Day">No — Full Sun All Day</option><option value="Minor — Early Morning or Late Afternoon Only">Minor — Early Morning or Late Afternoon Only</option><option value="Moderate — Partial Shading During Peak Hours">Moderate — Partial Shading During Peak Hours</option><option value="Significant — Major Shading Concerns">Significant — Major Shading Concerns</option><option value="Unknown — Needs Professional Analysis">Unknown — Needs Professional Analysis</option></select>
+</div><div class="field-unit">
+  <div class="field-label">Shading Sources</div>
+  <div class="helper-text">Document every shading source: trees (species, height, deciduous vs. evergreen), neighboring buildings, chimneys, satellite dishes, and other rooftop obstructions. Include direction and estimated hours of shading.</div>
+  <textarea data-field="shading_sources" placeholder="e.g. Large oak tree to the south, neighbor’s two-story house to the east, chimney shadow in afternoon" rows="2" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Shade Analysis Completed?</div>
+  <div class="helper-text">A professional shade analysis is essential for accurate production estimates. Tools like Aurora and Helioscope model sun paths throughout the year and calculate shade impact on each panel. Without a shade analysis, production estimates are unreliable.</div>
+  <select data-field="shade_analysis"><option value="-- Select --">-- Select --</option><option value="Yes — Professional Tool (Aurora/Helioscope)">Yes — Professional Tool (Aurora/Helioscope)</option><option value="Yes — On-Site Tool (Suneye/Pathfinder)">Yes — On-Site Tool (Suneye/Pathfinder)</option><option value="Yes — Satellite-Based">Yes — Satellite-Based</option><option value="No — Needs Professional Analysis">No — Needs Professional Analysis</option><option value="No — Visual Assessment Only">No — Visual Assessment Only</option></select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Tree Trimming / Removal Needed?</div>
+  <div class="helper-text">Trees are the most common shading problem. Deciduous trees shade in summer (when production matters most). Consider: will trees grow taller over the 25+ year life of the system? Some homeowners invest in tree removal for significant production gains.</div>
+  <select data-field="tree_trimming"><option value="-- Select --">-- Select --</option><option value="No">No</option><option value="Yes — Minor Trimming">Yes — Minor Trimming</option><option value="Yes — Major Trimming">Yes — Major Trimming</option><option value="Yes — Tree Removal Recommended">Yes — Tree Removal Recommended</option><option value="Owner to Handle">Owner to Handle</option><option value="Undecided">Undecided</option></select>
+</div></div>
+<div id="s02_shade_extras"></div>
+<button class="add-item-btn" onclick="addItem('s02_shade_extras','Shading Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Shading Detail</button></div></div>
+</div>
+<div class="section-block" id="s03" data-section="s03">
+  <div class="section-header"><div class="section-number">3</div><h2 class="section-title">Utah-Specific Solar Conditions</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Utah-specific factors directly impact solar economics: net metering export rate, federal ITC, utility rate structure, snow load, altitude, and HOA restrictions. The AI uses these to calculate estimated payback period and production adjustments.</div>
+<div class="field-group"><div class="field-group-header">Utility &amp; Net Metering</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Electric Utility Provider</div>
+  <div class="helper-text">Rocky Mountain Power serves most of Utah. Municipal utilities (Provo, St. George, Murray, etc.) have different net metering policies and rates. Some municipal utilities offer more favorable terms than RMP.</div>
+  <select data-field="utility_provider"><option value="-- Select --">-- Select --</option><option value="Rocky Mountain Power">Rocky Mountain Power</option><option value="Municipal Power (specify city)">Municipal Power (specify city)</option><option value="Co-op (specify)">Co-op (specify)</option><option value="Other">Other</option></select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Current Monthly Electric Bill (Average)</div>
+  <div class="helper-text">Average monthly electricity cost. Used to calculate system size needed to offset usage. Get the 12-month average from the utility bill — winter and summer bills vary significantly in Utah.</div>
+  <textarea data-field="monthly_bill" placeholder="e.g. $180/month average" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div><div class="field-unit">
+  <div class="field-label">Annual Electricity Usage (kWh)</div>
+  <div class="helper-text">Total annual electricity consumption in kilowatt-hours. Found on the utility bill or the utility’s online portal. This is the most important number for system sizing — the solar system should be designed to offset 80–100% of annual usage.</div>
+  <textarea data-field="annual_kwh" placeholder="e.g. 12,500 kWh/year" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Rocky Mountain Power Net Metering Tier</div>
+  <div class="helper-text">RMP Schedule 135 customers (interconnected before Nov 2017) receive full retail credit for exported energy. Schedule 136 customers receive a reduced export credit rate set annually. The export credit rate significantly affects solar payback period. Municipal utilities have their own programs.</div>
+  <select data-field="net_metering_tier"><option value="-- Select --">-- Select --</option><option value="Schedule 135 (Existing — Before Nov 2017)">Schedule 135 (Existing — Before Nov 2017)</option><option value="Schedule 136 (Current — After Nov 2017)">Schedule 136 (Current — After Nov 2017)</option><option value="Municipal Utility Net Metering">Municipal Utility Net Metering</option><option value="Not Applicable">Not Applicable</option><option value="Unknown">Unknown</option></select>
+</div><div class="field-unit">
+  <div class="field-label">Export Credit Rate (cents/kWh)</div>
+  <div class="helper-text">The current Rocky Mountain Power export credit rate for Schedule 136. This changes annually. As of recent years, it has been significantly less than the retail rate. The lower the export credit, the more important self-consumption and battery storage become for solar economics.</div>
+  <textarea data-field="export_rate" placeholder="e.g. 5.7¢/kWh" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Current Electric Rate (cents/kWh)</div>
+  <div class="helper-text">Current retail electricity rate. The difference between the retail rate (what you pay) and the export credit rate (what you receive) determines the value of self-consumption vs. grid export. Higher retail rates make solar more valuable.</div>
+  <textarea data-field="current_rate" placeholder="e.g. 11.5¢/kWh" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div><div class="field-unit">
+  <div class="field-label">Time-of-Use Rate Consideration?</div>
+  <div class="helper-text">Time-of-use rates charge more during peak hours (afternoon) and less during off-peak (night). Solar produces during peak hours, so TOU can increase solar value. Battery storage paired with TOU can further optimize by storing solar for peak-rate use.</div>
+  <select data-field="tou_rate"><option value="-- Select --">-- Select --</option><option value="Currently on TOU">Currently on TOU</option><option value="Considering TOU">Considering TOU</option><option value="Standard Flat Rate">Standard Flat Rate</option><option value="Unknown">Unknown</option></select>
+</div></div>
+<div id="s03_utility_extras"></div>
+<button class="add-item-btn" onclick="addItem('s03_utility_extras','Utility Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Utility Detail</button></div></div>
+<div class="field-group"><div class="field-group-header">Incentives &amp; Tax Credits</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Federal ITC Eligibility</div>
+  <div class="helper-text">The federal Investment Tax Credit provides a percentage credit on total installed cost. Currently 30% through 2032. This is a TAX CREDIT, not a refund — the homeowner must owe enough federal taxes to claim it. Lease/PPA customers do NOT receive the ITC — the leasing company claims it.</div>
+  <select data-field="itc_eligible"><option value="-- Select --">-- Select --</option><option value="Yes — System Owner (Cash/Loan)">Yes — System Owner (Cash/Loan)</option><option value="No — Lease/PPA (Company Claims)">No — Lease/PPA (Company Claims)</option><option value="Unknown">Unknown</option><option value="Not Applicable">Not Applicable</option></select>
+</div><div class="field-unit">
+  <div class="field-label">Estimated Federal Tax Liability</div>
+  <div class="helper-text">The federal ITC can only offset federal taxes owed. If the tax liability is less than the credit, the remainder can be carried forward to future tax years. A tax professional should verify eligibility before the homeowner factors the ITC into their financial decision.</div>
+  <select data-field="tax_liability"><option value="-- Select --">-- Select --</option><option value="Sufficient to Claim Full ITC">Sufficient to Claim Full ITC</option><option value="Partial — May Need to Carry Forward">Partial — May Need to Carry Forward</option><option value="Insufficient — Consult Tax Professional">Insufficient — Consult Tax Professional</option><option value="Declined to Discuss">Declined to Discuss</option><option value="Unknown">Unknown</option></select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">State / Local Incentives Available?</div>
+  <div class="helper-text">Utah’s state solar tax credit has expired in the past. Check current status. Some municipal utilities offer additional incentives. Rocky Mountain Power has historically offered programs. Document any current incentives and their application requirements.</div>
+  <select data-field="state_incentives"><option value="-- Select --">-- Select --</option><option value="Yes — Specify in Notes">Yes — Specify in Notes</option><option value="No Current State Incentives">No Current State Incentives</option><option value="Municipal Utility Incentive">Municipal Utility Incentive</option><option value="Unknown">Unknown</option></select>
+</div></div>
+<div id="s03_incentive_extras"></div>
+<button class="add-item-btn" onclick="addItem('s03_incentive_extras','Incentive Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Incentive Detail</button></div></div>
+<div class="field-group"><div class="field-group-header">Site-Specific Conditions</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Snow Load Consideration</div>
+  <div class="helper-text">Utah’s snow load affects structural analysis for racking. Valley locations: 20–30 psf typical. Mountain areas (Park City, Heber): 40–60+ psf. Racking must be rated for local snow load. Snow on panels typically slides off within 1–2 days and accounts for 2–5% annual production loss.</div>
+  <select data-field="snow_load"><option value="-- Select --">-- Select --</option><option value="Standard Utah Valley (20–30 psf)">Standard Utah Valley (20–30 psf)</option><option value="Mountain Area (40–60+ psf)">Mountain Area (40–60+ psf)</option><option value="Minimal (Southern Utah)">Minimal (Southern Utah)</option><option value="Unknown">Unknown</option></select>
+</div><div class="field-unit">
+  <div class="field-label">Altitude (Approximate Feet)</div>
+  <div class="helper-text">Utah’s altitude actually benefits solar production slightly. Thinner atmosphere at elevation means slightly higher solar irradiance. Park City (~7,000 ft) produces approximately 2–3% more per panel than sea level. Production modeling tools account for this automatically.</div>
+  <textarea data-field="altitude" placeholder="e.g. 4,500 ft" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">HOA Restrictions?</div>
+  <div class="helper-text">Utah law (Utah Code 57-13a) limits HOA restrictions on solar installations. HOAs cannot prohibit solar but may have reasonable aesthetic requirements (placement, visibility from street). However, some HOAs still attempt to restrict solar — know your rights.</div>
+  <select data-field="hoa_restrictions"><option value="-- Select --">-- Select --</option><option value="No HOA">No HOA</option><option value="HOA — No Solar Restrictions">HOA — No Solar Restrictions</option><option value="HOA — Has Aesthetic Requirements">HOA — Has Aesthetic Requirements</option><option value="HOA — Attempting to Restrict Solar">HOA — Attempting to Restrict Solar</option><option value="Unknown">Unknown</option></select>
+</div><div class="field-unit">
+  <div class="field-label">HOA Application Required?</div>
+  <div class="helper-text">If HOA application is required, submit the design and panel layout for approval before scheduling installation. Some HOAs have a review period (30–60 days). Factor this into the project timeline.</div>
+  <select data-field="hoa_application"><option value="-- Select --">-- Select --</option><option value="Yes — Required Before Install">Yes — Required Before Install</option><option value="No — Not Required">No — Not Required</option><option value="Not Applicable">Not Applicable</option><option value="Unknown">Unknown</option></select>
+</div></div>
+<div id="s03_site_extras"></div>
+<button class="add-item-btn" onclick="addItem('s03_site_extras','Site Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Site Detail</button></div></div>
+</div>
+<div class="section-block" id="s04" data-section="s04">
+  <div class="section-header"><div class="section-number">4</div><h2 class="section-title">Electrical &amp; System Design Parameters</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Electrical capacity and system design parameters drive equipment selection, panel layout, and interconnection method. The AI uses panel capacity, main breaker size, and desired system size to verify NEC 705.12 compliance (120% rule for backfeed breaker).</div>
+<div class="field-group"><div class="field-group-header">Existing Electrical Service</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Current Panel Size (Amps)</div>
+  <div class="helper-text">Main panel amperage. Solar backfeed breaker must comply with NEC 705.12: the sum of the main breaker + solar breaker cannot exceed 120% of the bus bar rating. A 200A panel with a 200A bus allows up to a 40A solar breaker (200 × 1.2 = 240, minus 200 main = 40A). A 100A panel may need upgrading.</div>
+  <select data-field="panel_size"><option value="-- Select --">-- Select --</option><option value="100A">100A</option><option value="125A">125A</option><option value="150A">150A</option><option value="200A">200A</option><option value="320A">320A</option><option value="400A">400A</option><option value="Unknown">Unknown</option></select>
+</div><div class="field-unit">
+  <div class="field-label">Panel Bus Bar Rating (Amps)</div>
+  <div class="helper-text">The bus bar rating is on the panel label (not always the same as the main breaker). The bus bar rating determines the maximum solar backfeed per NEC 705.12. If the bus bar is too small, options include: panel upgrade, supply-side connection, or line-side tap.</div>
+  <textarea data-field="busbar_rating" placeholder="e.g. 200A bus" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Available Panel Spaces</div>
+  <div class="helper-text">How many open breaker spaces are available? Solar needs at least 2 spaces for a double-pole breaker. If the panel is full, options include: tandem breakers (if panel allows), panel upgrade, or sub-panel addition.</div>
+  <textarea data-field="panel_spaces" placeholder="e.g. 4 open spaces" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div><div class="field-unit">
+  <div class="field-label">Panel Brand</div>
+  <div class="helper-text">Panel brand and type. Some panels accept tandem breakers to free spaces. Federal Pacific and Zinsco panels should be replaced regardless of solar project. Document brand and model from panel label.</div>
+  <textarea data-field="panel_brand" placeholder="e.g. Square D QO" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Panel Upgrade Needed?</div>
+  <div class="helper-text">Panel upgrades are the most common additional cost in solar installations. 100A panels almost always need upgrading for solar. 150A panels may work with smaller systems. 200A panels usually accommodate solar without upgrade. A panel upgrade adds $2,000–$4,000 to the project.</div>
+  <select data-field="panel_upgrade"><option value="-- Select --">-- Select --</option><option value="No — Current Panel Adequate">No — Current Panel Adequate</option><option value="Yes — 100A to 200A Upgrade">Yes — 100A to 200A Upgrade</option><option value="Yes — Full Panel Needed">Yes — Full Panel Needed</option><option value="Possibly — Needs Load Calculation">Possibly — Needs Load Calculation</option><option value="Unknown">Unknown</option></select>
+</div></div>
+<div id="s04_electrical_extras"></div>
+<button class="add-item-btn" onclick="addItem('s04_electrical_extras','Electrical Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Electrical Detail</button></div></div>
+<div class="field-group"><div class="field-group-header">System Design Parameters</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Target System Size (kW DC)</div>
+  <div class="helper-text">System size in kilowatts DC (panel wattage × panel count). Size is based on annual energy usage, available roof area, and budget. Rule of thumb: 1 kW of solar produces approximately 1,400–1,700 kWh per year in Utah (depending on orientation, shade, and location).</div>
+  <textarea data-field="system_size" placeholder="e.g. 8.4 kW" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div><div class="field-unit">
+  <div class="field-label">Number of Panels</div>
+  <div class="helper-text">Total number of solar panels. Divide system size by individual panel wattage. Example: 8.4 kW system ÷ 420W panels = 20 panels. Each panel is approximately 3.5 ft × 5.5 ft (18–20 sq ft).</div>
+  <textarea data-field="panel_count" placeholder="e.g. 20 panels" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Panel Manufacturer / Model</div>
+  <div class="helper-text">Specify the exact panel manufacturer and model. Tier 1 manufacturers include: REC, Qcells, Canadian Solar, Panasonic, Silfab, and similar. Verify the panel is on the approved equipment list. Wattage per panel affects system size and panel count.</div>
+  <textarea data-field="panel_model" placeholder="e.g. REC Alpha Pure-R 430W" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div><div class="field-unit">
+  <div class="field-label">Panel Wattage</div>
+  <div class="helper-text">Wattage per panel. Higher-wattage panels reduce the number of panels needed (less roof space). Current residential panels range from 370W to 440W. Higher wattage panels are generally more cost-effective per watt.</div>
+  <textarea data-field="panel_wattage" placeholder="e.g. 430W" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Inverter Type</div>
+  <div class="helper-text">Microinverters: each panel has its own inverter — best for shade mitigation and per-panel monitoring. String inverter + optimizers: central inverter with panel-level optimization — good balance of cost and performance. String inverter only: lowest cost but shade-sensitive and no panel-level monitoring. Hybrid inverters integrate with battery storage.</div>
+  <select data-field="inverter_type"><option value="-- Select --">-- Select --</option><option value="Microinverters (e.g. Enphase IQ8+)">Microinverters (e.g. Enphase IQ8+)</option><option value="String Inverter + Power Optimizers (e.g. SolarEdge)">String Inverter + Power Optimizers (e.g. SolarEdge)</option><option value="String Inverter Only">String Inverter Only</option><option value="Hybrid Inverter (Battery-Ready)">Hybrid Inverter (Battery-Ready)</option><option value="Unknown">Unknown</option></select>
+</div><div class="field-unit">
+  <div class="field-label">Inverter Manufacturer / Model</div>
+  <div class="helper-text">Specify the exact inverter brand and model. Leading brands: Enphase (microinverters), SolarEdge (string + optimizers), SMA, and Fronius (string inverters). The inverter is the most failure-prone component — warranty length matters (typically 12–25 years).</div>
+  <textarea data-field="inverter_model" placeholder="e.g. Enphase IQ8+" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Mount Type</div>
+  <div class="helper-text">Roof-mount is most common and least expensive. Ground-mount requires more land but avoids roof penetrations and allows optimal orientation/tilt. Ground-mount typically costs $0.20–$0.50/W more than roof-mount. Tracking systems add cost but increase production 15–25%.</div>
+  <select data-field="mount_type"><option value="-- Select --">-- Select --</option><option value="Roof-Mount (Standard)">Roof-Mount (Standard)</option><option value="Ground-Mount (Fixed Tilt)">Ground-Mount (Fixed Tilt)</option><option value="Ground-Mount (Tracking)">Ground-Mount (Tracking)</option><option value="Carport / Pergola Mount">Carport / Pergola Mount</option><option value="Flat Roof (Ballasted)">Flat Roof (Ballasted)</option><option value="Flat Roof (Attached)">Flat Roof (Attached)</option><option value="Not Determined">Not Determined</option></select>
+</div><div class="field-unit">
+  <div class="field-label">Racking System Brand</div>
+  <div class="helper-text">Racking system brand and model. IronRidge, Unirac, and SnapNrack are common. The racking system must be rated for local wind and snow loads. Roof attachment method depends on roof material (lag bolt for shingle, clamp for standing seam, tile hook for tile).</div>
+  <textarea data-field="racking_brand" placeholder="e.g. IronRidge XR100" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div id="s04_design_extras"></div>
+<button class="add-item-btn" onclick="addItem('s04_design_extras','Design Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Design Detail</button></div></div>
+<div class="field-group"><div class="field-group-header">Battery Storage (if applicable)</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Battery Storage Desired?</div>
+  <div class="helper-text">Battery storage adds backup power during outages and can optimize self-consumption. Cost: $10,000–$20,000 per battery. Pre-wiring for future battery during solar installation adds minimal cost and saves significant money later.</div>
+  <select data-field="battery_desired"><option value="-- Select --">-- Select --</option><option value="Yes — Install Now">Yes — Install Now</option><option value="Yes — Pre-Wire for Future">Yes — Pre-Wire for Future</option><option value="No">No</option><option value="Undecided">Undecided</option></select>
+</div><div class="field-unit">
+  <div class="field-label">Battery Brand / Model</div>
+  <div class="helper-text">Specify battery brand and model. Tesla Powerwall, Enphase IQ Battery, FranklinWH, and Generac PWRcell are common in Utah. Each has different capacity, power output, and integration requirements. Battery must be compatible with the inverter system.</div>
+  <textarea data-field="battery_model" placeholder="e.g. Tesla Powerwall 3, Enphase IQ 5P, FranklinWH" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Battery Capacity (kWh)</div>
+  <div class="helper-text">Total usable energy storage capacity in kilowatt-hours. A typical Utah home uses 30–50 kWh per day. One 13.5 kWh battery can power critical loads (lights, fridge, modem) for 8–12 hours. Whole-home backup during an outage may require 2+ batteries.</div>
+  <textarea data-field="battery_kwh" placeholder="e.g. 13.5 kWh" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div><div class="field-unit">
+  <div class="field-label">Backup Mode</div>
+  <div class="helper-text">Whole-home backup requires a larger battery or multiple batteries and a transfer switch. Critical loads: a sub-panel powers selected circuits (fridge, lights, modem, medical) during outages. Self-consumption: battery stores daytime solar for nighttime use (no backup during outage). TOU optimization: charge during off-peak, discharge during peak rates.</div>
+  <select data-field="backup_mode"><option value="-- Select --">-- Select --</option><option value="Whole-Home Backup">Whole-Home Backup</option><option value="Critical Loads Only">Critical Loads Only</option><option value="Self-Consumption (No Backup)">Self-Consumption (No Backup)</option><option value="Time-of-Use Optimization">Time-of-Use Optimization</option><option value="Not Applicable">Not Applicable</option></select>
+</div></div>
+<div id="s04_battery_extras"></div>
+<button class="add-item-btn" onclick="addItem('s04_battery_extras','Battery Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Battery Detail</button></div></div>
+</div>
+<div class="section-block" id="s05" data-section="s05">
+  <div class="section-header"><div class="section-number">5</div><h2 class="section-title">Existing System &amp; Site Assessment</h2></div>
+<div class="field-group"><div class="field-group-header">Current Conditions</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Existing Solar System?</div>
+  <div class="helper-text">If expanding an existing system, document the existing system size, inverter type, and interconnection agreement. Expanding may require a new interconnection application with the utility.</div>
+  <select data-field="existing_solar"><option value="-- Select --">-- Select --</option><option value="No — First Solar Installation">No — First Solar Installation</option><option value="Yes — Expanding Existing System">Yes — Expanding Existing System</option><option value="Yes — Replacing Failed System">Yes — Replacing Failed System</option><option value="Not Applicable">Not Applicable</option></select>
+</div><div class="field-unit">
+  <div class="field-label">EV Charger Present or Planned?</div>
+  <div class="helper-text">EV charging significantly increases electricity consumption (3,000–5,000+ kWh/year). If an EV is planned, size the solar system to include EV charging load. Solar + EV is one of the best financial combinations — offset high-value electricity with free solar power.</div>
+  <select data-field="ev_charger"><option value="-- Select --">-- Select --</option><option value="Yes — Currently Installed">Yes — Currently Installed</option><option value="Yes — Planning to Install">Yes — Planning to Install</option><option value="No">No</option><option value="Undecided">Undecided</option></select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Generator Present?</div>
+  <div class="helper-text">Solar + battery can replace generator needs for many homeowners. If a standby generator exists, the solar/battery system must be designed to not backfeed into the generator. Transfer switch coordination is required.</div>
+  <select data-field="generator"><option value="-- Select --">-- Select --</option><option value="No">No</option><option value="Yes — Portable">Yes — Portable</option><option value="Yes — Standby">Yes — Standby</option><option value="Planning to Install">Planning to Install</option></select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Roof Penetrations / Obstructions</div>
+  <div class="helper-text">Document all roof obstructions that affect panel layout. Panels must maintain setbacks from edges, ridges, valleys, and obstructions per fire code. Each obstruction reduces available roof area. Satellite dishes may need relocation.</div>
+  <textarea data-field="roof_obstructions" placeholder="Vents, skylights, satellite dish, chimney, dormers, etc." rows="2" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Electrical Service Location</div>
+  <div class="helper-text">Location of the main electrical panel and utility meter. Conduit routing from the solar array to the panel/meter is a significant cost factor. Shorter, cleaner conduit runs are less expensive and more aesthetically pleasing.</div>
+  <textarea data-field="service_location" placeholder="e.g. Panel in garage, meter on south exterior wall" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div id="s05_site_extras"></div>
+<button class="add-item-btn" onclick="addItem('s05_site_extras','Site Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Site Detail</button></div></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Existing conditions affect system design and cost. Panel capacity, roof age, shading, and conduit routing are the most common variables between bids. An EV charger addition should be factored into system sizing for maximum value.</div>
+</div>
+<div class="section-block" id="sA" data-section="sA">
+  <div class="section-header"><div class="section-number">A</div><h2 class="section-title">A. Design &amp; Permitting</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Solar design directly affects production. Demand a site-specific design, not a cookie-cutter proposal. The AI verifies that the production estimate is realistic for the specific roof orientation, pitch, shade conditions, and Utah location.</div>
+<div class="field-group"><div class="field-group-header">Scope Items — A. Design &amp; Permitting</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_a"><thead><tr><th style="width:30px">✓</th><th>Scope Item</th><th style="width:40%">Notes / Specifications</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-field="scope_a_0_chk"></td>
+<td>Site assessment (roof condition, orientation, pitch, shading, structural)</td>
+<td><textarea data-field="scope_a_0_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_1_chk"></td>
+<td>Professional shade analysis (Aurora, Helioscope, or on-site tool — annual production estimate)</td>
+<td><textarea data-field="scope_a_1_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_2_chk"></td>
+<td>Structural analysis of roof (load capacity for panels, racking, and snow load)</td>
+<td><textarea data-field="scope_a_2_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_3_chk"></td>
+<td>System design (panel layout, string sizing, inverter selection — site-specific)</td>
+<td><textarea data-field="scope_a_3_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_4_chk"></td>
+<td>Production estimate (kWh/year — site-specific, not generic regional average)</td>
+<td><textarea data-field="scope_a_4_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_5_chk"></td>
+<td>Electrical load analysis (panel capacity, main breaker — NEC 705.12 compliance)</td>
+<td><textarea data-field="scope_a_5_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_6_chk"></td>
+<td>Single-line diagram (required for permit — PV system, inverter, disconnect, interconnection point)</td>
+<td><textarea data-field="scope_a_6_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_7_chk"></td>
+<td>Permit application and plan submittal to building department (building + electrical)</td>
+<td><textarea data-field="scope_a_7_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_8_chk"></td>
+<td>Engineering stamp (if required by jurisdiction for structural or electrical plans)</td>
+<td><textarea data-field="scope_a_8_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_9_chk"></td>
+<td>HOA application submittal (design, panel layout, equipment locations)</td>
+<td><textarea data-field="scope_a_9_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_10_chk"></td>
+<td>Utility interconnection application (Rocky Mountain Power — submit before installation)</td>
+<td><textarea data-field="scope_a_10_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_11_chk"></td>
+<td>Design revision coordination (if plan review requires changes)</td>
+<td><textarea data-field="scope_a_11_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_12_chk"></td>
+<td>Production guarantee documentation (if offered — specify kWh/year and compensation terms)</td>
+<td><textarea data-field="scope_a_12_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+</tbody></table>
+<div id="scope_a_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('scope_a','scope_a_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+<div id="scope_a_group_extras"></div>
+<button class="add-item-btn" onclick="addItem('scope_a_group_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button></div></div>
+</div>
+<div class="section-block" id="sB" data-section="sB">
+  <div class="section-header"><div class="section-number">B</div><h2 class="section-title">B. Installation</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Installation scope defines all physical work on the roof and electrical system. Flashing quality at every roof penetration is critical — this is where leaks originate. Rapid shutdown per NEC 690.12 is mandatory. The AI uses panel count and inverter type to generate material quantities.</div>
+<div class="field-group"><div class="field-group-header">Scope Items — B. Installation</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_b"><thead><tr><th style="width:30px">✓</th><th>Scope Item</th><th style="width:40%">Notes / Specifications</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-field="scope_b_0_chk"></td>
+<td>Racking system installation (manufacturer, attachment method, wind and snow rating)</td>
+<td><textarea data-field="scope_b_0_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_1_chk"></td>
+<td>Roof penetration and flashing at every attachment point (watertight — specify flashing method)</td>
+<td><textarea data-field="scope_b_1_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_2_chk"></td>
+<td>Solar panel installation (brand, model, wattage per panel, total panel count)</td>
+<td><textarea data-field="scope_b_2_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_3_chk"></td>
+<td>Microinverter or power optimizer installation (one per panel — if applicable)</td>
+<td><textarea data-field="scope_b_3_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_4_chk"></td>
+<td>String inverter installation (location, mounting, ventilation)</td>
+<td><textarea data-field="scope_b_4_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_5_chk"></td>
+<td>DC wiring from panels to inverter (wire gauge, conduit material, routing)</td>
+<td><textarea data-field="scope_b_5_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_6_chk"></td>
+<td>AC wiring from inverter to main panel or meter (wire gauge, conduit, routing)</td>
+<td><textarea data-field="scope_b_6_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_7_chk"></td>
+<td>Conduit installation (exterior and interior runs — material, routing, aesthetic consideration)</td>
+<td><textarea data-field="scope_b_7_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_8_chk"></td>
+<td>Dedicated solar breaker in main panel (size per NEC 705.12 calculation)</td>
+<td><textarea data-field="scope_b_8_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_9_chk"></td>
+<td>Main panel upgrade (if current panel inadequate for solar backfeed — specify)</td>
+<td><textarea data-field="scope_b_9_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_10_chk"></td>
+<td>Rapid shutdown compliance per NEC 690.12 (module-level electronics or rapid shutdown system)</td>
+<td><textarea data-field="scope_b_10_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_11_chk"></td>
+<td>Grounding and bonding of all equipment (panels, racking, inverter, conduit)</td>
+<td><textarea data-field="scope_b_11_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_12_chk"></td>
+<td>Monitoring system hardware installation (production tracking, alerts)</td>
+<td><textarea data-field="scope_b_12_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_13_chk"></td>
+<td>Critter guard installation (mesh perimeter around array — prevent bird and squirrel nesting)</td>
+<td><textarea data-field="scope_b_13_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_14_chk"></td>
+<td>Snow guard coordination (if metal roof — prevent snow avalanche from panels)</td>
+<td><textarea data-field="scope_b_14_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_15_chk"></td>
+<td>Conduit penetration sealing (waterproof, UV-resistant)</td>
+<td><textarea data-field="scope_b_15_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_16_chk"></td>
+<td>Ground-mount foundation and racking (if ground-mount — concrete piers or ground screws)</td>
+<td><textarea data-field="scope_b_16_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_17_chk"></td>
+<td>Trenching for ground-mount (conduit from array to panel — burial depth per code)</td>
+<td><textarea data-field="scope_b_17_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+</tbody></table>
+<div id="scope_b_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('scope_b','scope_b_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+<div id="scope_b_group_extras"></div>
+<button class="add-item-btn" onclick="addItem('scope_b_group_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button></div></div>
+</div>
+<div class="section-block" id="sC" data-section="sC">
+  <div class="section-header"><div class="section-number">C</div><h2 class="section-title">C. Battery Storage (if applicable)</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Battery scope is only applicable if storage is included. The AI uses battery capacity and backup mode to size the critical load panel and determine transfer switch requirements. Pre-wire for future battery is a low-cost addition during solar installation.</div>
+<div class="field-group"><div class="field-group-header">Scope Items — C. Battery Storage</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_c"><thead><tr><th style="width:30px">✓</th><th>Scope Item</th><th style="width:40%">Notes / Specifications</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-field="scope_c_0_chk"></td>
+<td>Battery unit installation (brand, model, capacity in kWh — specify quantity)</td>
+<td><textarea data-field="scope_c_0_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_1_chk"></td>
+<td>Battery mounting (wall-mount, floor-mount — indoor or outdoor rated location)</td>
+<td><textarea data-field="scope_c_1_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_2_chk"></td>
+<td>Critical load sub-panel installation (identify which circuits to back up during outage)</td>
+<td><textarea data-field="scope_c_2_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_3_chk"></td>
+<td>Transfer switch or gateway installation (automatic transfer for backup operation)</td>
+<td><textarea data-field="scope_c_3_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_4_chk"></td>
+<td>Battery-to-inverter wiring and integration</td>
+<td><textarea data-field="scope_c_4_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_5_chk"></td>
+<td>Battery management system configuration (backup mode, self-consumption, TOU optimization)</td>
+<td><textarea data-field="scope_c_5_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_6_chk"></td>
+<td>Battery monitoring system setup (app access, state of charge, alerts)</td>
+<td><textarea data-field="scope_c_6_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_7_chk"></td>
+<td>Battery commissioning and testing (verify backup operation, grid-tied operation, islanding)</td>
+<td><textarea data-field="scope_c_7_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_8_chk"></td>
+<td>Pre-wire for future battery (conduit, wire, panel space — if battery deferred)</td>
+<td><textarea data-field="scope_c_8_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_9_chk"></td>
+<td>Whole-home backup configuration (if applicable — requires larger battery or multiple units)</td>
+<td><textarea data-field="scope_c_9_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_10_chk"></td>
+<td>Battery warranty registration and documentation</td>
+<td><textarea data-field="scope_c_10_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_11_chk"></td>
+<td>Battery fire safety compliance (installation clearances, ventilation per manufacturer specs)</td>
+<td><textarea data-field="scope_c_11_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+</tbody></table>
+<div id="scope_c_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('scope_c','scope_c_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+<div id="scope_c_group_extras"></div>
+<button class="add-item-btn" onclick="addItem('scope_c_group_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button></div></div>
+</div>
+<div class="section-block" id="sD" data-section="sD">
+  <div class="section-header"><div class="section-number">D</div><h2 class="section-title">D. Interconnection &amp; Completion</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> The system CANNOT be activated until Permission to Operate (PTO) is received from the utility. Activating before PTO is a code violation and may void the interconnection agreement. The AI flags PTO status in the bid scope timeline.</div>
+<div class="field-group"><div class="field-group-header">Scope Items — D. Interconnection &amp; Completion</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_d"><thead><tr><th style="width:30px">✓</th><th>Scope Item</th><th style="width:40%">Notes / Specifications</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-field="scope_d_0_chk"></td>
+<td>Building department inspection scheduling and coordination (electrical and structural)</td>
+<td><textarea data-field="scope_d_0_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_1_chk"></td>
+<td>Building department final inspection passed (electrical and structural sign-off)</td>
+<td><textarea data-field="scope_d_1_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_2_chk"></td>
+<td>Utility interconnection inspection (if required by utility)</td>
+<td><textarea data-field="scope_d_2_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_3_chk"></td>
+<td>Utility meter swap or upgrade to net meter (coordinate with Rocky Mountain Power)</td>
+<td><textarea data-field="scope_d_3_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_4_chk"></td>
+<td>Permission to Operate (PTO) received from utility (REQUIRED before system activation)</td>
+<td><textarea data-field="scope_d_4_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_5_chk"></td>
+<td>System commissioning (verify production, monitoring, rapid shutdown, all functions)</td>
+<td><textarea data-field="scope_d_5_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_6_chk"></td>
+<td>Production verification (actual vs. estimated production — first month check)</td>
+<td><textarea data-field="scope_d_6_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_7_chk"></td>
+<td>Monitoring system setup and activation (app access, production tracking, alerts)</td>
+<td><textarea data-field="scope_d_7_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_8_chk"></td>
+<td>Owner training on monitoring system (app, alerts, production tracking, troubleshooting)</td>
+<td><textarea data-field="scope_d_8_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_9_chk"></td>
+<td>Roof warranty documentation (written confirmation solar install does not void roof warranty)</td>
+<td><textarea data-field="scope_d_9_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_10_chk"></td>
+<td>Panel manufacturer warranty registration</td>
+<td><textarea data-field="scope_d_10_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_11_chk"></td>
+<td>Inverter manufacturer warranty registration</td>
+<td><textarea data-field="scope_d_11_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_12_chk"></td>
+<td>Battery warranty registration (if applicable)</td>
+<td><textarea data-field="scope_d_12_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_13_chk"></td>
+<td>Workmanship warranty documentation from installer</td>
+<td><textarea data-field="scope_d_13_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_14_chk"></td>
+<td>Federal ITC documentation for tax filing (Form 5695, cost basis documentation)</td>
+<td><textarea data-field="scope_d_14_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_15_chk"></td>
+<td>Maintenance schedule provided (panel cleaning, annual inspection, inverter check)</td>
+<td><textarea data-field="scope_d_15_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+</tbody></table>
+<div id="scope_d_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('scope_d','scope_d_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+<div id="scope_d_group_extras"></div>
+<button class="add-item-btn" onclick="addItem('scope_d_group_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button></div></div>
+</div>
+<div class="section-block" id="s06" data-section="s06">
+  <div class="section-header"><div class="section-number">6</div><h2 class="section-title">Responsibility Allocation</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Solar projects require coordination between the installer, homeowner, utility, HOA, and building department. Clear responsibility assignment prevents delays — especially for interconnection and incentive paperwork.</div>
+<div class="field-group"><div class="field-group-header">Responsibility Matrix</div><div class="field-group-body">
+<div class="table-scroll"><table class="resp-table"><thead><tr><th>Responsibility</th><th>Contractor</th><th>Owner</th><th>Shared</th></tr></thead><tbody>
+<tr><td>Roof condition assessment and any needed repairs before solar</td><td><input type="radio" name="resp_0" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_0" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_0" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Electrical panel capacity assessment and upgrade if needed</td><td><input type="radio" name="resp_1" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_1" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_1" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Tree trimming or removal for shading mitigation</td><td><input type="radio" name="resp_2" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_2" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_2" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>HOA application and approval process</td><td><input type="radio" name="resp_3" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_3" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_3" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Utility interconnection application and coordination</td><td><input type="radio" name="resp_4" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_4" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_4" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Utility rate plan selection (TOU vs. flat rate)</td><td><input type="radio" name="resp_5" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_5" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_5" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Federal tax credit filing (consult tax professional)</td><td><input type="radio" name="resp_6" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_6" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_6" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Financing arrangement and documentation</td><td><input type="radio" name="resp_7" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_7" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_7" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Monitoring app setup and ongoing access</td><td><input type="radio" name="resp_8" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_8" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_8" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Panel cleaning (ongoing maintenance)</td><td><input type="radio" name="resp_9" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_9" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_9" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Panel manufacturer warranty registration</td><td><input type="radio" name="resp_10" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_10" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_10" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Inverter manufacturer warranty registration</td><td><input type="radio" name="resp_11" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_11" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_11" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Roof warranty confirmation from roofer (preserves warranty)</td><td><input type="radio" name="resp_12" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_12" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_12" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Annual system inspection</td><td><input type="radio" name="resp_13" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_13" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_13" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Permit fees</td><td><input type="radio" name="resp_14" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_14" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_14" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+</tbody></table></div>
+<div id="s06_resp_extras"></div>
+<button class="add-item-btn" onclick="addItem('s06_resp_extras','Responsibility Item')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Responsibility Item</button>
+<button class="add-item-btn" onclick="addRespRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Responsibility Row</button>
+</div></div>
+</div>
+<div class="section-block" id="s07" data-section="s07">
+  <div class="section-header"><div class="section-number">7</div><h2 class="section-title">Scope Clarity Grid</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Every item explicitly Included, Excluded, Owner-provided, or Change Order. Solar bids are notorious for hidden exclusions — especially panel upgrades, permit fees, and critter guards. The AI generates clear Inclusions/Exclusions sections.</div>
+<div class="field-group"><div class="field-group-header">Scope Clarity</div><div class="field-group-body">
+<div class="table-scroll"><table class="clarity-table"><thead><tr><th>Item</th><th>Incl.</th><th>Excl.</th><th>Owner</th><th>C.O.</th></tr></thead><tbody>
+<tr><td>Site assessment and shade analysis</td><td><input type="radio" name="clarity_0" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_0" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_0" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_0" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>System design and engineering</td><td><input type="radio" name="clarity_1" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_1" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_1" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_1" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>All permits (building, electrical)</td><td><input type="radio" name="clarity_2" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_2" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_2" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_2" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Interconnection application</td><td><input type="radio" name="clarity_3" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_3" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_3" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_3" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>All racking and mounting hardware</td><td><input type="radio" name="clarity_4" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_4" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_4" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_4" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>All roof penetrations and flashing</td><td><input type="radio" name="clarity_5" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_5" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_5" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_5" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>All solar panels (brand, model, count, wattage)</td><td><input type="radio" name="clarity_6" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_6" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_6" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_6" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Inverter(s) (brand, model)</td><td><input type="radio" name="clarity_7" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_7" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_7" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_7" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Optimizers or microinverters (if applicable)</td><td><input type="radio" name="clarity_8" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_8" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_8" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_8" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>All DC and AC wiring</td><td><input type="radio" name="clarity_9" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_9" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_9" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_9" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Conduit (material, routing)</td><td><input type="radio" name="clarity_10" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_10" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_10" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_10" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Main panel breaker for solar</td><td><input type="radio" name="clarity_11" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_11" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_11" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_11" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Main panel upgrade (if needed)</td><td><input type="radio" name="clarity_12" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_12" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_12" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_12" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Monitoring system (hardware and app)</td><td><input type="radio" name="clarity_13" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_13" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_13" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_13" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Grounding and bonding</td><td><input type="radio" name="clarity_14" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_14" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_14" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_14" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Battery system (units, sub-panel, gateway)</td><td><input type="radio" name="clarity_15" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_15" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_15" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_15" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Utility meter upgrade / net meter</td><td><input type="radio" name="clarity_16" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_16" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_16" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_16" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Roof warranty preservation documentation</td><td><input type="radio" name="clarity_17" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_17" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_17" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_17" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Critter guard / pigeon mesh</td><td><input type="radio" name="clarity_18" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_18" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_18" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_18" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Snow guard interaction (metal roof)</td><td><input type="radio" name="clarity_19" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_19" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_19" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_19" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>EV charger circuit integration</td><td><input type="radio" name="clarity_20" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_20" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_20" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_20" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Tree trimming or removal</td><td><input type="radio" name="clarity_21" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_21" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_21" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_21" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Trenching (if ground-mount)</td><td><input type="radio" name="clarity_22" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_22" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_22" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_22" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>HOA application processing</td><td><input type="radio" name="clarity_23" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_23" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_23" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_23" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Permit fees</td><td><input type="radio" name="clarity_24" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_24" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_24" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_24" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Inspection coordination</td><td><input type="radio" name="clarity_25" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_25" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_25" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_25" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Federal ITC documentation</td><td><input type="radio" name="clarity_26" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_26" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_26" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_26" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Extended monitoring service</td><td><input type="radio" name="clarity_27" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_27" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_27" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_27" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Annual panel cleaning service</td><td><input type="radio" name="clarity_28" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_28" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_28" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_28" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Production guarantee and compensation terms</td><td><input type="radio" name="clarity_29" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_29" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_29" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_29" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+</tbody></table></div>
+<div id="s07_clarity_extras"></div>
+<button class="add-item-btn" onclick="addItem('s07_clarity_extras','Clarity Item')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Clarity Item</button>
+<button class="add-item-btn" onclick="addClarityRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Clarity Row</button>
+</div></div>
+</div>
+<div class="section-block" id="s08" data-section="s08">
+  <div class="section-header"><div class="section-number">8</div><h2 class="section-title">Utah Compliance Awareness</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Compliance items are educational reference, not legal advice. The AI flags applicable code and utility requirements based on system design and project scope.</div>
+<div class="field-group"><div class="field-group-header">Utah Compliance Reference</div><div class="field-group-body">
+<div class="table-scroll"><table class="compliance-table"><thead><tr><th style="width:25%">Item</th><th>What You Need to Know</th></tr></thead><tbody>
+<tr><td>S200 + S280 License</td><td>Solar installation requires S200 (Electrical) license. Roof penetrations require S280 (Roofing) or a licensed roofing subcontractor. Verify both are covered in the bid.</td></tr>
+<tr><td>Net Metering (RMP)</td><td>Rocky Mountain Power’s net metering (Schedule 135/136) credits solar customers for exported energy. The export credit rate is set annually and is LESS than the retail rate. This significantly affects payback calculations. Get the current rate before signing.</td></tr>
+<tr><td>Cost Per Watt</td><td>The most honest comparison metric. Total installed cost (before incentives) ÷ system size in watts DC. Competitive Utah pricing: $2.50–$3.50/W. Beware bids that obscure this by focusing on monthly payment or estimated savings. Door-to-door companies often charge $1–$2+/W more.</td></tr>
+<tr><td>Federal Tax Credit (ITC)</td><td>Currently 30% through 2032. This is a TAX CREDIT, not a refund. Must owe enough federal taxes to claim it. Lease/PPA customers do NOT receive the ITC. Unused credit can be carried forward. Consult a tax professional.</td></tr>
+<tr><td>Production Guarantee</td><td>Reputable installers provide site-specific production estimates. Some guarantee production and compensate if underperformed. Compare using kWh/year/kW installed. Be skeptical of inflated estimates from high-pressure sales.</td></tr>
+<tr><td>Roof Warranty</td><td>Solar involves roof penetrations. Ensure the installer provides a workmanship warranty on penetrations AND that the solar install doesn’t void the existing roof warranty. Get this in writing before installation.</td></tr>
+<tr><td>Rapid Shutdown (NEC 690.12)</td><td>NEC requires rapid shutdown on rooftop solar. Microinverters or power optimizers satisfy this. This is a safety requirement for firefighter access. Non-compliant systems will not pass inspection.</td></tr>
+<tr><td>Door-to-Door Sales</td><td>Utah has high volume of door-to-door solar sales. These companies often charge $1–$2+/W more due to sales commissions and dealer fees. Always get multiple bids including local installers. Never sign on the first visit.</td></tr>
+<tr><td>Snow and Panels</td><td>Utah snow typically slides off panels within 1–2 days. Production loss from snow is 2–5% annually in valley locations. Good production estimates already include this factor. Steeper pitches shed snow faster.</td></tr>
+</tbody></table></div>
+<div id="s08_compliance_extras"></div>
+<button class="add-item-btn" onclick="addItem('s08_compliance_extras','Compliance Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Compliance Note</button></div></div>
+</div>
+<div class="section-block" id="s09" data-section="s09">
+  <div class="section-header"><div class="section-number">9</div><h2 class="section-title">Photo Documentation</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Photos verify roof condition, orientation, shading, and electrical panel capacity. Roof photos are especially critical — they document condition before solar installation and serve as baseline for warranty claims.</div>
+<div class="field-group"><div class="field-group-header">Required Photos</div><div class="field-group-body">
+<div class="photo-checklist">
+<div class="photo-item"><input type="checkbox" data-field="photo_01"><span>Roof overview — aerial or from distance (showing all roof planes)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_02"><span>Primary solar roof plane (close-up showing condition, obstructions)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_03"><span>Secondary roof plane (if applicable)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_04"><span>Roof material close-up (condition assessment)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_05"><span>Roof vents, skylights, chimneys, and obstructions</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_06"><span>Shading sources (trees, neighboring buildings — from roof level if possible)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_07"><span>Main electrical panel — door open (breakers, available spaces, bus bar label)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_08"><span>Electrical panel data plate (amperage, bus rating)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_09"><span>Utility meter and service entrance</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_10"><span>Proposed inverter location (garage, exterior wall)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_11"><span>Proposed conduit routing path (roof to panel/meter)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_12"><span>Attic access and rafter condition (for structural assessment)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_13"><span>Ground-mount proposed location (if applicable)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_14"><span>Proposed battery location (if applicable)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_15"><span>HOA-visible roof areas (for aesthetic approval)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_16"><span>Existing solar system (if expanding)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_17"><span>EV charger location (if integration planned)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_18"><span>Any visible roof damage, wear, or concerns</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_19"><span>Street view of property (context for shade analysis)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_20"><span>Compass orientation reference (confirm roof direction)</span></div>
+</div>
+<div id="s09_photo_extras"></div>
+<button class="add-item-btn" onclick="addPhotoItem()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Photo Item</button>
+<div id="s09_extras"></div>
+<button class="add-item-btn" onclick="addItem('s09_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button></div></div>
+</div>
+<div class="section-block" id="s10" data-section="s10">
+  <div class="section-header"><div class="section-number">10</div><h2 class="section-title">Signatures &amp; Verification</h2></div>
+<div class="field-group"><div class="field-group-header">Data Collector</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit"><div class="field-label">Collector Name</div><div class="helper-text">Person who collected the data on-site.</div><textarea data-field="sig_collector_name" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea></div></div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Company</div><div class="helper-text">Solar installation company they represent.</div><textarea data-field="sig_collector_company" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea></div>
+<div class="field-unit"><div class="field-label">DOPL License # (S200 / S280)</div><div class="helper-text">Utah Electrical and/or Roofing license numbers.</div><textarea data-field="sig_collector_dopl" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea></div></div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Data Collector Signature</div></div>
+<div class="field-unit"><div class="field-label">Date</div><div class="helper-text">Date of collection.</div><input type="date" data-field="sig_collector_date"></div></div>
+<div id="s10_coll_extras"></div>
+<button class="add-item-btn" onclick="addItem('s10_coll_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button></div></div>
+<div class="field-group"><div class="field-group-header">Homeowner Acknowledgment</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit"><div class="field-label">Homeowner Name</div><div class="helper-text">Homeowner acknowledging data accuracy.</div><textarea data-field="sig_ho_name" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea></div></div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Homeowner Signature</div></div>
+<div class="field-unit"><div class="field-label">Date</div><div class="helper-text">Date of acknowledgment.</div><input type="date" data-field="sig_ho_date"></div></div>
+<div id="s10_ho_extras"></div>
+<button class="add-item-btn" onclick="addItem('s10_ho_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button></div></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> GPS coordinates and timestamp captured automatically on save. Solar project documentation is essential for warranty claims, incentive filing, and interconnection records.</div>
+</div>
+</div>
+<footer class="document-footer">
+  <span>Solar &amp; Photovoltaic (G-03) Field Data Collection v1.0</span>
+  <span>UtahBidScopes.com</span>
+  <span>&copy; 2026 Utah Home and Garden Ltd Co.</span>
+</footer>
+<div class="export-overlay" id="exportOverlay">
+  <div class="export-panel">
+    <div class="export-title">Save &amp; Export</div>
+    <div class="export-subtitle" id="exportSummary">Completeness summary loading...</div>
+    <div class="gap-list" id="gapList" style="display:none"></div>
+    <div class="export-option" onclick="saveJSON()">
+      <div class="export-icon json">{ }</div>
+      <div class="export-text"><h3>Save Project Data (.ubsfield)</h3><p>Structured data file. Reload anytime to continue.</p></div>
+    </div>
+    <div class="export-option" onclick="exportPDF()">
+      <div class="export-icon pdf">PDF</div>
+      <div class="export-text"><h3>Export as PDF</h3><p>Clean, print-ready PDF with all fields and helper text.</p></div>
+    </div>
+    <button class="export-cancel" onclick="closeExport()">Cancel</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+function autoGrow(e){var t=e.target||e;t.style.height='auto';t.style.height=t.scrollHeight+'px';}
+document.addEventListener('input',function(e){if(e.target.tagName==='TEXTAREA'){autoGrow(e);}});
+document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('textarea').forEach(function(ta){if(ta.value) autoGrow({target:ta});});});
+
+var helpersOn=false;
+function toggleHelpers(){helpersOn=!helpersOn;document.body.classList.toggle('helpers-visible',helpersOn);document.getElementById('helperBtn').textContent=helpersOn?'Hide Helpers':'Show Helpers';document.getElementById('helperBtn').classList.toggle('active',helpersOn);}
+
+function updateProgress(){
+  var sections=document.querySelectorAll('.section-block');var bar=document.getElementById('progressBar');bar.innerHTML='';var total=0,filled=0;
+  sections.forEach(function(sec){var inputs=sec.querySelectorAll('input[data-field],select[data-field],textarea[data-field]');var secFilled=false;
+    inputs.forEach(function(i){if(i.type==='checkbox'||i.type==='radio'){if(i.checked){secFilled=true;filled++;}total++;}else if(i.tagName==='SELECT'){total++;if(i.selectedIndex>0){secFilled=true;filled++;}}else{total++;if(i.value&&i.value.trim()){secFilled=true;filled++;}}});
+    var pip=document.createElement('div');pip.className='progress-pip'+(secFilled?' filled':'');bar.appendChild(pip);});
+  var pct=total?Math.round(filled/total*100):0;document.getElementById('progressText').textContent=pct+'%';
+}
+document.addEventListener('input',updateProgress);document.addEventListener('change',updateProgress);setTimeout(updateProgress,500);
+
+function showToast(msg,type){var t=document.getElementById('toast');t.textContent=msg;t.className='toast '+type;setTimeout(function(){t.className='toast';},3000);}
+
+var addedCount=0;
+function addItem(containerId,label){addedCount++;var id=addedCount;var c=document.getElementById(containerId);var div=document.createElement('div');div.className='added-item';var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;';var mid=document.createElement('div');mid.style.flex='1';var lbl=document.createElement('div');lbl.className='field-label';lbl.textContent='Custom '+label;var ta=document.createElement('textarea');ta.setAttribute('data-field','added_'+containerId+'_'+id);ta.placeholder=label+' details';ta.rows=2;ta.style.cssText='resize:vertical;min-height:40px;width:100%;';ta.addEventListener('input',autoGrow);var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};mid.appendChild(lbl);mid.appendChild(ta);wrap.appendChild(mid);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();}
+
+function addScopeRow(tableId,extrasId){addedCount++;var id=addedCount;var c=document.getElementById(extrasId);var div=document.createElement('div');div.className='added-item';var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;';var chk=document.createElement('input');chk.type='checkbox';chk.setAttribute('data-field','added_scope_'+id+'_chk');chk.style.cssText='width:auto;accent-color:var(--copper);margin-top:12px;';var mid=document.createElement('div');mid.style.flex='1';var lbl=document.createElement('div');lbl.className='field-label';lbl.textContent='Custom Scope Item';var ta1=document.createElement('textarea');ta1.setAttribute('data-field','added_scope_'+id+'_item');ta1.placeholder='Scope item description';ta1.rows=1;ta1.style.cssText='margin-bottom:6px;resize:vertical;min-height:30px;width:100%;';ta1.addEventListener('input',autoGrow);var ta2=document.createElement('textarea');ta2.setAttribute('data-field','added_scope_'+id+'_note');ta2.placeholder='Notes / specifications';ta2.rows=2;ta2.style.cssText='resize:vertical;min-height:40px;width:100%;';ta2.addEventListener('input',autoGrow);var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};mid.appendChild(lbl);mid.appendChild(ta1);mid.appendChild(ta2);wrap.appendChild(chk);wrap.appendChild(mid);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();}
+
+function addRespRow(){addedCount++;var name='added_resp_'+addedCount;var c=document.getElementById('s06_resp_extras');var div=document.createElement('div');div.className='added-item';var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;flex-wrap:wrap;';var ta=document.createElement('textarea');ta.setAttribute('data-field',name+'_item');ta.placeholder='Responsibility item';ta.rows=1;ta.style.cssText='flex:1;min-width:200px;resize:vertical;min-height:30px;';ta.addEventListener('input',autoGrow);var radios='<label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="contractor" style="width:auto;accent-color:var(--copper);"> Contractor</label><label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="owner" style="width:auto;accent-color:var(--copper);"> Owner</label><label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="shared" style="width:auto;accent-color:var(--copper);"> Shared</label>';var radioWrap=document.createElement('div');radioWrap.style.cssText='display:flex;gap:8px;align-items:center;';radioWrap.innerHTML=radios;var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.onclick=function(){div.remove();updateProgress();};wrap.appendChild(ta);wrap.appendChild(radioWrap);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();}
+
+function addClarityRow(){addedCount++;var name='added_clarity_'+addedCount;var c=document.getElementById('s07_clarity_extras');var div=document.createElement('div');div.className='added-item';var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;flex-wrap:wrap;';var ta=document.createElement('textarea');ta.setAttribute('data-field',name+'_item');ta.placeholder='Scope item';ta.rows=1;ta.style.cssText='flex:1;min-width:200px;resize:vertical;min-height:30px;';ta.addEventListener('input',autoGrow);var radios='<label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="included" style="width:auto;accent-color:var(--copper);"> Incl.</label><label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="excluded" style="width:auto;accent-color:var(--copper);"> Excl.</label><label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="owner" style="width:auto;accent-color:var(--copper);"> Owner</label><label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="change_order" style="width:auto;accent-color:var(--copper);"> C.O.</label>';var radioWrap=document.createElement('div');radioWrap.style.cssText='display:flex;gap:8px;align-items:center;flex-wrap:wrap;';radioWrap.innerHTML=radios;var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.onclick=function(){div.remove();updateProgress();};wrap.appendChild(ta);wrap.appendChild(radioWrap);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();}
+
+function addPhotoItem(){addedCount++;var id=addedCount;var c=document.getElementById('s09_photo_extras');var div=document.createElement('div');div.className='added-item';var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;';var chk=document.createElement('input');chk.type='checkbox';chk.setAttribute('data-field','added_photo_'+id+'_chk');chk.style.cssText='width:auto;accent-color:var(--copper);margin-top:8px;';var ta=document.createElement('textarea');ta.setAttribute('data-field','added_photo_'+id+'_desc');ta.placeholder='Photo description';ta.rows=1;ta.style.cssText='flex:1;resize:vertical;min-height:34px;overflow:hidden;';ta.addEventListener('input',autoGrow);var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};wrap.appendChild(chk);wrap.appendChild(ta);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();}
+
+function clearAll(){if(!confirm('Clear all fields? This cannot be undone.'))return;document.querySelectorAll('input[data-field],select[data-field],textarea[data-field]').forEach(function(el){if(el.type==='checkbox'||el.type==='radio')el.checked=false;else if(el.tagName==='SELECT')el.selectedIndex=0;else el.value='';});document.querySelectorAll('input[type="radio"]').forEach(function(el){el.checked=false;});document.querySelectorAll('.added-item').forEach(function(el){el.remove();});updateProgress();showToast('All fields cleared','success');}
+
+function getFilenameBase(){var addr=document.querySelector('[data-field="property_address"]');var dt=document.querySelector('[data-field="doc_date"]');var base='UBS-G03';if(addr&&addr.value&&addr.value.trim())base+='-'+addr.value.trim().replace(/[^a-zA-Z0-9]/g,'_').substring(0,30);if(dt&&dt.value)base+='-'+dt.value;return base;}
+
+function buildGaps(){
+  var gaps=[];
+  var chk=function(fid,msg){var el=document.querySelector('[data-field="'+fid+'"]');if(!el)return;if(el.tagName==='SELECT'){if(el.selectedIndex<=0)gaps.push(msg);}else if(!el.value||!el.value.trim())gaps.push(msg);};
+  chk('property_address','Property address not captured — document cannot be linked to a specific property.');
+  chk('roof_orientation','Roof orientation not captured — cannot estimate solar production. System design TBD.');
+  chk('roof_material','Roof material not captured — cannot determine mounting method or flashing type.');
+  chk('roof_age','Roof age not captured — cannot determine if roof replacement is needed before solar. CRITICAL: installing solar on a roof near end-of-life is a costly mistake.');
+  chk('roof_condition','Roof condition not captured — cannot verify roof is suitable for solar installation.');
+  chk('roof_area','Available roof area not captured — cannot determine maximum system size.');
+  chk('shading','Shading assessment not captured — cannot estimate production loss or determine if microinverters are needed.');
+  chk('annual_kwh','Annual electricity usage not captured — cannot size system to match consumption.');
+  chk('utility_provider','Utility provider not captured — cannot determine net metering program, export credit rate, or interconnection process.');
+  chk('net_metering_tier','Net metering tier not captured — cannot calculate solar economics or payback period.');
+  chk('panel_size','Electrical panel size not captured — cannot determine if panel upgrade is needed for solar backfeed (NEC 705.12).');
+  chk('inverter_type','Inverter type not captured — cannot specify equipment or determine shade mitigation strategy.');
+  chk('financing_method','Financing method not captured — cannot determine ITC eligibility or ownership structure.');
+  chk('itc_eligible','Federal ITC eligibility not captured — incentive calculations may be inaccurate.');
+  chk('budget_range','Budget range not captured — scope recommendations cannot be calibrated to budget.');
+  chk('battery_desired','Battery storage preference not captured — battery scope cannot be determined.');
+  chk('mount_type','Mount type not captured — cannot determine racking, foundation, or trenching scope.');
+  var scopeIds=["scope_a","scope_b","scope_c","scope_d"];
+  var scopeNames=["Design & Permitting","Installation","Battery Storage","Interconnection & Completion"];
+  scopeIds.forEach(function(sid,idx){var checks=document.querySelectorAll('[data-field^="'+sid+'_"][data-field$="_chk"]:checked');if(checks.length===0)gaps.push('No scope items checked in '+scopeNames[idx]+' — entire section will be excluded from bid scope.');});
+  return gaps;
+}
+
+function openExport(){
+  var gaps=buildGaps();var summary=document.getElementById('exportSummary');var gl=document.getElementById('gapList');
+  if(gaps.length===0){summary.textContent='All critical fields captured. Ready for AI processing.';gl.style.display='none';}
+  else{summary.textContent=gaps.length+' gap'+(gaps.length>1?'s':'')+' detected. The AI will mark affected sections TBD:';gl.innerHTML=gaps.map(function(g){return '\u26A0 '+g;}).join('<br>');gl.style.display='block';}
+  document.getElementById('exportOverlay').classList.add('show');
+}
+function closeExport(){document.getElementById('exportOverlay').classList.remove('show');}
+
+function saveJSON(){
+  var data={version:'1.0',trade:'Solar and Photovoltaic (G-03)',timestamp:new Date().toISOString(),fields:{},radioGroups:{},addedItems:{}};
+  if(navigator.geolocation){try{navigator.geolocation.getCurrentPosition(function(pos){data.gps={lat:pos.coords.latitude,lng:pos.coords.longitude,accuracy:pos.coords.accuracy};});}catch(e){}}
+  document.querySelectorAll('input[data-field],select[data-field],textarea[data-field]').forEach(function(el){var f=el.getAttribute('data-field');if(el.type==='checkbox')data.fields[f]=el.checked;else if(el.type==='radio'){if(el.checked)data.fields[f]=el.value;}else if(el.tagName==='SELECT')data.fields[f]={selectedIndex:el.selectedIndex,value:el.value};else data.fields[f]=el.value;});
+  document.querySelectorAll('input[type="radio"]:checked').forEach(function(el){if(el.name)data.radioGroups[el.name]=el.value;});
+  document.querySelectorAll('[id$="_extras"]').forEach(function(container){if(container.children.length>0){var items=[];container.querySelectorAll('.added-item').forEach(function(item){var inputs={};item.querySelectorAll('input,textarea,select').forEach(function(inp){var f=inp.getAttribute('data-field')||inp.name||'';if(inp.type==='checkbox')inputs[f]=inp.checked;else if(inp.type==='radio'){if(inp.checked)inputs[f]=inp.value;}else inputs[f]=inp.value;});items.push(inputs);});if(items.length)data.addedItems[container.id]=items;}});
+  var fn=getFilenameBase()+'.ubsfield';var jsonStr=JSON.stringify(data,null,2);closeExport();downloadFile(jsonStr,fn);
+}
+
+function downloadFile(jsonStr,fn){
+  var isMobile=/Android|iPhone|iPad|iPod|Samsung/i.test(navigator.userAgent)||window.innerWidth<768;
+  if(!isMobile){try{var blob=new Blob([jsonStr],{type:'application/json'});var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url);},1000);showToast('Saved: '+fn,'success');return;}catch(e){}}
+  mobileSave(jsonStr,fn);
+}
+
+function mobileSave(jsonStr,fn){
+  if(navigator.share&&navigator.canShare){try{var file=new File([jsonStr],fn,{type:'application/json'});if(navigator.canShare({files:[file]})){navigator.share({files:[file],title:'UtahBidScopes Field Data'}).then(function(){showToast('Shared successfully','success');}).catch(function(){mobileSaveFallback(jsonStr,fn);});return;}}catch(e){}}
+  mobileSaveFallback(jsonStr,fn);
+}
+
+function mobileSaveFallback(jsonStr,fn){
+  try{var a=document.createElement('a');a.href='data:application/json;charset=utf-8,'+encodeURIComponent(jsonStr);a.download=fn;a.style.display='none';document.body.appendChild(a);a.click();document.body.removeChild(a);showToast('Saved: '+fn,'success');return;}catch(e){}
+  var w=window.open('','_blank');
+  if(w){w.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+fn+'</title><style>*{margin:0;padding:0;box-sizing:border-box;}body{font-family:-apple-system,sans-serif;padding:20px;background:#f5f7f9;}.header{background:#3b82b6;color:#fff;padding:16px 20px;border-radius:8px 8px 0 0;font-weight:600;font-size:16px;}.actions{background:#fff;padding:16px 20px;border-bottom:1px solid #e0e0e0;display:flex;gap:10px;flex-wrap:wrap;}.btn{padding:12px 24px;border:none;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer;flex:1;min-width:140px;text-align:center;}.btn-copy{background:#3b82b6;color:#fff;}.btn-copy:active{background:#2a6a9a;}.btn-email{background:#4d5d6b;color:#fff;}.btn-email:active{background:#3a4a58;}.msg{padding:12px 20px;background:#e8f5e9;color:#2e7d32;font-size:14px;display:none;font-weight:500;}.instructions{background:#fff;padding:16px 20px;font-size:13px;color:#666;border-bottom:1px solid #e0e0e0;}.instructions b{color:#333;}.data{background:#fff;padding:16px 20px;border-radius:0 0 8px 8px;overflow:auto;max-height:50vh;}pre{font-size:11px;white-space:pre-wrap;word-break:break-all;color:#333;user-select:all;-webkit-user-select:all;}</style></head><body><div class="header">\u2705 '+fn+'</div><div class="actions"><button class="btn btn-copy" onclick="copyData()">\uD83D\uDCCB Copy to Clipboard</button><button class="btn btn-email" onclick="emailData()">\uD83D\uDCE7 Email to Myself</button></div><div class="msg" id="msg">Copied! Paste into a file and save as .ubsfield</div><div class="instructions"><b>Samsung users:</b> Tap <b>Copy</b> above, then paste into Notes, Google Drive, or an email. The file extension should be <b>.ubsfield</b>. Or use <b>Email</b> to send it to yourself.</div><div class="data"><pre id="jsonData">'+jsonStr.replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</pre></div><script>function copyData(){var t=document.getElementById("jsonData").textContent;navigator.clipboard.writeText(t).then(function(){document.getElementById("msg").style.display="block";setTimeout(function(){document.getElementById("msg").style.display="none";},3000);}).catch(function(){var r=document.createRange();r.selectNode(document.getElementById("jsonData"));window.getSelection().removeAllRanges();window.getSelection().addRange(r);document.execCommand("copy");document.getElementById("msg").style.display="block";});}function emailData(){var t=document.getElementById("jsonData").textContent;var s="UtahBidScopes Field Data - Solar and Photovoltaic";var b=encodeURIComponent(t);window.location.href="mailto:?subject="+encodeURIComponent(s)+"&body="+b;}<\/script></body></html>');w.document.close();showToast('Save page opened — copy or email your data','success');}
+  else{navigator.clipboard.writeText(jsonStr).then(function(){showToast('Data copied to clipboard — paste into a file and save as .ubsfield','success');}).catch(function(){showToast('Please allow popups for this site and try again','error');});}
+}
+
+function exportPDF(){closeExport();document.body.classList.add('helpers-visible');setTimeout(function(){try{window.print();}catch(e){showToast('Use your browser\'s Share or Print option to save as PDF','error');}},500);}
+
+function loadFromFile(event){
+  var file=event.target.files[0];if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(e){
+    try{
+      var data=JSON.parse(e.target.result);
+      if(data.fields){Object.keys(data.fields).forEach(function(f){var el=document.querySelector('[data-field="'+f+'"]');if(!el)return;var val=data.fields[f];if(el.type==='checkbox')el.checked=!!val;else if(el.type==='radio')el.checked=(el.value===val);else if(el.tagName==='SELECT'){if(typeof val==='object'&&val.selectedIndex!==undefined)el.selectedIndex=val.selectedIndex;else el.value=val;}else{el.value=val||'';if(el.tagName==='TEXTAREA')autoGrow({target:el});}});}
+      if(data.radioGroups){Object.keys(data.radioGroups).forEach(function(name){var radio=document.querySelector('input[type="radio"][name="'+name+'"][value="'+data.radioGroups[name]+'"]');if(radio)radio.checked=true;});}
+      if(data.addedItems){Object.keys(data.addedItems).forEach(function(containerId){var items=data.addedItems[containerId];items.forEach(function(itemData){if(containerId.indexOf('photo')>-1)addPhotoItem();else if(containerId.indexOf('scope_a_extras')>-1||containerId.indexOf('scope_b_extras')>-1||containerId.indexOf('scope_c_extras')>-1||containerId.indexOf('scope_d_extras')>-1){var tableId=containerId.replace('_extras','');addScopeRow(tableId,containerId);}else if(containerId==='s06_resp_extras')addRespRow();else if(containerId==='s07_clarity_extras')addClarityRow();else{var lbl=containerId.replace(/_extras$/,'').replace(/^s\d+_/,'');addItem(containerId,lbl||'Item');}var container=document.getElementById(containerId);if(container&&container.lastElementChild){var lastItem=container.lastElementChild;Object.keys(itemData).forEach(function(f){var inp=lastItem.querySelector('[data-field="'+f+'"]')||lastItem.querySelector('[name="'+f+'"]');if(!inp){lastItem.querySelectorAll('input,textarea,select').forEach(function(el){var df=el.getAttribute('data-field')||el.name||'';if(df&&df===f)inp=el;});}if(inp){if(inp.type==='checkbox')inp.checked=!!itemData[f];else if(inp.type==='radio')inp.checked=(inp.value===itemData[f]);else{inp.value=itemData[f]||'';if(inp.tagName==='TEXTAREA')autoGrow({target:inp});}}});}});});}
+      updateProgress();showToast('Loaded: '+file.name,'success');
+    }catch(err){showToast('Error loading file: '+err.message,'error');}
+  };
+  reader.readAsText(file);event.target.value='';
+}
+
+window.addEventListener('scroll',function(){var sections=document.querySelectorAll('.section-block');var links=document.querySelectorAll('.section-nav a');var current='';sections.forEach(function(s){if(window.scrollY>=s.offsetTop-120)current=s.id;});links.forEach(function(l){l.classList.toggle('active',l.getAttribute('href')==='#'+current);});});
+</script>
+</body></html>

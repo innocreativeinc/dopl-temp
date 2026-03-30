@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Utah Bid Scopes &mdash; Cabinet Refacing (M-04) Field Data Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--copper:#3b82b6;--copper-light:#5a9fd4;--copper-glow:rgba(59,130,182,0.08);--charcoal:#4d5d6b;--cream:#f5f7f9;--warm-white:#ffffff;--sand:#e8ecf0;--sand-light:#f0f3f6;--stone:#b8c4ce;--text-primary:#2c3338;--text-secondary:#5f6b73;--text-helper:#8b959e;--field-bg:#ffffff;--field-border:#d1d7dd;--section-divider:#e8ecf0;--alert-bg:#f0f6fc;--alert-border:#3b82b6;}
+@media print{.no-print{display:none!important;}.helper-text{display:block!important;font-size:8pt;color:#666;}.document-header,.field-group-header,.ai-note,.photo-item,.document-footer{-webkit-print-color-adjust:exact;print-color-adjust:exact;}.add-item-btn,.remove-row-btn,.remove-item-btn{display:none!important;}.toast,.export-overlay{display:none!important;}input::placeholder,textarea::placeholder{color:transparent!important;}}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'IBM Plex Sans',sans-serif;font-weight:400;font-size:14px;line-height:1.55;color:var(--text-primary);background:var(--sand-light);}
+.document-container{max-width:900px;margin:0 auto;background:var(--warm-white);box-shadow:0 2px 40px rgba(0,0,0,0.08);}
+.document-header{background:var(--warm-white);padding:40px 48px 36px;position:relative;overflow:hidden;border-bottom:3px solid var(--copper);}
+.document-header::before{content:'';position:absolute;top:0;right:0;width:260px;height:100%;background:linear-gradient(135deg,transparent 40%,rgba(59,130,182,0.04));pointer-events:none;}
+.brand-line{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--copper);margin-bottom:14px;}
+.document-title{font-family:'DM Serif Display',serif;font-size:32px;font-weight:400;line-height:1.2;color:var(--copper);margin-bottom:8px;}
+.document-subtitle{font-size:14px;font-weight:300;color:var(--text-secondary);max-width:520px;}
+.doc-id-strip{display:flex;gap:24px;margin-top:20px;padding-top:16px;border-top:1px solid var(--section-divider);flex-wrap:wrap;}
+.doc-id-item{font-family:'IBM Plex Mono',monospace;font-size:11px;flex-shrink:0;}.doc-id-item:last-child{flex:1;}
+.doc-id-item label{color:var(--text-secondary);display:block;margin-bottom:2px;}
+.doc-id-item input{color:var(--text-primary);background:transparent;border:none;border-bottom:1px solid var(--field-border);font-family:inherit;font-size:inherit;padding:2px 0;width:140px;outline:none;}
+.doc-id-item:last-child input{width:100%;}.doc-id-item input::placeholder{color:var(--text-helper);}.doc-id-item input:focus{border-bottom-color:var(--copper);}
+.toolbar{position:sticky;top:0;z-index:100;background:var(--warm-white);border-bottom:1px solid var(--section-divider);padding:8px 24px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.tb{font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;padding:6px 14px;border:1px solid var(--field-border);border-radius:4px;background:var(--warm-white);color:var(--text-secondary);cursor:pointer;transition:all 0.15s;white-space:nowrap;}
+.tb:hover{border-color:var(--copper);color:var(--copper);}.tb.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.tb-save{background:var(--copper);color:#fff;border-color:var(--copper);}.tb-save:hover{background:#2d6da0;}
+.progress-bar{display:flex;gap:3px;align-items:center;margin-left:auto;}
+.progress-pip{width:8px;height:8px;border-radius:50%;background:var(--sand);transition:background 0.3s;}.progress-pip.filled{background:var(--copper);}
+.progress-text{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--stone);margin-left:6px;}
+.section-nav{position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:4px;max-height:80vh;overflow-y:auto;}
+.section-nav a{display:block;width:28px;height:28px;border-radius:50%;background:var(--warm-white);border:1px solid var(--section-divider);color:var(--text-secondary);font-size:10px;font-weight:600;text-align:center;line-height:28px;text-decoration:none;transition:all 0.15s;}
+.section-nav a:hover,.section-nav a.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.content-area{padding:0 48px 48px;}
+.section-block{padding-top:32px;}
+.section-header{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--copper);margin-bottom:20px;}
+.section-number{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--copper);background:var(--copper-glow);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.section-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--charcoal);}
+.field-group{margin-bottom:24px;border:1px solid var(--section-divider);border-radius:6px;overflow:hidden;}
+.field-group-header{background:var(--copper);color:#fff;padding:10px 16px;font-weight:600;font-size:13px;letter-spacing:0.3px;}
+.field-group-body{padding:16px;}
+.field-row{display:flex;gap:16px;margin-bottom:12px;}
+.field-unit{flex:1;min-width:140px;}
+.field-label{font-size:12px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:4px;}
+.helper-text{display:none;font-size:11px;color:var(--text-helper);margin-top:2px;font-style:italic;margin-bottom:4px;}
+.helpers-visible .helper-text{display:block;}
+input,select,textarea{width:100%;padding:8px 10px;font-family:'IBM Plex Sans',sans-serif;font-size:13px;border:1px solid var(--field-border);border-radius:4px;background:var(--field-bg);color:var(--text-primary);transition:border-color 0.15s,box-shadow 0.15s;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--copper);box-shadow:0 0 0 3px rgba(59,130,182,0.1);}
+textarea{resize:vertical;min-height:60px;overflow:auto;}
+.photo-checklist{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.photo-item{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;background:var(--cream);border-radius:5px;border:1px solid var(--section-divider);}
+.photo-item input[type=checkbox]{accent-color:var(--copper);margin-top:3px;width:auto;}
+.ai-note{background:var(--alert-bg);border-left:3px solid var(--alert-border);padding:10px 14px;margin:12px 0;border-radius:0 5px 5px 0;font-size:12px;color:var(--text-secondary);}
+.ai-note strong{color:var(--copper);font-size:11px;text-transform:uppercase;letter-spacing:0.5px;}
+.warn-box{background:#fff8e1;border-left:3px solid #f59e0b;padding:12px 16px;border-radius:0 6px 6px 0;font-size:12px;color:#78350f;margin:12px 0;}
+.warn-box strong{display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;color:#d97706;}
+.scope-table{width:100%;border-collapse:collapse;font-size:13px;}
+.scope-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.scope-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.scope-table tr:hover{background:var(--copper-glow);}
+.scope-table input[type=checkbox]{accent-color:var(--copper);width:auto;}
+.scope-table textarea{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-height:60px;resize:vertical;overflow:auto;}
+.scope-table td:first-child{min-width:34px;width:34px;}.scope-table td:nth-child(2){min-width:240px;}.scope-table td:nth-child(3){min-width:220px;}
+.resp-table{width:100%;border-collapse:collapse;font-size:13px;}
+.resp-table th{text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.resp-table th:first-child{text-align:left;}.resp-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:middle;}
+.resp-table td:not(:first-child){text-align:center;}.resp-table input[type=radio]{accent-color:var(--copper);width:auto;}
+.clarity-card{border:1px solid var(--section-divider);border-radius:6px;margin-bottom:10px;overflow:hidden;}
+.clarity-card-title{background:var(--cream);padding:9px 14px;font-size:13px;font-weight:500;color:var(--charcoal);border-bottom:1px solid var(--section-divider);}
+.clarity-row{display:flex;flex-wrap:wrap;}
+.clarity-cell{flex:1;min-width:80px;padding:10px 14px;display:flex;flex-direction:column;align-items:center;gap:5px;border-right:1px solid var(--section-divider);}
+.clarity-cell:last-child{border-right:none;}
+.clarity-cell span{font-size:10px;color:var(--text-secondary);font-weight:600;text-transform:uppercase;letter-spacing:0.4px;}
+.clarity-cell input[type=checkbox]{accent-color:var(--copper);width:18px;height:18px;}
+.count-table{width:100%;border-collapse:collapse;font-size:13px;}
+.count-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.count-table td{padding:6px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.count-table td:first-child{min-width:130px;}.count-table td:nth-child(2){min-width:70px;}.count-table td:nth-child(3){min-width:70px;}.count-table td:nth-child(4){min-width:110px;}.count-table td:last-child{min-width:190px;}
+.count-table input[type=number],.count-table input[type=text]{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;}
+.count-table select{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;}
+.count-table textarea{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;min-height:60px;resize:vertical;overflow:auto;}
+.add-item-btn{display:flex;align-items:center;gap:6px;margin-top:12px;padding:8px 16px;font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;color:var(--copper);background:transparent;border:1px dashed var(--copper);border-radius:5px;cursor:pointer;transition:all 0.15s;width:100%;justify-content:center;}
+.add-item-btn:hover{background:var(--copper-glow);border-style:solid;}
+.add-item-btn svg{width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2;}
+.remove-row-btn,.remove-item-btn{background:none;border:none;color:#c0392b;cursor:pointer;font-size:16px;padding:2px 6px;opacity:0.4;transition:opacity 0.15s;line-height:1;}
+.remove-row-btn:hover,.remove-item-btn:hover{opacity:1;}
+.added-item{border:1px solid var(--section-divider);border-radius:5px;padding:14px 16px;margin-top:10px;background:var(--cream);animation:slideIn 0.2s ease;}
+@keyframes slideIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+.sig-line{border-bottom:1px solid var(--charcoal);min-height:36px;margin:8px 0 4px;width:100%;}
+.sig-label{font-size:10px;color:var(--text-helper);text-transform:uppercase;letter-spacing:0.5px;}
+.export-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;justify-content:center;align-items:center;}
+.export-overlay.show{display:flex;}
+.export-panel{background:#fff;border-radius:10px;padding:32px;max-width:480px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.3);max-height:90vh;overflow-y:auto;}
+.export-title{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:8px;}
+.export-subtitle{font-size:13px;color:var(--text-secondary);margin-bottom:20px;}
+.gap-list{max-height:200px;overflow-y:auto;font-size:12px;color:#c0392b;margin:8px 0 16px;padding:8px;background:#fef6f6;border-radius:5px;line-height:1.6;}
+.export-option{display:flex;gap:14px;padding:14px;border:1px solid var(--section-divider);border-radius:8px;cursor:pointer;transition:all 0.15s;margin-bottom:10px;}
+.export-option:hover{border-color:var(--copper);background:var(--copper-glow);}
+.export-icon{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0;}
+.export-icon.json{background:#e8f5e9;color:#2e7d32;}.export-icon.pdf{background:#fce4ec;color:#c62828;}
+.export-text h3{font-size:14px;margin-bottom:2px;}.export-text p{font-size:12px;color:var(--text-secondary);}
+.export-cancel{width:100%;padding:10px;border:1px solid var(--section-divider);border-radius:6px;background:transparent;color:var(--text-secondary);cursor:pointer;font-size:13px;margin-top:6px;}
+.toast{position:fixed;bottom:24px;right:24px;padding:12px 20px;border-radius:6px;color:#fff;font-size:13px;font-weight:500;z-index:300;animation:slideIn 0.3s ease;display:none;}
+.toast.success{background:#2e7d32;display:block;}.toast.error{background:#c62828;display:block;}
+.document-footer{padding:24px 48px;background:var(--cream);color:var(--text-secondary);font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:2px solid var(--copper);}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px;}
+select{min-width:0;max-width:100%;}td select,td input,td textarea{min-width:60px;}
+@media(max-width:768px){.document-header{padding:28px 24px 24px;}.document-title{font-size:24px;}.content-area{padding:0 16px 32px;}.field-row{flex-direction:column;}.photo-checklist{grid-template-columns:1fr;}.section-nav{display:none;}.document-footer{flex-direction:column;padding:20px 24px;}.doc-id-strip{gap:16px;}.doc-id-item input{width:120px;}.clarity-row{flex-direction:column;}.clarity-cell{flex-direction:row;justify-content:space-between;border-right:none;border-bottom:1px solid var(--section-divider);}}
+</style></head>
+<body><div class="document-container" id="docContainer">
+<header class="document-header">
+  <div class="brand-line">UtahBidScopes&trade; by UtahHomeandGarden.com</div>
+  <h1 class="document-title">Cabinet Refacing &mdash; Field Data Collection</h1>
+  <p class="document-subtitle">Category M-04 | Utah License: S300 / S220. Cabinet refacing, professional cabinet painting, and door replacement.</p>
+  <div class="doc-id-strip">
+    <div class="doc-id-item"><label>DOC ID</label><div class="helper-text">Auto-assigned or enter your tracking ID.</div><input type="text" data-field="doc_id" placeholder="UBS-M04-XXXX"></div>
+    <div class="doc-id-item"><label>DATE</label><div class="helper-text">Date of on-site data collection.</div><input type="date" data-field="doc_date"></div>
+    <div class="doc-id-item"><label>COLLECTOR</label><div class="helper-text">Full name of person collecting data on-site.</div><input type="text" data-field="collector_name" placeholder="Full name"></div>
+  </div>
+</header>
+<div class="toolbar no-print">
+  <button class="tb" onclick="toggleHelpers()" id="helperBtn">Show Helpers</button>
+  <button class="tb" onclick="document.getElementById('loadInput').click()">Load File</button>
+  <input type="file" id="loadInput" accept=".ubsfield" style="display:none" onchange="loadFromFile(event)">
+  <button class="tb tb-save" onclick="openExport()">&#x1F4BE; Save &amp; Export</button>
+  <button class="tb" onclick="clearAll()">Clear All</button>
+  <div class="progress-bar" id="progressBar"></div>
+  <span class="progress-text" id="progressText">0%</span>
+</div>
+<nav class="section-nav no-print">
+  <a href="#s01" title="1: Property">1</a>
+  <a href="#s02" title="2: Contact">2</a>
+  <a href="#s03" title="3: Utah Conditions">3</a>
+  <a href="#sA" title="A: Refacing">A</a>
+  <a href="#sB" title="B: Painting">B</a>
+  <a href="#sC" title="C: Door Replacement">C</a>
+  <a href="#sD" title="D: Completion">D</a>
+  <a href="#s04" title="4: Responsibility">4</a>
+  <a href="#s05" title="5: Scope Clarity">5</a>
+  <a href="#s06" title="6: Door &amp; Drawer Count">6</a>
+  <a href="#s07" title="7: Photos">7</a>
+  <a href="#s08" title="8: Signatures">8</a>
+</nav>
+<div class="content-area">
+
+<!-- SECTION 1 -->
+<div class="section-block" id="s01" data-section="s01">
+<div class="section-header"><div class="section-number">1</div><h2 class="section-title">Property &amp; Project Overview</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Project type (refacing vs. painting vs. door replacement only) is the single most important routing field. Each triggers a completely different scope section: refacing = veneer + new doors (Section A), painting = multi-step spray process (Section B), door replacement only = measure-and-swap (Section C). Box condition must be assessed before any bid -- if boxes are water-damaged or structurally failed, the project type changes to full replacement. Missing project type = AI cannot generate any meaningful scope.</div>
+
+<div class="field-group"><div class="field-group-header">Property Information</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Property Address</div><div class="helper-text">Full street address. UV exposure flags for south-facing kitchens affect finish yellowing timeline recommendations.</div><textarea data-field="property_address" placeholder="Street address" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">City / Zip</div><div class="helper-text">City and ZIP. Elevation affects paint cure rate -- Utah's low humidity and altitude cause surface skinning that requires specific paint selection and technique.</div><textarea data-field="property_city_zip" placeholder="City, UT  XXXXX" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Project Type</div><div class="helper-text">Full Refacing: new veneer on box faces + new doors and drawer fronts. Changes door style and box appearance. $5,000-$12,000 typical Utah kitchen. Professional Cabinet Painting: spray-applied multi-step process on existing or new doors. Changes color only. $3,000-$7,000 typical. Door Replacement Only: new doors and drawer fronts on existing hinges, boxes not touched. $2,000-$5,000 typical. Combination: refacing some areas, painting others.</div>
+<select data-field="project_type"><option value="">-- Select Project Type --</option><option>Full Refacing (veneer on boxes + new doors)</option><option>Professional Cabinet Painting (spray-applied, existing doors)</option><option>Professional Cabinet Painting (spray-applied, new replacement doors)</option><option>Door Replacement Only (new doors on existing boxes)</option><option>Combination (refacing + painting, or partial)</option></select></div>
+<div class="field-unit"><div class="field-label">Desired Start Date</div><div class="helper-text">Refacing and door replacement: kitchen typically disrupted 3-5 days. Cabinet painting: doors removed day 1, spray-painted off-site or in spray booth over 2-3 days, reinstalled day 4-5. During painting, kitchen boxes are open and usable but doors are absent. Plan kitchen use accordingly.</div>
+<input type="date" data-field="desired_start"></div>
+</div>
+<div id="s01_prop_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_prop_extras','Property Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Property Detail</button>
+</div></div>
+
+<div class="field-group"><div class="field-group-header">Cabinet Box Assessment &mdash; The Gating Question</div><div class="field-group-body">
+<div class="warn-box"><strong>&#x26A0; Box Condition Gates the Entire Project</strong>The entire value proposition of refacing and painting vs. full replacement depends on the existing cabinet boxes being structurally sound. If boxes have water damage, significant delamination, failed drawer slides, structural instability, or badly outdated layout, replacement may be the better investment. A reputable refacing or painting contractor will assess box condition before bidding. A contractor who bids without inspecting the boxes is a risk. Document box condition carefully -- it is the foundation of the bid scope.</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Cabinet Box Condition</div><div class="helper-text">Sound boxes: no water damage, solid structure, no significant delamination, good drawer function, acceptable layout. Minor issues: some delamination at corners, squeaky drawers, slightly dated layout but functional. Significant issues: water damage around sink, delaminated particleboard base, failed drawer slides, outdated layout that doesn't work. Assess in person before bidding or accepting any quote.</div>
+<select data-field="box_condition"><option value="">-- Select --</option><option>Sound (solid structure, good function -- refacing/painting viable)</option><option>Minor issues (some repair needed -- document below)</option><option>Significant issues (water damage, delamination -- assess carefully)</option><option>Not yet assessed (require on-site inspection before bidding)</option></select></div>
+<div class="field-unit"><div class="field-label">Current Door / Box Material</div><div class="helper-text">Thermofoil (vinyl-wrapped MDF): very common in Utah 1990s-2010s homes. Frequently peels near oven, dishwasher, and stove. Cannot be painted -- must be replaced. Laminate: may be paintable with proper primer and prep. Wood: best candidate for painting or refacing. Painted MDF (already painted): most compatible for repainting. Document what is currently there -- material determines viability of each approach.</div>
+<select data-field="current_material"><option value="">-- Select --</option><option>Thermofoil / vinyl-wrapped MDF (peeling near heat = replace doors)</option><option>Laminate (paintable with proper primer and prep)</option><option>Solid wood or wood-frame with panel</option><option>Painted MDF or painted wood (already painted)</option><option>Mix of materials</option><option>Unknown</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Thermofoil Peeling?</div><div class="helper-text">Thermofoil peeling is one of the most common Utah kitchen problems. The vinyl wrap is adhered with heat-sensitive glue that fails near the oven, dishwasher steam, and above-range heat. Once peeling begins, it CANNOT be reglued reliably -- the doors must be replaced. If any thermofoil peeling is present, door replacement is required. Refacing or painting the remaining doors is the solution.</div>
+<select data-field="thermofoil_peeling"><option value="">-- Select --</option><option>Yes - Peeling present (doors must be replaced)</option><option>Yes - Starting to peel near heat sources</option><option>No - Thermofoil intact</option><option>Not thermofoil (different material)</option></select></div>
+<div class="field-unit"><div class="field-label">Water Damage Around Sink / Dishwasher?</div><div class="helper-text">Water damage to the cabinet box (particleboard or plywood swelling, discoloration, delamination) under the sink or adjacent to the dishwasher must be evaluated carefully. Refacing or painting over water-damaged boxes is cosmetic -- the structural problem remains. If water damage is present, the source must be identified and repaired and the damaged box sections may need replacement before refacing proceeds.</div>
+<select data-field="water_damage"><option value="">-- Select --</option><option>Yes - Water damage present (source must be repaired first)</option><option>Minor discoloration only</option><option>No water damage</option><option>Unknown (check under sink)</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Desired Door Style (New Doors)</div><div class="helper-text">If changing door style: Shaker (recessed panel) is the most popular update from raised-panel or thermofoil. Flat slab (minimalist). Raised panel (keeping traditional). Inset (premium, doors flush with frame). If painting existing doors and keeping style: no change needed. If thermofoil to Shaker: the most common Utah kitchen update -- thermofoil raised-panel to painted Shaker is a dramatic modernization.</div>
+<select data-field="door_style"><option value="">-- Select --</option><option>Shaker (recessed panel -- most popular update)</option><option>Flat Slab (minimalist / contemporary)</option><option>Raised Panel (traditional -- keeping existing style)</option><option>Inset (flush with frame -- premium)</option><option>Matching existing (no style change)</option><option>TBD (want to see samples)</option></select></div>
+<div class="field-unit"><div class="field-label">Desired Color / Finish</div><div class="helper-text">White (SW Alabaster, BM White Dove, SW Pure White): most popular kitchen cabinet update. Off-white / cream: warmer, traditional. Gray (SW Accessible Beige, BM Revere Pewter tone): modern neutral. Navy / dark blue: popular island or lower cabinet accent. Two-tone: white uppers / navy lowers. Stained: only possible with refacing to real wood veneer or painting over existing stained wood. Document specific color if known -- require a color sample approval before work begins.</div>
+<textarea data-field="desired_color" placeholder="e.g. SW Alabaster white. Or: Two-tone -- white uppers, navy island (SW Naval). Or: TBD -- want to see samples." rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Hardware Change?</div><div class="helper-text">Hardware replacement is often done during refacing or painting since the doors are already removed. New pulls and knobs are one of the most cost-effective kitchen updates ($150-600 total for mid-range hardware). If hardware holes need to be moved to accommodate new hardware size or style, that requires new hole drilling -- document if existing hole locations are being kept or changed. New hardware CTC (center-to-center) measurement must match or new holes must be drilled.</div>
+<select data-field="hardware_change"><option value="">-- Select --</option><option>Yes - All new hardware (supply and install)</option><option>Yes - New hardware (homeowner-supplied, contractor installs)</option><option>Yes - New holes needed (different CTC measurement)</option><option>No - Keep existing hardware</option><option>TBD</option></select></div>
+<div class="field-unit"><div class="field-label">Budget Range</div><div class="helper-text">Professional painting (existing doors): $3,000-$7,000 typical Utah kitchen. Professional painting (new doors): $4,000-$9,000. Door replacement only: $2,000-$5,000. Full refacing (veneer + new doors): $5,000-$12,000. Full replacement: $10,000-$40,000+. Refacing and painting at 40-60% of replacement cost is the core value proposition -- but only when boxes are sound and layout works.</div>
+<select data-field="budget_range"><option value="">-- Select --</option><option>Under $3,000</option><option>$3,000 - $6,000</option><option>$6,000 - $10,000</option><option>$10,000 - $15,000</option><option>$15,000+</option><option>TBD</option></select></div>
+</div>
+<div id="s01_assessment_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_assessment_extras','Assessment Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Assessment Detail</button>
+</div></div>
+</div>
+
+<!-- SECTION 2 -->
+<div class="section-block" id="s02" data-section="s02">
+<div class="section-header"><div class="section-number">2</div><h2 class="section-title">Homeowner Contact &amp; Preferences</h2></div>
+<div class="field-group"><div class="field-group-header">Contact Information</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Homeowner Name</div><textarea data-field="ho_name" placeholder="Full name" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Phone</div><div class="helper-text">Best number for color approval and scheduling. Color and door sample approval should happen in-kitchen before any material is ordered -- both homeowners should be present for this decision.</div><textarea data-field="ho_phone" placeholder="(801) 555-0000" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Email</div><div class="helper-text">Email for sending color sample photos and finish sample options for review before approval visit.</div><textarea data-field="ho_email" placeholder="email@example.com" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Preferred Contact</div>
+<select data-field="ho_contact_pref"><option value="">-- Select --</option><option>Phone call</option><option>Text message</option><option>Email</option><option>No preference</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Kitchen Use During Work</div><div class="helper-text">Refacing: kitchen disrupted 3-5 days, no door use during work. Painting: doors removed for 3-5 days, kitchen boxes open and functional but no doors -- plan meals accordingly. Door replacement: shortest disruption, typically 1-2 days. If occupied home, a temporary kitchen plan for the work period improves the experience. Document for scheduling coordination.</div>
+<select data-field="kitchen_during_work"><option value="">-- Select --</option><option>Kitchen will be used (planning around it)</option><option>Vacating home during work period</option><option>Temporary kitchen setup (camp stove, paper plates)</option><option>New construction / not occupied</option></select></div>
+<div class="field-unit"><div class="field-label">Island Included?</div><div class="helper-text">Islands often have a different color or finish than perimeter cabinets in two-tone designs (white perimeter, navy island is very popular). If the island has a different finish than the perimeter, document separately. Island doors and drawer fronts must be counted separately from perimeter. Island box end panels (exposed sides) need to be treated -- veneer or paint to match.</div>
+<select data-field="island_included"><option value="">-- Select --</option><option>Yes - Same color as perimeter cabinets</option><option>Yes - Different color (two-tone design)</option><option>No island</option></select></div>
+</div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Contact / Project Notes</div>
+<textarea data-field="ho_contact_notes" placeholder="Both homeowners need to see samples together. Prefer to paint while out of town this summer. Countertops being replaced at same time -- coordinate sequence." rows="2" oninput="autoGrow(this)"></textarea></div></div>
+<div id="s02_extras"></div>
+<button class="add-item-btn" onclick="addItem('s02_extras','Contact Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Contact Detail</button>
+</div></div>
+</div>
+
+<!-- SECTION 3: UTAH CONDITIONS -->
+<div class="section-block" id="s03" data-section="s03">
+<div class="section-header"><div class="section-number">3</div><h2 class="section-title">Utah-Specific Site Conditions</h2></div>
+<div class="warn-box"><strong>&#x26A0; Utah's Three Cabinet Finish Challenges</strong>(1) Thermofoil peeling: extremely common in Utah 1990s-2010s kitchens. Heat from ovens, dishwashers, and range hoods loosens the vinyl adhesive. Once peeling starts, replacement is the only option -- regluing is temporary. (2) Paint cure in dry air: cabinet paint skins over quickly in Utah's low humidity but remains soft underneath for 2-4 weeks. HVAC forced-air blowing on freshly painted surfaces can cause surface skinning before the interior is cured, trapping solvent. Proper paint selection (water-based cabinet paint, not oil-based in low humidity) and ventilation management are critical. (3) UV finish yellowing: painted white or off-white cabinets in south-facing kitchens with large windows will yellow faster than other orientations. UV-stable paint products and window film mitigate this.</div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Thermofoil peeling status, indoor humidity during cure, HVAC running status, and south/west UV exposure are the four Utah-specific conditions that most affect refacing and painting scope. Thermofoil peeling = doors must be replaced (not paintable). Low humidity = specific paint product and application rate recommendations. UV exposure = UV-stable paint products required.</div>
+
+<div class="field-group"><div class="field-group-header">Paint Cure &amp; Climate Conditions</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Current Indoor Humidity</div><div class="helper-text">Cabinet paint cure is affected by humidity. Utah winter humidity without humidification runs 8-15% RH. At this level, water-based cabinet paints surface-dry extremely fast -- which can cause problems if brush or spray technique isn't adapted. Oil-based paints are more problematic in low humidity (solvent evaporation issues). For winter projects, maintain 30-40% RH with humidifier. Document for AI paint selection and technique recommendations.</div>
+<select data-field="indoor_humidity"><option value="">-- Select --</option><option>35-50% RH (good range for cabinet painting)</option><option>20-35% RH (adjust technique -- water-based preferred)</option><option>Under 20% RH (run humidifier before and during painting)</option><option>Unknown</option></select></div>
+<div class="field-unit"><div class="field-label">HVAC Running During Work / Cure?</div><div class="helper-text">HVAC forced air blowing directly on freshly painted surfaces causes two problems: it blows dust and debris onto wet paint, and it causes the paint surface to skin over before the interior is cured (trapped solvent = soft, sticky finish for weeks). Best practice: turn off forced-air registers in the work area during painting and for 2-4 hours after each coat. Then allow gentle circulation for drying. Document for the AI to include HVAC management in the process spec.</div>
+<select data-field="hvac_during_cure"><option value="">-- Select --</option><option>Yes - HVAC operational (registers near cabinets should be closed during painting)</option><option>No - Seasonal shutdown or no forced air</option><option>Unknown</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">South or West-Facing Kitchen Windows?</div><div class="helper-text">UV exposure from south and west-facing windows causes painted cabinet finishes to yellow, especially white and off-white colors. Utah altitude UV is significantly more intense than lower-elevation states. UV-stable paint products (many modern water-based cabinet paints are UV-stable) and window film can significantly slow yellowing. Document for AI paint product recommendation.</div>
+<select data-field="uv_exposure"><option value="">-- Select --</option><option>Yes - South or west-facing windows (UV-stable paint required)</option><option>Some sun exposure</option><option>No significant UV exposure</option><option>Unknown</option></select></div>
+<div class="field-unit"><div class="field-label">Gas Range / High-Heat Proximity</div><div class="helper-text">Cabinet finishes adjacent to high-BTU gas ranges degrade faster. Painted finishes near the range discolor from heat and grease. Thermofoil peels fastest adjacent to the range. New painted doors near high-output ranges (30,000+ BTU) may benefit from a heat shield or higher-temperature-rated paint product on the specific doors adjacent to the range. Document range type and proximity to cabinets.</div>
+<select data-field="range_heat"><option value="">-- Select --</option><option>Yes - High-output gas range (30,000+ BTU) adjacent to cabinets</option><option>Standard gas or electric range</option><option>Induction or no range</option><option>Unknown</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Hard Water Near Sink Area</div><div class="helper-text">Utah's hard water (15-25+ gpg) leaves white mineral deposits on cabinet finishes near the sink -- especially on painted lower cabinets around the sink base. This is not a paint defect but a maintenance issue. Wiping up water splash promptly and using a water softener dramatically reduce the buildup. Document for AI care instruction language calibration.</div>
+<select data-field="hard_water"><option value="">-- Select --</option><option>Yes - Hard water deposits visible on existing cabinets</option><option>Water softener present</option><option>No significant hard water issue</option><option>Unknown</option></select></div>
+<div class="field-unit"><div class="field-label">Altitude / City</div><div class="helper-text">Elevation affects paint evaporation rate. At 4,000-5,500 ft (Salt Lake valley), water-based paints dry faster than at sea level. At 6,000+ ft (Park City, St. George high elevation areas), the effect is more pronounced. Professional painters in Utah must adjust spray application and dry time schedules accordingly. Document for AI process calibration.</div>
+<textarea data-field="altitude" placeholder="e.g. Salt Lake City 4,400 ft. Or: Park City 6,900 ft. Or: TBD." rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div id="s03_extras"></div>
+<button class="add-item-btn" onclick="addItem('s03_extras','Utah Condition Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Utah Condition Detail</button>
+</div></div>
+</div>
+
+<!-- SECTION A: REFACING -->
+<div class="section-block" id="sA" data-section="sA">
+<div class="section-header"><div class="section-number">A</div><h2 class="section-title">A. Cabinet Refacing</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Veneer material selection, color/grain match between new doors and box veneer, end panel treatment, and soft-close hinge upgrade opportunity are the four refacing scope items most commonly underspecified. If project_type is not Refacing, this section is marked N/A in the generated bid scope. Veneer-to-door color match is the most visible quality indicator in a completed reface job.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; A. Cabinet Refacing</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_a">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sa_0_c"></td><td>Remove all doors, drawer fronts, and hardware -- label every piece for location reference</td><td><textarea data-field="sa_0_n" placeholder="Labeling system: numbered tape on each door and cabinet frame. Photos of original layout for reinstallation reference." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_1_c"></td><td>Veneer material selected: RTF (rigid thermofoil), wood veneer, flexible vinyl, or laminate -- confirmed before ordering</td><td><textarea data-field="sa_1_n" placeholder="Veneer type: RTF (most common) / wood veneer / laminate. Brand and color matched to new door selection." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_2_c"></td><td>Clean and lightly sand all box face frames before veneer application</td><td><textarea data-field="sa_2_n" placeholder="Degreasing with TSP or equivalent. Light sanding for adhesion. Surface confirmed clean and sound." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_3_c"></td><td>Apply new veneer to all exposed box face frame surfaces (contact cement adhesive, rolled flat)</td><td><textarea data-field="sa_3_n" placeholder="Adhesive type. Application method. All face frame surfaces covered. Trimmed flush at edges." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_4_c"></td><td>End panel veneer: all exposed cabinet sides receive matching veneer or replacement end panel</td><td><textarea data-field="sa_4_n" placeholder="All exposed sides (island, end of run, under peninsula overhang) veneered or replaced to match doors." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_5_c"></td><td>Filler strip treatment: matching veneer applied to all visible filler strips</td><td><textarea data-field="sa_5_n" placeholder="All filler strip faces veneered to match. No raw wood or mismatched filler visible after completion." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_6_c"></td><td>New doors ordered: material (painted MDF, RTF, solid wood), style, finish -- matched to veneer color/grain</td><td><textarea data-field="sa_6_n" placeholder="Door material and style confirmed. Finish matches box veneer. Sample approval before ordering. Lead time documented." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_7_c"></td><td>New drawer fronts ordered: matching door style, finish, and material</td><td><textarea data-field="sa_7_n" placeholder="All drawer fronts same material and finish as doors. Sizing confirmed from actual opening measurements." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_8_c"></td><td>Color and grain match verified between new doors and veneer on boxes (sample approval before installation)</td><td><textarea data-field="sa_8_n" placeholder="Door sample placed against veneered box. Visual match confirmed in kitchen lighting. Owner approved in writing." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_9_c"></td><td>New hinges installed: concealed soft-close (strongly recommended during refacing -- boxes are open, easiest time)</td><td><textarea data-field="sa_9_n" placeholder="Hinge brand (Blum, Grass). Soft-close confirmed. Hinge cup boring verified for new door thickness." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_10_c"></td><td>New drawer slides installed (if upgrading from roller slides to soft-close undermount)</td><td><textarea data-field="sa_10_n" placeholder="Slide brand and model. Full-extension soft-close. Cabinet interior depth confirmed for slide length." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_11_c"></td><td>New hardware holes drilled (if changing CTC measurement or adding new holes)</td><td><textarea data-field="sa_11_n" placeholder="New CTC measurement. Jig used for consistency. Old holes filled on painted surfaces before drilling." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_12_c"></td><td>Hardware installed (knobs and/or pulls -- consistent centering, level)</td><td><textarea data-field="sa_12_n" placeholder="Hardware brand, finish. Centered on doors and drawer fronts. Consistent height. All screws tight." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_13_c"></td><td>Crown molding and light rail updated to match new door style / finish (if applicable)</td><td><textarea data-field="sa_13_n" placeholder="Crown molding: keep, replace, or paint to match. Light rail: paint or replace. Profile compatible with new door style." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_14_c"></td><td>All doors hung, adjusted, and aligned -- even reveals, no binding, soft-close engaged</td><td><textarea data-field="sa_14_n" placeholder="Every door: even reveals, soft-close engagement confirmed, no binding, flush with adjacent doors." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_15_c"></td><td>Cabinet interiors cleaned and deodorized (open access provides opportunity)</td><td><textarea data-field="sa_15_n" placeholder="Interior shelves cleaned, old contact paper removed, interior walls wiped, deodorized if needed." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sA_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sA_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION B: PROFESSIONAL PAINTING -->
+<div class="section-block" id="sB" data-section="sB">
+<div class="section-header"><div class="section-number">B</div><h2 class="section-title">B. Professional Cabinet Painting</h2></div>
+<div class="warn-box"><strong>&#x26A0; Bonding Primer Is the Most Critical Step</strong>Cabinet surfaces -- especially thermofoil, laminate, and factory-applied finishes -- are engineered to resist adhesion. Without a shellac-based bonding primer (Zinsser BIN is the industry standard; KILZ Shellac is also acceptable), cabinet paint will chip and peel regardless of the topcoat quality or brand. This is the single most important step in professional cabinet painting and the most commonly skipped step in low-bid work. Ask every bidding contractor: what primer do you use? The answer must be a shellac-based bonding primer, not a water-based primer or a "latex bonding primer." Wrong primer = guaranteed failure.</div>
+<div class="warn-box"><strong>&#x26A0; Spray Application Is the Professional Standard</strong>Professional cabinet painting must be spray-applied. Brush-and-roll cabinet painting leaves visible texture, roller stipple, and brush marks that look amateur regardless of paint quality. Doors should be removed, labeled, and spray-painted in a controlled environment (spray booth or clean enclosed space with proper ventilation). In-place painting of cabinet boxes requires careful masking of countertops, appliances, and interior surfaces. If a bidding contractor cannot or will not spray apply, they are not producing a professional result.</div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Bonding primer specification, spray application confirmation, paint system (brand and product), and box interior painting scope are the four professional painting items that most differentiate quality bids from low-quality ones. Missing primer specification = AI flags this as a quality risk. Brush-only application = AI flags this as a quality concern in the bid scope narrative.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; B. Professional Cabinet Painting</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_b">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sb_0_c"></td><td>Remove all doors and drawer fronts -- label every piece with cabinet number and location</td><td><textarea data-field="sb_0_n" placeholder="Labeling system: numbered tape on door and frame. Photos of kitchen before door removal. Transport method." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_1_c"></td><td>Remove all hardware (knobs, pulls, hinges where painting requires)</td><td><textarea data-field="sb_1_n" placeholder="All hardware removed before any cleaning or painting. Hardware bagged and labeled by location for reinstall." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_2_c"></td><td>Thorough cleaning and degreasing with TSP or commercial deglazer (critical for adhesion)</td><td><textarea data-field="sb_2_n" placeholder="TSP or Dirtex or TSP substitute. Applied to all surfaces to be painted. Residue rinsed. Surface confirmed clean and grease-free." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_3_c"></td><td>Light sanding or liquid deglazer to scuff existing finish for mechanical adhesion</td><td><textarea data-field="sb_3_n" placeholder="120-150 grit scuff sand on all surfaces. Or liquid deglazer (no-sand method). Dust vacuumed before primer." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_4_c"></td><td>Fill nail holes, dents, and imperfections with lightweight spackling -- sanded smooth</td><td><textarea data-field="sb_4_n" placeholder="All imperfections filled. Lightweight spackle or wood filler. Sanded flush with surface before priming." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_5_c"></td><td>SHELLAC-BASED BONDING PRIMER applied: Zinsser BIN, KILZ Shellac, or equivalent -- SPRAY APPLIED on doors</td><td><textarea data-field="sb_5_n" placeholder="Primer: Zinsser BIN (shellac-based). Spray-applied on doors. Brush-applied on cabinet boxes in-place. Dry time before sand." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_6_c"></td><td>Light sand primer coat (220 grit) when fully dry -- smooth surface for topcoat</td><td><textarea data-field="sb_6_n" placeholder="220 grit sanding between prime and first coat. Light hand sand or random orbital. Dust tack-clothed before paint." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_7_c"></td><td>Cabinet-grade paint applied: 2 coats minimum, SPRAY APPLIED -- Benjamin Moore Advance, SW Emerald Urethane, SW ProClassic, or equivalent</td><td><textarea data-field="sb_7_n" placeholder="Paint: brand and product specified. Color number and name. 2 coats minimum. Spray applied on doors. Dry between coats." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_8_c"></td><td>Application method confirmed: SPRAY (not brush-and-roll) -- doors painted in spray booth or controlled environment</td><td><textarea data-field="sb_8_n" placeholder="Spray equipment: HVLP or airless. Doors sprayed in controlled environment (not in-place on cabinets). Overspray protection confirmed." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_9_c"></td><td>Box interiors: specify what is painted (inside face of door jambs, interior walls, shelves -- or nothing)</td><td><textarea data-field="sb_9_n" placeholder="Box interior scope: inside of door jamb painted to match. Interior box walls: YES / NO. Shelves: YES / NO." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_10_c"></td><td>Countertop, appliance, and interior protection during in-place box painting</td><td><textarea data-field="sb_10_n" placeholder="Countertops masked and covered. Appliances masked. HVAC registers covered to prevent overspray in ductwork." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_11_c"></td><td>HVAC forced-air registers closed during painting and for 2-4 hours after each coat (prevents dust contamination and surface skinning)</td><td><textarea data-field="sb_11_n" placeholder="HVAC management plan: registers taped closed during spray, opened after tack-dry. Documented in process spec." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_12_c"></td><td>Reinstall doors in labeled location with alignment check -- hinge adjustment if needed</td><td><textarea data-field="sb_12_n" placeholder="Doors reinstalled per label. Hinge adjustment: even reveals, no binding. All doors aligned before completing." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_13_c"></td><td>Install hardware (knobs/pulls) -- consistent centering and alignment</td><td><textarea data-field="sb_13_n" placeholder="Hardware reinstalled or new hardware installed. Consistent CTC. All screws tight. No cross-threading." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_14_c"></td><td>Touch-up any reinstallation marks or handling damage before completion</td><td><textarea data-field="sb_14_n" placeholder="Inspection after reinstall. Any marks or chips from handling touched up with brush. Owner approval before close-out." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sB_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sB_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION C: DOOR REPLACEMENT ONLY -->
+<div class="section-block" id="sC" data-section="sC">
+<div class="section-header"><div class="section-number">C</div><h2 class="section-title">C. Door Replacement Only</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Door replacement only is the most economical of the three approaches and the fastest. The critical scope items: new doors must be measured from actual openings (not assumed from old door sizes -- doors may have been cut or shimmed), hinge compatibility must be verified, and the exposed box face frame must be addressed if the new door style or color creates a mismatch with the existing box surface. If project_type is not Door Replacement Only, this section is marked N/A.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; C. Door Replacement Only</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_c">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sc_0_c"></td><td>Measure all door and drawer front openings from actual dimensions (not from old door sizes)</td><td><textarea data-field="sc_0_n" placeholder="Each opening measured individually. New doors sized to correct overlay or inset dimension. Drawer fronts measured." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_1_c"></td><td>Hinge type compatibility verified: European 35mm boring, face frame attachment, overlay dimension -- before ordering</td><td><textarea data-field="sc_1_n" placeholder="Existing hinge type documented. New door hinge boring confirmed compatible. Full overlay vs. half overlay confirmed." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_2_c"></td><td>Order new doors and drawer fronts to match hinge boring and overlay specifications</td><td><textarea data-field="sc_2_n" placeholder="Door material, style, finish. Hinge boring: 35mm, location from edge. Overlay: full, half, or inset. Lead time." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_3_c"></td><td>Box face frame treatment: paint, veneer, or leave as-is if new door color creates mismatch with existing box surface</td><td><textarea data-field="sc_3_n" placeholder="If new doors are painted white but existing box face is stained wood: paint or veneer the visible box face to match." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_4_c"></td><td>Install new doors on existing hinges (or new soft-close hinges)</td><td><textarea data-field="sc_4_n" placeholder="Hinges: reuse existing vs. new soft-close. Door weight compatible with hinge rating. Soft-close upgrade confirmed." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_5_c"></td><td>Install new drawer fronts: aligned, consistent gap, mounting screws from inside drawer box</td><td><textarea data-field="sc_5_n" placeholder="Drawer fronts leveled and aligned. Consistent gap between fronts. Mounted from inside drawer box (hidden screws)." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_6_c"></td><td>Install hardware (knobs/pulls) -- new holes drilled if changing CTC measurement</td><td><textarea data-field="sc_6_n" placeholder="Hardware: new or existing. New CTC: same as existing or different (new holes drilled with jig). Consistent placement." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_7_c"></td><td>Adjust all doors for alignment: even reveals, no binding, soft-close engaged</td><td><textarea data-field="sc_7_n" placeholder="Every door aligned. Even reveals horizontally and vertically. Soft-close confirmed on all. No binding." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_8_c"></td><td>Color/finish match or treatment plan for visible box face frame (old wood or laminate visible behind new doors)</td><td><textarea data-field="sc_8_n" placeholder="Visible box face: paint to match new door color. Or veneer. Or acceptable contrast. Documented and approved." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_9_c"></td><td>Old doors and drawer fronts disposed of (or retained by owner)</td><td><textarea data-field="sc_9_n" placeholder="Old doors: contractor disposes / owner keeps. Disposal fee if included in scope." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sC_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sC_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION D: COMPLETION -->
+<div class="section-block" id="sD" data-section="sD">
+<div class="section-header"><div class="section-number">D</div><h2 class="section-title">D. Completion &amp; Cure Schedule</h2></div>
+<div class="warn-box"><strong>&#x26A0; Cabinet Paint Is NOT Cured When It Feels Dry</strong>Full cure for cabinet-grade paint takes 2-4 weeks. During this period: close doors and drawers gently (no slamming), do not place items directly on painted shelves without a liner, clean only with a soft damp cloth (no scrubbing), avoid contact with cleaning chemicals. Utah's dry air causes the paint surface to harden first while the interior remains soft -- this means the paint feels hard but is still vulnerable to indentation and scuffing. The contractor must provide a written cure schedule and the homeowner must acknowledge it and follow it.</div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Cure schedule documentation, touch-up kit provision, and post-cure adjustment visit are the three completion items most often omitted from cabinet painting bids. The AI includes all three in every refacing and painting bid scope narrative. Missing cure schedule = homeowner damages finish in the first week and disputes with contractor.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; D. Completion</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_d">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sd_0_c"></td><td>Final inspection: all doors and drawers operated, all soft-close verified, all hardware secure</td><td><textarea data-field="sd_0_n" placeholder="Every door opened and closed. Every drawer pulled out and pushed in. Soft-close confirmed. Hardware no wobble." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_1_c"></td><td>All painted surfaces inspected: no drips, runs, orange peel, brush marks, or uneven sheen</td><td><textarea data-field="sd_1_n" placeholder="All surfaces inspected in raking light. Any imperfections addressed before close-out. Consistent sheen throughout." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_2_c"></td><td>All door and drawer alignment verified in final position (doors may shift slightly after full hang weight)</td><td><textarea data-field="sd_2_n" placeholder="All doors aligned with final hinge adjustment. Even reveals. No binding. Consistent gap between doors." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_3_c"></td><td>Kitchen cleanup: overspray protection removed, all surfaces wiped, no debris in cabinets</td><td><textarea data-field="sd_3_n" placeholder="All masking removed. Countertops and appliances cleared and wiped. Cabinet interiors vacuumed of dust." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_4_c"></td><td>Cure schedule provided in writing: 2-4 weeks full cure, specific instructions for each phase</td><td><textarea data-field="sd_4_n" placeholder="Written cure schedule: Week 1 -- gentle only. Week 2 -- light use. Week 3-4 -- approaching full cure. Full cure at 30 days." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_5_c"></td><td>Care instructions provided: approved cleaning products, what NOT to use, hard water management</td><td><textarea data-field="sd_5_n" placeholder="Approved cleaners: mild dish soap, damp cloth. NO: abrasive sponges, bleach, ammonia-based cleaners, Magic Eraser." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_6_c"></td><td>Touch-up kit left with homeowner: matching paint (labeled with color and product), touch-up brush, extra putty</td><td><textarea data-field="sd_6_n" placeholder="Touch-up kit: 4-oz labeled paint (color and product name), fine touch-up brush, wood putty, extra hinges." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_7_c"></td><td>Post-cure adjustment visit scheduled (30-60 days post-installation -- hinges settle, alignment may need fine-tuning)</td><td><textarea data-field="sd_7_n" placeholder="Adjustment visit: date confirmed or commitment in writing. Includes: hinge realignment, hardware tightening." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_8_c"></td><td>Warranty documentation: finish warranty and installation warranty provided in writing</td><td><textarea data-field="sd_8_n" placeholder="Paint warranty: brand, product warranty term. Installation warranty: contractor, term, coverage, cure exclusions." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_9_c"></td><td>Photo documentation: before and after all cabinet areas</td><td><textarea data-field="sd_9_n" placeholder="Before: existing cabinet condition, any peeling or damage. After: every wall complete, hardware detail, alignment." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sD_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sD_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION 4: RESPONSIBILITY -->
+<div class="section-block" id="s04" data-section="s04">
+<div class="section-header"><div class="section-number">4</div><h2 class="section-title">Responsibility Allocation Matrix</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Cabinet refacing and painting responsibility gaps most often arise around: who clears kitchen cabinets before work, cure time compliance (this is owner responsibility but must be documented), countertop protection during in-place painting, and the temporary kitchen plan during the door-removal phase.</div>
+<div class="field-group"><div class="field-group-header">Who Is Responsible?</div><div class="field-group-body">
+<div class="table-scroll"><table class="resp-table" id="resp_table">
+<thead><tr><th style="min-width:260px;">Responsibility</th><th style="min-width:100px;">Contractor</th><th style="min-width:100px;">Owner</th><th style="min-width:100px;">Shared</th></tr></thead>
+<tbody>
+<tr><td>Door style and color selection (samples in actual kitchen)</td><td><input type="radio" name="resp_0" value="contractor"></td><td><input type="radio" name="resp_0" value="owner"></td><td><input type="radio" name="resp_0" value="shared"></td></tr>
+<tr><td>Hardware selection and purchase (new knobs/pulls)</td><td><input type="radio" name="resp_1" value="contractor"></td><td><input type="radio" name="resp_1" value="owner"></td><td><input type="radio" name="resp_1" value="shared"></td></tr>
+<tr><td>Kitchen cabinet contents removal before work begins</td><td><input type="radio" name="resp_2" value="contractor"></td><td><input type="radio" name="resp_2" value="owner"></td><td><input type="radio" name="resp_2" value="shared"></td></tr>
+<tr><td>Countertop and appliance protection during in-place painting</td><td><input type="radio" name="resp_3" value="contractor"></td><td><input type="radio" name="resp_3" value="owner"></td><td><input type="radio" name="resp_3" value="shared"></td></tr>
+<tr><td>Box interior decision (paint inside or leave existing)</td><td><input type="radio" name="resp_4" value="contractor"></td><td><input type="radio" name="resp_4" value="owner"></td><td><input type="radio" name="resp_4" value="shared"></td></tr>
+<tr><td>Temporary kitchen plan during door-removal phase</td><td><input type="radio" name="resp_5" value="contractor"></td><td><input type="radio" name="resp_5" value="owner"></td><td><input type="radio" name="resp_5" value="shared"></td></tr>
+<tr><td>Cure time compliance (gentle use for 2-4 weeks after painting)</td><td><input type="radio" name="resp_6" value="contractor"></td><td><input type="radio" name="resp_6" value="owner"></td><td><input type="radio" name="resp_6" value="shared"></td></tr>
+<tr><td>Wall painting behind cabinets (if visible gaps from style change)</td><td><input type="radio" name="resp_7" value="contractor"></td><td><input type="radio" name="resp_7" value="owner"></td><td><input type="radio" name="resp_7" value="shared"></td></tr>
+<tr><td>Appliance panel decision (dishwasher, refrigerator panels)</td><td><input type="radio" name="resp_8" value="contractor"></td><td><input type="radio" name="resp_8" value="owner"></td><td><input type="radio" name="resp_8" value="shared"></td></tr>
+<tr><td>Ongoing finish maintenance (cleaning, humidity management)</td><td><input type="radio" name="resp_9" value="contractor"></td><td><input type="radio" name="resp_9" value="owner"></td><td><input type="radio" name="resp_9" value="shared"></td></tr>
+</tbody></table></div>
+<div id="s04_resp_extras"></div>
+<button class="add-item-btn" onclick="addRespRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Responsibility Item</button>
+</div></div>
+</div>
+
+<!-- SECTION 5: SCOPE CLARITY -->
+<div class="section-block" id="s05" data-section="s05">
+<div class="section-header"><div class="section-number">5</div><h2 class="section-title">Scope Clarity Grid</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Cabinet refacing and painting bids have five consistently ambiguous items: (1) primer specification -- must be shellac-based, not latex, (2) spray vs. brush application -- must be spray for professional results, (3) box interior painting -- inside of doors vs. inside of boxes are different scope items, (4) soft-close hinge upgrade -- strongly recommended during refacing but often excluded from base price, (5) post-cure adjustment visit -- often missing from bids. This grid forces explicit decisions on all 25 items.</div>
+<div class="field-group"><div class="field-group-header">Item-by-Item Scope Clarification</div><div class="field-group-body">
+<div class="clarity-card"><div class="clarity-card-title">All new doors (count, style, material -- fully itemized)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_new_doors_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_new_doors_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_new_doors_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_new_doors_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">All new drawer fronts (count, style, material)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_drawer_fronts_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_drawer_fronts_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_drawer_fronts_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_drawer_fronts_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Veneer for box exteriors (if refacing -- type: RTF, wood veneer, rigid thermofoil)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_box_veneer_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_box_veneer_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_box_veneer_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_box_veneer_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">End panels (exposed cabinet sides -- veneer or replacement)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_end_panels_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_end_panels_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_end_panels_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_end_panels_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Filler strip treatment (matching veneer applied to all visible fillers)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_fillers_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_fillers_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_fillers_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_fillers_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">All new hinges (soft-close concealed -- brand and style)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_hinges_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_hinges_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_hinges_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_hinges_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">New drawer slides (if upgrading from roller slides -- soft-close full-extension)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_drawer_slides_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_drawer_slides_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_drawer_slides_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_drawer_slides_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">All hardware (knobs and/or pulls -- brand, finish, count, installation)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_hardware_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_hardware_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_hardware_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_hardware_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Degreasing and cleaning (TSP or deglazer -- documented protocol)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_degreasing_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_degreasing_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_degreasing_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_degreasing_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Sanding / deglazing for adhesion</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_sanding_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_sanding_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_sanding_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_sanding_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Shellac-based bonding primer (Zinsser BIN or equivalent -- spray applied)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_primer_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_primer_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_primer_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_primer_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Paint system (brand, product, sheen, number of coats -- spray applied)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_paint_system_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_paint_system_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_paint_system_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_paint_system_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Spray application (doors removed and spray-painted in controlled environment)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_spray_app_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_spray_app_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_spray_app_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_spray_app_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Box interiors painted (inside of doors AND/OR inside of boxes -- specify)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_box_interior_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_box_interior_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_box_interior_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_box_interior_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Crown molding (update or replace to match new doors / finish)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_crown_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_crown_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_crown_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_crown_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Light rail (update or replace to match new finish)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_light_rail_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_light_rail_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_light_rail_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_light_rail_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Door and drawer removal, labeling, and reinstallation</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_removal_reinstall_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_removal_reinstall_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_removal_reinstall_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_removal_reinstall_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Touch-up kit left with homeowner (matching paint, putty, extra hinges)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_touchup_kit_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_touchup_kit_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_touchup_kit_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_touchup_kit_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Cleanup of kitchen and all work areas</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_cleanup_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_cleanup_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_cleanup_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_cleanup_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Cure time documentation and schedule provided to owner</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_cure_schedule_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_cure_schedule_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_cure_schedule_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_cure_schedule_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Post-cure adjustment visit (hinges settle after first month)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_adjustment_visit_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_adjustment_visit_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_adjustment_visit_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_adjustment_visit_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Soft-close hinge upgrade (during refacing -- strongly recommended)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_softclose_upgrade_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_softclose_upgrade_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_softclose_upgrade_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_softclose_upgrade_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Old door and drawer front disposal</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_old_disposal_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_old_disposal_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_old_disposal_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_old_disposal_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Color / finish sample approval before work begins</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_sample_approval_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_sample_approval_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_sample_approval_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_sample_approval_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Warranty documentation (finish and installation)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_warranty_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_warranty_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_warranty_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_warranty_co"></div></div></div>
+
+<div id="s05_clarity_extras"></div>
+<button class="add-item-btn" onclick="addClarityItem()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Clarity Item</button>
+</div></div>
+</div>
+
+<!-- SECTION 6: DOOR AND DRAWER COUNT -->
+<div class="section-block" id="s06" data-section="s06">
+<div class="section-header"><div class="section-number">6</div><h2 class="section-title">Door &amp; Drawer Front Count Log</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> The door and drawer count is the primary pricing unit for all three project types. Every bidding contractor must bid against the same exact count -- if one contractor counts 32 doors and another counts 28, the bids are not comparable. Count each door and drawer front individually by area to allow accurate bid comparison and to identify any areas the contractor may have missed.</div>
+<div class="field-group"><div class="field-group-header">Cabinet Area Count Log</div><div class="field-group-body">
+<div class="table-scroll"><table class="count-table" id="count_table">
+<thead><tr><th style="min-width:130px;">Area / Run</th><th style="min-width:70px;">Doors</th><th style="min-width:70px;">Drawer Fronts</th><th style="min-width:110px;">Special Notes</th><th style="min-width:190px;">Condition / Issues</th></tr></thead>
+<tbody id="count_tbody">
+<tr><td><textarea data-field="ct_0_area" placeholder="Upper cabinets (left wall)" rows="1" oninput="autoGrow(this)"></textarea></td><td><input type="number" data-field="ct_0_doors" placeholder="0"></td><td><input type="number" data-field="ct_0_drawers" placeholder="0"></td><td><select data-field="ct_0_special"><option value="">None</option><option>Glass doors</option><option>Appliance panel</option><option>Open shelving</option><option>Crown molding</option><option>Thermofoil peeling</option></select></td><td><textarea data-field="ct_0_notes" placeholder="All sound, no peeling. Include in scope." rows="3" oninput="autoGrow(this)"></textarea></td></tr>
+<tr><td><textarea data-field="ct_1_area" placeholder="Upper cabinets (sink wall)" rows="1" oninput="autoGrow(this)"></textarea></td><td><input type="number" data-field="ct_1_doors" placeholder="0"></td><td><input type="number" data-field="ct_1_drawers" placeholder="0"></td><td><select data-field="ct_1_special"><option value="">None</option><option>Glass doors</option><option>Appliance panel</option><option>Open shelving</option><option>Crown molding</option><option>Thermofoil peeling</option></select></td><td><textarea data-field="ct_1_notes" placeholder="Range hood cabinet -- paint only, no door." rows="3" oninput="autoGrow(this)"></textarea></td></tr>
+<tr><td><textarea data-field="ct_2_area" placeholder="Base cabinets (left wall)" rows="1" oninput="autoGrow(this)"></textarea></td><td><input type="number" data-field="ct_2_doors" placeholder="0"></td><td><input type="number" data-field="ct_2_drawers" placeholder="0"></td><td><select data-field="ct_2_special"><option value="">None</option><option>Glass doors</option><option>Appliance panel</option><option>Open shelving</option><option>Crown molding</option><option>Thermofoil peeling</option></select></td><td><textarea data-field="ct_2_notes" placeholder="Sink base: 2 doors, water damage inside (document but not structural)." rows="3" oninput="autoGrow(this)"></textarea></td></tr>
+<tr><td><textarea data-field="ct_3_area" placeholder="Island" rows="1" oninput="autoGrow(this)"></textarea></td><td><input type="number" data-field="ct_3_doors" placeholder="0"></td><td><input type="number" data-field="ct_3_drawers" placeholder="0"></td><td><select data-field="ct_3_special"><option value="">None</option><option>Glass doors</option><option>Appliance panel</option><option>Open shelving</option><option>Crown molding</option><option>Thermofoil peeling</option></select></td><td><textarea data-field="ct_3_notes" placeholder="Island different color (two-tone -- navy vs. white perimeter)." rows="3" oninput="autoGrow(this)"></textarea></td></tr>
+</tbody></table></div>
+<div id="count_extras"></div>
+<button class="add-item-btn" onclick="addCountRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Area</button>
+<div class="field-row" style="margin-top:16px;">
+<div class="field-unit"><div class="field-label">Total Door Count</div><div class="helper-text">Sum of all door counts above. All bidding contractors must work from this same total for comparable bids. Include any appliance panel doors (dishwasher, refrigerator if panel-ready).</div><textarea data-field="total_doors" placeholder="e.g. 32 total doors (including 1 DW panel)" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Total Drawer Front Count</div><div class="helper-text">Sum of all drawer fronts. Drawer fronts are typically priced separately from doors -- some are the same per-unit price, some are less (drawer fronts require no hinge boring). False drawer fronts (decorative only, no drawer behind) are typically included in the count.</div><textarea data-field="total_drawers" placeholder="e.g. 14 drawer fronts (including 2 false drawer fronts at sink)" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Special Items Notes</div><div class="helper-text">Glass insert doors (require different handling during painting), appliance panels (dishwasher, refrigerator), open shelving areas (no doors but may need paint on shelves), areas being excluded from scope.</div>
+<textarea data-field="special_items_notes" placeholder="Glass inserts in 2 upper doors (remove glass before painting). DW panel included in door count. Corner lazy-Susan: 1 door (bifold type)." rows="2" oninput="autoGrow(this)"></textarea></div>
+</div>
+</div></div>
+</div>
+
+<!-- SECTION 7: PHOTOS -->
+<div class="section-block" id="s07" data-section="s07">
+<div class="section-header"><div class="section-number">7</div><h2 class="section-title">Photo Documentation</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Thermofoil peeling and water damage photos before work begins establish the baseline and document any pre-existing issues. Primer application photos prove shellac-based bonding primer was used. Spray application photos prove professional spray technique was used (not brush-and-roll). Final photos under raking light confirm finish quality before contractor leaves.</div>
+<div class="field-group"><div class="field-group-header">Required Photos</div><div class="field-group-body">
+<div class="photo-checklist">
+<div class="photo-item"><input type="checkbox" data-field="photo_0"><span>Before: all cabinet areas (every wall, full view)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_1"><span>Before: thermofoil peeling (extent and location)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_2"><span>Before: water damage or delamination documented</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_3"><span>Before: existing hardware and door style</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_4"><span>Door removal: all doors removed and labeled</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_5"><span>Refacing: veneer application in progress</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_6"><span>Painting: degreasing and surface prep completed</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_7"><span>Painting: shellac-based primer applied (label visible)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_8"><span>Painting: spray application of doors in controlled environment</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_9"><span>Painting: in-place box painting (masking confirmed)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_10"><span>Color sample approval: sample on actual cabinet before ordering</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_11"><span>After: all cabinet areas completed (every wall)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_12"><span>After: door alignment and even reveals</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_13"><span>After: finish quality under raking light (no runs, drips, brush marks)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_14"><span>After: hardware installed (consistent centering)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_15"><span>After: soft-close mechanism functional (door at rest position)</span></div>
+</div>
+<div id="s07_photo_extras"></div>
+<button class="add-item-btn" onclick="addPhotoItem()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Photo Item</button>
+<div class="field-row" style="margin-top:16px;"><div class="field-unit"><div class="field-label">Photo Notes</div>
+<textarea data-field="photo_notes" placeholder="Thermofoil peeling on 3 doors adjacent to range -- photographed before demo. Water stain inside sink base documented." rows="2" oninput="autoGrow(this)"></textarea></div></div>
+</div></div>
+</div>
+
+<!-- SECTION 8: SIGNATURES -->
+<div class="section-block" id="s08" data-section="s08">
+<div class="section-header"><div class="section-number">8</div><h2 class="section-title">Signatures &amp; Verification</h2></div>
+<div class="field-group"><div class="field-group-header">Data Collector</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Collector Name</div><textarea data-field="sig_collector_name" placeholder="Full name" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Company</div><textarea data-field="sig_collector_company" placeholder="Company name" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Utah DOPL License # (S300 / S220)</div><div class="helper-text">Cabinet painting: S300 (Painting/Coatings). Cabinet refacing and door replacement: S220 (Carpentry) or R100. Verify at dopl.utah.gov. Ask every bidding contractor: do you spray-apply or brush-and-roll? A contractor who only brushes is not delivering a professional finish.</div><textarea data-field="sig_collector_dopl" placeholder="e.g. S300-XXXXXX or S220-XXXXXX" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Spray Application Confirmed?</div><div class="helper-text">The single most important quality indicator in cabinet painting bids. Spray application requires proper HVLP or airless spray equipment, doors removed and sprayed in a controlled environment, and significant technique skill. Ask every bidding contractor: do you spray or brush? If brush-and-roll, the finish will not be professional quality regardless of paint brand.</div>
+<select data-field="sig_spray_confirmed"><option value="">-- Select --</option><option>Yes - Spray application confirmed (HVLP or airless)</option><option>No - Brush-and-roll only</option><option>Unknown -- must confirm before hiring</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Data Collector Signature</div></div>
+<div class="field-unit"><div class="field-label">Date</div><input type="date" data-field="sig_collector_date"></div>
+</div>
+<div id="s08_coll_extras"></div>
+<button class="add-item-btn" onclick="addItem('s08_coll_extras','Collector Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Collector Note</button>
+</div></div>
+<div class="field-group"><div class="field-group-header">Homeowner Acknowledgment</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit"><div class="field-label">Homeowner Name</div><textarea data-field="sig_ho_name" placeholder="Homeowner full name" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div></div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Homeowner Signature</div></div>
+<div class="field-unit"><div class="field-label">Date</div><input type="date" data-field="sig_ho_date"></div>
+</div>
+<div id="s08_ho_extras"></div>
+<button class="add-item-btn" onclick="addItem('s08_ho_extras','Acknowledgment Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Acknowledgment Note</button>
+</div></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> GPS and timestamp auto-captured on Save. Project type (refacing vs. painting vs. door replacement), bonding primer specification, and spray application confirmation are the three most critical data points for generating a quality-differentiated bid scope. Missing primer spec = AI flags quality risk. Missing spray confirmation = AI flags finish quality risk in every competing bid comparison.</div>
+</div>
+
+</div><!-- /content-area -->
+<footer class="document-footer">
+  <span>Cabinet Refacing (M-04) Field Data Collection v1.0</span>
+  <span>UtahBidScopes.com</span>
+  <span>&copy; 2026 Utah Home and Garden Ltd Co. All rights reserved.</span>
+</footer>
+<div class="export-overlay" id="exportOverlay">
+  <div class="export-panel">
+    <div class="export-title">Save &amp; Export</div>
+    <div class="export-subtitle" id="exportSummary">Completeness summary loading...</div>
+    <div class="gap-list" id="gapList" style="display:none"></div>
+    <div class="export-option" onclick="saveJSON()"><div class="export-icon json">{ }</div><div class="export-text"><h3>Save Project Data (.ubsfield)</h3><p>Structured data file. Reload anytime to continue or send to AI processing.</p></div></div>
+    <div class="export-option" onclick="exportPDF()"><div class="export-icon pdf">PDF</div><div class="export-text"><h3>Export as PDF</h3><p>Clean, print-ready PDF with all fields and helper text visible.</p></div></div>
+    <button class="export-cancel" onclick="closeExport()">Cancel</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+function autoGrow(el){if(el&&el.style){el.style.height="auto";el.style.height=el.scrollHeight+"px";}}
+document.addEventListener("input",function(e){if(e.target.tagName==="TEXTAREA")autoGrow(e.target);});
+document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll("textarea").forEach(function(ta){if(ta.value){autoGrow(ta);}else if(ta.placeholder){ta.value=ta.placeholder;autoGrow(ta);ta.value="";}});});
+var helpersOn=false;
+function toggleHelpers(){helpersOn=!helpersOn;document.body.classList.toggle("helpers-visible",helpersOn);var b=document.getElementById("helperBtn");b.textContent=helpersOn?"Hide Helpers":"Show Helpers";b.classList.toggle("active",helpersOn);}
+function updateProgress(){
+  var sections=document.querySelectorAll(".section-block");var bar=document.getElementById("progressBar");bar.innerHTML="";
+  var total=0,filled=0;
+  sections.forEach(function(sec){
+    var inputs=sec.querySelectorAll("input[data-field],select[data-field],textarea[data-field]");var secFilled=false;
+    inputs.forEach(function(i){
+      if(i.type==="checkbox"||i.type==="radio"){if(i.checked){secFilled=true;filled++;}total++;}
+      else if(i.tagName==="SELECT"){total++;if(i.selectedIndex>0){secFilled=true;filled++;}}
+      else{total++;if(i.value&&i.value.trim()){secFilled=true;filled++;}}
+    });
+    var pip=document.createElement("div");pip.className="progress-pip"+(secFilled?" filled":"");bar.appendChild(pip);
+  });
+  var pct=total?Math.round(filled/total*100):0;document.getElementById("progressText").textContent=pct+"%";
+}
+document.addEventListener("input",updateProgress);document.addEventListener("change",updateProgress);setTimeout(updateProgress,500);
+function showToast(msg,type){var t=document.getElementById("toast");t.textContent=msg;t.className="toast "+type;setTimeout(function(){t.className="toast";},4000);}
+function openExport(){
+  var gaps=[];
+  function chk(f,msg){var el=document.querySelector("[data-field="+JSON.stringify(f)+"]");if(!el||!(el.tagName==="SELECT"?el.selectedIndex>0:el.value.trim()))gaps.push(msg);}
+  chk("project_type","Project type not captured -- correct scope section (A/B/C) cannot be determined. Marked TBD.");
+  chk("box_condition","Cabinet box condition not captured -- viability of refacing/painting vs. replacement cannot be confirmed. Marked TBD.");
+  chk("current_material","Current door material not captured -- thermofoil paintability flag cannot be triggered. Marked TBD.");
+  chk("thermofoil_peeling","Thermofoil peeling status not captured -- door replacement requirement cannot be triggered. Marked TBD.");
+  chk("indoor_humidity","Indoor humidity not captured -- Utah dry-air paint cure recommendations cannot be generated. Marked TBD.");
+  chk("sig_spray_confirmed","Spray application confirmation not captured -- finish quality risk cannot be flagged in bid comparison. Marked TBD.");
+  chk("total_doors","Total door count not captured -- bid comparison unit cannot be established. Marked TBD.");
+  var allInputs=document.querySelectorAll("input[data-field],select[data-field],textarea[data-field]");
+  var total=allInputs.length,filled=0;
+  allInputs.forEach(function(el){if(el.type==="checkbox"||el.type==="radio"){if(el.checked)filled++;}else if(el.tagName==="SELECT"){if(el.selectedIndex>0)filled++;}else{if(el.value&&el.value.trim())filled++;}});
+  var pct=total?Math.round(filled/total*100):0;
+  var summary=pct+"% complete -- "+filled+" of "+total+" fields captured.";
+  if(gaps.length)summary+=" "+gaps.length+" critical gap"+(gaps.length>1?"s":"")+" identified.";
+  document.getElementById("exportSummary").textContent=summary;
+  var gl=document.getElementById("gapList");
+  if(gaps.length){gl.innerHTML=gaps.map(function(g){return "<div style='margin-bottom:5px;'>"+g+"</div>";}).join("");gl.style.display="block";}
+  else{gl.innerHTML="";gl.style.display="none";}
+  document.getElementById("exportOverlay").classList.add("show");
+}
+function closeExport(){document.getElementById("exportOverlay").classList.remove("show");}
+function collectData(){
+  var fields={},radioGroups={};
+  document.querySelectorAll("[data-field]").forEach(function(el){
+    var f=el.getAttribute("data-field");
+    if(el.type==="checkbox")fields[f]=el.checked;
+    else if(el.type==="radio"){if(el.checked)radioGroups[el.name]=el.value;}
+    else if(el.tagName==="SELECT")fields[f]={value:el.value,selectedIndex:el.selectedIndex};
+    else fields[f]=el.value;
+  });
+  return{meta:{doc:"UBS-M04 Cabinet Refacing Field Data",version:"1.0",timestamp:new Date().toISOString(),gps:{lat:null,lon:null}},fields:fields,radioGroups:radioGroups};
+}
+function saveJSON(){
+  closeExport();var data=collectData();
+  var addr=document.querySelector("[data-field=property_address]");
+  var slug=addr&&addr.value.trim()?addr.value.trim().replace(/[^a-zA-Z0-9]/g,"-").substring(0,30):"M04";
+  var fn="UBS-M04-"+slug+"-"+new Date().toISOString().slice(0,10)+".ubsfield";
+  var str=JSON.stringify(data,null,2);
+  if(navigator.geolocation){navigator.geolocation.getCurrentPosition(function(pos){data.meta.gps={lat:pos.coords.latitude,lon:pos.coords.longitude};str=JSON.stringify(data,null,2);doSave(str,fn);},function(){doSave(str,fn);},{timeout:5000});}
+  else{doSave(str,fn);}
+}
+function doSave(str,fn){
+  if(navigator.share&&navigator.canShare){try{var file=new File([str],fn,{type:"application/json"});if(navigator.canShare({files:[file]})){navigator.share({files:[file],title:fn});showToast("Share menu opened","success");return;}}catch(e){}}
+  if(!(/Android|iPhone|iPad/i.test(navigator.userAgent))||window.innerWidth>=768){
+    try{var blob=new Blob([str],{type:"application/json"});var url=URL.createObjectURL(blob);var a=document.createElement("a");a.href=url;a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url);},1000);showToast("Saved: "+fn,"success");return;}catch(e){}
+  }
+  mobileSave(str,fn);
+}
+function mobileSave(str,fn){
+  var escaped=str.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  var content="<!DOCTYPE html><html><head><meta charset=UTF-8><meta name=viewport content=width=device-width,initial-scale=1><title>"+fn+"</title>"
+    +"<style>*{margin:0;padding:0;box-sizing:border-box;}body{font-family:-apple-system,sans-serif;padding:20px;background:#f5f7f9;}"
+    +".hdr{background:#3b82b6;color:#fff;padding:16px 20px;border-radius:8px 8px 0 0;font-weight:600;}"
+    +".acts{background:#fff;padding:16px;display:flex;gap:10px;flex-wrap:wrap;border-bottom:1px solid #e0e0e0;}"
+    +".btn{padding:12px 20px;border:none;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer;flex:1;min-width:130px;}"
+    +".bc{background:#3b82b6;color:#fff;}.be{background:#4d5d6b;color:#fff;}"
+    +".msg{padding:12px 16px;background:#e8f5e9;color:#2e7d32;font-size:14px;display:none;}"
+    +".inst{background:#fff;padding:12px 16px;font-size:13px;color:#666;border-bottom:1px solid #e0e0e0;}"
+    +".data{background:#fff;padding:16px;border-radius:0 0 8px 8px;overflow:auto;max-height:50vh;}"
+    +"pre{font-size:11px;white-space:pre-wrap;word-break:break-all;user-select:all;-webkit-user-select:all;}"
+    +"</style></head><body>"
+    +"<div class=hdr>"+fn+"</div>"
+    +"<div class=acts><button class='btn bc' id=cbtn>Copy</button><button class='btn be' id=ebtn>Email</button></div>"
+    +"<div class=msg id=cmsg>Copied! Save as .ubsfield</div>"
+    +"<div class=inst><b>Samsung:</b> Tap Copy, paste into Drive or email. Save with .ubsfield extension.</div>"
+    +"<div class=data><pre id=dta>"+escaped+"</pre></div>"
+    +"</body></html>";
+  var w=window.open("","_blank");
+  if(w){
+    w.document.open();w.document.write(content);w.document.close();
+    setTimeout(function(){
+      try{
+        w.document.getElementById("cbtn").onclick=function(){
+          w.navigator.clipboard.writeText(w.document.getElementById("dta").textContent).then(function(){var m=w.document.getElementById("cmsg");m.style.display="block";setTimeout(function(){m.style.display="none";},3000);}).catch(function(){var r=w.document.createRange();r.selectNode(w.document.getElementById("dta"));w.getSelection().removeAllRanges();w.getSelection().addRange(r);w.document.execCommand("copy");});
+        };
+        w.document.getElementById("ebtn").onclick=function(){w.location.href="mailto:?subject="+encodeURIComponent("UBS-M04 Cabinet Refacing Field Data")+"&body="+encodeURIComponent(w.document.getElementById("dta").textContent);};
+      }catch(e){}
+    },300);
+    showToast("Save page opened","success");
+  }else{
+    navigator.clipboard.writeText(str).then(function(){showToast("Copied to clipboard","success");}).catch(function(){showToast("Allow popups and try again","error");});
+  }
+}
+function exportPDF(){closeExport();document.body.classList.add("helpers-visible");setTimeout(function(){try{window.print();}catch(e){showToast("Use browser Print to save as PDF","error");}},500);}
+function loadFromFile(ev){
+  var f=ev.target.files[0];if(!f)return;
+  var r=new FileReader();r.onload=function(e){
+    try{
+      var d=JSON.parse(e.target.result);
+      if(d.fields)Object.keys(d.fields).forEach(function(fid){var el=document.querySelector("[data-field="+JSON.stringify(fid)+"]");if(!el)return;var v=d.fields[fid];if(el.type==="checkbox")el.checked=!!v;else if(el.type==="radio")el.checked=(el.value===v);else if(el.tagName==="SELECT"){if(typeof v==="object"&&v.selectedIndex!==undefined)el.selectedIndex=v.selectedIndex;else el.value=v;}else el.value=v||"";});
+      if(d.radioGroups)Object.keys(d.radioGroups).forEach(function(name){var radio=document.querySelector("input[type=radio][name="+JSON.stringify(name)+"][value="+JSON.stringify(d.radioGroups[name])+"]");if(radio)radio.checked=true;});
+      document.querySelectorAll("textarea").forEach(function(ta){if(ta.value)autoGrow(ta);});
+      updateProgress();showToast("Loaded: "+f.name,"success");
+    }catch(err){showToast("Error: "+err.message,"error");}
+  };r.readAsText(f);ev.target.value="";
+}
+function clearAll(){
+  if(!confirm("Clear ALL data? This cannot be undone."))return;
+  document.querySelectorAll("input[data-field],textarea[data-field]").forEach(function(el){if(el.type==="checkbox"||el.type==="radio")el.checked=false;else el.value="";});
+  document.querySelectorAll("select[data-field]").forEach(function(el){el.selectedIndex=0;});
+  document.querySelectorAll("input[type=radio]").forEach(function(el){el.checked=false;});
+  document.querySelectorAll("[id$=_extras]").forEach(function(c){c.innerHTML="";});
+  updateProgress();showToast("All data cleared","success");
+}
+var addedCount=0;
+function addItem(cId,label){
+  addedCount++;var c=document.getElementById(cId);if(!c)return;
+  var div=document.createElement("div");div.className="added-item";
+  var hdr=document.createElement("div");hdr.style.cssText="display:flex;justify-content:space-between;align-items:start;gap:8px;margin-bottom:8px;";
+  var lbl=document.createElement("div");lbl.className="field-label";lbl.textContent=label+" (Added)";
+  var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.onclick=function(){div.remove();updateProgress();};
+  hdr.appendChild(lbl);hdr.appendChild(rm);
+  var ta=document.createElement("textarea");ta.setAttribute("data-field","added_item_"+addedCount);ta.placeholder="Enter details";ta.rows=2;ta.style.cssText="resize:vertical;min-height:40px;width:100%;";ta.addEventListener("input",function(){autoGrow(ta);});
+  div.appendChild(hdr);div.appendChild(ta);c.appendChild(div);updateProgress();
+}
+function addScopeRow(extrasId){
+  addedCount++;var id=addedCount;var c=document.getElementById(extrasId);if(!c)return;
+  var div=document.createElement("div");div.className="added-item";
+  var wrap=document.createElement("div");wrap.style.cssText="display:flex;gap:8px;align-items:start;";
+  var chk=document.createElement("input");chk.type="checkbox";chk.setAttribute("data-field","added_scope_"+id+"_chk");chk.style.cssText="width:auto;margin-top:10px;accent-color:var(--copper);flex-shrink:0;";
+  var mid=document.createElement("div");mid.style.flex="1";
+  var lbl=document.createElement("div");lbl.className="field-label";lbl.textContent="Custom Scope Item";
+  var ta1=document.createElement("textarea");ta1.setAttribute("data-field","added_scope_"+id+"_item");ta1.placeholder="Scope item description";ta1.rows=2;ta1.style.cssText="margin-bottom:6px;resize:vertical;min-height:40px;width:100%;";ta1.addEventListener("input",function(){autoGrow(ta1);});
+  var ta2=document.createElement("textarea");ta2.setAttribute("data-field","added_scope_"+id+"_note");ta2.placeholder="Notes / specifications";ta2.rows=3;ta2.style.cssText="resize:vertical;min-height:60px;width:100%;overflow:auto;";ta2.addEventListener("input",function(){autoGrow(ta2);});
+  var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.style.flexShrink="0";rm.onclick=function(){div.remove();updateProgress();};
+  mid.appendChild(lbl);mid.appendChild(ta1);mid.appendChild(ta2);wrap.appendChild(chk);wrap.appendChild(mid);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+function addRespRow(){
+  addedCount++;var name="added_resp_"+addedCount;var c=document.getElementById("s04_resp_extras");if(!c)return;
+  var div=document.createElement("div");div.className="added-item";
+  var wrap=document.createElement("div");wrap.style.cssText="display:flex;gap:8px;align-items:start;flex-wrap:wrap;";
+  var ta=document.createElement("textarea");ta.setAttribute("data-field",name+"_item");ta.placeholder="Responsibility item";ta.rows=1;ta.style.cssText="flex:1;min-width:200px;resize:vertical;min-height:34px;";ta.addEventListener("input",function(){autoGrow(ta);});
+  var rw=document.createElement("div");rw.style.cssText="display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-top:4px;";
+  ["contractor","owner","shared"].forEach(function(v){
+    var lbl=document.createElement("label");lbl.style.cssText="font-size:12px;white-space:nowrap;display:flex;align-items:center;gap:3px;";
+    var rb=document.createElement("input");rb.type="radio";rb.name=name;rb.value=v;rb.style.cssText="width:auto;accent-color:var(--copper);";
+    lbl.appendChild(rb);lbl.appendChild(document.createTextNode(v.charAt(0).toUpperCase()+v.slice(1)));rw.appendChild(lbl);
+  });
+  var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(ta);wrap.appendChild(rw);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+function addClarityItem(){
+  addedCount++;var id=addedCount;var c=document.getElementById("s05_clarity_extras");if(!c)return;
+  var div=document.createElement("div");div.className="clarity-card added-item";div.style.marginTop="10px";
+  var hdr=document.createElement("div");hdr.style.cssText="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 14px;background:var(--cream);border-bottom:1px solid var(--section-divider);";
+  var ta=document.createElement("textarea");ta.setAttribute("data-field","added_clar_"+id+"_title");ta.placeholder="Scope item to clarify";ta.rows=1;ta.style.cssText="flex:1;resize:vertical;min-height:30px;border:none;background:transparent;font-size:13px;";ta.addEventListener("input",function(){autoGrow(ta);});
+  var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.onclick=function(){div.remove();updateProgress();};
+  hdr.appendChild(ta);hdr.appendChild(rm);
+  var row=document.createElement("div");row.className="clarity-row";
+  ["Included","Excluded","Owner Furnished","Change Order"].forEach(function(lbl,i){
+    var cell=document.createElement("div");cell.className="clarity-cell";
+    var sp=document.createElement("span");sp.textContent=lbl;
+    var ck=document.createElement("input");ck.type="checkbox";ck.setAttribute("data-field","added_clar_"+id+"_"+i);ck.style.cssText="accent-color:var(--copper);width:18px;height:18px;";
+    cell.appendChild(sp);cell.appendChild(ck);row.appendChild(cell);
+  });
+  div.appendChild(hdr);div.appendChild(row);c.appendChild(div);updateProgress();
+}
+function addCountRow(){
+  addedCount++;var id=addedCount;var tb=document.getElementById("count_tbody");if(!tb)return;var tr=document.createElement("tr");
+  var specialOpts=[["","None"],["Glass doors","Glass doors"],["Appliance panel","Appliance panel"],["Open shelving","Open shelving"],["Crown molding","Crown molding"],["Thermofoil peeling","Thermofoil peeling"]];
+  var ta1=document.createElement("textarea");ta1.setAttribute("data-field","ct_"+id+"_area");ta1.placeholder="Area";ta1.rows=1;ta1.oninput=function(){autoGrow(this);};
+  var i1=document.createElement("input");i1.type="number";i1.setAttribute("data-field","ct_"+id+"_doors");i1.placeholder="0";
+  var i2=document.createElement("input");i2.type="number";i2.setAttribute("data-field","ct_"+id+"_drawers");i2.placeholder="0";
+  var sel=document.createElement("select");sel.setAttribute("data-field","ct_"+id+"_special");
+  specialOpts.forEach(function(o){var op=document.createElement("option");op.value=o[0];op.textContent=o[1];sel.appendChild(op);});
+  var ta2=document.createElement("textarea");ta2.setAttribute("data-field","ct_"+id+"_notes");ta2.placeholder="Condition notes";ta2.rows=3;ta2.oninput=function(){autoGrow(this);};
+  [ta1,i1,i2,sel,ta2].forEach(function(el){var td=document.createElement("td");td.appendChild(el);tr.appendChild(td);});
+  var tdr=document.createElement("td");var rm=document.createElement("button");rm.className="remove-row-btn";rm.innerHTML="&times;";rm.onclick=function(){tr.remove();updateProgress();};tdr.appendChild(rm);tr.appendChild(tdr);
+  tb.appendChild(tr);updateProgress();
+}
+function addPhotoItem(){
+  addedCount++;var id=addedCount;var c=document.getElementById("s07_photo_extras");if(!c)return;
+  var div=document.createElement("div");div.className="added-item";
+  var wrap=document.createElement("div");wrap.style.cssText="display:flex;gap:8px;align-items:start;";
+  var chk=document.createElement("input");chk.type="checkbox";chk.setAttribute("data-field","added_photo_"+id+"_chk");chk.style.cssText="width:auto;accent-color:var(--copper);margin-top:8px;flex-shrink:0;";
+  var ta=document.createElement("textarea");ta.setAttribute("data-field","added_photo_"+id+"_desc");ta.placeholder="Photo description";ta.rows=1;ta.style.cssText="flex:1;resize:vertical;min-height:34px;";ta.addEventListener("input",function(){autoGrow(ta);});
+  var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.style.flexShrink="0";rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(chk);wrap.appendChild(ta);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+window.addEventListener("scroll",function(){
+  var sections=document.querySelectorAll(".section-block");var links=document.querySelectorAll(".section-nav a");var current="";
+  sections.forEach(function(s){if(window.scrollY>=s.offsetTop-120)current=s.id;});
+  links.forEach(function(l){l.classList.toggle("active",l.getAttribute("href")==="#"+current);});
+});
+</script>
+</body></html>

@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Utah Bid Scopes — EV Charger Installation (G-04) Field Data Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--warmblack:#3a4a58;--charcoal:#4d5d6b;--walnut:#3d454d;--copper:#3b82b6;--copper-light:#5a9fd4;--copper-glow:rgba(59,130,182,0.08);--cream:#f5f7f9;--warm-white:#ffffff;--sand:#e8ecf0;--sand-light:#f0f3f6;--stone:#b8c4ce;--text-primary:#2c3338;--text-secondary:#5f6b73;--text-helper:#8b959e;--field-bg:#ffffff;--field-border:#d1d7dd;--section-divider:#e8ecf0;--alert-bg:#f0f6fc;--alert-border:#3b82b6;}
+@media print{.no-print{display:none!important;}.helper-text{display:block!important;font-size:8pt;color:#666;}.document-header,.field-group-header,.ai-note,.photo-item,.document-footer{-webkit-print-color-adjust:exact;print-color-adjust:exact;}.add-item-btn,.remove-row-btn,.remove-item-btn{display:none!important;}.toast,.export-overlay{display:none!important;}}
+*{margin:0;padding:0;box-sizing:border-box;}body{font-family:'IBM Plex Sans',sans-serif;font-weight:400;font-size:14px;line-height:1.55;color:var(--text-primary);background:var(--sand-light);}
+.document-container{max-width:900px;margin:0 auto;background:var(--warm-white);box-shadow:0 2px 40px rgba(0,0,0,0.08);}
+.document-header{background:var(--warm-white);color:var(--text-primary);padding:40px 48px 36px;position:relative;overflow:hidden;border-bottom:3px solid var(--copper);}.document-header::before{content:'';position:absolute;top:0;right:0;width:260px;height:100%;background:linear-gradient(135deg,transparent 40%,rgba(59,130,182,0.04));pointer-events:none;}
+.brand-line{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--copper);margin-bottom:14px;}
+.document-title{font-family:'DM Serif Display',serif;font-size:32px;font-weight:400;line-height:1.2;color:var(--copper);margin-bottom:8px;}
+.document-subtitle{font-size:14px;font-weight:300;color:var(--text-secondary);max-width:520px;}
+.doc-id-strip{display:flex;gap:24px;margin-top:20px;padding-top:16px;border-top:1px solid var(--section-divider);flex-wrap:wrap;}
+.doc-id-item{font-family:'IBM Plex Mono',monospace;font-size:11px;flex-shrink:0;}.doc-id-item:last-child{flex:1;}
+.doc-id-item label{color:var(--text-secondary);display:block;margin-bottom:2px;}
+.doc-id-item input{color:var(--text-primary);background:transparent;border:none;border-bottom:1px solid var(--field-border);font-family:inherit;font-size:inherit;padding:2px 0;width:140px;outline:none;}.doc-id-item:last-child input{width:100%;}.doc-id-item input::placeholder{color:var(--text-helper);}.doc-id-item input:focus{border-bottom-color:var(--copper);}
+.toolbar{position:sticky;top:0;z-index:100;background:var(--warm-white);border-bottom:1px solid var(--section-divider);padding:8px 24px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.tb{font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;padding:6px 14px;border:1px solid var(--field-border);border-radius:4px;background:var(--warm-white);color:var(--text-secondary);cursor:pointer;transition:all 0.15s;white-space:nowrap;}.tb:hover{border-color:var(--copper);color:var(--copper);}.tb.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.tb-save{background:var(--copper);color:#fff;border-color:var(--copper);display:flex;align-items:center;gap:6px;}.tb-save:hover{background:#2d6da0;}
+.progress-bar{display:flex;gap:3px;align-items:center;margin-left:auto;}.progress-pip{width:8px;height:8px;border-radius:50%;background:var(--sand);transition:background 0.3s;}.progress-pip.filled{background:var(--copper);}.progress-text{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--stone);margin-left:6px;}
+.section-nav{position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:4px;max-height:80vh;overflow-y:auto;}.section-nav a{display:block;width:28px;height:28px;border-radius:50%;background:var(--warm-white);border:1px solid var(--section-divider);color:var(--text-secondary);font-size:10px;font-weight:600;text-align:center;line-height:28px;text-decoration:none;transition:all 0.15s;}.section-nav a:hover,.section-nav a.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.content-area{padding:0 48px 48px;}.section-block{padding-top:32px;}
+.section-header{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--copper);margin-bottom:20px;}
+.section-number{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--copper);background:var(--copper-glow);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.section-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--charcoal);}
+.field-group{margin-bottom:24px;border:1px solid var(--section-divider);border-radius:6px;overflow:hidden;}
+.field-group-header{background:var(--copper);color:#fff;padding:10px 16px;font-weight:600;font-size:13px;letter-spacing:0.3px;}
+.field-group-body{padding:16px;}.field-row{display:flex;gap:16px;margin-bottom:12px;}.field-unit{flex:1;min-width:0;}
+.field-label{font-size:12px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:4px;}
+.helper-text{display:none;font-size:11px;color:var(--text-helper);margin-top:2px;font-style:italic;}.helpers-visible .helper-text{display:block;}
+input,select,textarea{width:100%;padding:8px 10px;font-family:'IBM Plex Sans',sans-serif;font-size:13px;border:1px solid var(--field-border);border-radius:4px;background:var(--field-bg);color:var(--text-primary);transition:border-color 0.15s,box-shadow 0.15s;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--copper);box-shadow:0 0 0 3px rgba(59,130,182,0.1);}textarea{resize:vertical;min-height:60px;}
+.photo-checklist{display:grid;grid-template-columns:1fr 1fr;gap:10px;}.photo-item{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;background:var(--cream);border-radius:5px;border:1px solid var(--section-divider);}.photo-item input[type="checkbox"]{accent-color:var(--copper);margin-top:3px;width:auto;}
+.ai-note{background:var(--alert-bg);border-left:3px solid var(--alert-border);padding:10px 14px;margin:12px 0;border-radius:0 5px 5px 0;font-size:12px;color:var(--text-secondary);}.ai-note strong{color:var(--copper);font-size:11px;text-transform:uppercase;letter-spacing:0.5px;}
+.scope-table{width:100%;border-collapse:collapse;font-size:13px;}.scope-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}.scope-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}.scope-table tr:hover{background:var(--copper-glow);}.scope-table input[type="checkbox"]{accent-color:var(--copper);width:auto;}.scope-table textarea{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-height:30px;resize:vertical;overflow:hidden;}
+.resp-table{width:100%;border-collapse:collapse;font-size:13px;}.resp-table th{text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}.resp-table th:first-child{text-align:left;}.resp-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}.resp-table td:not(:first-child){text-align:center;}.resp-table input[type="radio"]{accent-color:var(--copper);width:auto;}
+.clarity-table{width:100%;border-collapse:collapse;font-size:13px;}.clarity-table th{text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}.clarity-table th:first-child{text-align:left;}.clarity-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}.clarity-table td:not(:first-child){text-align:center;}.clarity-table input[type="radio"]{accent-color:var(--copper);width:auto;}
+.compliance-table{width:100%;border-collapse:collapse;font-size:12px;}.compliance-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}.compliance-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}.compliance-table td:first-child{font-weight:600;width:25%;color:var(--charcoal);}
+.add-item-btn{display:flex;align-items:center;gap:6px;margin-top:12px;padding:8px 16px;font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;color:var(--copper);background:transparent;border:1px dashed var(--copper);border-radius:5px;cursor:pointer;transition:all 0.15s;width:100%;justify-content:center;}.add-item-btn:hover{background:var(--copper-glow);border-style:solid;}.add-item-btn svg{width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2;}
+.remove-row-btn,.remove-item-btn{background:none;border:none;color:#c0392b;cursor:pointer;font-size:16px;padding:2px 6px;opacity:0.4;transition:opacity 0.15s;line-height:1;}.remove-row-btn:hover,.remove-item-btn:hover{opacity:1;}
+.added-item{border:1px solid var(--section-divider);border-radius:5px;padding:14px 16px;margin-top:10px;background:var(--cream);position:relative;animation:slideIn 0.2s ease;}
+@keyframes slideIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+.sig-line{border-bottom:1px solid var(--charcoal);min-height:36px;margin:8px 0 4px;width:100%;}.sig-label{font-size:10px;color:var(--text-helper);text-transform:uppercase;letter-spacing:0.5px;}
+.export-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;justify-content:center;align-items:center;}.export-overlay.show{display:flex;}
+.export-panel{background:#fff;border-radius:10px;padding:32px;max-width:480px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.3);max-height:90vh;overflow-y:auto;}
+.export-title{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:8px;}.export-subtitle{font-size:13px;color:var(--text-secondary);margin-bottom:20px;}
+.gap-list{max-height:180px;overflow-y:auto;font-size:12px;color:#c0392b;margin:8px 0 16px;padding:8px;background:#fef6f6;border-radius:5px;}
+.export-option{display:flex;gap:14px;padding:14px;border:1px solid var(--section-divider);border-radius:8px;cursor:pointer;transition:all 0.15s;margin-bottom:10px;}.export-option:hover{border-color:var(--copper);background:var(--copper-glow);}
+.export-icon{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0;}.export-icon.json{background:#e8f5e9;color:#2e7d32;}.export-icon.pdf{background:#fce4ec;color:#c62828;}
+.export-text h3{font-size:14px;margin-bottom:2px;}.export-text p{font-size:12px;color:var(--text-secondary);}
+.export-cancel{width:100%;padding:10px;border:1px solid var(--section-divider);border-radius:6px;background:transparent;color:var(--text-secondary);cursor:pointer;font-size:13px;margin-top:6px;}
+.toast{position:fixed;bottom:24px;right:24px;padding:12px 20px;border-radius:6px;color:#fff;font-size:13px;font-weight:500;z-index:300;animation:slideIn 0.3s ease;display:none;}.toast.success{background:#2e7d32;display:block;}.toast.error{background:#c62828;display:block;}
+.document-footer{padding:24px 48px;background:var(--cream);color:var(--text-secondary);font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:2px solid var(--copper);}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px;}.table-scroll table{min-width:600px;}
+@media(max-width:768px){.table-scroll{margin:0 -8px;padding:0 8px;}.table-scroll table{min-width:500px;}.field-unit{min-width:100%;}td select{font-size:12px;padding:6px 4px;}.document-header{padding:28px 24px 24px;}.document-title{font-size:24px;}.content-area{padding:0 16px 32px;}.field-row{flex-direction:column;}.photo-checklist{grid-template-columns:1fr;}.section-nav{display:none;}.document-footer{flex-direction:column;padding:20px 24px;}.doc-id-strip{gap:16px;}.doc-id-item input{width:120px;}.scope-table,.resp-table,.clarity-table,.compliance-table{font-size:11px;}}
+</style></head>
+<body><div class="document-container" id="docContainer">
+<header class="document-header">
+  <div class="brand-line">UtahBidScopes™ by UtahHomeandGarden.com</div>
+  <h1 class="document-title">EV Charger Installation — Field Data Collection</h1>
+  <p class="document-subtitle">Category G-04 | Utah License: S200. Level 2 EV charger installation for residential and commercial applications.</p>
+  <div class="doc-id-strip">
+    <div class="doc-id-item"><label>DOC ID</label><div class="helper-text">Auto-assigned or use your tracking system.</div><input type="text" data-field="doc_id" placeholder="UBS-G04-XXXX"></div>
+    <div class="doc-id-item"><label>DATE</label><div class="helper-text">Date of on-site data collection.</div><input type="date" data-field="doc_date"></div>
+    <div class="doc-id-item"><label>COLLECTOR</label><div class="helper-text">Person collecting data on-site.</div><input type="text" data-field="collector_name" placeholder="Name"></div>
+  </div>
+</header>
+<div class="toolbar no-print">
+  <button class="tb" onclick="toggleHelpers()" id="helperBtn">Show Helpers</button>
+  <button class="tb" onclick="document.getElementById('loadInput').click()">Load File</button>
+  <input type="file" id="loadInput" accept=".ubsfield" style="display:none" onchange="loadFromFile(event)">
+  <button class="tb tb-save" onclick="openExport()">💾 Save &amp; Export</button>
+  <button class="tb" onclick="clearAll()">Clear All</button>
+  <div class="progress-bar" id="progressBar"></div>
+  <span class="progress-text" id="progressText">0%</span>
+</div>
+<nav class="section-nav no-print">
+  <a href="#s01" title="Section 1">1</a>
+  <a href="#s02" title="Section 2">2</a>
+  <a href="#s03" title="Section 3">3</a>
+  <a href="#s04" title="Section 4">4</a>
+  <a href="#s05" title="Section 5">5</a>
+  <a href="#sA" title="Section A">A</a>
+  <a href="#sB" title="Section B">B</a>
+  <a href="#sC" title="Section C">C</a>
+  <a href="#sD" title="Section D">D</a>
+  <a href="#s06" title="Section 6">6</a>
+  <a href="#s07" title="Section 7">7</a>
+  <a href="#s08" title="Section 8">8</a>
+  <a href="#s09" title="Section 9">9</a>
+  <a href="#s10" title="Section 10">10</a>
+</nav>
+<div class="content-area">
+<div class="section-block" id="s01" data-section="s01">
+  <div class="section-header"><div class="section-number">1</div><h2 class="section-title">Homeowner &amp; Project Overview</h2></div>
+<div class="field-group"><div class="field-group-header">Homeowner Contact</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Homeowner Name(s)</div>
+  <div class="helper-text">All owners on title if applicable.</div>
+  <textarea data-field="ho_name" placeholder="Full name(s)" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Phone</div>
+  <div class="helper-text">Best number for scheduling. EV charger installations are typically completed in a single visit (4–8 hours) unless panel upgrade is needed.</div>
+  <textarea data-field="ho_phone" placeholder="(801) 555-0000" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div><div class="field-unit">
+  <div class="field-label">Email</div>
+  <div class="helper-text">Used for sending bid scope, permit updates, and charger app setup instructions.</div>
+  <textarea data-field="ho_email" placeholder="email@example.com" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Preferred Contact Method</div>
+  <div class="helper-text">How does the homeowner prefer to be reached?</div>
+  <select data-field="ho_contact_method"><option value="-- Select --">-- Select --</option><option value="Phone">Phone</option><option value="Text">Text</option><option value="Email">Email</option><option value="No Preference">No Preference</option></select>
+</div></div>
+<div id="s01_contact_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_contact_extras','Contact')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Contact</button></div></div>
+<div class="field-group"><div class="field-group-header">Collector Credentials</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Company Name</div>
+  <div class="helper-text">Electrical company performing the field data collection.</div>
+  <textarea data-field="coll_company" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">DOPL License # (S200)</div>
+  <div class="helper-text">Utah S200 Electrical license required. EV charger installation is electrical work that requires a licensed electrician and a permit. Do not hire unlicensed installers.</div>
+  <textarea data-field="coll_dopl" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div><div class="field-unit">
+  <div class="field-label">Role / Title</div>
+  <div class="helper-text">Your role — master electrician, journeyman, estimator, EV installation specialist, etc.</div>
+  <textarea data-field="coll_role" placeholder="e.g. Electrician, Estimator, EV Specialist" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div id="s01_cred_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_cred_extras','Credential')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Credential</button></div></div>
+<div class="field-group"><div class="field-group-header">Budget &amp; Timeline</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Budget Range</div>
+  <div class="helper-text">Approximate budget for installation (may or may not include charger unit). Simple garage wall install with nearby panel: $500–$1,000. Long run or panel upgrade needed: $1,500–$4,000+. Charger unit itself: $300–$700 for most residential Level 2.</div>
+  <select data-field="budget_range"><option value="-- Select --">-- Select --</option><option value="Under $500">Under $500</option><option value="$500–$1,000">$500–$1,000</option><option value="$1,000–$1,500">$1,000–$1,500</option><option value="$1,500–$2,500">$1,500–$2,500</option><option value="$2,500–$4,000">$2,500–$4,000</option><option value="$4,000+">$4,000+</option><option value="Not Sure">Not Sure</option></select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Desired Start Window</div>
+  <div class="helper-text">When the homeowner wants installation. Many EV buyers want the charger installed before or shortly after vehicle delivery. Permit processing varies by municipality (1–10 business days typically).</div>
+  <select data-field="timeline"><option value="-- Select --">-- Select --</option><option value="ASAP">ASAP</option><option value="Within 2 Weeks">Within 2 Weeks</option><option value="Within 1 Month">Within 1 Month</option><option value="Within 3 Months">Within 3 Months</option><option value="Flexible">Flexible</option><option value="Vehicle Not Yet Purchased">Vehicle Not Yet Purchased</option></select>
+</div></div>
+<div id="s01_budget_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_budget_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button></div></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Contact info and credentials establish chain of custody. S200 license verification is critical — unlicensed EV charger installation is both illegal and a fire hazard. GPS and timestamp on save prove on-site data collection.</div>
+</div>
+<div class="section-block" id="s02" data-section="s02">
+  <div class="section-header"><div class="section-number">2</div><h2 class="section-title">Property &amp; Electrical Panel</h2></div>
+<div class="field-group"><div class="field-group-header">Property Information</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Property Address</div>
+  <div class="helper-text">Full street address including unit number if applicable.</div>
+  <textarea data-field="property_address" placeholder="Street address" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">City / Zip Code</div>
+  <div class="helper-text">Determines building department for permit, utility provider, and any local EV charging requirements.</div>
+  <textarea data-field="city_zip" placeholder="City, UT ZIP" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div><div class="field-unit">
+  <div class="field-label">County</div>
+  <div class="helper-text">Building department jurisdiction for permit.</div>
+  <select data-field="county"><option value="-- Select --">-- Select --</option><option value="Salt Lake">Salt Lake</option><option value="Utah">Utah</option><option value="Davis">Davis</option><option value="Weber">Weber</option><option value="Cache">Cache</option><option value="Washington">Washington</option><option value="Iron">Iron</option><option value="Summit">Summit</option><option value="Wasatch">Wasatch</option><option value="Tooele">Tooele</option><option value="Box Elder">Box Elder</option><option value="Other">Other</option></select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Property Type</div>
+  <div class="helper-text">Affects installation approach. Condos and townhomes may require HOA approval and have shared electrical systems. Multi-family and commercial have different NEC requirements.</div>
+  <select data-field="property_type"><option value="-- Select --">-- Select --</option><option value="Single-Family">Single-Family</option><option value="Townhome">Townhome</option><option value="Condo">Condo</option><option value="Multi-Family">Multi-Family</option><option value="Commercial">Commercial</option><option value="Other">Other</option></select>
+</div><div class="field-unit">
+  <div class="field-label">Year Built</div>
+  <div class="helper-text">Older homes are more likely to have undersized panels (100A or 150A) and limited breaker spaces. Homes built before 2000 almost always need a panel assessment for EV charging capacity.</div>
+  <textarea data-field="year_built" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div id="s02_prop_extras"></div>
+<button class="add-item-btn" onclick="addItem('s02_prop_extras','Property Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Property Detail</button></div></div>
+<div class="field-group"><div class="field-group-header">Electrical Panel Assessment (Critical)</div><div class="field-group-body">
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Panel capacity is the #1 factor determining EV charger installation scope and cost. Many older Utah homes have 100A or 150A panels that cannot support a 40–60A EV circuit without a panel upgrade ($2,000–$4,000) or a load management device ($250–$500). This assessment is the most important part of the site visit.</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Current Panel Size (Amps)</div>
+  <div class="helper-text">Main panel amperage. A 200A panel is the minimum recommended for modern homes with EV charging. 100A panels almost always need either a panel upgrade or a load management device. 150A panels may work depending on existing load.</div>
+  <select data-field="panel_size"><option value="-- Select --">-- Select --</option><option value="100A">100A</option><option value="125A">125A</option><option value="150A">150A</option><option value="200A">200A</option><option value="320A">320A</option><option value="400A">400A</option><option value="Unknown">Unknown</option></select>
+</div><div class="field-unit">
+  <div class="field-label">Panel Brand</div>
+  <div class="helper-text">Panel brand and type. Federal Pacific and Zinsco panels are fire hazards and should be replaced regardless of EV project. Some panels accept tandem breakers to free up spaces. Document brand from panel door label.</div>
+  <textarea data-field="panel_brand" placeholder="e.g. Square D QO, Eaton BR" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Available Breaker Spaces</div>
+  <div class="helper-text">How many open breaker spaces are available? An EV charger needs a double-pole breaker (2 spaces). If no spaces are available, options: tandem breakers (if panel allows), sub-panel, or full panel upgrade. Document exact count.</div>
+  <textarea data-field="panel_spaces" placeholder="e.g. 4 open spaces" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div><div class="field-unit">
+  <div class="field-label">Panel Location</div>
+  <div class="helper-text">Where is the electrical panel? Distance from panel to charger location is the primary cost variable. A panel in the garage with the charger on the same wall is the simplest and cheapest installation.</div>
+  <textarea data-field="panel_location" placeholder="e.g. Garage east wall, basement" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Main Breaker Size</div>
+  <div class="helper-text">The main breaker size, along with a load calculation, determines if the panel can support an additional 40–60A EV circuit. NEC requires the total load not to exceed the panel’s rated capacity. A load management device can sometimes avoid the need for a panel upgrade.</div>
+  <textarea data-field="main_breaker" placeholder="e.g. 200A main breaker" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Panel Upgrade Needed?</div>
+  <div class="helper-text">Panel upgrade is the most common additional cost. 100A panels: upgrade almost always needed ($2,000–$4,000). Load management devices (DCC-9, Span, etc.) can sometimes share capacity between EV charger and another 240V load (dryer, range) — much cheaper than a panel upgrade ($250–$500).</div>
+  <select data-field="panel_upgrade"><option value="-- Select --">-- Select --</option><option value="No — Current Panel Adequate">No — Current Panel Adequate</option><option value="Likely — 100A Panel (Needs Upgrade or Load Management)">Likely — 100A Panel (Needs Upgrade or Load Management)</option><option value="Possibly — Needs Load Calculation">Possibly — Needs Load Calculation</option><option value="Yes — Panel Full, No Spaces">Yes — Panel Full, No Spaces</option><option value="Yes — Federal Pacific / Zinsco (Replace Regardless)">Yes — Federal Pacific / Zinsco (Replace Regardless)</option><option value="Unknown">Unknown</option></select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Load Management Device Candidate?</div>
+  <div class="helper-text">A load management device (like DCC-9 or NeoCharge) allows an EV charger and another 240V appliance (typically the dryer) to share a single circuit by alternating loads. This avoids a panel upgrade when the panel is at or near capacity. Only works if there’s a suitable existing 240V circuit to share.</div>
+  <select data-field="load_mgmt"><option value="-- Select --">-- Select --</option><option value="Yes — Can Share with Dryer Circuit">Yes — Can Share with Dryer Circuit</option><option value="Yes — Can Share with Range Circuit">Yes — Can Share with Range Circuit</option><option value="Yes — Smart Panel (Span, Lumin)">Yes — Smart Panel (Span, Lumin)</option><option value="No — No Suitable Load to Share">No — No Suitable Load to Share</option><option value="Not Applicable — Panel Has Capacity">Not Applicable — Panel Has Capacity</option><option value="Unknown">Unknown</option></select>
+</div></div>
+<div id="s02_panel_extras"></div>
+<button class="add-item-btn" onclick="addItem('s02_panel_extras','Panel Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Panel Detail</button></div></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Panel size and available spaces are the most critical data points. A 100A panel with no available spaces means either a $2,000–$4,000 panel upgrade or a $250–$500 load management device. This dramatically affects the bid. Missing panel data = entire scope TBD.</div>
+</div>
+<div class="section-block" id="s03" data-section="s03">
+  <div class="section-header"><div class="section-number">3</div><h2 class="section-title">Utah-Specific EV Conditions</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Utah-specific factors affect charger selection, installation, and operating costs. Time-of-use rates, cold weather charging, and utility rebates directly impact the homeowner’s EV charging economics.</div>
+<div class="field-group"><div class="field-group-header">Vehicle &amp; Charger Information</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">EV Vehicle(s) to Charge</div>
+  <div class="helper-text">Make and model of current or planned EV(s). Determines connector type (J1772, NACS/Tesla), maximum charge rate the vehicle accepts, and optimal charger amperage. Some vehicles accept faster charging than others.</div>
+  <textarea data-field="ev_vehicles" placeholder="e.g. 2024 Tesla Model Y, 2025 Chevy Equinox EV" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div><div class="field-unit">
+  <div class="field-label">Second EV Planned?</div>
+  <div class="helper-text">If a second EV is planned, pre-wiring a second circuit during the initial installation is MUCH cheaper ($200–$500 for conduit and wire) than a separate installation later ($800–$1,500). Always discuss future EV plans.</div>
+  <select data-field="second_ev"><option value="-- Select --">-- Select --</option><option value="No">No</option><option value="Yes — Within 1 Year">Yes — Within 1 Year</option><option value="Yes — Within 2–3 Years">Yes — Within 2–3 Years</option><option value="Possibly">Possibly</option><option value="Unknown">Unknown</option></select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Charger Already Purchased?</div>
+  <div class="helper-text">If the charger is already purchased, verify its amperage, connector type, and NEMA rating. If not, the electrician can recommend a charger matched to the vehicle and installation location. Popular brands: Tesla Wall Connector, ChargePoint, Grizzl-E, JuiceBox, Emporia.</div>
+  <select data-field="charger_purchased"><option value="-- Select --">-- Select --</option><option value="Yes — Have Unit">Yes — Have Unit</option><option value="Yes — Ordered, Not Arrived">Yes — Ordered, Not Arrived</option><option value="No — Need Recommendation">No — Need Recommendation</option><option value="No — Want Contractor to Supply">No — Want Contractor to Supply</option><option value="Undecided">Undecided</option></select>
+</div><div class="field-unit">
+  <div class="field-label">Charger Brand / Model</div>
+  <div class="helper-text">Specific charger brand and model. Each has different amperage, features, and mounting requirements. Tesla Wall Connector: up to 48A, WiFi, load sharing built-in. ChargePoint Home Flex: adjustable 16–50A, WiFi, works with all EVs. Grizzl-E: rugged, outdoor-rated, no WiFi (simple and reliable).</div>
+  <textarea data-field="charger_model" placeholder="e.g. Tesla Wall Connector Gen 3, ChargePoint Home Flex" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Charger Amperage</div>
+  <div class="helper-text">Charger amperage determines circuit breaker and wire size. NEC requires the circuit to be rated at 125% of the charger’s continuous load (the 80% rule). A 40A charger needs a 50A breaker. A 48A charger needs a 60A breaker. Higher amperage = faster charging but larger wire and breaker.</div>
+  <select data-field="charger_amperage"><option value="-- Select --">-- Select --</option><option value="16A (Slower — 20A Circuit)">16A (Slower — 20A Circuit)</option><option value="24A (30A Circuit)">24A (30A Circuit)</option><option value="32A (40A Circuit)">32A (40A Circuit)</option><option value="40A (50A Circuit)">40A (50A Circuit)</option><option value="48A (60A Circuit)">48A (60A Circuit)</option><option value="Adjustable">Adjustable</option><option value="Unknown">Unknown</option></select>
+</div><div class="field-unit">
+  <div class="field-label">Connector Type</div>
+  <div class="helper-text">J1772 is the traditional universal connector for all non-Tesla EVs. NACS (originally Tesla) is becoming the new standard — most 2025+ EVs will use NACS. Tesla Wall Connector uses NACS. J1772 chargers can charge Tesla with an adapter.</div>
+  <select data-field="connector_type"><option value="-- Select --">-- Select --</option><option value="J1772 (Universal — All Non-Tesla EVs)">J1772 (Universal — All Non-Tesla EVs)</option><option value="NACS / Tesla (Tesla + New Standard)">NACS / Tesla (Tesla + New Standard)</option><option value="J1772 + NACS Adapter">J1772 + NACS Adapter</option><option value="Unknown">Unknown</option></select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Smart Charger Features Desired?</div>
+  <div class="helper-text">Smart chargers allow scheduling (charge during off-peak TOU rates), monitoring energy usage, solar self-consumption mode, and remote start/stop. Smart features typically add $100–$200 to the charger cost. Scheduling alone can save 30–50% on charging costs with TOU rates.</div>
+  <select data-field="smart_charger"><option value="-- Select --">-- Select --</option><option value="Yes — WiFi, Scheduling, App Control">Yes — WiFi, Scheduling, App Control</option><option value="Yes — Solar Integration">Yes — Solar Integration</option><option value="Yes — Load Management Built-In">Yes — Load Management Built-In</option><option value="No — Basic Charger is Fine">No — Basic Charger is Fine</option><option value="Undecided">Undecided</option></select>
+</div></div>
+<div id="s03_vehicle_extras"></div>
+<button class="add-item-btn" onclick="addItem('s03_vehicle_extras','Vehicle/Charger Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Vehicle/Charger Detail</button></div></div>
+<div class="field-group"><div class="field-group-header">Installation Location</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Charger Location</div>
+  <div class="helper-text">Location determines conduit routing distance, NEMA rating (indoor vs. outdoor), and mounting method. Garage interior wall nearest to the panel is the simplest and cheapest. Detached garages require trenching for underground conduit.</div>
+  <select data-field="charger_location"><option value="-- Select --">-- Select --</option><option value="Garage Interior Wall (Nearest to Panel)">Garage Interior Wall (Nearest to Panel)</option><option value="Garage Interior Wall (Far Side)">Garage Interior Wall (Far Side)</option><option value="Garage Exterior Wall">Garage Exterior Wall</option><option value="Driveway (Pedestal Mount)">Driveway (Pedestal Mount)</option><option value="Carport">Carport</option><option value="Detached Garage">Detached Garage</option><option value="Other">Other</option></select>
+</div><div class="field-unit">
+  <div class="field-label">Distance from Panel to Charger (Feet)</div>
+  <div class="helper-text">CRITICAL COST FACTOR: Distance from electrical panel to charger location in feet. Short run (under 25 ft): $300–$600. Medium run (25–50 ft): $500–$1,000. Long run (50–100+ ft): $800–$2,000+. Longer runs require larger wire gauge to account for voltage drop.</div>
+  <textarea data-field="panel_distance" placeholder="e.g. 15 feet" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Garage Type</div>
+  <div class="helper-text">Attached garage with panel in the garage is the ideal scenario. Panel in a different room or basement adds routing complexity. Detached garage requires trenching for underground conduit — significant additional cost ($500–$2,000+ depending on distance and surface).</div>
+  <select data-field="garage_type"><option value="-- Select --">-- Select --</option><option value="Attached Garage — Direct Access from Panel">Attached Garage — Direct Access from Panel</option><option value="Attached Garage — Panel in Basement/Other Room">Attached Garage — Panel in Basement/Other Room</option><option value="Detached Garage">Detached Garage</option><option value="No Garage — Exterior/Driveway">No Garage — Exterior/Driveway</option><option value="Carport">Carport</option></select>
+</div><div class="field-unit">
+  <div class="field-label">Indoor or Outdoor Installation?</div>
+  <div class="helper-text">Outdoor installations in Utah require NEMA 4 or NEMA 4X rated chargers and enclosures. Utah weather includes rain, snow, temperature extremes (-10°F to 110°F), and direct sun. Indoor garage installations are simpler and less expensive.</div>
+  <select data-field="indoor_outdoor"><option value="-- Select --">-- Select --</option><option value="Indoor (Garage)">Indoor (Garage)</option><option value="Outdoor — Protected (Under Eave/Carport)">Outdoor — Protected (Under Eave/Carport)</option><option value="Outdoor — Fully Exposed">Outdoor — Fully Exposed</option><option value="Both (Charger Inside, Conduit Route Outside)">Both (Charger Inside, Conduit Route Outside)</option></select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Mounting Surface</div>
+  <div class="helper-text">Charger mounting requires solid backing. Drywall on stud: use wood blocking or toggle bolts. Concrete/block: concrete anchors. The charger can weigh 15–25 lbs and the cable adds pulling force. Mounting must be secure for years of daily use.</div>
+  <select data-field="mounting_surface"><option value="-- Select --">-- Select --</option><option value="Drywall on Wood Stud">Drywall on Wood Stud</option><option value="Concrete Block">Concrete Block</option><option value="Poured Concrete">Poured Concrete</option><option value="Brick">Brick</option><option value="Metal (Pedestal)">Metal (Pedestal)</option><option value="Other">Other</option></select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Vehicle Charge Port Side</div>
+  <div class="helper-text">Which side of the vehicle has the charge port? This affects optimal charger placement for cord reach. The charger should be positioned so the cable easily reaches the charge port without stretching across the vehicle or across a walkway.</div>
+  <textarea data-field="charge_port_side" placeholder="e.g. Left rear (Tesla), Left front (Chevy)" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div id="s03_location_extras"></div>
+<button class="add-item-btn" onclick="addItem('s03_location_extras','Location Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Location Detail</button></div></div>
+<div class="field-group"><div class="field-group-header">Utility &amp; Cost Optimization</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Electric Utility Provider</div>
+  <div class="helper-text">Utility provider determines TOU rate availability, rebate programs, and any notification requirements for new large loads.</div>
+  <select data-field="utility_provider"><option value="-- Select --">-- Select --</option><option value="Rocky Mountain Power">Rocky Mountain Power</option><option value="Municipal Power (specify)">Municipal Power (specify)</option><option value="Co-op">Co-op</option><option value="Other">Other</option></select>
+</div><div class="field-unit">
+  <div class="field-label">Time-of-Use Rate Available?</div>
+  <div class="helper-text">Rocky Mountain Power offers TOU rates where off-peak electricity (typically 10 PM – 8 AM) costs significantly less. Smart chargers scheduled to charge during off-peak hours can reduce charging costs by 30–50%. This is the single biggest ongoing cost savings for EV owners.</div>
+  <select data-field="tou_rate"><option value="-- Select --">-- Select --</option><option value="Yes — Already Enrolled">Yes — Already Enrolled</option><option value="Yes — Available, Not Enrolled">Yes — Available, Not Enrolled</option><option value="No — Not Available">No — Not Available</option><option value="Unknown">Unknown</option></select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Utility EV Rebate Available?</div>
+  <div class="helper-text">Check with Rocky Mountain Power and local utilities for EV charger installation rebates. Programs change frequently but can offset $200–$500+ of installation cost. Some utilities also offer rebates for smart chargers specifically.</div>
+  <select data-field="utility_rebate"><option value="-- Select --">-- Select --</option><option value="Yes — Specify in Notes">Yes — Specify in Notes</option><option value="No Current Rebate">No Current Rebate</option><option value="Unknown">Unknown</option></select>
+</div><div class="field-unit">
+  <div class="field-label">Solar PV System Present?</div>
+  <div class="helper-text">Solar + EV is one of the best financial combinations. Smart chargers can optimize solar self-consumption — charging from solar production during the day instead of exporting to the grid at a lower credit rate. If solar is present, recommend a smart charger with solar integration.</div>
+  <select data-field="solar_present"><option value="-- Select --">-- Select --</option><option value="Yes — Installed and Operational">Yes — Installed and Operational</option><option value="Yes — Being Installed">Yes — Being Installed</option><option value="No">No</option><option value="Planned">Planned</option></select>
+</div></div>
+<div id="s03_utility_extras"></div>
+<button class="add-item-btn" onclick="addItem('s03_utility_extras','Utility Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Utility Detail</button></div></div>
+</div>
+<div class="section-block" id="s04" data-section="s04">
+  <div class="section-header"><div class="section-number">4</div><h2 class="section-title">Circuit Routing &amp; Technical Details</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Circuit routing is the primary cost variable after panel capacity. Wire gauge, conduit type, routing path, and penetrations all affect the bid. The AI uses charger amperage and distance to calculate wire gauge per NEC and flag voltage drop concerns.</div>
+<div class="field-group"><div class="field-group-header">Circuit Specifications</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Required Circuit Breaker Size</div>
+  <div class="helper-text">NEC 80% rule: the circuit must be rated at 125% of the charger’s continuous load. A 40A charger needs a 50A circuit. A 48A charger needs a 60A circuit. A 32A charger needs a 40A circuit. The breaker size determines wire gauge.</div>
+  <select data-field="breaker_size"><option value="-- Select --">-- Select --</option><option value="20A (16A Charger)">20A (16A Charger)</option><option value="30A (24A Charger)">30A (24A Charger)</option><option value="40A (32A Charger)">40A (32A Charger)</option><option value="50A (40A Charger)">50A (40A Charger)</option><option value="60A (48A Charger)">60A (48A Charger)</option><option value="To Be Determined">To Be Determined</option></select>
+</div><div class="field-unit">
+  <div class="field-label">Wire Gauge Required</div>
+  <div class="helper-text">Wire gauge based on breaker size AND distance. Standard: 8 AWG for 40A, 6 AWG for 50A, 4 AWG for 60A. For runs over 50 feet, upsizing one gauge may be needed to prevent voltage drop (NEC 210.19). Longer distance = larger wire = higher cost.</div>
+  <select data-field="wire_gauge"><option value="-- Select --">-- Select --</option><option value="10 AWG (30A Circuit)">10 AWG (30A Circuit)</option><option value="8 AWG (40A Circuit)">8 AWG (40A Circuit)</option><option value="6 AWG (50A Circuit)">6 AWG (50A Circuit)</option><option value="4 AWG (60A Circuit)">4 AWG (60A Circuit)</option><option value="To Be Determined — Distance May Require Upsizing">To Be Determined — Distance May Require Upsizing</option></select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Conduit Type</div>
+  <div class="helper-text">EMT is most common for exposed runs. MC cable is common for concealed runs. PVC for underground. Rigid metal for areas subject to physical damage. The conduit type affects both cost and appearance. Homeowners often prefer concealed routing for aesthetics.</div>
+  <select data-field="conduit_type"><option value="-- Select --">-- Select --</option><option value="EMT (Electrical Metallic Tubing)">EMT (Electrical Metallic Tubing)</option><option value="Rigid Metal">Rigid Metal</option><option value="PVC (Schedule 40)">PVC (Schedule 40)</option><option value="MC Cable (Metal-Clad)">MC Cable (Metal-Clad)</option><option value="Flexible Conduit">Flexible Conduit</option><option value="To Be Determined">To Be Determined</option></select>
+</div><div class="field-unit">
+  <div class="field-label">NEMA 14-50 Outlet vs. Hardwired?</div>
+  <div class="helper-text">Hardwired: charger is permanently connected — cleaner look, no plug to fail. NEMA 14-50 outlet: allows using a portable charger or swapping chargers — more flexible. Some homeowners prefer an outlet for the ability to use the portable charger that came with their EV or to swap between charger brands.</div>
+  <select data-field="outlet_vs_hardwired"><option value="-- Select --">-- Select --</option><option value="Hardwired (Permanent — Most Common)">Hardwired (Permanent — Most Common)</option><option value="NEMA 14-50 Outlet (Portable Charger Flexibility)">NEMA 14-50 Outlet (Portable Charger Flexibility)</option><option value="Both (Outlet + Hardwired Option)">Both (Outlet + Hardwired Option)</option><option value="Undecided">Undecided</option></select>
+</div></div>
+<div id="s04_circuit_extras"></div>
+<button class="add-item-btn" onclick="addItem('s04_circuit_extras','Circuit Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Circuit Detail</button></div></div>
+<div class="field-group"><div class="field-group-header">Routing Path</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Routing Description</div>
+  <div class="helper-text">Describe the complete routing path from the electrical panel to the charger location. Include: surface-mount vs. concealed, ceiling or wall routing, any penetrations through walls or floors, and total distance. This is the most important cost factor after panel capacity.</div>
+  <textarea data-field="routing_path" placeholder="Describe the path from panel to charger: e.g. Panel on east garage wall, route conduit along ceiling, drop down to charger on west wall. Total run: 35 feet." rows="3" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Wall Penetrations Required?</div>
+  <div class="helper-text">Each wall penetration adds cost and must be properly sealed and fire-stopped (especially garage-to-house firewalls). Fewer penetrations = simpler installation. Interior routing through the garage ceiling is often preferred over multiple wall penetrations.</div>
+  <select data-field="wall_penetrations"><option value="-- Select --">-- Select --</option><option value="None — Same Wall as Panel">None — Same Wall as Panel</option><option value="1 Penetration">1 Penetration</option><option value="2+ Penetrations">2+ Penetrations</option><option value="Through Firewall (Garage-to-House)">Through Firewall (Garage-to-House)</option><option value="Through Exterior Wall">Through Exterior Wall</option><option value="Unknown">Unknown</option></select>
+</div><div class="field-unit">
+  <div class="field-label">Trenching Required?</div>
+  <div class="helper-text">Trenching is required for underground conduit to detached garages, driveways, or exterior pedestal locations. Burial depth: 18” minimum for PVC (24” recommended in Utah for freeze protection). Trenching through concrete or asphalt adds significant cost ($50–$100+ per linear foot).</div>
+  <select data-field="trenching"><option value="-- Select --">-- Select --</option><option value="No">No</option><option value="Yes — Short Run (Under 25 ft)">Yes — Short Run (Under 25 ft)</option><option value="Yes — Medium Run (25–50 ft)">Yes — Medium Run (25–50 ft)</option><option value="Yes — Long Run (50+ ft)">Yes — Long Run (50+ ft)</option><option value="Yes — Through Concrete/Asphalt">Yes — Through Concrete/Asphalt</option><option value="Not Applicable">Not Applicable</option></select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Existing 240V Outlet Near Charger Location?</div>
+  <div class="helper-text">If an existing 240V outlet is near the desired charger location, a load management device may allow sharing the circuit instead of running a new circuit. This can save $500–$1,500 in installation costs. The DCC-9 is a popular option that shares capacity between a dryer and an EV charger.</div>
+  <select data-field="existing_240v"><option value="-- Select --">-- Select --</option><option value="No">No</option><option value="Yes — Dryer Outlet Nearby">Yes — Dryer Outlet Nearby</option><option value="Yes — Range Outlet Nearby">Yes — Range Outlet Nearby</option><option value="Yes — Other 240V Outlet">Yes — Other 240V Outlet</option><option value="Not Applicable">Not Applicable</option></select>
+</div></div>
+<div id="s04_routing_extras"></div>
+<button class="add-item-btn" onclick="addItem('s04_routing_extras','Routing Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Routing Detail</button></div></div>
+</div>
+<div class="section-block" id="s05" data-section="s05">
+  <div class="section-header"><div class="section-number">5</div><h2 class="section-title">Existing Electrical System Assessment</h2></div>
+<div class="field-group"><div class="field-group-header">Current System Condition</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Overall Electrical System Condition</div>
+  <div class="helper-text">General assessment. If the panel is a Federal Pacific or Zinsco, recommend replacement regardless of EV project. If the panel is 100A or 150A, a load calculation is essential before adding a 40–60A EV circuit.</div>
+  <select data-field="system_condition"><option value="-- Select --">-- Select --</option><option value="Good — Modern, Adequate">Good — Modern, Adequate</option><option value="Fair — Functional but Dated">Fair — Functional but Dated</option><option value="Poor — Panel or Wiring Concerns">Poor — Panel or Wiring Concerns</option><option value="Hazardous — Federal Pacific / Zinsco">Hazardous — Federal Pacific / Zinsco</option><option value="Unknown">Unknown</option></select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Grounding System Adequate?</div>
+  <div class="helper-text">EV chargers require a proper equipment ground. Older homes with ungrounded systems or poor grounding need remediation. GFCI protection (built into most chargers or via GFCI breaker) also requires proper grounding to function.</div>
+  <select data-field="grounding"><option value="-- Select --">-- Select --</option><option value="Yes — Properly Grounded">Yes — Properly Grounded</option><option value="Partial — Some Issues">Partial — Some Issues</option><option value="No — Needs Grounding Work">No — Needs Grounding Work</option><option value="Unknown">Unknown</option></select>
+</div><div class="field-unit">
+  <div class="field-label">Surge Protection Present?</div>
+  <div class="helper-text">A whole-house surge protection device (SPD) at the panel protects the EV charger and all other electronics. NEC 2020 requires SPD on new installations. Utah’s summer lightning makes this especially important. Typical cost: $200–$400 installed. Recommend adding during EV charger installation.</div>
+  <select data-field="surge_protection"><option value="-- Select --">-- Select --</option><option value="Yes — Whole-House SPD">Yes — Whole-House SPD</option><option value="No">No</option><option value="Unknown">Unknown</option></select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Known Electrical Issues</div>
+  <div class="helper-text">Document any known electrical issues. A panel that already trips breakers under heavy load will not handle an additional 40–60A EV circuit. These issues must be resolved before or during the EV charger installation.</div>
+  <textarea data-field="known_issues" placeholder="Tripping breakers, overloaded panel, warm outlets, etc." rows="2" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div id="s05_system_extras"></div>
+<button class="add-item-btn" onclick="addItem('s05_system_extras','System Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add System Detail</button></div></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Existing system condition affects scope. Federal Pacific/Zinsco panels change the scope to panel replacement first. 100A panels almost always need a panel upgrade or load management device. Missing panel data = entire scope TBD.</div>
+</div>
+<div class="section-block" id="sA" data-section="sA">
+  <div class="section-header"><div class="section-number">A</div><h2 class="section-title">A. Assessment &amp; Planning</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Assessment determines the full installation scope. Panel capacity, circuit routing, and charger selection all flow from the site assessment. The AI uses panel size, available spaces, and charger amperage to determine if a panel upgrade or load management device is needed.</div>
+<div class="field-group"><div class="field-group-header">Scope Items — A. Assessment &amp; Planning</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_a"><thead><tr><th style="width:30px">✓</th><th>Scope Item</th><th style="width:40%">Notes / Specifications</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-field="scope_a_0_chk"></td>
+<td>Electrical panel evaluation (capacity, available spaces, main breaker size, brand)</td>
+<td><textarea data-field="scope_a_0_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_1_chk"></td>
+<td>Load calculation (existing load + charger load = within panel capacity?)</td>
+<td><textarea data-field="scope_a_1_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_2_chk"></td>
+<td>Wire sizing calculation (amperage, distance, voltage drop per NEC 210.19 and 215.2)</td>
+<td><textarea data-field="scope_a_2_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_3_chk"></td>
+<td>Circuit routing plan (panel to charger location — shortest, cleanest path)</td>
+<td><textarea data-field="scope_a_3_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_4_chk"></td>
+<td>Charger mounting location selection (wall height, cord reach to charge port, accessibility)</td>
+<td><textarea data-field="scope_a_4_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_5_chk"></td>
+<td>Conduit routing plan (surface mount, through wall, underground — specify material)</td>
+<td><textarea data-field="scope_a_5_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_6_chk"></td>
+<td>Charger selection assistance (if not yet purchased — match to vehicle and installation)</td>
+<td><textarea data-field="scope_a_6_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_7_chk"></td>
+<td>Panel upgrade assessment (if panel is at capacity — upgrade vs. load management device)</td>
+<td><textarea data-field="scope_a_7_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_8_chk"></td>
+<td>Load management device evaluation (if panel near capacity — DCC-9 or similar)</td>
+<td><textarea data-field="scope_a_8_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_9_chk"></td>
+<td>Permit application (most Utah jurisdictions require permit for EV charging circuit)</td>
+<td><textarea data-field="scope_a_9_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_10_chk"></td>
+<td>Utility notification (Rocky Mountain Power may require notification for large new loads)</td>
+<td><textarea data-field="scope_a_10_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_11_chk"></td>
+<td>Second EV circuit pre-wire evaluation (conduit and wire to future charger location)</td>
+<td><textarea data-field="scope_a_11_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+</tbody></table>
+<div id="scope_a_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('scope_a','scope_a_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+<div id="scope_a_group_extras"></div>
+<button class="add-item-btn" onclick="addItem('scope_a_group_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button></div></div>
+</div>
+<div class="section-block" id="sB" data-section="sB">
+  <div class="section-header"><div class="section-number">B</div><h2 class="section-title">B. Circuit Installation</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Circuit installation is the core electrical work. Wire gauge, breaker size, conduit type, and GFCI protection must all match the charger amperage and NEC requirements. The AI uses amperage and distance to specify wire gauge and flag voltage drop.</div>
+<div class="field-group"><div class="field-group-header">Scope Items — B. Circuit Installation</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_b"><thead><tr><th style="width:30px">✓</th><th>Scope Item</th><th style="width:40%">Notes / Specifications</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-field="scope_b_0_chk"></td>
+<td>Dedicated 240V circuit breaker installation (size matched to charger per NEC 80% rule)</td>
+<td><textarea data-field="scope_b_0_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_1_chk"></td>
+<td>Wire installation (gauge matched to breaker size and distance — copper only)</td>
+<td><textarea data-field="scope_b_1_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_2_chk"></td>
+<td>Conduit installation (type matched to location: EMT, PVC, MC, rigid — specify)</td>
+<td><textarea data-field="scope_b_2_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_3_chk"></td>
+<td>Conduit routing and securing (straps, supports per NEC spacing requirements)</td>
+<td><textarea data-field="scope_b_3_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_4_chk"></td>
+<td>Junction boxes where required (accessible, properly sized)</td>
+<td><textarea data-field="scope_b_4_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_5_chk"></td>
+<td>Wire pulling through conduit</td>
+<td><textarea data-field="scope_b_5_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_6_chk"></td>
+<td>GFCI protection (built into charger or GFCI breaker at panel per NEC)</td>
+<td><textarea data-field="scope_b_6_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_7_chk"></td>
+<td>Wall penetrations sealed and fire-stopped (especially garage-to-house firewall)</td>
+<td><textarea data-field="scope_b_7_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_8_chk"></td>
+<td>Outdoor-rated enclosures and weatherproofing (if exterior routing)</td>
+<td><textarea data-field="scope_b_8_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_9_chk"></td>
+<td>Trenching and underground conduit (if detached garage or outdoor pedestal)</td>
+<td><textarea data-field="scope_b_9_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_10_chk"></td>
+<td>Trench backfill and surface restoration (grade, seed, or concrete repair)</td>
+<td><textarea data-field="scope_b_10_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_11_chk"></td>
+<td>NEMA 14-50 outlet installation (if outlet-based instead of hardwired)</td>
+<td><textarea data-field="scope_b_11_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_12_chk"></td>
+<td>Panel directory update (label new EV circuit clearly)</td>
+<td><textarea data-field="scope_b_12_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_13_chk"></td>
+<td>Whole-house surge protection installation (recommended during EV circuit install)</td>
+<td><textarea data-field="scope_b_13_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_14_chk"></td>
+<td>Second EV circuit pre-wire (conduit and wire pulled to future charger location)</td>
+<td><textarea data-field="scope_b_14_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+</tbody></table>
+<div id="scope_b_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('scope_b','scope_b_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+<div id="scope_b_group_extras"></div>
+<button class="add-item-btn" onclick="addItem('scope_b_group_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button></div></div>
+</div>
+<div class="section-block" id="sC" data-section="sC">
+  <div class="section-header"><div class="section-number">C</div><h2 class="section-title">C. Charger Installation &amp; Configuration</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Charger installation includes mounting, electrical connection, WiFi setup, and testing. A test charge with the actual vehicle verifies the system works correctly at the expected charge rate. Owner training ensures the homeowner can use scheduling and smart features.</div>
+<div class="field-group"><div class="field-group-header">Scope Items — C. Charger Installation</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_c"><thead><tr><th style="width:30px">✓</th><th>Scope Item</th><th style="width:40%">Notes / Specifications</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-field="scope_c_0_chk"></td>
+<td>Charger mounting and securing (wall anchor or pedestal per manufacturer specs)</td>
+<td><textarea data-field="scope_c_0_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_1_chk"></td>
+<td>Electrical connection to charger (hardwired or plug connection)</td>
+<td><textarea data-field="scope_c_1_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_2_chk"></td>
+<td>WiFi connectivity setup (smart charger app configuration, scheduling, monitoring)</td>
+<td><textarea data-field="scope_c_2_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_3_chk"></td>
+<td>Load management device installation and configuration (if sharing capacity)</td>
+<td><textarea data-field="scope_c_3_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_4_chk"></td>
+<td>Solar integration configuration (if smart charger supports solar self-consumption mode)</td>
+<td><textarea data-field="scope_c_4_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_5_chk"></td>
+<td>Smart panel integration (if applicable — Span, Lumin, etc.)</td>
+<td><textarea data-field="scope_c_5_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_6_chk"></td>
+<td>Charge speed verification with vehicle (confirm expected kW delivery at plug)</td>
+<td><textarea data-field="scope_c_6_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_7_chk"></td>
+<td>Test charge with vehicle — verify full charge cycle</td>
+<td><textarea data-field="scope_c_7_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_8_chk"></td>
+<td>Owner training on charger operation (app, scheduling, TOU optimization, troubleshooting)</td>
+<td><textarea data-field="scope_c_8_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_9_chk"></td>
+<td>Emergency procedures documentation (how to stop charge, breaker location)</td>
+<td><textarea data-field="scope_c_9_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_10_chk"></td>
+<td>Rocky Mountain Power TOU rate enrollment assistance (if applicable)</td>
+<td><textarea data-field="scope_c_10_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_11_chk"></td>
+<td>Charger warranty registration with manufacturer</td>
+<td><textarea data-field="scope_c_11_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+</tbody></table>
+<div id="scope_c_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('scope_c','scope_c_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+<div id="scope_c_group_extras"></div>
+<button class="add-item-btn" onclick="addItem('scope_c_group_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button></div></div>
+</div>
+<div class="section-block" id="sD" data-section="sD">
+  <div class="section-header"><div class="section-number">D</div><h2 class="section-title">D. Completion &amp; Documentation</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Completion verifies the installation passes inspection and the homeowner has all documentation. Permit final inspection is required — unpermitted EV charger installations are a liability and insurance issue.</div>
+<div class="field-group"><div class="field-group-header">Scope Items — D. Completion</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_d"><thead><tr><th style="width:30px">✓</th><th>Scope Item</th><th style="width:40%">Notes / Specifications</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-field="scope_d_0_chk"></td>
+<td>Electrical permit final inspection passed (inspector sign-off)</td>
+<td><textarea data-field="scope_d_0_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_1_chk"></td>
+<td>All circuit testing (voltage, amperage, ground, GFCI function verified)</td>
+<td><textarea data-field="scope_d_1_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_2_chk"></td>
+<td>Panel directory updated and labeled (EV circuit clearly identified)</td>
+<td><textarea data-field="scope_d_2_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_3_chk"></td>
+<td>Charger operation demonstration with homeowner</td>
+<td><textarea data-field="scope_d_3_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_4_chk"></td>
+<td>WiFi app setup on homeowner’s phone (scheduling, monitoring, alerts)</td>
+<td><textarea data-field="scope_d_4_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_5_chk"></td>
+<td>Time-of-use rate optimization advice (schedule charging during off-peak)</td>
+<td><textarea data-field="scope_d_5_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_6_chk"></td>
+<td>Cold weather charging tips for Utah (pre-conditioning, range impact)</td>
+<td><textarea data-field="scope_d_6_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_7_chk"></td>
+<td>Warranty documentation provided (workmanship, charger, breaker)</td>
+<td><textarea data-field="scope_d_7_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_8_chk"></td>
+<td>Before and after photos provided (panel, conduit route, charger installation)</td>
+<td><textarea data-field="scope_d_8_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_9_chk"></td>
+<td>Owner documentation package (charger manual, warranty, circuit info, app setup)</td>
+<td><textarea data-field="scope_d_9_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_10_chk"></td>
+<td>Emergency shutoff instruction (breaker location, charger stop button)</td>
+<td><textarea data-field="scope_d_10_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_11_chk"></td>
+<td>Cleanup of all work areas</td>
+<td><textarea data-field="scope_d_11_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+</tbody></table>
+<div id="scope_d_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('scope_d','scope_d_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+<div id="scope_d_group_extras"></div>
+<button class="add-item-btn" onclick="addItem('scope_d_group_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button></div></div>
+</div>
+<div class="section-block" id="s06" data-section="s06">
+  <div class="section-header"><div class="section-number">6</div><h2 class="section-title">Responsibility Allocation</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> EV charger projects have clear but sometimes misunderstood responsibilities. The biggest source of confusion: who supplies the charger unit? Specify clearly.</div>
+<div class="field-group"><div class="field-group-header">Responsibility Matrix</div><div class="field-group-body">
+<div class="table-scroll"><table class="resp-table"><thead><tr><th>Responsibility</th><th>Contractor</th><th>Owner</th><th>Shared</th></tr></thead><tbody>
+<tr><td>EV charger (EVSE) unit purchase (owner-supplied or contractor-supplied)</td><td><input type="radio" name="resp_0" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_0" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_0" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Vehicle compatibility verification (connector type, max charge rate)</td><td><input type="radio" name="resp_1" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_1" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_1" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>WiFi network availability for smart charger features</td><td><input type="radio" name="resp_2" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_2" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_2" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Rocky Mountain Power TOU rate enrollment</td><td><input type="radio" name="resp_3" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_3" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_3" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Charger location decision</td><td><input type="radio" name="resp_4" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_4" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_4" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Panel upgrade decision (if needed)</td><td><input type="radio" name="resp_5" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_5" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_5" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Panel upgrade to accommodate EV circuit (if at capacity)</td><td><input type="radio" name="resp_6" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_6" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_6" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Load management device procurement and installation</td><td><input type="radio" name="resp_7" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_7" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_7" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Trenching and conduit for detached garage or outdoor pedestal</td><td><input type="radio" name="resp_8" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_8" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_8" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Drywall repair after conduit routing (if interior walls penetrated)</td><td><input type="radio" name="resp_9" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_9" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_9" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Second EV circuit pre-wire decision</td><td><input type="radio" name="resp_10" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_10" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_10" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Permit fees</td><td><input type="radio" name="resp_11" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_11" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_11" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+</tbody></table></div>
+<div id="s06_resp_extras"></div>
+<button class="add-item-btn" onclick="addItem('s06_resp_extras','Responsibility Item')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Responsibility Item</button>
+<button class="add-item-btn" onclick="addRespRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Responsibility Row</button>
+</div></div>
+</div>
+<div class="section-block" id="s07" data-section="s07">
+  <div class="section-header"><div class="section-number">7</div><h2 class="section-title">Scope Clarity Grid</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Every item explicitly Included, Excluded, Owner-provided, or Change Order. EV charger bids often exclude the charger unit itself, panel upgrades, and trenching — clarify everything up front.</div>
+<div class="field-group"><div class="field-group-header">Scope Clarity</div><div class="field-group-body">
+<div class="table-scroll"><table class="clarity-table"><thead><tr><th>Item</th><th>Incl.</th><th>Excl.</th><th>Owner</th><th>C.O.</th></tr></thead><tbody>
+<tr><td>Panel evaluation and load calculation</td><td><input type="radio" name="clarity_0" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_0" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_0" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_0" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Circuit breaker (size and type)</td><td><input type="radio" name="clarity_1" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_1" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_1" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_1" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>All wire (gauge, length)</td><td><input type="radio" name="clarity_2" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_2" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_2" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_2" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>All conduit (type, length)</td><td><input type="radio" name="clarity_3" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_3" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_3" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_3" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Charger mounting hardware</td><td><input type="radio" name="clarity_4" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_4" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_4" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_4" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Charger electrical connection (hardwired or outlet)</td><td><input type="radio" name="clarity_5" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_5" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_5" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_5" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>GFCI protection</td><td><input type="radio" name="clarity_6" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_6" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_6" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_6" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Outdoor enclosure (if exterior)</td><td><input type="radio" name="clarity_7" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_7" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_7" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_7" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Wall penetrations and sealing</td><td><input type="radio" name="clarity_8" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_8" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_8" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_8" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Load management device (if needed)</td><td><input type="radio" name="clarity_9" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_9" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_9" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_9" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Panel upgrade (if needed — separate scope)</td><td><input type="radio" name="clarity_10" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_10" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_10" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_10" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>EVSE charger unit (owner or contractor supplied)</td><td><input type="radio" name="clarity_11" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_11" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_11" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_11" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>WiFi setup and app configuration</td><td><input type="radio" name="clarity_12" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_12" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_12" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_12" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Permit and inspection</td><td><input type="radio" name="clarity_13" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_13" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_13" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_13" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Drywall / surface repair after conduit routing</td><td><input type="radio" name="clarity_14" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_14" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_14" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_14" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Trenching (if detached garage or outdoor pedestal)</td><td><input type="radio" name="clarity_15" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_15" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_15" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_15" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>NEMA 14-50 outlet (if outlet-based)</td><td><input type="radio" name="clarity_16" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_16" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_16" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_16" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Second EV circuit pre-wire</td><td><input type="radio" name="clarity_17" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_17" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_17" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_17" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Solar integration with charger</td><td><input type="radio" name="clarity_18" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_18" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_18" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_18" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Outdoor pedestal mount (for driveway/carport)</td><td><input type="radio" name="clarity_19" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_19" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_19" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_19" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Whole-house surge protection (SPD at panel)</td><td><input type="radio" name="clarity_20" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_20" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_20" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_20" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>TOU rate enrollment assistance</td><td><input type="radio" name="clarity_21" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_21" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_21" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_21" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Charger warranty registration</td><td><input type="radio" name="clarity_22" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_22" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_22" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_22" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Before and after photos</td><td><input type="radio" name="clarity_23" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_23" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_23" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_23" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Owner training and documentation</td><td><input type="radio" name="clarity_24" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_24" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_24" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_24" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+</tbody></table></div>
+<div id="s07_clarity_extras"></div>
+<button class="add-item-btn" onclick="addItem('s07_clarity_extras','Clarity Item')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Clarity Item</button>
+<button class="add-item-btn" onclick="addClarityRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Clarity Row</button>
+</div></div>
+</div>
+<div class="section-block" id="s08" data-section="s08">
+  <div class="section-header"><div class="section-number">8</div><h2 class="section-title">Utah Compliance Awareness</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Compliance items are educational reference, not legal advice.</div>
+<div class="field-group"><div class="field-group-header">Utah Compliance Reference</div><div class="field-group-body">
+<div class="table-scroll"><table class="compliance-table"><thead><tr><th style="width:25%">Item</th><th>What You Need to Know</th></tr></thead><tbody>
+<tr><td>S200 License Required</td><td>EV charger installation requires an S200 electrical license and a permit. Do not hire unlicensed installers — improperly wired 240V circuits are a serious fire hazard.</td></tr>
+<tr><td>Circuit Sizing (NEC 80% Rule)</td><td>NEC requires the circuit to be rated at 125% of the charger’s continuous load. A 40A charger needs a 50A circuit; a 48A charger needs a 60A circuit. Wire gauge must match the circuit and distance to prevent voltage drop.</td></tr>
+<tr><td>Panel Capacity</td><td>Many older Utah homes have 100A or 150A panels that cannot support a 40–60A EV circuit without a panel upgrade or load management device. A load calculation is essential before adding the circuit.</td></tr>
+<tr><td>GFCI Protection</td><td>NEC requires GFCI protection for EV charging circuits. Most modern EVSE units have built-in GFCI. If the charger lacks built-in GFCI, a GFCI breaker is required at the panel.</td></tr>
+<tr><td>Outdoor Installation</td><td>Outdoor-rated EVSE units and NEMA 4 (weatherproof) enclosures are essential for Utah’s climate. Rain, snow, temperature extremes, and direct sun must be considered.</td></tr>
+<tr><td>Time-of-Use Rates</td><td>Rocky Mountain Power offers TOU rates where off-peak electricity (typically 10 PM – 8 AM) costs less. Smart chargers scheduled to charge during off-peak can reduce costs 30–50%. Enroll in TOU rate before or shortly after installation.</td></tr>
+<tr><td>Cold Weather Charging</td><td>Utah winters reduce EV battery efficiency by 20–40%. Pre-conditioning the vehicle while plugged in (before departure) uses grid power for cabin heating, preserving battery range. This is a critical owner education point.</td></tr>
+<tr><td>Utility Rebates</td><td>Check with Rocky Mountain Power and local utilities for EV charger installation rebates. Programs change frequently but can offset $200–$500+ of cost.</td></tr>
+</tbody></table></div>
+<div id="s08_compliance_extras"></div>
+<button class="add-item-btn" onclick="addItem('s08_compliance_extras','Compliance Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Compliance Note</button></div></div>
+</div>
+<div class="section-block" id="s09" data-section="s09">
+  <div class="section-header"><div class="section-number">9</div><h2 class="section-title">Photo Documentation</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Photos verify panel capacity, routing path, and charger location. Panel interior photos are critical — they show available spaces, breaker sizes, and brand.</div>
+<div class="field-group"><div class="field-group-header">Required Photos</div><div class="field-group-body">
+<div class="photo-checklist">
+<div class="photo-item"><input type="checkbox" data-field="photo_01"><span>Electrical panel — door closed (brand label visible)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_02"><span>Electrical panel — door open (all breakers, available spaces)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_03"><span>Panel data plate (amperage, bus bar rating)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_04"><span>Proposed charger mounting location</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_05"><span>Conduit routing path — panel to charger location</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_06"><span>Distance measurement — panel to charger</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_07"><span>Garage overview (layout, parking positions, panel location)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_08"><span>Vehicle charge port location (when parked in normal position)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_09"><span>Any wall penetrations required along route</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_10"><span>Exterior of garage / house (if outdoor routing needed)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_11"><span>Detached garage or carport (if applicable)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_12"><span>Proposed trenching route (if underground run needed)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_13"><span>Existing 240V outlets near charger location (if any)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_14"><span>Solar inverter / panel (if solar integration planned)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_15"><span>Any obstructions along conduit route</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_16"><span>Mounting surface at charger location (stud, concrete, etc.)</span></div>
+</div>
+<div id="s09_photo_extras"></div>
+<button class="add-item-btn" onclick="addPhotoItem()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Photo Item</button>
+<div id="s09_extras"></div>
+<button class="add-item-btn" onclick="addItem('s09_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button></div></div>
+</div>
+<div class="section-block" id="s10" data-section="s10">
+  <div class="section-header"><div class="section-number">10</div><h2 class="section-title">Signatures &amp; Verification</h2></div>
+<div class="field-group"><div class="field-group-header">Data Collector</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit"><div class="field-label">Collector Name</div><div class="helper-text">Person who collected the data on-site.</div><textarea data-field="sig_collector_name" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea></div></div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Company</div><div class="helper-text">Electrical company they represent.</div><textarea data-field="sig_collector_company" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea></div>
+<div class="field-unit"><div class="field-label">DOPL License # (S200)</div><div class="helper-text">Utah S200 Electrical license number.</div><textarea data-field="sig_collector_dopl" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea></div></div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Data Collector Signature</div></div>
+<div class="field-unit"><div class="field-label">Date</div><div class="helper-text">Date of collection.</div><input type="date" data-field="sig_collector_date"></div></div>
+<div id="s10_coll_extras"></div>
+<button class="add-item-btn" onclick="addItem('s10_coll_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button></div></div>
+<div class="field-group"><div class="field-group-header">Homeowner Acknowledgment</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit"><div class="field-label">Homeowner Name</div><div class="helper-text">Homeowner acknowledging data accuracy.</div><textarea data-field="sig_ho_name" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea></div></div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Homeowner Signature</div></div>
+<div class="field-unit"><div class="field-label">Date</div><div class="helper-text">Date of acknowledgment.</div><input type="date" data-field="sig_ho_date"></div></div>
+<div id="s10_ho_extras"></div>
+<button class="add-item-btn" onclick="addItem('s10_ho_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button></div></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> GPS coordinates and timestamp captured automatically on save. EV charger installation documentation is critical for permit, warranty, and insurance records.</div>
+</div>
+</div>
+<footer class="document-footer">
+  <span>EV Charger Installation (G-04) Field Data Collection v1.0</span>
+  <span>UtahBidScopes.com</span>
+  <span>&copy; 2026 Utah Home and Garden Ltd Co.</span>
+</footer>
+<div class="export-overlay" id="exportOverlay">
+  <div class="export-panel">
+    <div class="export-title">Save &amp; Export</div>
+    <div class="export-subtitle" id="exportSummary">Completeness summary loading...</div>
+    <div class="gap-list" id="gapList" style="display:none"></div>
+    <div class="export-option" onclick="saveJSON()">
+      <div class="export-icon json">{ }</div>
+      <div class="export-text"><h3>Save Project Data (.ubsfield)</h3><p>Structured data file. Reload anytime to continue.</p></div>
+    </div>
+    <div class="export-option" onclick="exportPDF()">
+      <div class="export-icon pdf">PDF</div>
+      <div class="export-text"><h3>Export as PDF</h3><p>Clean, print-ready PDF with all fields and helper text.</p></div>
+    </div>
+    <button class="export-cancel" onclick="closeExport()">Cancel</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+function autoGrow(e){var t=e.target||e;t.style.height='auto';t.style.height=t.scrollHeight+'px';}
+document.addEventListener('input',function(e){if(e.target.tagName==='TEXTAREA'){autoGrow(e);}});
+document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('textarea').forEach(function(ta){if(ta.value) autoGrow({target:ta});});});
+
+var helpersOn=false;
+function toggleHelpers(){helpersOn=!helpersOn;document.body.classList.toggle('helpers-visible',helpersOn);document.getElementById('helperBtn').textContent=helpersOn?'Hide Helpers':'Show Helpers';document.getElementById('helperBtn').classList.toggle('active',helpersOn);}
+
+function updateProgress(){
+  var sections=document.querySelectorAll('.section-block');var bar=document.getElementById('progressBar');bar.innerHTML='';var total=0,filled=0;
+  sections.forEach(function(sec){var inputs=sec.querySelectorAll('input[data-field],select[data-field],textarea[data-field]');var secFilled=false;
+    inputs.forEach(function(i){if(i.type==='checkbox'||i.type==='radio'){if(i.checked){secFilled=true;filled++;}total++;}else if(i.tagName==='SELECT'){total++;if(i.selectedIndex>0){secFilled=true;filled++;}}else{total++;if(i.value&&i.value.trim()){secFilled=true;filled++;}}});
+    var pip=document.createElement('div');pip.className='progress-pip'+(secFilled?' filled':'');bar.appendChild(pip);});
+  var pct=total?Math.round(filled/total*100):0;document.getElementById('progressText').textContent=pct+'%';
+}
+document.addEventListener('input',updateProgress);document.addEventListener('change',updateProgress);setTimeout(updateProgress,500);
+
+function showToast(msg,type){var t=document.getElementById('toast');t.textContent=msg;t.className='toast '+type;setTimeout(function(){t.className='toast';},3000);}
+
+var addedCount=0;
+function addItem(containerId,label){addedCount++;var id=addedCount;var c=document.getElementById(containerId);var div=document.createElement('div');div.className='added-item';var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;';var mid=document.createElement('div');mid.style.flex='1';var lbl=document.createElement('div');lbl.className='field-label';lbl.textContent='Custom '+label;var ta=document.createElement('textarea');ta.setAttribute('data-field','added_'+containerId+'_'+id);ta.placeholder=label+' details';ta.rows=2;ta.style.cssText='resize:vertical;min-height:40px;width:100%;';ta.addEventListener('input',autoGrow);var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};mid.appendChild(lbl);mid.appendChild(ta);wrap.appendChild(mid);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();}
+
+function addScopeRow(tableId,extrasId){addedCount++;var id=addedCount;var c=document.getElementById(extrasId);var div=document.createElement('div');div.className='added-item';var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;';var chk=document.createElement('input');chk.type='checkbox';chk.setAttribute('data-field','added_scope_'+id+'_chk');chk.style.cssText='width:auto;accent-color:var(--copper);margin-top:12px;';var mid=document.createElement('div');mid.style.flex='1';var lbl=document.createElement('div');lbl.className='field-label';lbl.textContent='Custom Scope Item';var ta1=document.createElement('textarea');ta1.setAttribute('data-field','added_scope_'+id+'_item');ta1.placeholder='Scope item description';ta1.rows=1;ta1.style.cssText='margin-bottom:6px;resize:vertical;min-height:30px;width:100%;';ta1.addEventListener('input',autoGrow);var ta2=document.createElement('textarea');ta2.setAttribute('data-field','added_scope_'+id+'_note');ta2.placeholder='Notes / specifications';ta2.rows=2;ta2.style.cssText='resize:vertical;min-height:40px;width:100%;';ta2.addEventListener('input',autoGrow);var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};mid.appendChild(lbl);mid.appendChild(ta1);mid.appendChild(ta2);wrap.appendChild(chk);wrap.appendChild(mid);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();}
+
+function addRespRow(){addedCount++;var name='added_resp_'+addedCount;var c=document.getElementById('s06_resp_extras');var div=document.createElement('div');div.className='added-item';var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;flex-wrap:wrap;';var ta=document.createElement('textarea');ta.setAttribute('data-field',name+'_item');ta.placeholder='Responsibility item';ta.rows=1;ta.style.cssText='flex:1;min-width:200px;resize:vertical;min-height:30px;';ta.addEventListener('input',autoGrow);var radios='<label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="contractor" style="width:auto;accent-color:var(--copper);"> Contractor</label><label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="owner" style="width:auto;accent-color:var(--copper);"> Owner</label><label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="shared" style="width:auto;accent-color:var(--copper);"> Shared</label>';var radioWrap=document.createElement('div');radioWrap.style.cssText='display:flex;gap:8px;align-items:center;';radioWrap.innerHTML=radios;var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.onclick=function(){div.remove();updateProgress();};wrap.appendChild(ta);wrap.appendChild(radioWrap);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();}
+
+function addClarityRow(){addedCount++;var name='added_clarity_'+addedCount;var c=document.getElementById('s07_clarity_extras');var div=document.createElement('div');div.className='added-item';var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;flex-wrap:wrap;';var ta=document.createElement('textarea');ta.setAttribute('data-field',name+'_item');ta.placeholder='Scope item';ta.rows=1;ta.style.cssText='flex:1;min-width:200px;resize:vertical;min-height:30px;';ta.addEventListener('input',autoGrow);var radios='<label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="included" style="width:auto;accent-color:var(--copper);"> Incl.</label><label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="excluded" style="width:auto;accent-color:var(--copper);"> Excl.</label><label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="owner" style="width:auto;accent-color:var(--copper);"> Owner</label><label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="change_order" style="width:auto;accent-color:var(--copper);"> C.O.</label>';var radioWrap=document.createElement('div');radioWrap.style.cssText='display:flex;gap:8px;align-items:center;flex-wrap:wrap;';radioWrap.innerHTML=radios;var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.onclick=function(){div.remove();updateProgress();};wrap.appendChild(ta);wrap.appendChild(radioWrap);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();}
+
+function addPhotoItem(){addedCount++;var id=addedCount;var c=document.getElementById('s09_photo_extras');var div=document.createElement('div');div.className='added-item';var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;';var chk=document.createElement('input');chk.type='checkbox';chk.setAttribute('data-field','added_photo_'+id+'_chk');chk.style.cssText='width:auto;accent-color:var(--copper);margin-top:8px;';var ta=document.createElement('textarea');ta.setAttribute('data-field','added_photo_'+id+'_desc');ta.placeholder='Photo description';ta.rows=1;ta.style.cssText='flex:1;resize:vertical;min-height:34px;overflow:hidden;';ta.addEventListener('input',autoGrow);var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};wrap.appendChild(chk);wrap.appendChild(ta);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();}
+
+function clearAll(){if(!confirm('Clear all fields? This cannot be undone.'))return;document.querySelectorAll('input[data-field],select[data-field],textarea[data-field]').forEach(function(el){if(el.type==='checkbox'||el.type==='radio')el.checked=false;else if(el.tagName==='SELECT')el.selectedIndex=0;else el.value='';});document.querySelectorAll('input[type="radio"]').forEach(function(el){el.checked=false;});document.querySelectorAll('.added-item').forEach(function(el){el.remove();});updateProgress();showToast('All fields cleared','success');}
+
+function getFilenameBase(){var addr=document.querySelector('[data-field="property_address"]');var dt=document.querySelector('[data-field="doc_date"]');var base='UBS-G04';if(addr&&addr.value&&addr.value.trim())base+='-'+addr.value.trim().replace(/[^a-zA-Z0-9]/g,'_').substring(0,30);if(dt&&dt.value)base+='-'+dt.value;return base;}
+
+function buildGaps(){
+  var gaps=[];
+  var chk=function(fid,msg){var el=document.querySelector('[data-field="'+fid+'"]');if(!el)return;if(el.tagName==='SELECT'){if(el.selectedIndex<=0)gaps.push(msg);}else if(!el.value||!el.value.trim())gaps.push(msg);};
+  chk('property_address','Property address not captured — document cannot be linked to a specific property.');
+  chk('panel_size','Electrical panel size (amps) not captured — cannot determine if panel can support EV circuit. Panel capacity is the #1 cost factor.');
+  chk('panel_spaces','Available breaker spaces not captured — cannot determine if new circuit can be added without panel upgrade.');
+  chk('panel_upgrade','Panel upgrade assessment not captured — cannot determine if a $2,000–$4,000 panel upgrade or load management device is needed.');
+  chk('charger_amperage','Charger amperage not captured — cannot determine breaker size, wire gauge, or circuit specifications. Entire circuit scope TBD.');
+  chk('charger_location','Charger location not captured — cannot determine conduit routing, distance, or installation complexity.');
+  chk('panel_distance','Distance from panel to charger not captured — cannot estimate wire cost or determine if wire upsizing is needed for voltage drop.');
+  chk('ev_vehicles','EV vehicle make/model not captured — cannot verify connector type or maximum charge rate compatibility.');
+  chk('charger_purchased','Charger purchase status not captured — cannot determine if charger is included in scope or owner-supplied.');
+  chk('indoor_outdoor','Indoor/outdoor installation not captured — cannot determine NEMA rating requirements for Utah weather exposure.');
+  chk('garage_type','Garage type not captured — cannot determine if trenching or long conduit runs are needed.');
+  chk('utility_provider','Utility provider not captured — cannot advise on TOU rates or rebate programs.');
+  chk('tou_rate','Time-of-use rate status not captured — cannot advise on charging cost optimization (30–50% savings potential).');
+  chk('budget_range','Budget range not captured — scope recommendations cannot be calibrated to budget.');
+  chk('breaker_size','Circuit breaker size not captured — cannot specify breaker or wire gauge.');
+  chk('load_mgmt','Load management device evaluation not captured — may miss $1,000+ savings opportunity vs. panel upgrade.');
+  var scopeIds=["scope_a","scope_b","scope_c","scope_d"];
+  var scopeNames=["Assessment & Planning","Circuit Installation","Charger Installation","Completion & Documentation"];
+  scopeIds.forEach(function(sid,idx){var checks=document.querySelectorAll('[data-field^="'+sid+'_"][data-field$="_chk"]:checked');if(checks.length===0)gaps.push('No scope items checked in '+scopeNames[idx]+' — entire section will be excluded from bid scope.');});
+  return gaps;
+}
+
+function openExport(){
+  var gaps=buildGaps();var summary=document.getElementById('exportSummary');var gl=document.getElementById('gapList');
+  if(gaps.length===0){summary.textContent='All critical fields captured. Ready for AI processing.';gl.style.display='none';}
+  else{summary.textContent=gaps.length+' gap'+(gaps.length>1?'s':'')+' detected. The AI will mark affected sections TBD:';gl.innerHTML=gaps.map(function(g){return '\u26A0 '+g;}).join('<br>');gl.style.display='block';}
+  document.getElementById('exportOverlay').classList.add('show');
+}
+function closeExport(){document.getElementById('exportOverlay').classList.remove('show');}
+
+function saveJSON(){
+  var data={version:'1.0',trade:'EV Charger Installation (G-04)',timestamp:new Date().toISOString(),fields:{},radioGroups:{},addedItems:{}};
+  if(navigator.geolocation){try{navigator.geolocation.getCurrentPosition(function(pos){data.gps={lat:pos.coords.latitude,lng:pos.coords.longitude,accuracy:pos.coords.accuracy};});}catch(e){}}
+  document.querySelectorAll('input[data-field],select[data-field],textarea[data-field]').forEach(function(el){var f=el.getAttribute('data-field');if(el.type==='checkbox')data.fields[f]=el.checked;else if(el.type==='radio'){if(el.checked)data.fields[f]=el.value;}else if(el.tagName==='SELECT')data.fields[f]={selectedIndex:el.selectedIndex,value:el.value};else data.fields[f]=el.value;});
+  document.querySelectorAll('input[type="radio"]:checked').forEach(function(el){if(el.name)data.radioGroups[el.name]=el.value;});
+  document.querySelectorAll('[id$="_extras"]').forEach(function(container){if(container.children.length>0){var items=[];container.querySelectorAll('.added-item').forEach(function(item){var inputs={};item.querySelectorAll('input,textarea,select').forEach(function(inp){var f=inp.getAttribute('data-field')||inp.name||'';if(inp.type==='checkbox')inputs[f]=inp.checked;else if(inp.type==='radio'){if(inp.checked)inputs[f]=inp.value;}else inputs[f]=inp.value;});items.push(inputs);});if(items.length)data.addedItems[container.id]=items;}});
+  var fn=getFilenameBase()+'.ubsfield';var jsonStr=JSON.stringify(data,null,2);closeExport();downloadFile(jsonStr,fn);
+}
+
+function downloadFile(jsonStr,fn){
+  var isMobile=/Android|iPhone|iPad|iPod|Samsung/i.test(navigator.userAgent)||window.innerWidth<768;
+  if(!isMobile){try{var blob=new Blob([jsonStr],{type:'application/json'});var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url);},1000);showToast('Saved: '+fn,'success');return;}catch(e){}}
+  mobileSave(jsonStr,fn);
+}
+
+function mobileSave(jsonStr,fn){
+  if(navigator.share&&navigator.canShare){try{var file=new File([jsonStr],fn,{type:'application/json'});if(navigator.canShare({files:[file]})){navigator.share({files:[file],title:'UtahBidScopes Field Data'}).then(function(){showToast('Shared successfully','success');}).catch(function(){mobileSaveFallback(jsonStr,fn);});return;}}catch(e){}}
+  mobileSaveFallback(jsonStr,fn);
+}
+
+function mobileSaveFallback(jsonStr,fn){
+  try{var a=document.createElement('a');a.href='data:application/json;charset=utf-8,'+encodeURIComponent(jsonStr);a.download=fn;a.style.display='none';document.body.appendChild(a);a.click();document.body.removeChild(a);showToast('Saved: '+fn,'success');return;}catch(e){}
+  var w=window.open('','_blank');
+  if(w){w.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+fn+'</title><style>*{margin:0;padding:0;box-sizing:border-box;}body{font-family:-apple-system,sans-serif;padding:20px;background:#f5f7f9;}.header{background:#3b82b6;color:#fff;padding:16px 20px;border-radius:8px 8px 0 0;font-weight:600;font-size:16px;}.actions{background:#fff;padding:16px 20px;border-bottom:1px solid #e0e0e0;display:flex;gap:10px;flex-wrap:wrap;}.btn{padding:12px 24px;border:none;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer;flex:1;min-width:140px;text-align:center;}.btn-copy{background:#3b82b6;color:#fff;}.btn-copy:active{background:#2a6a9a;}.btn-email{background:#4d5d6b;color:#fff;}.btn-email:active{background:#3a4a58;}.msg{padding:12px 20px;background:#e8f5e9;color:#2e7d32;font-size:14px;display:none;font-weight:500;}.instructions{background:#fff;padding:16px 20px;font-size:13px;color:#666;border-bottom:1px solid #e0e0e0;}.instructions b{color:#333;}.data{background:#fff;padding:16px 20px;border-radius:0 0 8px 8px;overflow:auto;max-height:50vh;}pre{font-size:11px;white-space:pre-wrap;word-break:break-all;color:#333;user-select:all;-webkit-user-select:all;}</style></head><body><div class="header">\u2705 '+fn+'</div><div class="actions"><button class="btn btn-copy" onclick="copyData()">\uD83D\uDCCB Copy to Clipboard</button><button class="btn btn-email" onclick="emailData()">\uD83D\uDCE7 Email to Myself</button></div><div class="msg" id="msg">Copied! Paste into a file and save as .ubsfield</div><div class="instructions"><b>Samsung users:</b> Tap <b>Copy</b> above, then paste into Notes, Google Drive, or an email. The file extension should be <b>.ubsfield</b>. Or use <b>Email</b> to send it to yourself.</div><div class="data"><pre id="jsonData">'+jsonStr.replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</pre></div><script>function copyData(){var t=document.getElementById("jsonData").textContent;navigator.clipboard.writeText(t).then(function(){document.getElementById("msg").style.display="block";setTimeout(function(){document.getElementById("msg").style.display="none";},3000);}).catch(function(){var r=document.createRange();r.selectNode(document.getElementById("jsonData"));window.getSelection().removeAllRanges();window.getSelection().addRange(r);document.execCommand("copy");document.getElementById("msg").style.display="block";});}function emailData(){var t=document.getElementById("jsonData").textContent;var s="UtahBidScopes Field Data - EV Charger Installation";var b=encodeURIComponent(t);window.location.href="mailto:?subject="+encodeURIComponent(s)+"&body="+b;}<\/script></body></html>');w.document.close();showToast('Save page opened — copy or email your data','success');}
+  else{navigator.clipboard.writeText(jsonStr).then(function(){showToast('Data copied to clipboard — paste into a file and save as .ubsfield','success');}).catch(function(){showToast('Please allow popups for this site and try again','error');});}
+}
+
+function exportPDF(){closeExport();document.body.classList.add('helpers-visible');setTimeout(function(){try{window.print();}catch(e){showToast('Use your browser\'s Share or Print option to save as PDF','error');}},500);}
+
+function loadFromFile(event){
+  var file=event.target.files[0];if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(e){
+    try{
+      var data=JSON.parse(e.target.result);
+      if(data.fields){Object.keys(data.fields).forEach(function(f){var el=document.querySelector('[data-field="'+f+'"]');if(!el)return;var val=data.fields[f];if(el.type==='checkbox')el.checked=!!val;else if(el.type==='radio')el.checked=(el.value===val);else if(el.tagName==='SELECT'){if(typeof val==='object'&&val.selectedIndex!==undefined)el.selectedIndex=val.selectedIndex;else el.value=val;}else{el.value=val||'';if(el.tagName==='TEXTAREA')autoGrow({target:el});}});}
+      if(data.radioGroups){Object.keys(data.radioGroups).forEach(function(name){var radio=document.querySelector('input[type="radio"][name="'+name+'"][value="'+data.radioGroups[name]+'"]');if(radio)radio.checked=true;});}
+      if(data.addedItems){Object.keys(data.addedItems).forEach(function(containerId){var items=data.addedItems[containerId];items.forEach(function(itemData){if(containerId.indexOf('photo')>-1)addPhotoItem();else if(containerId.indexOf('scope_a_extras')>-1||containerId.indexOf('scope_b_extras')>-1||containerId.indexOf('scope_c_extras')>-1||containerId.indexOf('scope_d_extras')>-1){var tableId=containerId.replace('_extras','');addScopeRow(tableId,containerId);}else if(containerId==='s06_resp_extras')addRespRow();else if(containerId==='s07_clarity_extras')addClarityRow();else{var lbl=containerId.replace(/_extras$/,'').replace(/^s\d+_/,'');addItem(containerId,lbl||'Item');}var container=document.getElementById(containerId);if(container&&container.lastElementChild){var lastItem=container.lastElementChild;Object.keys(itemData).forEach(function(f){var inp=lastItem.querySelector('[data-field="'+f+'"]')||lastItem.querySelector('[name="'+f+'"]');if(!inp){lastItem.querySelectorAll('input,textarea,select').forEach(function(el){var df=el.getAttribute('data-field')||el.name||'';if(df&&df===f)inp=el;});}if(inp){if(inp.type==='checkbox')inp.checked=!!itemData[f];else if(inp.type==='radio')inp.checked=(inp.value===itemData[f]);else{inp.value=itemData[f]||'';if(inp.tagName==='TEXTAREA')autoGrow({target:inp});}}});}});});}
+      updateProgress();showToast('Loaded: '+file.name,'success');
+    }catch(err){showToast('Error loading file: '+err.message,'error');}
+  };
+  reader.readAsText(file);event.target.value='';
+}
+
+window.addEventListener('scroll',function(){var sections=document.querySelectorAll('.section-block');var links=document.querySelectorAll('.section-nav a');var current='';sections.forEach(function(s){if(window.scrollY>=s.offsetTop-120)current=s.id;});links.forEach(function(l){l.classList.toggle('active',l.getAttribute('href')==='#'+current);});});
+</script>
+</body></html>

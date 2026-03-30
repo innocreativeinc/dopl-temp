@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Utah Bid Scopes — Water Treatment & Softening (F-05) Field Data Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  --warmblack: #3a4a58;
+  --charcoal: #4d5d6b;
+  --walnut: #3d454d;
+  --copper: #3b82b6;
+  --copper-light: #5a9fd4;
+  --copper-glow: rgba(59, 130, 182, 0.08);
+  --cream: #f5f7f9;
+  --warm-white: #ffffff;
+  --sand: #e8ecf0;
+  --sand-light: #f0f3f6;
+  --stone: #b8c4ce;
+  --text-primary: #2c3338;
+  --text-secondary: #5f6b73;
+  --text-helper: #8b959e;
+  --field-bg: #ffffff;
+  --field-border: #d1d7dd;
+  --section-divider: #e8ecf0;
+  --alert-bg: #f0f6fc;
+  --alert-border: #3b82b6;
+}
+@media print {
+  .no-print{display:none!important;}
+  .helper-text{display:block!important;font-size:8pt;color:#666;}
+  .document-header,.field-group-header,.ai-note,.photo-item,.document-footer{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .add-item-btn,.remove-row-btn,.remove-item-btn{display:none!important;}
+  .toast,.export-overlay{display:none!important;}
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'IBM Plex Sans',sans-serif;font-weight:400;font-size:14px;line-height:1.55;color:var(--text-primary);background:var(--sand-light);}
+.document-container{max-width:900px;margin:0 auto;background:var(--warm-white);box-shadow:0 2px 40px rgba(0,0,0,0.08);}
+.document-header{background:var(--warm-white);color:var(--text-primary);padding:40px 48px 36px;position:relative;overflow:hidden;border-bottom:3px solid var(--copper);}
+.document-header::before{content:'';position:absolute;top:0;right:0;width:260px;height:100%;background:linear-gradient(135deg,transparent 40%,rgba(59,130,182,0.04));pointer-events:none;}
+.brand-line{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--copper);margin-bottom:14px;}
+.document-title{font-family:'DM Serif Display',serif;font-size:32px;font-weight:400;line-height:1.2;color:var(--copper);margin-bottom:8px;}
+.document-subtitle{font-size:14px;font-weight:300;color:var(--text-secondary);max-width:520px;}
+.doc-id-strip{display:flex;gap:24px;margin-top:20px;padding-top:16px;border-top:1px solid var(--section-divider);flex-wrap:wrap;}
+.doc-id-item{font-family:'IBM Plex Mono',monospace;font-size:11px;flex-shrink:0;}
+.doc-id-item:last-child{flex:1;}
+.doc-id-item label{color:var(--text-secondary);display:block;margin-bottom:2px;}
+.doc-id-item input{color:var(--text-primary);background:transparent;border:none;border-bottom:1px solid var(--field-border);font-family:inherit;font-size:inherit;padding:2px 0;width:140px;outline:none;}
+.doc-id-item:last-child input{width:100%;}
+.doc-id-item input::placeholder{color:var(--text-helper);}
+.doc-id-item input:focus{border-bottom-color:var(--copper);}
+.toolbar{position:sticky;top:0;z-index:100;background:var(--warm-white);border-bottom:1px solid var(--section-divider);padding:8px 24px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.tb{font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;padding:6px 14px;border:1px solid var(--field-border);border-radius:4px;background:var(--warm-white);color:var(--text-secondary);cursor:pointer;transition:all 0.15s;white-space:nowrap;}
+.tb:hover{border-color:var(--copper);color:var(--copper);}
+.tb.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.tb-save{background:var(--copper);color:#fff;border-color:var(--copper);display:flex;align-items:center;gap:6px;}
+.tb-save:hover{background:#2d6da0;}
+.progress-bar{display:flex;gap:3px;align-items:center;margin-left:auto;}
+.progress-pip{width:8px;height:8px;border-radius:50%;background:var(--sand);transition:background 0.3s;}
+.progress-pip.filled{background:var(--copper);}
+.progress-text{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--stone);margin-left:6px;}
+.section-nav{position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:4px;max-height:80vh;overflow-y:auto;}
+.section-nav a{display:block;width:28px;height:28px;border-radius:50%;background:var(--warm-white);border:1px solid var(--section-divider);color:var(--text-secondary);font-size:10px;font-weight:600;text-align:center;line-height:28px;text-decoration:none;transition:all 0.15s;}
+.section-nav a:hover,.section-nav a.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.content-area{padding:0 48px 48px;}
+.section-block{padding-top:32px;}
+.section-header{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--copper);margin-bottom:20px;}
+.section-number{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--copper);background:var(--copper-glow);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.section-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--charcoal);}
+.field-group{margin-bottom:24px;border:1px solid var(--section-divider);border-radius:6px;overflow:hidden;}
+.field-group-header{background:var(--copper);color:#fff;padding:10px 16px;font-weight:600;font-size:13px;letter-spacing:0.3px;}
+.field-group-body{padding:16px;}
+.field-row{display:flex;gap:16px;margin-bottom:12px;}
+.field-row.single{flex-direction:column;}
+.field-unit{flex:1;min-width:0;}
+.field-label{font-size:12px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:4px;}
+.helper-text{display:none;font-size:11px;color:var(--text-helper);margin-top:2px;font-style:italic;}
+.helpers-visible .helper-text{display:block;}
+input,select,textarea{width:100%;padding:8px 10px;font-family:'IBM Plex Sans',sans-serif;font-size:13px;border:1px solid var(--field-border);border-radius:4px;background:var(--field-bg);color:var(--text-primary);transition:border-color 0.15s,box-shadow 0.15s;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--copper);box-shadow:0 0 0 3px rgba(59,130,182,0.1);}
+textarea{resize:vertical;min-height:60px;}
+.option-grid{display:flex;flex-wrap:wrap;gap:8px;}
+.option-grid label{display:flex;align-items:center;gap:6px;font-size:13px;padding:7px 14px;border:1px solid var(--field-border);border-radius:4px;cursor:pointer;transition:all 0.15s;background:var(--field-bg);}
+.option-grid label:hover{border-color:var(--copper);background:var(--copper-glow);}
+.option-grid input[type="radio"],.option-grid input[type="checkbox"]{accent-color:var(--copper);width:auto;}
+.photo-checklist{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.photo-item{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;background:var(--cream);border-radius:5px;border:1px solid var(--section-divider);}
+.photo-item input[type="checkbox"]{accent-color:var(--copper);margin-top:3px;width:auto;}
+.ai-note{background:var(--alert-bg);border-left:3px solid var(--alert-border);padding:10px 14px;margin:12px 0;border-radius:0 5px 5px 0;font-size:12px;color:var(--text-secondary);}
+.ai-note strong{color:var(--copper);font-size:11px;text-transform:uppercase;letter-spacing:0.5px;}
+.scope-table{width:100%;border-collapse:collapse;font-size:13px;}
+.scope-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.scope-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.scope-table tr:hover{background:var(--copper-glow);}
+.scope-table input[type="checkbox"]{accent-color:var(--copper);width:auto;}
+.scope-table input[type="text"],.scope-table textarea{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;}
+.scope-table textarea{min-height:30px;resize:vertical;overflow:hidden;}
+.resp-table{width:100%;border-collapse:collapse;font-size:13px;}
+.resp-table th{text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.resp-table th:first-child{text-align:left;}
+.resp-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.resp-table td:not(:first-child){text-align:center;}
+.resp-table input[type="radio"]{accent-color:var(--copper);width:auto;}
+.clarity-table{width:100%;border-collapse:collapse;font-size:13px;}
+.clarity-table th{text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.clarity-table th:first-child{text-align:left;}
+.clarity-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.clarity-table td:not(:first-child){text-align:center;}
+.clarity-table input[type="radio"]{accent-color:var(--copper);width:auto;}
+.compliance-table{width:100%;border-collapse:collapse;font-size:12px;}
+.compliance-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.compliance-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.compliance-table td:first-child{font-weight:600;width:25%;color:var(--charcoal);}
+.add-item-btn{display:flex;align-items:center;gap:6px;margin-top:12px;padding:8px 16px;font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;color:var(--copper);background:transparent;border:1px dashed var(--copper);border-radius:5px;cursor:pointer;transition:all 0.15s;width:100%;justify-content:center;}
+.add-item-btn:hover{background:var(--copper-glow);border-style:solid;}
+.add-item-btn svg{width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2;}
+.remove-row-btn,.remove-item-btn{background:none;border:none;color:#c0392b;cursor:pointer;font-size:16px;padding:2px 6px;opacity:0.4;transition:opacity 0.15s;line-height:1;}
+.remove-row-btn:hover,.remove-item-btn:hover{opacity:1;}
+.added-item{border:1px solid var(--section-divider);border-radius:5px;padding:14px 16px;margin-top:10px;background:var(--cream);position:relative;animation:slideIn 0.2s ease;}
+@keyframes slideIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+.sig-line{border-bottom:1px solid var(--charcoal);min-height:36px;margin:8px 0 4px;width:100%;}
+.sig-label{font-size:10px;color:var(--text-helper);text-transform:uppercase;letter-spacing:0.5px;}
+.export-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;justify-content:center;align-items:center;}
+.export-overlay.show{display:flex;}
+.export-panel{background:#fff;border-radius:10px;padding:32px;max-width:480px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.3);max-height:90vh;overflow-y:auto;}
+.export-title{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:8px;}
+.export-subtitle{font-size:13px;color:var(--text-secondary);margin-bottom:20px;}
+.gap-list{max-height:180px;overflow-y:auto;font-size:12px;color:#c0392b;margin:8px 0 16px;padding:8px;background:#fef6f6;border-radius:5px;}
+.export-option{display:flex;gap:14px;padding:14px;border:1px solid var(--section-divider);border-radius:8px;cursor:pointer;transition:all 0.15s;margin-bottom:10px;}
+.export-option:hover{border-color:var(--copper);background:var(--copper-glow);}
+.export-icon{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0;}
+.export-icon.json{background:#e8f5e9;color:#2e7d32;}
+.export-icon.pdf{background:#fce4ec;color:#c62828;}
+.export-text h3{font-size:14px;margin-bottom:2px;}
+.export-text p{font-size:12px;color:var(--text-secondary);}
+.export-cancel{width:100%;padding:10px;border:1px solid var(--section-divider);border-radius:6px;background:transparent;color:var(--text-secondary);cursor:pointer;font-size:13px;margin-top:6px;}
+.toast{position:fixed;bottom:24px;right:24px;padding:12px 20px;border-radius:6px;color:#fff;font-size:13px;font-weight:500;z-index:300;animation:slideIn 0.3s ease;display:none;}
+.toast.success{background:#2e7d32;display:block;}
+.toast.error{background:#c62828;display:block;}
+.document-footer{padding:24px 48px;background:var(--cream);color:var(--text-secondary);font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:2px solid var(--copper);}
+
+/* Mobile table scroll - prevent cell clipping */
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px;}
+.table-scroll table{min-width:600px;}
+.scope-table td:first-child,.scope-table th:first-child{min-width:30px;}
+.scope-table td:nth-child(2),.scope-table th:nth-child(2){min-width:200px;}
+.scope-table td:nth-child(3),.scope-table th:nth-child(3){min-width:180px;}
+.resp-table td,.resp-table th{min-width:60px;}
+.resp-table td:first-child,.resp-table th:first-child{min-width:200px;}
+.clarity-table td,.clarity-table th{min-width:50px;}
+.clarity-table td:first-child,.clarity-table th:first-child{min-width:200px;}
+.compliance-table td,.compliance-table th{min-width:80px;}
+select{min-width:0;max-width:100%;text-overflow:ellipsis;}
+.field-unit{min-width:140px;}
+td select,td input,td textarea{min-width:60px;}
+@media(max-width:768px){
+  .table-scroll{margin:0 -8px;padding:0 8px;}
+  .table-scroll table{min-width:500px;}
+  .field-unit{min-width:100%;}
+  td select{font-size:12px;padding:6px 4px;}
+  .document-header{padding:28px 24px 24px;}
+  .document-title{font-size:24px;}
+  .content-area{padding:0 16px 32px;}
+  .field-row{flex-direction:column;}
+  .photo-checklist{grid-template-columns:1fr;}
+  .section-nav{display:none;}
+  .document-footer{flex-direction:column;padding:20px 24px;}
+  .doc-id-strip{gap:16px;}
+  .doc-id-item input{width:120px;}
+  .scope-table,.resp-table,.clarity-table,.compliance-table{font-size:11px;}
+}
+
+</style></head>
+<body><div class="document-container" id="docContainer">
+<header class="document-header">
+  <div class="brand-line">UtahBidScopes™ by UtahHomeandGarden.com</div>
+  <h1 class="document-title">Water Treatment &amp; Softening — Field Data Collection</h1>
+  <p class="document-subtitle">Category F-05 | Utah License: S210 / Exempt. Water softeners, filtration systems, reverse osmosis, and whole-house water treatment.</p>
+  <div class="doc-id-strip">
+    <div class="doc-id-item"><label>DOC ID</label><div class="helper-text">Auto-assigned or use your tracking system.</div>
+  <input type="text" data-field="doc_id" placeholder="UBS-F05-XXXX"></div>
+    <div class="doc-id-item"><label>DATE</label><div class="helper-text">Date of on-site data collection.</div>
+  <input type="date" data-field="doc_date"></div>
+    <div class="doc-id-item"><label>COLLECTOR</label><div class="helper-text">Person collecting data on-site.</div>
+  <input type="text" data-field="collector_name" placeholder="Name"></div>
+  </div>
+</header>
+<div class="toolbar no-print">
+  <button class="tb" onclick="toggleHelpers()" id="helperBtn">Show Helpers</button>
+  <button class="tb" onclick="document.getElementById('loadInput').click()">Load File</button>
+  <input type="file" id="loadInput" accept=".ubsfield" style="display:none" onchange="loadFromFile(event)">
+  <button class="tb tb-save" onclick="openExport()">💾 Save &amp; Export</button>
+  <button class="tb" onclick="clearAll()">Clear All</button>
+  <div class="progress-bar" id="progressBar"></div>
+  <span class="progress-text" id="progressText">0%</span>
+</div>
+<nav class="section-nav no-print">
+  <a href="#s01" title="Section 1">1</a>
+  <a href="#s02" title="Section 2">2</a>
+  <a href="#s03" title="Section 3">3</a>
+  <a href="#s04" title="Section 4">4</a>
+  <a href="#s05" title="Section 5">5</a>
+  <a href="#sA" title="Section A">A</a>
+  <a href="#sB" title="Section B">B</a>
+  <a href="#sC" title="Section C">C</a>
+  <a href="#sD" title="Section D">D</a>
+  <a href="#sE" title="Section E">E</a>
+  <a href="#s06" title="Section 6">6</a>
+  <a href="#s07" title="Section 7">7</a>
+  <a href="#s08" title="Section 8">8</a>
+  <a href="#s09" title="Section 9">9</a>
+  <a href="#s10" title="Section 10">10</a>
+</nav>
+<div class="content-area">
+<div class="section-block" id="s01" data-section="s01">
+  <div class="section-header"><div class="section-number">1</div><h2 class="section-title">Homeowner &amp; Project Overview</h2></div>
+<div class="field-group"><div class="field-group-header">Homeowner Contact</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Homeowner Name(s)</div>
+  <div class="helper-text">All owners on title if applicable.</div>
+  <textarea data-field="ho_name" placeholder="Full name(s)" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Phone</div>
+  <div class="helper-text">Best number for scheduling site visits and system service calls.</div>
+  <textarea data-field="ho_phone" placeholder="(801) 555-0000" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div><div class="field-unit">
+  <div class="field-label">Email</div>
+  <div class="helper-text">Used for sending bid scope documents and warranty registrations.</div>
+  <textarea data-field="ho_email" placeholder="email@example.com" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Preferred Contact Method</div>
+  <div class="helper-text">How does the homeowner prefer to be reached?</div>
+  <select data-field="ho_contact_method">
+    <option value="-- Select --">-- Select --</option><option value="Phone">Phone</option><option value="Text">Text</option><option value="Email">Email</option><option value="No Preference">No Preference</option>
+  </select>
+</div></div>
+<div id="s01_contact_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_contact_extras','Contact')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Contact</button></div></div>
+<div class="field-group"><div class="field-group-header">Collector Credentials</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Company Name</div>
+  <div class="helper-text">Company performing the field data collection.</div>
+  <textarea data-field="coll_company" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">DOPL License # (S210)</div>
+  <div class="helper-text">Utah S210 plumbing license required for plumbing modifications. Simple softener hookup to existing loop may be exempt.</div>
+  <textarea data-field="coll_dopl" placeholder="If applicable" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div><div class="field-unit">
+  <div class="field-label">Role / Title</div>
+  <div class="helper-text">Your role — field rep, estimator, plumber, water treatment specialist, etc.</div>
+  <textarea data-field="coll_role" placeholder="e.g. Field Rep, Water Treatment Specialist" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div id="s01_cred_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_cred_extras','Credential')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Credential</button></div></div>
+<div class="field-group"><div class="field-group-header">Budget &amp; Timeline</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Budget Range</div>
+  <div class="helper-text">Approximate budget. Helps calibrate system recommendations. A basic softener install may be $500–$1,500; a whole-house softener + RO + filtration system can exceed $5,000.</div>
+  <select data-field="budget_range">
+    <option value="-- Select --">-- Select --</option><option value="Under $500">Under $500</option><option value="$500–$1,500">$500–$1,500</option><option value="$1,500–$3,000">$1,500–$3,000</option><option value="$3,000–$5,000">$3,000–$5,000</option><option value="$5,000–$10,000">$5,000–$10,000</option><option value="$10,000+">$10,000+</option><option value="Not Sure">Not Sure</option>
+  </select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Desired Start Window</div>
+  <div class="helper-text">When the homeowner wants the system installed. Availability of equipment and plumber scheduling may affect timeline.</div>
+  <select data-field="timeline">
+    <option value="-- Select --">-- Select --</option><option value="ASAP">ASAP</option><option value="Within 2 Weeks">Within 2 Weeks</option><option value="Within 1 Month">Within 1 Month</option><option value="Within 3 Months">Within 3 Months</option><option value="Flexible">Flexible</option><option value="Planning Phase">Planning Phase</option>
+  </select>
+</div></div>
+<div id="s01_budget_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_budget_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button></div></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Contact info and credentials establish chain of custody. GPS and timestamp on save prove on-site data collection. Budget range and timeline help calibrate system tier recommendations.</div>
+</div>
+<div class="section-block" id="s02" data-section="s02">
+  <div class="section-header"><div class="section-number">2</div><h2 class="section-title">Property &amp; Water Source</h2></div>
+<div class="field-group"><div class="field-group-header">Property Information</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Property Address</div>
+  <div class="helper-text">Full street address including unit number if applicable.</div>
+  <textarea data-field="property_address" placeholder="Street address" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">City / Zip Code</div>
+  <div class="helper-text">City and ZIP code. Used to look up municipal water utility and hardness data.</div>
+  <textarea data-field="city_zip" placeholder="City, UT ZIP" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">County</div>
+  <div class="helper-text">Determines building department and code variations.</div>
+  <select data-field="county">
+    <option value="-- Select --">-- Select --</option><option value="Salt Lake">Salt Lake</option><option value="Utah">Utah</option><option value="Davis">Davis</option><option value="Weber">Weber</option><option value="Cache">Cache</option><option value="Washington">Washington</option><option value="Iron">Iron</option><option value="Summit">Summit</option><option value="Wasatch">Wasatch</option><option value="Tooele">Tooele</option><option value="Box Elder">Box Elder</option><option value="Other">Other</option>
+  </select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Property Type</div>
+  <div class="helper-text">Affects system sizing and installation approach. Condos/townhomes may have HOA restrictions on exterior equipment.</div>
+  <select data-field="property_type">
+    <option value="-- Select --">-- Select --</option><option value="Single-Family">Single-Family</option><option value="Multi-Family">Multi-Family</option><option value="Townhome">Townhome</option><option value="Condo">Condo</option><option value="Mobile Home">Mobile Home</option><option value="Commercial">Commercial</option><option value="Other">Other</option>
+  </select>
+</div><div class="field-unit">
+  <div class="field-label">Year Built</div>
+  <div class="helper-text">Older homes may have galvanized pipes that affect water quality and system compatibility. Pre-plumbed softener loops became common in Utah after ~2000.</div>
+  <textarea data-field="year_built" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Number of Stories</div>
+  <div class="helper-text">Affects water pressure at upper fixtures and may impact system placement.</div>
+  <select data-field="num_stories">
+    <option value="-- Select --">-- Select --</option><option value="1">1</option><option value="1.5">1.5</option><option value="2">2</option><option value="2.5">2.5</option><option value="3">3</option><option value="3+">3+</option>
+  </select>
+</div></div>
+<div id="s02_prop_extras"></div>
+<button class="add-item-btn" onclick="addItem('s02_prop_extras','Property Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Property Detail</button></div></div>
+<div class="field-group"><div class="field-group-header">Water Source (Critical)</div><div class="field-group-body">
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Water source is the single most important data point. It determines testing requirements, system type, and Utah compliance factors. Municipal = hardness + chlorine focus. Well = comprehensive contaminant testing required. Secondary water must NEVER be connected to treatment.</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Primary Water Source</div>
+  <div class="helper-text">Municipal culinary is most common along Wasatch Front. Well water requires additional testing for bacteria, nitrates, arsenic, and other contaminants.</div>
+  <select data-field="water_source">
+    <option value="-- Select --">-- Select --</option><option value="Municipal Culinary">Municipal Culinary</option><option value="Private Well">Private Well</option><option value="Community Well">Community Well</option><option value="Natural Spring">Natural Spring</option><option value="Other">Other</option>
+  </select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Water Utility Provider</div>
+  <div class="helper-text">Specific utility provider. Each has different hardness levels and treatment methods. Needed to cross-reference published water quality reports.</div>
+  <textarea data-field="water_utility" placeholder="e.g. Salt Lake City Public Utilities, Jordan Valley Water" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Secondary (Irrigation) Water System Available?</div>
+  <div class="helper-text">Many Utah communities have pressurized secondary irrigation water. This is untreated water for outdoor use ONLY. Cross-connection between culinary and secondary water is a code violation. NEVER connect secondary water to a treatment system.</div>
+  <select data-field="secondary_water">
+    <option value="-- Select --">-- Select --</option><option value="Yes">Yes</option><option value="No">No</option><option value="Unknown">Unknown</option>
+  </select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Secondary Water Meter / Connection Location</div>
+  <div class="helper-text">If secondary water exists, document its meter location to verify it is physically separate from the culinary system. Cross-connection is a serious code violation in Utah.</div>
+  <textarea data-field="secondary_location" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div id="s02_source_extras"></div>
+<button class="add-item-btn" onclick="addItem('s02_source_extras','Water Source Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Water Source Detail</button></div></div>
+<div class="field-group"><div class="field-group-header">Household &amp; Usage</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Number of People in Household</div>
+  <div class="helper-text">Critical for softener and RO sizing. Daily water usage is estimated at 75–100 gallons per person per day in Utah.</div>
+  <input type="number" data-field="household_size" placeholder="">
+</div><div class="field-unit">
+  <div class="field-label">Number of Bathrooms</div>
+  <div class="helper-text">More bathrooms = higher peak flow demand. Affects whole-house system flow rate requirements.</div>
+  <input type="number" data-field="num_bathrooms" placeholder="">
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Water Heater Type</div>
+  <div class="helper-text">Softened water dissolves sacrificial anode rods 2–3x faster than hard water. Tankless heaters are more sensitive to scale but also more affected by reduced mineral content. Consider powered anode rod recommendation.</div>
+  <select data-field="water_heater_type">
+    <option value="-- Select --">-- Select --</option><option value="Gas Tank">Gas Tank</option><option value="Electric Tank">Electric Tank</option><option value="Gas Tankless">Gas Tankless</option><option value="Electric Tankless">Electric Tankless</option><option value="Heat Pump">Heat Pump</option><option value="Solar">Solar</option><option value="Unknown">Unknown</option>
+  </select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Water Heater Age (approx.)</div>
+  <div class="helper-text">Older water heaters with heavy scale buildup may need flushing after softener installation. If anode rod is already depleted, replacement is urgent with softened water.</div>
+  <textarea data-field="water_heater_age" placeholder="e.g. 5 years" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Estimated Daily Water Usage</div>
+  <div class="helper-text">Drives softener grain capacity calculation. A family of 4 with 15 GPG hardness and average usage needs approximately 32,000–48,000 grain capacity.</div>
+  <select data-field="daily_usage">
+    <option value="-- Select --">-- Select --</option><option value="Low (under 150 gal/day)">Low (under 150 gal/day)</option><option value="Average (150–300 gal/day)">Average (150–300 gal/day)</option><option value="High (300–500 gal/day)">High (300–500 gal/day)</option><option value="Very High (500+ gal/day)">Very High (500+ gal/day)</option><option value="Unknown">Unknown</option>
+  </select>
+</div></div>
+<div id="s02_usage_extras"></div>
+<button class="add-item-btn" onclick="addItem('s02_usage_extras','Usage Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Usage Detail</button></div></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Water source type branches the entire scope. Municipal triggers hardness/chloramine focus; well triggers comprehensive testing. Household size and water heater type drive system sizing and post-installation maintenance recommendations.</div>
+</div>
+<div class="section-block" id="s03" data-section="s03">
+  <div class="section-header"><div class="section-number">3</div><h2 class="section-title">Utah-Specific Water Conditions</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> These factors directly impact system selection, sizing, and Utah compliance. The AI uses water hardness, TDS, and contaminant data to recommend the correct treatment approach. Utah’s Wasatch Front has some of the hardest water in the nation (15–25+ GPG).</div>
+<div class="field-group"><div class="field-group-header">Water Quality Data</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Water Hardness (Grains Per Gallon)</div>
+  <div class="helper-text">Utah ranges 12–30+ GPG depending on area. Most Wasatch Front communities are 15–25+ GPG (250–425+ ppm), classified as "very hard." Above 7 GPG, softening is recommended. Test with lab-grade meter, not strip test.</div>
+  <textarea data-field="hardness_gpg" placeholder="e.g. 22 GPG" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Water Hardness (ppm / mg/L)</div>
+  <div class="helper-text">Parts per million. Divide by 17.1 to convert to GPG. Municipal water reports often use ppm. If only GPG is available, leave blank — the AI converts automatically.</div>
+  <textarea data-field="hardness_ppm" placeholder="e.g. 375 ppm" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Iron Content</div>
+  <div class="helper-text">Ferrous (clear/dissolved) iron vs. ferric (red/particulate) iron require different treatment methods. Ferrous: oxidation + filtration or specialized resin. Ferric: sediment filter may suffice. Above 0.3 ppm causes staining.</div>
+  <textarea data-field="iron_content" placeholder="e.g. 0.5 ppm ferrous" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div><div class="field-unit">
+  <div class="field-label">Iron Type</div>
+  <div class="helper-text">Ferrous iron is dissolved and invisible until exposed to air. Ferric iron is already oxidized and visible as red/orange particles. Treatment approach differs significantly.</div>
+  <select data-field="iron_type">
+    <option value="-- Select --">-- Select --</option><option value="Ferrous (Clear Water)">Ferrous (Clear Water)</option><option value="Ferric (Red/Orange)">Ferric (Red/Orange)</option><option value="Both">Both</option><option value="None Detected">None Detected</option><option value="Unknown">Unknown</option><option value="Not Tested">Not Tested</option>
+  </select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Manganese Content</div>
+  <div class="helper-text">Often accompanies iron. Causes black staining. Above 0.05 ppm is noticeable. Requires specific media or oxidation treatment.</div>
+  <textarea data-field="manganese_content" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">TDS Level (ppm)</div>
+  <div class="helper-text">Total Dissolved Solids. Baseline for RO system sizing and membrane selection. Utah municipal water typically 200–600 ppm. Above 500 ppm, RO is commonly recommended for drinking water.</div>
+  <textarea data-field="tds_ppm" placeholder="e.g. 450 ppm" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div><div class="field-unit">
+  <div class="field-label">pH Level</div>
+  <div class="helper-text">Affects pipe corrosion rate and treatment media effectiveness. Low pH (<7) is corrosive to copper pipes. High pH (>8.5) reduces softener resin efficiency. Utah water is typically 7.5–8.5.</div>
+  <textarea data-field="ph_level" placeholder="e.g. 7.8" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Chlorine / Chloramine Disinfection</div>
+  <div class="helper-text">Utah municipalities vary. Chloramine requires catalytic carbon (not standard activated carbon) for removal. Check with utility — this affects whole-house carbon filter specification.</div>
+  <select data-field="disinfection_type">
+    <option value="-- Select --">-- Select --</option><option value="Chlorine">Chlorine</option><option value="Chloramine">Chloramine</option><option value="Both">Both</option><option value="None (Well)">None (Well)</option><option value="Unknown">Unknown</option>
+  </select>
+</div></div>
+<div id="s03_quality_extras"></div>
+<button class="add-item-btn" onclick="addItem('s03_quality_extras','Water Quality Data Point')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Water Quality Data Point</button></div></div>
+<div class="field-group"><div class="field-group-header">Well Water Specifics (If Applicable)</div><div class="field-group-body">
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Well water in Utah requires comprehensive testing beyond hardness. The Utah Division of Drinking Water provides guidelines for private well testing. Skip this section if water source is municipal.</div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Well Water?</div>
+  <div class="helper-text">If yes, complete all fields below. Well water requires certified lab testing for bacteria, nitrates, and potentially arsenic and uranium depending on location.</div>
+  <select data-field="is_well">
+    <option value="-- Select --">-- Select --</option><option value="Yes">Yes</option><option value="No">No</option>
+  </select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Coliform Bacteria Test</div>
+  <div class="helper-text">Required for all well water systems. Coliform presence indicates potential fecal contamination. E. coli presence requires immediate UV or chlorination treatment.</div>
+  <select data-field="bacteria_test">
+    <option value="-- Select --">-- Select --</option><option value="Tested — Absent">Tested — Absent</option><option value="Tested — Present">Tested — Present</option><option value="Not Tested">Not Tested</option>
+  </select>
+</div><div class="field-unit">
+  <div class="field-label">E. Coli Test</div>
+  <div class="helper-text">If E. coli is present, water is unsafe to drink without disinfection. UV sterilization or continuous chlorination required.</div>
+  <select data-field="ecoli_test">
+    <option value="-- Select --">-- Select --</option><option value="Tested — Absent">Tested — Absent</option><option value="Tested — Present">Tested — Present</option><option value="Not Tested">Not Tested</option>
+  </select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Nitrate Level (mg/L)</div>
+  <div class="helper-text">EPA limit is 10 mg/L. Common in agricultural areas of Utah. RO removes 83–92% of nitrates. High nitrates are dangerous for infants.</div>
+  <textarea data-field="nitrate_level" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div><div class="field-unit">
+  <div class="field-label">Arsenic Level (ppb)</div>
+  <div class="helper-text">EPA limit is 10 ppb. Found in some Utah groundwater, particularly in volcanic geology areas. Requires specialized adsorptive media or RO for removal.</div>
+  <textarea data-field="arsenic_level" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Uranium Level (ppb)</div>
+  <div class="helper-text">Found in some Utah well water near mining areas or natural deposits. EPA limit is 30 ppb. Requires specialized treatment (anion exchange or RO).</div>
+  <textarea data-field="uranium_level" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div><div class="field-unit">
+  <div class="field-label">Lead Level (ppb)</div>
+  <div class="helper-text">EPA action level is 15 ppb. Old plumbing fixtures and solder can leach lead. RO effectively removes lead from drinking water.</div>
+  <textarea data-field="lead_level" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Other Contaminants Detected</div>
+  <div class="helper-text">Document any other contaminants found in well water testing. Include the contaminant name, level detected, and EPA limit if known.</div>
+  <textarea data-field="other_contaminants" placeholder="List any additional contaminants from lab report" rows="2" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Well Depth and Casing Information</div>
+  <div class="helper-text">Deeper wells are generally more protected from surface contamination but may have higher mineral content. Casing condition affects contamination risk.</div>
+  <textarea data-field="well_info" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div id="s03_well_extras"></div>
+<button class="add-item-btn" onclick="addItem('s03_well_extras','Well Water Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Well Water Detail</button></div></div>
+<div class="field-group"><div class="field-group-header">Plumbing &amp; Pressure</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Water Pressure at Point of Entry (psi)</div>
+  <div class="helper-text">Measured at the main line before any treatment equipment. Treatment systems cause pressure drop. If incoming pressure is below 40 psi, a booster pump may be needed. Above 80 psi requires a pressure regulator.</div>
+  <textarea data-field="water_pressure" placeholder="e.g. 65 psi" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div><div class="field-unit">
+  <div class="field-label">Flow Rate at Point of Entry (GPM)</div>
+  <div class="helper-text">Gallons per minute. Determines whole-house system sizing. Measure with a flow meter or timed bucket test at the main. Typical residential: 8–15 GPM peak demand.</div>
+  <textarea data-field="flow_rate" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Pipe Material at Main Line</div>
+  <div class="helper-text">Copper pipes corrode differently with softened water than PEX. Galvanized steel may already be causing water quality issues. Polybutylene (pre-1996) is a failure risk regardless of water treatment. Lead pipes require immediate remediation.</div>
+  <select data-field="pipe_material">
+    <option value="-- Select --">-- Select --</option><option value="Copper">Copper</option><option value="PEX">PEX</option><option value="CPVC">CPVC</option><option value="Galvanized Steel">Galvanized Steel</option><option value="Polybutylene">Polybutylene</option><option value="Lead (pre-1986)">Lead (pre-1986)</option><option value="Unknown">Unknown</option>
+  </select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Pipe Size at Main Line</div>
+  <div class="helper-text">Main line size affects maximum flow rate. Most residential is 3/4" or 1". Whole-house treatment systems must match or exceed the main line size to avoid flow restriction.</div>
+  <select data-field="pipe_size">
+    <option value="-- Select --">-- Select --</option><option value="3/4 inch">3/4 inch</option><option value="1 inch">1 inch</option><option value="1-1/4 inch">1-1/4 inch</option><option value="1-1/2 inch">1-1/2 inch</option><option value="Unknown">Unknown</option>
+  </select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Elevation (Approx. Feet)</div>
+  <div class="helper-text">Altitude affects water pressure (approximately 0.43 psi per foot of elevation). Higher-elevation homes in Utah foothills may have lower incoming pressure.</div>
+  <input type="number" data-field="elevation_ft" placeholder="e.g. 4500">
+</div></div>
+<div id="s03_plumbing_extras"></div>
+<button class="add-item-btn" onclick="addItem('s03_plumbing_extras','Plumbing Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Plumbing Detail</button></div></div>
+</div>
+<div class="section-block" id="s04" data-section="s04">
+  <div class="section-header"><div class="section-number">4</div><h2 class="section-title">Current System &amp; Treatment Goals</h2></div>
+<div class="field-group"><div class="field-group-header">Existing Treatment Equipment</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Current Treatment System Installed?</div>
+  <div class="helper-text">Document what’s already installed. Many Utah homes have a softener but may need replacement or supplemental RO/filtration.</div>
+  <select data-field="existing_system">
+    <option value="-- Select --">-- Select --</option><option value="Yes — Water Softener">Yes — Water Softener</option><option value="Yes — RO System">Yes — RO System</option><option value="Yes — Whole-House Filter">Yes — Whole-House Filter</option><option value="Yes — Multiple Systems">Yes — Multiple Systems</option><option value="Yes — Other">Yes — Other</option><option value="No — None">No — None</option><option value="Unknown">Unknown</option>
+  </select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Existing System Brand / Model</div>
+  <div class="helper-text">Brand and model number from the equipment label. Needed to assess system quality, age, and whether parts are still available.</div>
+  <textarea data-field="existing_brand" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div><div class="field-unit">
+  <div class="field-label">Existing System Age</div>
+  <div class="helper-text">Average water softener lifespan is 10–15 years. RO membranes last 2–3 years. If system is near end of life, full replacement is often more cost-effective than repair.</div>
+  <textarea data-field="existing_age" placeholder="e.g. 8 years" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Existing System Condition</div>
+  <div class="helper-text">Is the current system actually treating water? Many homeowners bypass broken softeners and forget about them. Check bypass valve position during site visit.</div>
+  <select data-field="existing_condition">
+    <option value="-- Select --">-- Select --</option><option value="Working Well">Working Well</option><option value="Working but Declining">Working but Declining</option><option value="Not Working">Not Working</option><option value="Bypassed">Bypassed</option><option value="Unknown">Unknown</option>
+  </select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Project Type</div>
+  <div class="helper-text">Determines scope complexity. New installs on homes without a softener loop require more plumbing work. Replacements may reuse existing connections.</div>
+  <select data-field="project_type">
+    <option value="-- Select --">-- Select --</option><option value="New Install — No Existing System">New Install — No Existing System</option><option value="Replace Existing System">Replace Existing System</option><option value="Add System (Supplement Existing)">Add System (Supplement Existing)</option><option value="Repair / Upgrade Existing">Repair / Upgrade Existing</option><option value="Other">Other</option>
+  </select>
+</div></div>
+<div id="s04_existing_extras"></div>
+<button class="add-item-btn" onclick="addItem('s04_existing_extras','Equipment Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Equipment Detail</button></div></div>
+<div class="field-group"><div class="field-group-header">Treatment Goals &amp; Concerns</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Primary Concern</div>
+  <div class="helper-text">The main problem the homeowner wants solved. Drives system recommendation priority. Many Utah homeowners report hard water as #1, followed by chlorine taste.</div>
+  <select data-field="primary_concern">
+    <option value="-- Select --">-- Select --</option><option value="Hard Water / Scale Buildup">Hard Water / Scale Buildup</option><option value="Taste / Odor (Chlorine)">Taste / Odor (Chlorine)</option><option value="Sediment / Particles">Sediment / Particles</option><option value="Iron Staining">Iron Staining</option><option value="High TDS">High TDS</option><option value="Chloramine">Chloramine</option><option value="Bacteria / Microbes">Bacteria / Microbes</option><option value="Nitrates">Nitrates</option><option value="Multiple Concerns">Multiple Concerns</option><option value="Other">Other</option>
+  </select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Treatment Goal</div>
+  <div class="helper-text">What outcome the homeowner wants. “Complete treatment system” typically means softener + carbon filter + RO for drinking water.</div>
+  <select data-field="treatment_goal">
+    <option value="-- Select --">-- Select --</option><option value="Whole-House Softening Only">Whole-House Softening Only</option><option value="Drinking Water Purification (RO) Only">Drinking Water Purification (RO) Only</option><option value="Softening + RO Combination">Softening + RO Combination</option><option value="Iron Removal">Iron Removal</option><option value="Whole-House Filtration (No Softener)">Whole-House Filtration (No Softener)</option><option value="Complete Treatment System">Complete Treatment System</option><option value="Other">Other</option>
+  </select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Salt-Free Preference?</div>
+  <div class="helper-text">Salt-free conditioners (TAC/template-assisted crystallization) don’t actually remove hardness minerals — they change their form to reduce scaling. They don’t provide “slippery” soft water feel and don’t reduce TDS. Traditional ion-exchange is more effective for Utah’s very hard water.</div>
+  <select data-field="salt_free_pref">
+    <option value="-- Select --">-- Select --</option><option value="Traditional Ion-Exchange Softener">Traditional Ion-Exchange Softener</option><option value="Salt-Free Conditioner">Salt-Free Conditioner</option><option value="No Preference">No Preference</option><option value="Want to Discuss Options">Want to Discuss Options</option>
+  </select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Specific Water Quality Issues Observed</div>
+  <div class="helper-text">Specific symptoms the homeowner has noticed. Helps confirm water test results and prioritize treatment. Common in Utah: white scale on fixtures, spotty dishes, dry skin, shortened water heater life.</div>
+  <textarea data-field="quality_issues" placeholder="Describe: spots on dishes, dry skin/hair, scale on fixtures, sediment, taste, odor, staining, etc." rows="2" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Water Test Results Available?</div>
+  <div class="helper-text">Professional lab testing is strongly recommended before system selection. Strip tests are not accurate enough for sizing. Municipal reports provide baseline but not property-specific data.</div>
+  <select data-field="test_results_available">
+    <option value="-- Select --">-- Select --</option><option value="Yes — Professional Lab Report">Yes — Professional Lab Report</option><option value="Yes — Home Test Kit">Yes — Home Test Kit</option><option value="Yes — Municipal Water Report Only">Yes — Municipal Water Report Only</option><option value="No — Need Testing">No — Need Testing</option><option value="No — Declined Testing">No — Declined Testing</option>
+  </select>
+</div></div>
+<div id="s04_goals_extras"></div>
+<button class="add-item-btn" onclick="addItem('s04_goals_extras','Treatment Goal')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Treatment Goal</button></div></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Existing system data determines replace vs. supplement scope. Treatment goals drive system selection. Salt-free preference affects the recommendation approach — the AI will include comparative analysis if the homeowner is undecided. Missing water test data means system sizing will be marked TBD.</div>
+</div>
+<div class="section-block" id="s05" data-section="s05">
+  <div class="section-header"><div class="section-number">5</div><h2 class="section-title">Installation Site Assessment</h2></div>
+<div class="field-group"><div class="field-group-header">Equipment Location</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Proposed Equipment Location</div>
+  <div class="helper-text">Where the softener and/or whole-house filter will be installed. Needs proximity to main water line, drain, and electrical outlet. Garage is most common in Utah homes.</div>
+  <select data-field="equip_location">
+    <option value="-- Select --">-- Select --</option><option value="Garage">Garage</option><option value="Utility Room">Utility Room</option><option value="Basement">Basement</option><option value="Crawlspace">Crawlspace</option><option value="Outdoor (Covered)">Outdoor (Covered)</option><option value="Other">Other</option>
+  </select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Available Floor Space (W x D)</div>
+  <div class="helper-text">Measure the available area. A typical softener + brine tank needs approximately 36" x 18". If adding whole-house filter stages, allow additional 12–18" width per unit.</div>
+  <textarea data-field="floor_space" placeholder="e.g. 36" x 24"" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Ceiling Height at Location</div>
+  <div class="helper-text">Some tall softener units need 5–6 feet of clearance for the valve head and salt loading. Low ceilings may require a compact or side-by-side configuration.</div>
+  <textarea data-field="ceiling_height" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Temperature Range at Location</div>
+  <div class="helper-text">Water treatment equipment should not freeze. Unheated garages in Utah can drop below freezing in winter. May need insulation wrap or heat trace on exposed pipes and equipment.</div>
+  <select data-field="location_temp">
+    <option value="-- Select --">-- Select --</option><option value="Climate Controlled">Climate Controlled</option><option value="Unheated Garage">Unheated Garage</option><option value="Unheated Crawlspace">Unheated Crawlspace</option><option value="Outdoor (Exposed)">Outdoor (Exposed)</option><option value="Unknown">Unknown</option>
+  </select>
+</div></div>
+<div id="s05_location_extras"></div>
+<button class="add-item-btn" onclick="addItem('s05_location_extras','Location Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Location Detail</button></div></div>
+<div class="field-group"><div class="field-group-header">Plumbing Access</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Existing Softener Loop Pre-Plumbed?</div>
+  <div class="helper-text">Many Utah homes built after ~2000 have a pre-plumbed softener loop in the garage. If present, installation is simpler — just connect. If not, new plumbing connections to the main line are needed (requires S210 license).</div>
+  <select data-field="softener_loop">
+    <option value="-- Select --">-- Select --</option><option value="Yes — Accessible">Yes — Accessible</option><option value="Yes — Capped/Hidden">Yes — Capped/Hidden</option><option value="No — Not Pre-Plumbed">No — Not Pre-Plumbed</option><option value="Unknown">Unknown</option>
+  </select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Main Water Shutoff Location</div>
+  <div class="helper-text">Where the main water supply enters the home and can be shut off. Treatment equipment is typically installed immediately after the shutoff, before the water heater.</div>
+  <textarea data-field="shutoff_location" placeholder="e.g. Front yard meter box, basement wall" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Drain Available for Softener Regeneration?</div>
+  <div class="helper-text">Softener regeneration discharges salt brine water (2–3 gallons per regeneration cycle). Must drain to an approved location per Utah plumbing code. Some municipalities have restrictions on brine discharge to sewer.</div>
+  <select data-field="drain_available">
+    <option value="-- Select --">-- Select --</option><option value="Yes — Floor Drain">Yes — Floor Drain</option><option value="Yes — Laundry Standpipe">Yes — Laundry Standpipe</option><option value="Yes — Utility Sink">Yes — Utility Sink</option><option value="No — Need to Route Drain">No — Need to Route Drain</option><option value="Unknown">Unknown</option>
+  </select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Distance from Equipment to Nearest Drain</div>
+  <div class="helper-text">Longer drain runs need proper slope (1/4" per foot minimum). Very long runs may need a condensate pump or alternative drain routing.</div>
+  <textarea data-field="drain_distance" placeholder="e.g. 8 feet" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Electrical Outlet Available at Location?</div>
+  <div class="helper-text">Most softeners and UV systems need a standard 120V outlet. GFCI protection is required in garages and near water per NEC. If no outlet exists, an electrician is needed (separate scope).</div>
+  <select data-field="electrical_available">
+    <option value="-- Select --">-- Select --</option><option value="Yes — Standard 120V">Yes — Standard 120V</option><option value="Yes — GFCI Protected">Yes — GFCI Protected</option><option value="No — Need Outlet Installed">No — Need Outlet Installed</option><option value="Unknown">Unknown</option>
+  </select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Distance from Main Line to Equipment Location</div>
+  <div class="helper-text">Shorter distance is better. Long runs require more plumbing material and may cause additional pressure drop. Measure from where the main enters the building to the proposed equipment spot.</div>
+  <textarea data-field="main_line_distance" placeholder="e.g. 4 feet" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div id="s05_plumbing_extras"></div>
+<button class="add-item-btn" onclick="addItem('s05_plumbing_extras','Plumbing Access Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Plumbing Access Detail</button></div></div>
+<div class="field-group"><div class="field-group-header">RO Installation Site (If Applicable)</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Under-Sink Space Available?</div>
+  <div class="helper-text">Standard RO system needs approximately 12"W x 12"D x 18"H under the kitchen sink. Tank and filters must fit alongside disposal, supply lines, and drain plumbing.</div>
+  <select data-field="undersink_space">
+    <option value="-- Select --">-- Select --</option><option value="Yes — Adequate">Yes — Adequate</option><option value="Yes — Tight">Yes — Tight</option><option value="No — Occupied by Disposal/Plumbing">No — Occupied by Disposal/Plumbing</option><option value="No — No Under-Sink Cabinet">No — No Under-Sink Cabinet</option><option value="Not Applicable (No RO)">Not Applicable (No RO)</option>
+  </select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Countertop Material</div>
+  <div class="helper-text">RO faucet installation requires drilling through the countertop. Granite and quartz require diamond-tipped bits and careful technique. Laminate is straightforward. Some homeowners prefer to use an existing soap dispenser hole.</div>
+  <select data-field="countertop_material">
+    <option value="-- Select --">-- Select --</option><option value="Granite">Granite</option><option value="Quartz">Quartz</option><option value="Laminate">Laminate</option><option value="Solid Surface">Solid Surface</option><option value="Tile">Tile</option><option value="Butcher Block">Butcher Block</option><option value="Stainless Steel">Stainless Steel</option><option value="Unknown">Unknown</option>
+  </select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Existing Hole Available for RO Faucet?</div>
+  <div class="helper-text">Using an existing hole avoids drilling through expensive countertops. Standard RO faucets fit a 1-3/8" hole. Soap dispenser holes are typically 1-1/4" to 1-3/8".</div>
+  <select data-field="existing_hole">
+    <option value="-- Select --">-- Select --</option><option value="Yes — Soap Dispenser Hole">Yes — Soap Dispenser Hole</option><option value="Yes — Sprayer Hole">Yes — Sprayer Hole</option><option value="No — Need to Drill">No — Need to Drill</option><option value="Unknown">Unknown</option>
+  </select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Refrigerator / Ice Maker RO Connection Desired?</div>
+  <div class="helper-text">Running RO water to the refrigerator requires a separate line from the RO system to the fridge location. Document the distance and routing path. RO-fed ice is clearer and tastes better.</div>
+  <select data-field="fridge_ro">
+    <option value="-- Select --">-- Select --</option><option value="Yes">Yes</option><option value="No">No</option><option value="Not Applicable">Not Applicable</option>
+  </select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Distance from RO System to Refrigerator</div>
+  <div class="helper-text">If connecting RO to the fridge, measure the routing distance. Longer runs require more tubing and may need to route through cabinets or walls.</div>
+  <textarea data-field="fridge_distance" placeholder="e.g. 12 feet" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div id="s05_ro_extras"></div>
+<button class="add-item-btn" onclick="addItem('s05_ro_extras','RO Installation Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add RO Installation Detail</button></div></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Installation site data determines plumbing complexity and whether additional trades (electrician, countertop) are needed. Missing softener loop data means the AI cannot determine if new plumbing connections are required — installation scope will be marked TBD.</div>
+</div>
+<div class="section-block" id="sA" data-section="sA">
+  <div class="section-header"><div class="section-number">A</div><h2 class="section-title">A. Water Testing</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Water testing scope items determine the data quality available for system selection. Without lab-grade hardness testing, softener sizing is estimated. Without comprehensive well water testing, contaminant-specific treatment cannot be specified.</div>
+<div class="field-group"><div class="field-group-header">Scope Items — A. Water Testing</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_a">
+<thead><tr><th style="width:30px">✓</th><th>Scope Item</th><th style="width:40%">Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="scope_a_0_chk"></td>
+<td>Water hardness test (lab-grade, not strip test — grains per gallon)</td>
+<td><textarea data-field="scope_a_0_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_1_chk"></td>
+<td>Iron and manganese test (determines pre-filter or specialized media requirements)</td>
+<td><textarea data-field="scope_a_1_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_2_chk"></td>
+<td>TDS and pH test (baseline for RO performance and pipe corrosion assessment)</td>
+<td><textarea data-field="scope_a_2_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_3_chk"></td>
+<td>Bacteria test — coliform and E. coli (required for well water systems)</td>
+<td><textarea data-field="scope_a_3_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_4_chk"></td>
+<td>Contaminant-specific testing: nitrates, arsenic, lead, uranium (if suspected or well water)</td>
+<td><textarea data-field="scope_a_4_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_5_chk"></td>
+<td>Flow rate test at point of entry (GPM — determines whole-house system sizing)</td>
+<td><textarea data-field="scope_a_5_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_6_chk"></td>
+<td>On-site water hardness spot check (field meter for immediate reference)</td>
+<td><textarea data-field="scope_a_6_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_7_chk"></td>
+<td>Comprehensive water quality lab test (recommended for all well water)</td>
+<td><textarea data-field="scope_a_7_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_8_chk"></td>
+<td>Review of municipal water quality report (annual Consumer Confidence Report)</td>
+<td><textarea data-field="scope_a_8_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_9_chk"></td>
+<td>System recommendation report based on test results</td>
+<td><textarea data-field="scope_a_9_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_10_chk"></td>
+<td>System sizing calculation based on hardness, flow rate, and household size</td>
+<td><textarea data-field="scope_a_10_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+</tbody></table>
+<div id="scope_a_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('scope_a','scope_a_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+<div id="scope_a_group_extras"></div>
+<button class="add-item-btn" onclick="addItem('scope_a_group_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button></div></div>
+</div>
+<div class="section-block" id="sB" data-section="sB">
+  <div class="section-header"><div class="section-number">B</div><h2 class="section-title">B. Water Softener</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Softener scope is the largest section for most Utah water treatment projects. The AI uses grain capacity, valve type, and plumbing configuration to generate the softener portion of the bid scope. Unchecked items are excluded. Hard water lines to outdoor hose bibs are critical — softened water damages landscaping and wastes salt.</div>
+<div class="field-group"><div class="field-group-header">Scope Items — B. Water Softener</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_b">
+<thead><tr><th style="width:30px">✓</th><th>Scope Item</th><th style="width:40%">Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="scope_b_0_chk"></td>
+<td>Softener unit — brand, model, grain capacity (specify)</td>
+<td><textarea data-field="scope_b_0_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_1_chk"></td>
+<td>Softener grain capacity sizing (based on hardness × daily water use × regeneration frequency)</td>
+<td><textarea data-field="scope_b_1_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_2_chk"></td>
+<td>Softener valve type (metered demand vs. timer — metered is more efficient)</td>
+<td><textarea data-field="scope_b_2_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_3_chk"></td>
+<td>Bypass valve installation (for maintenance and hard-water access to outdoor hose bibs)</td>
+<td><textarea data-field="scope_b_3_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_4_chk"></td>
+<td>Cold water supply connection (loop or new plumbing to main line)</td>
+<td><textarea data-field="scope_b_4_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_5_chk"></td>
+<td>Loop or manifold plumbing (for homes without pre-installed softener loop)</td>
+<td><textarea data-field="scope_b_5_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_6_chk"></td>
+<td>Drain line for regeneration discharge (floor drain, laundry standpipe, or exterior — per code)</td>
+<td><textarea data-field="scope_b_6_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_7_chk"></td>
+<td>Brine tank setup and initial salt fill</td>
+<td><textarea data-field="scope_b_7_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_8_chk"></td>
+<td>Brine tank location and overflow protection (drain pan, alarm, or auto shut-off)</td>
+<td><textarea data-field="scope_b_8_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_9_chk"></td>
+<td>Electrical connection (120V for electronic valve head)</td>
+<td><textarea data-field="scope_b_9_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_10_chk"></td>
+<td>Programming and flow rate setting (calibrate to household usage)</td>
+<td><textarea data-field="scope_b_10_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_11_chk"></td>
+<td>Soft water loop connection (if home is pre-plumbed)</td>
+<td><textarea data-field="scope_b_11_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_12_chk"></td>
+<td>Hard water line routing: outdoor hose bibs (do NOT soften irrigation water)</td>
+<td><textarea data-field="scope_b_12_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_13_chk"></td>
+<td>Hard water line routing: refrigerator water/ice (optional — some prefer hard)</td>
+<td><textarea data-field="scope_b_13_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_14_chk"></td>
+<td>Hard water line to specific faucets (if requested)</td>
+<td><textarea data-field="scope_b_14_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_15_chk"></td>
+<td>Soft water to exterior hose bibs? (NOT recommended for landscape)</td>
+<td><textarea data-field="scope_b_15_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_16_chk"></td>
+<td>Pre-filter before softener (sediment filter to protect resin from particulates)</td>
+<td><textarea data-field="scope_b_16_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_17_chk"></td>
+<td>Post-softener water heater impact assessment (anode rod check, powered anode recommendation)</td>
+<td><textarea data-field="scope_b_17_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+</tbody></table>
+<div id="scope_b_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('scope_b','scope_b_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+<div id="scope_b_group_extras"></div>
+<button class="add-item-btn" onclick="addItem('scope_b_group_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button></div></div>
+</div>
+<div class="section-block" id="sC" data-section="sC">
+  <div class="section-header"><div class="section-number">C</div><h2 class="section-title">C. Reverse Osmosis (Drinking Water)</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> RO scope covers the drinking water purification system. The AI uses TDS level, GPD capacity, and connection points to generate the RO portion of the bid scope. RO waste water ratio (2–4:1) is a consideration in water-conscious Utah. Remineralization filters are increasingly recommended for taste and health.</div>
+<div class="field-group"><div class="field-group-header">Scope Items — C. Reverse Osmosis</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_c">
+<thead><tr><th style="width:30px">✓</th><th>Scope Item</th><th style="width:40%">Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="scope_c_0_chk"></td>
+<td>RO unit — brand, model, GPD capacity (specify)</td>
+<td><textarea data-field="scope_c_0_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_1_chk"></td>
+<td>RO system capacity sizing (gallons per day — based on household drinking and cooking demand)</td>
+<td><textarea data-field="scope_c_1_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_2_chk"></td>
+<td>Under-sink installation (standard location)</td>
+<td><textarea data-field="scope_c_2_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_3_chk"></td>
+<td>Storage tank size and location (under-sink, basement — pressure tank vs. atmospheric)</td>
+<td><textarea data-field="scope_c_3_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_4_chk"></td>
+<td>Dedicated RO faucet installation (drill countertop or use existing hole)</td>
+<td><textarea data-field="scope_c_4_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_5_chk"></td>
+<td>RO faucet type (air-gap vs. non-air-gap — air-gap required by some codes)</td>
+<td><textarea data-field="scope_c_5_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_6_chk"></td>
+<td>Drain saddle connection for RO waste water</td>
+<td><textarea data-field="scope_c_6_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_7_chk"></td>
+<td>Feed water connection (cold water supply under sink)</td>
+<td><textarea data-field="scope_c_7_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_8_chk"></td>
+<td>Refrigerator / ice maker RO water line (separate line from RO system)</td>
+<td><textarea data-field="scope_c_8_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_9_chk"></td>
+<td>Filter set and membrane (specify stages: sediment, carbon, RO membrane, post-carbon)</td>
+<td><textarea data-field="scope_c_9_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_10_chk"></td>
+<td>Remineralization filter (adds calcium/magnesium back after RO for taste and health)</td>
+<td><textarea data-field="scope_c_10_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_11_chk"></td>
+<td>UV sterilization after RO (additional protection for well water or immunocompromised household)</td>
+<td><textarea data-field="scope_c_11_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_12_chk"></td>
+<td>Initial flush, testing, and TDS meter reading verification</td>
+<td><textarea data-field="scope_c_12_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_13_chk"></td>
+<td>TDS meter provided to homeowner (for ongoing RO performance monitoring)</td>
+<td><textarea data-field="scope_c_13_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+</tbody></table>
+<div id="scope_c_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('scope_c','scope_c_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+<div id="scope_c_group_extras"></div>
+<button class="add-item-btn" onclick="addItem('scope_c_group_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button></div></div>
+</div>
+<div class="section-block" id="sD" data-section="sD">
+  <div class="section-header"><div class="section-number">D</div><h2 class="section-title">D. Whole-House Filtration</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Whole-house filtration addresses chlorine/chloramine, sediment, iron, and biological contaminants before water reaches any fixture. The AI uses filter staging sequence, flow rate, and pressure drop data to verify adequate flow at all fixtures after treatment. Incorrect filter order causes premature failure.</div>
+<div class="field-group"><div class="field-group-header">Scope Items — D. Whole-House Filtration</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_d">
+<thead><tr><th style="width:30px">✓</th><th>Scope Item</th><th style="width:40%">Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="scope_d_0_chk"></td>
+<td>Carbon filter sizing (whole-house — flow rate and contact time for chloramine removal)</td>
+<td><textarea data-field="scope_d_0_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_1_chk"></td>
+<td>Carbon filter type (granular activated carbon vs. catalytic carbon — based on disinfectant type)</td>
+<td><textarea data-field="scope_d_1_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_2_chk"></td>
+<td>Sediment filter specification (micron rating, cartridge vs. backwashing media)</td>
+<td><textarea data-field="scope_d_2_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_3_chk"></td>
+<td>Iron filter media type (birm, greensand, air injection — based on iron type and level)</td>
+<td><textarea data-field="scope_d_3_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_4_chk"></td>
+<td>UV sterilization system (for well water or secondary bacterial protection)</td>
+<td><textarea data-field="scope_d_4_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_5_chk"></td>
+<td>Filter housing and mounting (wall-mount or floor-stand, stainless vs. plastic)</td>
+<td><textarea data-field="scope_d_5_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_6_chk"></td>
+<td>Bypass valves for each filter stage (for maintenance access)</td>
+<td><textarea data-field="scope_d_6_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_7_chk"></td>
+<td>Pressure gauges before and after each stage (monitor filter condition and replacement timing)</td>
+<td><textarea data-field="scope_d_7_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_8_chk"></td>
+<td>Drain for backwash systems (iron filters and some carbon filters require periodic backwash)</td>
+<td><textarea data-field="scope_d_8_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_9_chk"></td>
+<td>Multi-stage filtration sequence (sediment → carbon → softener → UV — correct order matters)</td>
+<td><textarea data-field="scope_d_9_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_10_chk"></td>
+<td>Pressure drop calculation across all treatment stages (ensure adequate flow at fixtures)</td>
+<td><textarea data-field="scope_d_10_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_11_chk"></td>
+<td>Automatic shut-off / leak detection at filter housings</td>
+<td><textarea data-field="scope_d_11_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_12_chk"></td>
+<td>Filter change indicator or pressure differential gauge</td>
+<td><textarea data-field="scope_d_12_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_13_chk"></td>
+<td>Whole-house sediment pre-filter (spin-down or cartridge at point of entry)</td>
+<td><textarea data-field="scope_d_13_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+</tbody></table>
+<div id="scope_d_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('scope_d','scope_d_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+<div id="scope_d_group_extras"></div>
+<button class="add-item-btn" onclick="addItem('scope_d_group_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button></div></div>
+</div>
+<div class="section-block" id="sE" data-section="sE">
+  <div class="section-header"><div class="section-number">E</div><h2 class="section-title">E. Completion &amp; Commissioning</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Completion items verify the system is working correctly and the homeowner can maintain it. Missing commissioning test means the AI cannot verify post-installation water quality was achieved. Missing maintenance schedule means the homeowner may not know when to replace filters or add salt.</div>
+<div class="field-group"><div class="field-group-header">Scope Items — E. Completion &amp; Commissioning</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_e">
+<thead><tr><th style="width:30px">✓</th><th>Scope Item</th><th style="width:40%">Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="scope_e_0_chk"></td>
+<td>System commissioning test (verify water quality at point of use after installation)</td>
+<td><textarea data-field="scope_e_0_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_1_chk"></td>
+<td>Post-installation TDS reading at RO faucet (verify membrane performance)</td>
+<td><textarea data-field="scope_e_1_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_2_chk"></td>
+<td>Post-installation hardness test at soft water faucet (verify softener performance)</td>
+<td><textarea data-field="scope_e_2_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_3_chk"></td>
+<td>System operation demonstration for homeowner</td>
+<td><textarea data-field="scope_e_3_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_4_chk"></td>
+<td>TDS meter provided to homeowner (for ongoing RO monitoring)</td>
+<td><textarea data-field="scope_e_4_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_5_chk"></td>
+<td>Filter replacement schedule documented (each stage has different replacement interval)</td>
+<td><textarea data-field="scope_e_5_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_6_chk"></td>
+<td>Maintenance schedule: salt type and loading frequency for softener</td>
+<td><textarea data-field="scope_e_6_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_7_chk"></td>
+<td>Maintenance schedule: pre-filter replacement interval</td>
+<td><textarea data-field="scope_e_7_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_8_chk"></td>
+<td>Maintenance schedule: RO membrane and filter replacement intervals</td>
+<td><textarea data-field="scope_e_8_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_9_chk"></td>
+<td>Warranty registration with equipment manufacturer</td>
+<td><textarea data-field="scope_e_9_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_10_chk"></td>
+<td>Owner training on salt loading, filter changes, and system bypass operation</td>
+<td><textarea data-field="scope_e_10_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_11_chk"></td>
+<td>Annual maintenance service schedule provided (professional service vs. DIY tasks)</td>
+<td><textarea data-field="scope_e_11_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_12_chk"></td>
+<td>Emergency service contact information provided</td>
+<td><textarea data-field="scope_e_12_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_13_chk"></td>
+<td>Water quality re-test recommended at 30 days post-installation</td>
+<td><textarea data-field="scope_e_13_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+</tbody></table>
+<div id="scope_e_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('scope_e','scope_e_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+<div id="scope_e_group_extras"></div>
+<button class="add-item-btn" onclick="addItem('scope_e_group_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button></div></div>
+</div>
+<div class="section-block" id="s06" data-section="s06">
+  <div class="section-header"><div class="section-number">6</div><h2 class="section-title">Responsibility Allocation</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Responsibility allocation clarifies who handles what. Unassigned items create scope disputes. The AI flags any unassigned responsibility as a potential gap in the bid scope.</div>
+<div class="field-group"><div class="field-group-header">Responsibility Matrix</div><div class="field-group-body">
+<div class="table-scroll"><table class="resp-table">
+<thead><tr><th>Responsibility</th><th>Contractor</th><th>Owner</th><th>Shared</th></tr></thead>
+<tbody>
+<tr><td>Water testing procurement (lab testing, not just strip tests)</td>
+<td><input type="radio" name="resp_0" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_0" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_0" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>System type selection and specification</td>
+<td><input type="radio" name="resp_1" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_1" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_1" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Equipment purchase (contractor-supplied vs. owner-supplied)</td>
+<td><input type="radio" name="resp_2" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_2" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_2" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Plumbing modifications for treatment equipment (loop, bypass, drain)</td>
+<td><input type="radio" name="resp_3" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_3" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_3" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Electrical outlet installation near equipment (GFCI, dedicated circuit)</td>
+<td><input type="radio" name="resp_4" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_4" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_4" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Drain line routing for regeneration or backwash discharge</td>
+<td><input type="radio" name="resp_5" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_5" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_5" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Equipment space preparation and access</td>
+<td><input type="radio" name="resp_6" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_6" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_6" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Salt delivery service arrangement (ongoing cost)</td>
+<td><input type="radio" name="resp_7" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_7" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_7" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Filter and membrane replacement (ongoing or service contract)</td>
+<td><input type="radio" name="resp_8" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_8" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_8" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Annual maintenance service contract</td>
+<td><input type="radio" name="resp_9" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_9" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_9" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Warranty claims and manufacturer coordination</td>
+<td><input type="radio" name="resp_10" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_10" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_10" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Secondary water: verification of separation from culinary system</td>
+<td><input type="radio" name="resp_11" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_11" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_11" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Permit acquisition (if plumbing mods require permit)</td>
+<td><input type="radio" name="resp_12" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_12" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_12" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Post-installation water quality testing</td>
+<td><input type="radio" name="resp_13" value="contractor" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_13" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="resp_13" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+</tbody></table></div>
+<div id="s06_resp_extras"></div>
+<button class="add-item-btn" onclick="addItem('s06_resp_extras','Responsibility Item')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Responsibility Item</button>
+<button class="add-item-btn" onclick="addRespRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Responsibility Row</button>
+</div></div>
+</div>
+<div class="section-block" id="s07" data-section="s07">
+  <div class="section-header"><div class="section-number">7</div><h2 class="section-title">Scope Clarity Grid</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> The Scope Clarity Grid eliminates ambiguity about what’s included in the bid. Every item is explicitly Included, Excluded, Owner-provided, or a Change Order. The AI uses this to generate the “Inclusions” and “Exclusions” sections of the bid scope document.</div>
+<div class="field-group"><div class="field-group-header">Scope Clarity</div><div class="field-group-body">
+<div class="table-scroll"><table class="clarity-table">
+<thead><tr><th>Item</th><th>Incl.</th><th>Excl.</th><th>Owner</th><th>C.O.</th></tr></thead>
+<tbody>
+<tr><td>Water testing (lab-grade)</td>
+<td><input type="radio" name="clarity_0" value="included" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_0" value="excluded" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_0" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_0" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Softener unit (supply)</td>
+<td><input type="radio" name="clarity_1" value="included" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_1" value="excluded" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_1" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_1" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Softener installation (plumbing connections)</td>
+<td><input type="radio" name="clarity_2" value="included" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_2" value="excluded" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_2" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_2" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Bypass valve</td>
+<td><input type="radio" name="clarity_3" value="included" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_3" value="excluded" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_3" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_3" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Drain connection for softener</td>
+<td><input type="radio" name="clarity_4" value="included" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_4" value="excluded" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_4" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_4" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Electrical outlet (if not present)</td>
+<td><input type="radio" name="clarity_5" value="included" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_5" value="excluded" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_5" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_5" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Salt and initial startup supplies</td>
+<td><input type="radio" name="clarity_6" value="included" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_6" value="excluded" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_6" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_6" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>RO unit (supply)</td>
+<td><input type="radio" name="clarity_7" value="included" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_7" value="excluded" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_7" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_7" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>RO installation (faucet, tank, connections)</td>
+<td><input type="radio" name="clarity_8" value="included" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_8" value="excluded" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_8" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_8" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>RO refrigerator / ice maker line</td>
+<td><input type="radio" name="clarity_9" value="included" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_9" value="excluded" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_9" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_9" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Whole-house filter unit(s)</td>
+<td><input type="radio" name="clarity_10" value="included" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_10" value="excluded" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_10" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_10" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Filter housing and mounting</td>
+<td><input type="radio" name="clarity_11" value="included" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_11" value="excluded" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_11" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_11" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>UV system (if applicable)</td>
+<td><input type="radio" name="clarity_12" value="included" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_12" value="excluded" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_12" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_12" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Plumbing modifications (loop, manifold, new connections)</td>
+<td><input type="radio" name="clarity_13" value="included" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_13" value="excluded" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_13" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_13" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Permit (if required for plumbing modifications)</td>
+<td><input type="radio" name="clarity_14" value="included" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_14" value="excluded" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_14" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_14" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Iron removal system (pre-treatment before softener)</td>
+<td><input type="radio" name="clarity_15" value="included" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_15" value="excluded" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_15" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_15" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Salt-free conditioner (alternative to traditional softener)</td>
+<td><input type="radio" name="clarity_16" value="included" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_16" value="excluded" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_16" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_16" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Sediment pre-filter system</td>
+<td><input type="radio" name="clarity_17" value="included" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_17" value="excluded" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_17" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_17" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Remineralization filter for RO system</td>
+<td><input type="radio" name="clarity_18" value="included" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_18" value="excluded" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_18" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_18" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Annual maintenance service contract</td>
+<td><input type="radio" name="clarity_19" value="included" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_19" value="excluded" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_19" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_19" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Filter and salt supplies (ongoing)</td>
+<td><input type="radio" name="clarity_20" value="included" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_20" value="excluded" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_20" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_20" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Quarterly water quality testing service</td>
+<td><input type="radio" name="clarity_21" value="included" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_21" value="excluded" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_21" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_21" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Whole-house softener + RO combination system</td>
+<td><input type="radio" name="clarity_22" value="included" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_22" value="excluded" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_22" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_22" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Post-installation water quality verification test</td>
+<td><input type="radio" name="clarity_23" value="included" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_23" value="excluded" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_23" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_23" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Countertop drilling for RO faucet</td>
+<td><input type="radio" name="clarity_24" value="included" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_24" value="excluded" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_24" value="owner" style="width:auto;accent-color:var(--copper);"></td>
+<td><input type="radio" name="clarity_24" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+</tbody></table></div>
+<div id="s07_clarity_extras"></div>
+<button class="add-item-btn" onclick="addItem('s07_clarity_extras','Clarity Item')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Clarity Item</button>
+<button class="add-item-btn" onclick="addClarityRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Clarity Row</button>
+</div></div>
+</div>
+<div class="section-block" id="s08" data-section="s08">
+  <div class="section-header"><div class="section-number">8</div><h2 class="section-title">Utah Compliance Awareness</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Compliance items are educational reference, not legal advice. The AI uses these to flag applicable compliance requirements in the bid scope and ensure the homeowner is aware of Utah-specific regulations that affect water treatment installations.</div>
+<div class="field-group"><div class="field-group-header">Utah Compliance Reference</div><div class="field-group-body">
+<div class="table-scroll"><table class="compliance-table">
+<thead><tr><th style="width:25%">Item</th><th>What You Need to Know</th></tr></thead>
+<tbody>
+<tr><td>Licensing</td><td>Simple softener hookup to existing loop may be exempt. New plumbing connections require S210 license. Complex installations involving plumbing modifications should always use a licensed plumber. Verify with Utah DOPL.</td></tr>
+<tr><td>Utah Hard Water Facts</td><td>Most Wasatch Front water is 15–25+ GPG hard. Well above the 7 GPG threshold where softening is recommended. Hard water shortens water heater life by 25–40% and increases soap/detergent use by 50%+.</td></tr>
+<tr><td>Softener Sizing</td><td>Must be sized for household water usage AND hardness level. Undersized = regenerates too frequently (wastes salt and water). Oversized = water sits too long in resin (bacteria growth risk). Proper sizing is critical.</td></tr>
+<tr><td>Secondary Water</td><td>Utah’s secondary (irrigation) water system must NEVER be connected to a water treatment system. Secondary water is untreated and for outdoor irrigation only. Cross-connection is a code violation.</td></tr>
+<tr><td>Well Water</td><td>Utah well water requires comprehensive testing: bacteria, nitrates, arsenic, TDS, and other contaminants. Utah Division of Drinking Water provides guidelines for private well testing.</td></tr>
+<tr><td>Softener Discharge</td><td>Softener regeneration discharges salt brine. Some Utah municipalities restrict softener discharge to the sewer system. Verify with local water utility before installation.</td></tr>
+<tr><td>RO Waste Water</td><td>RO systems produce 2–4 gallons of waste water per gallon purified. In Utah’s water-conscious environment, this should be considered. Some systems can route waste water to landscape irrigation.</td></tr>
+</tbody></table></div>
+<div id="s08_compliance_extras"></div>
+<button class="add-item-btn" onclick="addItem('s08_compliance_extras','Compliance Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Compliance Note</button></div></div>
+</div>
+<div class="section-block" id="s09" data-section="s09">
+  <div class="section-header"><div class="section-number">9</div><h2 class="section-title">Photo Documentation</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Photos verify field data and provide visual context the AI uses to confirm system sizing, routing, and installation complexity. Each photo serves a specific purpose in bid scope generation. Missing photos may result in assumptions that need field verification.</div>
+<div class="field-group"><div class="field-group-header">Required Photos</div><div class="field-group-body">
+<div class="photo-checklist">
+<div class="photo-item"><input type="checkbox" data-field="photo_01"><span>Water meter and main shutoff valve</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_02"><span>Point of entry piping (where water enters home)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_03"><span>Existing treatment equipment — full unit with label visible</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_04"><span>Existing equipment model/serial number plate (close-up)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_05"><span>Softener loop connection points (if pre-plumbed)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_06"><span>Proposed equipment installation location (wide shot showing space)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_07"><span>Drain connection point for softener/filter discharge</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_08"><span>Electrical outlet near equipment location</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_09"><span>Under-sink area for RO installation (cabinet interior)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_10"><span>Countertop where RO faucet would be installed</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_11"><span>Water heater — label showing type, age, capacity</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_12"><span>Water heater anode rod access point</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_13"><span>Pipe material at main line (close-up showing copper, PEX, etc.)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_14"><span>Water test results / lab report (photo of document)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_15"><span>Secondary water meter / connection (if present — document separation)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_16"><span>Any visible water quality issues (scale buildup, staining, sediment)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_17"><span>Refrigerator location and water line access (if RO connection desired)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_18"><span>Outdoor hose bib locations (for hard water line routing)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_19"><span>Brine tank proposed location</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_20"><span>Any access obstacles (tight spaces, ceiling height, obstructions)</span></div>
+</div>
+<div id="s09_photo_extras"></div>
+<button class="add-item-btn" onclick="addPhotoItem()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Photo Item</button>
+<div id="s09_extras"></div>
+<button class="add-item-btn" onclick="addItem('s09_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button></div></div>
+</div>
+<div class="section-block" id="s10" data-section="s10">
+  <div class="section-header"><div class="section-number">10</div><h2 class="section-title">Signatures &amp; Verification</h2></div>
+<div class="field-group"><div class="field-group-header">Data Collector</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Collector Name</div>
+  <div class="helper-text">Person who collected the data on-site.</div>
+  <textarea data-field="sig_collector_name" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row">
+<div class="field-unit">
+  <div class="field-label">Company</div>
+  <div class="helper-text">Company they represent.</div>
+  <textarea data-field="sig_collector_company" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+<div class="field-unit">
+  <div class="field-label">DOPL License # (S210)</div>
+  <div class="helper-text">Utah S210 plumbing license number if applicable.</div>
+  <textarea data-field="sig_collector_dopl" placeholder="If applicable" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div>
+</div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Data Collector Signature</div></div>
+<div class="field-unit"><div class="field-label">Date</div><div class="helper-text">Date of collection.</div>
+  <input type="date" data-field="sig_collector_date"></div></div>
+<div id="s10_coll_extras"></div>
+<button class="add-item-btn" onclick="addItem('s10_coll_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button></div></div>
+<div class="field-group"><div class="field-group-header">Homeowner Acknowledgment</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Homeowner Name</div>
+  <div class="helper-text">Homeowner acknowledging data accuracy.</div>
+  <textarea data-field="sig_ho_name" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Homeowner Signature</div></div>
+<div class="field-unit"><div class="field-label">Date</div><div class="helper-text">Date of acknowledgment.</div>
+  <input type="date" data-field="sig_ho_date"></div></div>
+<div id="s10_ho_extras"></div>
+<button class="add-item-btn" onclick="addItem('s10_ho_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button></div></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> GPS coordinates and timestamp are captured automatically on save. This proves data was collected on-site at the property.</div>
+</div>
+</div>
+<footer class="document-footer">
+  <span>Water Treatment &amp; Softening (F-05) Field Data Collection v1.0</span>
+  <span>UtahBidScopes.com</span>
+  <span>&copy; 2026 Utah Home and Garden Ltd Co.</span>
+</footer>
+<div class="export-overlay" id="exportOverlay">
+  <div class="export-panel">
+    <div class="export-title">Save &amp; Export</div>
+    <div class="export-subtitle" id="exportSummary">Completeness summary loading...</div>
+    <div class="gap-list" id="gapList" style="display:none"></div>
+    <div class="export-option" onclick="saveJSON()">
+      <div class="export-icon json">{ }</div>
+      <div class="export-text"><h3>Save Project Data (.ubsfield)</h3><p>Structured data file. Reload anytime to continue.</p></div>
+    </div>
+    <div class="export-option" onclick="exportPDF()">
+      <div class="export-icon pdf">PDF</div>
+      <div class="export-text"><h3>Export as PDF</h3><p>Clean, print-ready PDF with all fields and helper text.</p></div>
+    </div>
+    <button class="export-cancel" onclick="closeExport()">Cancel</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+
+// AUTO-GROW for textareas
+function autoGrow(e){var t=e.target||e;t.style.height='auto';t.style.height=t.scrollHeight+'px';}
+document.addEventListener('input',function(e){if(e.target.tagName==='TEXTAREA'){autoGrow(e);}});
+
+// Auto-size all textareas on load
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('textarea').forEach(function(ta){
+    if(ta.value) autoGrow({target:ta});
+  });
+});
+
+// HELPERS TOGGLE
+var helpersOn=false;
+function toggleHelpers(){
+  helpersOn=!helpersOn;
+  document.body.classList.toggle('helpers-visible',helpersOn);
+  document.getElementById('helperBtn').textContent=helpersOn?'Hide Helpers':'Show Helpers';
+  document.getElementById('helperBtn').classList.toggle('active',helpersOn);
+}
+
+// PROGRESS
+function updateProgress(){
+  var sections=document.querySelectorAll('.section-block');
+  var bar=document.getElementById('progressBar');
+  bar.innerHTML='';
+  var total=0,filled=0;
+  sections.forEach(function(sec){
+    var inputs=sec.querySelectorAll('input[data-field],select[data-field],textarea[data-field]');
+    var secFilled=false;
+    inputs.forEach(function(i){
+      if(i.type==='checkbox'||i.type==='radio'){
+        if(i.checked){secFilled=true;filled++;}
+        total++;
+      } else if(i.tagName==='SELECT'){
+        total++;
+        if(i.selectedIndex>0){secFilled=true;filled++;}
+      } else {
+        total++;
+        if(i.value&&i.value.trim()){secFilled=true;filled++;}
+      }
+    });
+    var pip=document.createElement('div');
+    pip.className='progress-pip'+(secFilled?' filled':'');
+    bar.appendChild(pip);
+  });
+  var pct=total?Math.round(filled/total*100):0;
+  document.getElementById('progressText').textContent=pct+'%';
+}
+document.addEventListener('input',updateProgress);
+document.addEventListener('change',updateProgress);
+setTimeout(updateProgress,500);
+
+// TOAST
+function showToast(msg,type){
+  var t=document.getElementById('toast');
+  t.textContent=msg;t.className='toast '+type;
+  setTimeout(function(){t.className='toast';},3000);
+}
+
+// ADDED ITEM COUNTER
+var addedCount=0;
+
+// ADD GENERIC ITEM
+function addItem(containerId,label){
+  addedCount++;
+  var id=addedCount;
+  var c=document.getElementById(containerId);
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;';
+  var mid=document.createElement('div');mid.style.flex='1';
+  var lbl=document.createElement('div');lbl.className='field-label';lbl.textContent='Custom '+label;
+  var ta=document.createElement('textarea');ta.setAttribute('data-field','added_'+containerId+'_'+id);ta.placeholder=label+' details';ta.rows=2;
+  ta.style.cssText='resize:vertical;min-height:40px;width:100%;';ta.addEventListener('input',autoGrow);
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};
+  mid.appendChild(lbl);mid.appendChild(ta);
+  wrap.appendChild(mid);wrap.appendChild(rm);
+  div.appendChild(wrap);c.appendChild(div);
+  updateProgress();
+}
+
+// ADD SCOPE ROW (checkbox + item + notes)
+function addScopeRow(tableId,extrasId){
+  addedCount++;
+  var id=addedCount;
+  var c=document.getElementById(extrasId);
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;';
+  var chk=document.createElement('input');chk.type='checkbox';chk.setAttribute('data-field','added_scope_'+id+'_chk');chk.style.cssText='width:auto;accent-color:var(--copper);margin-top:12px;';
+  var mid=document.createElement('div');mid.style.flex='1';
+  var lbl=document.createElement('div');lbl.className='field-label';lbl.textContent='Custom Scope Item';
+  var ta1=document.createElement('textarea');ta1.setAttribute('data-field','added_scope_'+id+'_item');ta1.placeholder='Scope item description';ta1.rows=1;ta1.style.cssText='margin-bottom:6px;resize:vertical;min-height:30px;width:100%;';ta1.addEventListener('input',autoGrow);
+  var ta2=document.createElement('textarea');ta2.setAttribute('data-field','added_scope_'+id+'_note');ta2.placeholder='Notes / specifications';ta2.rows=2;ta2.style.cssText='resize:vertical;min-height:40px;width:100%;';ta2.addEventListener('input',autoGrow);
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};
+  mid.appendChild(lbl);mid.appendChild(ta1);mid.appendChild(ta2);
+  wrap.appendChild(chk);wrap.appendChild(mid);wrap.appendChild(rm);
+  div.appendChild(wrap);c.appendChild(div);
+  updateProgress();
+}
+
+// ADD RESPONSIBILITY ROW
+function addRespRow(){
+  addedCount++;
+  var name='added_resp_'+addedCount;
+  var c=document.getElementById('s06_resp_extras');
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;flex-wrap:wrap;';
+  var ta=document.createElement('textarea');ta.setAttribute('data-field',name+'_item');ta.placeholder='Responsibility item';ta.rows=1;ta.style.cssText='flex:1;min-width:200px;resize:vertical;min-height:30px;';ta.addEventListener('input',autoGrow);
+  var radios='<label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="contractor" style="width:auto;accent-color:var(--copper);"> Contractor</label><label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="owner" style="width:auto;accent-color:var(--copper);"> Owner</label><label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="shared" style="width:auto;accent-color:var(--copper);"> Shared</label>';
+  var radioWrap=document.createElement('div');radioWrap.style.cssText='display:flex;gap:8px;align-items:center;';radioWrap.innerHTML=radios;
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(ta);wrap.appendChild(radioWrap);wrap.appendChild(rm);
+  div.appendChild(wrap);c.appendChild(div);
+  updateProgress();
+}
+
+// ADD CLARITY ROW
+function addClarityRow(){
+  addedCount++;
+  var name='added_clarity_'+addedCount;
+  var c=document.getElementById('s07_clarity_extras');
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;flex-wrap:wrap;';
+  var ta=document.createElement('textarea');ta.setAttribute('data-field',name+'_item');ta.placeholder='Scope item';ta.rows=1;ta.style.cssText='flex:1;min-width:200px;resize:vertical;min-height:30px;';ta.addEventListener('input',autoGrow);
+  var radios='<label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="included" style="width:auto;accent-color:var(--copper);"> Incl.</label><label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="excluded" style="width:auto;accent-color:var(--copper);"> Excl.</label><label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="owner" style="width:auto;accent-color:var(--copper);"> Owner</label><label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="change_order" style="width:auto;accent-color:var(--copper);"> C.O.</label>';
+  var radioWrap=document.createElement('div');radioWrap.style.cssText='display:flex;gap:8px;align-items:center;flex-wrap:wrap;';radioWrap.innerHTML=radios;
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(ta);wrap.appendChild(radioWrap);wrap.appendChild(rm);
+  div.appendChild(wrap);c.appendChild(div);
+  updateProgress();
+}
+
+// ADD PHOTO ITEM
+function addPhotoItem(){
+  addedCount++;
+  var id=addedCount;
+  var c=document.getElementById('s09_photo_extras');
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;';
+  var chk=document.createElement('input');chk.type='checkbox';chk.setAttribute('data-field','added_photo_'+id+'_chk');chk.style.cssText='width:auto;accent-color:var(--copper);margin-top:8px;';
+  var ta=document.createElement('textarea');ta.setAttribute('data-field','added_photo_'+id+'_desc');ta.placeholder='Photo description';ta.rows=1;ta.style.cssText='flex:1;resize:vertical;min-height:34px;overflow:hidden;';ta.addEventListener('input',autoGrow);
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(chk);wrap.appendChild(ta);wrap.appendChild(rm);
+  div.appendChild(wrap);c.appendChild(div);
+  updateProgress();
+}
+
+// CLEAR ALL
+function clearAll(){
+  if(!confirm('Clear all fields? This cannot be undone.'))return;
+  document.querySelectorAll('input[data-field],select[data-field],textarea[data-field]').forEach(function(el){
+    if(el.type==='checkbox'||el.type==='radio') el.checked=false;
+    else if(el.tagName==='SELECT') el.selectedIndex=0;
+    else el.value='';
+  });
+  document.querySelectorAll('input[type="radio"]').forEach(function(el){el.checked=false;});
+  document.querySelectorAll('.added-item').forEach(function(el){el.remove();});
+  updateProgress();
+  showToast('All fields cleared','success');
+}
+
+// FILENAME BASE
+function getFilenameBase(){
+  var addr=document.querySelector('[data-field="property_address"]');
+  var dt=document.querySelector('[data-field="doc_date"]');
+  var base='UBS-F05';
+  if(addr&&addr.value&&addr.value.trim()) base+='-'+addr.value.trim().replace(/[^a-zA-Z0-9]/g,'_').substring(0,30);
+  if(dt&&dt.value) base+='-'+dt.value;
+  return base;
+}
+
+// EXPORT
+function openExport(){
+  var gaps=buildGaps();
+  var summary=document.getElementById('exportSummary');
+  var gl=document.getElementById('gapList');
+  if(gaps.length===0){
+    summary.textContent='All critical fields captured. Ready for AI processing.';
+    gl.style.display='none';
+  } else {
+    summary.textContent=gaps.length+' gap'+(gaps.length>1?'s':'')+' detected. The AI will mark affected sections TBD:';
+    gl.innerHTML=gaps.map(function(g){return '\u26A0 '+g;}).join('<br>');
+    gl.style.display='block';
+  }
+  document.getElementById('exportOverlay').classList.add('show');
+}
+function closeExport(){document.getElementById('exportOverlay').classList.remove('show');}
+
+function buildGaps(){
+  var gaps=[];
+  var chk=function(fid,msg){
+    var el=document.querySelector('[data-field="'+fid+'"]');
+    if(!el)return;
+    if(el.tagName==='SELECT'){if(el.selectedIndex<=0)gaps.push(msg);}
+    else if(!el.value||!el.value.trim())gaps.push(msg);
+  };
+  chk('property_address','Property address not captured \u2014 document cannot be linked to a specific property.');
+  chk('water_source','Water source not captured \u2014 cannot determine testing requirements or system type. Entire scope will be marked TBD.');
+  chk('hardness_gpg','Water hardness (GPG) not captured \u2014 softener grain capacity cannot be sized. Softener section marked TBD.');
+  chk('tds_ppm','TDS level not captured \u2014 RO system capacity and membrane specification cannot be determined. RO section marked TBD.');
+  chk('iron_type','Iron content/type not captured \u2014 cannot determine if pre-treatment iron filter is needed. Iron removal scope excluded.');
+  chk('flow_rate','Flow rate at point of entry not captured \u2014 whole-house system sizing cannot be verified. Pressure drop calculation cannot be performed.');
+  chk('household_size','Household size not captured \u2014 daily water usage cannot be estimated. All system sizing marked approximate.');
+  chk('water_heater_type','Water heater type not captured \u2014 post-softener anode rod impact cannot be assessed.');
+  chk('drain_available','Drain availability not captured \u2014 softener regeneration and backwash discharge routing cannot be scoped.');
+  chk('softener_loop','Softener loop status not captured \u2014 cannot determine if new plumbing connections are required. Installation scope marked TBD.');
+  chk('pipe_material','Pipe material not captured \u2014 corrosion impact of softened water on copper piping cannot be flagged.');
+  chk('secondary_water','Secondary water status not captured \u2014 cross-connection risk cannot be assessed.');
+  chk('existing_system','Existing equipment not documented \u2014 cannot determine replace vs. supplement scope.');
+  chk('primary_concern','Primary concern not captured \u2014 system recommendation priority cannot be determined.');
+  chk('treatment_goal','Treatment goal not captured \u2014 system type cannot be recommended.');
+  chk('budget_range','Budget range not captured \u2014 scope recommendations cannot be calibrated to budget.');
+  chk('disinfection_type','Chlorine/chloramine type not captured \u2014 carbon filter specification cannot be determined.');
+  // Check if any scope sections have zero checks
+  var scopeIds=["scope_a","scope_b","scope_c","scope_d","scope_e"];
+  var scopeNames=["Water Testing","Water Softener","Reverse Osmosis","Whole-House Filtration","Completion & Commissioning"];
+  scopeIds.forEach(function(sid,idx){
+    var checks=document.querySelectorAll('[data-field^="'+sid+'_"][data-field$="_chk"]:checked');
+    if(checks.length===0) gaps.push('No scope items checked in '+scopeNames[idx]+' \u2014 entire section will be excluded from bid scope.');
+  });
+  return gaps;
+}
+
+// SAVE JSON
+function saveJSON(){
+  var data={version:'1.0',trade:'Water Treatment & Softening (F-05)',timestamp:new Date().toISOString(),fields:{},checkboxGroups:{},radioGroups:{},addedItems:{}};
+  if(navigator.geolocation){
+    try{navigator.geolocation.getCurrentPosition(function(pos){
+      data.gps={lat:pos.coords.latitude,lng:pos.coords.longitude,accuracy:pos.coords.accuracy};
+    });}catch(e){}
+  }
+  document.querySelectorAll('input[data-field],select[data-field],textarea[data-field]').forEach(function(el){
+    var f=el.getAttribute('data-field');
+    if(el.type==='checkbox') data.fields[f]=el.checked;
+    else if(el.type==='radio'){if(el.checked) data.fields[f]=el.value;}
+    else if(el.tagName==='SELECT') data.fields[f]={selectedIndex:el.selectedIndex,value:el.value};
+    else data.fields[f]=el.value;
+  });
+  document.querySelectorAll('input[type="radio"]:checked').forEach(function(el){
+    if(el.name) data.radioGroups[el.name]=el.value;
+  });
+  document.querySelectorAll('[id$="_extras"]').forEach(function(container){
+    if(container.children.length>0){
+      var items=[];
+      container.querySelectorAll('.added-item').forEach(function(item){
+        var inputs={};
+        item.querySelectorAll('input,textarea,select').forEach(function(inp){
+          var f=inp.getAttribute('data-field')||inp.name||'';
+          if(inp.type==='checkbox') inputs[f]=inp.checked;
+          else if(inp.type==='radio'){if(inp.checked) inputs[f]=inp.value;}
+          else inputs[f]=inp.value;
+        });
+        items.push(inputs);
+      });
+      if(items.length) data.addedItems[container.id]=items;
+    }
+  });
+  var fn=getFilenameBase()+'.ubsfield';
+  var jsonStr=JSON.stringify(data,null,2);
+  closeExport();
+  downloadFile(jsonStr,fn);
+}
+
+// DOWNLOAD FILE (with Samsung/Android fallbacks)
+function downloadFile(jsonStr,fn){
+  var isMobile=/Android|iPhone|iPad|iPod|Samsung/i.test(navigator.userAgent)||window.innerWidth<768;
+  if(!isMobile){
+    try{
+      var blob=new Blob([jsonStr],{type:'application/json'});
+      var url=URL.createObjectURL(blob);
+      var a=document.createElement('a');a.href=url;a.download=fn;
+      document.body.appendChild(a);a.click();
+      setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url);},1000);
+      showToast('Saved: '+fn,'success');
+      return;
+    }catch(e){}
+  }
+  mobileSave(jsonStr,fn);
+}
+
+function mobileSave(jsonStr,fn){
+  // Strategy 1: Web Share API
+  if(navigator.share&&navigator.canShare){
+    try{
+      var file=new File([jsonStr],fn,{type:'application/json'});
+      if(navigator.canShare({files:[file]})){
+        navigator.share({files:[file],title:'UtahBidScopes Field Data'}).then(function(){
+          showToast('Shared successfully','success');
+        }).catch(function(){
+          mobileSaveFallback(jsonStr,fn);
+        });
+        return;
+      }
+    }catch(e){}
+  }
+  mobileSaveFallback(jsonStr,fn);
+}
+
+function mobileSaveFallback(jsonStr,fn){
+  // Strategy 2: data URI
+  try{
+    var a=document.createElement('a');
+    a.href='data:application/json;charset=utf-8,'+encodeURIComponent(jsonStr);
+    a.download=fn;a.style.display='none';
+    document.body.appendChild(a);a.click();
+    document.body.removeChild(a);
+    showToast('Saved: '+fn,'success');
+    return;
+  }catch(e){}
+  // Strategy 3: window.open with copy/email
+  var w=window.open('','_blank');
+  if(w){
+    w.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+fn+'</title>'+
+    '<style>*{margin:0;padding:0;box-sizing:border-box;}body{font-family:-apple-system,sans-serif;padding:20px;background:#f5f7f9;}'+
+    '.header{background:#3b82b6;color:#fff;padding:16px 20px;border-radius:8px 8px 0 0;font-weight:600;font-size:16px;}'+
+    '.actions{background:#fff;padding:16px 20px;border-bottom:1px solid #e0e0e0;display:flex;gap:10px;flex-wrap:wrap;}'+
+    '.btn{padding:12px 24px;border:none;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer;flex:1;min-width:140px;text-align:center;}'+
+    '.btn-copy{background:#3b82b6;color:#fff;}.btn-copy:active{background:#2a6a9a;}'+
+    '.btn-email{background:#4d5d6b;color:#fff;}.btn-email:active{background:#3a4a58;}'+
+    '.msg{padding:12px 20px;background:#e8f5e9;color:#2e7d32;font-size:14px;display:none;font-weight:500;}'+
+    '.instructions{background:#fff;padding:16px 20px;font-size:13px;color:#666;border-bottom:1px solid #e0e0e0;}'+
+    '.instructions b{color:#333;}'+
+    '.data{background:#fff;padding:16px 20px;border-radius:0 0 8px 8px;overflow:auto;max-height:50vh;}'+
+    'pre{font-size:11px;white-space:pre-wrap;word-break:break-all;color:#333;user-select:all;-webkit-user-select:all;}</style></head>'+
+    '<body><div class="header">\u2705 '+fn+'</div>'+
+    '<div class="actions">'+
+    '<button class="btn btn-copy" onclick="copyData()">\uD83D\uDCCB Copy to Clipboard</button>'+
+    '<button class="btn btn-email" onclick="emailData()">\uD83D\uDCE7 Email to Myself</button>'+
+    '</div>'+
+    '<div class="msg" id="msg">Copied! Paste into a file and save as .ubsfield</div>'+
+    '<div class="instructions"><b>Samsung users:</b> Tap <b>Copy</b> above, then paste into Notes, Google Drive, or an email. The file extension should be <b>.ubsfield</b> \u2014 you can rename it later. Or use <b>Email</b> to send it to yourself.</div>'+
+    '<div class="data"><pre id="jsonData">'+jsonStr.replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</pre></div>'+
+    '<script>'+
+    'function copyData(){var t=document.getElementById("jsonData").textContent;navigator.clipboard.writeText(t).then(function(){document.getElementById("msg").style.display="block";setTimeout(function(){document.getElementById("msg").style.display="none";},3000);}).catch(function(){var r=document.createRange();r.selectNode(document.getElementById("jsonData"));window.getSelection().removeAllRanges();window.getSelection().addRange(r);document.execCommand("copy");document.getElementById("msg").style.display="block";});}'+
+    'function emailData(){var t=document.getElementById("jsonData").textContent;var s="UtahBidScopes Field Data - Water Treatment";var b=encodeURIComponent(t);window.location.href="mailto:?subject="+encodeURIComponent(s)+"&body="+b;}'+
+    '<\/script></body></html>');
+    w.document.close();
+    showToast('Save page opened \u2014 copy or email your data','success');
+  } else {
+    // Strategy 4: clipboard
+    navigator.clipboard.writeText(jsonStr).then(function(){
+      showToast('Data copied to clipboard \u2014 paste into a file and save as .ubsfield','success');
+    }).catch(function(){
+      showToast('Please allow popups for this site and try again','error');
+    });
+  }
+}
+
+// EXPORT PDF
+function exportPDF(){
+  closeExport();
+  document.body.classList.add('helpers-visible');
+  setTimeout(function(){
+    try{window.print();}catch(e){showToast('Use your browser\'s Share or Print option to save as PDF','error');}
+  },500);
+}
+
+// LOAD FROM FILE
+function loadFromFile(event){
+  var file=event.target.files[0];
+  if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(e){
+    try{
+      var data=JSON.parse(e.target.result);
+      // Restore fields
+      if(data.fields){
+        Object.keys(data.fields).forEach(function(f){
+          var el=document.querySelector('[data-field="'+f+'"]');
+          if(!el)return;
+          var val=data.fields[f];
+          if(el.type==='checkbox') el.checked=!!val;
+          else if(el.type==='radio') el.checked=(el.value===val);
+          else if(el.tagName==='SELECT'){
+            if(typeof val==='object'&&val.selectedIndex!==undefined) el.selectedIndex=val.selectedIndex;
+            else el.value=val;
+          } else {
+            el.value=val||'';
+            if(el.tagName==='TEXTAREA') autoGrow({target:el});
+          }
+        });
+      }
+      // Restore radio groups
+      if(data.radioGroups){
+        Object.keys(data.radioGroups).forEach(function(name){
+          var radio=document.querySelector('input[type="radio"][name="'+name+'"][value="'+data.radioGroups[name]+'"]');
+          if(radio) radio.checked=true;
+        });
+      }
+      // Restore added items
+      if(data.addedItems){
+        Object.keys(data.addedItems).forEach(function(containerId){
+          var items=data.addedItems[containerId];
+          items.forEach(function(itemData){
+            // Determine type from container ID
+            if(containerId.indexOf('photo')>-1) addPhotoItem();
+            else if(containerId.indexOf('scope_a_extras')>-1||containerId.indexOf('scope_b_extras')>-1||containerId.indexOf('scope_c_extras')>-1||containerId.indexOf('scope_d_extras')>-1||containerId.indexOf('scope_e_extras')>-1){
+              var tableId=containerId.replace('_extras','');
+              addScopeRow(tableId,containerId);
+            }
+            else if(containerId==='s06_resp_extras') addRespRow();
+            else if(containerId==='s07_clarity_extras') addClarityRow();
+            else {
+              var lbl=containerId.replace(/_extras$/,'').replace(/^s\d+_/,'');
+              addItem(containerId,lbl||'Item');
+            }
+            // Fill in the last added item
+            var container=document.getElementById(containerId);
+            if(container&&container.lastElementChild){
+              var lastItem=container.lastElementChild;
+              Object.keys(itemData).forEach(function(f){
+                var inp=lastItem.querySelector('[data-field="'+f+'"]')||lastItem.querySelector('[name="'+f+'"]');
+                if(!inp){
+                  // Try matching by partial
+                  lastItem.querySelectorAll('input,textarea,select').forEach(function(el){
+                    var df=el.getAttribute('data-field')||el.name||'';
+                    if(df&&df===f) inp=el;
+                  });
+                }
+                if(inp){
+                  if(inp.type==='checkbox') inp.checked=!!itemData[f];
+                  else if(inp.type==='radio') inp.checked=(inp.value===itemData[f]);
+                  else{
+                    inp.value=itemData[f]||'';
+                    if(inp.tagName==='TEXTAREA') autoGrow({target:inp});
+                  }
+                }
+              });
+            }
+          });
+        });
+      }
+      updateProgress();
+      showToast('Loaded: '+file.name,'success');
+    }catch(err){
+      showToast('Error loading file: '+err.message,'error');
+    }
+  };
+  reader.readAsText(file);
+  event.target.value='';
+}
+
+// SECTION NAV ACTIVE STATE
+window.addEventListener('scroll',function(){
+  var sections=document.querySelectorAll('.section-block');
+  var links=document.querySelectorAll('.section-nav a');
+  var current='';
+  sections.forEach(function(s){
+    if(window.scrollY>=s.offsetTop-120) current=s.id;
+  });
+  links.forEach(function(l){
+    l.classList.toggle('active',l.getAttribute('href')==='#'+current);
+  });
+});
+
+</script>
+</body></html>

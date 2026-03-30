@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Utah Bid Scopes — Tile & Stone Flooring (L-02) Field Data Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--copper:#3b82b6;--copper-light:#5a9fd4;--copper-glow:rgba(59,130,182,0.08);--charcoal:#4d5d6b;--cream:#f5f7f9;--warm-white:#ffffff;--sand:#e8ecf0;--sand-light:#f0f3f6;--stone:#b8c4ce;--text-primary:#2c3338;--text-secondary:#5f6b73;--text-helper:#8b959e;--field-bg:#ffffff;--field-border:#d1d7dd;--section-divider:#e8ecf0;--alert-bg:#f0f6fc;--alert-border:#3b82b6;}
+@media print{.no-print{display:none!important;}.helper-text{display:block!important;font-size:8pt;color:#666;}.document-header,.field-group-header,.ai-note,.photo-item,.document-footer{-webkit-print-color-adjust:exact;print-color-adjust:exact;}.add-item-btn,.remove-row-btn,.remove-item-btn{display:none!important;}.toast,.export-overlay{display:none!important;}input::placeholder,textarea::placeholder{color:transparent!important;}}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'IBM Plex Sans',sans-serif;font-weight:400;font-size:14px;line-height:1.55;color:var(--text-primary);background:var(--sand-light);}
+.document-container{max-width:900px;margin:0 auto;background:var(--warm-white);box-shadow:0 2px 40px rgba(0,0,0,0.08);}
+.document-header{background:var(--warm-white);padding:40px 48px 36px;position:relative;overflow:hidden;border-bottom:3px solid var(--copper);}
+.document-header::before{content:'';position:absolute;top:0;right:0;width:260px;height:100%;background:linear-gradient(135deg,transparent 40%,rgba(59,130,182,0.04));pointer-events:none;}
+.brand-line{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--copper);margin-bottom:14px;}
+.document-title{font-family:'DM Serif Display',serif;font-size:32px;font-weight:400;line-height:1.2;color:var(--copper);margin-bottom:8px;}
+.document-subtitle{font-size:14px;font-weight:300;color:var(--text-secondary);max-width:520px;}
+.doc-id-strip{display:flex;gap:24px;margin-top:20px;padding-top:16px;border-top:1px solid var(--section-divider);flex-wrap:wrap;}
+.doc-id-item{font-family:'IBM Plex Mono',monospace;font-size:11px;flex-shrink:0;}
+.doc-id-item:last-child{flex:1;}
+.doc-id-item label{color:var(--text-secondary);display:block;margin-bottom:2px;}
+.doc-id-item input{color:var(--text-primary);background:transparent;border:none;border-bottom:1px solid var(--field-border);font-family:inherit;font-size:inherit;padding:2px 0;width:140px;outline:none;}
+.doc-id-item:last-child input{width:100%;}
+.doc-id-item input::placeholder{color:var(--text-helper);}
+.doc-id-item input:focus{border-bottom-color:var(--copper);}
+.toolbar{position:sticky;top:0;z-index:100;background:var(--warm-white);border-bottom:1px solid var(--section-divider);padding:8px 24px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.tb{font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;padding:6px 14px;border:1px solid var(--field-border);border-radius:4px;background:var(--warm-white);color:var(--text-secondary);cursor:pointer;transition:all 0.15s;white-space:nowrap;}
+.tb:hover{border-color:var(--copper);color:var(--copper);}
+.tb.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.tb-save{background:var(--copper);color:#fff;border-color:var(--copper);}
+.tb-save:hover{background:#2d6da0;}
+.progress-bar{display:flex;gap:3px;align-items:center;margin-left:auto;}
+.progress-pip{width:8px;height:8px;border-radius:50%;background:var(--sand);transition:background 0.3s;}
+.progress-pip.filled{background:var(--copper);}
+.progress-text{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--stone);margin-left:6px;}
+.section-nav{position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:4px;max-height:80vh;overflow-y:auto;}
+.section-nav a{display:block;width:28px;height:28px;border-radius:50%;background:var(--warm-white);border:1px solid var(--section-divider);color:var(--text-secondary);font-size:10px;font-weight:600;text-align:center;line-height:28px;text-decoration:none;transition:all 0.15s;}
+.section-nav a:hover,.section-nav a.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.content-area{padding:0 48px 48px;}
+.section-block{padding-top:32px;}
+.section-header{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--copper);margin-bottom:20px;}
+.section-number{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--copper);background:var(--copper-glow);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.section-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--charcoal);}
+.field-group{margin-bottom:24px;border:1px solid var(--section-divider);border-radius:6px;overflow:hidden;}
+.field-group-header{background:var(--copper);color:#fff;padding:10px 16px;font-weight:600;font-size:13px;letter-spacing:0.3px;}
+.field-group-body{padding:16px;}
+.field-row{display:flex;gap:16px;margin-bottom:12px;}
+.field-unit{flex:1;min-width:140px;}
+.field-label{font-size:12px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:4px;}
+.helper-text{display:none;font-size:11px;color:var(--text-helper);margin-top:2px;font-style:italic;margin-bottom:4px;}
+.helpers-visible .helper-text{display:block;}
+input,select,textarea{width:100%;padding:8px 10px;font-family:'IBM Plex Sans',sans-serif;font-size:13px;border:1px solid var(--field-border);border-radius:4px;background:var(--field-bg);color:var(--text-primary);transition:border-color 0.15s,box-shadow 0.15s;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--copper);box-shadow:0 0 0 3px rgba(59,130,182,0.1);}
+textarea{resize:vertical;min-height:60px;overflow:auto;}
+.photo-checklist{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.photo-item{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;background:var(--cream);border-radius:5px;border:1px solid var(--section-divider);}
+.photo-item input[type=checkbox]{accent-color:var(--copper);margin-top:3px;width:auto;}
+.ai-note{background:var(--alert-bg);border-left:3px solid var(--alert-border);padding:10px 14px;margin:12px 0;border-radius:0 5px 5px 0;font-size:12px;color:var(--text-secondary);}
+.ai-note strong{color:var(--copper);font-size:11px;text-transform:uppercase;letter-spacing:0.5px;}
+.warn-box{background:#fff8e1;border-left:3px solid #f59e0b;padding:12px 16px;border-radius:0 6px 6px 0;font-size:12px;color:#78350f;margin:12px 0;}
+.warn-box strong{display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;color:#d97706;}
+.scope-table{width:100%;border-collapse:collapse;font-size:13px;}
+.scope-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.scope-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.scope-table tr:hover{background:var(--copper-glow);}
+.scope-table input[type=checkbox]{accent-color:var(--copper);width:auto;}
+.scope-table textarea{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-height:60px;resize:vertical;overflow:auto;}
+.scope-table td:first-child{min-width:34px;width:34px;}
+.scope-table td:nth-child(2){min-width:240px;}
+.scope-table td:nth-child(3){min-width:220px;}
+.resp-table{width:100%;border-collapse:collapse;font-size:13px;}
+.resp-table th{text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.resp-table th:first-child{text-align:left;}
+.resp-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:middle;}
+.resp-table td:not(:first-child){text-align:center;}
+.resp-table input[type=radio]{accent-color:var(--copper);width:auto;}
+.clarity-card{border:1px solid var(--section-divider);border-radius:6px;margin-bottom:10px;overflow:hidden;}
+.clarity-card-title{background:var(--cream);padding:9px 14px;font-size:13px;font-weight:500;color:var(--charcoal);border-bottom:1px solid var(--section-divider);}
+.clarity-row{display:flex;flex-wrap:wrap;}
+.clarity-cell{flex:1;min-width:80px;padding:10px 14px;display:flex;flex-direction:column;align-items:center;gap:5px;border-right:1px solid var(--section-divider);}
+.clarity-cell:last-child{border-right:none;}
+.clarity-cell span{font-size:10px;color:var(--text-secondary);font-weight:600;text-transform:uppercase;letter-spacing:0.4px;}
+.clarity-cell input[type=checkbox]{accent-color:var(--copper);width:18px;height:18px;}
+.measure-table{width:100%;border-collapse:collapse;font-size:13px;}
+.measure-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.measure-table td{padding:6px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.measure-table td:first-child{min-width:140px;}
+.measure-table td:nth-child(2),.measure-table td:nth-child(3),.measure-table td:nth-child(4){min-width:70px;}
+.measure-table td:nth-child(5){min-width:110px;}
+.measure-table td:last-child{min-width:180px;}
+.measure-table input[type=number]{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;}
+.measure-table select{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;}
+.measure-table textarea{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;min-height:60px;resize:vertical;overflow:auto;}
+.add-item-btn{display:flex;align-items:center;gap:6px;margin-top:12px;padding:8px 16px;font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;color:var(--copper);background:transparent;border:1px dashed var(--copper);border-radius:5px;cursor:pointer;transition:all 0.15s;width:100%;justify-content:center;}
+.add-item-btn:hover{background:var(--copper-glow);border-style:solid;}
+.add-item-btn svg{width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2;}
+.remove-row-btn,.remove-item-btn{background:none;border:none;color:#c0392b;cursor:pointer;font-size:16px;padding:2px 6px;opacity:0.4;transition:opacity 0.15s;line-height:1;}
+.remove-row-btn:hover,.remove-item-btn:hover{opacity:1;}
+.added-item{border:1px solid var(--section-divider);border-radius:5px;padding:14px 16px;margin-top:10px;background:var(--cream);animation:slideIn 0.2s ease;}
+@keyframes slideIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+.sig-line{border-bottom:1px solid var(--charcoal);min-height:36px;margin:8px 0 4px;width:100%;}
+.sig-label{font-size:10px;color:var(--text-helper);text-transform:uppercase;letter-spacing:0.5px;}
+.export-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;justify-content:center;align-items:center;}
+.export-overlay.show{display:flex;}
+.export-panel{background:#fff;border-radius:10px;padding:32px;max-width:480px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.3);max-height:90vh;overflow-y:auto;}
+.export-title{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:8px;}
+.export-subtitle{font-size:13px;color:var(--text-secondary);margin-bottom:20px;}
+.gap-list{max-height:200px;overflow-y:auto;font-size:12px;color:#c0392b;margin:8px 0 16px;padding:8px;background:#fef6f6;border-radius:5px;line-height:1.6;}
+.export-option{display:flex;gap:14px;padding:14px;border:1px solid var(--section-divider);border-radius:8px;cursor:pointer;transition:all 0.15s;margin-bottom:10px;}
+.export-option:hover{border-color:var(--copper);background:var(--copper-glow);}
+.export-icon{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0;}
+.export-icon.json{background:#e8f5e9;color:#2e7d32;}
+.export-icon.pdf{background:#fce4ec;color:#c62828;}
+.export-text h3{font-size:14px;margin-bottom:2px;}
+.export-text p{font-size:12px;color:var(--text-secondary);}
+.export-cancel{width:100%;padding:10px;border:1px solid var(--section-divider);border-radius:6px;background:transparent;color:var(--text-secondary);cursor:pointer;font-size:13px;margin-top:6px;}
+.toast{position:fixed;bottom:24px;right:24px;padding:12px 20px;border-radius:6px;color:#fff;font-size:13px;font-weight:500;z-index:300;animation:slideIn 0.3s ease;display:none;}
+.toast.success{background:#2e7d32;display:block;}
+.toast.error{background:#c62828;display:block;}
+.document-footer{padding:24px 48px;background:var(--cream);color:var(--text-secondary);font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:2px solid var(--copper);}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px;}
+select{min-width:0;max-width:100%;}
+td select,td input,td textarea{min-width:60px;}
+.option-grid{display:flex;flex-wrap:wrap;gap:8px;}
+.option-grid label{display:flex;align-items:center;gap:6px;font-size:13px;padding:7px 14px;border:1px solid var(--field-border);border-radius:4px;cursor:pointer;transition:all 0.15s;background:var(--field-bg);}
+.option-grid label:hover{border-color:var(--copper);background:var(--copper-glow);}
+.option-grid input[type=checkbox],.option-grid input[type=radio]{accent-color:var(--copper);width:auto;}
+@media(max-width:768px){.document-header{padding:28px 24px 24px;}.document-title{font-size:24px;}.content-area{padding:0 16px 32px;}.field-row{flex-direction:column;}.photo-checklist{grid-template-columns:1fr;}.section-nav{display:none;}.document-footer{flex-direction:column;padding:20px 24px;}.doc-id-strip{gap:16px;}.doc-id-item input{width:120px;}.clarity-row{flex-direction:column;}.clarity-cell{flex-direction:row;justify-content:space-between;border-right:none;border-bottom:1px solid var(--section-divider);}}
+</style></head>
+<body><div class="document-container" id="docContainer">
+<header class="document-header">
+  <div class="brand-line">UtahBidScopes&#x2122; by UtahHomeandGarden.com</div>
+  <h1 class="document-title">Tile &amp; Stone Flooring &#x2014; Field Data Collection</h1>
+  <p class="document-subtitle">Category L-02 | Utah License: R100 / S220. Ceramic, porcelain, natural stone, large-format tile, mosaic, and heated tile floor installation.</p>
+  <div class="doc-id-strip">
+    <div class="doc-id-item"><label>DOC ID</label><div class="helper-text">Auto-assigned or enter your tracking ID.</div><input type="text" data-field="doc_id" placeholder="UBS-L02-XXXX"></div>
+    <div class="doc-id-item"><label>DATE</label><div class="helper-text">Date of on-site data collection.</div><input type="date" data-field="doc_date"></div>
+    <div class="doc-id-item"><label>COLLECTOR</label><div class="helper-text">Full name of person collecting data on-site.</div><input type="text" data-field="collector_name" placeholder="Full name"></div>
+  </div>
+</header>
+<div class="toolbar no-print">
+  <button class="tb" onclick="toggleHelpers()" id="helperBtn">Show Helpers</button>
+  <button class="tb" onclick="document.getElementById('loadInput').click()">Load File</button>
+  <input type="file" id="loadInput" accept=".ubsfield" style="display:none" onchange="loadFromFile(event)">
+  <button class="tb tb-save" onclick="openExport()">&#x1F4BE; Save &amp; Export</button>
+  <button class="tb" onclick="clearAll()">Clear All</button>
+  <div class="progress-bar" id="progressBar"></div>
+  <span class="progress-text" id="progressText">0%</span>
+</div>
+<nav class="section-nav no-print">
+  <a href="#s01" title="1: Property">1</a><a href="#s02" title="2: Contact">2</a><a href="#s03" title="3: Utah Conditions">3</a>
+  <a href="#sA" title="A: Subfloor Prep">A</a><a href="#sB" title="B: Layout &amp; Install">B</a>
+  <a href="#sC" title="C: Grout &amp; Seal">C</a><a href="#sD" title="D: Completion">D</a>
+  <a href="#s04" title="4: Responsibility">4</a><a href="#s05" title="5: Scope Clarity">5</a>
+  <a href="#s06" title="6: Measurements">6</a><a href="#s07" title="7: Photos">7</a><a href="#s08" title="8: Signatures">8</a>
+</nav>
+<div class="content-area">
+<!-- SECTION 1 -->
+<div class="section-block" id="s01" data-section="s01">
+<div class="section-header"><div class="section-number">1</div><h2 class="section-title">Property &amp; Project Overview</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Tile type, size, and subfloor type are the three foundational data points. They determine substrate requirements, mortar type (standard vs. LHT for large format), crack-isolation membrane need, and which Utah-specific risk flags apply. Missing any of these three makes the bid scope substantially incomplete.</div>
+
+<div class="field-group"><div class="field-group-header">Property Information</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Property Address</div><div class="helper-text">Full street address of the property where tile will be installed.</div><textarea data-field="property_address" placeholder="Street address" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">City / Zip</div><div class="helper-text">City and ZIP. Helps AI flag jurisdiction, altitude, and exterior freeze-thaw risk.</div><textarea data-field="property_city_zip" placeholder="City, UT  XXXXX" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Project Type</div><div class="helper-text">New Install = bare subfloor. Replace Existing = removal needed first. Remodel = bathroom or kitchen remodel context with other trades involved. Repair = limited area crack or damaged tile replacement.</div>
+<select data-field="project_type"><option value="">-- Select --</option><option>New Install (bare subfloor)</option><option>Replace Existing Tile</option><option>Remodel (bathroom or kitchen)</option><option>Repair / Partial Replacement</option></select></div>
+<div class="field-unit"><div class="field-label">Rooms / Areas to Tile</div><div class="helper-text">List every room and area: bathroom floor, kitchen floor, entryway, mudroom, laundry, patio, pool deck. Each area may have different substrate, waterproofing, and freeze-thaw requirements.</div>
+<textarea data-field="rooms_list" placeholder="e.g. Master bath floor, guest bath floor, kitchen, main entry, rear patio" rows="2" oninput="autoGrow({target:this})"></textarea></div>
+</div>
+<div id="s01_prop_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_prop_extras','Property Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Property Detail</button>
+</div></div>
+
+<div class="field-group"><div class="field-group-header">Tile Type, Size &amp; Pattern</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Tile Type</div><div class="helper-text">Porcelain is the most durable, lowest absorption, and best for Utah freeze-thaw. Ceramic is budget-friendly but not suitable for exterior. Natural stone (marble, travertine, slate, granite) requires sealing before grouting. Large-format gauged porcelain panels are a premium option requiring specialized installers.</div>
+<select data-field="tile_type"><option value="">-- Select Tile Type --</option><option>Porcelain (recommended for Utah)</option><option>Ceramic</option><option>Marble</option><option>Travertine</option><option>Slate</option><option>Granite</option><option>Limestone</option><option>Large-Format Gauged Porcelain Panel</option><option>Mosaic (glass or stone)</option><option>Quarry Tile</option><option>Mixed / Multiple</option><option>Unknown / TBD</option></select></div>
+<div class="field-unit"><div class="field-label">Tile Size</div><div class="helper-text">Any tile with a side LONGER THAN 15" requires: large-tile heavy mortar (LHT rated), back-buttering both substrate and tile back, and a leveling clip system. Without these, large tiles will have lippage and hollow spots that crack under load. This is non-negotiable.</div>
+<select data-field="tile_size"><option value="">-- Select Size --</option><option>Mosaic (under 4")</option><option>4x4 to 6x6</option><option>12x12</option><option>12x24 (LHT mortar required)</option><option>18x18</option><option>24x24 (LHT mortar required)</option><option>24x48 (LHT + leveling system required)</option><option>Large-format panels (LHT + leveling required)</option><option>Mixed sizes</option><option>Unknown / TBD</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Tile Surface Finish</div><div class="helper-text">Polished and glossy finishes are slip hazards when wet -- not recommended for bathroom floors. Matte, honed, or textured finishes provide better grip. Note: polished natural stone shows every water spot from Utah's hard water -- requires more frequent cleaning.</div>
+<select data-field="tile_finish"><option value="">-- Select --</option><option>Matte / Flat (recommended for floors)</option><option>Honed (low sheen)</option><option>Textured / Anti-slip</option><option>Polished / Glossy</option><option>Rectified (machine-cut precise edges)</option><option>Natural / Tumbled</option><option>Unknown / TBD</option></select></div>
+<div class="field-unit"><div class="field-label">Edge Type</div><div class="helper-text">Rectified tiles have precision-cut edges allowing grout joints as narrow as 1/16". Natural-edge tiles have slightly irregular edges and require 1/8" or wider joints. Rectified tiles allow tighter patterns but are less forgiving of subfloor imperfections.</div>
+<select data-field="tile_edge"><option value="">-- Select --</option><option>Rectified (precision-cut, tight joints possible)</option><option>Natural edge (1/8" minimum joint)</option><option>Pressed / Monocottura</option><option>Unknown / TBD</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Installation Pattern</div><div class="helper-text">Straight lay wastes least material (~10%). Offset/brick at 33% max for tiles over 15" (50% offset causes lippage from inherent tile warpage). Diagonal and herringbone require 15-20% additional waste. Versailles is a multi-size mixed pattern requiring careful planning and more labor time.</div>
+<select data-field="install_pattern"><option value="">-- Select Pattern --</option><option>Straight Lay (grid, square)</option><option>Offset / Brick (33% max for large format)</option><option>Diagonal (45 degrees)</option><option>Herringbone</option><option>Versailles (multi-size mixed)</option><option>Custom pattern</option><option>TBD</option></select></div>
+<div class="field-unit"><div class="field-label">Grout Joint Width</div><div class="helper-text">Joint width affects which grout type is required. Under 1/8" = unsanded grout only. 1/8" to 3/8" = sanded grout. Over 3/8" = unsanded or specialty. Narrower joints look more contemporary but require rectified tiles and more precise installation. Wider joints are more forgiving but trap Utah hard water mineral deposits.</div>
+<select data-field="grout_joint"><option value="">-- Select --</option><option>Rectified tight (1/16" - 1/8") -- unsanded</option><option>Standard (3/16" - 1/4") -- sanded</option><option>Wide (3/8"+) -- sanded or specialty</option><option>TBD / match existing</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Grout Color</div><div class="helper-text">Light grout shows staining from Utah hard water mineral deposits. Dark grout hides staining but may fade over time. Grout must be sealed annually in Utah's hard water environment (15-25+ gpg). Epoxy grout never needs sealing and is more stain-resistant but harder to install.</div>
+<textarea data-field="grout_color" placeholder="e.g. Mapei Warm Gray 38, Custom Building Products Alabaster, TBD -- samples required" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Grout Type</div><div class="helper-text">Cement-based sanded or unsanded: standard, must be sealed in Utah. Epoxy: stain-proof, never needs sealing, significantly harder to install, higher cost. Urethane (Fusion Pro, CG2WA): pre-mixed, stain-resistant, good for Utah hard water. For kitchen and bathroom floors in Utah, epoxy or urethane are recommended.</div>
+<select data-field="grout_type"><option value="">-- Select --</option><option>Cement-based sanded (seal annually in Utah)</option><option>Cement-based unsanded (seal annually)</option><option>Epoxy (stain-proof, no sealing needed)</option><option>Urethane / pre-mixed (stain-resistant)</option><option>TBD</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Tile Source / Brand (if known)</div><div class="helper-text">Tile brand, collection name, and product number if already selected. Helps AI verify large-format requirements, verify frost rating for exterior applications, and confirm whether back-buttering is required per manufacturer.</div>
+<textarea data-field="tile_brand" placeholder="e.g. Daltile Cortona 24x48, MSI Everlife LVT, TBD (installer allowance)" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Tile Supplied By</div><div class="helper-text">Homeowner-supplied tile saves money but shifts warranty responsibility. If tile arrives damaged or has color variation, the contractor is not liable. If contractor-supplied, everything is under one warranty. Clarify this in writing before bidding.</div>
+<select data-field="tile_supplied_by"><option value="">-- Select --</option><option>Contractor (included in bid)</option><option>Homeowner furnished</option><option>Allowance (contractor selects to budget)</option><option>TBD</option></select></div>
+</div>
+<div id="s01_tile_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_tile_extras','Tile Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Tile Detail</button>
+</div></div>
+
+<div class="field-group"><div class="field-group-header">Project Scope &amp; Budget</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Total Install Area (sq ft)</div><div class="helper-text">Measure all rooms and areas to be tiled. Add 10% waste for straight lay; 15-20% for diagonal or herringbone; 20%+ for Versailles or complex patterns. Large-format tile may need additional waste for cuts and grading. Document measured vs. estimated areas.</div>
+<textarea data-field="total_sqft" placeholder="Approximate total sq ft (before waste factor)" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Heated Tile Floor?</div><div class="helper-text">Electric radiant heat mats installed under tile provide warm floors -- a significant comfort upgrade in Utah winters. The mat goes over the prepared substrate, embedded in thinset, with tile set over it. Requires a dedicated thermostat with floor sensor. A licensed electrician must connect the thermostat. Max floor surface temp typically 85F.</div>
+<select data-field="heated_floor"><option value="">-- Select --</option><option>Yes - Electric radiant mat (existing)</option><option>Yes - Electric radiant mat (new install)</option><option>Yes - Hydronic radiant (existing)</option><option>No</option><option>TBD</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Exterior Tile Included?</div><div class="helper-text">Exterior tile in Utah MUST be frost-proof porcelain with less than 0.5% water absorption. Standard ceramic or natural stone will absorb water, freeze, and spall (surface blow off) in Utah winters. Exterior installations also require frost-resistant mortar and grout, proper drainage slope, and a crack-isolation membrane.</div>
+<select data-field="exterior_tile"><option value="">-- Select --</option><option>Yes - Patio / deck</option><option>Yes - Entry / steps</option><option>Yes - Pool surround</option><option>No</option></select></div>
+<div class="field-unit"><div class="field-label">Floor Drain Present?</div><div class="helper-text">Any tiled floor with a floor drain (laundry room, bathroom, garage) requires the subfloor to be sloped a minimum of 1/4" per foot toward the drain. This must be built into the substrate during installation. It cannot be corrected after tile is set. Document drain locations and required slope direction.</div>
+<select data-field="floor_drain"><option value="">-- Select --</option><option>Yes - Floor drain present</option><option>No</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Budget Range</div><div class="helper-text">Helps AI calibrate tile type and substrate recommendations. Basic ceramic floor tile runs $3-6/sq ft installed. Porcelain large-format runs $8-15/sq ft. Natural stone runs $12-25/sq ft. Heated floor adds $8-15/sq ft for materials. Subfloor prep is additional.</div>
+<select data-field="budget_range"><option value="">-- Select --</option><option>Under $3,000</option><option>$3,000 - $7,000</option><option>$7,000 - $15,000</option><option>$15,000 - $30,000</option><option>$30,000+</option><option>TBD</option></select></div>
+<div class="field-unit"><div class="field-label">Desired Start Date</div><div class="helper-text">Tile installation in winter requires substrate temperature above 50F. Cold temperatures slow thinset cure and can cause bond failure. Exterior tile should not be installed below 40F ambient. Interior tile can proceed year-round with proper temperature control.</div>
+<input type="date" data-field="desired_start"></div>
+</div>
+<div id="s01_scope_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_scope_extras','Scope Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Detail</button>
+</div></div>
+</div>
+
+<!-- SECTION 2 -->
+<div class="section-block" id="s02" data-section="s02">
+<div class="section-header"><div class="section-number">2</div><h2 class="section-title">Homeowner Contact &amp; Preferences</h2></div>
+<div class="field-group"><div class="field-group-header">Contact Information</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Homeowner Name</div><div class="helper-text">Primary homeowner or decision-maker for the project.</div><textarea data-field="ho_name" placeholder="Full name" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Phone</div><div class="helper-text">Best phone number during the project.</div><textarea data-field="ho_phone" placeholder="(801) 555-0000" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Email</div><div class="helper-text">Email for layout approvals, grout color confirmations, and final documentation.</div><textarea data-field="ho_email" placeholder="email@example.com" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Preferred Contact Method</div>
+<select data-field="ho_contact_pref"><option value="">-- Select --</option><option>Phone call</option><option>Text message</option><option>Email</option><option>No preference</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Occupancy During Project?</div><div class="helper-text">Tile work creates significant dust and requires thinset and grout cure time before foot traffic. Typical cure time: 24-48 hrs before light foot traffic, 72 hrs before full use. Document whether bathrooms will be out of service and for how long.</div>
+<select data-field="ho_occupancy"><option value="">-- Select --</option><option>Home full-time</option><option>Home part-time</option><option>Bathroom out of service (document duration)</option><option>Vacating during project</option></select></div>
+<div class="field-unit"><div class="field-label">Aesthetic Style Preference</div><div class="helper-text">Helps AI understand whether tile recommendations should lean contemporary (large format, minimal joints, neutral tones) vs. traditional (smaller tiles, decorative patterns, warmer colors) vs. rustic/natural (stone, irregular patterns).</div>
+<select data-field="style_pref"><option value="">-- Select --</option><option>Contemporary / Modern</option><option>Traditional</option><option>Farmhouse / Rustic</option><option>Mediterranean / Old World</option><option>Transitional</option><option>No preference / TBD</option></select></div>
+</div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Additional Contact Notes</div><div class="helper-text">Secondary contact, best times to reach, HOA access hours, gate code, or coordination notes with other trades.</div>
+<textarea data-field="ho_contact_notes" placeholder="Secondary contact, access instructions, other trades working simultaneously" rows="2" oninput="autoGrow({target:this})"></textarea></div></div>
+<div id="s02_extras"></div>
+<button class="add-item-btn" onclick="addItem('s02_extras','Contact Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Contact Detail</button>
+</div></div>
+</div>
+<!-- SECTION 3: UTAH CONDITIONS -->
+<div class="section-block" id="s03" data-section="s03">
+<div class="section-header"><div class="section-number">3</div><h2 class="section-title">Utah-Specific Site Conditions</h2></div>
+<div class="warn-box"><strong>&#x26A0; Two Utah-Specific Tile Risks</strong>(1) Hard water: Utah municipal water is 15-25+ gpg -- among the hardest in the country. Mineral deposits stain grout permanently and etch unsealed natural stone. Annual sealing is mandatory, not optional. (2) Freeze-thaw: Exterior tile installed without frost-proof porcelain (&lt;0.5% absorption) and proper drainage WILL fail in Utah winters. The AI uses both of these factors to generate Utah-specific scope language in the bid output.</div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Concrete slab moisture, hard water exposure, exterior location, seismic zone, and subfloor type collectively determine substrate requirements. Missing subfloor type = Section A cannot be scoped. Missing exterior designation = frost-proof requirement cannot be triggered.</div>
+
+<div class="field-group"><div class="field-group-header">Hard Water &amp; Interior Environment</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Water Hardness (if known)</div><div class="helper-text">Utah municipal water ranges from 15-25+ grains per gallon (gpg) -- very hard. This is among the highest in the country. Hard water deposits white mineral scale on tile and grout, etches unsealed marble and travertine over time, and requires pH-neutral cleaners only. Salt Lake City is approximately 16-17 gpg. St. George area runs 20-25+ gpg.</div>
+<select data-field="water_hardness"><option value="">-- Select --</option><option>Very Hard (15-25+ gpg -- most Utah locations)</option><option>Hard (10-15 gpg)</option><option>Moderately Hard (7-10 gpg)</option><option>Soft (softener installed)</option><option>Unknown</option></select></div>
+<div class="field-unit"><div class="field-label">Water Softener Installed?</div><div class="helper-text">A water softener significantly reduces mineral deposit issues on tile, grout, and natural stone. If present, note the type (salt-based vs. salt-free). Salt-based softeners are most effective but require bypassing during grout cure (salt can inhibit cement grout cure).</div>
+<select data-field="water_softener"><option value="">-- Select --</option><option>Yes - Salt-based softener</option><option>Yes - Salt-free / descaler</option><option>No</option><option>Unknown</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Natural Stone in Scope?</div><div class="helper-text">Natural stone (marble, travertine, limestone, slate) MUST be sealed with an impregnating sealer BEFORE grouting. Unsealed stone absorbs grout stain permanently. Utah's hard water also etches marble and travertine over time if not properly sealed and maintained. Only pH-neutral cleaners -- vinegar, bleach, and acidic cleaners destroy stone.</div>
+<select data-field="natural_stone"><option value="">-- Select --</option><option>Yes - Marble</option><option>Yes - Travertine</option><option>Yes - Slate</option><option>Yes - Granite</option><option>Yes - Limestone</option><option>Yes - Other natural stone</option><option>No</option></select></div>
+<div class="field-unit"><div class="field-label">Seismic Movement Joints Required?</div><div class="helper-text">Utah is Seismic Design Category D (Wasatch Front). Large tile installations over 20-25 linear feet require movement joints (soft joints filled with flexible caulk, not grout) at doorways and perimeter. Without these, seismic movement cracks grout and tile. The TCNA Handbook and ANSI A108.01 both require movement joints in large tile areas.</div>
+<select data-field="seismic_joints"><option value="">-- Select --</option><option>Yes - Required (large area, SDC-D)</option><option>Small area (under 200 sq ft, low risk)</option><option>Unknown</option></select></div>
+</div>
+<div id="s03_hw_extras"></div>
+<button class="add-item-btn" onclick="addItem('s03_hw_extras','Water / Environment Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Water / Environment Detail</button>
+</div></div>
+
+<div class="field-group"><div class="field-group-header">Subfloor &amp; Concrete Assessment</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Subfloor Type</div><div class="helper-text">Concrete slab: inspect for cracks, verify flatness, moisture test if basement or suspected moisture. Plywood: must total 1-1/4" minimum thickness (3/4" subfloor + 1/2" underlayment). If only 3/4" plywood, cement backer board (1/4") or DITRA uncoupling membrane must be added. OSB is not recommended under tile.</div>
+<select data-field="subfloor_type"><option value="">-- Select --</option><option>Concrete Slab</option><option>Plywood - 3/4" + 1/2" underlayment (adequate)</option><option>Plywood - 3/4" only (needs backer or DITRA)</option><option>OSB (not recommended)</option><option>Existing tile (install over if sound)</option><option>Unknown</option></select></div>
+<div class="field-unit"><div class="field-label">Subfloor Level (Grade)</div><div class="helper-text">Grade level and below-grade installations on concrete require moisture testing -- even if the slab appears dry. Below-grade slabs emit moisture year-round in Utah and require a crack-isolation/waterproofing membrane. Above-grade plywood over crawl space may have moisture issues if crawl space is unvented.</div>
+<select data-field="subfloor_level"><option value="">-- Select --</option><option>Above Grade (main floor, plywood)</option><option>Grade Level (slab at ground)</option><option>Below Grade / Basement (moisture testing required)</option><option>Mixed (multiple levels in project)</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Existing Cracks in Concrete Slab?</div><div class="helper-text">Cracks in concrete slabs WILL telegraph through tile and grout above them unless a crack-isolation membrane (Schluter DITRA, Laticrete Fracture Ban, RedGard, or equivalent) is installed. This is the single most preventable tile floor failure mode over concrete. Any existing crack = crack-isolation membrane required.</div>
+<select data-field="slab_cracks"><option value="">-- Select --</option><option>Yes - Visible cracks present</option><option>No visible cracks</option><option>Unknown (slab not visible)</option><option>N/A (plywood subfloor)</option></select></div>
+<div class="field-unit"><div class="field-label">Slab Moisture Concern?</div><div class="helper-text">Concrete slabs emit moisture vapor. High moisture causes thinset bond failure, efflorescence (white deposits through grout joints), and mold under tile. Basement slabs and older Utah homes (pre-1985) often lack a vapor barrier. If any moisture concern, testing is required before installation.</div>
+<select data-field="slab_moisture"><option value="">-- Select --</option><option>Yes - Concern (test required)</option><option>No apparent issue</option><option>Unknown</option><option>N/A (plywood subfloor)</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Subfloor Flatness Observation</div><div class="helper-text">Tile requires flat substrate to 1/4" in 10 feet (or 1/8" in 10 feet for tiles with a side over 15"). Walk the subfloor and note humps, dips, soft spots, or areas that flex. Large-format tile is especially unforgiving of subfloor imperfections. All flatness issues must be corrected before installation.</div>
+<textarea data-field="subfloor_flatness" placeholder="e.g. 3/8-inch dip near center of bathroom, hump at door threshold, slab generally flat" rows="2" oninput="autoGrow({target:this})"></textarea></div>
+<div class="field-unit"><div class="field-label">Slab Age / Year Built</div><div class="helper-text">Older Utah homes (pre-1985) often lack a vapor barrier under the slab. Pre-1980 floors may have asbestos-containing vinyl or mastic. Document approximate home age to trigger appropriate testing flags.</div>
+<textarea data-field="slab_age" placeholder="e.g. Home built 1978, estimated slab age 45 years" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;"></textarea></div>
+</div>
+<div id="s03_subfloor_extras"></div>
+<button class="add-item-btn" onclick="addItem('s03_subfloor_extras','Subfloor Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Subfloor Detail</button>
+</div></div>
+
+<div class="field-group"><div class="field-group-header">Exterior &amp; Freeze-Thaw Conditions</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Exterior Tile Application?</div><div class="helper-text">If YES: only frost-proof porcelain (&lt;0.5% water absorption rating) is suitable for Utah exteriors. Verify the specific product's frost rating before ordering. Standard ceramic tile WILL fail. Natural stone (with very few exceptions) WILL fail outdoors in Utah winters. Frost-resistant mortar and grout also required.</div>
+<select data-field="exterior_application"><option value="">-- Select --</option><option>Yes - Patio or deck</option><option>Yes - Entry steps or walkway</option><option>Yes - Pool surround or wet area</option><option>No - Interior only</option></select></div>
+<div class="field-unit"><div class="field-label">Drainage Slope Required?</div><div class="helper-text">Exterior tile must have positive drainage slope (1/4" per foot minimum) away from the structure. Standing water on exterior tile accelerates freeze-thaw damage. Document existing slope or whether slope must be built in. Pool surrounds typically require slope toward perimeter drain.</div>
+<select data-field="drainage_slope"><option value="">-- Select --</option><option>Yes - Slope required (document direction)</option><option>Existing adequate slope</option><option>N/A (interior)</option><option>Unknown</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Site Elevation (ft)</div><div class="helper-text">Higher elevation = more severe freeze-thaw cycles, greater temperature swings, and more demanding conditions for exterior tile. Salt Lake valley ~4,200 ft. Mountain communities (Park City, Heber) 5,500-7,000 ft. Elevation is a factor in exterior mortar and grout selection.</div>
+<textarea data-field="altitude" placeholder="e.g. 4,200 ft (SLC), 6,500 ft (Park City)" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Jurisdiction / Municipality</div><div class="helper-text">Bathroom tile remodels rarely require permits in Utah. Exterior structural tile over decking may. Some HOAs require product approval. Document municipality for code reference.</div>
+<textarea data-field="jurisdiction" placeholder="e.g. Salt Lake City, Sandy, Draper, St. George" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Asbestos Risk (Pre-1980 Flooring to Remove)?</div><div class="helper-text">Vinyl flooring and mastic adhesive installed before 1980 may contain asbestos. If removing pre-1980 flooring, testing is required before any disturbance. Abatement contractor required if positive. Document age of existing flooring being removed.</div>
+<select data-field="asbestos_risk"><option value="">-- Select --</option><option>Yes - Pre-1980 flooring being removed</option><option>No - Post-1980</option><option>No - No existing flooring to remove</option><option>Unknown age</option></select></div>
+<div class="field-unit"><div class="field-label">HOA Approval Required?</div><div class="helper-text">Some HOAs require approval for exterior tile materials, colors, or patterns. Condominiums may require acoustic underlayment or impact-noise ratings. Confirm before ordering materials.</div>
+<select data-field="hoa_approval"><option value="">-- Select --</option><option>Yes - HOA pre-approval required</option><option>No HOA</option><option>Unknown</option></select></div>
+</div>
+<div id="s03_ext_extras"></div>
+<button class="add-item-btn" onclick="addItem('s03_ext_extras','Site Condition Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Site Condition Detail</button>
+</div></div>
+</div>
+<!-- SECTION A: SUBFLOOR PREP -->
+<div class="section-block" id="sA" data-section="sA">
+<div class="section-header"><div class="section-number">A</div><h2 class="section-title">A. Subfloor Preparation</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Subfloor prep determines long-term tile performance. The crack-isolation membrane and backer board / uncoupling membrane items are the two most commonly omitted cost items in low tile bids. Unchecked items are excluded from the bid scope. The AI uses this checklist to flag what contractors are likely leaving out of competing bids.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &#x2014; A. Subfloor Preparation</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_a">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sa_0_c"></td><td>Remove existing flooring (tile, vinyl, carpet, laminate)</td><td><textarea data-field="sa_0_n" placeholder="Existing material type, disposal method, asbestos testing confirmed" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_1_c"></td><td>Remove existing baseboards (or protect in place)</td><td><textarea data-field="sa_1_n" placeholder="Remove and reinstall vs. protect in place, lead paint risk if pre-1978" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_2_c"></td><td>Concrete slab: inspect for cracks, document location and width</td><td><textarea data-field="sa_2_n" placeholder="Crack locations, widths, active vs. dormant, crack-isolation membrane required" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_3_c"></td><td>Concrete slab: moisture testing (if basement, suspected moisture, or older Utah home)</td><td><textarea data-field="sa_3_n" placeholder="ASTM F2170 or calcium chloride test, probe locations, pass/fail result" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_4_c"></td><td>Concrete slab: crack-isolation membrane over existing cracks (DITRA, Fracture Ban, RedGard)</td><td><textarea data-field="sa_4_n" placeholder="Product brand, coverage width over cracks, full-coverage vs. crack-only application" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_5_c"></td><td>Concrete slab: verify flatness (1/4" in 10 ft standard; 1/8" in 10 ft for tile over 15")</td><td><textarea data-field="sa_5_n" placeholder="Measurement method, worst reading documented, areas requiring correction" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_6_c"></td><td>Concrete slab: grind high spots</td><td><textarea data-field="sa_6_n" placeholder="Equipment used, areas requiring grinding, dust containment method" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_7_c"></td><td>Concrete slab: self-leveling compound for low areas</td><td><textarea data-field="sa_7_n" placeholder="Product brand, coverage area, pour depth, cure time before tile" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_8_c"></td><td>Plywood subfloor: verify minimum 1-1/4" total thickness (3/4" subfloor + 1/2" underlayment)</td><td><textarea data-field="sa_8_n" placeholder="Existing thickness measured, additional layer needed, squeak elimination plan" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_9_c"></td><td>Plywood subfloor: screw-down to eliminate all movement and squeaks before tile</td><td><textarea data-field="sa_9_n" placeholder="Screw pattern, locations with movement or squeaks, screws set below surface" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_10_c"></td><td>Cement backer board installation (1/4" on floors) -- thinset bonded and screwed</td><td><textarea data-field="sa_10_n" placeholder="Brand (Hardiebacker, Wedi, Durock), thickness, screw spacing, seams staggered" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_11_c"></td><td>Backer board joints taped with alkali-resistant mesh tape and thinset-filled</td><td><textarea data-field="sa_11_n" placeholder="Tape type, thinset applied, joints flush before tiling" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_12_c"></td><td>Schluter DITRA or equivalent uncoupling membrane (alternative to backer board on plywood)</td><td><textarea data-field="sa_12_n" placeholder="Product brand, installed in full-coverage thinset bed, seams overlapped per spec" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_13_c"></td><td>Electric radiant heat mat installation (before tile, over prepared substrate)</td><td><textarea data-field="sa_13_n" placeholder="Mat brand, wattage, coverage area, layout plan, thermostat brand and location" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_14_c"></td><td>Floor drain: verify location, slope direction, and confirm drain cover compatibility with tile</td><td><textarea data-field="sa_14_n" placeholder="Drain type, target slope 1/4-in per ft, drain cover replacement if needed for new tile height" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_15_c"></td><td>Asbestos testing on existing flooring (pre-1980 vinyl / mastic)</td><td><textarea data-field="sa_15_n" placeholder="Testing lab, sample locations, results, abatement contractor required if positive" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_16_c"></td><td>Toilet and vanity removal coordination</td><td><textarea data-field="sa_16_n" placeholder="Who removes and resets toilet, new wax ring included, vanity disconnect coordination" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_17_c"></td><td>Appliance disconnection (if kitchen tile -- dishwasher, range)</td><td><textarea data-field="sa_17_n" placeholder="Who disconnects appliances, plumber required for dishwasher, scheduling lead time" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_18_c"></td><td>Adjacent room transition height planning (tile height change at doorways)</td><td><textarea data-field="sa_18_n" placeholder="Height differential from adjacent flooring, transition type required, flush vs. reducer" rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sA_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sA_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+<!-- SECTION B: LAYOUT & INSTALLATION -->
+<div class="section-block" id="sB" data-section="sB">
+<div class="section-header"><div class="section-number">B</div><h2 class="section-title">B. Layout &amp; Installation</h2></div>
+<div class="warn-box"><strong>&#x26A0; Large-Format Tile Requirements (Any Side Over 15")</strong>Large-format tile (12x24, 24x24, 24x48, gauged panels) requires ALL of the following -- no exceptions: (1) Large-tile heavy mortar (LHT rated), (2) back-buttering: mortar applied to BOTH the substrate and the tile back for 95%+ mortar coverage, (3) leveling clip and wedge system to control lippage. Without these three items, large tiles WILL have lippage (uneven edges) and hollow spots that crack under load. Any contractor not specifying all three for large-format tile should be questioned.</div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Layout approval before thinset is the single most important step in preventing costly rework. The AI flags when layout approval is not checked -- this is a change order trigger if the owner dislikes the layout after tile is set. Mortar type and coverage (95% minimum) are the primary quality indicators the AI looks for in this section.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &#x2014; B. Layout &amp; Installation</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_b">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sb_0_c"></td><td>Dry layout: determine starting point, pattern direction, and cut locations before any thinset</td><td><textarea data-field="sb_0_n" placeholder="Starting point chosen, pattern marked on floor, cut locations previewed" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_1_c"></td><td>Layout approval from homeowner before any thinset is applied (documented)</td><td><textarea data-field="sb_1_n" placeholder="Owner viewed dry layout, approved starting point and pattern, date approved" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_2_c"></td><td>Balanced layout: avoid sliver cuts at walls, center patterns in focal areas</td><td><textarea data-field="sb_2_n" placeholder="Minimum cut size at walls confirmed, focal area centering documented" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_3_c"></td><td>Thinset mortar: modified polymer thinset for porcelain, large-format, or natural stone</td><td><textarea data-field="sb_3_n" placeholder="Mortar brand and product number, mix ratio, open time, coverage requirement" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_4_c"></td><td>Large-format tile: large-tile heavy mortar (LHT rated) for any tile with side over 15"</td><td><textarea data-field="sb_4_n" placeholder="LHT product brand and number, trowel size, coverage verification method" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_5_c"></td><td>Back-butter method: mortar applied to BOTH substrate AND tile back (95%+ coverage required)</td><td><textarea data-field="sb_5_n" placeholder="Coverage verified by lifting test tile, method documented, required for all large format" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_6_c"></td><td>Lippage control leveling system: clips and wedges for large-format tile (tiles over 15")</td><td><textarea data-field="sb_6_n" placeholder="Leveling system brand (Raimondi, Tile Rite), clip thickness used, wedge type" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_7_c"></td><td>Tile setting: level, flat, consistent joints maintained throughout</td><td><textarea data-field="sb_7_n" placeholder="Lippage tolerance spec: 1/32-in rectified, 1/16-in standard, checked throughout install" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_8_c"></td><td>Grout joint width maintained consistently (specified width throughout)</td><td><textarea data-field="sb_8_n" placeholder="Spacer size used, joint width spec, method to maintain consistency" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_9_c"></td><td>Natural stone: sealed with impregnating sealer BEFORE grouting (prevents grout staining)</td><td><textarea data-field="sb_9_n" placeholder="Sealer brand, two coats applied, dry time before grout, stone type noted" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_10_c"></td><td>Cut tiles: wet saw, chipless cuts, all cuts straight and matching design intent</td><td><textarea data-field="sb_10_n" placeholder="Wet saw brand, blade type for material (porcelain vs. stone), edge quality requirement" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_11_c"></td><td>Floor drain slope: 1/4" per foot minimum toward drain, consistent across tile field</td><td><textarea data-field="sb_11_n" placeholder="Slope direction documented, measurement method, verified before grouting" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_12_c"></td><td>Movement joints at doorways and every 20-25 linear feet (soft joint with flexible caulk, not grout)</td><td><textarea data-field="sb_12_n" placeholder="Joint locations, width, color-matched caulk brand, ANSI A108.01 compliance" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_13_c"></td><td>Thresholds and transitions at doorways and material changes</td><td><textarea data-field="sb_13_n" placeholder="Transition type at each location, material, height differential, Schluter or stone saddle" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_14_c"></td><td>Toilet flange height adjustment (new tile height raises floor)</td><td><textarea data-field="sb_14_n" placeholder="Height increase from tile plus substrate, flange extension required, wax ring type" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_15_c"></td><td>HVAC vent register framing (new tile height changes register fit)</td><td><textarea data-field="sb_15_n" placeholder="Number of registers, height change, flush mount vs. surface mount, cutout method" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_16_c"></td><td>Stair treads and risers (if applicable)</td><td><textarea data-field="sb_16_n" placeholder="Tread count, riser count, nosing profile, non-slip requirement for code" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_17_c"></td><td>Bullnose or edge treatment at exposed tile edges (no substrate visible)</td><td><textarea data-field="sb_17_n" placeholder="Bullnose matching tile available? Schluter edge trim alternative, metal or stone edge" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_18_c"></td><td>Niche or shower bench tile (if adjacent shower remodel)</td><td><textarea data-field="sb_18_n" placeholder="Niche waterproofing integration, pre-slope to drain, bench substrate type" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_19_c"></td><td>Diagonal or herringbone waste factor (15-20% additional over straight lay)</td><td><textarea data-field="sb_19_n" placeholder="Pattern chosen, waste factor confirmed with owner, total material quantity ordered" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_20_c"></td><td>Tile-to-carpet or tile-to-hardwood transition detail specified</td><td><textarea data-field="sb_20_n" placeholder="Transition type, height differential, brand (Schluter, T-Molding, saddle)" rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sB_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sB_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION C: GROUTING & SEALING -->
+<div class="section-block" id="sC" data-section="sC">
+<div class="section-header"><div class="section-number">C</div><h2 class="section-title">C. Grouting &amp; Sealing</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Grout sealing in Utah is not optional -- it is required annually for cement-based grout given the state's 15-25+ gpg hard water. Perimeter caulk (NOT grout at walls) is required by ANSI standards and is the most commonly omitted item in low bids. The AI includes a hard-water sealing maintenance schedule in every bid scope for Utah tile projects.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &#x2014; C. Grouting &amp; Sealing</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_c">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sc_0_c"></td><td>Excess thinset cleaned from joints before grouting (joints must be clean and consistent depth)</td><td><textarea data-field="sc_0_n" placeholder="Joints cleaned with grout saw or utility knife, debris removed, depth confirmed" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_1_c"></td><td>Grout type confirmed: sanded for joints 1/8" and wider; unsanded for narrower joints</td><td><textarea data-field="sc_1_n" placeholder="Joint width measured, correct grout type selected (sanded vs. unsanded), brand noted" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_2_c"></td><td>Grout type: cement-based, epoxy, or urethane (epoxy and urethane more stain-resistant for Utah)</td><td><textarea data-field="sc_2_n" placeholder="Product brand and number, type selected, reason for selection (maintenance vs. cost)" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_3_c"></td><td>Grout color confirmed and approved by owner before application</td><td><textarea data-field="sc_3_n" placeholder="Grout color name and number, owner approval documented, date confirmed" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_4_c"></td><td>Grout application: float method, grout forced fully into joints, excess removed</td><td><textarea data-field="sc_4_n" placeholder="Float type, working in small sections, excess removed before haze sets" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_5_c"></td><td>Grout haze removal within manufacturer's window (24-48 hours after grouting)</td><td><textarea data-field="sc_5_n" placeholder="Haze removal product, method, timing per manufacturer, residue-free finish confirmed" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_6_c"></td><td>Grout sealer application to all cement-based grout (not needed for epoxy/urethane)</td><td><textarea data-field="sc_6_n" placeholder="Sealer brand (Aqua Mix, TileLab, etc.), penetrating vs. topical, coats applied, cure time" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_7_c"></td><td>Natural stone sealing: impregnating sealer, minimum 2 coats applied</td><td><textarea data-field="sc_7_n" placeholder="Sealer brand (Aqua Mix Sealer's Choice Gold), stone type, coats, cure time" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_8_c"></td><td>Perimeter caulk at all floor-to-wall joints (color-matched flexible caulk, NOT grout)</td><td><textarea data-field="sc_8_n" placeholder="Caulk brand and color, silicone or sanded caulk, all change-of-plane joints covered" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_9_c"></td><td>Caulk at all changes of plane: floor-to-tub, floor-to-shower base, floor-to-cabinet toe kick</td><td><textarea data-field="sc_9_n" placeholder="All change-of-plane locations identified and caulked with flexible sealant" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_10_c"></td><td>Movement joints filled with color-matched flexible caulk (NOT grouted)</td><td><textarea data-field="sc_10_n" placeholder="Movement joint locations, caulk brand and color, ANSI A108.01 soft joint compliance" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_11_c"></td><td>Grout fully cured before foot traffic (minimum 24-48 hrs; 72 hrs for epoxy)</td><td><textarea data-field="sc_11_n" placeholder="Cure time specified, foot traffic restriction dates communicated to owner" rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sC_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sC_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION D: COMPLETION -->
+<div class="section-block" id="sD" data-section="sD">
+<div class="section-header"><div class="section-number">D</div><h2 class="section-title">D. Completion &amp; Handoff</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> The tap test (hollow tile check) and lippage inspection are quality verification steps that separate professional installers from amateurs. Leftover tile storage and grout/caulk color documentation are the most frequently omitted items. The AI generates a Utah hard-water maintenance schedule in every tile bid scope -- annual grout sealing is essential given local water chemistry.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &#x2014; D. Completion</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_d">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sd_0_c"></td><td>Lippage inspection: all tiles checked against ANSI standard (1/32" rectified; 1/16" standard)</td><td><textarea data-field="sd_0_n" placeholder="Method used (straightedge, lippage gauge), any areas requiring correction before acceptance" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_1_c"></td><td>Hollow tile tap test: all tiles tapped with knuckle or coin (maximum 5% hollow per TCNA)</td><td><textarea data-field="sd_1_n" placeholder="Test method, hollow tiles identified and documented, correction plan if over tolerance" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_2_c"></td><td>Grout inspection: consistent fill, complete joints, no pinholes or voids</td><td><textarea data-field="sd_2_n" placeholder="Visual inspection, any missed joints or pinholes corrected before final handoff" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_3_c"></td><td>Baseboard installation or reinstallation</td><td><textarea data-field="sd_3_n" placeholder="Reinstall existing vs. new, material, paint color to match, caulk at floor joint" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_4_c"></td><td>Transition strip installation at all doorways and material changes</td><td><textarea data-field="sd_4_n" placeholder="Transition type and brand at each location, secure attachment method" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_5_c"></td><td>Toilet reinstallation with new wax ring (new supply line recommended)</td><td><textarea data-field="sd_5_n" placeholder="New wax ring installed, supply line replaced, flange height confirmed adequate" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_6_c"></td><td>Final cleanup: all tile surfaces cleaned, grout haze removed, construction debris removed</td><td><textarea data-field="sd_6_n" placeholder="Cleaning products used (non-acidic for natural stone), final wipe-down completed" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_7_c"></td><td>Written care instructions: cleaning products, hard-water mineral removal, sealing schedule</td><td><textarea data-field="sd_7_n" placeholder="Care sheet: pH-neutral cleaner required, no vinegar/bleach on stone, seal grout annually" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_8_c"></td><td>Leftover tile stored for future repairs (minimum 5%, labeled with room/location)</td><td><textarea data-field="sd_8_n" placeholder="Quantity stored, lot number documented, storage location (dry, conditioned space)" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_9_c"></td><td>Grout and caulk color names/numbers documented for future matching</td><td><textarea data-field="sd_9_n" placeholder="Grout brand, color name and number; caulk brand and color number -- written in care packet" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_10_c"></td><td>Grout sealing schedule documented: annual for cement grout in Utah's hard water</td><td><textarea data-field="sd_10_n" placeholder="Sealing frequency (annual), sealer product recommendation, owner notified of schedule" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_11_c"></td><td>Workmanship warranty documentation provided to owner</td><td><textarea data-field="sd_11_n" placeholder="Warranty term, what is covered, exclusions (efflorescence from hard water not a defect)" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_12_c"></td><td>Final owner walkthrough: lippage, grout, caulk, transitions all reviewed together</td><td><textarea data-field="sd_12_n" placeholder="Walkthrough date, items reviewed, any punch list items noted and resolved" rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sD_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sD_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+<!-- SECTION 4: RESPONSIBILITY -->
+<div class="section-block" id="s04" data-section="s04">
+<div class="section-header"><div class="section-number">4</div><h2 class="section-title">Responsibility Allocation Matrix</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Tile responsibility gaps generate the most common disputes in Utah remodel projects. Grout color selection and layout approval are the two items most commonly assumed by both parties and confirmed by neither. The AI generates a responsibility matrix in the bid scope from these selections. Blank items are flagged as TBD.</div>
+<div class="field-group"><div class="field-group-header">Who Is Responsible?</div><div class="field-group-body">
+<div class="table-scroll"><table class="resp-table" id="resp_table">
+<thead><tr><th style="min-width:260px;">Responsibility</th><th style="min-width:100px;">Contractor</th><th style="min-width:100px;">Owner</th><th style="min-width:100px;">Shared</th></tr></thead>
+<tbody>
+<tr><td>Tile material selection and purchase</td><td><input type="radio" name="resp_0" value="contractor"></td><td><input type="radio" name="resp_0" value="owner"></td><td><input type="radio" name="resp_0" value="shared"></td></tr>
+<tr><td>Grout color selection</td><td><input type="radio" name="resp_1" value="contractor"></td><td><input type="radio" name="resp_1" value="owner"></td><td><input type="radio" name="resp_1" value="shared"></td></tr>
+<tr><td>Pattern and layout approval (before thinset)</td><td><input type="radio" name="resp_2" value="contractor"></td><td><input type="radio" name="resp_2" value="owner"></td><td><input type="radio" name="resp_2" value="shared"></td></tr>
+<tr><td>Toilet disconnection and reconnection</td><td><input type="radio" name="resp_3" value="contractor"></td><td><input type="radio" name="resp_3" value="owner"></td><td><input type="radio" name="resp_3" value="shared"></td></tr>
+<tr><td>Appliance disconnection / reconnection (kitchen)</td><td><input type="radio" name="resp_4" value="contractor"></td><td><input type="radio" name="resp_4" value="owner"></td><td><input type="radio" name="resp_4" value="shared"></td></tr>
+<tr><td>Baseboard decision: reinstall existing or new?</td><td><input type="radio" name="resp_5" value="contractor"></td><td><input type="radio" name="resp_5" value="owner"></td><td><input type="radio" name="resp_5" value="shared"></td></tr>
+<tr><td>Ongoing grout sealing maintenance (annual in Utah)</td><td><input type="radio" name="resp_6" value="contractor"></td><td><input type="radio" name="resp_6" value="owner"></td><td><input type="radio" name="resp_6" value="shared"></td></tr>
+<tr><td>Natural stone maintenance sealing (every 1-2 years)</td><td><input type="radio" name="resp_7" value="contractor"></td><td><input type="radio" name="resp_7" value="owner"></td><td><input type="radio" name="resp_7" value="shared"></td></tr>
+<tr><td>Radiant heat system electrical connection (electrician scope)</td><td><input type="radio" name="resp_8" value="contractor"></td><td><input type="radio" name="resp_8" value="owner"></td><td><input type="radio" name="resp_8" value="shared"></td></tr>
+<tr><td>Concrete moisture testing (if applicable)</td><td><input type="radio" name="resp_9" value="contractor"></td><td><input type="radio" name="resp_9" value="owner"></td><td><input type="radio" name="resp_9" value="shared"></td></tr>
+<tr><td>Asbestos / lead paint testing (if applicable)</td><td><input type="radio" name="resp_10" value="contractor"></td><td><input type="radio" name="resp_10" value="owner"></td><td><input type="radio" name="resp_10" value="shared"></td></tr>
+<tr><td>Furniture removal before and replacement after</td><td><input type="radio" name="resp_11" value="contractor"></td><td><input type="radio" name="resp_11" value="owner"></td><td><input type="radio" name="resp_11" value="shared"></td></tr>
+<tr><td>Hard water mineral deposit management (ongoing)</td><td><input type="radio" name="resp_12" value="contractor"></td><td><input type="radio" name="resp_12" value="owner"></td><td><input type="radio" name="resp_12" value="shared"></td></tr>
+</tbody></table></div>
+<div id="s04_resp_extras"></div>
+<button class="add-item-btn" onclick="addRespRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Responsibility Item</button>
+</div></div>
+</div>
+<!-- SECTION 5: SCOPE CLARITY GRID -->
+<div class="section-block" id="s05" data-section="s05">
+<div class="section-header"><div class="section-number">5</div><h2 class="section-title">Scope Clarity Grid</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Tile bids have more line-item discrepancies than almost any other trade. Subfloor prep, crack-isolation membrane, grout sealing, perimeter caulk, and natural stone pre-sealing are commonly excluded in low bids without disclosure. This grid forces explicit Include / Exclude / Owner Furnished / Change Order decisions for every scope item. Blank items = TBD in the generated bid scope.</div>
+<div class="field-group"><div class="field-group-header">Item-by-Item Scope Clarification</div><div class="field-group-body">
+<div class="clarity-card"><div class="clarity-card-title">All tile material (type, size, grade, sq ft + waste factor)</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_tile_material_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_tile_material_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_tile_material_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_tile_material_co"></div>
+</div></div>
+<div class="clarity-card"><div class="clarity-card-title">Grout (type, color, quantity)</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_grout_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_grout_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_grout_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_grout_co"></div>
+</div></div>
+<div class="clarity-card"><div class="clarity-card-title">Thinset mortar (type: standard vs. LHT for large format)</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_thinset_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_thinset_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_thinset_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_thinset_co"></div>
+</div></div>
+<div class="clarity-card"><div class="clarity-card-title">Backer board or uncoupling membrane (DITRA)</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_backer_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_backer_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_backer_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_backer_co"></div>
+</div></div>
+<div class="clarity-card"><div class="clarity-card-title">Subfloor prep (leveling, grinding, squeak repair)</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_subfloor_prep_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_subfloor_prep_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_subfloor_prep_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_subfloor_prep_co"></div>
+</div></div>
+<div class="clarity-card"><div class="clarity-card-title">Concrete moisture testing</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_moisture_test_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_moisture_test_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_moisture_test_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_moisture_test_co"></div>
+</div></div>
+<div class="clarity-card"><div class="clarity-card-title">Crack-isolation membrane</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_crack_membrane_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_crack_membrane_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_crack_membrane_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_crack_membrane_co"></div>
+</div></div>
+<div class="clarity-card"><div class="clarity-card-title">Electric radiant heat mat and thermostat</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_radiant_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_radiant_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_radiant_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_radiant_co"></div>
+</div></div>
+<div class="clarity-card"><div class="clarity-card-title">Old flooring removal and disposal</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_removal_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_removal_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_removal_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_removal_co"></div>
+</div></div>
+<div class="clarity-card"><div class="clarity-card-title">Baseboard removal</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_base_remove_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_base_remove_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_base_remove_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_base_remove_co"></div>
+</div></div>
+<div class="clarity-card"><div class="clarity-card-title">Baseboard reinstallation or new baseboards</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_base_reinstall_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_base_reinstall_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_base_reinstall_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_base_reinstall_co"></div>
+</div></div>
+<div class="clarity-card"><div class="clarity-card-title">Dry layout with owner approval before thinset</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_layout_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_layout_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_layout_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_layout_co"></div>
+</div></div>
+<div class="clarity-card"><div class="clarity-card-title">Leveling clip and wedge system (large format)</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_leveling_system_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_leveling_system_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_leveling_system_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_leveling_system_co"></div>
+</div></div>
+<div class="clarity-card"><div class="clarity-card-title">Natural stone pre-sealing (before grouting)</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_stone_preseal_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_stone_preseal_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_stone_preseal_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_stone_preseal_co"></div>
+</div></div>
+<div class="clarity-card"><div class="clarity-card-title">Installation labor (all areas specified)</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_install_labor_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_install_labor_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_install_labor_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_install_labor_co"></div>
+</div></div>
+<div class="clarity-card"><div class="clarity-card-title">Grouting labor</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_grout_labor_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_grout_labor_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_grout_labor_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_grout_labor_co"></div>
+</div></div>
+<div class="clarity-card"><div class="clarity-card-title">Grout sealing (initial application)</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_grout_seal_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_grout_seal_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_grout_seal_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_grout_seal_co"></div>
+</div></div>
+<div class="clarity-card"><div class="clarity-card-title">Natural stone sealing (2 coats after installation)</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_stone_seal_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_stone_seal_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_stone_seal_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_stone_seal_co"></div>
+</div></div>
+<div class="clarity-card"><div class="clarity-card-title">Perimeter caulk (color-matched at all walls and transitions)</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_perimeter_caulk_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_perimeter_caulk_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_perimeter_caulk_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_perimeter_caulk_co"></div>
+</div></div>
+<div class="clarity-card"><div class="clarity-card-title">Movement joints (flexible caulk, not grout)</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_movement_joints_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_movement_joints_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_movement_joints_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_movement_joints_co"></div>
+</div></div>
+<div class="clarity-card"><div class="clarity-card-title">Transitions and thresholds</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_transitions_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_transitions_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_transitions_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_transitions_co"></div>
+</div></div>
+<div class="clarity-card"><div class="clarity-card-title">Toilet removal and reset (new wax ring)</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_toilet_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_toilet_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_toilet_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_toilet_co"></div>
+</div></div>
+<div class="clarity-card"><div class="clarity-card-title">Appliance disconnect / reconnect (kitchen)</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_appliance_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_appliance_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_appliance_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_appliance_co"></div>
+</div></div>
+<div class="clarity-card"><div class="clarity-card-title">Final cleaning</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_final_clean_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_final_clean_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_final_clean_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_final_clean_co"></div>
+</div></div>
+<div class="clarity-card"><div class="clarity-card-title">Leftover tile storage (5% minimum for future repairs)</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_leftover_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_leftover_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_leftover_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_leftover_co"></div>
+</div></div>
+<div class="clarity-card"><div class="clarity-card-title">Asbestos / lead testing (if pre-1980)</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_hazmat_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_hazmat_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_hazmat_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_hazmat_co"></div>
+</div></div>
+<div class="clarity-card"><div class="clarity-card-title">Stair treads and risers</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_stairs_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_stairs_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_stairs_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_stairs_co"></div>
+</div></div>
+<div class="clarity-card"><div class="clarity-card-title">Furniture moving (before and after)</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_furniture_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_furniture_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_furniture_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_furniture_co"></div>
+</div></div>
+<div class="clarity-card"><div class="clarity-card-title">Radiant heat system -- who connects thermostat (electrician?)</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_radiant_elec_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_radiant_elec_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_radiant_elec_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_radiant_elec_co"></div>
+</div></div>
+<div class="clarity-card"><div class="clarity-card-title">Grout maintenance documentation and annual sealing schedule</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_grout_maintenance_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_grout_maintenance_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_grout_maintenance_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_grout_maintenance_co"></div>
+</div></div>
+<div id="s05_clarity_extras"></div>
+<button class="add-item-btn" onclick="addClarityItem()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Clarity Item</button>
+</div></div>
+</div><!-- SECTION 6: ROOM MEASUREMENTS -->
+<div class="section-block" id="s06" data-section="s06">
+<div class="section-header"><div class="section-number">6</div><h2 class="section-title">Room-by-Room Measurements</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Room-by-room measurements allow the AI to compute total material quantity with pattern-appropriate waste factors, identify rooms requiring different substrates (e.g., bathroom slab vs. kitchen plywood), and flag exterior vs. interior locations. Note any rooms with floor drains requiring slope.</div>
+<div class="field-group"><div class="field-group-header">Room Measurement Log</div><div class="field-group-body">
+<div class="table-scroll"><table class="measure-table" id="room_table">
+<thead><tr><th style="min-width:140px;">Room / Area</th><th style="min-width:70px;">Length (ft)</th><th style="min-width:70px;">Width (ft)</th><th style="min-width:70px;">Sq Ft</th><th style="min-width:130px;">Substrate Type</th><th style="min-width:200px;">Notes / Special Conditions</th></tr></thead>
+<tbody id="room_tbody">
+<tr><td><textarea data-field="room_0_name" placeholder="Master Bath" rows="1" oninput="autoGrow({target:this})"></textarea></td><td><input type="number" data-field="room_0_len" placeholder="0"></td><td><input type="number" data-field="room_0_wid" placeholder="0"></td><td><input type="number" data-field="room_0_sqft" placeholder="0"></td><td><select data-field="room_0_sub"><option value="">--</option><option>Concrete Slab</option><option>Plywood</option><option>Existing Tile</option></select></td><td><textarea data-field="room_0_notes" placeholder="Floor drain, toilet to remove, heated floor" rows="3" oninput="autoGrow({target:this})"></textarea></td></tr>
+<tr><td><textarea data-field="room_1_name" placeholder="Kitchen" rows="1" oninput="autoGrow({target:this})"></textarea></td><td><input type="number" data-field="room_1_len" placeholder="0"></td><td><input type="number" data-field="room_1_wid" placeholder="0"></td><td><input type="number" data-field="room_1_sqft" placeholder="0"></td><td><select data-field="room_1_sub"><option value="">--</option><option>Concrete Slab</option><option>Plywood</option><option>Existing Tile</option></select></td><td><textarea data-field="room_1_notes" placeholder="Appliance disconnection required, island footprint excluded" rows="3" oninput="autoGrow({target:this})"></textarea></td></tr>
+<tr><td><textarea data-field="room_2_name" placeholder="Entry / Foyer" rows="1" oninput="autoGrow({target:this})"></textarea></td><td><input type="number" data-field="room_2_len" placeholder="0"></td><td><input type="number" data-field="room_2_wid" placeholder="0"></td><td><input type="number" data-field="room_2_sqft" placeholder="0"></td><td><select data-field="room_2_sub"><option value="">--</option><option>Concrete Slab</option><option>Plywood</option><option>Existing Tile</option></select></td><td><textarea data-field="room_2_notes" placeholder="Transition at front door, connects to living room hardwood" rows="3" oninput="autoGrow({target:this})"></textarea></td></tr>
+<tr><td><textarea data-field="room_3_name" placeholder="Laundry Room" rows="1" oninput="autoGrow({target:this})"></textarea></td><td><input type="number" data-field="room_3_len" placeholder="0"></td><td><input type="number" data-field="room_3_wid" placeholder="0"></td><td><input type="number" data-field="room_3_sqft" placeholder="0"></td><td><select data-field="room_3_sub"><option value="">--</option><option>Concrete Slab</option><option>Plywood</option><option>Existing Tile</option></select></td><td><textarea data-field="room_3_notes" placeholder="Floor drain present, slope required, washer/dryer to move" rows="3" oninput="autoGrow({target:this})"></textarea></td></tr>
+<tr><td><textarea data-field="room_4_name" placeholder="Rear Patio (Exterior)" rows="1" oninput="autoGrow({target:this})"></textarea></td><td><input type="number" data-field="room_4_len" placeholder="0"></td><td><input type="number" data-field="room_4_wid" placeholder="0"></td><td><input type="number" data-field="room_4_sqft" placeholder="0"></td><td><select data-field="room_4_sub"><option value="">--</option><option>Concrete Slab</option><option>Plywood</option><option>Existing Tile</option></select></td><td><textarea data-field="room_4_notes" placeholder="EXTERIOR -- frost-proof porcelain required, drainage slope direction" rows="3" oninput="autoGrow({target:this})"></textarea></td></tr>
+</tbody></table></div>
+<div id="room_extras"></div>
+<button class="add-item-btn" onclick="addRoomRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Room / Area</button>
+<div class="field-row" style="margin-top:16px;">
+<div class="field-unit"><div class="field-label">Total Measured Sq Ft</div><div class="helper-text">Sum of all areas above. Add waste factor separately per pattern.</div><textarea data-field="total_measured_sqft" placeholder="Sum of all areas above" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Waste Factor Applied (%)</div><div class="helper-text">Straight lay: 10%. Offset/brick: 10-12%. Diagonal: 15-20%. Herringbone/Versailles: 20%+. Natural stone with veining may need extra for matching.</div><textarea data-field="waste_factor" placeholder="e.g. 10% (straight lay), 15% (diagonal)" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Total Material to Order (sq ft)</div><div class="helper-text">Measured sq ft plus waste factor. All contractors should bid against this quantity.</div><textarea data-field="total_order_sqft" placeholder="e.g. 850 sq ft measured + 10% = 935 sq ft to order" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Measurement Notes</div><div class="helper-text">Areas estimated vs. measured, irregular shapes, bathroom niche or alcoves, or areas excluded from scope.</div><textarea data-field="measurement_notes" placeholder="Island footprint excluded, bathroom niche measured separately, patio shape irregular" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;"></textarea></div>
+</div>
+</div></div>
+</div>
+
+<!-- SECTION 7: PHOTOS -->
+<div class="section-block" id="s07" data-section="s07">
+<div class="section-header"><div class="section-number">7</div><h2 class="section-title">Photo Documentation</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Photos document existing conditions before work begins -- critical for protecting both parties. Subfloor crack photos establish whether crack-isolation membrane was warranted. Dry-layout photos prove the owner approved the pattern before thinset was applied. Hollow spot and lippage checks are professional quality standards that should be documented.</div>
+<div class="field-group"><div class="field-group-header">Required Photos</div><div class="field-group-body">
+<div class="photo-checklist">
+<div class="photo-item"><input type="checkbox" data-field="photo_0"><span>Existing flooring in each room before removal</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_1"><span>Subfloor condition in every area (close-up)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_2"><span>Any existing slab cracks (labeled with location)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_3"><span>Concrete moisture test setup (probes in place)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_4"><span>Backer board or DITRA installation completed</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_5"><span>Crack-isolation membrane application (if used)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_6"><span>Electric radiant heat mat layout before thinset</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_7"><span>Dry layout for owner approval (before thinset)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_8"><span>Mortar coverage test (lifted tile showing 95% coverage)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_9"><span>Leveling clip system in place (large-format tile)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_10"><span>Natural stone pre-sealing before grout application</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_11"><span>Grout application in progress</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_12"><span>Perimeter caulk at floor-to-wall joints</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_13"><span>All transition strips installed</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_14"><span>Completed floor in every room (good lighting)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_15"><span>Toilet reinstalled with new wax ring confirmed</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_16"><span>Grout and caulk color products labeled (for documentation)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_17"><span>Leftover tile stored and labeled with lot number</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_18"><span>Exterior tile with drainage slope verified</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_19"><span>Any pre-existing damage documented before work begins</span></div>
+</div>
+<div id="s07_photo_extras"></div>
+<button class="add-item-btn" onclick="addPhotoItem()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Photo Item</button>
+<div class="field-row" style="margin-top:16px;"><div class="field-unit"><div class="field-label">Photo Notes</div><div class="helper-text">Pre-existing conditions to document, specific areas requiring extra photo coverage, or insurance/warranty documentation needs.</div>
+<textarea data-field="photo_notes" placeholder="Existing crack at slab joint documented pre-install, water stain on existing tile noted, asbestos test results photographed" rows="2" oninput="autoGrow({target:this})"></textarea></div></div>
+</div></div>
+</div>
+
+<!-- SECTION 8: SIGNATURES -->
+<div class="section-block" id="s08" data-section="s08">
+<div class="section-header"><div class="section-number">8</div><h2 class="section-title">Signatures &amp; Verification</h2></div>
+<div class="field-group"><div class="field-group-header">Data Collector</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Collector Name</div><div class="helper-text">Full name of the person who collected this data on-site.</div><textarea data-field="sig_collector_name" placeholder="Full name" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Company</div><div class="helper-text">Company or organization the collector represents.</div><textarea data-field="sig_collector_company" placeholder="Company name" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Utah DOPL License # (R100 / S220)</div><div class="helper-text">Utah DOPL license. R100 is general residential contractor. S220 is a specialty trade classification. There is no specific tile license in Utah -- verify the installer has documented experience. CTEF (Ceramic Tile Education Foundation) certification is a strong indicator of professional training. Verify at dopl.utah.gov.</div><textarea data-field="sig_collector_dopl" placeholder="e.g. R100-XXXXXX" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">CTEF Certified Tile Installer?</div><div class="helper-text">CTEF CTI (Certified Tile Installer) or NTCA Five-Star Contractor designation indicates verified tile installation expertise. Not required by Utah law but strongly indicates trained professional. Especially important for large-format tile and natural stone projects.</div>
+<select data-field="sig_ctef"><option value="">-- Select --</option><option>Yes - CTEF Certified Tile Installer (CTI)</option><option>Yes - NTCA Five-Star Contractor</option><option>No certification</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Data Collector Signature</div></div>
+<div class="field-unit"><div class="field-label">Date</div><div class="helper-text">Date of on-site data collection.</div><input type="date" data-field="sig_collector_date"></div>
+</div>
+<div id="s08_coll_extras"></div>
+<button class="add-item-btn" onclick="addItem('s08_coll_extras','Collector Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Collector Note</button>
+</div></div>
+<div class="field-group"><div class="field-group-header">Homeowner Acknowledgment</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit"><div class="field-label">Homeowner Name</div><div class="helper-text">Homeowner acknowledging accuracy of data collected on-site.</div><textarea data-field="sig_ho_name" placeholder="Homeowner full name" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;"></textarea></div></div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Homeowner Signature</div></div>
+<div class="field-unit"><div class="field-label">Date</div><input type="date" data-field="sig_ho_date"></div>
+</div>
+<div id="s08_ho_extras"></div>
+<button class="add-item-btn" onclick="addItem('s08_ho_extras','Acknowledgment Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Acknowledgment Note</button>
+</div></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> GPS and timestamp auto-captured on Save. Dry-layout approval date, grout color confirmation date, and concrete moisture test results are the three most critical documented decisions in tile projects. Missing layout approval documentation removes contractor protection if owner disputes pattern choice.</div>
+</div>
+
+</div><!-- /content-area -->
+<footer class="document-footer">
+  <span>Tile &amp; Stone Flooring (L-02) Field Data Collection v1.0</span>
+  <span>UtahBidScopes.com</span>
+  <span>&copy; 2026 Utah Home and Garden Ltd Co. All rights reserved.</span>
+</footer>
+<div class="export-overlay" id="exportOverlay">
+  <div class="export-panel">
+    <div class="export-title">Save &amp; Export</div>
+    <div class="export-subtitle" id="exportSummary">Completeness summary loading...</div>
+    <div class="gap-list" id="gapList" style="display:none"></div>
+    <div class="export-option" onclick="saveJSON()"><div class="export-icon json">{ }</div><div class="export-text"><h3>Save Project Data (.ubsfield)</h3><p>Structured data file. Reload anytime to continue or send to AI processing.</p></div></div>
+    <div class="export-option" onclick="exportPDF()"><div class="export-icon pdf">PDF</div><div class="export-text"><h3>Export as PDF</h3><p>Clean, print-ready PDF with all fields and helper text visible.</p></div></div>
+    <button class="export-cancel" onclick="closeExport()">Cancel</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+function autoGrow(e){var t=e.target||e;t.style.height='auto';t.style.height=t.scrollHeight+'px';}
+document.addEventListener('input',function(e){if(e.target.tagName==='TEXTAREA')autoGrow(e);});
+document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('textarea').forEach(function(ta){if(ta.value){autoGrow({target:ta});}else if(ta.placeholder){ta.value=ta.placeholder;autoGrow({target:ta});ta.value='';}});});
+var helpersOn=false;
+function toggleHelpers(){helpersOn=!helpersOn;document.body.classList.toggle('helpers-visible',helpersOn);var b=document.getElementById('helperBtn');b.textContent=helpersOn?'Hide Helpers':'Show Helpers';b.classList.toggle('active',helpersOn);}
+function updateProgress(){
+  var sections=document.querySelectorAll('.section-block');var bar=document.getElementById('progressBar');bar.innerHTML='';
+  var total=0,filled=0;
+  sections.forEach(function(sec){
+    var inputs=sec.querySelectorAll('input[data-field],select[data-field],textarea[data-field]');var secFilled=false;
+    inputs.forEach(function(i){
+      if(i.type==='checkbox'||i.type==='radio'){if(i.checked){secFilled=true;filled++;}total++;}
+      else if(i.tagName==='SELECT'){total++;if(i.selectedIndex>0){secFilled=true;filled++;}}
+      else{total++;if(i.value&&i.value.trim()){secFilled=true;filled++;}}
+    });
+    var pip=document.createElement('div');pip.className='progress-pip'+(secFilled?' filled':'');bar.appendChild(pip);
+  });
+  var pct=total?Math.round(filled/total*100):0;document.getElementById('progressText').textContent=pct+'%';
+}
+document.addEventListener('input',updateProgress);document.addEventListener('change',updateProgress);setTimeout(updateProgress,500);
+function showToast(msg,type){var t=document.getElementById('toast');t.textContent=msg;t.className='toast '+type;setTimeout(function(){t.className='toast';},4000);}
+function openExport(){
+  var gaps=[];
+  function chk(field,msg){var el=document.querySelector('[data-field="'+field+'"]');if(!el||!(el.tagName==='SELECT'?el.selectedIndex>0:el.value.trim()))gaps.push(msg);}
+  chk('project_type','Project type not captured \u2014 scope section selection cannot be determined. Marked TBD.');
+  chk('tile_type','Tile type not captured \u2014 mortar type, frost rating, and stone sealing requirements cannot be determined. Marked TBD.');
+  chk('tile_size','Tile size not captured \u2014 LHT mortar and leveling system requirements cannot be triggered. Marked TBD.');
+  chk('subfloor_type','Subfloor type not captured \u2014 backer board vs. DITRA vs. slab prep cannot be determined. Section A marked TBD.');
+  chk('total_sqft','Total square footage not captured \u2014 material quantity cannot be calculated. Marked TBD.');
+  chk('grout_type','Grout type not captured \u2014 sealing requirements and hard water maintenance schedule cannot be generated. Marked TBD.');
+  chk('exterior_tile','Exterior tile designation not captured \u2014 frost-proof requirement cannot be triggered. Marked TBD.');
+  var allInputs=document.querySelectorAll('input[data-field],select[data-field],textarea[data-field]');
+  var total=allInputs.length,filled=0;
+  allInputs.forEach(function(el){if(el.type==='checkbox'||el.type==='radio'){if(el.checked)filled++;}else if(el.tagName==='SELECT'){if(el.selectedIndex>0)filled++;}else{if(el.value&&el.value.trim())filled++;}});
+  var pct=total?Math.round(filled/total*100):0;
+  var summary=pct+'% complete \u2014 '+filled+' of '+total+' fields captured.';
+  if(gaps.length)summary+=' '+gaps.length+' critical gap'+(gaps.length>1?'s':'')+' identified.';
+  document.getElementById('exportSummary').textContent=summary;
+  var gl=document.getElementById('gapList');
+  if(gaps.length){gl.innerHTML=gaps.map(function(g){return '<div style="margin-bottom:5px;">\u26A0\uFE0F '+g+'</div>';}).join('');gl.style.display='block';}
+  else{gl.innerHTML='';gl.style.display='none';}
+  document.getElementById('exportOverlay').classList.add('show');
+}
+function closeExport(){document.getElementById('exportOverlay').classList.remove('show');}
+function collectData(){
+  var fields={},radioGroups={};
+  document.querySelectorAll('[data-field]').forEach(function(el){
+    var f=el.getAttribute('data-field');
+    if(el.type==='checkbox')fields[f]=el.checked;
+    else if(el.type==='radio'){if(el.checked)radioGroups[el.name]=el.value;}
+    else if(el.tagName==='SELECT')fields[f]={value:el.value,selectedIndex:el.selectedIndex};
+    else fields[f]=el.value;
+  });
+  return{meta:{doc:'UBS-L02 Tile & Stone Flooring Field Data',version:'1.0',timestamp:new Date().toISOString(),gps:{lat:null,lon:null}},fields:fields,radioGroups:radioGroups};
+}
+function saveJSON(){
+  closeExport();var data=collectData();
+  var addr=document.querySelector('[data-field="property_address"]');
+  var slug=addr&&addr.value.trim()?addr.value.trim().replace(/[^a-zA-Z0-9]/g,'-').substring(0,30):'L02';
+  var fn='UBS-L02-'+slug+'-'+new Date().toISOString().slice(0,10)+'.ubsfield';
+  var str=JSON.stringify(data,null,2);
+  if(navigator.geolocation){navigator.geolocation.getCurrentPosition(function(pos){data.meta.gps={lat:pos.coords.latitude,lon:pos.coords.longitude};str=JSON.stringify(data,null,2);doSave(str,fn);},function(){doSave(str,fn);},{timeout:5000});}
+  else{doSave(str,fn);}
+}
+function doSave(str,fn){
+  if(navigator.share&&navigator.canShare){try{var file=new File([str],fn,{type:'application/json'});if(navigator.canShare({files:[file]})){navigator.share({files:[file],title:fn});showToast('Share menu opened','success');return;}}catch(e){}}
+  if(!(/Android|iPhone|iPad/i.test(navigator.userAgent))||window.innerWidth>=768){
+    try{var blob=new Blob([str],{type:'application/json'});var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url);},1000);showToast('Saved: '+fn,'success');return;}catch(e){}
+  }
+  mobileSave(str,fn);
+}
+function mobileSave(str,fn){
+  var w=window.open('','_blank');
+  if(w){
+    w.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+fn+'</title><style>*{margin:0;padding:0;box-sizing:border-box;}body{font-family:-apple-system,sans-serif;padding:20px;background:#f5f7f9;}.hdr{background:#3b82b6;color:#fff;padding:16px 20px;border-radius:8px 8px 0 0;font-weight:600;}.acts{background:#fff;padding:16px;display:flex;gap:10px;flex-wrap:wrap;border-bottom:1px solid #e0e0e0;}.btn{padding:12px 20px;border:none;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer;flex:1;min-width:130px;}.bc{background:#3b82b6;color:#fff;}.be{background:#4d5d6b;color:#fff;}.msg{padding:12px 16px;background:#e8f5e9;color:#2e7d32;font-size:14px;display:none;}.inst{background:#fff;padding:12px 16px;font-size:13px;color:#666;border-bottom:1px solid #e0e0e0;}.data{background:#fff;padding:16px;border-radius:0 0 8px 8px;overflow:auto;max-height:50vh;}pre{font-size:11px;white-space:pre-wrap;word-break:break-all;user-select:all;-webkit-user-select:all;}</style></head><body><div class="hdr">\u2705 '+fn+'</div><div class="acts"><button class="btn bc" onclick="cp()">\u{1F4CB} Copy</button><button class="btn be" onclick="em()">\u{1F4E7} Email</button></div><div class="msg" id="m">Copied! Save as .ubsfield</div><div class="inst"><b>Samsung:</b> Tap Copy, paste into Drive or email. Save with .ubsfield extension.</div><div class="data"><pre id="d">'+str.replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</pre></div><script>function cp(){navigator.clipboard.writeText(document.getElementById("d").textContent).then(function(){var m=document.getElementById("m");m.style.display="block";setTimeout(function(){m.style.display="none";},3000);}).catch(function(){var r=document.createRange();r.selectNode(document.getElementById("d"));window.getSelection().removeAllRanges();window.getSelection().addRange(r);document.execCommand("copy");});}function em(){window.location.href="mailto:?subject="+encodeURIComponent("UBS-L02 Tile Field Data")+"&body="+encodeURIComponent(document.getElementById("d").textContent);}<\/script></body></html>');
+    w.document.close();showToast('Save page opened','success');
+  }else{navigator.clipboard.writeText(str).then(function(){showToast('Copied to clipboard','success');}).catch(function(){showToast('Allow popups and try again','error');});}
+}
+function exportPDF(){closeExport();document.body.classList.add('helpers-visible');setTimeout(function(){try{window.print();}catch(e){showToast('Use browser Share or Print to save as PDF','error');}},500);}
+function loadFromFile(ev){
+  var f=ev.target.files[0];if(!f)return;
+  var r=new FileReader();r.onload=function(e){
+    try{
+      var d=JSON.parse(e.target.result);
+      if(d.fields)Object.keys(d.fields).forEach(function(fid){var el=document.querySelector('[data-field="'+fid+'"]');if(!el)return;var v=d.fields[fid];if(el.type==='checkbox')el.checked=!!v;else if(el.type==='radio')el.checked=(el.value===v);else if(el.tagName==='SELECT'){if(typeof v==='object'&&v.selectedIndex!==undefined)el.selectedIndex=v.selectedIndex;else el.value=v;}else el.value=v||'';});
+      if(d.radioGroups)Object.keys(d.radioGroups).forEach(function(name){var radio=document.querySelector('input[type="radio"][name="'+name+'"][value="'+d.radioGroups[name]+'"]');if(radio)radio.checked=true;});
+      document.querySelectorAll('textarea').forEach(function(ta){if(ta.value)autoGrow({target:ta});});
+      updateProgress();showToast('Loaded: '+f.name,'success');
+    }catch(err){showToast('Error: '+err.message,'error');}
+  };r.readAsText(f);ev.target.value='';
+}
+function clearAll(){
+  if(!confirm('Clear ALL data? This cannot be undone.'))return;
+  document.querySelectorAll('input[data-field],textarea[data-field]').forEach(function(el){if(el.type==='checkbox'||el.type==='radio')el.checked=false;else el.value='';});
+  document.querySelectorAll('select[data-field]').forEach(function(el){el.selectedIndex=0;});
+  document.querySelectorAll('input[type="radio"]').forEach(function(el){el.checked=false;});
+  document.querySelectorAll('[id$="_extras"]').forEach(function(c){c.innerHTML='';});
+  updateProgress();showToast('All data cleared','success');
+}
+var addedCount=0;
+function addItem(cId,label){
+  addedCount++;var c=document.getElementById(cId);
+  var div=document.createElement('div');div.className='added-item';
+  var hdr=document.createElement('div');hdr.style.cssText='display:flex;justify-content:space-between;align-items:start;gap:8px;margin-bottom:8px;';
+  var lbl=document.createElement('div');lbl.className='field-label';lbl.textContent=label+' (Added)';
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.onclick=function(){div.remove();updateProgress();};
+  hdr.appendChild(lbl);hdr.appendChild(rm);
+  var ta=document.createElement('textarea');ta.setAttribute('data-field','added_item_'+addedCount);ta.placeholder='Enter details';ta.rows=2;ta.style.cssText='resize:vertical;min-height:40px;width:100%;';ta.addEventListener('input',autoGrow);
+  div.appendChild(hdr);div.appendChild(ta);c.appendChild(div);updateProgress();
+}
+function addScopeRow(extrasId){
+  addedCount++;var id=addedCount;var c=document.getElementById(extrasId);
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;';
+  var chk=document.createElement('input');chk.type='checkbox';chk.setAttribute('data-field','added_scope_'+id+'_chk');chk.style.cssText='width:auto;margin-top:10px;accent-color:var(--copper);flex-shrink:0;';
+  var mid=document.createElement('div');mid.style.flex='1';
+  var lbl=document.createElement('div');lbl.className='field-label';lbl.textContent='Custom Scope Item';
+  var ta1=document.createElement('textarea');ta1.setAttribute('data-field','added_scope_'+id+'_item');ta1.placeholder='Scope item description';ta1.rows=2;ta1.style.cssText='margin-bottom:6px;resize:vertical;min-height:40px;width:100%;';ta1.addEventListener('input',autoGrow);
+  var ta2=document.createElement('textarea');ta2.setAttribute('data-field','added_scope_'+id+'_note');ta2.placeholder='Notes / specifications';ta2.rows=3;ta2.style.cssText='resize:vertical;min-height:60px;width:100%;overflow:auto;';ta2.addEventListener('input',autoGrow);
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};
+  mid.appendChild(lbl);mid.appendChild(ta1);mid.appendChild(ta2);wrap.appendChild(chk);wrap.appendChild(mid);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+function addRespRow(){
+  addedCount++;var name='added_resp_'+addedCount;var c=document.getElementById('s04_resp_extras');
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;flex-wrap:wrap;';
+  var ta=document.createElement('textarea');ta.setAttribute('data-field',name+'_item');ta.placeholder='Responsibility item';ta.rows=1;ta.style.cssText='flex:1;min-width:200px;resize:vertical;min-height:34px;';ta.addEventListener('input',autoGrow);
+  var rhtml='<label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="contractor" style="width:auto;accent-color:var(--copper);"> Contractor</label><label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="owner" style="width:auto;accent-color:var(--copper);"> Owner</label><label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="shared" style="width:auto;accent-color:var(--copper);"> Shared</label>';
+  var rw=document.createElement('div');rw.style.cssText='display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-top:4px;';rw.innerHTML=rhtml;
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(ta);wrap.appendChild(rw);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+function addClarityItem(){
+  addedCount++;var id=addedCount;var c=document.getElementById('s05_clarity_extras');
+  var div=document.createElement('div');div.className='clarity-card added-item';div.style.marginTop='10px';
+  var hdr=document.createElement('div');hdr.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 14px;background:var(--cream);border-bottom:1px solid var(--section-divider);';
+  var ta=document.createElement('textarea');ta.setAttribute('data-field','added_clar_'+id+'_title');ta.placeholder='Scope item to clarify';ta.rows=1;ta.style.cssText='flex:1;resize:vertical;min-height:30px;border:none;background:transparent;font-size:13px;';ta.addEventListener('input',autoGrow);
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.onclick=function(){div.remove();updateProgress();};
+  hdr.appendChild(ta);hdr.appendChild(rm);
+  var row=document.createElement('div');row.className='clarity-row';
+  ['Included','Excluded','Owner Furnished','Change Order'].forEach(function(lbl,i){
+    var cell=document.createElement('div');cell.className='clarity-cell';
+    var sp=document.createElement('span');sp.textContent=lbl;
+    var chk=document.createElement('input');chk.type='checkbox';chk.setAttribute('data-field','added_clar_'+id+'_'+i);chk.style.cssText='accent-color:var(--copper);width:18px;height:18px;';
+    cell.appendChild(sp);cell.appendChild(chk);row.appendChild(cell);
+  });
+  div.appendChild(hdr);div.appendChild(row);c.appendChild(div);updateProgress();
+}
+function addRoomRow(){
+  addedCount++;var id=addedCount;var tb=document.getElementById('room_tbody');var tr=document.createElement('tr');
+  var cells=[
+    '<textarea data-field="room_'+id+'_name" placeholder="Room / area" rows="1" oninput="autoGrow({target:this})"></textarea>',
+    '<input type="number" data-field="room_'+id+'_len" placeholder="0">',
+    '<input type="number" data-field="room_'+id+'_wid" placeholder="0">',
+    '<input type="number" data-field="room_'+id+'_sqft" placeholder="0">',
+    '<select data-field="room_'+id+'_sub"><option value="">--</option><option>Concrete Slab</option><option>Plywood</option><option>Existing Tile</option></select>',
+    '<textarea data-field="room_'+id+'_notes" placeholder="Conditions, drain, exterior" rows="3" oninput="autoGrow({target:this})"></textarea>',
+    '<button class="remove-row-btn" onclick="this.closest(\'tr\').remove();updateProgress();">&times;</button>'
+  ];
+  cells.forEach(function(h){var td=document.createElement('td');td.innerHTML=h;tr.appendChild(td);});
+  tb.appendChild(tr);updateProgress();
+}
+function addPhotoItem(){
+  addedCount++;var id=addedCount;var c=document.getElementById('s07_photo_extras');
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;';
+  var chk=document.createElement('input');chk.type='checkbox';chk.setAttribute('data-field','added_photo_'+id+'_chk');chk.style.cssText='width:auto;accent-color:var(--copper);margin-top:8px;flex-shrink:0;';
+  var ta=document.createElement('textarea');ta.setAttribute('data-field','added_photo_'+id+'_desc');ta.placeholder='Photo description';ta.rows=1;ta.style.cssText='flex:1;resize:vertical;min-height:34px;';ta.addEventListener('input',autoGrow);
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(chk);wrap.appendChild(ta);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+window.addEventListener('scroll',function(){
+  var sections=document.querySelectorAll('.section-block');var links=document.querySelectorAll('.section-nav a');var current='';
+  sections.forEach(function(s){if(window.scrollY>=s.offsetTop-120)current=s.id;});
+  links.forEach(function(l){l.classList.toggle('active',l.getAttribute('href')==='#'+current);});
+});
+</script>
+</body></html>

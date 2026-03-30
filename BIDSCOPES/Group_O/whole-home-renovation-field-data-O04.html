@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Utah Bid Scopes &mdash; Whole-Home Renovation (O-04) Field Data Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--copper:#3b82b6;--copper-light:#5a9fd4;--copper-glow:rgba(59,130,182,0.08);--charcoal:#4d5d6b;--cream:#f5f7f9;--warm-white:#ffffff;--sand:#e8ecf0;--sand-light:#f0f3f6;--stone:#b8c4ce;--text-primary:#2c3338;--text-secondary:#5f6b73;--text-helper:#8b959e;--field-bg:#ffffff;--field-border:#d1d7dd;--section-divider:#e8ecf0;--alert-bg:#f0f6fc;--alert-border:#3b82b6;}
+@media print{.no-print{display:none!important;}.helper-text{display:block!important;font-size:8pt;color:#666;}.document-header,.field-group-header,.ai-note,.photo-item,.document-footer{-webkit-print-color-adjust:exact;print-color-adjust:exact;}.add-item-btn,.remove-row-btn,.remove-item-btn{display:none!important;}.toast,.export-overlay{display:none!important;}input::placeholder,textarea::placeholder{color:transparent!important;}}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'IBM Plex Sans',sans-serif;font-weight:400;font-size:14px;line-height:1.55;color:var(--text-primary);background:var(--sand-light);}
+.document-container{max-width:900px;margin:0 auto;background:var(--warm-white);box-shadow:0 2px 40px rgba(0,0,0,0.08);}
+.document-header{background:var(--warm-white);padding:40px 48px 36px;position:relative;overflow:hidden;border-bottom:3px solid var(--copper);}
+.document-header::before{content:'';position:absolute;top:0;right:0;width:260px;height:100%;background:linear-gradient(135deg,transparent 40%,rgba(59,130,182,0.04));pointer-events:none;}
+.brand-line{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--copper);margin-bottom:14px;}
+.document-title{font-family:'DM Serif Display',serif;font-size:32px;font-weight:400;line-height:1.2;color:var(--copper);margin-bottom:8px;}
+.document-subtitle{font-size:14px;font-weight:300;color:var(--text-secondary);max-width:520px;}
+.doc-id-strip{display:flex;gap:24px;margin-top:20px;padding-top:16px;border-top:1px solid var(--section-divider);flex-wrap:wrap;}
+.doc-id-item{font-family:'IBM Plex Mono',monospace;font-size:11px;flex-shrink:0;}.doc-id-item:last-child{flex:1;}
+.doc-id-item label{color:var(--text-secondary);display:block;margin-bottom:2px;}
+.doc-id-item input{color:var(--text-primary);background:transparent;border:none;border-bottom:1px solid var(--field-border);font-family:inherit;font-size:inherit;padding:2px 0;width:140px;outline:none;}
+.doc-id-item:last-child input{width:100%;}.doc-id-item input::placeholder{color:var(--text-helper);}.doc-id-item input:focus{border-bottom-color:var(--copper);}
+.toolbar{position:sticky;top:0;z-index:100;background:var(--warm-white);border-bottom:1px solid var(--section-divider);padding:8px 24px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.tb{font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;padding:6px 14px;border:1px solid var(--field-border);border-radius:4px;background:var(--warm-white);color:var(--text-secondary);cursor:pointer;transition:all 0.15s;white-space:nowrap;}
+.tb:hover{border-color:var(--copper);color:var(--copper);}.tb.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.tb-save{background:var(--copper);color:#fff;border-color:var(--copper);}.tb-save:hover{background:#2d6da0;}
+.progress-bar{display:flex;gap:3px;align-items:center;margin-left:auto;}
+.progress-pip{width:8px;height:8px;border-radius:50%;background:var(--sand);transition:background 0.3s;}.progress-pip.filled{background:var(--copper);}
+.progress-text{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--stone);margin-left:6px;}
+.section-nav{position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:4px;max-height:80vh;overflow-y:auto;}
+.section-nav a{display:block;width:28px;height:28px;border-radius:50%;background:var(--warm-white);border:1px solid var(--section-divider);color:var(--text-secondary);font-size:10px;font-weight:600;text-align:center;line-height:28px;text-decoration:none;transition:all 0.15s;}
+.section-nav a:hover,.section-nav a.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.content-area{padding:0 48px 48px;}
+.section-block{padding-top:32px;}
+.section-header{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--copper);margin-bottom:20px;}
+.section-number{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--copper);background:var(--copper-glow);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.section-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--charcoal);}
+.field-group{margin-bottom:24px;border:1px solid var(--section-divider);border-radius:6px;overflow:hidden;}
+.field-group-header{background:var(--copper);color:#fff;padding:10px 16px;font-weight:600;font-size:13px;letter-spacing:0.3px;}
+.field-group-body{padding:16px;}
+.field-row{display:flex;gap:16px;margin-bottom:12px;}
+.field-unit{flex:1;min-width:140px;}
+.field-label{font-size:12px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:4px;}
+.helper-text{display:none;font-size:11px;color:var(--text-helper);margin-top:2px;font-style:italic;margin-bottom:4px;}
+.helpers-visible .helper-text{display:block;}
+input,select,textarea{width:100%;padding:8px 10px;font-family:'IBM Plex Sans',sans-serif;font-size:13px;border:1px solid var(--field-border);border-radius:4px;background:var(--field-bg);color:var(--text-primary);transition:border-color 0.15s,box-shadow 0.15s;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--copper);box-shadow:0 0 0 3px rgba(59,130,182,0.1);}
+textarea{resize:vertical;min-height:60px;overflow:auto;}
+.photo-checklist{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.photo-item{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;background:var(--cream);border-radius:5px;border:1px solid var(--section-divider);}
+.photo-item input[type=checkbox]{accent-color:var(--copper);margin-top:3px;width:auto;}
+.ai-note{background:var(--alert-bg);border-left:3px solid var(--alert-border);padding:10px 14px;margin:12px 0;border-radius:0 5px 5px 0;font-size:12px;color:var(--text-secondary);}
+.ai-note strong{color:var(--copper);font-size:11px;text-transform:uppercase;letter-spacing:0.5px;}
+.warn-box{background:#fff8e1;border-left:3px solid #f59e0b;padding:12px 16px;border-radius:0 6px 6px 0;font-size:12px;color:#78350f;margin:12px 0;}
+.warn-box strong{display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;color:#d97706;}
+.scope-table{width:100%;border-collapse:collapse;font-size:13px;}
+.scope-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.scope-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.scope-table tr:hover{background:var(--copper-glow);}
+.scope-table input[type=checkbox]{accent-color:var(--copper);width:auto;}
+.scope-table textarea{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-height:60px;resize:vertical;overflow:auto;}
+.scope-table td:first-child{min-width:34px;width:34px;}.scope-table td:nth-child(2){min-width:240px;}.scope-table td:nth-child(3){min-width:220px;}
+.resp-table{width:100%;border-collapse:collapse;font-size:13px;}
+.resp-table th{text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.resp-table th:first-child{text-align:left;}.resp-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:middle;}
+.resp-table td:not(:first-child){text-align:center;}.resp-table input[type=radio]{accent-color:var(--copper);width:auto;}
+.clarity-card{border:1px solid var(--section-divider);border-radius:6px;margin-bottom:10px;overflow:hidden;}
+.clarity-card-title{background:var(--cream);padding:9px 14px;font-size:13px;font-weight:500;color:var(--charcoal);border-bottom:1px solid var(--section-divider);}
+.clarity-row{display:flex;flex-wrap:wrap;}
+.clarity-cell{flex:1;min-width:80px;padding:10px 14px;display:flex;flex-direction:column;align-items:center;gap:5px;border-right:1px solid var(--section-divider);}
+.clarity-cell:last-child{border-right:none;}
+.clarity-cell span{font-size:10px;color:var(--text-secondary);font-weight:600;text-transform:uppercase;letter-spacing:0.4px;}
+.clarity-cell input[type=checkbox]{accent-color:var(--copper);width:18px;height:18px;}
+.matrix-table{width:100%;border-collapse:collapse;font-size:13px;}
+.matrix-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.matrix-table th:not(:first-child){text-align:center;}
+.matrix-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.matrix-table td:not(:first-child){text-align:center;}
+.matrix-table tr:hover{background:var(--copper-glow);}
+.matrix-table input[type=checkbox]{accent-color:var(--copper);width:auto;}
+.matrix-table textarea{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-height:40px;resize:vertical;overflow:auto;}
+.matrix-table .sys-name{font-weight:500;font-size:13px;}
+.matrix-table .sys-desc{font-size:11px;color:var(--text-secondary);margin-top:2px;}
+.add-item-btn{display:flex;align-items:center;gap:6px;margin-top:12px;padding:8px 16px;font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;color:var(--copper);background:transparent;border:1px dashed var(--copper);border-radius:5px;cursor:pointer;transition:all 0.15s;width:100%;justify-content:center;}
+.add-item-btn:hover{background:var(--copper-glow);border-style:solid;}
+.add-item-btn svg{width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2;}
+.remove-row-btn,.remove-item-btn{background:none;border:none;color:#c0392b;cursor:pointer;font-size:16px;padding:2px 6px;opacity:0.4;transition:opacity 0.15s;line-height:1;}
+.remove-row-btn:hover,.remove-item-btn:hover{opacity:1;}
+.added-item{border:1px solid var(--section-divider);border-radius:5px;padding:14px 16px;margin-top:10px;background:var(--cream);animation:slideIn 0.2s ease;}
+@keyframes slideIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+.sig-line{border-bottom:1px solid var(--charcoal);min-height:36px;margin:8px 0 4px;width:100%;}
+.sig-label{font-size:10px;color:var(--text-helper);text-transform:uppercase;letter-spacing:0.5px;}
+.export-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;justify-content:center;align-items:center;}
+.export-overlay.show{display:flex;}
+.export-panel{background:#fff;border-radius:10px;padding:32px;max-width:480px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.3);max-height:90vh;overflow-y:auto;}
+.export-title{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:8px;}
+.export-subtitle{font-size:13px;color:var(--text-secondary);margin-bottom:20px;}
+.gap-list{max-height:200px;overflow-y:auto;font-size:12px;color:#c0392b;margin:8px 0 16px;padding:8px;background:#fef6f6;border-radius:5px;line-height:1.6;}
+.export-option{display:flex;gap:14px;padding:14px;border:1px solid var(--section-divider);border-radius:8px;cursor:pointer;transition:all 0.15s;margin-bottom:10px;}
+.export-option:hover{border-color:var(--copper);background:var(--copper-glow);}
+.export-icon{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0;}
+.export-icon.json{background:#e8f5e9;color:#2e7d32;}.export-icon.pdf{background:#fce4ec;color:#c62828;}
+.export-text h3{font-size:14px;margin-bottom:2px;}.export-text p{font-size:12px;color:var(--text-secondary);}
+.export-cancel{width:100%;padding:10px;border:1px solid var(--section-divider);border-radius:6px;background:transparent;color:var(--text-secondary);cursor:pointer;font-size:13px;margin-top:6px;}
+.toast{position:fixed;bottom:24px;right:24px;padding:12px 20px;border-radius:6px;color:#fff;font-size:13px;font-weight:500;z-index:300;animation:slideIn 0.3s ease;display:none;}
+.toast.success{background:#2e7d32;display:block;}.toast.error{background:#c62828;display:block;}
+.document-footer{padding:24px 48px;background:var(--cream);color:var(--text-secondary);font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:2px solid var(--copper);}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px;}
+select{min-width:0;max-width:100%;}td select,td input,td textarea{min-width:60px;}
+@media(max-width:768px){.document-header{padding:28px 24px 24px;}.document-title{font-size:24px;}.content-area{padding:0 16px 32px;}.field-row{flex-direction:column;}.photo-checklist{grid-template-columns:1fr;}.section-nav{display:none;}.document-footer{flex-direction:column;padding:20px 24px;}.doc-id-strip{gap:16px;}.doc-id-item input{width:120px;}.clarity-row{flex-direction:column;}.clarity-cell{flex-direction:row;justify-content:space-between;border-right:none;border-bottom:1px solid var(--section-divider);}}
+</style></head>
+<body><div class="document-container" id="docContainer">
+<header class="document-header">
+  <div class="brand-line">UtahBidScopes&trade; by UtahHomeandGarden.com</div>
+  <h1 class="document-title">Whole-Home Renovation &mdash; Field Data Collection</h1>
+  <p class="document-subtitle">Category O-04 | Utah License: R100 / B100. Complete home renovations, gut remodels, historic home restoration, and comprehensive renovation management.</p>
+  <div class="doc-id-strip">
+    <div class="doc-id-item"><label>DOC ID</label><input type="text" data-field="doc_id" placeholder="UBS-O04-XXXX"></div>
+    <div class="doc-id-item"><label>DATE</label><input type="date" data-field="doc_date"></div>
+    <div class="doc-id-item"><label>COLLECTOR</label><input type="text" data-field="collector_name" placeholder="Full name"></div>
+  </div>
+</header>
+<div class="toolbar no-print">
+  <button class="tb" onclick="toggleHelpers()" id="helperBtn">Show Helpers</button>
+  <button class="tb" onclick="document.getElementById('loadInput').click()">Load File</button>
+  <input type="file" id="loadInput" accept=".ubsfield" style="display:none" onchange="loadFromFile(event)">
+  <button class="tb tb-save" onclick="openExport()">&#x1F4BE; Save &amp; Export</button>
+  <button class="tb" onclick="clearAll()">Clear All</button>
+  <div class="progress-bar" id="progressBar"></div>
+  <span class="progress-text" id="progressText">0%</span>
+</div>
+<nav class="section-nav no-print">
+  <a href="#s01" title="1: Property">1</a>
+  <a href="#s02" title="2: Contact">2</a>
+  <a href="#s03" title="3: Utah Conditions">3</a>
+  <a href="#sA" title="A: Pre-Construction">A</a>
+  <a href="#sB" title="B: Demo &amp; Structural">B</a>
+  <a href="#sC" title="C: Systems">C</a>
+  <a href="#sD" title="D: Exterior">D</a>
+  <a href="#sE" title="E: Interior Finishes">E</a>
+  <a href="#sF" title="F: Completion">F</a>
+  <a href="#s04" title="4: Responsibility">4</a>
+  <a href="#s05" title="5: Scope Clarity">5</a>
+  <a href="#s06" title="6: Systems Matrix">6</a>
+  <a href="#s07" title="7: Photos">7</a>
+  <a href="#s08" title="8: Signatures">8</a>
+</nav>
+<div class="content-area">
+
+<!-- SECTION 1 -->
+<div class="section-block" id="s01" data-section="s01">
+<div class="section-header"><div class="section-number">1</div><h2 class="section-title">Property &amp; Project Overview</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Project scope level (full gut vs. major renovation vs. systems + cosmetic), home age (hazmat / systems upgrade triggers), historic district status, living situation during construction, and code upgrade threshold are the five primary routing fields. Home age before 1978 triggers mandatory lead and asbestos surveys. Historic district status triggers exterior change restrictions. Code upgrade threshold (typically 50% of assessed value) may require the entire home to meet current code -- verify with the building department before budgeting.</div>
+
+<div class="field-group"><div class="field-group-header">Property Information</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Property Address</div><div class="helper-text">Full street address. Historic district check: SLC Avenues, Capitol Hill, University, Sugar House, and other Utah communities have historic overlay zones with exterior change restrictions. Also confirms jurisdiction for code upgrade threshold -- the percentage of assessed value that triggers whole-home code compliance varies by city.</div><textarea data-field="property_address" placeholder="Street address" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">City / Zip</div><div class="helper-text">City and ZIP. Confirms jurisdiction for: historic district overlay, ADU regulations (if apartment planned), building department code requirements, and permit processing times. Salt Lake City, Murray, Holladay, Millcreek, and other established communities often have the most complex permit and historic review requirements for older home renovations.</div><textarea data-field="property_city_zip" placeholder="City, UT  XXXXX" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Home Size (sq ft) and Stories</div><div class="helper-text">Total conditioned square footage, all floors. Document: main floor, upper floor, finished basement (if any), and total. Number of stories affects: structural engineering complexity, HVAC zoning, and overall project scale. A 2,000 sq ft single-story ranch renovates differently from a 2,000 sq ft two-story Victorian.</div><textarea data-field="home_size" placeholder="e.g. 2,400 sq ft total: 1,200 main floor + 1,200 upper. 2 stories. No finished basement. Plus 800 sq ft unfinished basement (not in scope)." rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Year Built</div><div class="helper-text">Pre-1940: knob-and-tube wiring possible, galvanized plumbing likely, unreinforced masonry / cripple wall seismic risk, no insulation in walls, potential lead and asbestos throughout. 1940-1978: lead paint likely, asbestos possible in floor tile and insulation, galvanized plumbing common, aluminum wiring (1965-1973). 1978-1990: asbestos risk drops but polybutylene piping (1978-1995) is common. Post-1990: modern systems but still likely need panel upgrade, energy efficiency upgrades, and cosmetic refresh. Home age is the single most important predictor of hidden scope in a whole-home renovation.</div><input type="text" data-field="year_built" placeholder="e.g. 1952, 1978, 1985"></div>
+</div>
+<div id="s01_prop_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_prop_extras','Property Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Property Detail</button>
+</div></div>
+
+<div class="field-group"><div class="field-group-header">Project Scope &amp; Parameters</div><div class="field-group-body">
+<div class="warn-box"><strong>&#x26A0; Budget 15-20% Contingency -- Whole-Home Renovations Always Uncover Hidden Conditions</strong>Whole-home renovations are the construction project type most likely to produce budget surprises. Every wall that opens, every floor that comes up, every ceiling that comes down can reveal conditions that are not visible from the outside: undersized structure, failed plumbing, deteriorated wiring, pest damage, water damage, improper previous work, and non-code-compliant modifications by prior owners. A 15-20% contingency budget is standard practice for whole-home renovations -- not a luxury. A project that starts without contingency faces impossible choices when surprises emerge: stop construction mid-project, compromise on finishes, or go significantly over the intended budget. A contractor who bids a whole-home renovation without acknowledging contingency need is either inexperienced or not being transparent. Establish the contingency fund in writing before signing, agree on how it is managed, and agree that unused contingency is returned at project close.</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Project Scope Level</div><div class="helper-text">Full gut renovation: everything out to the studs, all systems replaced, all finishes new. Most comprehensive, highest cost, requires temporary housing. Major renovation: most systems replaced, most finishes new, some existing elements retained. Systems upgrade + cosmetic: primary motivation is updating outdated systems (electrical, plumbing, HVAC) with cosmetic refresh on top. Historic restoration: preserving or restoring original character while updating systems. Selective renovation: specific areas or systems targeted while leaving others intact. Scope level drives: permit complexity, temporary housing requirement, and contingency percentage.</div>
+<select data-field="scope_level"><option value="">-- Select --</option><option>Full gut renovation (everything out, all new -- requires temporary housing)</option><option>Major renovation (most systems and finishes replaced)</option><option>Systems upgrade + cosmetic refresh</option><option>Historic restoration (preserve character + update systems)</option><option>Selective renovation (specific areas / systems)</option></select></div>
+<div class="field-unit"><div class="field-label">Living Situation During Construction</div><div class="helper-text">Full gut renovation is not compatible with occupancy. Dust, noise, no kitchen, no bathrooms, and construction access make it impractical and unsafe. Plan for temporary housing -- rental, family, or hotel -- and budget this cost. Timeline: 3-12+ months depending on scope. Partial renovation (one floor at a time): possible to occupy in other areas with careful dust containment. Systems-only work: may be able to occupy with minimal disruption if plumbing and electrical shutdowns are brief and scheduled. Temporary housing cost for a major renovation: typically $2,000-6,000+ per month. This is a real project cost that should be in the budget.</div>
+<select data-field="living_situation"><option value="">-- Select --</option><option>Relocating fully during construction (full gut -- required)</option><option>Partial occupancy (phased -- some areas habitable)</option><option>Occupying during renovation (systems only or minor work)</option><option>Not yet decided</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Historic District?</div><div class="helper-text">Utah historic districts restrict exterior changes to preserve neighborhood character. SLC areas: Avenues National Historic District, Capitol Hill, University Historic District, Yalecrest, Sugar House. Other Utah communities: Provo's Joaquin and Timp neighborhoods, Ogden historic areas. Restrictions typically cover: window replacement (must match original style and material), siding material and color, door style, addition placement and design, and sometimes roof material. Interior work is generally unrestricted. Get a pre-application meeting with the Historic Landmarks Commission before finalizing exterior scope. Unapproved exterior changes can require reversal at owner's expense.</div>
+<select data-field="historic_district"><option value="">-- Select --</option><option>Yes - Confirmed historic district (HLC approval required for exterior)</option><option>Possible - Check with city planning before finalizing exterior scope</option><option>No historic restrictions</option><option>Unknown -- confirm with planning department</option></select></div>
+<div class="field-unit"><div class="field-label">Code Upgrade Threshold</div><div class="helper-text">When a renovation exceeds a certain percentage of a home's assessed value (typically 50% in most Utah jurisdictions, but varies), the entire home may be required to meet current building codes. This can trigger expensive upgrades beyond the renovation scope: electrical panel to 200A, AFCI/GFCI throughout, egress windows in all sleeping rooms, smoke/CO detectors interconnected throughout, R-38 attic insulation, and seismic improvements. This is one of the most budget-impacting surprises in whole-home renovations. Verify the specific threshold with the local building department before finalizing scope and budget. A pre-application meeting with the building official is strongly recommended for any project over $100,000.</div>
+<select data-field="code_trigger"><option value="">-- Select --</option><option>Verified with building dept -- code upgrade threshold triggered</option><option>Verified with building dept -- threshold not triggered</option><option>Not yet verified -- must confirm before budgeting</option><option>Pre-application meeting scheduled with building official</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Contract Type</div><div class="helper-text">Fixed price: contractor commits to a specific price for a fully specified scope. Best for owner's budgeting when scope is clearly defined. Risk is contractor's -- unexpected conditions may cause contractor to cut corners. Cost-plus (time and materials): owner pays actual cost plus a fee (typically 15-25%). Most transparent, best for complex or uncertain scope. Owner bears cost risk. GMP (Guaranteed Maximum Price): cost-plus with a ceiling -- owner pays actual cost up to the GMP; savings shared. Balances transparency and owner risk. For whole-home renovations, cost-plus or GMP is often more appropriate than fixed price because scope uncertainty is high. A fixed price bid that is too low often leads to quality compromises or disputes.</div>
+<select data-field="contract_type"><option value="">-- Select --</option><option>Fixed price (fully specified scope -- contractor bears cost risk)</option><option>Cost-plus (time and materials + fee -- owner bears cost risk)</option><option>GMP - Guaranteed Maximum Price (cost-plus with ceiling)</option><option>Hybrid (fixed for specified work, T&amp;M for unknowns)</option><option>Not yet determined</option></select></div>
+<div class="field-unit"><div class="field-label">Budget Range</div><div class="helper-text">Full gut renovation (2,000 sq ft older Utah home): $200,000-450,000+. Major renovation (systems + cosmetic): $100,000-250,000. Systems upgrade only: $50,000-120,000. These ranges include 15-20% contingency and are for 2024-2025 Utah pricing. Historic homes requiring specific materials and craftsmanship push to the upper end or beyond. Budget separately: temporary housing ($20,000-60,000+ for 6-12 months), architectural and engineering fees ($8,000-25,000+), permit fees ($3,000-10,000+).</div>
+<select data-field="budget_range"><option value="">-- Select --</option><option>Under $100,000</option><option>$100,000 - $200,000</option><option>$200,000 - $350,000</option><option>$350,000 - $600,000</option><option>$600,000+</option><option>TBD -- design to budget</option></select></div>
+</div>
+<div id="s01_scope_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_scope_extras','Scope Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Detail</button>
+</div></div>
+</div>
+
+<!-- SECTION 2 -->
+<div class="section-block" id="s02" data-section="s02">
+<div class="section-header"><div class="section-number">2</div><h2 class="section-title">Homeowner Contact &amp; Preferences</h2></div>
+<div class="field-group"><div class="field-group-header">Contact Information</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Homeowner Name(s)</div><textarea data-field="ho_name" placeholder="Full names (both owners if applicable)" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Phone</div><div class="helper-text">Best number for daily construction coordination. Whole-home renovation decisions come fast and frequently -- delayed decisions delay construction, which costs money. A same-day decision protocol (owner available within 4 hours of a question) should be explicitly agreed in the contract communication plan.</div><textarea data-field="ho_phone" placeholder="(801) 555-0000" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Email</div><textarea data-field="ho_email" placeholder="email@example.com" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Preferred Contact</div>
+<select data-field="ho_contact_pref"><option value="">-- Select --</option><option>Phone call</option><option>Text message</option><option>Email</option><option>Dedicated project app (Buildertrend, CoConstruct)</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Design Professional</div><div class="helper-text">Architect: required for any structural changes, additions, or historic district work. Provides stamped drawings for permit and coordinates engineering. Interior designer: full material coordination, finish selection, fixture specification. Design-build firm: GC provides both design and construction under one contract -- streamlined process but less independent design oversight. Owner-designed: owner sources all specifications -- viable for systems-only work, risky for complex renovations. For whole-home renovations, an architect or experienced interior designer coordinating with the GC is strongly recommended.</div>
+<select data-field="design_professional"><option value="">-- Select --</option><option>Architect (structural changes or historic district)</option><option>Interior designer (material and finish coordination)</option><option>Architect + interior designer (both engaged)</option><option>Design-build firm (design and construction together)</option><option>Owner-designed (owner sourcing all specifications)</option></select></div>
+<div class="field-unit"><div class="field-label">Contact / Project Notes</div>
+<textarea data-field="ho_contact_notes" placeholder="1948 home -- SLC Avenues historic district. Full gut planned. Relocating to apartment for 9 months. Lead survey completed (positive). Asbestos in floor tile (pre-abatement required). GMP contract preferred." rows="2" oninput="autoGrow(this)"></textarea></div>
+</div>
+<div id="s02_extras"></div>
+<button class="add-item-btn" onclick="addItem('s02_extras','Contact Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Contact Detail</button>
+</div></div>
+</div>
+
+<!-- SECTION 3: UTAH CONDITIONS -->
+<div class="section-block" id="s03" data-section="s03">
+<div class="section-header"><div class="section-number">3</div><h2 class="section-title">Utah-Specific Site Conditions</h2></div>
+<div class="warn-box"><strong>&#x26A0; Code Upgrade Trigger -- Verify with the Building Department Before Finalizing Any Budget</strong>In most Utah jurisdictions, when the cost of renovation exceeds approximately 50% of the home's assessed value, the entire structure may be required to comply with current building codes -- not just the areas being renovated. This "substantial improvement" or "substantial damage" threshold can trigger upgrades that add $20,000-60,000+ to a project: electrical panel upgrade to 200A, AFCI protection on all circuits, GFCI in all required locations, interconnected smoke and CO detectors throughout the entire home, egress windows in all basement sleeping rooms, attic insulation to R-38, wall insulation to R-21, and seismic improvements in older homes. The specific threshold and required upgrades vary by jurisdiction. This is not a reason to avoid a whole-home renovation -- but it must be factored into the budget from the beginning, not discovered as a surprise mid-project. Schedule a pre-application meeting with the building official before finalizing design or budget.</div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Hazardous material status (lead, asbestos, knob-and-tube, galvanized, polybutylene), historic district status, seismic retrofit need, code upgrade trigger, and existing HVAC/electrical panel capacity are the five Utah-specific conditions that most affect whole-home renovation scope and hidden cost. Home age before 1950 in Utah correlates strongly with multiple simultaneous hazardous material and outdated systems issues.</div>
+
+<div class="field-group"><div class="field-group-header">Hazardous Materials &amp; Legacy Systems</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Lead Paint Status</div><div class="helper-text">EPA RRP Rule: any contractor disturbing painted surfaces in pre-1978 homes must be certified. For whole-home renovations, a comprehensive lead paint survey by a certified inspector is required before demo. The survey identifies which surfaces contain lead and in what concentration. A full remediation plan is then developed. For whole-home gut projects: encapsulation is not an option when surfaces are being removed -- abatement is required. Abatement cost for a whole home: $5,000-30,000+ depending on scope. Must complete before general demolition begins. Get abatement certificates for the project file -- needed for resale and insurance.</div>
+<select data-field="lead_status"><option value="">-- Select --</option><option>Survey completed -- positive (abatement required before demo)</option><option>Survey completed -- negative (cleared for demo)</option><option>Pre-1978 home -- survey not yet completed (required before scope finalization)</option><option>Post-1978 home (no survey required)</option></select></div>
+<div class="field-unit"><div class="field-label">Asbestos Status</div><div class="helper-text">Whole-home renovation requires a comprehensive asbestos survey before any demolition. High-risk locations: floor tile (9x9 vinyl), tile adhesive (black mastic), drywall joint compound (pre-1980), pipe insulation (mechanical room, under floor), ceiling texture (popcorn), roof felt. A whole-home asbestos survey from a licensed industrial hygienist: $500-1,500. Abatement cost if multiple materials test positive: $5,000-25,000+. Must complete with clearance testing before any general demo work begins. Keep all abatement certificates on file -- required for permit, insurance, and home sale disclosure.</div>
+<select data-field="asbestos_status"><option value="">-- Select --</option><option>Survey completed -- positive in multiple locations (staged abatement required)</option><option>Survey completed -- positive in limited locations (targeted abatement)</option><option>Survey completed -- negative (cleared for demo)</option><option>Pre-1980 home -- survey not yet completed (required before demo)</option><option>Post-1980 home (lower risk -- targeted testing of specific materials)</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Electrical System Condition</div><div class="helper-text">Knob-and-tube wiring (pre-1940): ungrounded, degraded insulation, not compatible with modern loads -- full rewire required. Aluminum wiring (1965-1973): fire risk at connections, insurance issue -- requires either full rewire or CO/ALR receptacle replacement at every connection point (extensive). Undersized panel (60-100A): inadequate for modern home -- upgrade to 200A during renovation. AFCI requirements: current NEC requires AFCI protection on all 120V circuits in bedrooms, living rooms, hallways, kitchens, laundry. GFCI: all bathrooms, kitchens, outdoors, garages, basements. Whole-home rewire during open-wall phase is the only time this is cost-effective -- later requires opening walls specifically for wiring, adding $15,000-30,000 to the cost.</div>
+<select data-field="electrical_condition"><option value="">-- Select --</option><option>Knob-and-tube wiring present (full rewire required)</option><option>Aluminum wiring present (rewire or remediate all connections)</option><option>Undersized panel only (upgrade to 200A, existing wiring OK)</option><option>Modern wiring, undersized panel</option><option>Modern 200A panel with adequate wiring</option><option>Unknown -- electrician assessment required</option></select></div>
+<div class="field-unit"><div class="field-label">Plumbing System Condition</div><div class="helper-text">Galvanized steel supply lines: corrode from inside, restricted flow, rust discoloration -- repipe to copper or PEX during renovation (walls will be open anyway, this is the time). Polybutylene (gray plastic, "Quest" or "Qest" brand, 1978-1995): failure-prone at fittings, major leak risk -- replace during renovation. Copper in good condition: may be reusable, assess condition. Cast iron drain: typically durable but joints may be failing -- inspect. The renovation open-wall phase is the most cost-effective time to address plumbing issues. Doing this work after walls close costs 3-5x more in labor alone.</div>
+<select data-field="plumbing_condition"><option value="">-- Select --</option><option>Galvanized steel supply lines (full repipe required)</option><option>Polybutylene (gray plastic -- replace during renovation)</option><option>Mixed: galvanized and copper (assess, repipe galvanized sections)</option><option>Copper in good condition (reuse or replace based on age)</option><option>Modern PEX or copper (assess only)</option><option>Unknown -- plumber assessment required</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Seismic Retrofit Need</div><div class="helper-text">Utah is in Seismic Design Category D (SDC-D) -- moderate to high seismic risk. Specific concerns for older homes: (1) Unreinforced masonry (URM): pre-1950 brick construction without reinforcing steel -- the highest seismic risk. Some Utah jurisdictions require URM assessment for renovation permits. (2) Cripple wall: short wood-framed wall between foundation and first floor (common in 1920s-1960s bungalows) -- bracing required during renovation. (3) Anchor bolts: foundation-to-framing connections often missing in pre-1960 Utah homes. Seismic retrofit cost: $3,000-15,000 for cripple wall and anchor bolts; much more for URM. Best addressed during the structural phase of renovation when framing is exposed.</div>
+<select data-field="seismic_status"><option value="">-- Select --</option><option>URM (unreinforced masonry) -- assessment required</option><option>Cripple wall identified (bracing required)</option><option>Anchor bolt deficiency (upgrade during structural phase)</option><option>No seismic concerns identified</option><option>Unknown -- structural engineer assessment needed</option></select></div>
+<div class="field-unit"><div class="field-label">Foundation Condition</div><div class="helper-text">Foundation issues must be assessed before any renovation scope is finalized. Foundation repair during an active renovation is dramatically less expensive and disruptive than doing it after completion. Signs: stair-step cracks in brick or block (structural settlement), horizontal cracks in poured walls (hydrostatic pressure), bowing or leaning walls, uneven floors. Assessment by a structural engineer: $500-1,500. Repair range: crack injection ($1,000-5,000), underpinning for settling ($8,000-30,000+), full waterproofing system ($5,000-15,000). If foundation work is needed, it happens FIRST before any framing or finishing begins.</div>
+<select data-field="foundation_condition"><option value="">-- Select --</option><option>Foundation assessed -- repair needed (engineer specified)</option><option>Foundation assessed -- no repair needed (good condition)</option><option>Foundation shows signs of distress (assessment required)</option><option>No visible signs of foundation issues (monitor during demo)</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Unpermitted Previous Work</div><div class="helper-text">Unpermitted work discovered during renovation must be brought to code. This is one of the most common sources of unexpected scope and cost in older Utah home renovations. Common unpermitted work: basement finishing, deck or patio cover additions, electrical modifications, bathroom additions, load-bearing wall removals. When discovered: the building department typically requires that unpermitted work be brought to current code before it can be covered. Cost: varies widely, but budget an additional $2,000-20,000 for each significant unpermitted condition discovered. Document any known unpermitted work before design begins so it can be included in the permit scope.</div>
+<select data-field="unpermitted_work"><option value="">-- Select --</option><option>Known unpermitted work (documented -- must be addressed in permits)</option><option>Suspected unpermitted work (assess during demo)</option><option>No known unpermitted work</option><option>Unknown -- check permit history with building department</option></select></div>
+<div class="field-unit"><div class="field-label">HVAC System Condition</div><div class="helper-text">Furnace over 15-20 years old: replacement is usually cost-effective during renovation rather than working around it. A renovation that changes floor plan, adds square footage, or adds insulation requires a re-sized HVAC system (Manual J calculation). Under-/over-sized HVAC is common in Utah renovations that change the home's thermal envelope significantly. Also: ductwork in older homes is often leaky, undersized, or improperly routed -- replacement during renovation is the only practical opportunity. High-efficiency systems (95%+ AFUE furnace, high SEER AC) pay back in energy savings, especially at Utah elevations where gas altitude derating applies.</div>
+<select data-field="hvac_condition"><option value="">-- Select --</option><option>System over 15 years (replacement recommended during renovation)</option><option>Ductwork damaged or undersized (replacement needed)</option><option>System assessed -- adequate capacity and condition</option><option>New system planned as part of renovation</option><option>Unknown -- HVAC assessment needed</option></select></div>
+</div>
+<div id="s03_extras"></div>
+<button class="add-item-btn" onclick="addItem('s03_extras','Site Condition Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Site Condition Detail</button>
+</div></div>
+</div>
+
+<!-- SECTION A: PRE-CONSTRUCTION -->
+<div class="section-block" id="sA" data-section="sA">
+<div class="section-header"><div class="section-number">A</div><h2 class="section-title">A. Pre-Construction</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Architectural drawings completed, all hazmat surveys and abatement scheduled before demo, temporary housing arranged, contingency budget established in writing, and communication plan agreed before contract signing are the five pre-construction items that most determine whether a whole-home renovation runs smoothly or becomes a crisis. Communication plan and decision protocol are scope items at this level -- not soft agreements.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; A. Pre-Construction</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_a">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sa_0_c"></td><td>Architectural plans: completed, stamped where required, sufficient for permit applications and sub-contractor bids</td><td><textarea data-field="sa_0_n" placeholder="Architect: name and license. Plans: floor plan, elevations, structural details, MEP rough-in locations. Stamped by structural engineer. Sufficient for full permit set." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_1_c"></td><td>Hazmat surveys: comprehensive lead paint survey and asbestos survey completed with written reports before any demo</td><td><textarea data-field="sa_1_n" placeholder="Lead survey: certified inspector, date ___. Results: positive (locations documented) / negative. Asbestos survey: industrial hygienist, date ___. Results: positive (locations, types) / negative." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_2_c"></td><td>Hazardous material abatement scheduled and completed before general demolition begins (licensed abatement contractor)</td><td><textarea data-field="sa_2_n" placeholder="Abatement contractor: licensed. Lead abatement: area X. Asbestos abatement: floor tile X rooms, pipe insulation X sections. Clearance testing: passed ___. Certificates: on file." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_3_c"></td><td>All permits submitted: building, electrical, plumbing, mechanical -- processing timeline confirmed with building department</td><td><textarea data-field="sa_3_n" placeholder="Permits: building (applied ___), electrical (applied ___), plumbing (applied ___), mechanical (applied ___). Processing: X weeks. Pre-application meeting: completed ___." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_4_c"></td><td>Historic Landmarks Commission (HLC) approval received in writing for all exterior changes (if historic district)</td><td><textarea data-field="sa_4_n" placeholder="HLC application: submitted ___. Pre-application meeting: ___. Approval received: ___. Conditions: ___. Approved window type: ___. Approved siding: ___. Approved exterior color palette." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_5_c"></td><td>Temporary housing arranged: timeline confirmed, budget allocated, move-out / move-in dates coordinated with construction schedule</td><td><textarea data-field="sa_5_n" placeholder="Temporary housing: rental / family / hotel. Monthly cost: $X. Duration: X months (total: $X). Move-out date: ___. Move-in date (projected): ___. Storage: unit / POD." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_6_c"></td><td>Contingency budget established in writing: 15-20% of contract value, management process agreed (how spent, how reported, unused returned)</td><td><textarea data-field="sa_6_n" placeholder="Contingency: $X (X% of contract). Management: owner approves each expenditure over $X. Reporting: weekly contingency log. Unused: returned to owner at project close." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_7_c"></td><td>Communication plan agreed: weekly written reports with photos, single point of contact on each side, decision deadline protocol</td><td><textarea data-field="sa_7_n" placeholder="Reports: weekly written update every Friday. Photos: included. GC contact: name, cell. Owner contact: name, cell. Decision deadline: 24-48 hours max (delays cost money)." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_8_c"></td><td>Project schedule: Gantt chart or milestone schedule with key dates -- design, permits, demo, rough-in, drywall, finish, completion</td><td><textarea data-field="sa_8_n" placeholder="Schedule: Gantt chart / milestone list provided. Key dates: demo ___, rough-in ___, drywall ___, cabinets ___, finish ___, move-in ___. Updated bi-weekly. Delays documented with cause." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_9_c"></td><td>Long-lead material selections finalized before demo: windows, cabinets, specialty fixtures (8-16 week lead times)</td><td><textarea data-field="sa_9_n" placeholder="Windows: brand/model ordered ___. Lead time: X weeks. Delivery: ___. Cabinets: ordered ___. Lead time: X weeks. Specialty fixtures: ordered ___. All confirmed before demo begins." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sA_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sA_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION B: DEMO & STRUCTURAL -->
+<div class="section-block" id="sB" data-section="sB">
+<div class="section-header"><div class="section-number">B</div><h2 class="section-title">B. Demolition &amp; Structural</h2></div>
+<div class="warn-box"><strong>&#x26A0; Selective Demo Requires a Written Plan -- "Tear Everything Out" Is Not a Scope</strong>Whole-home renovations often have elements that should be preserved: original hardwood floors that will be refinished, solid wood doors worth saving, original millwork with character, structural masonry that will remain. "Demo everything" instructions are expensive and sometimes irreversible. A selective demolition plan documents exactly: what stays (marked), what goes (removed and disposed), what is salvaged (stored or donated), and what is protected during construction. This plan is made AFTER the hazmat abatement is complete but BEFORE general demolition begins. It is reviewed and approved by the homeowner and the architect before the first wall comes down. Changes after demo begins can cost significantly more than planning ahead.</div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Selective demo plan documented, seismic retrofit (if applicable) completed during structural phase, foundation repair (if needed) before framing, temporary weather protection during exposed phases, and structural inspections passed before closing are the five demo and structural scope items most commonly skipped or rushed in whole-home renovation bids.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; B. Demolition &amp; Structural</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_b">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sb_0_c"></td><td>Selective demo plan: documented list of what stays, what goes, what is salvaged -- reviewed and approved before demo begins</td><td><textarea data-field="sb_0_n" placeholder="Salvage: original hardwood floors (refinish), solid wood doors (reinstall), original millwork (store). Remove: all drywall, all flooring (except HW), all kitchen and bath fixtures, popcorn ceiling." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_1_c"></td><td>Demolition and disposal: dumpster rotation schedule, debris hauling, no stockpiling on-site beyond reasonable staging</td><td><textarea data-field="sb_1_n" placeholder="Dumpsters: X-yard, placed at ___. Rotation: X per week during demo phase. All hazmat disposed separately (not in general dumpster). Salvage: donated to Habitat ReStore." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_2_c"></td><td>Structural modifications: load-bearing wall removal, beam installation, header upsizing -- all per stamped engineering plans</td><td><textarea data-field="sb_2_n" placeholder="Wall removal: X walls. Beam: LVL X-inch or steel I-beam per engineer. Temporary shoring: in place before any bearing wall removed. Engineer inspection: before drywall." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_3_c"></td><td>Foundation repair (if identified): crack injection, underpinning, waterproofing -- completed BEFORE framing modification</td><td><textarea data-field="sb_3_n" placeholder="Foundation repair: crack injection at X locations / underpinning at X corners. Engineer specified repair method. Completed before any framing modification above." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_4_c"></td><td>Seismic retrofit (if applicable): anchor bolts at foundation-to-framing, cripple wall bracing, URM reinforcement</td><td><textarea data-field="sb_4_n" placeholder="Seismic: anchor bolts installed at foundation per engineer. Cripple wall: plywood sheathing. URM: grouted cells or moment frames per engineer. Inspection: passed." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_5_c"></td><td>Subfloor assessment and repair: all soft spots, damaged sections, and level deviations addressed before flooring scope begins</td><td><textarea data-field="sb_5_n" placeholder="Subfloor: walked entire home with probe. Soft spots: X locations repaired. Level: within X inch over 10 ft (shimmed or sistered where needed). Material: 3/4-inch OSB or plywood." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_6_c"></td><td>Temporary weather protection: tarps, temporary roofing, and wall sealing during any phase where structure is exposed to weather</td><td><textarea data-field="sb_6_n" placeholder="Weather protection: temporary roofing (polyurethane tarp) over any open roof sections. Wall openings: sealed with housewrap or OSB at end of each day. No exposed framing overnight." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_7_c"></td><td>Structural inspections passed before closing walls or framing (building department sign-off at each structural phase)</td><td><textarea data-field="sb_7_n" placeholder="Structural inspection: passed ___. Engineer inspection: passed ___. Foundation: passed ___. Seismic: passed ___. All before any sheathing or drywall is installed." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sB_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sB_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION C: SYSTEMS -->
+<div class="section-block" id="sC" data-section="sC">
+<div class="section-header"><div class="section-number">C</div><h2 class="section-title">C. Systems: Plumbing, Electrical, HVAC &amp; Insulation</h2></div>
+<div class="warn-box"><strong>&#x26A0; The Open-Wall Phase Is the Only Cost-Effective Time to Replace Legacy Systems</strong>Replacing plumbing, electrical, or HVAC systems AFTER walls are closed costs 3-5 times more in labor than doing it during the renovation when everything is already open. This is the most important financial decision in any whole-home renovation: replacing galvanized plumbing when walls are open adds $8,000-18,000 to the project. Doing it 10 years later after water damage has occurred and walls must be opened specifically for the work: $25,000-50,000+. The same principle applies to electrical rewiring, ductwork replacement, and insulation. The renovation open-wall phase is the only window when these systems are accessible without major additional disruption. Any known deficiency -- galvanized pipe, knob-and-tube wiring, undersized panel, aging HVAC, inadequate insulation -- should be addressed during this renovation or explicitly deferred with eyes open to the future cost implication.</div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Full repipe (galvanized / polybutylene), electrical panel to 200A, full rewire (knob-and-tube / aluminum), AFCI/GFCI per current NEC, HVAC replacement and re-sizing (Manual J), insulation to R-38 attic / R-21 walls, and smart home infrastructure (low-voltage before drywall) are the seven systems scope items most commonly incomplete or allowance-priced in whole-home renovation bids.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; C. Systems</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_c">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sc_0_c"></td><td>Full plumbing repipe: PEX or copper supply lines throughout, new drain/waste/vent where needed (galvanized or polybutylene replaced)</td><td><textarea data-field="sc_0_n" placeholder="Repipe: full home PEX or copper. S210 licensed plumber. All galvanized and polybutylene removed. DWV: assess and replace deteriorated sections. Water softener rough-in." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_1_c"></td><td>Water heater replacement: tankless or new tank, sized for household, proper venting for altitude</td><td><textarea data-field="sc_1_n" placeholder="Water heater: tankless (gas / electric) / 50+ gal tank. Altitude-derated if gas. Venting: direct vent to exterior. Location: ___. Drain pan and pan drain: installed." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_2_c"></td><td>Electrical panel upgrade: 200A minimum (current code for modern homes), properly grounded, full permit and inspection</td><td><textarea data-field="sa_2_n" placeholder="Panel: 200A, 40+ spaces. Brand: Siemens / Square D / Eaton. Full permit. Licensed S200 electrician. Grounding: ground rod(s) per NEC. Meter base: new if needed." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_3_c"></td><td>Full rewire (if knob-and-tube or aluminum): licensed S200 electrician, all new wiring, AFCI/GFCI per current NEC throughout</td><td><textarea data-field="sc_3_n" placeholder="Rewire: full home. Remove: all knob-and-tube / aluminum wiring. New: 12-gauge minimum, THHN/THWN. AFCI: all 120V circuits per 2020 NEC. GFCI: all required locations." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_4_c"></td><td>HVAC replacement: new furnace and AC (or heat pump), Manual J re-sizing for renovated space, proper ductwork for all rooms</td><td><textarea data-field="sc_4_n" placeholder="HVAC: Manual J load calculation completed. New system: 95%+ AFUE furnace, high-SEER AC. Ductwork: new or assess existing for leaks and sizing. All rooms: supply + return." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_5_c"></td><td>Insulation: R-38 attic (Utah climate zone), R-21 walls (open wall phase), R-10 basement walls -- per Utah energy code</td><td><textarea data-field="sc_5_n" placeholder="Attic: R-38 blown cellulose or fiberglass. Walls: R-21 batts in open cavities. Air sealing: before insulation (reduces HVAC load 20-30%). Basement: R-10 rigid foam on walls." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_6_c"></td><td>Smoke and CO detectors: hardwired, interconnected throughout entire home (all bedrooms, hallways, living areas) per current code</td><td><textarea data-field="sc_6_n" placeholder="Detectors: hardwired, interconnected. Every bedroom, outside each sleeping area, each level. CO: within 10 ft of each bedroom. 10-year sealed battery backup." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_7_c"></td><td>Smart home / low-voltage infrastructure: ethernet, speaker wire, security, structured wiring -- ALL pulled before drywall</td><td><textarea data-field="sc_7_n" placeholder="Low-voltage: Cat6 ethernet (X drops per design). Speaker wire: whole-home audio zones. Security camera conduit: X locations. Structured media center: X location. ALL before drywall." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_8_c"></td><td>All systems rough-in inspections passed before any drywall (plumbing, electrical, mechanical, insulation -- each signed off)</td><td><textarea data-field="sc_8_n" placeholder="Rough inspections: plumbing ___. Electrical ___. Mechanical ___. Insulation ___. All passed and signed off. Building department authorization to drywall: ___." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sC_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sC_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION D: EXTERIOR -->
+<div class="section-block" id="sD" data-section="sD">
+<div class="section-header"><div class="section-number">D</div><h2 class="section-title">D. Exterior</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Window replacement (energy code, egress compliance, historic approval if applicable), roofing scope, and exterior damage repair after construction access are the three exterior scope items most commonly excluded or underspecified in whole-home renovation bids. Windows in historic districts require HLC approval -- specify the approved window type before ordering. Construction equipment access almost always damages exterior concrete and landscaping -- restoration scope must be explicit.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; D. Exterior</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_d">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sd_0_c"></td><td>Window replacement: energy-efficient, code-compliant, historic approval if required -- brand, model, count confirmed</td><td><textarea data-field="sd_0_n" placeholder="Windows: X count. Brand/model: ___. Energy: U-factor X, SHGC X (Utah climate zone requirements). Historic approval: obtained / N/A. Egress compliance: confirmed for all sleeping rooms." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_1_c"></td><td>Exterior doors: energy-efficient replacement, hardware, historic compliance if required</td><td><textarea data-field="sd_1_n" placeholder="Exterior doors: count, brand/model. Energy: insulated steel / fiberglass / wood (historic). U-factor: X. Hardware: keyed entry / smart lock. Historic approval: obtained / N/A." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_2_c"></td><td>Roofing: replacement or repair -- shingle type, underlayment, ice and water shield at eaves (Utah freeze-thaw)</td><td><textarea data-field="sd_2_n" placeholder="Roofing: replace / repair. Shingle: architectural asphalt / metal / tile. Ice and water shield: 24 inches from eave (Utah code for low-slope eave protection). Underlayment: synthetic." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_3_c"></td><td>Siding: replacement, repair, or refinish -- coordinate with insulation scope (continuous insulation under new siding)</td><td><textarea data-field="sd_3_n" placeholder="Siding: replace / repair / paint. Material: fiber cement / wood / vinyl / original match (historic). Continuous insulation: 1-inch rigid foam under new siding. Historic color approval: ___." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_4_c"></td><td>Concrete flatwork: driveway, walkway, and patio repair for construction equipment damage -- agreed scope before construction starts</td><td><textarea data-field="sd_4_n" placeholder="Pre-construction: photo document existing concrete condition. Post-construction: repair / replace damaged sections. Scope: agreed in writing before construction equipment on site." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_5_c"></td><td>Landscaping restoration: disturbed areas restored to pre-construction condition or per landscape plan</td><td><textarea data-field="sd_5_n" placeholder="Landscaping: disturbed areas (X sq ft) restored. Topsoil: graded. Lawn: seeded / sodded. Shrubs: replaced if damaged. Timeline: within X weeks of substantial completion." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sD_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sD_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION E: INTERIOR FINISHES -->
+<div class="section-block" id="sE" data-section="sE">
+<div class="section-header"><div class="section-number">E</div><h2 class="section-title">E. Interior Finishes</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Kitchen scope (O-01), each bathroom scope (O-02), flooring transitions between all adjacent rooms (material change details), and stair scope are the four interior finish items most commonly incomplete or vague in whole-home renovation bids. Kitchen and bathroom scopes are entire documents (O-01 and O-02) -- reference those instruments for detail. Flooring transitions across a whole-home renovation require careful planning: every doorway and material change needs a transition strip design decision.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; E. Interior Finishes</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_e">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="se_0_c"></td><td>Drywall: new throughout or extensive patch -- Level 4 minimum, Level 5 in high-gloss paint rooms</td><td><textarea data-field="se_0_n" placeholder="Drywall: new throughout / patch extensively. Finish: Level 4 standard, Level 5 at ___. Texture: match existing / smooth / knock-down. Moisture-resistant in all wet areas." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_1_c"></td><td>Whole-home painting: all walls, ceilings, trim -- color selections confirmed with architect or designer before priming</td><td><textarea data-field="se_1_n" placeholder="Paint: all rooms -- walls, ceilings, trim. Color selections: confirmed on digital mockup / physical samples before any painting. Sheen: eggshell walls, semi-gloss trim. Brand: ___." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_2_c"></td><td>Flooring: all rooms specified by material, with transitions between every material change planned and agreed</td><td><textarea data-field="se_2_n" placeholder="Flooring: per room (see Systems Matrix). Transitions: all material changes designed (T-mold, reducer, flush if same height). Coordinated with LVP / hardwood / tile installer." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_3_c"></td><td>Kitchen scope: complete per O-01 Kitchen Remodeling instrument (cross-reference for full detail)</td><td><textarea data-field="se_3_n" placeholder="Kitchen: full O-01 scope. Cabinets: brand/line. Countertop: material. Trade sequence: as specified in O-01. All permits cross-referenced with whole-home permit set." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_4_c"></td><td>Each bathroom scope: complete per O-02 Bathroom Remodeling instrument (cross-reference each bathroom)</td><td><textarea data-field="se_4_n" placeholder="Bathrooms: X count. Each: full O-02 scope. Waterproofing: specified product. Flood test: required for each. Glass: measured after tile. Coordinated with whole-home permit set." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_5_c"></td><td>All trim: baseboards, door casing, window casing, crown (if applicable) -- paint-grade or stain-grade specified</td><td><textarea data-field="se_5_n" placeholder="Trim: paint-grade MDF / stain-grade wood. Profile: ___. Crown: included at ___. Consistent profile throughout all rooms. Installed after paint prime, before final paint." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_6_c"></td><td>All interior doors: solid core (sound and fire rating), hinges, hardware -- consistent finish throughout</td><td><textarea data-field="se_6_n" placeholder="Interior doors: solid core (1-3/4 inch). Hardware: consistent finish (___). Pre-hung. All correctly sized for rough openings. Fire rating: 20-minute between garage and living." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_7_c"></td><td>Staircase: rebuild, refinish, or railing upgrade -- code-compliant handrail and baluster spacing</td><td><textarea data-field="se_7_n" placeholder="Stairs: rebuild / refinish treads / railing only. Handrail: 34-38 inches. Balusters: 4-inch max spacing. Graspable profile. Code inspection: included." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sE_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sE_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION F: COMPLETION -->
+<div class="section-block" id="sF" data-section="sF">
+<div class="section-header"><div class="section-number">F</div><h2 class="section-title">F. Completion &amp; Handoff</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> All permits closed (Certificate of Occupancy if applicable), complete maintenance manual, all trade warranty documentation organized, as-built photo set, and punch list fully resolved before final payment are the five completion items most critical for whole-home renovation handoff. A home maintenance manual for a renovated home is a significant deliverable -- it documents every system installed, every material used, every maintenance schedule, and every warranty contact.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; F. Completion</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_f">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sf_0_c"></td><td>All permits formally closed: final inspections passed, Certificate of Occupancy issued (if required for ADU or major renovation)</td><td><textarea data-field="sf_0_n" placeholder="All permits closed: building ___, electrical ___, plumbing ___, mechanical ___. CO (if required): issued ___. No open permits at project close. Copies to owner." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sf_1_c"></td><td>Punch list: comprehensive written list documented, every item resolved, owner sign-off before final payment released</td><td><textarea data-field="sf_1_n" placeholder="Punch list: created ___, all items completed by ___. Owner walkthrough: ___. Sign-off: ___. Final payment: released after complete punch list sign-off only." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sf_2_c"></td><td>All systems tested and demonstrated: HVAC (all zones), all electrical circuits, all plumbing, appliances, smart home systems</td><td><textarea data-field="sf_2_n" placeholder="Systems test: all HVAC zones heating and cooling. All circuits under load. All plumbing: no leaks, water quality. Smart home: all devices connected and programmed." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sf_3_c"></td><td>Home maintenance manual: comprehensive document covering all systems, finishes, maintenance schedules, and warranty contacts</td><td><textarea data-field="sf_3_n" placeholder="Manual: digital + physical binder. Contents: HVAC schedule, plumbing shutoff locations, electrical panel map, paint colors + sheens + brands, flooring care, all warranty contacts." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sf_4_c"></td><td>All trade warranties: organized binder with manufacturer warranties registered and workmanship warranties documented</td><td><textarea data-field="sf_4_n" placeholder="Warranties: all manufacturer registrations completed within 30 days. Workmanship: GC warranty X years. Each trade: documented. Binder provided and digital copy emailed." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sf_5_c"></td><td>As-built documentation: final plans (if modified from permitted drawings), pre-drywall photo set, material specifications</td><td><textarea data-field="sf_5_n" placeholder="As-builts: updated plans if modified from permit drawings. Photo set: framing, rough-in, pre-drywall. Material spec sheets: all major materials on file. Digital archive provided." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sf_6_c"></td><td>Professional deep cleaning: construction dust removed from entire home, all surfaces cleaned, all windows cleaned</td><td><textarea data-field="sf_6_n" placeholder="Post-construction clean: professional cleaning company. Full home. Windows: inside and out. HVAC: filter replaced, registers dusted. Floors: cleaned per material type." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sF_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sF_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION 4: RESPONSIBILITY -->
+<div class="section-block" id="s04" data-section="s04">
+<div class="section-header"><div class="section-number">4</div><h2 class="section-title">Responsibility Allocation Matrix</h2></div>
+<div class="field-group"><div class="field-group-header">Who Is Responsible?</div><div class="field-group-body">
+<div class="table-scroll"><table class="resp-table" id="resp_table">
+<thead><tr><th style="min-width:260px;">Responsibility</th><th style="min-width:100px;">Contractor</th><th style="min-width:100px;">Owner</th><th style="min-width:100px;">Shared</th></tr></thead>
+<tbody>
+<tr><td>All design and material selections (with architect / designer)</td><td><input type="radio" name="resp_0" value="contractor"></td><td><input type="radio" name="resp_0" value="owner"></td><td><input type="radio" name="resp_0" value="shared"></td></tr>
+<tr><td>Temporary housing cost and logistics</td><td><input type="radio" name="resp_1" value="contractor"></td><td><input type="radio" name="resp_1" value="owner"></td><td><input type="radio" name="resp_1" value="shared"></td></tr>
+<tr><td>Permit fees (all trades, all permits)</td><td><input type="radio" name="resp_2" value="contractor"></td><td><input type="radio" name="resp_2" value="owner"></td><td><input type="radio" name="resp_2" value="shared"></td></tr>
+<tr><td>Timely decision-making within agreed deadlines</td><td><input type="radio" name="resp_3" value="contractor"></td><td><input type="radio" name="resp_3" value="owner"></td><td><input type="radio" name="resp_3" value="shared"></td></tr>
+<tr><td>Weekly meetings and written progress updates</td><td><input type="radio" name="resp_4" value="contractor"></td><td><input type="radio" name="resp_4" value="owner"></td><td><input type="radio" name="resp_4" value="shared"></td></tr>
+<tr><td>Change order approval (written, signed before work proceeds)</td><td><input type="radio" name="resp_5" value="contractor"></td><td><input type="radio" name="resp_5" value="owner"></td><td><input type="radio" name="resp_5" value="shared"></td></tr>
+<tr><td>Contingency fund management and reporting</td><td><input type="radio" name="resp_6" value="contractor"></td><td><input type="radio" name="resp_6" value="owner"></td><td><input type="radio" name="resp_6" value="shared"></td></tr>
+<tr><td>Historic Landmarks Commission coordination (if applicable)</td><td><input type="radio" name="resp_7" value="contractor"></td><td><input type="radio" name="resp_7" value="owner"></td><td><input type="radio" name="resp_7" value="shared"></td></tr>
+<tr><td>Utility payments during construction</td><td><input type="radio" name="resp_8" value="contractor"></td><td><input type="radio" name="resp_8" value="owner"></td><td><input type="radio" name="resp_8" value="shared"></td></tr>
+<tr><td>Security and access during vacancy</td><td><input type="radio" name="resp_9" value="contractor"></td><td><input type="radio" name="resp_9" value="owner"></td><td><input type="radio" name="resp_9" value="shared"></td></tr>
+<tr><td>All warranty registrations within 30-day windows</td><td><input type="radio" name="resp_10" value="contractor"></td><td><input type="radio" name="resp_10" value="owner"></td><td><input type="radio" name="resp_10" value="shared"></td></tr>
+</tbody></table></div>
+<div id="s04_resp_extras"></div>
+<button class="add-item-btn" onclick="addRespRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Responsibility Item</button>
+</div></div>
+</div>
+
+<!-- SECTION 5 -->
+<div class="section-block" id="s05" data-section="s05">
+<div class="section-header"><div class="section-number">5</div><h2 class="section-title">Scope Clarity Grid</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Whole-home renovation bids are the most ambiguous of any project type. Items most consistently excluded or vaguely scoped: (1) hazmat abatement -- often "by owner" without stating so, (2) plumbing repipe -- often "as needed" rather than committed, (3) contingency -- almost never specified with management protocol, (4) project management deliverables -- rarely explicitly scoped, (5) landscaping restoration -- almost always excluded. This grid forces every line item into an explicit category.</div>
+<div class="field-group"><div class="field-group-header">Item-by-Item Scope Clarification</div><div class="field-group-body">
+<div class="clarity-card"><div class="clarity-card-title">Architectural design and engineering (stamped structural plans)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_design_eng_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_design_eng_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_design_eng_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_design_eng_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">All permits: building, electrical, plumbing, mechanical (all separate applications)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_permits_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_permits_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_permits_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_permits_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Hazardous material testing: lead paint survey, asbestos survey, mold assessment</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_hazmat_testing_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_hazmat_testing_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_hazmat_testing_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_hazmat_testing_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Hazardous material abatement: licensed contractor, before general demo begins</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_hazmat_abatement_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_hazmat_abatement_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_hazmat_abatement_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_hazmat_abatement_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Demolition: selective demo plan documented (what stays, what goes)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_demo_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_demo_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_demo_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_demo_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">All structural work: wall removal, beams, foundation repair, subfloor, seismic retrofit</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_structural_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_structural_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_structural_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_structural_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Full plumbing repipe (galvanized or polybutylene: replace during open-wall phase)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_plumbing_repipe_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_plumbing_repipe_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_plumbing_repipe_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_plumbing_repipe_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">All plumbing: water heater, water softener, fixtures, hose bibs</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_plumbing_all_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_plumbing_all_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_plumbing_all_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_plumbing_all_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Electrical panel upgrade to 200A (standard for modern homes -- often code-triggered)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_panel_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_panel_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_panel_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_panel_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Full rewire if knob-and-tube, aluminum wiring, or undersized circuits</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_rewire_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_rewire_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_rewire_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_rewire_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">All electrical: circuits, AFCI/GFCI per current NEC, outlets, lighting, smoke/CO</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_electrical_all_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_electrical_all_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_electrical_all_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_electrical_all_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">All HVAC: new furnace/AC or heat pump, ductwork, bath fans, range hood, ventilation</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_hvac_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_hvac_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_hvac_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_hvac_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Insulation: R-38 attic, R-21 walls per Utah energy code, basement R-10 rigid</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_insulation_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_insulation_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_insulation_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_insulation_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Roofing: replacement or repair</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_roofing_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_roofing_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_roofing_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_roofing_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Siding: replacement, repair, or paint</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_siding_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_siding_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_siding_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_siding_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Windows and exterior doors: count, type, energy code compliance</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_windows_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_windows_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_windows_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_windows_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Exterior painting and finishing</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_ext_paint_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_ext_paint_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_ext_paint_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_ext_paint_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">All drywall: new or extensive patch throughout</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_drywall_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_drywall_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_drywall_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_drywall_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">All interior painting (walls, ceilings, trim -- all rooms)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_int_paint_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_int_paint_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_int_paint_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_int_paint_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">All flooring (per room -- material specified)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_flooring_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_flooring_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_flooring_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_flooring_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Kitchen: complete scope per O-01</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_kitchen_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_kitchen_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_kitchen_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_kitchen_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Bathrooms: complete scope per O-02 (each bathroom)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_bathrooms_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_bathrooms_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_bathrooms_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_bathrooms_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">All trim, interior doors, and hardware</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_trim_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_trim_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_trim_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_trim_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Contingency budget (15-20% for whole-home)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_contingency_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_contingency_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_contingency_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_contingency_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Project management: weekly written reports, single point of contact, communication plan</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_pm_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_pm_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_pm_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_pm_co"></div></div></div>
+
+<div id="s05_clarity_extras"></div>
+<button class="add-item-btn" onclick="addClarityItem()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Clarity Item</button>
+</div></div>
+</div>
+
+<!-- SECTION 6: SYSTEMS & TRADE SCOPE MATRIX -->
+<div class="section-block" id="s06" data-section="s06">
+<div class="section-header"><div class="section-number">6</div><h2 class="section-title">Systems &amp; Trade Scope Matrix</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> The Systems and Trade Scope Matrix is the master view of the entire project. Each row represents a major scope category. Status columns track whether the scope is defined, contracted, in progress, or complete. Notes capture contractor assignment, permit status, and key specifications. This is the primary project management reference document for the GC and the primary oversight tool for the owner. A matrix that is incomplete at project start indicates a scope gap that will become a change order or dispute.</div>
+<div class="field-group"><div class="field-group-header">Complete Project Scope Status</div><div class="field-group-body">
+<div class="table-scroll"><table class="matrix-table" id="matrix_table">
+<thead><tr><th style="min-width:180px;">System / Trade</th><th style="min-width:80px;">In Scope</th><th style="min-width:80px;">Excluded</th><th style="min-width:80px;">Permit</th><th style="min-width:200px;">Contractor / Notes</th></tr></thead>
+<tbody><tr>
+<td><div class="sys-name">Design & Engineering</div><div class="sys-desc">Architect, structural engineer, MEP engineer</div></td>
+<td><input type="checkbox" data-field="mx_0_in"></td>
+<td><input type="checkbox" data-field="mx_0_ex"></td>
+<td><select data-field="mx_0_permit"><option value="">--</option><option>N/A</option><option>Applied</option><option>Approved</option><option>Passed</option></select></td>
+<td><textarea data-field="mx_0_notes" placeholder="Contractor / license / key specs / status" rows="2" oninput="autoGrow(this)"></textarea></td>
+</tr><tr>
+<td><div class="sys-name">Permits</div><div class="sys-desc">Building, electrical, plumbing, mechanical, demolition</div></td>
+<td><input type="checkbox" data-field="mx_1_in"></td>
+<td><input type="checkbox" data-field="mx_1_ex"></td>
+<td><select data-field="mx_1_permit"><option value="">--</option><option>N/A</option><option>Applied</option><option>Approved</option><option>Passed</option></select></td>
+<td><textarea data-field="mx_1_notes" placeholder="Contractor / license / key specs / status" rows="2" oninput="autoGrow(this)"></textarea></td>
+</tr><tr>
+<td><div class="sys-name">Hazmat Testing & Abatement</div><div class="sys-desc">Lead survey, asbestos survey, licensed abatement</div></td>
+<td><input type="checkbox" data-field="mx_2_in"></td>
+<td><input type="checkbox" data-field="mx_2_ex"></td>
+<td><select data-field="mx_2_permit"><option value="">--</option><option>N/A</option><option>Applied</option><option>Approved</option><option>Passed</option></select></td>
+<td><textarea data-field="mx_2_notes" placeholder="Contractor / license / key specs / status" rows="2" oninput="autoGrow(this)"></textarea></td>
+</tr><tr>
+<td><div class="sys-name">Demolition</div><div class="sys-desc">Selective demo, dumpsters, debris hauling</div></td>
+<td><input type="checkbox" data-field="mx_3_in"></td>
+<td><input type="checkbox" data-field="mx_3_ex"></td>
+<td><select data-field="mx_3_permit"><option value="">--</option><option>N/A</option><option>Applied</option><option>Approved</option><option>Passed</option></select></td>
+<td><textarea data-field="mx_3_notes" placeholder="Contractor / license / key specs / status" rows="2" oninput="autoGrow(this)"></textarea></td>
+</tr><tr>
+<td><div class="sys-name">Structural</div><div class="sys-desc">Load-bearing walls, beams, foundation, subfloor, seismic</div></td>
+<td><input type="checkbox" data-field="mx_4_in"></td>
+<td><input type="checkbox" data-field="mx_4_ex"></td>
+<td><select data-field="mx_4_permit"><option value="">--</option><option>N/A</option><option>Applied</option><option>Approved</option><option>Passed</option></select></td>
+<td><textarea data-field="mx_4_notes" placeholder="Contractor / license / key specs / status" rows="2" oninput="autoGrow(this)"></textarea></td>
+</tr><tr>
+<td><div class="sys-name">Plumbing (rough)</div><div class="sys-desc">Full repipe, drain/waste/vent, water service</div></td>
+<td><input type="checkbox" data-field="mx_5_in"></td>
+<td><input type="checkbox" data-field="mx_5_ex"></td>
+<td><select data-field="mx_5_permit"><option value="">--</option><option>N/A</option><option>Applied</option><option>Approved</option><option>Passed</option></select></td>
+<td><textarea data-field="mx_5_notes" placeholder="Contractor / license / key specs / status" rows="2" oninput="autoGrow(this)"></textarea></td>
+</tr><tr>
+<td><div class="sys-name">Electrical (rough)</div><div class="sys-desc">Panel upgrade, rewire, circuits, low-voltage</div></td>
+<td><input type="checkbox" data-field="mx_6_in"></td>
+<td><input type="checkbox" data-field="mx_6_ex"></td>
+<td><select data-field="mx_6_permit"><option value="">--</option><option>N/A</option><option>Applied</option><option>Approved</option><option>Passed</option></select></td>
+<td><textarea data-field="mx_6_notes" placeholder="Contractor / license / key specs / status" rows="2" oninput="autoGrow(this)"></textarea></td>
+</tr><tr>
+<td><div class="sys-name">HVAC (rough)</div><div class="sys-desc">New equipment, ductwork, bath fans, range hood</div></td>
+<td><input type="checkbox" data-field="mx_7_in"></td>
+<td><input type="checkbox" data-field="mx_7_ex"></td>
+<td><select data-field="mx_7_permit"><option value="">--</option><option>N/A</option><option>Applied</option><option>Approved</option><option>Passed</option></select></td>
+<td><textarea data-field="mx_7_notes" placeholder="Contractor / license / key specs / status" rows="2" oninput="autoGrow(this)"></textarea></td>
+</tr><tr>
+<td><div class="sys-name">Insulation</div><div class="sys-desc">Attic R-38, walls R-21, basement R-10 rigid foam</div></td>
+<td><input type="checkbox" data-field="mx_8_in"></td>
+<td><input type="checkbox" data-field="mx_8_ex"></td>
+<td><select data-field="mx_8_permit"><option value="">--</option><option>N/A</option><option>Applied</option><option>Approved</option><option>Passed</option></select></td>
+<td><textarea data-field="mx_8_notes" placeholder="Contractor / license / key specs / status" rows="2" oninput="autoGrow(this)"></textarea></td>
+</tr><tr>
+<td><div class="sys-name">Plumbing (trim)</div><div class="sys-desc">Water heater, softener, fixtures, faucets</div></td>
+<td><input type="checkbox" data-field="mx_9_in"></td>
+<td><input type="checkbox" data-field="mx_9_ex"></td>
+<td><select data-field="mx_9_permit"><option value="">--</option><option>N/A</option><option>Applied</option><option>Approved</option><option>Passed</option></select></td>
+<td><textarea data-field="mx_9_notes" placeholder="Contractor / license / key specs / status" rows="2" oninput="autoGrow(this)"></textarea></td>
+</tr><tr>
+<td><div class="sys-name">Electrical (trim)</div><div class="sys-desc">Outlets, switches, fixtures, GFCI/AFCI</div></td>
+<td><input type="checkbox" data-field="mx_10_in"></td>
+<td><input type="checkbox" data-field="mx_10_ex"></td>
+<td><select data-field="mx_10_permit"><option value="">--</option><option>N/A</option><option>Applied</option><option>Approved</option><option>Passed</option></select></td>
+<td><textarea data-field="mx_10_notes" placeholder="Contractor / license / key specs / status" rows="2" oninput="autoGrow(this)"></textarea></td>
+</tr><tr>
+<td><div class="sys-name">HVAC (trim)</div><div class="sys-desc">Registers, thermostats, grilles</div></td>
+<td><input type="checkbox" data-field="mx_11_in"></td>
+<td><input type="checkbox" data-field="mx_11_ex"></td>
+<td><select data-field="mx_11_permit"><option value="">--</option><option>N/A</option><option>Applied</option><option>Approved</option><option>Passed</option></select></td>
+<td><textarea data-field="mx_11_notes" placeholder="Contractor / license / key specs / status" rows="2" oninput="autoGrow(this)"></textarea></td>
+</tr><tr>
+<td><div class="sys-name">Roofing</div><div class="sys-desc">Replacement or repair, gutters</div></td>
+<td><input type="checkbox" data-field="mx_12_in"></td>
+<td><input type="checkbox" data-field="mx_12_ex"></td>
+<td><select data-field="mx_12_permit"><option value="">--</option><option>N/A</option><option>Applied</option><option>Approved</option><option>Passed</option></select></td>
+<td><textarea data-field="mx_12_notes" placeholder="Contractor / license / key specs / status" rows="2" oninput="autoGrow(this)"></textarea></td>
+</tr><tr>
+<td><div class="sys-name">Siding & Exterior</div><div class="sys-desc">Siding, windows, doors, exterior paint</div></td>
+<td><input type="checkbox" data-field="mx_13_in"></td>
+<td><input type="checkbox" data-field="mx_13_ex"></td>
+<td><select data-field="mx_13_permit"><option value="">--</option><option>N/A</option><option>Applied</option><option>Approved</option><option>Passed</option></select></td>
+<td><textarea data-field="mx_13_notes" placeholder="Contractor / license / key specs / status" rows="2" oninput="autoGrow(this)"></textarea></td>
+</tr><tr>
+<td><div class="sys-name">Drywall</div><div class="sys-desc">New or patch, tape, finish, texture</div></td>
+<td><input type="checkbox" data-field="mx_14_in"></td>
+<td><input type="checkbox" data-field="mx_14_ex"></td>
+<td><select data-field="mx_14_permit"><option value="">--</option><option>N/A</option><option>Applied</option><option>Approved</option><option>Passed</option></select></td>
+<td><textarea data-field="mx_14_notes" placeholder="Contractor / license / key specs / status" rows="2" oninput="autoGrow(this)"></textarea></td>
+</tr><tr>
+<td><div class="sys-name">Kitchen</div><div class="sys-desc">Full scope per O-01</div></td>
+<td><input type="checkbox" data-field="mx_15_in"></td>
+<td><input type="checkbox" data-field="mx_15_ex"></td>
+<td><select data-field="mx_15_permit"><option value="">--</option><option>N/A</option><option>Applied</option><option>Approved</option><option>Passed</option></select></td>
+<td><textarea data-field="mx_15_notes" placeholder="Contractor / license / key specs / status" rows="2" oninput="autoGrow(this)"></textarea></td>
+</tr><tr>
+<td><div class="sys-name">Bathrooms</div><div class="sys-desc">Full scope per O-02 (each)</div></td>
+<td><input type="checkbox" data-field="mx_16_in"></td>
+<td><input type="checkbox" data-field="mx_16_ex"></td>
+<td><select data-field="mx_16_permit"><option value="">--</option><option>N/A</option><option>Applied</option><option>Approved</option><option>Passed</option></select></td>
+<td><textarea data-field="mx_16_notes" placeholder="Contractor / license / key specs / status" rows="2" oninput="autoGrow(this)"></textarea></td>
+</tr><tr>
+<td><div class="sys-name">Interior Finishes</div><div class="sys-desc">Flooring, painting, tile, trim, doors</div></td>
+<td><input type="checkbox" data-field="mx_17_in"></td>
+<td><input type="checkbox" data-field="mx_17_ex"></td>
+<td><select data-field="mx_17_permit"><option value="">--</option><option>N/A</option><option>Applied</option><option>Approved</option><option>Passed</option></select></td>
+<td><textarea data-field="mx_17_notes" placeholder="Contractor / license / key specs / status" rows="2" oninput="autoGrow(this)"></textarea></td>
+</tr><tr>
+<td><div class="sys-name">Stairs & Fireplace</div><div class="sys-desc">Stair rebuild/refinish, fireplace refacing</div></td>
+<td><input type="checkbox" data-field="mx_18_in"></td>
+<td><input type="checkbox" data-field="mx_18_ex"></td>
+<td><select data-field="mx_18_permit"><option value="">--</option><option>N/A</option><option>Applied</option><option>Approved</option><option>Passed</option></select></td>
+<td><textarea data-field="mx_18_notes" placeholder="Contractor / license / key specs / status" rows="2" oninput="autoGrow(this)"></textarea></td>
+</tr><tr>
+<td><div class="sys-name">Landscaping</div><div class="sys-desc">Restoration after construction</div></td>
+<td><input type="checkbox" data-field="mx_19_in"></td>
+<td><input type="checkbox" data-field="mx_19_ex"></td>
+<td><select data-field="mx_19_permit"><option value="">--</option><option>N/A</option><option>Applied</option><option>Approved</option><option>Passed</option></select></td>
+<td><textarea data-field="mx_19_notes" placeholder="Contractor / license / key specs / status" rows="2" oninput="autoGrow(this)"></textarea></td>
+</tr></tbody></table></div>
+<div id="matrix_extras"></div>
+<button class="add-item-btn" onclick="addMatrixRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add System / Trade</button>
+<div class="field-row" style="margin-top:16px;">
+<div class="field-unit"><div class="field-label">Total Project Timeline</div><div class="helper-text">Whole-home renovation: 3-12+ months. Document the milestone schedule here. Phase 1 (pre-construction): design, permits, hazmat -- 4-12 weeks. Phase 2 (structural and systems): 6-16 weeks. Phase 3 (interior finishes): 8-20 weeks. Phase 4 (completion and punch list): 2-4 weeks. Timeline is affected by: permit processing, material lead times, scope complexity, and owner decision speed.</div><textarea data-field="total_timeline" placeholder="e.g. 10 months total: Phase 1 (design/permits/hazmat): 3 months. Phase 2 (structural/systems): 3 months. Phase 3 (finishes): 3 months. Phase 4 (punch list/close): 1 month. Move-in: Month 11." rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Milestone Payment Schedule</div><div class="helper-text">Standard milestone payments for whole-home renovation: 10-15% at signing, 15-20% after demo and structural inspection, 15-20% after rough-in inspections, 15-20% at drywall complete, 15-20% at substantial completion, 10-15% after punch list resolved. Never pay more than 30% before work begins. Final payment withheld until punch list fully resolved.</div><textarea data-field="payment_schedule" placeholder="e.g. 10% signing, 20% after demo/structural, 20% after rough inspections, 15% drywall complete, 20% substantial completion, 15% punch list resolved." rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+</div></div>
+</div>
+
+<!-- SECTION 7: PHOTOS -->
+<div class="section-block" id="s07" data-section="s07">
+<div class="section-header"><div class="section-number">7</div><h2 class="section-title">Photo Documentation</h2></div>
+<div class="field-group"><div class="field-group-header">Required Photos</div><div class="field-group-body">
+<div class="photo-checklist">
+<div class="photo-item"><input type="checkbox" data-field="photo_0"><span>Before: complete exterior documentation (all sides, all angles)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_1"><span>Before: every room interior (all four walls, ceiling, floor)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_2"><span>Hazmat survey results and abatement certificates</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_3"><span>Demo complete: all framing, existing plumbing and electrical exposed</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_4"><span>Foundation repair (if done): before and after</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_5"><span>Structural: beams and headers installed, engineer inspection card</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_6"><span>Seismic retrofit: anchor bolts, cripple wall sheathing (if applicable)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_7"><span>All systems rough-in: plumbing, electrical, HVAC, low-voltage (pre-drywall)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_8"><span>Insulation installed (all phases): attic, walls, basement</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_9"><span>All rough inspection sign-off cards (each trade, each phase)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_10"><span>Drywall complete (before paint): all rooms</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_11"><span>Window and door installation with flashing details</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_12"><span>Kitchen and bathroom milestones (per O-01 and O-02 photo requirements)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_13"><span>After: completed exterior (all sides, all angles, day and evening)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_14"><span>After: every room interior (completed finishes, furnishings in)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_15"><span>All permit final inspection cards and Certificate of Occupancy</span></div>
+</div>
+<div id="s07_photo_extras"></div>
+<button class="add-item-btn" onclick="addPhotoItem()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Photo Item</button>
+<div class="field-row" style="margin-top:16px;"><div class="field-unit"><div class="field-label">Photo Notes</div>
+<textarea data-field="photo_notes" placeholder="Lead survey positive -- abatement completed and certified before demo. Knob-and-tube discovered in attic -- full rewire added to scope. Cripple wall bracing completed, passed seismic inspection." rows="2" oninput="autoGrow(this)"></textarea></div></div>
+</div></div>
+</div>
+
+<!-- SECTION 8: SIGNATURES -->
+<div class="section-block" id="s08" data-section="s08">
+<div class="section-header"><div class="section-number">8</div><h2 class="section-title">Signatures &amp; Verification</h2></div>
+<div class="field-group"><div class="field-group-header">Data Collector</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Collector Name</div><textarea data-field="sig_collector_name" placeholder="Full name" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Company</div><textarea data-field="sig_collector_company" placeholder="Company name" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Utah DOPL License # (R100 / B100)</div><div class="helper-text">Whole-home renovation: R100 (Residential) or B100 (Building). At this scale, ask every bidding GC: (1) What is your contract type proposal -- fixed price, cost-plus, or GMP? (2) Do you assign a dedicated project manager as single point of contact? (3) What does your weekly communication process look like? (4) How do you manage contingency budget -- and how much do you recommend? The answers reveal project management competence immediately.</div><textarea data-field="sig_collector_dopl" placeholder="e.g. R100-XXXXXX or B100-XXXXXX" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Contract Type &amp; PM Assignment</div><div class="helper-text">The two most diagnostic quality indicators for whole-home renovation management. Contract type: GMP or cost-plus with transparent cost reporting = quality GC. Fixed-price-only with no contingency acknowledgment = potential quality compromise when surprises emerge. Project manager: a dedicated PM as single point of contact, available daily, with authority to make field decisions = quality organization. "Call me on my cell" from a working GC who is also the superintendent = insufficient for projects over $150,000.</div>
+<select data-field="sig_contract_pm"><option value="">-- Contractor's Stated Approach --</option><option>GMP or cost-plus + dedicated project manager (quality indicators)</option><option>Fixed price + dedicated PM (reasonable for well-defined scope)</option><option>Cost-plus + no dedicated PM (transparency without coordination)</option><option>Fixed price only + working GC is PM (risk for complex projects)</option><option>Not yet discussed</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Data Collector Signature</div></div>
+<div class="field-unit"><div class="field-label">Date</div><input type="date" data-field="sig_collector_date"></div>
+</div>
+<div id="s08_coll_extras"></div>
+<button class="add-item-btn" onclick="addItem('s08_coll_extras','Collector Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Collector Note</button>
+</div></div>
+<div class="field-group"><div class="field-group-header">Homeowner Acknowledgment</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit"><div class="field-label">Homeowner Name(s)</div><textarea data-field="sig_ho_name" placeholder="Homeowner full name(s)" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div></div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Homeowner Signature</div></div>
+<div class="field-unit"><div class="field-label">Date</div><input type="date" data-field="sig_ho_date"></div>
+</div>
+<div id="s08_ho_extras"></div>
+<button class="add-item-btn" onclick="addItem('s08_ho_extras','Acknowledgment Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Acknowledgment Note</button>
+</div></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> GPS and timestamp auto-captured on Save. Scope level, home age (hazmat/systems triggers), historic district, code upgrade trigger, contract type, and PM assignment are the six most critical fields for generating a quality-differentiated O-04 bid scope. Contract type and PM assignment are the two most diagnostic project management quality indicators -- they distinguish professional renovation organizations from price-competition contractors at this scale.</div>
+</div>
+
+</div><!-- /content-area -->
+<footer class="document-footer">
+  <span>Whole-Home Renovation (O-04) Field Data Collection v1.0</span>
+  <span>UtahBidScopes.com</span>
+  <span>&copy; 2026 Utah Home and Garden Ltd Co. All rights reserved.</span>
+</footer>
+<div class="export-overlay" id="exportOverlay">
+  <div class="export-panel">
+    <div class="export-title">Save &amp; Export</div>
+    <div class="export-subtitle" id="exportSummary">Completeness summary loading...</div>
+    <div class="gap-list" id="gapList" style="display:none"></div>
+    <div class="export-option" onclick="saveJSON()"><div class="export-icon json">{ }</div><div class="export-text"><h3>Save Project Data (.ubsfield)</h3><p>Structured data file. Reload anytime to continue or send to AI processing.</p></div></div>
+    <div class="export-option" onclick="exportPDF()"><div class="export-icon pdf">PDF</div><div class="export-text"><h3>Export as PDF</h3><p>Clean, print-ready PDF with all fields and helper text visible.</p></div></div>
+    <button class="export-cancel" onclick="closeExport()">Cancel</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+function autoGrow(el){if(el&&el.style){el.style.height="auto";el.style.height=el.scrollHeight+"px";}}
+document.addEventListener("input",function(e){if(e.target.tagName==="TEXTAREA")autoGrow(e.target);});
+document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll("textarea").forEach(function(ta){if(ta.value){autoGrow(ta);}else if(ta.placeholder){ta.value=ta.placeholder;autoGrow(ta);ta.value="";}});});
+var helpersOn=false;
+function toggleHelpers(){helpersOn=!helpersOn;document.body.classList.toggle("helpers-visible",helpersOn);var b=document.getElementById("helperBtn");b.textContent=helpersOn?"Hide Helpers":"Show Helpers";b.classList.toggle("active",helpersOn);}
+function updateProgress(){
+  var sections=document.querySelectorAll(".section-block");var bar=document.getElementById("progressBar");bar.innerHTML="";
+  var total=0,filled=0;
+  sections.forEach(function(sec){
+    var inputs=sec.querySelectorAll("input[data-field],select[data-field],textarea[data-field]");var secFilled=false;
+    inputs.forEach(function(i){
+      if(i.type==="checkbox"||i.type==="radio"){if(i.checked){secFilled=true;filled++;}total++;}
+      else if(i.tagName==="SELECT"){total++;if(i.selectedIndex>0){secFilled=true;filled++;}}
+      else{total++;if(i.value&&i.value.trim()){secFilled=true;filled++;}}
+    });
+    var pip=document.createElement("div");pip.className="progress-pip"+(secFilled?" filled":"");bar.appendChild(pip);
+  });
+  var pct=total?Math.round(filled/total*100):0;document.getElementById("progressText").textContent=pct+"%";
+}
+document.addEventListener("input",updateProgress);document.addEventListener("change",updateProgress);setTimeout(updateProgress,500);
+function showToast(msg,type){var t=document.getElementById("toast");t.textContent=msg;t.className="toast "+type;setTimeout(function(){t.className="toast";},4000);}
+function openExport(){
+  var gaps=[];
+  function chk(f,msg){var el=document.querySelector("[data-field="+JSON.stringify(f)+"]");if(!el||!(el.tagName==="SELECT"?el.selectedIndex>0:el.value.trim()))gaps.push(msg);}
+  chk("scope_level","Scope level not captured -- permit and contingency scope cannot be generated. Marked TBD.");
+  chk("year_built","Year built not captured -- hazmat and legacy systems requirements cannot be triggered. Marked TBD.");
+  chk("historic_district","Historic district status not captured -- exterior change restrictions cannot be applied. Marked TBD.");
+  chk("code_trigger","Code upgrade threshold not captured -- potential whole-home code compliance cost cannot be flagged. Marked TBD.");
+  chk("contract_type","Contract type not captured -- risk allocation advisory cannot be generated. Marked TBD.");
+  chk("sig_contract_pm","Contract type and PM assignment not captured -- primary management quality comparison field missing. Marked TBD.");
+  var allInputs=document.querySelectorAll("input[data-field],select[data-field],textarea[data-field]");
+  var total=allInputs.length,filled=0;
+  allInputs.forEach(function(el){if(el.type==="checkbox"||el.type==="radio"){if(el.checked)filled++;}else if(el.tagName==="SELECT"){if(el.selectedIndex>0)filled++;}else{if(el.value&&el.value.trim())filled++;}});
+  var pct=total?Math.round(filled/total*100):0;
+  var summary=pct+"% complete -- "+filled+" of "+total+" fields captured.";
+  if(gaps.length)summary+=" "+gaps.length+" critical gap"+(gaps.length>1?"s":"")+" identified.";
+  document.getElementById("exportSummary").textContent=summary;
+  var gl=document.getElementById("gapList");
+  if(gaps.length){gl.innerHTML=gaps.map(function(g){return "<div style='margin-bottom:5px;'>"+g+"</div>";}).join("");gl.style.display="block";}
+  else{gl.innerHTML="";gl.style.display="none";}
+  document.getElementById("exportOverlay").classList.add("show");
+}
+function closeExport(){document.getElementById("exportOverlay").classList.remove("show");}
+function collectData(){
+  var fields={},radioGroups={};
+  document.querySelectorAll("[data-field]").forEach(function(el){
+    var f=el.getAttribute("data-field");
+    if(el.type==="checkbox")fields[f]=el.checked;
+    else if(el.type==="radio"){if(el.checked)radioGroups[el.name]=el.value;}
+    else if(el.tagName==="SELECT")fields[f]={value:el.value,selectedIndex:el.selectedIndex};
+    else fields[f]=el.value;
+  });
+  return{meta:{doc:"UBS-O04 Whole Home Renovation Field Data",version:"1.0",timestamp:new Date().toISOString(),gps:{lat:null,lon:null}},fields:fields,radioGroups:radioGroups};
+}
+function saveJSON(){
+  closeExport();var data=collectData();
+  var addr=document.querySelector("[data-field=property_address]");
+  var slug=addr&&addr.value.trim()?addr.value.trim().replace(/[^a-zA-Z0-9]/g,"-").substring(0,30):"O04";
+  var fn="UBS-O04-"+slug+"-"+new Date().toISOString().slice(0,10)+".ubsfield";
+  var str=JSON.stringify(data,null,2);
+  if(navigator.geolocation){navigator.geolocation.getCurrentPosition(function(pos){data.meta.gps={lat:pos.coords.latitude,lon:pos.coords.longitude};str=JSON.stringify(data,null,2);doSave(str,fn);},function(){doSave(str,fn);},{timeout:5000});}
+  else{doSave(str,fn);}
+}
+function doSave(str,fn){
+  if(navigator.share&&navigator.canShare){try{var file=new File([str],fn,{type:"application/json"});if(navigator.canShare({files:[file]})){navigator.share({files:[file],title:fn});showToast("Share menu opened","success");return;}}catch(e){}}
+  if(!(/Android|iPhone|iPad/i.test(navigator.userAgent))||window.innerWidth>=768){
+    try{var blob=new Blob([str],{type:"application/json"});var url=URL.createObjectURL(blob);var a=document.createElement("a");a.href=url;a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url);},1000);showToast("Saved: "+fn,"success");return;}catch(e){}
+  }
+  mobileSave(str,fn);
+}
+function mobileSave(str,fn){
+  var escaped=str.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  var content="<!DOCTYPE html><html><head><meta charset=UTF-8><meta name=viewport content=width=device-width,initial-scale=1><title>"+fn+"</title>"
+    +"<style>*{margin:0;padding:0;box-sizing:border-box;}body{font-family:-apple-system,sans-serif;padding:20px;background:#f5f7f9;}"
+    +".hdr{background:#3b82b6;color:#fff;padding:16px 20px;border-radius:8px 8px 0 0;font-weight:600;}"
+    +".acts{background:#fff;padding:16px;display:flex;gap:10px;flex-wrap:wrap;border-bottom:1px solid #e0e0e0;}"
+    +".btn{padding:12px 20px;border:none;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer;flex:1;min-width:130px;}"
+    +".bc{background:#3b82b6;color:#fff;}.be{background:#4d5d6b;color:#fff;}"
+    +".msg{padding:12px 16px;background:#e8f5e9;color:#2e7d32;font-size:14px;display:none;}"
+    +".inst{background:#fff;padding:12px 16px;font-size:13px;color:#666;border-bottom:1px solid #e0e0e0;}"
+    +".data{background:#fff;padding:16px;border-radius:0 0 8px 8px;overflow:auto;max-height:50vh;}"
+    +"pre{font-size:11px;white-space:pre-wrap;word-break:break-all;user-select:all;-webkit-user-select:all;}"
+    +"</style></head><body>"
+    +"<div class=hdr>"+fn+"</div>"
+    +"<div class=acts><button class='btn bc' id=cbtn>Copy</button><button class='btn be' id=ebtn>Email</button></div>"
+    +"<div class=msg id=cmsg>Copied! Save as .ubsfield</div>"
+    +"<div class=inst><b>Samsung:</b> Tap Copy, paste into Drive or email. Save with .ubsfield extension.</div>"
+    +"<div class=data><pre id=dta>"+escaped+"</pre></div>"
+    +"</body></html>";
+  var w=window.open("","_blank");
+  if(w){
+    w.document.open();w.document.write(content);w.document.close();
+    setTimeout(function(){
+      try{
+        w.document.getElementById("cbtn").onclick=function(){
+          w.navigator.clipboard.writeText(w.document.getElementById("dta").textContent).then(function(){var m=w.document.getElementById("cmsg");m.style.display="block";setTimeout(function(){m.style.display="none";},3000);}).catch(function(){var r=w.document.createRange();r.selectNode(w.document.getElementById("dta"));w.getSelection().removeAllRanges();w.getSelection().addRange(r);w.document.execCommand("copy");});
+        };
+        w.document.getElementById("ebtn").onclick=function(){w.location.href="mailto:?subject="+encodeURIComponent("UBS-O04 Whole Home Renovation Field Data")+"&body="+encodeURIComponent(w.document.getElementById("dta").textContent);};
+      }catch(e){}
+    },300);
+    showToast("Save page opened","success");
+  }else{
+    navigator.clipboard.writeText(str).then(function(){showToast("Copied to clipboard","success");}).catch(function(){showToast("Allow popups and try again","error");});
+  }
+}
+function exportPDF(){closeExport();document.body.classList.add("helpers-visible");setTimeout(function(){try{window.print();}catch(e){showToast("Use browser Print to save as PDF","error");}},500);}
+function loadFromFile(ev){
+  var f=ev.target.files[0];if(!f)return;
+  var r=new FileReader();r.onload=function(e){
+    try{
+      var d=JSON.parse(e.target.result);
+      if(d.fields)Object.keys(d.fields).forEach(function(fid){var el=document.querySelector("[data-field="+JSON.stringify(fid)+"]");if(!el)return;var v=d.fields[fid];if(el.type==="checkbox")el.checked=!!v;else if(el.type==="radio")el.checked=(el.value===v);else if(el.tagName==="SELECT"){if(typeof v==="object"&&v.selectedIndex!==undefined)el.selectedIndex=v.selectedIndex;else el.value=v;}else el.value=v||"";});
+      if(d.radioGroups)Object.keys(d.radioGroups).forEach(function(name){var radio=document.querySelector("input[type=radio][name="+JSON.stringify(name)+"][value="+JSON.stringify(d.radioGroups[name])+"]");if(radio)radio.checked=true;});
+      document.querySelectorAll("textarea").forEach(function(ta){if(ta.value){autoGrow(ta);}else if(ta.placeholder){ta.value=ta.placeholder;autoGrow(ta);ta.value="";}});
+      updateProgress();showToast("Loaded: "+f.name,"success");
+    }catch(err){showToast("Error: "+err.message,"error");}
+  };r.readAsText(f);ev.target.value="";
+}
+function clearAll(){
+  if(!confirm("Clear ALL data? This cannot be undone."))return;
+  document.querySelectorAll("input[data-field],textarea[data-field]").forEach(function(el){if(el.type==="checkbox"||el.type==="radio")el.checked=false;else el.value="";});
+  document.querySelectorAll("select[data-field]").forEach(function(el){el.selectedIndex=0;});
+  document.querySelectorAll("input[type=radio]").forEach(function(el){el.checked=false;});
+  document.querySelectorAll("[id$=_extras]").forEach(function(c){c.innerHTML="";});
+  document.querySelectorAll("textarea[data-field]").forEach(function(ta){if(ta.placeholder){ta.value=ta.placeholder;autoGrow(ta);ta.value="";}});
+  updateProgress();showToast("All data cleared","success");
+}
+var addedCount=0;
+function addItem(cId,label){
+  addedCount++;var c=document.getElementById(cId);if(!c)return;
+  var div=document.createElement("div");div.className="added-item";
+  var hdr=document.createElement("div");hdr.style.cssText="display:flex;justify-content:space-between;align-items:start;gap:8px;margin-bottom:8px;";
+  var lbl=document.createElement("div");lbl.className="field-label";lbl.textContent=label+" (Added)";
+  var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.onclick=function(){div.remove();updateProgress();};
+  hdr.appendChild(lbl);hdr.appendChild(rm);
+  var ta=document.createElement("textarea");ta.setAttribute("data-field","added_item_"+addedCount);ta.placeholder="Enter details";ta.rows=2;ta.style.cssText="resize:vertical;min-height:40px;width:100%;";ta.addEventListener("input",function(){autoGrow(ta);});
+  div.appendChild(hdr);div.appendChild(ta);c.appendChild(div);updateProgress();
+}
+function addScopeRow(extrasId){
+  addedCount++;var id=addedCount;var c=document.getElementById(extrasId);if(!c)return;
+  var div=document.createElement("div");div.className="added-item";
+  var wrap=document.createElement("div");wrap.style.cssText="display:flex;gap:8px;align-items:start;";
+  var chk=document.createElement("input");chk.type="checkbox";chk.setAttribute("data-field","added_scope_"+id+"_chk");chk.style.cssText="width:auto;margin-top:10px;accent-color:var(--copper);flex-shrink:0;";
+  var mid=document.createElement("div");mid.style.flex="1";
+  var lbl=document.createElement("div");lbl.className="field-label";lbl.textContent="Custom Scope Item";
+  var ta1=document.createElement("textarea");ta1.setAttribute("data-field","added_scope_"+id+"_item");ta1.placeholder="Scope item description";ta1.rows=2;ta1.style.cssText="margin-bottom:6px;resize:vertical;min-height:40px;width:100%;";ta1.addEventListener("input",function(){autoGrow(ta1);});
+  var ta2=document.createElement("textarea");ta2.setAttribute("data-field","added_scope_"+id+"_note");ta2.placeholder="Notes / specifications";ta2.rows=3;ta2.style.cssText="resize:vertical;min-height:60px;width:100%;overflow:auto;";ta2.addEventListener("input",function(){autoGrow(ta2);});
+  var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.style.flexShrink="0";rm.onclick=function(){div.remove();updateProgress();};
+  mid.appendChild(lbl);mid.appendChild(ta1);mid.appendChild(ta2);wrap.appendChild(chk);wrap.appendChild(mid);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+function addRespRow(){
+  addedCount++;var name="added_resp_"+addedCount;var c=document.getElementById("s04_resp_extras");if(!c)return;
+  var div=document.createElement("div");div.className="added-item";
+  var wrap=document.createElement("div");wrap.style.cssText="display:flex;gap:8px;align-items:start;flex-wrap:wrap;";
+  var ta=document.createElement("textarea");ta.setAttribute("data-field",name+"_item");ta.placeholder="Responsibility item";ta.rows=1;ta.style.cssText="flex:1;min-width:200px;resize:vertical;min-height:34px;";ta.addEventListener("input",function(){autoGrow(ta);});
+  var rw=document.createElement("div");rw.style.cssText="display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-top:4px;";
+  ["contractor","owner","shared"].forEach(function(v){
+    var lbl=document.createElement("label");lbl.style.cssText="font-size:12px;white-space:nowrap;display:flex;align-items:center;gap:3px;";
+    var rb=document.createElement("input");rb.type="radio";rb.name=name;rb.value=v;rb.style.cssText="width:auto;accent-color:var(--copper);";
+    lbl.appendChild(rb);lbl.appendChild(document.createTextNode(v.charAt(0).toUpperCase()+v.slice(1)));rw.appendChild(lbl);
+  });
+  var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(ta);wrap.appendChild(rw);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+function addClarityItem(){
+  addedCount++;var id=addedCount;var c=document.getElementById("s05_clarity_extras");if(!c)return;
+  var div=document.createElement("div");div.className="clarity-card added-item";div.style.marginTop="10px";
+  var hdr=document.createElement("div");hdr.style.cssText="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 14px;background:var(--cream);border-bottom:1px solid var(--section-divider);";
+  var ta=document.createElement("textarea");ta.setAttribute("data-field","added_clar_"+id+"_title");ta.placeholder="Scope item to clarify";ta.rows=1;ta.style.cssText="flex:1;resize:vertical;min-height:30px;border:none;background:transparent;font-size:13px;";ta.addEventListener("input",function(){autoGrow(ta);});
+  var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.onclick=function(){div.remove();updateProgress();};
+  hdr.appendChild(ta);hdr.appendChild(rm);
+  var row=document.createElement("div");row.className="clarity-row";
+  ["Included","Excluded","Owner Furnished","Change Order"].forEach(function(lbl,i){
+    var cell=document.createElement("div");cell.className="clarity-cell";
+    var sp=document.createElement("span");sp.textContent=lbl;
+    var ck=document.createElement("input");ck.type="checkbox";ck.setAttribute("data-field","added_clar_"+id+"_"+i);ck.style.cssText="accent-color:var(--copper);width:18px;height:18px;";
+    cell.appendChild(sp);cell.appendChild(ck);row.appendChild(cell);
+  });
+  div.appendChild(hdr);div.appendChild(row);c.appendChild(div);updateProgress();
+}
+function addMatrixRow(){
+  addedCount++;var id=addedCount;var tb=document.querySelector("#matrix_table tbody");if(!tb)return;var tr=document.createElement("tr");
+  var i1=document.createElement("input");i1.type="text";i1.setAttribute("data-field","mx_add_"+id+"_name");i1.placeholder="System / Trade";i1.style.width="100%";
+  var c1=document.createElement("input");c1.type="checkbox";c1.setAttribute("data-field","mx_add_"+id+"_in");c1.style.cssText="width:auto;accent-color:var(--copper);";
+  var c2=document.createElement("input");c2.type="checkbox";c2.setAttribute("data-field","mx_add_"+id+"_ex");c2.style.cssText="width:auto;accent-color:var(--copper);";
+  var permitOpts=[["","--"],["N/A","N/A"],["Applied","Applied"],["Approved","Approved"],["Passed","Passed"]];
+  var s1=document.createElement("select");s1.setAttribute("data-field","mx_add_"+id+"_permit");permitOpts.forEach(function(o){var op=document.createElement("option");op.value=o[0];op.textContent=o[1];s1.appendChild(op);});
+  var ta=document.createElement("textarea");ta.setAttribute("data-field","mx_add_"+id+"_notes");ta.placeholder="Contractor / notes";ta.rows=2;ta.oninput=function(){autoGrow(this);};
+  [i1,c1,c2,s1,ta].forEach(function(el,i){var td=document.createElement("td");if(i===0)td.style.minWidth="180px";td.appendChild(el);tr.appendChild(td);});
+  var tdr=document.createElement("td");var rm=document.createElement("button");rm.className="remove-row-btn";rm.innerHTML="&times;";rm.onclick=function(){tr.remove();updateProgress();};tdr.appendChild(rm);tr.appendChild(tdr);
+  tb.appendChild(tr);updateProgress();
+}
+function addPhotoItem(){
+  addedCount++;var id=addedCount;var c=document.getElementById("s07_photo_extras");if(!c)return;
+  var div=document.createElement("div");div.className="added-item";
+  var wrap=document.createElement("div");wrap.style.cssText="display:flex;gap:8px;align-items:start;";
+  var chk=document.createElement("input");chk.type="checkbox";chk.setAttribute("data-field","added_photo_"+id+"_chk");chk.style.cssText="width:auto;accent-color:var(--copper);margin-top:8px;flex-shrink:0;";
+  var ta=document.createElement("textarea");ta.setAttribute("data-field","added_photo_"+id+"_desc");ta.placeholder="Photo description";ta.rows=1;ta.style.cssText="flex:1;resize:vertical;min-height:34px;";ta.addEventListener("input",function(){autoGrow(ta);});
+  var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.style.flexShrink="0";rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(chk);wrap.appendChild(ta);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+window.addEventListener("scroll",function(){
+  var sections=document.querySelectorAll(".section-block");var links=document.querySelectorAll(".section-nav a");var current="";
+  sections.forEach(function(s){if(window.scrollY>=s.offsetTop-120)current=s.id;});
+  links.forEach(function(l){l.classList.toggle("active",l.getAttribute("href")==="#"+current);});
+});
+</script>
+</body></html>

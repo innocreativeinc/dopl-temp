@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Utah Bid Scopes — Vinyl &amp; Fiber Cement Siding (J-01) Field Data Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --warmblack:#3a4a58;--charcoal:#4d5d6b;--walnut:#3d454d;
+  --copper:#3b82b6;--copper-light:#5a9fd4;--copper-glow:rgba(59,130,182,0.08);
+  --cream:#f5f7f9;--warm-white:#ffffff;--sand:#e8ecf0;--sand-light:#f0f3f6;
+  --stone:#b8c4ce;--text-primary:#2c3338;--text-secondary:#5f6b73;
+  --text-helper:#8b959e;--field-bg:#ffffff;--field-border:#d1d7dd;
+  --section-divider:#e8ecf0;--alert-bg:#f0f6fc;--alert-border:#3b82b6;
+}
+@media print{
+  .no-print{display:none!important;}
+  .helper-text{display:block!important;font-size:8pt;color:#666;}
+  .document-header,.field-group-header,.ai-note,.photo-item,.document-footer{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .add-item-btn,.remove-row-btn,.remove-item-btn,.door-card-remove{display:none!important;}
+  .toast,.export-overlay{display:none!important;}
+  input::placeholder,textarea::placeholder{color:transparent!important;}
+  ::-webkit-input-placeholder{color:transparent!important;}
+  :-ms-input-placeholder{color:transparent!important;}
+  select{-webkit-appearance:none;-moz-appearance:none;}
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'IBM Plex Sans',sans-serif;font-weight:400;font-size:14px;line-height:1.55;color:var(--text-primary);background:var(--sand-light);}
+.document-container{max-width:900px;margin:0 auto;background:var(--warm-white);box-shadow:0 2px 40px rgba(0,0,0,0.08);}
+.document-header{background:var(--warm-white);color:var(--text-primary);padding:40px 48px 36px;position:relative;overflow:hidden;border-bottom:3px solid var(--copper);}
+.document-header::before{content:'';position:absolute;top:0;right:0;width:260px;height:100%;background:linear-gradient(135deg,transparent 40%,rgba(59,130,182,0.04));pointer-events:none;}
+.brand-line{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--copper);margin-bottom:14px;}
+.document-title{font-family:'DM Serif Display',serif;font-size:32px;font-weight:400;line-height:1.2;color:var(--copper);margin-bottom:8px;}
+.document-subtitle{font-size:14px;font-weight:300;color:var(--text-secondary);max-width:520px;}
+.doc-id-strip{display:flex;gap:24px;margin-top:20px;padding-top:16px;border-top:1px solid var(--section-divider);flex-wrap:wrap;}
+.doc-id-item{font-family:'IBM Plex Mono',monospace;font-size:11px;flex-shrink:0;}
+.doc-id-item:last-child{flex:1;}
+.doc-id-item label{color:var(--text-secondary);display:block;margin-bottom:2px;}
+.doc-id-item input{color:var(--text-primary);background:transparent;border:none;border-bottom:1px solid var(--field-border);font-family:inherit;font-size:inherit;padding:2px 0;width:140px;outline:none;}
+.doc-id-item:last-child input{width:100%;}
+.doc-id-item input::placeholder{color:var(--text-helper);}
+.doc-id-item input:focus{border-bottom-color:var(--copper);}
+.toolbar{position:sticky;top:0;z-index:100;background:var(--warm-white);border-bottom:1px solid var(--section-divider);padding:8px 24px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.tb{font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;padding:6px 14px;border:1px solid var(--field-border);border-radius:4px;background:var(--warm-white);color:var(--text-secondary);cursor:pointer;transition:all 0.15s;white-space:nowrap;}
+.tb:hover{border-color:var(--copper);color:var(--copper);}
+.tb.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.tb-save{background:var(--copper);color:#fff;border-color:var(--copper);display:flex;align-items:center;gap:6px;}
+.tb-save:hover{background:#2d6da0;}
+.progress-bar{display:flex;gap:3px;align-items:center;margin-left:auto;}
+.progress-pip{width:8px;height:8px;border-radius:50%;background:var(--sand);transition:background 0.3s;}
+.progress-pip.filled{background:var(--copper);}
+.progress-text{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--stone);margin-left:6px;}
+.section-nav{position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:4px;max-height:80vh;overflow-y:auto;}
+.section-nav a{display:block;width:28px;height:28px;border-radius:50%;background:var(--warm-white);border:1px solid var(--section-divider);color:var(--text-secondary);font-size:10px;font-weight:600;text-align:center;line-height:28px;text-decoration:none;transition:all 0.15s;}
+.section-nav a:hover,.section-nav a.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.content-area{padding:0 48px 48px;}
+.section-block{padding-top:32px;}
+.section-header{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--copper);margin-bottom:20px;}
+.section-number{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--copper);background:var(--copper-glow);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.section-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--charcoal);}
+.field-group{margin-bottom:24px;border:1px solid var(--section-divider);border-radius:6px;overflow:hidden;}
+.field-group-header{background:var(--copper);color:#fff;padding:10px 16px;font-weight:600;font-size:13px;letter-spacing:0.3px;}
+.field-group-body{padding:16px;}
+.field-row{display:flex;gap:16px;margin-bottom:12px;}
+.field-row.single{flex-direction:column;}
+.field-unit{flex:1;min-width:0;}
+.field-label{font-size:12px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:4px;}
+.helper-text{display:none;font-size:11px;color:var(--text-helper);margin-top:2px;font-style:italic;}
+.helpers-visible .helper-text{display:block;}
+input,select,textarea{width:100%;padding:8px 10px;font-family:'IBM Plex Sans',sans-serif;font-size:13px;border:1px solid var(--field-border);border-radius:4px;background:var(--field-bg);color:var(--text-primary);transition:border-color 0.15s,box-shadow 0.15s;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--copper);box-shadow:0 0 0 3px rgba(59,130,182,0.1);}
+textarea{resize:vertical;min-height:60px;}
+.option-grid{display:flex;flex-wrap:wrap;gap:8px;}
+.option-grid label{display:flex;align-items:center;gap:6px;font-size:13px;padding:7px 14px;border:1px solid var(--field-border);border-radius:4px;cursor:pointer;transition:all 0.15s;background:var(--field-bg);}
+.option-grid label:hover{border-color:var(--copper);background:var(--copper-glow);}
+.option-grid input[type="radio"],.option-grid input[type="checkbox"]{accent-color:var(--copper);width:auto;}
+.photo-checklist{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.photo-item{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;background:var(--cream);border-radius:5px;border:1px solid var(--section-divider);}
+.photo-item input[type="checkbox"]{accent-color:var(--copper);margin-top:3px;width:auto;}
+.ai-note{background:var(--alert-bg);border-left:3px solid var(--alert-border);padding:10px 14px;margin:12px 0;border-radius:0 5px 5px 0;font-size:12px;color:var(--text-secondary);}
+.ai-note strong{color:var(--copper);font-size:11px;text-transform:uppercase;letter-spacing:0.5px;}
+/* Scope tables — rows=3 / min-height:60px / overflow:auto per audit */
+.scope-table{width:100%;border-collapse:collapse;font-size:13px;}
+.scope-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.scope-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.scope-table tr:hover{background:var(--copper-glow);}
+.scope-table input[type="checkbox"]{accent-color:var(--copper);width:auto;}
+.scope-table td:first-child{width:34px;}
+.scope-table td:nth-child(2){min-width:220px;}
+.scope-table td:nth-child(3){min-width:240px;width:38%;}
+.scope-table textarea{min-height:88px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;}
+/* Clarity grid — 5 columns: item + 4 checkbox columns */
+.clarity-table{width:100%;border-collapse:collapse;font-size:13px;}
+.clarity-table th{text-align:center;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 6px;background:var(--copper);}
+.clarity-table th:first-child{text-align:left;min-width:220px;}
+.clarity-table td{padding:8px 6px;border-bottom:1px solid var(--section-divider);vertical-align:middle;}
+.clarity-table td:first-child{font-size:13px;min-width:220px;}
+.clarity-table td:not(:first-child){text-align:center;width:80px;}
+.clarity-table input[type="checkbox"]{accent-color:var(--copper);width:auto;}
+.clarity-table tr:hover{background:var(--copper-glow);}
+/* Responsibility table */
+.resp-table{width:100%;border-collapse:collapse;font-size:13px;}
+.resp-table th{text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.resp-table th:first-child{text-align:left;}
+.resp-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.resp-table td:not(:first-child){text-align:center;}
+.resp-table input[type="radio"]{accent-color:var(--copper);width:auto;}
+/* Compliance table */
+.compliance-table{width:100%;border-collapse:collapse;font-size:12px;}
+.compliance-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.compliance-table td{padding:10px;border-bottom:1px solid var(--section-divider);vertical-align:top;line-height:1.5;}
+.compliance-table td:first-child{font-weight:600;width:28%;color:var(--charcoal);}
+.compliance-table td:last-child{font-size:12px;}
+.compliance-table .notes-cell{padding:8px 10px;}
+.compliance-notes{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 6px;font-size:12px;background:transparent;width:100%;min-height:52px;resize:vertical;overflow:auto;}
+/* Door/elevation cards */
+.door-card{border:1px solid var(--section-divider);border-radius:6px;padding:12px 14px;margin-bottom:12px;background:var(--warm-white);position:relative;}
+.door-card-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:8px;}
+.door-card-row:last-child{margin-bottom:0;}
+.door-card-field{flex:1;min-width:130px;}
+.door-card-field .field-label{font-size:10px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:3px;}
+.door-card-field.wide{flex:2;min-width:180px;}
+.door-card-remove{position:absolute;top:8px;right:8px;background:none;border:none;color:#c0392b;cursor:pointer;font-size:18px;opacity:0.4;line-height:1;}
+.door-card-remove:hover{opacity:1;}
+.door-card-num{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--copper);font-weight:600;margin-bottom:8px;}
+/* Buttons */
+.add-item-btn{display:flex;align-items:center;gap:6px;margin-top:12px;padding:8px 16px;font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;color:var(--copper);background:transparent;border:1px dashed var(--copper);border-radius:5px;cursor:pointer;transition:all 0.15s;width:100%;justify-content:center;}
+.add-item-btn:hover{background:var(--copper-glow);border-style:solid;}
+.add-item-btn svg{width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2;}
+.remove-row-btn,.remove-item-btn{background:none;border:none;color:#c0392b;cursor:pointer;font-size:16px;padding:2px 6px;opacity:0.4;transition:opacity 0.15s;line-height:1;}
+.remove-row-btn:hover,.remove-item-btn:hover{opacity:1;}
+.added-item{border:1px solid var(--section-divider);border-radius:5px;padding:14px 16px;margin-top:10px;background:var(--cream);position:relative;animation:slideIn 0.2s ease;}
+@keyframes slideIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+.sig-line{border-bottom:1px solid var(--charcoal);min-height:36px;margin:8px 0 4px;width:100%;}
+.sig-label{font-size:10px;color:var(--text-helper);text-transform:uppercase;letter-spacing:0.5px;}
+.export-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;justify-content:center;align-items:center;}
+.export-overlay.show{display:flex;}
+.export-panel{background:#fff;border-radius:10px;padding:32px;max-width:480px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.3);max-height:90vh;overflow-y:auto;}
+.export-title{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:8px;}
+.export-subtitle{font-size:13px;color:var(--text-secondary);margin-bottom:20px;}
+.gap-list{max-height:180px;overflow-y:auto;font-size:12px;color:#c0392b;margin:8px 0 16px;padding:8px;background:#fef6f6;border-radius:5px;}
+.export-option{display:flex;gap:14px;padding:14px;border:1px solid var(--section-divider);border-radius:8px;cursor:pointer;transition:all 0.15s;margin-bottom:10px;}
+.export-option:hover{border-color:var(--copper);background:var(--copper-glow);}
+.export-icon{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0;}
+.export-icon.json{background:#e8f5e9;color:#2e7d32;}
+.export-icon.pdf{background:#fce4ec;color:#c62828;}
+.export-text h3{font-size:14px;margin-bottom:2px;}
+.export-text p{font-size:12px;color:var(--text-secondary);}
+.export-cancel{width:100%;padding:10px;border:1px solid var(--section-divider);border-radius:6px;background:transparent;color:var(--text-secondary);cursor:pointer;font-size:13px;margin-top:6px;}
+.toast{position:fixed;bottom:24px;right:24px;padding:12px 20px;border-radius:6px;color:#fff;font-size:13px;font-weight:500;z-index:300;animation:slideIn 0.3s ease;display:none;}
+.toast.success{background:#2e7d32;display:block;}
+.toast.error{background:#c62828;display:block;}
+.document-footer{padding:24px 48px;background:var(--cream);color:var(--text-secondary);font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:2px solid var(--copper);}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+@media(max-width:768px){
+  .document-header{padding:28px 24px 24px;}
+  .document-title{font-size:24px;}
+  .content-area{padding:0 16px 32px;}
+  .field-row{flex-direction:column;}
+  .photo-checklist{grid-template-columns:1fr;}
+  .section-nav{display:none;}
+  .document-footer{flex-direction:column;padding:20px 24px;}
+  .doc-id-strip{gap:16px;}
+  .doc-id-item input{width:120px;}
+  .scope-table,.resp-table,.compliance-table,.clarity-table{font-size:11px;}
+}
+</style></head>
+<body><div class="document-container" id="docContainer">
+<header class="document-header">
+  <div class="brand-line">UtahBidScopes&#8482; by UtahHomeAndGarden.com</div>
+  <h1 class="document-title">Vinyl &amp; Fiber Cement Siding &#8212; Field Data Collection</h1>
+  <p class="document-subtitle">Category J-01 | Utah License: S230 | Vinyl siding, fiber cement (James Hardie), LP SmartSide, and engineered siding installation.</p>
+  <div class="doc-id-strip">
+    <div class="doc-id-item"><label>DOC ID</label>
+      <div class="helper-text">Auto-assigned or use your tracking system.</div>
+      <input type="text" data-field="doc_id" placeholder="UBS-J01-XXXX">
+    </div>
+    <div class="doc-id-item"><label>DATE</label>
+      <div class="helper-text">Date of on-site data collection.</div>
+      <input type="date" data-field="doc_date">
+    </div>
+    <div class="doc-id-item"><label>COLLECTOR</label>
+      <div class="helper-text">Person collecting data on-site.</div>
+      <input type="text" data-field="collector_name" placeholder="Full name">
+    </div>
+  </div>
+</header>
+
+<div class="toolbar no-print">
+  <button class="tb" onclick="toggleHelpers()" id="helperBtn">Show Helpers</button>
+  <button class="tb" onclick="document.getElementById('loadInput').click()">Load File</button>
+  <input type="file" id="loadInput" accept=".ubsfield" style="display:none" onchange="loadFromFile(event)">
+  <button class="tb tb-save" onclick="openExport()">&#128190; Save &amp; Export</button>
+  <button class="tb" onclick="clearAll()">Clear All</button>
+  <div class="progress-bar" id="progressBar"></div>
+  <span class="progress-text" id="progressText">0%</span>
+</div>
+
+<nav class="section-nav no-print">
+  <a href="#s01" title="Section 1">1</a>
+  <a href="#s02" title="Section 2">2</a>
+  <a href="#s03" title="Section 3">3</a>
+  <a href="#sA" title="Scope A">A</a>
+  <a href="#sB" title="Scope B">B</a>
+  <a href="#sC" title="Scope C">C</a>
+  <a href="#sD" title="Scope D">D</a>
+  <a href="#sE" title="Scope E">E</a>
+  <a href="#s04" title="Section 4">4</a>
+  <a href="#s05" title="Section 5">5</a>
+  <a href="#s06" title="Section 6">6</a>
+  <a href="#s07" title="Section 7">7</a>
+  <a href="#s08" title="Section 8">8</a>
+  <a href="#s09" title="Section 9">9</a>
+</nav>
+
+<div class="content-area">
+
+<!-- ===================== SECTION 1: HOMEOWNER & PROJECT OVERVIEW ===================== -->
+<div class="section-block" id="s01" data-section="s01">
+  <div class="section-header"><div class="section-number">1</div><h2 class="section-title">Homeowner &amp; Project Overview</h2></div>
+
+  <div class="field-group"><div class="field-group-header">Homeowner Contact</div><div class="field-group-body">
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">Homeowner Name(s)</div>
+      <div class="helper-text">All owners on title if applicable.</div>
+      <textarea data-field="ho_name" placeholder="Full name(s)" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;overflow:hidden;"></textarea>
+    </div></div>
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">Phone</div>
+        <div class="helper-text">Best number for scheduling and questions.</div>
+        <textarea data-field="ho_phone" placeholder="(801) 555-0000" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;overflow:hidden;"></textarea>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">Email</div>
+        <div class="helper-text">For sending bid scope documents.</div>
+        <textarea data-field="ho_email" placeholder="email@example.com" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;overflow:hidden;"></textarea>
+      </div>
+    </div>
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">Preferred Contact Method</div>
+      <div class="helper-text">How does the homeowner prefer to be reached?</div>
+      <select data-field="ho_contact_method">
+        <option value="">-- Select --</option>
+        <option>Phone</option><option>Text</option><option>Email</option><option>No Preference</option>
+      </select>
+    </div></div>
+    <div id="s01_contact_extras"></div>
+    <button class="add-item-btn" onclick="addItem('s01_contact_extras','Contact')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Contact</button>
+  </div></div>
+
+  <div class="field-group"><div class="field-group-header">Collector Credentials</div><div class="field-group-body">
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">Company Name</div>
+      <div class="helper-text">Company performing the field data collection.</div>
+      <textarea data-field="coll_company" placeholder="Company name" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;overflow:hidden;"></textarea>
+    </div></div>
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">DOPL License # (S230)</div>
+        <div class="helper-text">Utah S230 siding license number. Required for siding installation.</div>
+        <textarea data-field="coll_dopl" placeholder="S230-XXXXX" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;overflow:hidden;"></textarea>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">Role / Title</div>
+        <div class="helper-text">Field rep, estimator, project manager, etc.</div>
+        <textarea data-field="coll_role" placeholder="e.g. Estimator, Field Rep" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;overflow:hidden;"></textarea>
+      </div>
+    </div>
+    <div id="s01_cred_extras"></div>
+    <button class="add-item-btn" onclick="addItem('s01_cred_extras','Credential')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Credential</button>
+  </div></div>
+  <div class="ai-note"><strong>&#129302; AI Processing Note:</strong> Contact info and S230 license establish chain of custody and contractor qualification. GPS and timestamp on save prove on-site data collection. Missing S230 is a red flag — AI will flag unlicensed siding scopes.</div>
+</div>
+
+<!-- ===================== SECTION 2: PROPERTY & PROJECT DETAILS ===================== -->
+<div class="section-block" id="s02" data-section="s02">
+  <div class="section-header"><div class="section-number">2</div><h2 class="section-title">Property &amp; Project Details</h2></div>
+
+  <div class="field-group"><div class="field-group-header">Property Information</div><div class="field-group-body">
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">Property Address</div>
+      <div class="helper-text">Full street address including unit number if applicable.</div>
+      <textarea data-field="property_address" placeholder="Street address" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;overflow:hidden;"></textarea>
+    </div></div>
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">City / Zip Code</div>
+        <div class="helper-text">City and ZIP for jurisdiction and code lookup.</div>
+        <textarea data-field="city_zip" placeholder="City, UT ZIP" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;overflow:hidden;"></textarea>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">County</div>
+        <div class="helper-text">Determines building department and code variations.</div>
+        <select data-field="county">
+          <option value="">-- Select --</option>
+          <option>Salt Lake</option><option>Utah</option><option>Davis</option><option>Weber</option>
+          <option>Cache</option><option>Washington</option><option>Iron</option><option>Summit</option>
+          <option>Wasatch</option><option>Tooele</option><option>Box Elder</option><option>Other</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">Year Built</div>
+        <div class="helper-text">Pre-1978: lead paint flag. Pre-1980: asbestos siding flag. Both require EPA RRP certified renovator for removal work.</div>
+        <textarea data-field="year_built" placeholder="e.g. 1985" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;overflow:hidden;"></textarea>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">Number of Stories</div>
+        <div class="helper-text">Affects scaffolding, lift requirements, and labor scope.</div>
+        <select data-field="num_stories">
+          <option value="">-- Select --</option>
+          <option>1</option><option>1.5</option><option>2</option><option>2.5</option><option>3</option><option>3+</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">Total Siding Area (sq ft, if known)</div>
+        <div class="helper-text">Approximate total exterior wall area to be sided. Helps calibrate material quantities and bid scope.</div>
+        <textarea data-field="siding_sqft" placeholder="e.g. 2,400 sq ft" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;overflow:hidden;"></textarea>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">Project Type</div>
+        <div class="helper-text">Determines demolition scope, WRB requirements, and inspection milestones.</div>
+        <select data-field="project_type">
+          <option value="">-- Select --</option>
+          <option>Full Re-Side</option><option>Partial Re-Side / Repair</option>
+          <option>New Construction</option><option>Addition Only</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">Approx. Linear Feet of Eaves / Fascia</div>
+        <div class="helper-text">Used to scope fascia wrap or replacement. Measure along roofline.</div>
+        <textarea data-field="eaves_lf" placeholder="e.g. 160 LF" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;overflow:hidden;"></textarea>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">Window + Door Count (penetrations)</div>
+        <div class="helper-text">Each penetration requires Z-flashing, head flashing, and sill pan. Drives flashing and caulk scope.</div>
+        <textarea data-field="penetration_count" placeholder="e.g. 14 windows, 4 doors" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;overflow:hidden;"></textarea>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">Garage Included in Scope?</div>
+        <div class="helper-text">Attached and detached garages are often included or excluded as separate line items.</div>
+        <select data-field="garage_in_scope">
+          <option value="">-- Select --</option>
+          <option>Yes — Attached Garage</option><option>Yes — Detached Garage</option>
+          <option>Both Attached and Detached</option><option>No — Excluded</option>
+        </select>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">Detached Structures Included (shed, shop)?</div>
+        <div class="helper-text">Clarify early to prevent scope disputes. Price separately.</div>
+        <select data-field="detached_in_scope">
+          <option value="">-- Select --</option>
+          <option>Yes — Included</option><option>No — Excluded</option><option>TBD</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">Existing Siding Condition</div>
+      <div class="helper-text">Beyond cosmetic — note rot, moisture damage, mold, buckled or cracked panels, areas of concern.</div>
+      <textarea data-field="existing_siding_cond" placeholder="Describe visible condition, damage areas, any known moisture or rot issues"></textarea>
+    </div></div>
+    <div id="s02_prop_extras"></div>
+    <button class="add-item-btn" onclick="addItem('s02_prop_extras','Property Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Property Detail</button>
+  </div></div>
+
+  <div class="field-group"><div class="field-group-header">Material &amp; Aesthetic Selections</div><div class="field-group-body">
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">Current Siding Material</div>
+        <div class="helper-text">Affects demolition scope and disposal. Old asbestos cement siding requires special handling.</div>
+        <select data-field="current_siding_mat">
+          <option value="">-- Select --</option>
+          <option>Wood (lap / T1-11)</option><option>Vinyl</option><option>Fiber Cement</option>
+          <option>LP SmartSide / Engineered Wood</option><option>Aluminum</option>
+          <option>Stucco</option><option>Brick / Stone (partial)</option>
+          <option>Asbestos Cement (pre-1980)</option><option>Unknown</option>
+        </select>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">Desired New Material</div>
+        <div class="helper-text">Fiber cement is most popular on Wasatch Front for durability. Vinyl lowest cost. LP SmartSide for wood-grain aesthetic.</div>
+        <select data-field="desired_material">
+          <option value="">-- Select --</option>
+          <option>Fiber Cement (James Hardie)</option><option>Fiber Cement (CertainTeed)</option>
+          <option>Fiber Cement (Other Brand)</option><option>Vinyl — Standard</option>
+          <option>Vinyl — Insulated</option><option>LP SmartSide</option>
+          <option>Mix (fiber cement + other)</option><option>Owner Undecided</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">Brand Preference</div>
+        <div class="helper-text">James Hardie HZ10 recommended for Utah freeze-thaw. HZ5 is not rated for Utah's climate zone cycling.</div>
+        <textarea data-field="brand_pref" placeholder="e.g. James Hardie HZ10, CertainTeed Lap, LP SmartSide" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;overflow:hidden;"></textarea>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">Siding Style / Profile</div>
+        <div class="helper-text">Lap is most common. Board and batten is growing. Shake panels add texture. Vertical panel for contemporary look.</div>
+        <select data-field="siding_style">
+          <option value="">-- Select --</option>
+          <option>Lap (horizontal)</option><option>Board &amp; Batten (vertical)</option>
+          <option>Shake / Shingle Panel</option><option>Vertical Panel</option>
+          <option>Mix of Styles</option><option>Match Existing</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">Color / Finish</div>
+        <div class="helper-text">Factory-finished ColorPlus (fiber cement) is baked-on UV-resistant — significantly outperforms field paint in Utah altitude UV. Vinyl: lighter colors expand less in summer heat.</div>
+        <textarea data-field="color_finish" placeholder="Color name, finish type (factory ColorPlus, primed for field paint, vinyl solid color)" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;overflow:hidden;"></textarea>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">Trim Material &amp; Color</div>
+        <div class="helper-text">Trim at corners, windows, doors, frieze, fascia. Specify material (fiber cement, vinyl, PVC, wood) and color.</div>
+        <textarea data-field="trim_material_color" placeholder="e.g. Fiber cement trim, Iron Ore factory finish" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;overflow:hidden;"></textarea>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">Budget Range</div>
+        <div class="helper-text">Calibrates material grade recommendations. Not shared with contractors without permission.</div>
+        <select data-field="budget_range">
+          <option value="">-- Select --</option>
+          <option>Under $10K (partial repair)</option><option>$10K–$20K</option>
+          <option>$20K–$35K</option><option>$35K–$60K</option>
+          <option>$60K–$100K</option><option>$100K+</option>
+        </select>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">Desired Start Window</div>
+        <div class="helper-text">Siding is weather-dependent. Spring/fall is ideal. Summer is hot for dark fiber cement. Winter requires special conditions.</div>
+        <textarea data-field="start_window" placeholder="e.g. Spring 2026, ASAP" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;overflow:hidden;"></textarea>
+      </div>
+    </div>
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">HOA Color / Material Requirements</div>
+      <div class="helper-text">Many Utah HOAs restrict siding material, color, style, and brand. Get HOA approval BEFORE ordering materials — non-conforming installs may require costly reversal.</div>
+      <textarea data-field="hoa_requirements" placeholder="HOA name, color restrictions, approved materials, architectural review required?" rows="2"></textarea>
+    </div></div>
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">Previously Bid / Other Quotes?</div>
+      <div class="helper-text">Helps understand where the project stands in the bidding process.</div>
+      <textarea data-field="previous_bids" placeholder="Yes/No — number of bids received, any scope feedback" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;overflow:hidden;"></textarea>
+    </div></div>
+    <div id="s02_proj_extras"></div>
+    <button class="add-item-btn" onclick="addItem('s02_proj_extras','Project Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Project Detail</button>
+  </div></div>
+  <div class="ai-note"><strong>&#129302; AI Processing Note:</strong> Year built triggers lead paint (pre-1978) and asbestos (pre-1980) flags on all demolition scope items. Material selection drives material-specific scope section (D). Factory ColorPlus vs. field paint drives painting scope. HOA restrictions drive color/material compliance language. Budget calibrates product line tier in bid scope.</div>
+</div>
+
+<!-- ===================== SECTION 3: UTAH-SPECIFIC CONDITIONS ===================== -->
+<div class="section-block" id="s03" data-section="s03">
+  <div class="section-header"><div class="section-number">3</div><h2 class="section-title">Utah-Specific Site Conditions</h2></div>
+  <div class="ai-note"><strong>&#129302; AI Processing Note:</strong> These Utah-specific factors directly drive material recommendations, installation methods, and scope requirements. Sun exposure drives ColorPlus vs. field-paint recommendation. WUI zone drives fire-rated material requirement. Canyon wind drives panel attachment spec. Freeze-thaw drives HZ10 vs. HZ5 and vinyl expansion spec.</div>
+
+  <div class="field-group"><div class="field-group-header">Sun, UV &amp; Weather Exposure</div><div class="field-group-body">
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">Primary Exposure Direction</div>
+        <div class="helper-text">South and west walls receive extreme UV at Utah altitude — 20-25% more intense than sea level. Factory-finished fiber cement strongly recommended for south/west walls. Wood siding on south/west may need refinishing every 1-2 years.</div>
+        <select data-field="primary_exposure">
+          <option value="">-- Select --</option>
+          <option>South-facing primary wall</option><option>West-facing primary wall</option>
+          <option>Southwest exposure</option><option>North/East (less UV)</option>
+          <option>All exposures roughly equal</option>
+        </select>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">Elevation / Altitude (approx. ft)</div>
+        <div class="helper-text">Higher elevation = more intense UV. Salt Lake valley floor ~4,300 ft. Bench areas ~4,600 ft. Mountain communities 5,500-7,000 ft. UV intensity increases ~4% per 1,000 ft.</div>
+        <textarea data-field="elevation_ft" placeholder="e.g. 4,500 ft" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;overflow:hidden;"></textarea>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">Wind Exposure (canyon mouth, ridgeline)</div>
+        <div class="helper-text">Wasatch Front canyon mouths (Emigration, Millcreek, Provo Canyon) receive powerful downdraft winds. Panel uplift is a real risk. Drives nailing pattern and fastener specification.</div>
+        <select data-field="wind_exposure">
+          <option value="">-- Select --</option>
+          <option>High — canyon mouth or ridgeline</option><option>Moderate — valley floor, some exposure</option>
+          <option>Low — sheltered location</option><option>Unknown</option>
+        </select>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">Hail History at This Property</div>
+        <div class="helper-text">Utah hailstorms can crack vinyl siding. Fiber cement is impact-resistant. Note any existing hail damage that drives replacement scope.</div>
+        <select data-field="hail_history">
+          <option value="">-- Select --</option>
+          <option>Yes — documented hail damage</option><option>Yes — hail history, no visible damage</option>
+          <option>No known hail events</option><option>Unknown</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">Freeze-Thaw Cycle Severity</div>
+        <div class="helper-text">Utah gets 50-100+ freeze-thaw cycles per year. Valley floor vs. bench vs. mountain dramatically different. Affects fiber cement HZ10 requirement and vinyl expansion joint spec.</div>
+        <select data-field="freeze_thaw">
+          <option value="">-- Select --</option>
+          <option>Valley floor (moderate)</option><option>Bench / foothills (moderate-severe)</option>
+          <option>Mountain community (severe)</option><option>Unknown</option>
+        </select>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">Snow Drift Contact Points on Siding?</div>
+        <div class="helper-text">Areas where snow accumulates against siding are high moisture risk. Document locations — affects clearance and drainage mat decisions.</div>
+        <select data-field="snow_drift_contact">
+          <option value="">-- Select --</option>
+          <option>Yes — noted locations</option><option>No</option><option>Unknown</option>
+        </select>
+      </div>
+    </div>
+    <div id="s03_weather_extras"></div>
+    <button class="add-item-btn" onclick="addItem('s03_weather_extras','Weather Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Weather Note</button>
+  </div></div>
+
+  <div class="field-group"><div class="field-group-header">Moisture, WRB &amp; Foundation</div><div class="field-group-body">
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">Existing Moisture Barrier Condition</div>
+        <div class="helper-text">On a re-side, the WRB is fully exposed during tear-off. This is the best time to upgrade it. Old Tyvek, felt, or missing WRB will be visible. Document condition before cover-up.</div>
+        <select data-field="wrb_condition">
+          <option value="">-- Select --</option>
+          <option>Good — modern house wrap, intact</option><option>Fair — old Tyvek, some tears</option>
+          <option>Poor — 15-lb felt only, damaged</option><option>Missing / none visible</option>
+          <option>Unknown — not yet exposed</option>
+        </select>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">Secondary Water System Overspray on Walls?</div>
+        <div class="helper-text">Many Utah communities use secondary (irrigation) water on landscaping. Overspray on siding causes accelerated moisture damage, especially on fiber cement and wood. Requires owner to adjust sprinkler heads.</div>
+        <select data-field="secondary_water_overspray">
+          <option value="">-- Select --</option>
+          <option>Yes — visible on siding now</option><option>Yes — potential risk</option>
+          <option>No secondary water at this property</option><option>Unknown</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">Soil Type at Foundation</div>
+        <div class="helper-text">Expansive clay (common in Draper, Herriman, Saratoga Springs) can cause foundation settlement that cracks siding. Document for change order protection.</div>
+        <select data-field="soil_type">
+          <option value="">-- Select --</option>
+          <option>Clay / expansive</option><option>Sand / sandy loam</option>
+          <option>Rocky</option><option>Mixed</option><option>Unknown</option>
+        </select>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">Evidence of Existing Moisture Intrusion?</div>
+        <div class="helper-text">Water staining, soft spots in walls, mold odor, efflorescence near foundation — all indicate moisture has already entered behind the siding. May require sheathing repair before new siding.</div>
+        <select data-field="moisture_evidence">
+          <option value="">-- Select --</option>
+          <option>Yes — visible staining or damage</option><option>Yes — soft spots or mold odor</option>
+          <option>Suspected — no visible evidence yet</option><option>No evidence</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">Moisture / Water Damage Observations</div>
+      <div class="helper-text">Describe any areas of concern — staining, rot, soft sheathing, mold, efflorescence. Each area becomes a conditional scope item pending sheathing inspection after tear-off.</div>
+      <textarea data-field="moisture_observations" placeholder="Location and description of any water damage, staining, rot, or soft spots observed during field visit"></textarea>
+    </div></div>
+    <div id="s03_moisture_extras"></div>
+    <button class="add-item-btn" onclick="addItem('s03_moisture_extras','Moisture Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Moisture Note</button>
+  </div></div>
+
+  <div class="field-group"><div class="field-group-header">Fire, Compliance &amp; Jurisdiction</div><div class="field-group-body">
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">WUI (Wildland-Urban Interface) Zone?</div>
+        <div class="helper-text">WUI zones in Utah may require fire-rated siding. Fiber cement is Class A fire-rated (non-combustible). Vinyl melts and does not meet WUI requirements. LP SmartSide is combustible. Check with local fire marshal.</div>
+        <select data-field="wui_zone">
+          <option value="">-- Select --</option>
+          <option>Yes — confirmed WUI zone</option><option>Possible — needs verification</option>
+          <option>No — not in WUI zone</option><option>Unknown</option>
+        </select>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">Building Jurisdiction</div>
+        <div class="helper-text">Determines permitting requirements. Some municipalities require permits for re-siding (SLC, Provo). Unincorporated county is different from city.</div>
+        <textarea data-field="jurisdiction" placeholder="e.g. Salt Lake City, Murray City, Unincorporated Salt Lake County" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;overflow:hidden;"></textarea>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">Permit Required for this Project?</div>
+        <div class="helper-text">Most straight re-siding replacements do not require permits. Adding or changing sheathing, structural changes, or new construction does. Verify with local jurisdiction.</div>
+        <select data-field="permit_required">
+          <option value="">-- Select --</option>
+          <option>Yes — permit required</option><option>No — no permit required</option>
+          <option>Unknown — needs verification</option>
+        </select>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">HOA Governed?</div>
+        <div class="helper-text">HOA approval is required before ordering materials in most Utah HOAs. Color samples, product specs, and sometimes contractor approval may be required. Non-compliance can trigger costly reversals.</div>
+        <select data-field="hoa_governed">
+          <option value="">-- Select --</option>
+          <option>Yes — active architectural review</option><option>Yes — HOA exists, unclear restrictions</option>
+          <option>No HOA</option><option>Unknown</option>
+        </select>
+      </div>
+    </div>
+    <div id="s03_compliance_extras"></div>
+    <button class="add-item-btn" onclick="addItem('s03_compliance_extras','Condition Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Condition Note</button>
+  </div></div>
+</div>
+
+<!-- ===================== SCOPE A: TEAR-OFF & PREP ===================== -->
+<div class="section-block" id="sA" data-section="sA">
+  <div class="section-header"><div class="section-number">A</div><h2 class="section-title">Scope A &#8212; Tear-Off &amp; Prep</h2></div>
+  <div class="ai-note"><strong>&#129302; AI Processing Note:</strong> Tear-off scope directly impacts moisture management access. Every item unchecked is explicitly excluded from bid scope. Lead paint and asbestos flags from Section 2 activate corresponding items here. Permit item must be resolved before work begins. WRB inspection report is critical documentation before siding cover-up.</div>
+
+  <div class="field-group"><div class="field-group-header">A. Tear-Off &amp; Prep &#8212; Scope Items</div><div class="field-group-body">
+    <p style="font-size:12px;color:var(--text-helper);font-style:italic;margin-bottom:10px;">Check all applicable scope items. Add notes in the right column &#8212; the AI uses these notes to generate specific scope language. Leave unchecked items blank; they will be excluded from the bid scope.</p>
+    <div class="table-scroll"><table class="scope-table" id="scope_a">
+    <thead><tr><th style="width:34px;">&#10003;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+    <tbody>
+    <tr><td><input type="checkbox" data-field="sa_0_chk"></td>
+    <td>Remove existing siding material (full tear-off)</td>
+    <td><textarea data-field="sa_0_note" placeholder="Material type being removed, disposal method, dumpster size needed" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sa_1_chk"></td>
+    <td>Remove existing trim (corners, window/door surrounds, frieze, fascia)</td>
+    <td><textarea data-field="sa_1_note" placeholder="Which trim elements, salvage vs. dispose, condition" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sa_2_chk"></td>
+    <td>Inspect sheathing and substrate (OSB, plywood, foam board)</td>
+    <td><textarea data-field="sa_2_note" placeholder="Document condition across all elevations after tear-off, note rot or delamination" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sa_3_chk"></td>
+    <td>Repair or replace damaged sheathing</td>
+    <td><textarea data-field="sa_3_note" placeholder="Pricing method (per sheet or lump sum), OSB or plywood spec, extent of known damage" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sa_4_chk"></td>
+    <td>Remove and reset light fixtures, hose bibs, vents, utility meters</td>
+    <td><textarea data-field="sa_4_note" placeholder="Item count, fixture types, electrical disconnect needed, utility coordination" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sa_5_chk"></td>
+    <td>Window and door flashing inspection (condition assessment)</td>
+    <td><textarea data-field="sa_5_note" placeholder="Inspect all window and door head/sill/jamb flashing — document failures or missing flashing" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sa_6_chk"></td>
+    <td>Scaffolding and/or lift setup and removal</td>
+    <td><textarea data-field="sa_6_note" placeholder="Stories requiring scaffold, lift type needed, days of scaffold rental, neighbor access required" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sa_7_chk"></td>
+    <td>Ground protection for landscaping (drop cloth, plywood runways)</td>
+    <td><textarea data-field="sa_7_note" placeholder="Landscaping areas at risk, shrubs to protect, irrigation heads to mark" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sa_8_chk"></td>
+    <td>Lead paint testing — pre-1978 homes (EPA RRP required)</td>
+    <td><textarea data-field="sa_8_note" placeholder="Year built, test results if known, RRP certified renovator on crew, documentation required" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sa_9_chk"></td>
+    <td>Asbestos siding testing — pre-1980 homes</td>
+    <td><textarea data-field="sa_9_note" placeholder="Year built, material type (asbestos cement shingles common), testing lab, abatement if positive" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sa_10_chk"></td>
+    <td>Electrical meter coordination with Rocky Mountain Power</td>
+    <td><textarea data-field="sa_10_note" placeholder="Is meter on siding wall? Coordination needed for temporary disconnect and reset" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sa_11_chk"></td>
+    <td>Gas meter clearance coordination with Dominion Energy</td>
+    <td><textarea data-field="sa_11_note" placeholder="Gas meter location, siding access clearance, required gap from siding to meter" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sa_12_chk"></td>
+    <td>Temporary weatherproofing (if project spans multiple days)</td>
+    <td><textarea data-field="sa_12_note" placeholder="Method (poly sheeting, house wrap starter), areas at risk overnight, weather forecast" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sa_13_chk"></td>
+    <td>Permit acquisition (verify local jurisdiction requirements)</td>
+    <td><textarea data-field="sa_13_note" placeholder="Jurisdiction, permit type, estimated fee, who applies (contractor or owner)" rows="4"></textarea></td></tr>
+    </tbody></table></div>
+    <div id="scope_a_extras"></div>
+    <button class="add-item-btn" onclick="addScopeRow('scope_a','scope_a_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+  </div></div>
+</div>
+
+<!-- ===================== SCOPE B: MOISTURE MANAGEMENT ===================== -->
+<div class="section-block" id="sB" data-section="sB">
+  <div class="section-header"><div class="section-number">B</div><h2 class="section-title">Scope B &#8212; Moisture Management</h2></div>
+  <div class="ai-note"><strong>&#129302; AI Processing Note:</strong> The moisture barrier system behind the siding is MORE important than the siding itself &#8212; this is where Utah rot and mold start. WRB inspection report before siding cover-up is mandatory documentation. Sill pan flashing at every window is the #1 missed detail. If this section has few checked items, the AI will insert a moisture management risk disclosure in the bid scope header.</div>
+
+  <div class="field-group"><div class="field-group-header">B. Moisture Management &#8212; Scope Items</div><div class="field-group-body">
+    <p style="font-size:12px;color:var(--text-secondary);font-style:italic;margin-bottom:10px;"><strong>Critical:</strong> The moisture barrier behind the siding is more important than the siding itself. This is where rot and mold start. Document every moisture management item carefully.</p>
+    <div class="table-scroll"><table class="scope-table" id="scope_b">
+    <thead><tr><th style="width:34px;">&#10003;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+    <tbody>
+    <tr><td><input type="checkbox" data-field="sb_0_chk"></td>
+    <td>House wrap / weather-resistant barrier (WRB) installation</td>
+    <td><textarea data-field="sb_0_note" placeholder="WRB brand (Tyvek HomeWrap, Tyvek DrainWrap, Benjamin Obdyke, Barricade), full re-wrap or repair only" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sb_1_chk"></td>
+    <td>WRB lapped correctly (shingle fashion, all seams taped)</td>
+    <td><textarea data-field="sb_1_note" placeholder="Tape brand, lap direction verified, flashing tape at all vertical seams" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sb_2_chk"></td>
+    <td>Window and door flashing integration with WRB</td>
+    <td><textarea data-field="sb_2_note" placeholder="Flashing method (flexible flashing tape, metal Z-flash, peel-and-stick membrane), all window/door perimeters" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sb_3_chk"></td>
+    <td>Kick-out flashing at all roof-to-wall intersections</td>
+    <td><textarea data-field="sb_3_note" placeholder="Number of roof-to-wall transitions, kick-out flashing material (aluminum, copper), integration with WRB and step flashing" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sb_4_chk"></td>
+    <td>Z-flashing above all horizontal trim, windows, and doors</td>
+    <td><textarea data-field="sb_4_note" placeholder="Material (aluminum, galvanized), profile, laps over trim and under siding, all locations" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sb_5_chk"></td>
+    <td>Drainage mat or furring strip rainscreen (best practice for fiber cement)</td>
+    <td><textarea data-field="sb_5_note" placeholder="Material (Benjamin Obdyke Hydrogap, cedar furring, Delta-Dry), gap size, drainage to weep at base" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sb_6_chk"></td>
+    <td>Penetration flashing (electrical, plumbing, HVAC through-wall)</td>
+    <td><textarea data-field="sb_6_note" placeholder="Number of penetrations, flashing method (flexible boot, hard flashing, sealant type), all penetrations sealed" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sb_7_chk"></td>
+    <td>Sill pan flashing at all windows (critical moisture entry point)</td>
+    <td><textarea data-field="sb_7_note" placeholder="Sill pan material (flexible membrane, formed metal), dam height, weep holes, laps into WRB — most commonly missed detail" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sb_8_chk"></td>
+    <td>Head flashing above all windows and doors</td>
+    <td><textarea data-field="sb_8_note" placeholder="Head flashing material, integration with WRB above, all window and door heads" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sb_9_chk"></td>
+    <td>Deck ledger board flashing integration</td>
+    <td><textarea data-field="sb_9_note" placeholder="Ledger flashing material, deck-to-wall separation maintained, fastener type, water-managed connection" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sb_10_chk"></td>
+    <td>Foundation-to-siding transition flashing (bug screen / weep screed)</td>
+    <td><textarea data-field="sb_10_note" placeholder="Min 6 inch clearance above grade for fiber cement, 8 inch above soil, weep screed or bug screen at base" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sb_11_chk"></td>
+    <td>Chimney-to-wall flashing and counter-flashing</td>
+    <td><textarea data-field="sb_11_note" placeholder="Chimney location, flashing material, counter-flashing integration with WRB, cricket if needed" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sb_12_chk"></td>
+    <td>WRB inspection report before siding covers it (photo documentation)</td>
+    <td><textarea data-field="sb_12_note" placeholder="Full photo documentation of WRB, all flashing, all penetrations before first siding panel goes up — mandatory documentation" rows="4"></textarea></td></tr>
+    </tbody></table></div>
+    <div id="scope_b_extras"></div>
+    <button class="add-item-btn" onclick="addScopeRow('scope_b','scope_b_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+  </div></div>
+</div>
+
+<!-- ===================== SCOPE C: SIDING INSTALLATION ===================== -->
+<div class="section-block" id="sC" data-section="sC">
+  <div class="section-header"><div class="section-number">C</div><h2 class="section-title">Scope C &#8212; Siding Installation</h2></div>
+  <div class="ai-note"><strong>&#129302; AI Processing Note:</strong> Installation scope drives the bulk of labor cost. Starter strip clearance above grade is a code and warranty item. Corner treatment affects both aesthetics and water management. Soffit installation must maintain attic ventilation — AI verifies this is noted. Caulk and sealant spec (UV-resistant, paintable) is critical for Utah sun exposure.</div>
+
+  <div class="field-group"><div class="field-group-header">C. Siding Installation &#8212; Scope Items</div><div class="field-group-body">
+    <div class="table-scroll"><table class="scope-table" id="scope_c">
+    <thead><tr><th style="width:34px;">&#10003;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+    <tbody>
+    <tr><td><input type="checkbox" data-field="sc_0_chk"></td>
+    <td>Starter strip installation at base (min 6 in above grade for fiber cement, 8 in above soil)</td>
+    <td><textarea data-field="sc_0_note" placeholder="Clearance measurement from grade, material, starter strip brand, level verification" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sc_1_chk"></td>
+    <td>Lap siding installation (exposure, nailing pattern, overlap per manufacturer)</td>
+    <td><textarea data-field="sc_1_note" placeholder="Exposure setting, blind or face nail, nailing pattern per Hardie/LP/vinyl spec, overlap" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sc_2_chk"></td>
+    <td>Board and batten installation (board width, batten spacing)</td>
+    <td><textarea data-field="sc_2_note" placeholder="Board width, batten width, spacing, fastener type, vertical alignment method" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sc_3_chk"></td>
+    <td>Shake / shingle panel installation</td>
+    <td><textarea data-field="sc_3_note" placeholder="Panel brand, exposure, nailing method, corner treatment" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sc_4_chk"></td>
+    <td>Corner treatment (outside corners, inside corners)</td>
+    <td><textarea data-field="sc_4_note" placeholder="Outside corner post vs. mitered vs. trim board, inside corner material, color match" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sc_5_chk"></td>
+    <td>J-channel or utility trim at all transitions</td>
+    <td><textarea data-field="sc_5_note" placeholder="Location of each transition type, J-channel vs. utility trim, color, material" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sc_6_chk"></td>
+    <td>Window and door trim / surrounds (4 in or 5 in flat, Craftsman, etc.)</td>
+    <td><textarea data-field="sc_6_note" placeholder="Trim width, profile style (flat, Craftsman, colonial), material, color, all window and door perimeters" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sc_7_chk"></td>
+    <td>Frieze board at roofline</td>
+    <td><textarea data-field="sc_7_note" placeholder="Frieze width, material, connection to soffit, paint or factory finish" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sc_8_chk"></td>
+    <td>Soffit installation (vented panels for attic airflow)</td>
+    <td><textarea data-field="sc_8_note" placeholder="Soffit material (vinyl, aluminum, fiber cement), vented vs. solid, percent vented required for attic" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sc_9_chk"></td>
+    <td>Fascia installation or wrap</td>
+    <td><textarea data-field="sc_9_note" placeholder="Fascia material (aluminum wrap over wood, fiber cement, PVC), color, integration with gutter" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sc_10_chk"></td>
+    <td>Gable vent integration</td>
+    <td><textarea data-field="sc_10_note" placeholder="Gable vent locations, flashing at vent perimeter, trim surround, color" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sc_11_chk"></td>
+    <td>Dryer, bath fan, and kitchen exhaust vent integration</td>
+    <td><textarea data-field="sc_11_note" placeholder="Number of vents, vent hood reinstallation, flashing at each vent, caulk seal" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sc_12_chk"></td>
+    <td>Electrical fixture and outlet box extension rings</td>
+    <td><textarea data-field="sc_12_note" placeholder="Number of fixtures, extension ring size (matches siding thickness), GFCI outlet boxes" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sc_13_chk"></td>
+    <td>Hose bib extension (siding thickness add-out)</td>
+    <td><textarea data-field="sc_13_note" placeholder="Number of hose bibs, extension length, plumber coordination needed if major offset" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sc_14_chk"></td>
+    <td>Gas meter clearance and access maintained</td>
+    <td><textarea data-field="sc_14_note" placeholder="Gas meter location, required clearance from siding, Dominion Energy coordination if needed" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sc_15_chk"></td>
+    <td>Address numbers reinstallation</td>
+    <td><textarea data-field="sc_15_note" placeholder="Existing address numbers reinstalled, or owner to provide new. Location, mounting method" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sc_16_chk"></td>
+    <td>Caulk and sealant at all penetrations and trim joints (paintable, UV-resistant)</td>
+    <td><textarea data-field="sc_16_note" placeholder="Caulk brand (NPC Solar Seal, OSI Quad, paintable silicone), all joints, penetrations, and trim/siding interfaces. No caulk at butt joints (drainage)" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sc_17_chk"></td>
+    <td>Expansion joint placement (fiber cement requires 1/8 in gap at butt joints)</td>
+    <td><textarea data-field="sc_17_note" placeholder="Per Hardie installation guide: 1/8 in gap at all butt joints, no caulk at butt joints — drainage plane maintained" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sc_18_chk"></td>
+    <td>Belly band or horizontal transition trim</td>
+    <td><textarea data-field="sc_18_note" placeholder="Location, width, material, integration with Z-flashing above and siding below" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sc_19_chk"></td>
+    <td>Garage door trim and header integration</td>
+    <td><textarea data-field="sc_19_note" placeholder="Trim width, head flashing above garage door, Z-flashing, caulk seal" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sc_20_chk"></td>
+    <td>Porch column-to-siding transition detail</td>
+    <td><textarea data-field="sc_20_note" placeholder="Column base flashing, siding-to-column interface, caulk method" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sc_21_chk"></td>
+    <td>Mailbox, doorbell, and security camera mounting blocks</td>
+    <td><textarea data-field="sc_21_note" placeholder="Number and type of blocks needed, existing locations, owner-supplied or contractor-supplied" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sc_22_chk"></td>
+    <td>Deck attachment point weatherproofing</td>
+    <td><textarea data-field="sc_22_note" placeholder="Deck ledger attachment, siding-to-deck interface, flashing detail at ledger, deck separation maintained" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sc_23_chk"></td>
+    <td>Attic ventilation verification after soffit installation</td>
+    <td><textarea data-field="sc_23_note" placeholder="Net free area of soffit vents maintained, baffles in place if needed, verify before soffit is closed in" rows="4"></textarea></td></tr>
+    </tbody></table></div>
+    <div id="scope_c_extras"></div>
+    <button class="add-item-btn" onclick="addScopeRow('scope_c','scope_c_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+  </div></div>
+</div>
+
+<!-- ===================== SCOPE D: MATERIAL-SPECIFIC DETAILS ===================== -->
+<div class="section-block" id="sD" data-section="sD">
+  <div class="section-header"><div class="section-number">D</div><h2 class="section-title">Scope D &#8212; Material-Specific Details</h2></div>
+  <div class="ai-note"><strong>&#129302; AI Processing Note:</strong> Each material has unique Utah-specific installation requirements. HZ10 is required for Utah freeze-thaw — HZ5 will void manufacturer warranty. Vinyl nails must float (never driven tight) — Utah summer temps can reach 160F on south walls. LP SmartSide all cut edges must be sealed — this is a warranty requirement. AI uses material selection from Section 2 to flag which items here are mandatory vs. N/A.</div>
+
+  <div class="field-group"><div class="field-group-header">D. Material-Specific Details &#8212; Scope Items</div><div class="field-group-body">
+    <div class="table-scroll"><table class="scope-table" id="scope_d">
+    <thead><tr><th style="width:34px;">&#10003;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+    <tbody>
+    <tr><td><input type="checkbox" data-field="sd_0_chk"></td>
+    <td>Fiber cement: factory-finished (ColorPlus) vs. primed-only (requires field paint)</td>
+    <td><textarea data-field="sd_0_note" placeholder="ColorPlus = baked-on UV-resistant finish, 30-yr fade warranty. Primed-only = requires 2 coats field paint within 180 days. Selection confirmed?" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sd_1_chk"></td>
+    <td>Fiber cement: HardiePlank HZ10 (designed for Climate Zone 10 freeze-thaw performance)</td>
+    <td><textarea data-field="sd_1_note" placeholder="HZ10 required for Utah freeze-thaw cycle volume (50-100+ cycles/yr). HZ5 is not suitable — confirm HZ10 product is specified" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sd_2_chk"></td>
+    <td>Fiber cement: blind nailing vs. face nailing per Hardie specifications</td>
+    <td><textarea data-field="sd_2_note" placeholder="Per HardiePlank installation guide: blind nail for lap siding, face nail for wider planks. Nail type and length specified" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sd_3_chk"></td>
+    <td>Fiber cement: touch-up paint for cut edges, nail heads, and scuffs</td>
+    <td><textarea data-field="sd_3_note" placeholder="Touch-up paint brand and color, all cut ends sealed before installation, nail head touch-up per Hardie spec" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sd_4_chk"></td>
+    <td>Fiber cement: dust management during cutting (silica hazard — OSHA requirement)</td>
+    <td><textarea data-field="sd_4_note" placeholder="Cutting method (score-and-snap, shears, or saw with HEPA vacuum), dust collection method, worker PPE" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sd_5_chk"></td>
+    <td>Fiber cement: rain screen gap behind panels (best practice in Utah)</td>
+    <td><textarea data-field="sd_5_note" placeholder="Rainscreen material (drainage mat, furring strips), gap size, weep at base, improved drying potential" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sd_6_chk"></td>
+    <td>Fiber cement: HZ10 vs. HZ5 zone rating (verify Utah climate zone)</td>
+    <td><textarea data-field="sd_6_note" placeholder="Utah is Climate Zone 5/6. HZ10 has higher freeze-thaw resistance. Confirm product line matches zone on product label" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sd_7_chk"></td>
+    <td>Vinyl: expansion/contraction slots (DO NOT nail tight &#8212; must float)</td>
+    <td><textarea data-field="sd_7_note" placeholder="Nail centered in slot, 1/32 in from flush, panels loose to slide. Utah summer temps can exceed 160F on south wall — panels driven tight WILL buckle" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sd_8_chk"></td>
+    <td>Vinyl: darker colors expand more in Utah summer heat (limit to lighter colors or insulated vinyl)</td>
+    <td><textarea data-field="sd_8_note" placeholder="Dark colors absorb more heat — accelerated expansion and UV degradation. Recommend Sherwin-Williams VinylSafe colors or insulated vinyl for dark shades" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sd_9_chk"></td>
+    <td>Vinyl: insulated vinyl option for improved R-value and rigidity</td>
+    <td><textarea data-field="sd_9_note" placeholder="Insulated vinyl brand, R-value, thickness, benefit for uneven wall surfaces (reduces waviness)" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sd_10_chk"></td>
+    <td>Vinyl: foam backer board behind panels (prevents waviness on uneven walls)</td>
+    <td><textarea data-field="sd_10_note" placeholder="Foam backer thickness, type (XPS or EPS), full coverage or problem areas only" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sd_11_chk"></td>
+    <td>LP SmartSide: all cut edges and field cuts must be sealed (SmartGuard protects factory surfaces only)</td>
+    <td><textarea data-field="sd_11_note" placeholder="Sealant type (LP SmartSide touch-up paint or SmartGuard coating), all field cuts sealed immediately, warranty requirement" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sd_12_chk"></td>
+    <td>LP SmartSide: 6 in minimum clearance above grade</td>
+    <td><textarea data-field="sd_12_note" placeholder="Clearance measured and documented at all base locations, especially low-grade entries and walkout areas" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sd_13_chk"></td>
+    <td>LP SmartSide: back-prime all pieces (factory primed, but back-prime before installation)</td>
+    <td><textarea data-field="sd_13_note" placeholder="Back-prime with LP-approved primer, all pieces before installation, warranty compliance" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sd_14_chk"></td>
+    <td>LP SmartSide: flashing tape at all horizontal joints</td>
+    <td><textarea data-field="sd_14_note" placeholder="Flashing tape brand, all horizontal joints taped before trim covers them" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="sd_15_chk"></td>
+    <td>Material waste factor documentation (typically 10-15% for cuts and corners)</td>
+    <td><textarea data-field="sd_15_note" placeholder="Waste factor used in bid, breakdown by complexity (simple = 10%, complex elevations = 15%)" rows="4"></textarea></td></tr>
+    </tbody></table></div>
+    <div id="scope_d_extras"></div>
+    <button class="add-item-btn" onclick="addScopeRow('scope_d','scope_d_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+  </div></div>
+</div>
+
+<!-- ===================== SCOPE E: COMPLETION ===================== -->
+<div class="section-block" id="sE" data-section="sE">
+  <div class="section-header"><div class="section-number">E</div><h2 class="section-title">Scope E &#8212; Completion</h2></div>
+  <div class="ai-note"><strong>&#129302; AI Processing Note:</strong> Completion items define warranty triggers and homeowner handoff. Missing warranty documentation is the #1 post-construction siding dispute. Maintenance schedule must be material-specific — fiber cement repainting every 10-15 years, caulk inspection every 5-7 years, LP SmartSide painting per manufacturer. Final WRB inspection sign-off is documentation that moisture management was correctly installed before siding covered it.</div>
+
+  <div class="field-group"><div class="field-group-header">E. Completion &#8212; Scope Items</div><div class="field-group-body">
+    <div class="table-scroll"><table class="scope-table" id="scope_e">
+    <thead><tr><th style="width:34px;">&#10003;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+    <tbody>
+    <tr><td><input type="checkbox" data-field="se_0_chk"></td>
+    <td>Final caulk inspection (every joint, penetration, and transition)</td>
+    <td><textarea data-field="se_0_note" placeholder="All trim joints, penetrations, and siding-to-trim interfaces inspected for voids, gaps, or missed caulk" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="se_1_chk"></td>
+    <td>Touch-up paint for cuts and nails (fiber cement and LP SmartSide)</td>
+    <td><textarea data-field="se_1_note" placeholder="Touch-up paint color match, all exposed cut ends and nail heads, before final walkthrough" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="se_2_chk"></td>
+    <td>All fixtures reinstalled and functional (lights, bibs, vents, outlet covers)</td>
+    <td><textarea data-field="se_2_note" placeholder="Checklist of reinstalled items — lights on, hose bibs tested, vent covers secured, address numbers confirmed" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="se_3_chk"></td>
+    <td>Scaffolding removal and site restoration</td>
+    <td><textarea data-field="se_3_note" placeholder="Scaffolding removed, lawn protection removed, any damage to landscaping documented" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="se_4_chk"></td>
+    <td>Ground cleanup and debris hauling (nails, siding scraps, wrapping)</td>
+    <td><textarea data-field="se_4_note" placeholder="Magnet sweep for nails, all debris removed, driveway and walkways swept, no material left on property" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="se_5_chk"></td>
+    <td>Dumpster removal</td>
+    <td><textarea data-field="se_5_note" placeholder="Dumpster pickup scheduled, any overage charges, hauling included in price" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="se_6_chk"></td>
+    <td>Final walkthrough with homeowner (every elevation reviewed)</td>
+    <td><textarea data-field="se_6_note" placeholder="Owner present for all-around walkthrough, punch list documented and signed, any concerns resolved before final payment" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="se_7_chk"></td>
+    <td>Manufacturer warranty registration (siding, trim, accessories)</td>
+    <td><textarea data-field="se_7_note" placeholder="Hardie or LP or CertainTeed warranty registration submitted, homeowner receives warranty documents, registration deadline noted" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="se_8_chk"></td>
+    <td>Maintenance instructions provided (painting schedule, caulk inspection)</td>
+    <td><textarea data-field="se_8_note" placeholder="Fiber cement: repaint every 10-15 yrs, caulk inspect every 5-7 yrs. Vinyl: clean as needed. LP SmartSide: repaint per manufacturer. Written instructions provided to owner" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="se_9_chk"></td>
+    <td>Photo documentation of completed WRB before siding cover (pre-cover photos)</td>
+    <td><textarea data-field="se_9_note" placeholder="Photos of all WRB installation, all flashing, all sill pans before first siding panel installed — critical documentation" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="se_10_chk"></td>
+    <td>Manufacturer warranty registration assistance (Hardie Elite Preferred Contractor, LP BuildSmart)</td>
+    <td><textarea data-field="se_10_note" placeholder="Contractor certification level, extended warranty available through certified installer, registration submitted with photos" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="se_11_chk"></td>
+    <td>Homeowner maintenance calendar (material-specific schedule)</td>
+    <td><textarea data-field="se_11_note" placeholder="Written maintenance calendar tailored to installed material — painting schedule, caulk inspection years, sprinkler check" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="se_12_chk"></td>
+    <td>Leftover material storage for future repairs</td>
+    <td><textarea data-field="se_12_note" placeholder="Quantity of leftover material stored for future patch, storage location confirmed with owner" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="se_13_chk"></td>
+    <td>Neighbor notification (debris, noise, access to property)</td>
+    <td><textarea data-field="se_13_note" placeholder="Adjacent neighbors notified, any shared access or debris risk managed, HOA notification if required" rows="4"></textarea></td></tr>
+    <tr><td><input type="checkbox" data-field="se_14_chk"></td>
+    <td>Final moisture barrier inspection sign-off (documented before siding cover)</td>
+    <td><textarea data-field="se_14_note" placeholder="Inspector or contractor sign-off document, photos archived, homeowner copy provided — protects contractor from future moisture dispute" rows="4"></textarea></td></tr>
+    </tbody></table></div>
+    <div id="scope_e_extras"></div>
+    <button class="add-item-btn" onclick="addScopeRow('scope_e','scope_e_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+  </div></div>
+</div>
+
+<!-- ===================== SECTION 4: RESPONSIBILITY ALLOCATION ===================== -->
+<div class="section-block" id="s04" data-section="s04">
+  <div class="section-header"><div class="section-number">4</div><h2 class="section-title">Responsibility Allocation Matrix</h2></div>
+  <div class="ai-note"><strong>&#129302; AI Processing Note:</strong> Responsibility allocation prevents the most common Utah siding disputes. HOA approval responsibility determines whether work can begin. Exterior paint color selection (if field-painted) must be confirmed before any painting scope begins. Ongoing maintenance responsibility drives warranty language for fiber cement and LP SmartSide.</div>
+
+  <div class="field-group"><div class="field-group-header">Who Is Responsible?</div><div class="field-group-body">
+    <div class="table-scroll"><table class="resp-table" id="resp_table">
+    <thead><tr><th>Responsibility Item</th><th>Contractor</th><th>Owner</th><th>Shared</th></tr></thead>
+    <tbody>
+    <tr><td>Siding material and color selection</td>
+    <td><input type="radio" name="resp_0" value="contractor"></td>
+    <td><input type="radio" name="resp_0" value="owner"></td>
+    <td><input type="radio" name="resp_0" value="shared"></td></tr>
+    <tr><td>Trim style and color selection</td>
+    <td><input type="radio" name="resp_1" value="contractor"></td>
+    <td><input type="radio" name="resp_1" value="owner"></td>
+    <td><input type="radio" name="resp_1" value="shared"></td></tr>
+    <tr><td>HOA approval and color sample submission</td>
+    <td><input type="radio" name="resp_2" value="contractor"></td>
+    <td><input type="radio" name="resp_2" value="owner"></td>
+    <td><input type="radio" name="resp_2" value="shared"></td></tr>
+    <tr><td>Exterior paint color (if field-painted material)</td>
+    <td><input type="radio" name="resp_3" value="contractor"></td>
+    <td><input type="radio" name="resp_3" value="owner"></td>
+    <td><input type="radio" name="resp_3" value="shared"></td></tr>
+    <tr><td>Light fixture and outlet upgrades (if desired during re-side)</td>
+    <td><input type="radio" name="resp_4" value="contractor"></td>
+    <td><input type="radio" name="resp_4" value="owner"></td>
+    <td><input type="radio" name="resp_4" value="shared"></td></tr>
+    <tr><td>Landscape restoration beyond basic cleanup</td>
+    <td><input type="radio" name="resp_5" value="contractor"></td>
+    <td><input type="radio" name="resp_5" value="owner"></td>
+    <td><input type="radio" name="resp_5" value="shared"></td></tr>
+    <tr><td>Ongoing maintenance (repainting fiber cement every 10-15 yrs, caulk every 5-7 yrs)</td>
+    <td><input type="radio" name="resp_6" value="contractor"></td>
+    <td><input type="radio" name="resp_6" value="owner"></td>
+    <td><input type="radio" name="resp_6" value="shared"></td></tr>
+    <tr><td>Permit fees and inspections</td>
+    <td><input type="radio" name="resp_7" value="contractor"></td>
+    <td><input type="radio" name="resp_7" value="owner"></td>
+    <td><input type="radio" name="resp_7" value="shared"></td></tr>
+    <tr><td>Temporary utility disconnection coordination</td>
+    <td><input type="radio" name="resp_8" value="contractor"></td>
+    <td><input type="radio" name="resp_8" value="owner"></td>
+    <td><input type="radio" name="resp_8" value="shared"></td></tr>
+    <tr><td>Sprinkler system adjustment (clearance from new siding)</td>
+    <td><input type="radio" name="resp_9" value="contractor"></td>
+    <td><input type="radio" name="resp_9" value="owner"></td>
+    <td><input type="radio" name="resp_9" value="shared"></td></tr>
+    <tr><td>Gutter reattachment after fascia work</td>
+    <td><input type="radio" name="resp_10" value="contractor"></td>
+    <td><input type="radio" name="resp_10" value="owner"></td>
+    <td><input type="radio" name="resp_10" value="shared"></td></tr>
+    <tr><td>Exterior lighting upgrade during re-side</td>
+    <td><input type="radio" name="resp_11" value="contractor"></td>
+    <td><input type="radio" name="resp_11" value="owner"></td>
+    <td><input type="radio" name="resp_11" value="shared"></td></tr>
+    <tr><td>Address number style and placement decision</td>
+    <td><input type="radio" name="resp_12" value="contractor"></td>
+    <td><input type="radio" name="resp_12" value="owner"></td>
+    <td><input type="radio" name="resp_12" value="shared"></td></tr>
+    </tbody></table></div>
+    <div id="s04_resp_extras"></div>
+    <button class="add-item-btn" onclick="addRespRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Responsibility Item</button>
+  </div></div>
+</div>
+
+<!-- ===================== SECTION 5: SCOPE CLARITY GRID ===================== -->
+<div class="section-block" id="s05" data-section="s05">
+  <div class="section-header"><div class="section-number">5</div><h2 class="section-title">Scope Clarity Grid</h2></div>
+  <div class="ai-note"><strong>&#129302; AI Processing Note:</strong> All Excluded items generate explicit exclusion language. All C.O. items generate change-order-pending language. If WRB is Excluded, AI inserts moisture management risk disclosure. If lead paint testing is Excluded on pre-1978 home, AI inserts EPA RRP legal notice requiring signed acknowledgment. If sheathing repair is C.O., AI notes unknown extent pending tear-off.</div>
+
+  <div class="field-group"><div class="field-group-header">What Is and Is Not Included?</div><div class="field-group-body">
+    <p style="font-size:12px;color:var(--text-helper);font-style:italic;margin-bottom:10px;">Mark each item clearly. All Excluded items will be called out explicitly in the bid scope. C.O. = Change Order (priced separately when condition known).</p>
+    <div class="table-scroll"><table class="clarity-table" id="clarity_table">
+    <thead><tr>
+      <th>Scope Item</th>
+      <th>Incl.</th>
+      <th>Excl.</th>
+      <th>Owner</th>
+      <th>C.O.</th>
+    </tr></thead>
+    <tbody>
+    <tr><td>All siding material (brand, style, color, sq ft)</td>
+    <td><input type="checkbox" data-field="cl_0_incl"></td><td><input type="checkbox" data-field="cl_0_excl"></td>
+    <td><input type="checkbox" data-field="cl_0_own"></td><td><input type="checkbox" data-field="cl_0_co"></td></tr>
+    <tr><td>All trim material (corners, window/door surrounds, frieze, fascia)</td>
+    <td><input type="checkbox" data-field="cl_1_incl"></td><td><input type="checkbox" data-field="cl_1_excl"></td>
+    <td><input type="checkbox" data-field="cl_1_own"></td><td><input type="checkbox" data-field="cl_1_co"></td></tr>
+    <tr><td>Soffit (vented, material, color)</td>
+    <td><input type="checkbox" data-field="cl_2_incl"></td><td><input type="checkbox" data-field="cl_2_excl"></td>
+    <td><input type="checkbox" data-field="cl_2_own"></td><td><input type="checkbox" data-field="cl_2_co"></td></tr>
+    <tr><td>House wrap / WRB (full install)</td>
+    <td><input type="checkbox" data-field="cl_3_incl"></td><td><input type="checkbox" data-field="cl_3_excl"></td>
+    <td><input type="checkbox" data-field="cl_3_own"></td><td><input type="checkbox" data-field="cl_3_co"></td></tr>
+    <tr><td>All flashing (kick-out, Z-flash, window/door, penetrations)</td>
+    <td><input type="checkbox" data-field="cl_4_incl"></td><td><input type="checkbox" data-field="cl_4_excl"></td>
+    <td><input type="checkbox" data-field="cl_4_own"></td><td><input type="checkbox" data-field="cl_4_co"></td></tr>
+    <tr><td>Drainage mat / rainscreen (if applicable)</td>
+    <td><input type="checkbox" data-field="cl_5_incl"></td><td><input type="checkbox" data-field="cl_5_excl"></td>
+    <td><input type="checkbox" data-field="cl_5_own"></td><td><input type="checkbox" data-field="cl_5_co"></td></tr>
+    <tr><td>Starter strip (material and installation)</td>
+    <td><input type="checkbox" data-field="cl_6_incl"></td><td><input type="checkbox" data-field="cl_6_excl"></td>
+    <td><input type="checkbox" data-field="cl_6_own"></td><td><input type="checkbox" data-field="cl_6_co"></td></tr>
+    <tr><td>J-channel and utility trim</td>
+    <td><input type="checkbox" data-field="cl_7_incl"></td><td><input type="checkbox" data-field="cl_7_excl"></td>
+    <td><input type="checkbox" data-field="cl_7_own"></td><td><input type="checkbox" data-field="cl_7_co"></td></tr>
+    <tr><td>All caulk and sealant</td>
+    <td><input type="checkbox" data-field="cl_8_incl"></td><td><input type="checkbox" data-field="cl_8_excl"></td>
+    <td><input type="checkbox" data-field="cl_8_own"></td><td><input type="checkbox" data-field="cl_8_co"></td></tr>
+    <tr><td>Scaffolding / lift rental</td>
+    <td><input type="checkbox" data-field="cl_9_incl"></td><td><input type="checkbox" data-field="cl_9_excl"></td>
+    <td><input type="checkbox" data-field="cl_9_own"></td><td><input type="checkbox" data-field="cl_9_co"></td></tr>
+    <tr><td>Old siding removal and disposal</td>
+    <td><input type="checkbox" data-field="cl_10_incl"></td><td><input type="checkbox" data-field="cl_10_excl"></td>
+    <td><input type="checkbox" data-field="cl_10_own"></td><td><input type="checkbox" data-field="cl_10_co"></td></tr>
+    <tr><td>Sheathing repair (per sheet or lump sum)</td>
+    <td><input type="checkbox" data-field="cl_11_incl"></td><td><input type="checkbox" data-field="cl_11_excl"></td>
+    <td><input type="checkbox" data-field="cl_11_own"></td><td><input type="checkbox" data-field="cl_11_co"></td></tr>
+    <tr><td>Window/door flashing repair</td>
+    <td><input type="checkbox" data-field="cl_12_incl"></td><td><input type="checkbox" data-field="cl_12_excl"></td>
+    <td><input type="checkbox" data-field="cl_12_own"></td><td><input type="checkbox" data-field="cl_12_co"></td></tr>
+    <tr><td>Fixture removal and reinstallation (lights, bibs, vents)</td>
+    <td><input type="checkbox" data-field="cl_13_incl"></td><td><input type="checkbox" data-field="cl_13_excl"></td>
+    <td><input type="checkbox" data-field="cl_13_own"></td><td><input type="checkbox" data-field="cl_13_co"></td></tr>
+    <tr><td>Painting (if field-painted material — how many coats?)</td>
+    <td><input type="checkbox" data-field="cl_14_incl"></td><td><input type="checkbox" data-field="cl_14_excl"></td>
+    <td><input type="checkbox" data-field="cl_14_own"></td><td><input type="checkbox" data-field="cl_14_co"></td></tr>
+    <tr><td>Touch-up paint for cuts and nails</td>
+    <td><input type="checkbox" data-field="cl_15_incl"></td><td><input type="checkbox" data-field="cl_15_excl"></td>
+    <td><input type="checkbox" data-field="cl_15_own"></td><td><input type="checkbox" data-field="cl_15_co"></td></tr>
+    <tr><td>Permit (if required by jurisdiction)</td>
+    <td><input type="checkbox" data-field="cl_16_incl"></td><td><input type="checkbox" data-field="cl_16_excl"></td>
+    <td><input type="checkbox" data-field="cl_16_own"></td><td><input type="checkbox" data-field="cl_16_co"></td></tr>
+    <tr><td>Dumpster and hauling</td>
+    <td><input type="checkbox" data-field="cl_17_incl"></td><td><input type="checkbox" data-field="cl_17_excl"></td>
+    <td><input type="checkbox" data-field="cl_17_own"></td><td><input type="checkbox" data-field="cl_17_co"></td></tr>
+    <tr><td>Lead paint testing (pre-1978 homes)</td>
+    <td><input type="checkbox" data-field="cl_18_incl"></td><td><input type="checkbox" data-field="cl_18_excl"></td>
+    <td><input type="checkbox" data-field="cl_18_own"></td><td><input type="checkbox" data-field="cl_18_co"></td></tr>
+    <tr><td>Asbestos testing (pre-1980 homes)</td>
+    <td><input type="checkbox" data-field="cl_19_incl"></td><td><input type="checkbox" data-field="cl_19_excl"></td>
+    <td><input type="checkbox" data-field="cl_19_own"></td><td><input type="checkbox" data-field="cl_19_co"></td></tr>
+    <tr><td>Insulation board addition (if upgrading R-value)</td>
+    <td><input type="checkbox" data-field="cl_20_incl"></td><td><input type="checkbox" data-field="cl_20_excl"></td>
+    <td><input type="checkbox" data-field="cl_20_own"></td><td><input type="checkbox" data-field="cl_20_co"></td></tr>
+    <tr><td>Soffit and fascia (material, style, vented/solid)</td>
+    <td><input type="checkbox" data-field="cl_21_incl"></td><td><input type="checkbox" data-field="cl_21_excl"></td>
+    <td><input type="checkbox" data-field="cl_21_own"></td><td><input type="checkbox" data-field="cl_21_co"></td></tr>
+    <tr><td>Gutter reinstallation or replacement</td>
+    <td><input type="checkbox" data-field="cl_22_incl"></td><td><input type="checkbox" data-field="cl_22_excl"></td>
+    <td><input type="checkbox" data-field="cl_22_own"></td><td><input type="checkbox" data-field="cl_22_co"></td></tr>
+    <tr><td>Electrical/plumbing penetration extension rings</td>
+    <td><input type="checkbox" data-field="cl_23_incl"></td><td><input type="checkbox" data-field="cl_23_excl"></td>
+    <td><input type="checkbox" data-field="cl_23_own"></td><td><input type="checkbox" data-field="cl_23_co"></td></tr>
+    <tr><td>Neighbor property access agreement (if needed)</td>
+    <td><input type="checkbox" data-field="cl_24_incl"></td><td><input type="checkbox" data-field="cl_24_excl"></td>
+    <td><input type="checkbox" data-field="cl_24_own"></td><td><input type="checkbox" data-field="cl_24_co"></td></tr>
+    <tr><td>Contingency allowance for hidden sheathing damage</td>
+    <td><input type="checkbox" data-field="cl_25_incl"></td><td><input type="checkbox" data-field="cl_25_excl"></td>
+    <td><input type="checkbox" data-field="cl_25_own"></td><td><input type="checkbox" data-field="cl_25_co"></td></tr>
+    <tr><td>Warranty documents (manufacturer + workmanship)</td>
+    <td><input type="checkbox" data-field="cl_26_incl"></td><td><input type="checkbox" data-field="cl_26_excl"></td>
+    <td><input type="checkbox" data-field="cl_26_own"></td><td><input type="checkbox" data-field="cl_26_co"></td></tr>
+    <tr><td>Post-installation walkthrough and punch list</td>
+    <td><input type="checkbox" data-field="cl_27_incl"></td><td><input type="checkbox" data-field="cl_27_excl"></td>
+    <td><input type="checkbox" data-field="cl_27_own"></td><td><input type="checkbox" data-field="cl_27_co"></td></tr>
+    </tbody></table></div>
+    <div id="s05_clarity_extras"></div>
+    <button class="add-item-btn" onclick="addClarityRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Clarity Item</button>
+  </div></div>
+</div>
+
+<!-- ===================== SECTION 6: UTAH COMPLIANCE AWARENESS ===================== -->
+<div class="section-block" id="s06" data-section="s06">
+  <div class="section-header"><div class="section-number">6</div><h2 class="section-title">Utah Compliance Awareness</h2></div>
+  <div class="ai-note"><strong>&#129302; AI Processing Note:</strong> This section drives compliance language throughout the bid scope. Lead paint flag on pre-1978 activates RRP language on every demo item. WUI zone activates fire-rated material requirement. Permit status determines code inspection items. Moisture management emphasis is the key differentiator for Utah siding quality bids.</div>
+
+  <div class="field-group"><div class="field-group-header">Compliance Items &#8212; Educational Reference</div><div class="field-group-body">
+    <table class="compliance-table">
+    <thead><tr><th>Item</th><th>What You Need to Know</th><th style="width:220px;">Project Notes</th></tr></thead>
+    <tbody>
+    <tr>
+      <td>S230 License</td>
+      <td>Siding installation in Utah requires an active S230 license through Utah DOPL (dopl.utah.gov). Verify license is current before project begins.</td>
+      <td class="notes-cell"><textarea class="compliance-notes" data-field="comp_0_note" placeholder="License verified, number noted"></textarea></td>
+    </tr>
+    <tr>
+      <td>Moisture Management is Critical</td>
+      <td>The #1 cause of siding failure in Utah is NOT the siding material &#8212; it is moisture trapped behind the siding. Proper house wrap, flashing at every penetration, and ideally a drainage gap are essential. Demand that the bid addresses moisture management in detail.</td>
+      <td class="notes-cell"><textarea class="compliance-notes" data-field="comp_1_note" placeholder="WRB condition, flashing plan"></textarea></td>
+    </tr>
+    <tr>
+      <td>Fiber Cement and Freeze-Thaw</td>
+      <td>Standard fiber cement can absorb moisture and be damaged by freeze-thaw cycling. James Hardie HZ10 is specifically engineered for climate zones with heavy freeze-thaw. Utah gets 50-100+ cycles per year &#8212; always specify HZ10 or equivalent freeze-thaw rated product.</td>
+      <td class="notes-cell"><textarea class="compliance-notes" data-field="comp_2_note" placeholder="HZ10 confirmed on order?"></textarea></td>
+    </tr>
+    <tr>
+      <td>Vinyl Expansion (Critical Install Detail)</td>
+      <td>Vinyl siding expands and contracts significantly with temperature. Utah summer sun on a south wall can reach 160F+; winter drops below 0F. Nails must be centered in slots and left 1/32 in from flush. Panels driven tight will buckle. This is not opinion &#8212; it is physics.</td>
+      <td class="notes-cell"><textarea class="compliance-notes" data-field="comp_3_note" placeholder="Expansion allowance spec confirmed"></textarea></td>
+    </tr>
+    <tr>
+      <td>UV Degradation at Altitude</td>
+      <td>At Utah altitude, UV is 20-25% more intense than at sea level. All siding materials fade faster. Factory-finished fiber cement (ColorPlus) has baked-on UV-resistant finish that significantly outperforms field paint. Vinyl uses UV stabilizers but darker colors still fade faster.</td>
+      <td class="notes-cell"><textarea class="compliance-notes" data-field="comp_4_note" placeholder="ColorPlus vs field paint decision"></textarea></td>
+    </tr>
+    <tr>
+      <td>WUI Fire Zones</td>
+      <td>Utah Wildland-Urban Interface (WUI) zone homes may require fire-resistant siding per local fire marshal. Fiber cement is non-combustible (Class A fire rating). Vinyl melts and LP SmartSide is combustible &#8212; neither meets WUI requirements. Verify WUI status before material selection.</td>
+      <td class="notes-cell"><textarea class="compliance-notes" data-field="comp_5_note" placeholder="WUI verified, material compliant?"></textarea></td>
+    </tr>
+    <tr>
+      <td>Lead Paint (Pre-1978)</td>
+      <td>Removing siding from homes built before 1978 may disturb lead paint. EPA RRP rule requires lead-safe work practices and a certified renovator on the crew. Violation fines can exceed $37,500 per violation. Verify the contractor is EPA RRP certified.</td>
+      <td class="notes-cell"><textarea class="compliance-notes" data-field="comp_6_note" placeholder="Year built, RRP cert status"></textarea></td>
+    </tr>
+    <tr>
+      <td>HOA Requirements</td>
+      <td>Many Utah HOAs restrict siding material, color, and style. Some require specific brands or product lines and architectural review committee approval. Get HOA approval BEFORE ordering materials &#8212; non-conforming installs may require full replacement at owner expense.</td>
+      <td class="notes-cell"><textarea class="compliance-notes" data-field="comp_7_note" placeholder="HOA name, approval status"></textarea></td>
+    </tr>
+    </tbody></table>
+    <div id="s06_compliance_extras"></div>
+    <button class="add-item-btn" onclick="addItem('s06_compliance_extras','Compliance Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Compliance Note</button>
+  </div></div>
+</div>
+
+<!-- ===================== SECTION 7: PHOTO DOCUMENTATION ===================== -->
+<div class="section-block" id="s07" data-section="s07">
+  <div class="section-header"><div class="section-number">7</div><h2 class="section-title">Photo Documentation Checklist</h2></div>
+  <div class="ai-note"><strong>&#129302; AI Processing Note:</strong> Photos document pre-existing conditions, moisture damage, and WRB quality before siding covers everything. Moisture damage photos trigger sheathing repair as conditional scope. WRB photos before cover-up protect contractor from future moisture dispute. If fewer than 50% of required photos are checked, AI will flag incomplete documentation in the bid scope header.</div>
+
+  <div class="field-group"><div class="field-group-header">Required Photos</div><div class="field-group-body">
+    <div class="photo-checklist">
+    <div class="photo-item"><input type="checkbox" data-field="photo_0"><span>Exterior &#8212; each elevation (North, South, East, West) full view</span></div>
+    <div class="photo-item"><input type="checkbox" data-field="photo_1"><span>Close-up of existing siding material and condition (each elevation)</span></div>
+    <div class="photo-item"><input type="checkbox" data-field="photo_2"><span>Water staining, rot, soft spots, or damage areas (close-up with scale reference)</span></div>
+    <div class="photo-item"><input type="checkbox" data-field="photo_3"><span>Foundation-to-siding clearance measurement (tape measure visible)</span></div>
+    <div class="photo-item"><input type="checkbox" data-field="photo_4"><span>Window and door flashing condition (head, sill, and jamb at each window)</span></div>
+    <div class="photo-item"><input type="checkbox" data-field="photo_5"><span>Roof-to-wall intersections and kick-out flashing condition (each location)</span></div>
+    <div class="photo-item"><input type="checkbox" data-field="photo_6"><span>Existing WRB condition (if any area torn back or visible)</span></div>
+    <div class="photo-item"><input type="checkbox" data-field="photo_7"><span>Gable ends and peaks (condition, trim status, vent integration)</span></div>
+    <div class="photo-item"><input type="checkbox" data-field="photo_8"><span>Soffit and fascia condition (each elevation)</span></div>
+    <div class="photo-item"><input type="checkbox" data-field="photo_9"><span>Utility penetrations (meter, hose bibs, vents, cable entries)</span></div>
+    <div class="photo-item"><input type="checkbox" data-field="photo_10"><span>Deck or porch attachment to wall (ledger board and connection detail)</span></div>
+    <div class="photo-item"><input type="checkbox" data-field="photo_11"><span>Chimney-to-wall interface (flashing condition, step flashing visible)</span></div>
+    <div class="photo-item"><input type="checkbox" data-field="photo_12"><span>Landscaping near foundation (overgrowth, irrigation heads near siding)</span></div>
+    <div class="photo-item"><input type="checkbox" data-field="photo_13"><span>Site access for scaffolding and equipment (driveway width, overhead wires)</span></div>
+    <div class="photo-item"><input type="checkbox" data-field="photo_14"><span>HOA-context shots (neighborhood siding colors and styles for reference)</span></div>
+    <div class="photo-item"><input type="checkbox" data-field="photo_15"><span>Any owner-identified problem areas or concerns (with note)</span></div>
+    </div>
+    <div id="s07_photo_extras"></div>
+    <button class="add-item-btn" onclick="addPhotoItem()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Photo Item</button>
+  </div></div>
+</div>
+
+<!-- ===================== SECTION 8: ADDITIONAL NOTES ===================== -->
+<div class="section-block" id="s08" data-section="s08">
+  <div class="section-header"><div class="section-number">8</div><h2 class="section-title">Additional Notes &amp; Special Conditions</h2></div>
+
+  <div class="field-group"><div class="field-group-header">Access &amp; Logistics</div><div class="field-group-body">
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">Access and Logistics Notes</div>
+      <div class="helper-text">Gate codes, narrow lots, overhead power lines, neighbor considerations, HOA construction hours, equipment restrictions.</div>
+      <textarea data-field="notes_access" placeholder="Describe any site access limitations, restricted work hours, neighbor proximity, scaffolding constraints, driveway access for material delivery and dumpster"></textarea>
+    </div></div>
+    <div id="s08_access_extras"></div>
+    <button class="add-item-btn" onclick="addItem('s08_access_extras','Access Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Access Note</button>
+  </div></div>
+
+  <div class="field-group"><div class="field-group-header">Existing Conditions Not Captured Above</div><div class="field-group-body">
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">Unusual or Unique Construction Conditions</div>
+      <div class="helper-text">Non-standard wall assembly, unusual trim profiles to match, decorative elements, masonry or stone wainscot interfaces, attached greenhouse or sunroom.</div>
+      <textarea data-field="notes_conditions" placeholder="Unusual construction, non-standard materials, profiles to match, hybrid elevations (brick wainscot + siding), attached structures"></textarea>
+    </div></div>
+    <div id="s08_conditions_extras"></div>
+    <button class="add-item-btn" onclick="addItem('s08_conditions_extras','Condition Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Condition Note</button>
+  </div></div>
+
+  <div class="field-group"><div class="field-group-header">Trade Coordination Required</div><div class="field-group-body">
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">Coordination with Other Trades</div>
+      <div class="helper-text">Painter (if field-painted material), electrician (meter/fixture work), plumber (hose bib extension), roofer (kick-out flashing at intersections), gutter company (reattach after fascia work).</div>
+      <textarea data-field="notes_coordination" placeholder="Which trades need coordination, timing requirements, dependencies (e.g. gutter company must wait for fascia, electrician before meter disconnect)"></textarea>
+    </div></div>
+    <div id="s08_coord_extras"></div>
+    <button class="add-item-btn" onclick="addItem('s08_coord_extras','Coordination Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Coordination Note</button>
+  </div></div>
+
+  <div class="field-group"><div class="field-group-header">Open Questions &amp; Outstanding Decisions</div><div class="field-group-body">
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">TBD Items / Unresolved Decisions</div>
+      <div class="helper-text">Color pending HOA approval, material undecided, soffit venting calculation needed, fascia replacement scope unknown until tear-off. These become TBD items with follow-up flags in the bid scope.</div>
+      <textarea data-field="notes_tbd" placeholder="List all unresolved decisions — color, material, scope items pending field conditions, HOA approval, owner decision timeline"></textarea>
+    </div></div>
+    <div id="s08_tbd_extras"></div>
+    <button class="add-item-btn" onclick="addItem('s08_tbd_extras','Open Question')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Open Question</button>
+  </div></div>
+
+  <div class="field-group"><div class="field-group-header">General Project Notes</div><div class="field-group-body">
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">Additional Observations</div>
+      <div class="helper-text">Anything else observed during the site visit that could affect scope, cost, or risk.</div>
+      <textarea data-field="notes_general" placeholder="Additional site observations, owner concerns, special instructions, anything not captured in prior sections"></textarea>
+    </div></div>
+    <div id="s08_general_extras"></div>
+    <button class="add-item-btn" onclick="addItem('s08_general_extras','General Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add General Note</button>
+  </div></div>
+  <div class="ai-note"><strong>&#129302; AI Processing Note:</strong> Open questions become TBD items with follow-up flags in the bid scope. Coordination requirements generate scheduling notes. Trade coordination items generate conditional scope dependencies. Existing conditions trigger project-specific risk disclosure language.</div>
+</div>
+
+<!-- ===================== SECTION 9: SIGNATURES ===================== -->
+<div class="section-block" id="s09" data-section="s09">
+  <div class="section-header"><div class="section-number">9</div><h2 class="section-title">Signatures &amp; Attestation</h2></div>
+
+  <div class="field-group"><div class="field-group-header">Data Collector</div><div class="field-group-body">
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">Collector Name</div>
+        <div class="helper-text">Person who collected field data on-site.</div>
+        <textarea data-field="sig_coll_name" placeholder="Full name" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;overflow:hidden;"></textarea>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">Company</div>
+        <div class="helper-text">Company they represent.</div>
+        <textarea data-field="sig_coll_company" placeholder="Company name" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;overflow:hidden;"></textarea>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">DOPL License # (S230)</div>
+        <div class="helper-text">S230 siding license number if applicable.</div>
+        <textarea data-field="sig_coll_dopl" placeholder="S230-XXXXX" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;overflow:hidden;"></textarea>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">Date</div>
+        <div class="helper-text">Date of field data collection.</div>
+        <input type="date" data-field="sig_coll_date">
+      </div>
+    </div>
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">Signature</div>
+      <div class="sig-line"></div>
+      <div class="sig-label">Data Collector Signature &#8212; I attest this data was collected on-site at the property listed above.</div>
+    </div></div>
+    <div id="s09_coll_extras"></div>
+    <button class="add-item-btn" onclick="addItem('s09_coll_extras','Collector Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button>
+  </div></div>
+
+  <div class="field-group"><div class="field-group-header">Homeowner Acknowledgment</div><div class="field-group-body">
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">Homeowner Name</div>
+        <div class="helper-text">Homeowner acknowledging data accuracy.</div>
+        <textarea data-field="sig_ho_name" placeholder="Full name" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;overflow:hidden;"></textarea>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">Date</div>
+        <div class="helper-text">Date of acknowledgment.</div>
+        <input type="date" data-field="sig_ho_date">
+      </div>
+    </div>
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">Homeowner Notes / Corrections</div>
+      <div class="helper-text">Any corrections or additions the homeowner wants noted.</div>
+      <textarea data-field="sig_ho_notes" placeholder="Homeowner corrections or additions to the above data"></textarea>
+    </div></div>
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">Signature</div>
+      <div class="sig-line"></div>
+      <div class="sig-label">Homeowner Signature &#8212; I acknowledge this data was collected at my property.</div>
+    </div></div>
+    <div id="s09_ho_extras"></div>
+    <button class="add-item-btn" onclick="addItem('s09_ho_extras','Homeowner Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button>
+  </div></div>
+
+  <div class="field-group"><div class="field-group-header">Document Notice</div><div class="field-group-body">
+    <p style="font-size:12px;color:var(--text-secondary);line-height:1.6;">This document is a field data collection record &#8212; <strong>not a contract, bid, or proposal</strong>. Data collected here is used to generate a bid scope through the UtahBidScopes system. All scope items are subject to final contractor review and pricing. Sheathing and WRB conditions are unknown until existing siding is removed &#8212; field conditions discovered after tear-off may affect final scope and cost as a change order.</p>
+    <p style="font-size:11px;color:var(--text-helper);margin-top:8px;">GPS coordinates and timestamp captured automatically on save &#8212; proving on-site data collection. QR Reference: utahbidscopes.com/field/vinyl-fiber-cement-siding</p>
+  </div></div>
+  <div class="ai-note"><strong>&#129302; AI Processing Note:</strong> GPS coordinates and timestamp are captured on save and prove on-site data collection. Homeowner acknowledgment signature validates data accuracy. Missing signatures are flagged in the bid scope header.</div>
+</div>
+
+</div><!-- end content-area -->
+
+<footer class="document-footer">
+  <span>Vinyl &amp; Fiber Cement Siding Field Data &#8212; J-01 v1.0</span>
+  <span>UtahBidScopes.com</span>
+  <span>&#169; 2026 Utah Home and Garden Ltd Co. All rights reserved.</span>
+</footer>
+
+<!-- Export Overlay -->
+<div class="export-overlay" id="exportOverlay">
+  <div class="export-panel">
+    <div class="export-title">Save &amp; Export</div>
+    <div class="export-subtitle" id="exportSummary">Completeness summary loading...</div>
+    <div class="gap-list" id="gapList" style="display:none"></div>
+    <div class="export-option" onclick="saveJSON()">
+      <div class="export-icon json">{ }</div>
+      <div class="export-text"><h3>Save Project Data (.ubsfield)</h3><p>Structured data file. Reload anytime to continue.</p></div>
+    </div>
+    <div class="export-option" onclick="exportPDF()">
+      <div class="export-icon pdf">PDF</div>
+      <div class="export-text"><h3>Export as PDF</h3><p>Clean print-ready PDF with all fields and helper text visible.</p></div>
+    </div>
+    <button class="export-cancel" onclick="closeExport()">Cancel</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+</div><!-- end document-container -->
+
+<script>
+
+// AUTO-GROW
+function autoGrow(e){var t=e.target||e;t.style.height='auto';t.style.height=t.scrollHeight+'px';}
+document.addEventListener('input',function(e){if(e.target.tagName==='TEXTAREA'){autoGrow(e);}});
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('textarea').forEach(function(ta){if(ta.value)autoGrow({target:ta});});
+});
+
+// HELPERS TOGGLE
+var helpersOn=false;
+function toggleHelpers(){
+  helpersOn=!helpersOn;
+  document.body.classList.toggle('helpers-visible',helpersOn);
+  document.getElementById('helperBtn').textContent=helpersOn?'Hide Helpers':'Show Helpers';
+  document.getElementById('helperBtn').classList.toggle('active',helpersOn);
+}
+
+// PROGRESS
+function updateProgress(){
+  var sections=document.querySelectorAll('.section-block');
+  var bar=document.getElementById('progressBar');
+  bar.innerHTML='';
+  var total=0,filled=0;
+  sections.forEach(function(sec){
+    var inputs=sec.querySelectorAll('input[data-field],select[data-field],textarea[data-field]');
+    var secFilled=false;
+    inputs.forEach(function(i){
+      if(i.type==='checkbox'||i.type==='radio'){
+        if(i.checked){secFilled=true;filled++;}
+        total++;
+      } else if(i.tagName==='SELECT'){
+        total++;
+        if(i.selectedIndex>0){secFilled=true;filled++;}
+      } else {
+        total++;
+        if(i.value&&i.value.trim()){secFilled=true;filled++;}
+      }
+    });
+    var pip=document.createElement('div');
+    pip.className='progress-pip'+(secFilled?' filled':'');
+    bar.appendChild(pip);
+  });
+  var pct=total?Math.round(filled/total*100):0;
+  document.getElementById('progressText').textContent=pct+'%';
+}
+document.addEventListener('input',updateProgress);
+document.addEventListener('change',updateProgress);
+setTimeout(updateProgress,500);
+
+// TOAST
+function showToast(msg,type){
+  var t=document.getElementById('toast');
+  t.textContent=msg;t.className='toast '+type;
+  setTimeout(function(){t.className='toast';},3500);
+}
+
+// FILENAME
+function getFilenameBase(){
+  var addr=document.querySelector('[data-field="property_address"]');
+  var d=document.querySelector('[data-field="doc_date"]');
+  var a=(addr&&addr.value?addr.value:'property').replace(/[^a-zA-Z0-9]/g,'_').substring(0,30);
+  var dt=d&&d.value?d.value:new Date().toISOString().slice(0,10);
+  return 'UBS_J01_Siding_'+a+'_'+dt;
+}
+
+// BUILD GAPS
+function buildGaps(){
+  var gaps=[];
+  var chk=function(fid,msg){
+    var el=document.querySelector('[data-field="'+fid+'"]');
+    if(!el)return;
+    if(el.tagName==='SELECT'){if(el.selectedIndex<=0)gaps.push(msg);}
+    else if(!el.value||!el.value.trim())gaps.push(msg);
+  };
+  chk('property_address','Property address not captured -- document cannot be linked to a specific property.');
+  chk('year_built','Year built not captured -- lead paint (pre-1978) and asbestos (pre-1980) flags cannot be applied.');
+  chk('project_type','Project type not captured -- scope tier cannot be determined.');
+  chk('desired_material','Desired siding material not selected -- material-specific scope (Scope D) cannot be generated.');
+  chk('budget_range','Budget range not captured -- product line tier cannot be calibrated.');
+  chk('primary_exposure','Primary sun exposure not captured -- UV/material recommendations cannot be made.');
+  chk('wrb_condition','Existing WRB condition not captured -- moisture management scope cannot be assessed.');
+  chk('wui_zone','WUI zone status not captured -- fire-rated material requirement cannot be determined.');
+  var scopeIds=['scope_a','scope_b','scope_c','scope_d','scope_e'];
+  var scopeNames=['Tear-Off and Prep','Moisture Management','Siding Installation','Material-Specific Details','Completion'];
+  scopeIds.forEach(function(sid,idx){
+    var checks=document.querySelectorAll('[data-field^="'+sid.replace('scope_','s').charAt(0)+'"][data-field$="_chk"]:checked');
+    var checks2=document.querySelectorAll('[data-field^="s'+['a','b','c','d','e'][idx]+'_"][data-field$="_chk"]:checked');
+    if(checks2.length===0)gaps.push('No scope items checked in Scope '+scopeNames[idx]+' -- entire section will be excluded from bid scope.');
+  });
+  return gaps;
+}
+
+// EXPORT PANEL
+function openExport(){
+  var gaps=buildGaps();
+  var el=document.getElementById('exportSummary');
+  var gl=document.getElementById('gapList');
+  if(gaps.length===0){
+    el.textContent='All key sections have data. Ready to export.';
+    gl.style.display='none';
+  } else {
+    el.textContent=gaps.length+' gap(s) detected. The AI will mark these TBD.';
+    gl.innerHTML=gaps.map(function(g){return '<div>\u26A0 '+g+'</div>';}).join('');
+    gl.style.display='block';
+  }
+  document.getElementById('exportOverlay').classList.add('show');
+}
+function closeExport(){document.getElementById('exportOverlay').classList.remove('show');}
+
+// SAVE JSON
+function saveJSON(){
+  var data={version:'1.0',trade:'J01-Siding',timestamp:new Date().toISOString(),fields:{},radioGroups:{},addedItems:{}};
+  if(navigator.geolocation){
+    try{navigator.geolocation.getCurrentPosition(function(pos){
+      data.gps={lat:pos.coords.latitude,lng:pos.coords.longitude,accuracy:pos.coords.accuracy};
+    });}catch(e){}
+  }
+  document.querySelectorAll('input[data-field],select[data-field],textarea[data-field]').forEach(function(el){
+    var f=el.getAttribute('data-field');
+    if(el.type==='checkbox') data.fields[f]=el.checked;
+    else if(el.type==='radio'){if(el.checked)data.fields[f]=el.value;}
+    else if(el.tagName==='SELECT') data.fields[f]={selectedIndex:el.selectedIndex,value:el.value};
+    else data.fields[f]=el.value;
+  });
+  document.querySelectorAll('input[type="radio"]:checked').forEach(function(el){
+    if(el.name)data.radioGroups[el.name]=el.value;
+  });
+  document.querySelectorAll('[id$="_extras"]').forEach(function(container){
+    if(container.children.length>0){
+      var items=[];
+      container.querySelectorAll('.added-item').forEach(function(item){
+        var inputs={};
+        item.querySelectorAll('input,textarea,select').forEach(function(inp){
+          var f=inp.getAttribute('data-field')||inp.name||'';
+          if(inp.type==='checkbox') inputs[f]=inp.checked;
+          else if(inp.type==='radio'){if(inp.checked)inputs[f]=inp.value;}
+          else inputs[f]=inp.value;
+        });
+        items.push(inputs);
+      });
+      if(items.length)data.addedItems[container.id]=items;
+    }
+  });
+  var fn=getFilenameBase()+'.ubsfield';
+  var jsonStr=JSON.stringify(data,null,2);
+  closeExport();
+  downloadFile(jsonStr,fn);
+}
+
+function downloadFile(jsonStr,fn){
+  var isMobile=/Android|iPhone|iPad|iPod|Samsung/i.test(navigator.userAgent)||window.innerWidth<768;
+  if(!isMobile){
+    try{
+      var blob=new Blob([jsonStr],{type:'application/json'});
+      var url=URL.createObjectURL(blob);
+      var a=document.createElement('a');a.href=url;a.download=fn;
+      document.body.appendChild(a);a.click();
+      setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url);},1000);
+      showToast('Saved: '+fn,'success');
+      return;
+    }catch(e){}
+  }
+  mobileSave(jsonStr,fn);
+}
+
+function mobileSave(jsonStr,fn){
+  var w=window.open('','_blank');
+  if(w){
+    var safeJson=jsonStr.replace(/</g,'<').replace(/>/g,'>');
+    w.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+fn+'</title>'+
+    '<style>*{margin:0;padding:0;box-sizing:border-box;}body{font-family:-apple-system,sans-serif;padding:20px;background:#f5f7f9;}'+
+    '.hdr{background:#3b82b6;color:#fff;padding:16px 20px;border-radius:8px 8px 0 0;font-weight:600;font-size:16px;}'+
+    '.actions{background:#fff;padding:16px 20px;border-bottom:1px solid #e0e0e0;display:flex;gap:10px;flex-wrap:wrap;}'+
+    '.btn{padding:12px 24px;border:none;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer;flex:1;min-width:140px;text-align:center;}'+
+    '.bc{background:#3b82b6;color:#fff;}.be{background:#4d5d6b;color:#fff;}'+
+    '.msg{padding:12px 20px;background:#e8f5e9;color:#2e7d32;font-size:14px;display:none;font-weight:500;}'+
+    '.inst{background:#fff;padding:16px 20px;font-size:13px;color:#666;border-bottom:1px solid #e0e0e0;}'+
+    '.data{background:#fff;padding:16px 20px;border-radius:0 0 8px 8px;overflow:auto;max-height:50vh;}'+
+    'pre{font-size:11px;white-space:pre-wrap;word-break:break-all;color:#333;user-select:all;-webkit-user-select:all;}</style></head>'+
+    '<body><div class="hdr">\u2713 '+fn+'</div>'+
+    '<div class="actions">'+
+    '<button class="btn bc" onclick="copyData()">\u{1F4CB} Copy to Clipboard</button>'+
+    '<button class="btn be" onclick="emailData()">\u{1F4E7} Email to Myself</button>'+
+    '</div>'+
+    '<div class="msg" id="msg">Copied! Paste into a file and save as .ubsfield</div>'+
+    '<div class="inst"><b>Samsung users:</b> Tap <b>Copy</b>, paste into Notes or Google Drive. Save with <b>.ubsfield</b> extension.</div>'+
+    '<div class="data"><pre id="jd">'+safeJson+'</pre></div>'+
+    '<script>'+
+    'function copyData(){var t=document.getElementById("jd").textContent;navigator.clipboard.writeText(t).then(function(){document.getElementById("msg").style.display="block";setTimeout(function(){document.getElementById("msg").style.display="none";},3000);}).catch(function(){var r=document.createRange();r.selectNode(document.getElementById("jd"));window.getSelection().removeAllRanges();window.getSelection().addRange(r);document.execCommand("copy");document.getElementById("msg").style.display="block";});}'+
+    'function emailData(){var t=document.getElementById("jd").textContent;window.location.href="mailto:?subject="+encodeURIComponent("UtahBidScopes J01 Siding Field Data")+"&body="+encodeURIComponent(t);}'+
+    '<\/script></body></html>');
+    w.document.close();
+    showToast('Save page opened -- copy or email your data','success');
+  } else {
+    navigator.clipboard.writeText(jsonStr).then(function(){
+      showToast('Data copied to clipboard -- paste into a file and save as .ubsfield','success');
+    }).catch(function(){
+      showToast('Please allow popups for this site and try again','error');
+    });
+  }
+}
+
+function exportPDF(){
+  closeExport();
+  document.body.classList.add('helpers-visible');
+  setTimeout(function(){
+    try{window.print();}catch(e){showToast('Use your browser Share or Print option to save as PDF','error');}
+  },500);
+}
+
+// LOAD FILE
+function loadFromFile(ev){
+  var f=ev.target.files[0];if(!f)return;
+  var r=new FileReader();r.onload=function(e){
+    try{
+      var d=JSON.parse(e.target.result);
+      if(d.fields){
+        Object.keys(d.fields).forEach(function(fid){
+          var el=document.querySelector('[data-field="'+fid+'"]');
+          if(!el)return;
+          var v=d.fields[fid];
+          if(el.type==='checkbox') el.checked=!!v;
+          else if(el.type==='radio') el.checked=(el.value===v);
+          else if(el.tagName==='SELECT'){
+            if(typeof v==='object'&&v.selectedIndex!==undefined) el.selectedIndex=v.selectedIndex;
+            else el.value=v;
+          } else {el.value=v||'';autoGrow({target:el});}
+        });
+      }
+      if(d.radioGroups){
+        Object.keys(d.radioGroups).forEach(function(name){
+          var radio=document.querySelector('input[type="radio"][name="'+name+'"][value="'+d.radioGroups[name]+'"]');
+          if(radio)radio.checked=true;
+        });
+      }
+      updateProgress();
+      showToast('Loaded: '+f.name,'success');
+    }catch(err){showToast('Error loading file: '+err.message,'error');}
+  };r.readAsText(f);
+  ev.target.value='';
+}
+
+// CLEAR ALL
+function clearAll(){
+  if(!confirm('Clear ALL data? This cannot be undone.'))return;
+  document.querySelectorAll('input[data-field],textarea[data-field]').forEach(function(el){
+    if(el.type==='checkbox'||el.type==='radio') el.checked=false;
+    else el.value='';
+  });
+  document.querySelectorAll('select[data-field]').forEach(function(el){el.selectedIndex=0;});
+  document.querySelectorAll('input[type="radio"]').forEach(function(el){el.checked=false;});
+  document.querySelectorAll('[id$="_extras"]').forEach(function(c){c.innerHTML='';});
+  updateProgress();
+  showToast('All data cleared','success');
+}
+
+// ADD ITEM (generic)
+var addedCount=0;
+function addItem(containerId,label){
+  addedCount++;
+  var c=document.getElementById(containerId);
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');
+  wrap.innerHTML='<div style="display:flex;justify-content:space-between;align-items:start;gap:8px;"><div style="flex:1"><div class="field-label">'+label+' (Added)</div></div><button class="remove-item-btn" style="flex-shrink:0">\u00D7</button></div>';
+  var field=document.createElement('textarea');
+  field.setAttribute('data-field','added_'+addedCount);
+  field.placeholder='Enter details';
+  field.rows=2;
+  field.style.cssText='resize:vertical;min-height:40px;width:100%;';
+  field.addEventListener('input',autoGrow);
+  wrap.querySelector('.field-label').parentElement.appendChild(field);
+  wrap.querySelector('.remove-item-btn').onclick=function(){div.remove();updateProgress();};
+  div.appendChild(wrap.firstElementChild);
+  c.appendChild(div);
+  updateProgress();
+}
+
+// ADD SCOPE ROW
+function addScopeRow(tableId,extrasId){
+  addedCount++;
+  var id=addedCount;
+  var c=document.getElementById(extrasId);
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');
+  wrap.style.cssText='display:flex;gap:8px;align-items:start;';
+  var chk=document.createElement('input');chk.type='checkbox';
+  chk.setAttribute('data-field','added_scope_'+id+'_chk');
+  chk.style.cssText='width:auto;margin-top:10px;accent-color:var(--copper);';
+  var mid=document.createElement('div');mid.style.flex='1';
+  var lbl=document.createElement('div');lbl.className='field-label';lbl.textContent='Custom Scope Item';
+  var ta1=document.createElement('textarea');
+  ta1.setAttribute('data-field','added_scope_'+id+'_item');
+  ta1.placeholder='Scope item description';ta1.rows=2;
+  ta1.style.cssText='margin-bottom:6px;resize:vertical;min-height:40px;width:100%;';
+  ta1.addEventListener('input',autoGrow);
+  var ta2=document.createElement('textarea');
+  ta2.setAttribute('data-field','added_scope_'+id+'_note');
+  ta2.placeholder='Notes / specifications';ta2.rows=3;
+  ta2.style.cssText='resize:vertical;min-height:88px;width:100%;';
+  ta2.addEventListener('input',autoGrow);
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='\u00D7';rm.style.flexShrink='0';
+  rm.onclick=function(){div.remove();updateProgress();};
+  mid.appendChild(lbl);mid.appendChild(ta1);mid.appendChild(ta2);
+  wrap.appendChild(chk);wrap.appendChild(mid);wrap.appendChild(rm);
+  div.appendChild(wrap);c.appendChild(div);
+  updateProgress();
+}
+
+// ADD RESPONSIBILITY ROW
+function addRespRow(){
+  addedCount++;
+  var name='added_resp_'+addedCount;
+  var c=document.getElementById('s04_resp_extras');
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;flex-wrap:wrap;';
+  var ta=document.createElement('textarea');
+  ta.setAttribute('data-field',name+'_item');ta.placeholder='Responsibility item';ta.rows=1;
+  ta.style.cssText='flex:1;min-width:200px;resize:vertical;min-height:34px;overflow:hidden;';
+  ta.addEventListener('input',autoGrow);
+  var radioWrap=document.createElement('div');radioWrap.style.cssText='display:flex;gap:8px;align-items:center;';
+  radioWrap.innerHTML='<label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="contractor" style="width:auto;accent-color:var(--copper);"> GC</label><label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="owner" style="width:auto;accent-color:var(--copper);"> Owner</label><label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="shared" style="width:auto;accent-color:var(--copper);"> Shared</label>';
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='\u00D7';
+  rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(ta);wrap.appendChild(radioWrap);wrap.appendChild(rm);
+  div.appendChild(wrap);c.appendChild(div);
+  updateProgress();
+}
+
+// ADD CLARITY ROW
+function addClarityRow(){
+  addedCount++;
+  var id=addedCount;
+  var c=document.getElementById('s05_clarity_extras');
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;flex-wrap:wrap;';
+  var ta=document.createElement('textarea');
+  ta.setAttribute('data-field','added_cl_'+id+'_item');ta.placeholder='Scope clarity item';ta.rows=1;
+  ta.style.cssText='flex:3;min-width:200px;resize:vertical;min-height:34px;overflow:hidden;';
+  ta.addEventListener('input',autoGrow);
+  var chkWrap=document.createElement('div');chkWrap.style.cssText='display:flex;gap:12px;align-items:center;flex-shrink:0;';
+  ['Incl.','Excl.','Owner','C.O.'].forEach(function(lbl,idx){
+    var names=['incl','excl','own','co'];
+    var l=document.createElement('label');l.style.cssText='font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;';
+    var cb=document.createElement('input');cb.type='checkbox';cb.setAttribute('data-field','added_cl_'+id+'_'+names[idx]);cb.style.cssText='width:auto;accent-color:var(--copper);';
+    l.appendChild(cb);l.appendChild(document.createTextNode(lbl));
+    chkWrap.appendChild(l);
+  });
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='\u00D7';
+  rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(ta);wrap.appendChild(chkWrap);wrap.appendChild(rm);
+  div.appendChild(wrap);c.appendChild(div);
+  updateProgress();
+}
+
+// ADD PHOTO ITEM
+function addPhotoItem(){
+  addedCount++;
+  var id=addedCount;
+  var c=document.getElementById('s07_photo_extras');
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;';
+  var chk=document.createElement('input');chk.type='checkbox';
+  chk.setAttribute('data-field','added_photo_'+id+'_chk');
+  chk.style.cssText='width:auto;accent-color:var(--copper);margin-top:8px;';
+  var ta=document.createElement('textarea');
+  ta.setAttribute('data-field','added_photo_'+id+'_desc');ta.placeholder='Photo description';ta.rows=1;
+  ta.style.cssText='flex:1;resize:vertical;min-height:34px;overflow:hidden;';
+  ta.addEventListener('input',autoGrow);
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='\u00D7';rm.style.flexShrink='0';
+  rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(chk);wrap.appendChild(ta);wrap.appendChild(rm);
+  div.appendChild(wrap);c.appendChild(div);
+  updateProgress();
+}
+
+// SECTION NAV ACTIVE STATE
+window.addEventListener('scroll',function(){
+  var sections=document.querySelectorAll('.section-block');
+  var links=document.querySelectorAll('.section-nav a');
+  var current='';
+  sections.forEach(function(s){if(window.scrollY>=s.offsetTop-120)current=s.id;});
+  links.forEach(function(l){l.classList.toggle('active',l.getAttribute('href')==='#'+current);});
+});
+
+</script>
+</body></html>

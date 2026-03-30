@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Utah Bid Scopes — Shower Enclosures (I-04) Field Data Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--copper:#3b82b6;--copper-glow:rgba(59,130,182,0.08);--charcoal:#4d5d6b;--cream:#f5f7f9;--warm-white:#ffffff;--sand:#e8ecf0;--sand-light:#f0f3f6;--stone:#b8c4ce;--text-primary:#2c3338;--text-secondary:#5f6b73;--text-helper:#8b959e;--field-bg:#ffffff;--field-border:#d1d7dd;--section-divider:#e8ecf0;--alert-bg:#f0f6fc;}
+@media print{
+  .no-print{display:none!important;}
+  .helper-text{display:block!important;font-size:8pt;color:#666;}
+  .document-header,.field-group-header,.ai-note,.warn-note,.photo-item,.document-footer{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .add-item-btn,.remove-row-btn,.remove-item-btn{display:none!important;}
+  .toast,.export-overlay{display:none!important;}
+  input::placeholder,textarea::placeholder{color:transparent!important;}
+  .unit-card{break-inside:avoid;border:1px solid #ddd;}
+  .unit-card-header{background:#eee!important;}
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'IBM Plex Sans',sans-serif;font-size:14px;line-height:1.55;color:var(--text-primary);background:var(--sand-light);}
+.document-container{max-width:900px;margin:0 auto;background:var(--warm-white);box-shadow:0 2px 40px rgba(0,0,0,0.08);}
+.document-header{background:var(--warm-white);padding:40px 48px 36px;position:relative;overflow:hidden;border-bottom:3px solid var(--copper);}
+.document-header::before{content:'';position:absolute;top:0;right:0;width:260px;height:100%;background:linear-gradient(135deg,transparent 40%,rgba(59,130,182,0.04));pointer-events:none;}
+.brand-line{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--copper);margin-bottom:14px;}
+.document-title{font-family:'DM Serif Display',serif;font-size:32px;font-weight:400;line-height:1.2;color:var(--copper);margin-bottom:8px;}
+.document-subtitle{font-size:14px;font-weight:300;color:var(--text-secondary);max-width:560px;}
+.doc-id-strip{display:flex;gap:24px;margin-top:20px;padding-top:16px;border-top:1px solid var(--section-divider);flex-wrap:wrap;}
+.doc-id-item{font-family:'IBM Plex Mono',monospace;font-size:11px;flex-shrink:0;}
+.doc-id-item:last-child{flex:1;}
+.doc-id-item label{color:var(--text-secondary);display:block;margin-bottom:2px;}
+.doc-id-item input{color:var(--text-primary);background:transparent;border:none;border-bottom:1px solid var(--field-border);font-family:inherit;font-size:inherit;padding:2px 0;width:140px;outline:none;}
+.doc-id-item:last-child input{width:100%;}
+.doc-id-item input:focus{border-bottom-color:var(--copper);}
+.toolbar{position:sticky;top:0;z-index:100;background:var(--warm-white);border-bottom:1px solid var(--section-divider);padding:8px 24px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.tb{font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;padding:6px 14px;border:1px solid var(--field-border);border-radius:4px;background:var(--warm-white);color:var(--text-secondary);cursor:pointer;transition:all 0.15s;white-space:nowrap;}
+.tb:hover{border-color:var(--copper);color:var(--copper);}
+.tb.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.tb-save{background:var(--copper);color:#fff;border-color:var(--copper);}
+.tb-save:hover{background:#2d6da0;}
+.progress-bar{display:flex;gap:3px;align-items:center;margin-left:auto;}
+.progress-pip{width:8px;height:8px;border-radius:50%;background:var(--sand);transition:background 0.3s;}
+.progress-pip.filled{background:var(--copper);}
+.progress-text{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--stone);margin-left:6px;}
+.section-nav{position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:4px;}
+.section-nav a{display:block;width:28px;height:28px;border-radius:50%;background:var(--warm-white);border:1px solid var(--section-divider);color:var(--text-secondary);font-size:10px;font-weight:600;text-align:center;line-height:28px;text-decoration:none;transition:all 0.15s;}
+.section-nav a:hover,.section-nav a.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.content-area{padding:0 48px 48px;}
+.section-block{padding-top:32px;}
+.section-header{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--copper);margin-bottom:20px;}
+.section-number{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--copper);background:var(--copper-glow);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.section-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--charcoal);}
+.field-group{margin-bottom:24px;border:1px solid var(--section-divider);border-radius:6px;overflow:hidden;}
+.field-group-header{background:var(--copper);color:#fff;padding:10px 16px;font-weight:600;font-size:13px;letter-spacing:0.3px;}
+.field-group-body{padding:16px;}
+.field-row{display:flex;gap:16px;margin-bottom:12px;}
+.field-unit{flex:1;min-width:140px;}
+.field-label{font-size:12px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:4px;}
+.helper-text{display:none;font-size:11px;color:var(--text-helper);margin-top:2px;font-style:italic;line-height:1.45;}
+.helpers-visible .helper-text{display:block;}
+input,select,textarea{width:100%;padding:8px 10px;font-family:'IBM Plex Sans',sans-serif;font-size:13px;border:1px solid var(--field-border);border-radius:4px;background:var(--field-bg);color:var(--text-primary);transition:border-color 0.15s;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--copper);box-shadow:0 0 0 3px rgba(59,130,182,0.1);}
+textarea{resize:vertical;min-height:60px;}
+.option-grid{display:flex;flex-wrap:wrap;gap:8px;}
+.option-grid label{display:flex;align-items:center;gap:6px;font-size:13px;padding:7px 14px;border:1px solid var(--field-border);border-radius:4px;cursor:pointer;background:var(--field-bg);}
+.option-grid label:hover{border-color:var(--copper);background:var(--copper-glow);}
+.option-grid input[type=radio],.option-grid input[type=checkbox]{accent-color:var(--copper);width:auto;}
+.photo-checklist{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.photo-item{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;background:var(--cream);border-radius:5px;border:1px solid var(--section-divider);}
+.photo-item input[type=checkbox]{accent-color:var(--copper);margin-top:3px;width:auto;}
+.ai-note{background:var(--alert-bg);border-left:3px solid var(--copper);padding:10px 14px;margin:12px 0;border-radius:0 5px 5px 0;font-size:12px;color:var(--text-secondary);}
+.ai-note strong{color:var(--copper);font-size:11px;text-transform:uppercase;letter-spacing:0.5px;}
+.warn-note{background:#fff8e1;border-left:3px solid #f59e0b;padding:10px 14px;margin:12px 0;border-radius:0 5px 5px 0;font-size:12px;color:#78350f;}
+.warn-note strong{color:#b45309;font-size:11px;text-transform:uppercase;letter-spacing:0.5px;}
+.scope-table{width:100%;border-collapse:collapse;font-size:13px;}
+.scope-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.scope-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.scope-table tr:hover{background:var(--copper-glow);}
+.scope-table input[type=checkbox]{accent-color:var(--copper);width:auto;}
+.scope-table td:first-child{width:36px;min-width:36px;}
+.scope-table td:nth-child(2){min-width:240px;}
+.scope-table td:nth-child(3){min-width:210px;}
+.scope-table td textarea{min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-width:200px;}
+.resp-table{width:100%;border-collapse:collapse;font-size:13px;}
+.resp-table th{text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;color:#fff;padding:8px 10px;background:var(--copper);}
+.resp-table th:first-child{text-align:left;}
+.resp-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:middle;}
+.resp-table td:first-child{min-width:260px;}
+.resp-table td:not(:first-child){text-align:center;}
+.resp-table input[type=radio]{accent-color:var(--copper);width:auto;}
+.clarity-table{width:100%;border-collapse:collapse;font-size:12px;}
+.clarity-table th{text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;color:#fff;padding:8px 10px;background:var(--copper);}
+.clarity-table th:first-child{text-align:left;}
+.clarity-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:middle;}
+.clarity-table td:first-child{min-width:230px;}
+.clarity-table td:not(:first-child){text-align:center;}
+.clarity-table input[type=checkbox]{accent-color:var(--copper);width:auto;}
+.bid-table{width:100%;border-collapse:collapse;font-size:12px;}
+.bid-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;color:#fff;padding:8px 10px;background:var(--copper);}
+.bid-table td{padding:6px 8px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.bid-table td:first-child{font-weight:500;color:var(--charcoal);min-width:210px;}
+.bid-table td:not(:first-child){min-width:140px;}
+.bid-table td textarea{min-height:26px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:3px 4px;font-size:12px;background:transparent;width:100%;min-width:130px;}
+.compliance-table{width:100%;border-collapse:collapse;font-size:12px;}
+.compliance-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;color:#fff;padding:8px 10px;background:var(--copper);}
+.compliance-table td{padding:10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.compliance-table td:first-child{font-weight:600;color:var(--charcoal);width:22%;min-width:150px;}
+.compliance-table td:nth-child(2){min-width:320px;}
+.compliance-table td textarea{min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-width:280px;}
+/* No-clip for all table textarea placeholders */
+.scope-table td textarea,.bid-table td textarea,.compliance-table td textarea{white-space:normal;overflow:visible;}
+textarea::placeholder{white-space:pre-line;}
+input::placeholder{text-overflow:clip;}
+/* Unit cards */
+.unit-cards{display:flex;flex-direction:column;gap:10px;}
+.unit-card{border:1px solid var(--section-divider);border-radius:7px;overflow:hidden;background:var(--warm-white);}
+.unit-card-header{display:flex;align-items:center;justify-content:space-between;padding:7px 12px;background:var(--cream);border-bottom:1px solid var(--section-divider);}
+.unit-card-num{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--copper);}
+.unit-card-body{padding:10px 12px;}
+.card-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;}
+.card-row:last-child{margin-bottom:0;}
+.card-cell{display:flex;flex-direction:column;flex:1;min-width:130px;}
+.card-cell.w-xs{flex:0 0 80px;min-width:80px;}
+.card-cell.w-sm{flex:0 0 110px;min-width:110px;}
+.card-cell.w-md{flex:0 0 160px;min-width:150px;}
+.card-cell.w-lg{flex:1 1 220px;min-width:200px;}
+.card-cell.w-full{flex:1 1 100%;min-width:100%;}
+.card-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.4px;color:var(--text-secondary);margin-bottom:3px;white-space:nowrap;}
+.card-cell input,.card-cell select,.card-cell textarea{font-size:12px;padding:5px 8px;}
+.card-cell textarea{min-height:34px;resize:vertical;overflow:hidden;}
+.add-item-btn{display:flex;align-items:center;gap:6px;margin-top:12px;padding:8px 16px;font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;color:var(--copper);background:transparent;border:1px dashed var(--copper);border-radius:5px;cursor:pointer;transition:all 0.15s;width:100%;justify-content:center;}
+.add-item-btn:hover{background:var(--copper-glow);border-style:solid;}
+.add-item-btn svg{width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2;}
+.remove-row-btn,.remove-item-btn{background:none;border:none;color:#c0392b;cursor:pointer;font-size:16px;padding:2px 6px;opacity:0.4;transition:opacity 0.15s;line-height:1;}
+.remove-row-btn:hover,.remove-item-btn:hover{opacity:1;}
+.added-item{border:1px solid var(--section-divider);border-radius:5px;padding:14px 16px;margin-top:10px;background:var(--cream);animation:fadeIn 0.2s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+.sig-line{border-bottom:1px solid var(--charcoal);min-height:36px;margin:8px 0 4px;width:100%;}
+.sig-label{font-size:10px;color:var(--text-helper);text-transform:uppercase;letter-spacing:0.5px;}
+.export-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;justify-content:center;align-items:center;}
+.export-overlay.show{display:flex;}
+.export-panel{background:#fff;border-radius:10px;padding:32px;max-width:480px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.3);max-height:90vh;overflow-y:auto;}
+.export-title{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:8px;}
+.export-subtitle{font-size:13px;color:var(--text-secondary);margin-bottom:20px;}
+.gap-list{max-height:180px;overflow-y:auto;font-size:12px;color:#c0392b;margin:8px 0 16px;padding:8px;background:#fef6f6;border-radius:5px;}
+.export-option{display:flex;gap:14px;padding:14px;border:1px solid var(--section-divider);border-radius:8px;cursor:pointer;margin-bottom:10px;}
+.export-option:hover{border-color:var(--copper);background:var(--copper-glow);}
+.export-icon{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0;}
+.export-icon.json{background:#e8f5e9;color:#2e7d32;}
+.export-icon.pdf{background:#fce4ec;color:#c62828;}
+.export-text h3{font-size:14px;margin-bottom:2px;}
+.export-text p{font-size:12px;color:var(--text-secondary);}
+.export-cancel{width:100%;padding:10px;border:1px solid var(--section-divider);border-radius:6px;background:transparent;color:var(--text-secondary);cursor:pointer;font-size:13px;margin-top:6px;}
+.toast{position:fixed;bottom:24px;right:24px;padding:12px 20px;border-radius:6px;color:#fff;font-size:13px;font-weight:500;z-index:300;display:none;}
+.toast.success{background:#2e7d32;display:block;}
+.toast.error{background:#c62828;display:block;}
+.document-footer{padding:24px 48px;background:var(--cream);color:var(--text-secondary);font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:2px solid var(--copper);}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+@media(max-width:768px){.field-unit{min-width:100%;}.document-header{padding:28px 24px 24px;}.document-title{font-size:24px;}.content-area{padding:0 16px 32px;}.field-row{flex-direction:column;}.photo-checklist{grid-template-columns:1fr;}.section-nav{display:none;}.document-footer{flex-direction:column;padding:20px 24px;}}
+
+/* ── Scope table note column: full placeholder visible ───────────── */
+.scope-table td:last-child,
+.scope-table td:nth-child(3) { min-width: 220px; }
+.scope-table td textarea,
+.bid-table td textarea,
+.compliance-table td textarea {
+  min-height: 60px !important;
+  overflow: auto !important;
+  resize: vertical;
+  white-space: pre-wrap;
+}
+/* Placeholder must wrap, never clip */
+.scope-table td textarea::placeholder,
+.bid-table td textarea::placeholder,
+.compliance-table td textarea::placeholder {
+  white-space: normal;
+  overflow: visible;
+  word-wrap: break-word;
+}
+</style></head>
+<!-- EXPORT OVERLAY & TOAST -->
+<div class="export-overlay" id="exportOverlay">
+  <div class="export-panel">
+    <div class="export-title">Save &amp; Export</div>
+    <div class="export-subtitle" id="exportSummary">Checking completeness...</div>
+    <div class="gap-list" id="gapList" style="display:none"></div>
+    <div class="export-option" onclick="saveJSON()">
+      <div class="export-icon json">{ }</div>
+      <div class="export-text"><h3>Save Project Data (.ubsfield)</h3><p>Structured JSON — reload anytime to continue or re-submit.</p></div>
+    </div>
+    <div class="export-option" onclick="exportPDF()">
+      <div class="export-icon pdf">PDF</div>
+      <div class="export-text"><h3>Export as PDF</h3><p>Print-ready document — placeholder text hidden, helper text visible.</p></div>
+    </div>
+    <button class="export-cancel" onclick="closeExport()">Cancel</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+</div><!-- end document-container -->
+<body><div class="document-container" id="docContainer">
+<header class="document-header">
+  <div class="brand-line">UtahBidScopes&#x2122; by UtahHomeAndGarden.com</div>
+  <h1 class="document-title">Shower Enclosures &#x2014; Field Data Collection</h1>
+  <p class="document-subtitle">Category I-04&nbsp;&nbsp;|&nbsp;&nbsp;Utah License: S240&nbsp;&nbsp;|&nbsp;&nbsp;Frameless shower doors, semi-frameless, framed enclosures, glass panels, and shower hardware</p>
+  <div class="doc-id-strip">
+    <div class="doc-id-item"><label>DOC ID</label><input type="text" data-field="doc_id" placeholder="UBS-I04-XXXX"></div>
+    <div class="doc-id-item"><label>DATE</label><input type="date" data-field="doc_date"></div>
+    <div class="doc-id-item"><label>COLLECTOR</label><input type="text" data-field="collector_name" placeholder="Full name of data collector"></div>
+  </div>
+</header>
+<div class="toolbar no-print">
+  <button class="tb" onclick="toggleHelpers()" id="helperBtn">Show Helpers</button>
+  <button class="tb" onclick="document.getElementById('loadInput').click()">Load File</button>
+  <input type="file" id="loadInput" accept=".ubsfield" style="display:none" onchange="loadFromFile(event)">
+  <button class="tb tb-save" onclick="openExport()">&#x1F4BE; Save &amp; Export</button>
+  <button class="tb" onclick="clearAll()">Clear All</button>
+  <div class="progress-bar" id="progressBar"></div>
+  <span class="progress-text" id="progressText">0%</span>
+</div>
+<nav class="section-nav no-print">
+  <a href="#s01" title="Homeowner &amp; Contact">1</a>
+  <a href="#s02" title="Property &amp; Project">2</a>
+  <a href="#s03" title="Enclosure Inventory">3</a>
+  <a href="#s04" title="Measurement &amp; Design">4</a>
+  <a href="#s05" title="Installation">5</a>
+  <a href="#s06" title="Protective Coating">6</a>
+  <a href="#s07" title="Completion">7</a>
+  <a href="#s08" title="Responsibility Matrix">8</a>
+  <a href="#s09" title="Scope Clarity">9</a>
+  <a href="#s10" title="Utah Compliance">10</a>
+  <a href="#s11" title="Bid Comparison">11</a>
+  <a href="#s12" title="Utah Conditions">12</a>
+  <a href="#s13" title="Photos">13</a>
+  <a href="#s14" title="Signatures">14</a>
+</nav>
+<div class="content-area">
+<!-- SECTION 1 -->
+<div class="section-block" id="s01" data-section="s01">
+<div class="section-header"><div class="section-number">1</div><h2 class="section-title">Homeowner &amp; Contact</h2></div>
+<div class="field-group"><div class="field-group-header">Homeowner / Client Contact</div><div class="field-group-body">
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Homeowner / Client Name(s)</div>
+    <div class="helper-text">All decision-makers — glass and hardware selections often need sign-off from both parties. Custom glass orders are non-returnable once in fabrication.</div>
+    <textarea data-field="ho_name" placeholder="e.g. Jordan &amp; Taylor Mercer" rows="1" oninput="autoGrow({target:this})" style="min-height:36px;resize:vertical;overflow:hidden;"></textarea></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Phone</div>
+    <div class="helper-text">Best number for scheduling the template measure visit and delivery coordination. Glass templating requires the homeowner to be present to confirm all selections before fabrication begins.</div>
+    <textarea data-field="ho_phone" placeholder="e.g. (801) 555-0192" rows="1" oninput="autoGrow({target:this})" style="min-height:36px;resize:vertical;overflow:hidden;"></textarea></div>
+  <div class="field-unit"><div class="field-label">Email</div>
+    <div class="helper-text">For sending glass specification sheets, care instructions, warranty documents, and final invoice.</div>
+    <textarea data-field="ho_email" placeholder="e.g. jmercer@email.com" rows="1" oninput="autoGrow({target:this})" style="min-height:36px;resize:vertical;overflow:hidden;"></textarea></div>
+</div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Preferred Contact Method</div>
+  <div class="helper-text">Critical for time-sensitive glass production approvals — once fabrication begins, changes are costly.</div>
+  <select data-field="ho_contact"><option value="">-- Select --</option><option>Phone</option><option>Text</option><option>Email</option><option>No Preference</option></select></div></div>
+<div id="s01_contact_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_contact_extras','Contact')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Contact</button>
+</div></div>
+
+<div class="field-group"><div class="field-group-header">Collector Credentials</div><div class="field-group-body">
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Company Name</div>
+    <div class="helper-text">Glazing company performing field data collection. Appears in the chain-of-custody record for the generated bid scope.</div>
+    <textarea data-field="coll_company" placeholder="e.g. Wasatch Glass &amp; Shower, Mountain View Enclosures LLC" rows="1" oninput="autoGrow({target:this})" style="min-height:36px;resize:vertical;overflow:hidden;"></textarea></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">DOPL License # (S240)</div>
+    <div class="helper-text">Utah S240 (Glass &amp; Glazing) license required for shower enclosure installation. Verify license is current at dopl.utah.gov before job start.</div>
+    <textarea data-field="coll_dopl" placeholder="e.g. S240-4821" rows="1" oninput="autoGrow({target:this})" style="min-height:36px;resize:vertical;overflow:hidden;"></textarea></div>
+  <div class="field-unit"><div class="field-label">Role / Title</div>
+    <div class="helper-text">Glazier, installer, field rep, estimator — helps identify who collected the data for follow-up questions.</div>
+    <textarea data-field="coll_role" placeholder="e.g. Lead Glazier, Field Estimator, Project Manager" rows="1" oninput="autoGrow({target:this})" style="min-height:36px;resize:vertical;overflow:hidden;"></textarea></div>
+</div>
+<div id="s01_cred_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_cred_extras','Credential')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Credential</button>
+</div></div>
+<div class="ai-note"><strong>&#x1F916; AI Note:</strong> Contact info and S240 credential establish chain of custody. GPS + ISO timestamp captured on save confirm on-site collection at the documented property address.</div>
+</div>
+
+<!-- SECTION 2 -->
+<div class="section-block" id="s02" data-section="s02">
+<div class="section-header"><div class="section-number">2</div><h2 class="section-title">Property &amp; Project Details</h2></div>
+<div class="field-group"><div class="field-group-header">Property Information</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit"><div class="field-label">Property Address</div>
+  <div class="helper-text">Full street address — links this record to the property and applicable plumbing/building codes.</div>
+  <textarea data-field="property_address" rows="1" oninput="autoGrow({target:this})" style="min-height:36px;" placeholder="e.g. 1428 E Cottonwood Ln, Sandy, UT 84094"></textarea></div></div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">City / Zip</div><textarea data-field="city_zip" rows="1" oninput="autoGrow({target:this})" style="min-height:36px;" placeholder="e.g. Sandy, UT 84094"></textarea></div>
+  <div class="field-unit"><div class="field-label">County</div>
+    <select data-field="county"><option value="">-- Select --</option><option>Salt Lake</option><option>Utah</option><option>Davis</option><option>Weber</option><option>Cache</option><option>Washington</option><option>Iron</option><option>Summit</option><option>Wasatch</option><option>Tooele</option><option>Box Elder</option><option>Other</option></select></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Property Type</div>
+    <select data-field="property_type"><option value="">-- Select --</option><option>Single-Family Residential</option><option>Multi-Family / Condo</option><option>Vacation / Short-Term Rental</option><option>Hotel / Hospitality</option><option>Gym / Athletic Facility</option><option>Commercial / Office</option><option>New Construction</option></select></div>
+  <div class="field-unit"><div class="field-label">Year Built</div><textarea data-field="year_built" rows="1" oninput="autoGrow({target:this})" style="min-height:36px;" placeholder="e.g. 1998"></textarea></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Occupancy During Work</div>
+    <select data-field="occupancy"><option value="">-- Select --</option><option>Occupied — Residential</option><option>Vacant</option><option>Under Construction</option><option>Commercial — Business Open</option></select></div>
+  <div class="field-unit"><div class="field-label">Number of Enclosures</div>
+    <input type="number" data-field="num_enclosures" placeholder="e.g. 2"></div>
+</div>
+</div></div>
+<div class="field-group"><div class="field-group-header">Project Overview</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit"><div class="field-label">Enclosure Type(s) on This Project</div>
+  <div class="helper-text">Select all that apply. Frameless = no metal frame, visible hardware only.</div>
+  <div class="option-grid">
+    <label><input type="checkbox" data-field="type_frameless"> Frameless</label>
+    <label><input type="checkbox" data-field="type_semi"> Semi-Frameless</label>
+    <label><input type="checkbox" data-field="type_framed"> Framed</label>
+    <label><input type="checkbox" data-field="type_sliding"> Sliding / Bypass</label>
+    <label><input type="checkbox" data-field="type_neoangle"> Neo-Angle</label>
+    <label><input type="checkbox" data-field="type_walkin"> Walk-In / Fixed Panel</label>
+    <label><input type="checkbox" data-field="type_curbless"> Curbless / Zero-Threshold</label>
+    <label><input type="checkbox" data-field="type_steam"> Steam Shower</label>
+    <label><input type="checkbox" data-field="type_tub"> Tub Enclosure</label>
+  </div></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Glass Thickness</div>
+    <div class="helper-text">3/8" is code-minimum standard. 1/2" is premium — heavier feel, more stable for large panels. 1/2" requires heavier hardware.</div>
+    <select data-field="glass_thickness"><option value="">-- Select --</option><option>3/8" Tempered (standard frameless)</option><option>1/2" Tempered (premium)</option><option>Mix — specify per enclosure</option><option>TBD</option></select></div>
+  <div class="field-unit"><div class="field-label">Glass Visual Style</div>
+    <div class="helper-text">Low-iron eliminates the green tint of standard glass. Frosted/rain adds privacy.</div>
+    <select data-field="glass_type"><option value="">-- Select --</option><option>Clear Tempered</option><option>Low-Iron / Ultra-Clear</option><option>Frosted / Acid-Etched</option><option>Rain / Patterned</option><option>Custom / Specialty</option><option>TBD per enclosure</option></select></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Hardware Finish</div>
+    <div class="helper-text">Confirm with homeowner — hardware is non-returnable once ordered.</div>
+    <select data-field="hardware_finish"><option value="">-- Select --</option><option>Brushed Nickel</option><option>Matte Black</option><option>Chrome (polished)</option><option>Brushed Gold / Brass</option><option>Oil-Rubbed Bronze</option><option>Satin Brass</option><option>Polished Nickel</option><option>Mix / TBD per enclosure</option></select></div>
+  <div class="field-unit"><div class="field-label">Protective Coating</div>
+    <div class="helper-text">STRONGLY recommended in Utah — 15-25+ gpg hard water permanently etches unprotected glass within weeks.</div>
+    <select data-field="coating_desired"><option value="">-- Select --</option><option>Yes — factory-applied (ShowerGuard)</option><option>Yes — field-applied (EnduroShield / Diamon-Fusion / ClearShield)</option><option>Yes — specify product</option><option>No — owner declines</option><option>TBD — discuss with owner</option></select></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Budget Range</div>
+    <select data-field="budget_range"><option value="">-- Select --</option><option>Under $1,500</option><option>$1,500 – $2,500</option><option>$2,500 – $4,000</option><option>$4,000 – $7,000</option><option>$7,000 – $15,000</option><option>$15,000+</option><option>Unknown / Open</option></select></div>
+  <div class="field-unit"><div class="field-label">Desired Start / Install Date</div>
+    <div class="helper-text">Custom glass takes 2-4 weeks after template — tile must be COMPLETE before template visit.</div>
+    <input type="date" data-field="desired_start"></div>
+</div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Project Notes</div>
+  <textarea data-field="project_notes" rows="3" oninput="autoGrow({target:this})" style="min-height:60px;" placeholder="e.g. Master bath and guest bath — tile complete in master, guest bath tile starts next week, stage installs accordingly"></textarea></div></div>
+</div></div>
+<div class="ai-note"><strong>&#x1F916; AI Note:</strong> Enclosure type checkboxes drive scope phase structure. Steam shower triggers sealed-top requirement. Curbless triggers slope and waterproofing verification notes.</div>
+</div>
+
+<!-- SECTION 3 -->
+<div class="section-block" id="s03" data-section="s03">
+<div class="section-header"><div class="section-number">3</div><h2 class="section-title">Shower Enclosure Inventory</h2></div>
+<div class="field-group"><div class="field-group-header">Per-Enclosure Detail Cards</div><div class="field-group-body">
+<div class="helper-text" style="display:block;margin-bottom:10px;">One card per shower or tub enclosure. Template measurements are taken AFTER tile is complete.</div>
+<div class="warn-note" style="margin-bottom:12px;"><strong>&#x26A0; Tile-First Rule:</strong> Glass cannot be templated or ordered until tile is 100% complete and fully cured. Measuring before tile is done is the #1 cause of mis-fit glass on shower enclosure projects.</div>
+<div class="unit-cards" id="enclosureCards">
+<div class="unit-card" id="encCard_1">
+  <div class="unit-card-header">
+    <span class="unit-card-num">Enclosure #<input type="text" data-field="enc_1_num" value="1" style="width:32px;border:none;border-bottom:1px solid var(--field-border);background:transparent;font-size:12px;font-weight:600;color:var(--copper);padding:0 2px;"></span>
+    <button class="remove-item-btn no-print" onclick="this.closest('.unit-card').remove();updateProgress();">&times;</button>
+  </div>
+  <div class="unit-card-body">
+    <div class="card-row">
+      <div class="card-cell w-lg"><div class="card-label">Location / Bathroom</div><textarea data-field="enc_1_loc" rows="1" oninput="autoGrow({target:this})" placeholder="e.g. Master Bath, Guest Bath 2nd Fl" style="min-height:34px;"></textarea></div>
+      <div class="card-cell w-md"><div class="card-label">Configuration</div><select data-field="enc_1_config"><option value="">-- Select --</option><option>Alcove (3 walls)</option><option>Corner (2 walls, 2 glass)</option><option>Neo-Angle</option><option>Walk-In / Open Entry</option><option>Curbless / Zero-Threshold</option><option>Tub Surround</option><option>Steam Shower</option><option>Custom</option></select></div>
+      <div class="card-cell w-md"><div class="card-label">Enclosure Type</div><select data-field="enc_1_type"><option value="">-- Select --</option><option>Frameless — Pivot Door</option><option>Frameless — Hinged Door</option><option>Frameless — Fixed Panel Only</option><option>Semi-Frameless</option><option>Framed</option><option>Sliding / Bypass</option><option>Bi-Fold</option></select></div>
+      <div class="card-cell w-xs"><div class="card-label">Door Swing</div><select data-field="enc_1_swing"><option value="">--</option><option>In</option><option>Out</option><option>Both</option><option>N/A</option></select></div>
+    </div>
+    <div class="card-row">
+      <div class="card-cell w-sm"><div class="card-label">Opening Width (in)</div><input type="number" data-field="enc_1_width" placeholder="e.g. 60"></div>
+      <div class="card-cell w-sm"><div class="card-label">Height (in)</div><input type="number" data-field="enc_1_height" placeholder="e.g. 76"></div>
+      <div class="card-cell w-sm"><div class="card-label">Glass Thickness</div><select data-field="enc_1_thick"><option value="">--</option><option>3/8" Tempered</option><option>1/2" Tempered</option><option>TBD</option></select></div>
+      <div class="card-cell w-sm"><div class="card-label">Glass Visual</div><select data-field="enc_1_glass"><option value="">--</option><option>Clear</option><option>Low-Iron</option><option>Frosted</option><option>Rain</option><option>Patterned</option></select></div>
+      <div class="card-cell w-md"><div class="card-label">Hardware Finish</div><select data-field="enc_1_hw"><option value="">--</option><option>Brushed Nickel</option><option>Matte Black</option><option>Chrome</option><option>Brushed Gold</option><option>Oil-Rubbed Bronze</option></select></div>
+      <div class="card-cell w-md"><div class="card-label">Protective Coating</div><select data-field="enc_1_coat"><option value="">--</option><option>ShowerGuard (factory)</option><option>EnduroShield (field)</option><option>Diamon-Fusion (field)</option><option>ClearShield (field)</option><option>No Coating</option><option>TBD</option></select></div>
+    </div>
+    <div class="card-row">
+      <div class="card-cell w-md"><div class="card-label">Curb or Curbless?</div><select data-field="enc_1_curb"><option value="">--</option><option>Curb (raised threshold)</option><option>Curbless / Zero-Threshold</option><option>Tub Deck</option></select></div>
+      <div class="card-cell w-md"><div class="card-label">Existing to Remove?</div><select data-field="enc_1_remove"><option value="">--</option><option>Yes — remove existing</option><option>No — new construction</option><option>Partial removal</option></select></div>
+      <div class="card-cell w-md"><div class="card-label">Tile Status</div><select data-field="enc_1_tile"><option value="">--</option><option>Complete and cured</option><option>In progress — not ready</option><option>Not started</option><option>Unknown</option></select></div>
+      <div class="card-cell w-lg"><div class="card-label">Notes / Special Conditions</div><textarea data-field="enc_1_notes" rows="1" oninput="autoGrow({target:this})" placeholder="e.g. Out-of-plumb left wall 3/8 in., niche cutout on fixed panel, towel bar through glass" style="min-height:34px;"></textarea></div>
+    </div>
+  </div>
+</div>
+</div>
+<button class="add-item-btn" onclick="addEnclosureCard()"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Enclosure Card</button>
+</div></div>
+<div class="field-group"><div class="field-group-header">Site Conditions</div><div class="field-group-body">
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Water Hardness (gpg)</div>
+    <div class="helper-text">SL Valley: ~15-22 gpg. Utah County: ~18-25 gpg. Above 15 gpg = coating strongly recommended.</div>
+    <input type="number" data-field="water_hardness" placeholder="e.g. 18"></div>
+  <div class="field-unit"><div class="field-label">Water Softener Installed?</div>
+    <select data-field="water_softener"><option value="">-- Select --</option><option>Yes — operational</option><option>Yes — but not working</option><option>No</option><option>Unknown</option></select></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Squeegee Habit?</div>
+    <div class="helper-text">No squeegee + no softener + high hardness = protective coating is near-mandatory.</div>
+    <select data-field="squeegee_habit"><option value="">-- Select --</option><option>Yes — will squeegee after every use</option><option>Sometimes / Inconsistent</option><option>No — prefer minimal maintenance</option><option>Unknown</option></select></div>
+  <div class="field-unit"><div class="field-label">Bathroom Ventilation (CFM)</div>
+    <input type="number" data-field="exhaust_cfm" placeholder="e.g. 80"></div>
+</div>
+</div></div>
+<div class="ai-note"><strong>&#x1F916; AI Note:</strong> Water hardness above 15 gpg triggers strong protective coating recommendation in generated scope.</div>
+</div>
+
+<!-- SECTION 4 -->
+<div class="section-block" id="s04" data-section="s04">
+<div class="section-header"><div class="section-number">4</div><h2 class="section-title">A &#x2014; Measurement &amp; Design</h2></div>
+<div class="field-group"><div class="field-group-header">Scope: Site Measurement, Templating &amp; Specification</div><div class="field-group-body">
+<div class="helper-text" style="display:block;margin-bottom:10px;">All measurement and design items must be completed before glass is ordered. Custom shower glass is non-refundable once fabricated.</div>
+<div class="table-scroll"><table class="scope-table">
+<thead><tr><th style="width:36px;">&#10003;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sA_measure"></td><td>On-site field measurement — wall-to-wall, floor-to-curb, ceiling height; check plumb on all walls with level</td><td><textarea rows="3" data-field="sA_measure_n" oninput="autoGrow({target:this})" placeholder="e.g. Laser measure all openings — left wall 1/4 in. out of plumb at 76 in. height, noted for glass cut"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_tile"></td><td>Assess tile and curb condition — must be 100% complete and cured before glass template; grout lines, niches, ledges noted for glass cut</td><td><textarea rows="3" data-field="sA_tile_n" oninput="autoGrow({target:this})" placeholder="e.g. Tile confirmed complete in master bath — grout cured, niche at 36 in. height on left panel noted"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_design"></td><td>Enclosure design and configuration — door swing direction, panel layout, hinge side, towel bar locations, return panel if applicable</td><td><textarea rows="3" data-field="sA_design_n" oninput="autoGrow({target:this})" placeholder="e.g. Pivot door swing out, hinge right, 10 in. return panel on left, towel bar through glass at 42 in."></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_glassspec"></td><td>Glass and hardware specification with owner sign-off — glass type, thickness, visual style, hardware finish; owner signature before ordering</td><td><textarea rows="3" data-field="sA_glassspec_n" oninput="autoGrow({target:this})" placeholder="e.g. 3/8 in. clear tempered, brushed nickel — spec sheet signed by owner 3/14"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_blocking"></td><td>Structural blocking verification — confirm in-wall blocking at hinge, handle, towel bar, and fixed panel support locations</td><td><textarea rows="3" data-field="sA_blocking_n" oninput="autoGrow({target:this})" placeholder="e.g. Hinge location: 1/2 in. drywall only — recommend owner install backing before tile is done"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_drain"></td><td>Drain and slope verification — water must drain toward floor drain, not toward door opening or glass-to-curb joint</td><td><textarea rows="3" data-field="sA_drain_n" oninput="autoGrow({target:this})" placeholder="e.g. Floor slope confirmed toward center drain — no pooling at door edge detected"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_existing"></td><td>Existing enclosure removal assessment — inspect behind frame for tile damage, waterproofing gaps, or mold</td><td><textarea rows="3" data-field="sA_existing_n" oninput="autoGrow({target:this})" placeholder="e.g. Old framed unit present — tile behind frame intact, no mold observed, owner to remove before template visit"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_template"></td><td>Template creation for custom cuts — captures exact opening dimensions including any non-square or non-plumb conditions, notches, niches</td><td><textarea rows="3" data-field="sA_template_n" oninput="autoGrow({target:this})" placeholder="e.g. Template taken 3/15 — notch for shower niche at top of fixed panel, confirmed with shop"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_leadtime"></td><td>Production lead time communicated to owner — typical custom glass: 2-4 weeks from template to delivery</td><td><textarea rows="3" data-field="sA_leadtime_n" oninput="autoGrow({target:this})" placeholder="e.g. Lead time 3 weeks confirmed — install week of 4/7 communicated to owner and GC"></textarea></td></tr>
+</tbody></table></div>
+<div id="s04_scope_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('s04_scope_extras')"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Measurement / Design Item</button>
+</div></div>
+</div>
+
+<!-- SECTION 5 -->
+<div class="section-block" id="s05" data-section="s05">
+<div class="section-header"><div class="section-number">5</div><h2 class="section-title">B &#x2014; Installation</h2></div>
+<div class="field-group"><div class="field-group-header">Scope: Glass Panel &amp; Hardware Installation</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table">
+<thead><tr><th style="width:36px;">&#10003;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sB_wallchan"></td><td>Wall channel / U-channel installation — set plumb, anchored into wall blocking; silicone bead inside channel before glass is set</td><td><textarea rows="3" data-field="sB_wallchan_n" oninput="autoGrow({target:this})" placeholder="e.g. CRL 1 in. U-channel, brushed nickel — set plumb, anchored to blocking with 1/4 in. SS screws"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sB_hinge"></td><td>Hinge installation — wall-mount or glass-to-glass; specify hinge type; placement to manufacturer spec for glass thickness</td><td><textarea rows="3" data-field="sB_hinge_n" oninput="autoGrow({target:this})" placeholder="e.g. CRL Geneva pivot hinge, brushed nickel — wall-mount upper and lower, blocking confirmed"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sB_panel"></td><td>Glass panel setting and alignment — fixed panels set first; shimmed plumb and level; confirm equal reveal before silicone</td><td><textarea rows="3" data-field="sB_panel_n" oninput="autoGrow({target:this})" placeholder="e.g. Fixed panel set, shimmed, plumb confirmed — 3/8 in. reveal at wall, uniform top-to-bottom"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sB_door"></td><td>Door hanging and adjustment — gap clearance consistent along full height (3/16 in.); self-closing check; no binding or rubbing</td><td><textarea rows="3" data-field="sB_door_n" oninput="autoGrow({target:this})" placeholder="e.g. Door hung — 3/16 in. consistent gap top to bottom, swings freely, self-closes from 45 degrees"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sB_handle"></td><td>Handle and towel bar installation — through-glass hardware back-to-back mounted; torqued to manufacturer spec (typically 40 in-lbs)</td><td><textarea rows="3" data-field="sB_handle_n" oninput="autoGrow({target:this})" placeholder="e.g. 18 in. towel bar installed — back-to-back mount, 40 in-lbs torque, rubber cushion washers present"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sB_silicone"></td><td>Silicone sealant at all glass-to-tile and glass-to-curb joints — 100% silicone, mildew-resistant, bathroom-rated; color-matched; tooled smooth</td><td><textarea rows="3" data-field="sB_silicone_n" oninput="autoGrow({target:this})" placeholder="e.g. GE Supreme clear silicone — all glass-to-tile joints, tooled smooth, continuous bead, no voids"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sB_threshold"></td><td>Threshold / sweep seal at door bottom — rubber sweep directs water back into shower; silicone at curb-to-glass joint</td><td><textarea rows="3" data-field="sB_threshold_n" oninput="autoGrow({target:this})" placeholder="e.g. Standard drip rail bottom sweep installed — CRL wipe seal, full contact with curb top verified"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sB_driprail"></td><td>Drip rail on door interior face — directs water back inside shower when door is opened; required on all shower doors</td><td><textarea rows="3" data-field="sB_driprail_n" oninput="autoGrow({target:this})" placeholder="e.g. Brushed nickel drip rail installed — full door width, snaps into kerf cut in door bottom edge"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sB_watertest"></td><td>Water test before leaving — run shower 3-5 minutes; verify no leaks at silicone joints, sweeps, clips, hinge bases, or handle mounting points</td><td><textarea rows="3" data-field="sB_watertest_n" oninput="autoGrow({target:this})" placeholder="e.g. Water test 5 minutes — all joints inspected, no leaks detected, owner present for walkthrough"></textarea></td></tr>
+</tbody></table></div>
+<div id="s05_scope_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('s05_scope_extras')"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Installation Item</button>
+</div></div>
+<div class="ai-note"><strong>&#x1F916; AI Note:</strong> Silicone specification triggers 100% silicone requirement. Water test triggers signed completion confirmation in scope.</div>
+</div>
+<div class="section-block" id="s06" data-section="s06">
+<div class="section-header"><div class="section-number">6</div><h2 class="section-title">C &#x2014; Protective Coating</h2></div>
+<div class="field-group"><div class="field-group-header">Scope: Glass Protective Coating</div><div class="field-group-body">
+<div class="helper-text" style="display:block;margin-bottom:10px;">In Utah hard water, protective coating is the single best investment for keeping shower glass clean long-term. Without it, mineral scale etches glass permanently within months. Check all items that apply.</div>
+<div class="warn-note" style="margin-bottom:12px;"><strong>&#x26A0; Utah Hard Water Alert:</strong> Utah averages 15&#x2013;25+ gpg water hardness &#x2014; classified as very hard to extremely hard. Mineral scale deposits appear on unprotected glass within weeks and permanently etch the surface within months. Protective coating plus daily squeegeeing is the only reliable prevention strategy.</div>
+<div class="table-scroll"><table class="scope-table">
+<thead><tr><th>&#10003;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sC_factory"></td><td>Factory-applied coating specified &#x2014; ShowerGuard (permanent, applied during glass manufacturing); eliminates reapplication need but limits glass options and adds fabrication cost</td><td><textarea rows="3" data-field="sC_factory_n" oninput="autoGrow({target:this})" placeholder="e.g. ShowerGuard glass specified — permanent factory coating, 10-year warranty, no reapplication"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sC_field"></td><td>Field-applied coating &#x2014; EnduroShield, Diamon-Fusion, or ClearShield applied after installation; glass must be clean and residue-free before application; apply same day as install or within 48 hrs</td><td><textarea rows="3" data-field="sC_field_n" oninput="autoGrow({target:this})" placeholder="e.g. EnduroShield applied after install — glass cleaned with prep solution, 30-min cure time"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sC_product"></td><td>Coating product and brand documented &#x2014; specify exact product, version, and warranty term; different products have different reapplication schedules and approved cleaning product lists</td><td><textarea rows="3" data-field="sC_product_n" oninput="autoGrow({target:this})" placeholder="e.g. EnduroShield 3-year, Diamon-Fusion 5-year, or ClearShield — specify product and warranty period"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sC_warranty"></td><td>Coating warranty documentation &#x2014; warranty term, coverage details, what voids warranty (abrasive cleaners, certain chemicals), and how to make a warranty claim</td><td><textarea rows="3" data-field="sC_warranty_n" oninput="autoGrow({target:this})" placeholder="e.g. EnduroShield 3-year warranty — written copy provided, reapplication kit included"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sC_care"></td><td>Coating care instructions documented &#x2014; approved cleaning products list, products to avoid, daily squeegee recommendation, reapplication schedule if field-applied</td><td><textarea rows="3" data-field="sC_care_n" oninput="autoGrow({target:this})" placeholder="e.g. Method Daily Shower spray approved — avoid Tilex, Scrubbing Bubbles, bleach-based cleaners"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sC_squeegee"></td><td>Hard water prevention strategy for homeowner &#x2014; squeegee after each shower use; with coating a 10-second squeegee prevents scale; without coating daily squeegee is even more critical</td><td><textarea rows="3" data-field="sC_squeegee_n" oninput="autoGrow({target:this})" placeholder="e.g. Squeegee-after-every-use strongly recommended — owner agreed, noted on care sheet"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sC_touchup"></td><td>Touch-up coating kit provided &#x2014; for spot repair if coating is scratched or worn in a specific area; extends effective life between full reapplication cycles</td><td><textarea rows="3" data-field="sC_touchup_n" oninput="autoGrow({target:this})" placeholder="e.g. Touch-up kit provided — owner instructed on spot application for worn areas"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sC_cleankit"></td><td>Cleaning product list provided &#x2014; approved products that will not damage coating or hardware finish; brands or product types to avoid; laminated card or sticker near shower is best practice</td><td><textarea rows="3" data-field="sC_cleankit_n" oninput="autoGrow({target:this})" placeholder="e.g. Approved cleaner list: Method Daily Shower, distilled water + squeegee, pH-neutral spray"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sC_reapply"></td><td>Reapplication schedule documented &#x2014; field-applied coatings typically require reapplication every 3&#x2013;5 years; schedule and cost noted in warranty documentation</td><td><textarea rows="3" data-field="sC_reapply_n" oninput="autoGrow({target:this})" placeholder="e.g. Reapplication recommended in 3 years — contact info on care sheet for scheduling"></textarea></td></tr>
+</tbody></table></div>
+<div id="s06_scope_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('s06_scope_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Coating Scope Item</button>
+</div></div>
+<div class="field-group"><div class="field-group-header">Coating Selection Details</div><div class="field-group-body">
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Coating Product Selected</div>
+    <div class="helper-text">EnduroShield: nano-technology, field-applied, 10-yr residential warranty. Diamon-Fusion: silica-based, highly durable. ShowerGuard: factory-applied permanent ion-exchange coating. ClearShield: field-applied, good for DIY reapplication. All require approved cleaning products only.</div>
+    <textarea data-field="coating_product" placeholder="e.g. EnduroShield 10-year, Diamon-Fusion, ShowerGuard" rows="1" oninput="autoGrow({target:this})" style="min-height:36px;"></textarea></div>
+  <div class="field-unit"><div class="field-label">Homeowner Squeegee Habit</div>
+    <div class="helper-text">Squeegee habit directly affects coating longevity. Daily squeegee extends coating life significantly and reduces scale buildup between reapplication cycles. A homeowner who will not squeegee needs factory-applied coating or accepts more frequent reapplication.</div>
+    <select data-field="squeegee_habit"><option value="">-- Select --</option><option>Yes &#x2014; will squeegee after every use</option><option>Sometimes &#x2014; inconsistent</option><option>No &#x2014; prefers low-maintenance</option><option>Unknown</option></select></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Water Softener Installed?</div>
+    <div class="helper-text">Homes with water softeners have dramatically reduced scale buildup. Softened water: standard coating schedule. Unsoftened at 15+ gpg: most aggressive coating regimen needed. Recommend softener as long-term investment in glass and appliance protection.</div>
+    <select data-field="water_softener"><option value="">-- Select --</option><option>Yes &#x2014; water softener installed</option><option>No &#x2014; hard water direct to shower</option><option>Unknown</option><option>Considering installing</option></select></div>
+  <div class="field-unit"><div class="field-label">Water Hardness (if Known)</div>
+    <div class="helper-text">Utah water hardness by area: Salt Lake City 17&#x2013;22 gpg, Provo/Orem 18&#x2013;25 gpg, St. George 20&#x2013;28 gpg, Logan 12&#x2013;18 gpg. Above 15 gpg: protective coating strongly recommended.</div>
+    <textarea data-field="water_hardness" placeholder="e.g. 20 gpg, 340 ppm, or unknown" rows="1" oninput="autoGrow({target:this})" style="min-height:36px;"></textarea></div>
+</div>
+<div id="s06_coat_extras"></div>
+<button class="add-item-btn" onclick="addItem('s06_coat_extras','Coating Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Coating Detail</button>
+</div></div>
+<div class="ai-note"><strong>&#x1F916; AI Note:</strong> Water hardness + no softener at 15+ gpg triggers strong protective coating recommendation. ShowerGuard selection triggers factory-order note. Coating product populates warranty documentation section. Squeegee habit affects reapplication schedule recommendation.</div>
+</div>
+<!-- SECTION 9: SCOPE CLARITY -->
+<div class="section-block" id="s07" data-section="s07">
+<div class="section-header"><div class="section-number">7</div><h2 class="section-title">D &#x2014; Completion &amp; Closeout</h2></div>
+<div class="field-group"><div class="field-group-header">Scope: Final Inspection, Testing &amp; Handoff</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table">
+<thead><tr><th>&#10003;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sD_doortest"></td><td>Door operation test &#x2014; swing, self-close function, latch; door opens and closes smoothly with no binding or rubbing; returns to closed without assistance if self-closing hinges specified</td><td><textarea rows="3" data-field="sD_doortest_n" oninput="autoGrow({target:this})" placeholder="e.g. Door swings freely, consistent 3/16 in. gap, self-closes from 45 degrees confirmed"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sD_watertest"></td><td>Water test &#x2014; run shower 3&#x2013;5 minutes; inspect all silicone joints, door sweep, panel clips, channel bases, and hinge locations for any water passage; correct leaks before leaving</td><td><textarea rows="3" data-field="sD_watertest_n" oninput="autoGrow({target:this})" placeholder="e.g. 5-minute test — all joints dry, sweep seals curb evenly, owner witnessed, no leaks"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sD_hwcheck"></td><td>Hardware tightness check &#x2014; all glass-to-hardware connections (hinges, handles, clips, standoffs, towel bars); no play or movement; through-glass hardware properly torqued back-to-back</td><td><textarea rows="3" data-field="sD_hwcheck_n" oninput="autoGrow({target:this})" placeholder="e.g. All hardware checked — no movement or rattle, torque confirmed at all glass connections"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sD_tempered"></td><td>Tempered glass label verification &#x2014; all panels must show permanent SGCC or ANSI Z97.1 tempered certification label; code requires labels remain; document label location per panel</td><td><textarea rows="3" data-field="sD_tempered_n" oninput="autoGrow({target:this})" placeholder="e.g. SGCC marks visible on all panels — photographed and confirmed before owner walkthrough"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sD_clean"></td><td>Final glass cleaning &#x2014; both sides of all panels; fingerprints, silicone smears, construction dust removed; use approved cleaner compatible with protective coating if applied</td><td><textarea rows="3" data-field="sD_clean_n" oninput="autoGrow({target:this})" placeholder="e.g. Both sides cleaned with Sprayway — fingerprints, silicone smears removed, glass clear"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sD_ownerinspect"></td><td>Final inspection with homeowner &#x2014; door operation, seal condition, glass clarity, hardware finish, overall appearance; homeowner approval obtained before leaving; note follow-up items</td><td><textarea rows="3" data-field="sD_ownerinspect_n" oninput="autoGrow({target:this})" placeholder="e.g. Owner walkthrough complete — operation, seal, finish approved, signed punch list"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sD_cureinstr"></td><td>Silicone cure time instruction &#x2014; 24 hours minimum, 48 hours recommended before first shower use; silicone that contacts water before curing will fail and require re-application</td><td><textarea rows="3" data-field="sD_cureinstr_n" oninput="autoGrow({target:this})" placeholder="e.g. Owner informed: 48-hour cure required — shower use OK after [date/time], note left on door"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sD_warrantreg"></td><td>Warranty registration &#x2014; glass, hardware, and coating warranties registered with manufacturers within required timeframe; homeowner receives confirmation numbers and warranty documents</td><td><textarea rows="3" data-field="sD_warrantreg_n" oninput="autoGrow({target:this})" placeholder="e.g. CRL hardware warranty registered — confirmation email sent to owner, written copy left"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sD_maint"></td><td>Maintenance instructions left with homeowner &#x2014; approved cleaners, products to avoid, daily squeegee recommendation, silicone annual inspection schedule, hardware tightening schedule</td><td><textarea rows="3" data-field="sD_maint_n" oninput="autoGrow({target:this})" placeholder="e.g. Care guide left with owner — approved cleaners, annual silicone check, coating reapplication"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sD_photos"></td><td>Before and after photos &#x2014; all panels, door hardware, silicone joints, tempered glass labels, and overall enclosure view; retained for warranty documentation</td><td><textarea rows="3" data-field="sD_photos_n" oninput="autoGrow({target:this})" placeholder="e.g. 24 photos taken — before demo, during install, completed enclosure, hardware detail shots"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sD_debris"></td><td>Site cleanup &#x2014; all glass shards, packaging, silicone tubes, tools and debris removed; shower floor and surrounding area swept and wiped</td><td><textarea rows="3" data-field="sD_debris_n" oninput="autoGrow({target:this})" placeholder="e.g. All packaging, silicone tubes, and glass offcuts removed — site left clean"></textarea></td></tr>
+</tbody></table></div>
+<div id="s07_scope_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('s07_scope_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Closeout Item</button>
+</div></div>
+</div>
+
+<!-- SECTION 8: RESPONSIBILITY MATRIX -->
+<div class="section-block" id="s08" data-section="s08">
+<div class="section-header"><div class="section-number">8</div><h2 class="section-title">Responsibility Allocation Matrix</h2></div>
+<div class="field-group"><div class="field-group-header">Who Is Responsible for Each Item?</div><div class="field-group-body">
+<div class="helper-text" style="display:block;margin-bottom:10px;">Assign every row before the bid is generated. Unassigned items become dispute points on the job. Contractor = glazing contractor. Owner = homeowner. Shared = joint responsibility.</div>
+<div class="table-scroll"><table class="resp-table">
+<thead><tr><th>Responsibility Item</th><th>Contractor</th><th>Owner</th><th>Shared</th></tr></thead>
+<tbody>
+<tr><td>Tile and curb completion BEFORE glass measurement &#x2014; tile must be done, cured, and grout set before template appointment</td><td><input type="radio" name="resp_tile_done" data-field="resp_tile_done" value="contractor"></td><td><input type="radio" name="resp_tile_done" value="owner"></td><td><input type="radio" name="resp_tile_done" value="shared"></td></tr>
+<tr><td>Glass type and finish selection &#x2014; clear vs. low-iron, frosted, patterned; confirmed before order</td><td><input type="radio" name="resp_glass_sel" data-field="resp_glass_sel" value="contractor"></td><td><input type="radio" name="resp_glass_sel" value="owner"></td><td><input type="radio" name="resp_glass_sel" value="shared"></td></tr>
+<tr><td>Hardware finish selection &#x2014; must coordinate with other bathroom fixtures</td><td><input type="radio" name="resp_hw_sel" data-field="resp_hw_sel" value="contractor"></td><td><input type="radio" name="resp_hw_sel" value="owner"></td><td><input type="radio" name="resp_hw_sel" value="shared"></td></tr>
+<tr><td>Protective coating decision &#x2014; whether to apply and which product</td><td><input type="radio" name="resp_coat" data-field="resp_coat" value="contractor"></td><td><input type="radio" name="resp_coat" value="owner"></td><td><input type="radio" name="resp_coat" value="shared"></td></tr>
+<tr><td>Ongoing glass cleaning and maintenance &#x2014; daily squeegee, approved cleaners</td><td><input type="radio" name="resp_maint" data-field="resp_maint" value="contractor"></td><td><input type="radio" name="resp_maint" value="owner"></td><td><input type="radio" name="resp_maint" value="shared"></td></tr>
+<tr><td>Bathroom ventilation adequacy &#x2014; exhaust fan CFM sufficient for shower moisture load</td><td><input type="radio" name="resp_vent" data-field="resp_vent" value="contractor"></td><td><input type="radio" name="resp_vent" value="owner"></td><td><input type="radio" name="resp_vent" value="shared"></td></tr>
+<tr><td>Water softener decision &#x2014; to protect glass investment from hard water damage</td><td><input type="radio" name="resp_softener" data-field="resp_softener" value="contractor"></td><td><input type="radio" name="resp_softener" value="owner"></td><td><input type="radio" name="resp_softener" value="shared"></td></tr>
+<tr><td>Glass procurement &#x2014; custom sizes, specialty glass; breakage risk and lead time management</td><td><input type="radio" name="resp_glass_proc" data-field="resp_glass_proc" value="contractor"></td><td><input type="radio" name="resp_glass_proc" value="owner"></td><td><input type="radio" name="resp_glass_proc" value="shared"></td></tr>
+<tr><td>Hardware procurement &#x2014; owner-selected finish; confirm compatibility with glass thickness before ordering</td><td><input type="radio" name="resp_hw_proc" data-field="resp_hw_proc" value="contractor"></td><td><input type="radio" name="resp_hw_proc" value="owner"></td><td><input type="radio" name="resp_hw_proc" value="shared"></td></tr>
+<tr><td>Tile contractor coordination &#x2014; confirming blocking, tile completion, and template scheduling</td><td><input type="radio" name="resp_tile_coord" data-field="resp_tile_coord" value="contractor"></td><td><input type="radio" name="resp_tile_coord" value="owner"></td><td><input type="radio" name="resp_tile_coord" value="shared"></td></tr>
+<tr><td>Old enclosure removal and disposal &#x2014; without damaging tile, plumbing, or waterproofing</td><td><input type="radio" name="resp_old_rm" data-field="resp_old_rm" value="contractor"></td><td><input type="radio" name="resp_old_rm" value="owner"></td><td><input type="radio" name="resp_old_rm" value="shared"></td></tr>
+<tr><td>Silicone color selection &#x2014; match to tile grout color or hardware finish</td><td><input type="radio" name="resp_sil_color" data-field="resp_sil_color" value="contractor"></td><td><input type="radio" name="resp_sil_color" value="owner"></td><td><input type="radio" name="resp_sil_color" value="shared"></td></tr>
+<tr><td>Water softener recommendation &#x2014; installer advises; owner decides and arranges installation</td><td><input type="radio" name="resp_softener_rec" data-field="resp_softener_rec" value="contractor"></td><td><input type="radio" name="resp_softener_rec" value="owner"></td><td><input type="radio" name="resp_softener_rec" value="shared"></td></tr>
+</tbody></table></div>
+<div id="s08_resp_extras"></div>
+<button class="add-item-btn" onclick="addRespRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Responsibility Item</button>
+</div></div>
+<div class="ai-note"><strong>&#x1F916; AI Note:</strong> Responsibility matrix outputs to Responsibility Allocation section of bid scope. Unassigned rows flagged TBD. Tile completion responsibility is the most common dispute point in shower enclosure projects &#x2014; document clearly and have all parties agree before bid is signed.</div>
+</div>
+<!-- SECTION 10: UTAH COMPLIANCE -->
+<div class="section-block" id="s09" data-section="s09">
+<div class="section-header"><div class="section-number">9</div><h2 class="section-title">Scope Clarity Grid</h2></div>
+<div class="field-group"><div class="field-group-header">Included / Excluded / Owner / Change-Order</div><div class="field-group-body">
+<div class="helper-text" style="display:block;margin-bottom:10px;">Mark every line. Incl = included in base bid. Excl = explicitly excluded. Owner = owner-furnished. C.O. = change order territory if encountered. Unmarked items become disputes.</div>
+<div class="table-scroll"><table class="clarity-table">
+<thead><tr><th>Line Item</th><th>Incl.</th><th>Excl.</th><th>Owner</th><th>C.O.</th></tr></thead>
+<tbody>
+<tr><td>On-site measurement and template creation</td><td><input type="checkbox" data-field="cl_template_i"></td><td><input type="checkbox" data-field="cl_template_e"></td><td><input type="checkbox" data-field="cl_template_o"></td><td><input type="checkbox" data-field="cl_template_co"></td></tr>
+<tr><td>All glass panels (type, thickness, visual style as specified)</td><td><input type="checkbox" data-field="cl_glass_i"></td><td><input type="checkbox" data-field="cl_glass_e"></td><td><input type="checkbox" data-field="cl_glass_o"></td><td><input type="checkbox" data-field="cl_glass_co"></td></tr>
+<tr><td>All hardware (hinges, handles, towel bar, clips, channels, sweeps)</td><td><input type="checkbox" data-field="cl_hardware_i"></td><td><input type="checkbox" data-field="cl_hardware_e"></td><td><input type="checkbox" data-field="cl_hardware_o"></td><td><input type="checkbox" data-field="cl_hardware_co"></td></tr>
+<tr><td>Hardware finish (as selected — changes after order = extra charge)</td><td><input type="checkbox" data-field="cl_hwfinish_i"></td><td><input type="checkbox" data-field="cl_hwfinish_e"></td><td><input type="checkbox" data-field="cl_hwfinish_o"></td><td><input type="checkbox" data-field="cl_hwfinish_co"></td></tr>
+<tr><td>Installation labor (template, deliver, install, adjust)</td><td><input type="checkbox" data-field="cl_labor_i"></td><td><input type="checkbox" data-field="cl_labor_e"></td><td><input type="checkbox" data-field="cl_labor_o"></td><td><input type="checkbox" data-field="cl_labor_co"></td></tr>
+<tr><td>Silicone sealant — 100% mildew-resistant, color-matched</td><td><input type="checkbox" data-field="cl_silicone_i"></td><td><input type="checkbox" data-field="cl_silicone_e"></td><td><input type="checkbox" data-field="cl_silicone_o"></td><td><input type="checkbox" data-field="cl_silicone_co"></td></tr>
+<tr><td>Drip rail and door sweep / threshold seal</td><td><input type="checkbox" data-field="cl_sweep_i"></td><td><input type="checkbox" data-field="cl_sweep_e"></td><td><input type="checkbox" data-field="cl_sweep_o"></td><td><input type="checkbox" data-field="cl_sweep_co"></td></tr>
+<tr><td>Protective coating (specify type in notes)</td><td><input type="checkbox" data-field="cl_coating_i"></td><td><input type="checkbox" data-field="cl_coating_e"></td><td><input type="checkbox" data-field="cl_coating_o"></td><td><input type="checkbox" data-field="cl_coating_co"></td></tr>
+<tr><td>Old enclosure removal and disposal</td><td><input type="checkbox" data-field="cl_removal_i"></td><td><input type="checkbox" data-field="cl_removal_e"></td><td><input type="checkbox" data-field="cl_removal_o"></td><td><input type="checkbox" data-field="cl_removal_co"></td></tr>
+<tr><td>Water test at completion</td><td><input type="checkbox" data-field="cl_watertest_i"></td><td><input type="checkbox" data-field="cl_watertest_e"></td><td><input type="checkbox" data-field="cl_watertest_o"></td><td><input type="checkbox" data-field="cl_watertest_co"></td></tr>
+<tr><td>Glass cleaning at completion (both sides)</td><td><input type="checkbox" data-field="cl_clean_i"></td><td><input type="checkbox" data-field="cl_clean_e"></td><td><input type="checkbox" data-field="cl_clean_o"></td><td><input type="checkbox" data-field="cl_clean_co"></td></tr>
+<tr><td>Frameless upgrade (from framed or semi-frameless)</td><td><input type="checkbox" data-field="cl_frameless_i"></td><td><input type="checkbox" data-field="cl_frameless_e"></td><td><input type="checkbox" data-field="cl_frameless_o"></td><td><input type="checkbox" data-field="cl_frameless_co"></td></tr>
+<tr><td>1/2" glass upgrade (from 3/8" standard — premium weight and stability)</td><td><input type="checkbox" data-field="cl_halfin_i"></td><td><input type="checkbox" data-field="cl_halfin_e"></td><td><input type="checkbox" data-field="cl_halfin_o"></td><td><input type="checkbox" data-field="cl_halfin_co"></td></tr>
+<tr><td>Low-iron (ultra-clear) glass upgrade — eliminates green edge tint</td><td><input type="checkbox" data-field="cl_lowiron_i"></td><td><input type="checkbox" data-field="cl_lowiron_e"></td><td><input type="checkbox" data-field="cl_lowiron_o"></td><td><input type="checkbox" data-field="cl_lowiron_co"></td></tr>
+<tr><td>Protective coating (EnduroShield, Diamon-Fusion — specify brand)</td><td><input type="checkbox" data-field="cl_coating2_i"></td><td><input type="checkbox" data-field="cl_coating2_e"></td><td><input type="checkbox" data-field="cl_coating2_o"></td><td><input type="checkbox" data-field="cl_coating2_co"></td></tr>
+<tr><td>Inline panel and return panel (additional fixed glass panels)</td><td><input type="checkbox" data-field="cl_panels_i"></td><td><input type="checkbox" data-field="cl_panels_e"></td><td><input type="checkbox" data-field="cl_panels_o"></td><td><input type="checkbox" data-field="cl_panels_co"></td></tr>
+<tr><td>Glass-to-glass hinge system (no wall-mount hardware — floating look)</td><td><input type="checkbox" data-field="cl_gtog_i"></td><td><input type="checkbox" data-field="cl_gtog_e"></td><td><input type="checkbox" data-field="cl_gtog_o"></td><td><input type="checkbox" data-field="cl_gtog_co"></td></tr>
+<tr><td>Towel bar or hook through glass (specify style and finish)</td><td><input type="checkbox" data-field="cl_towelbar_i"></td><td><input type="checkbox" data-field="cl_towelbar_e"></td><td><input type="checkbox" data-field="cl_towelbar_o"></td><td><input type="checkbox" data-field="cl_towelbar_co"></td></tr>
+<tr><td>Steam shower enclosure (sealed top, transom panel — steam containment)</td><td><input type="checkbox" data-field="cl_steam_i"></td><td><input type="checkbox" data-field="cl_steam_e"></td><td><input type="checkbox" data-field="cl_steam_o"></td><td><input type="checkbox" data-field="cl_steam_co"></td></tr>
+</tbody></table></div>
+<div id="s09_clarity_extras"></div>
+<button class="add-item-btn" onclick="addClarityRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Line Item</button>
+</div></div>
+<div class="ai-note"><strong>&#x1F916; AI Note:</strong> Scope Clarity Grid outputs to Inclusions/Exclusions section of bid scope. C.O. items appear in the change order clause. Excl. items generate explicit written exclusion language — critical for custom glass projects where "assumed included" disputes are common.</div>
+</div>
+
+<!-- SECTION 7: COMPLETION -->
+<div class="section-block" id="s10" data-section="s10">
+<div class="section-header"><div class="section-number">10</div><h2 class="section-title">Utah Compliance Awareness</h2></div>
+<div class="field-group"><div class="field-group-header">Code &amp; Regulatory Reference for This Project</div><div class="field-group-body">
+<div class="helper-text" style="display:block;margin-bottom:10px;">Educational reference only &#x2014; not legal advice. Verify all requirements with AHJ before proceeding. Document project-specific observations in each field.</div>
+<div class="table-scroll"><table class="compliance-table">
+<thead><tr><th style="width:26%;">Topic</th><th>What This Means for This Project</th></tr></thead>
+<tbody>
+<tr>
+  <td>S240 License</td>
+  <td>Shower glass installation requires S240 (Glass &amp; Glazing) license through Utah DOPL. Verify license is current and active at dopl.utah.gov. License number must appear on bid and contract. Unlicensed installation creates liability for both homeowner and contractor.<br>
+  <textarea data-field="comp_s240" placeholder="S240 license confirmed &#x2014; number documented in Section 1" rows="1" oninput="autoGrow({target:this})" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+</tr>
+<tr>
+  <td>Tempered Glass Required (IRC R308.4.5)</td>
+  <td>ALL shower enclosure glass must be tempered safety glass per Utah residential code (IRC R308.4.5). Tempered glass must bear permanent SGCC or ANSI Z97.1 certification label. Labels must remain after installation &#x2014; inspectors verify. Non-tempered glass in shower = code violation and serious injury liability.<br>
+  <textarea data-field="comp_tempered" placeholder="Tempered glass confirmed for all panels &#x2014; SGCC labels will remain" rows="1" oninput="autoGrow({target:this})" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+</tr>
+<tr>
+  <td>Utah Hard Water on Glass</td>
+  <td>Utah 15&#x2013;25+ gpg hard water deposits calcium scale on glass within weeks. Without protective coating, scale etches glass surface permanently &#x2014; and etched glass cannot be restored. Protective coating + daily squeegeeing is the only effective prevention. Document water hardness and coating decision here.<br>
+  <textarea data-field="comp_hard_water" placeholder="Water hardness noted &#x2014; coating recommendation documented" rows="1" oninput="autoGrow({target:this})" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+</tr>
+<tr>
+  <td>Curbless / ADA Considerations</td>
+  <td>Curbless showers require precise floor slope toward drain (1/4 in. per ft minimum), proper waterproofing to glass base, and linear or point drain for full coverage. ADA: 36x36 in. or 36x60 in. minimum floor space, no curb, grab bar blocking. Glass-to-floor seal is critical in curbless &#x2014; any gap allows water to escape the shower footprint.<br>
+  <textarea data-field="comp_curbless" placeholder="Curbless or ADA requirements on this project?" rows="1" oninput="autoGrow({target:this})" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+</tr>
+<tr>
+  <td>Glass Thickness Standards</td>
+  <td>3/8 in. tempered is standard for frameless residential. 1/2 in. is premium &#x2014; heavier, more rigid. 1/4 in. is framed-system only. Glass thickness affects hardware weight rating &#x2014; confirm hinges, handles, and clips are rated for the specified glass weight. Mismatched hardware is a common installation error.<br>
+  <textarea data-field="comp_thickness" placeholder="Glass thickness confirmed &#x2014; hardware weight rating verified?" rows="1" oninput="autoGrow({target:this})" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+</tr>
+<tr>
+  <td>Steam Shower Enclosures</td>
+  <td>Steam showers require enclosure sealed to ceiling or header transom. All penetrations sealed. Hardware must be rated for steam environments (high humidity corrodes standard hardware). Bathroom needs adequate exhaust. Higher humidity accelerates hard water scale &#x2014; protective coating essential in steam showers.<br>
+  <textarea data-field="comp_steam" placeholder="Steam shower requirements noted for this project" rows="1" oninput="autoGrow({target:this})" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+</tr>
+</tbody></table></div>
+<div id="s10_comp_extras"></div>
+<button class="add-item-btn" onclick="addItem('s10_comp_extras','Compliance Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Compliance Note</button>
+</div></div>
+</div>
+
+<!-- SECTION 11: BID COMPARISON -->
+<div class="section-block" id="s11" data-section="s11">
+<div class="section-header"><div class="section-number">11</div><h2 class="section-title">Bid Comparison Worksheet</h2></div>
+<div class="field-group"><div class="field-group-header">Compare Up to Three Shower Enclosure Bids Side by Side</div><div class="field-group-body">
+<div class="helper-text" style="display:block;margin-bottom:10px;">Shower bids are difficult to compare without a consistent framework. A lower bid that uses non-tempered glass, skips coating, omits the water test, or uses improper silicone is not an equal bid &#x2014; it is a liability. Use this worksheet to create a level comparison.</div>
+<div class="table-scroll"><table class="bid-table">
+<thead><tr><th>Item</th><th>Bid 1</th><th>Bid 2</th><th>Bid 3</th></tr></thead>
+<tbody>
+<tr><td>Company Name</td><td><textarea data-field="b1_co" oninput="autoGrow({target:this})" placeholder="Company name"></textarea></td><td><textarea data-field="b2_co" oninput="autoGrow({target:this})" placeholder="Company name"></textarea></td><td><textarea data-field="b3_co" oninput="autoGrow({target:this})" placeholder="Company name"></textarea></td></tr>
+<tr><td>S240 License #</td><td><textarea data-field="b1_lic" oninput="autoGrow({target:this})" placeholder="e.g. S240-4821"></textarea></td><td><textarea data-field="b2_lic" oninput="autoGrow({target:this})" placeholder="e.g. S240-4821"></textarea></td><td><textarea data-field="b3_lic" oninput="autoGrow({target:this})" placeholder="e.g. S240-4821"></textarea></td></tr>
+<tr><td>Years in Utah</td><td><textarea data-field="b1_yrs" oninput="autoGrow({target:this})" placeholder="e.g. 12 years"></textarea></td><td><textarea data-field="b2_yrs" oninput="autoGrow({target:this})" placeholder="e.g. 8 years"></textarea></td><td><textarea data-field="b3_yrs" oninput="autoGrow({target:this})" placeholder="e.g. 5 years"></textarea></td></tr>
+<tr><td>Total Bid Amount</td><td><textarea data-field="b1_total" oninput="autoGrow({target:this})" placeholder="e.g. $2,850"></textarea></td><td><textarea data-field="b2_total" oninput="autoGrow({target:this})" placeholder="e.g. $2,400"></textarea></td><td><textarea data-field="b3_total" oninput="autoGrow({target:this})" placeholder="e.g. $3,100"></textarea></td></tr>
+<tr><td>Glass Type and Thickness</td><td><textarea data-field="b1_glass" oninput="autoGrow({target:this})" placeholder="e.g. 3/8 in. clear tempered"></textarea></td><td><textarea data-field="b2_glass" oninput="autoGrow({target:this})" placeholder="e.g. 3/8 in. clear tempered"></textarea></td><td><textarea data-field="b3_glass" oninput="autoGrow({target:this})" placeholder="e.g. 1/2 in. low-iron tempered"></textarea></td></tr>
+<tr><td>Enclosure Configuration (frameless / semi / framed)</td><td><textarea data-field="b1_config" oninput="autoGrow({target:this})" placeholder="e.g. Frameless pivot, alcove"></textarea></td><td><textarea data-field="b2_config" oninput="autoGrow({target:this})" placeholder="e.g. Semi-frameless"></textarea></td><td><textarea data-field="b3_config" oninput="autoGrow({target:this})" placeholder="e.g. Frameless pivot, alcove"></textarea></td></tr>
+<tr><td>Hardware Brand and Finish</td><td><textarea data-field="b1_hw" oninput="autoGrow({target:this})" placeholder="e.g. CRL, brushed nickel"></textarea></td><td><textarea data-field="b2_hw" oninput="autoGrow({target:this})" placeholder="e.g. Generic, chrome"></textarea></td><td><textarea data-field="b3_hw" oninput="autoGrow({target:this})" placeholder="e.g. Basco, matte black"></textarea></td></tr>
+<tr><td>Protective Coating Included? (specify product)</td><td><textarea data-field="b1_coat" oninput="autoGrow({target:this})" placeholder="e.g. EnduroShield included"></textarea></td><td><textarea data-field="b2_coat" oninput="autoGrow({target:this})" placeholder="e.g. No — not in bid"></textarea></td><td><textarea data-field="b3_coat" oninput="autoGrow({target:this})" placeholder="e.g. ShowerGuard glass (factory)"></textarea></td></tr>
+<tr><td>Silicone Brand / Mildew-Resistant?</td><td><textarea data-field="b1_silicone" oninput="autoGrow({target:this})" placeholder="e.g. Dow 786, mildew-resistant"></textarea></td><td><textarea data-field="b2_silicone" oninput="autoGrow({target:this})" placeholder="e.g. GE Supreme"></textarea></td><td><textarea data-field="b3_silicone" oninput="autoGrow({target:this})" placeholder="e.g. Dow 786, mildew-resistant"></textarea></td></tr>
+<tr><td>Drip Rail and Door Sweep Included?</td><td><textarea data-field="b1_drip" oninput="autoGrow({target:this})" placeholder="Yes / No"></textarea></td><td><textarea data-field="b2_drip" oninput="autoGrow({target:this})" placeholder="Yes / No"></textarea></td><td><textarea data-field="b3_drip" oninput="autoGrow({target:this})" placeholder="Yes / No"></textarea></td></tr>
+<tr><td>Water Test Before Leaving?</td><td><textarea data-field="b1_wtest" oninput="autoGrow({target:this})" placeholder="Yes / No"></textarea></td><td><textarea data-field="b2_wtest" oninput="autoGrow({target:this})" placeholder="Yes / No"></textarea></td><td><textarea data-field="b3_wtest" oninput="autoGrow({target:this})" placeholder="Yes / No"></textarea></td></tr>
+<tr><td>Lead Time (measure to install &#x2014; weeks)</td><td><textarea data-field="b1_lead" oninput="autoGrow({target:this})" placeholder="e.g. 3 weeks"></textarea></td><td><textarea data-field="b2_lead" oninput="autoGrow({target:this})" placeholder="e.g. 2 weeks"></textarea></td><td><textarea data-field="b3_lead" oninput="autoGrow({target:this})" placeholder="e.g. 4 weeks"></textarea></td></tr>
+<tr><td>Glass Warranty</td><td><textarea data-field="b1_gl_warr" oninput="autoGrow({target:this})" placeholder="e.g. Lifetime temper"></textarea></td><td><textarea data-field="b2_gl_warr" oninput="autoGrow({target:this})" placeholder="e.g. 1 year parts"></textarea></td><td><textarea data-field="b3_gl_warr" oninput="autoGrow({target:this})" placeholder="e.g. 10yr ShowerGuard"></textarea></td></tr>
+<tr><td>Hardware Warranty</td><td><textarea data-field="b1_hw_warr" oninput="autoGrow({target:this})" placeholder="e.g. CRL lifetime finish"></textarea></td><td><textarea data-field="b2_hw_warr" oninput="autoGrow({target:this})" placeholder="e.g. 1 year"></textarea></td><td><textarea data-field="b3_hw_warr" oninput="autoGrow({target:this})" placeholder="e.g. Limited lifetime"></textarea></td></tr>
+<tr><td>Coating Warranty (years / terms)</td><td><textarea data-field="b1_coat_warr" oninput="autoGrow({target:this})" placeholder="e.g. EnduroShield 3 years"></textarea></td><td><textarea data-field="b2_coat_warr" oninput="autoGrow({target:this})" placeholder="e.g. N/A — no coating"></textarea></td><td><textarea data-field="b3_coat_warr" oninput="autoGrow({target:this})" placeholder="e.g. ShowerGuard 10 years"></textarea></td></tr>
+<tr><td>Workmanship Warranty (years)</td><td><textarea data-field="b1_wk_warr" oninput="autoGrow({target:this})" placeholder="e.g. 2 years"></textarea></td><td><textarea data-field="b2_wk_warr" oninput="autoGrow({target:this})" placeholder="e.g. 1 year"></textarea></td><td><textarea data-field="b3_wk_warr" oninput="autoGrow({target:this})" placeholder="e.g. 3 years"></textarea></td></tr>
+<tr><td>References Available?</td><td><textarea data-field="b1_refs" oninput="autoGrow({target:this})" placeholder="Yes — 3 local refs available"></textarea></td><td><textarea data-field="b2_refs" oninput="autoGrow({target:this})" placeholder="Yes / No / On request"></textarea></td><td><textarea data-field="b3_refs" oninput="autoGrow({target:this})" placeholder="Yes — portfolio available"></textarea></td></tr>
+<tr><td>Price per Enclosure &#x2014; frameless standard tub/shower installed</td><td><textarea data-field="b1_ppu_std" oninput="autoGrow({target:this})" placeholder="e.g. $1,800 installed"></textarea></td><td><textarea data-field="b2_ppu_std" oninput="autoGrow({target:this})" placeholder="e.g. $1,550 installed"></textarea></td><td><textarea data-field="b3_ppu_std" oninput="autoGrow({target:this})" placeholder="e.g. $2,100 installed"></textarea></td></tr>
+<tr><td>Price per Enclosure &#x2014; frameless walk-in shower installed</td><td><textarea data-field="b1_ppu_walkin" oninput="autoGrow({target:this})" placeholder="e.g. $2,800 installed"></textarea></td><td><textarea data-field="b2_ppu_walkin" oninput="autoGrow({target:this})" placeholder="e.g. $2,400 installed"></textarea></td><td><textarea data-field="b3_ppu_walkin" oninput="autoGrow({target:this})" placeholder="e.g. $3,200 installed"></textarea></td></tr>
+<tr><td>Price for Protective Coating (per enclosure &#x2014; specify product)</td><td><textarea data-field="b1_coat_cost" oninput="autoGrow({target:this})" placeholder="e.g. $250 EnduroShield"></textarea></td><td><textarea data-field="b2_coat_cost" oninput="autoGrow({target:this})" placeholder="e.g. Not offered"></textarea></td><td><textarea data-field="b3_coat_cost" oninput="autoGrow({target:this})" placeholder="e.g. Incl. in ShowerGuard glass"></textarea></td></tr>
+<tr><td>Glass Thickness and Type in Bid (3/8 or 1/2, clear or low-iron)</td><td><textarea data-field="b1_thick_type" oninput="autoGrow({target:this})" placeholder="e.g. 3/8 in. clear"></textarea></td><td><textarea data-field="b2_thick_type" oninput="autoGrow({target:this})" placeholder="e.g. 3/8 in. clear"></textarea></td><td><textarea data-field="b3_thick_type" oninput="autoGrow({target:this})" placeholder="e.g. 1/2 in. low-iron"></textarea></td></tr>
+<tr><td>Utah Shower Enclosure Installations (last 2 years)</td><td><textarea data-field="b1_count" oninput="autoGrow({target:this})" placeholder="e.g. 140 enclosures"></textarea></td><td><textarea data-field="b2_count" oninput="autoGrow({target:this})" placeholder="e.g. 60 enclosures"></textarea></td><td><textarea data-field="b3_count" oninput="autoGrow({target:this})" placeholder="e.g. 210 enclosures"></textarea></td></tr>
+<tr><td>Lead Time from Template to Install (weeks)</td><td><textarea data-field="b1_leadwks" oninput="autoGrow({target:this})" placeholder="e.g. 3 weeks"></textarea></td><td><textarea data-field="b2_leadwks" oninput="autoGrow({target:this})" placeholder="e.g. 2 weeks"></textarea></td><td><textarea data-field="b3_leadwks" oninput="autoGrow({target:this})" placeholder="e.g. 4 weeks"></textarea></td></tr>
+<tr><td>Homeowner Notes / Preference</td><td><textarea data-field="b1_notes" oninput="autoGrow({target:this})" placeholder="Any notes or concerns about this bid"></textarea></td><td><textarea data-field="b2_notes" oninput="autoGrow({target:this})" placeholder="Any notes or concerns"></textarea></td><td><textarea data-field="b3_notes" oninput="autoGrow({target:this})" placeholder="Any notes or concerns"></textarea></td></tr>
+</tbody></table></div>
+<div id="s11_bid_extras"></div>
+<button class="add-item-btn" onclick="addBidRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Comparison Row</button>
+</div></div>
+</div>
+<!-- SECTION 12: UTAH SITE CONDITIONS -->
+<div class="section-block" id="s12" data-section="s12">
+<div class="section-header"><div class="section-number">12</div><h2 class="section-title">Utah-Specific Site Conditions</h2></div>
+<div class="field-group"><div class="field-group-header">Hard Water, Altitude, Environment &amp; Budget</div><div class="field-group-body">
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Hard Water Severity Confirmed</div>
+    <div class="helper-text">Re-confirm from inventory section. Above 15 gpg = coating advisory triggered. Above 20 gpg = coating should be presented as near-mandatory for glass longevity in Utah's mineral-heavy water supply.</div>
+    <select data-field="hw_severity"><option value="">-- Select --</option><option>High — above 20 gpg, coating strongly recommended</option><option>Moderate — 10–20 gpg, coating recommended</option><option>Lower — below 10 gpg or softener present</option><option>Unknown — verify with water district</option></select></div>
+  <div class="field-unit"><div class="field-label">Tile Contractor Coordination Required?</div>
+    <div class="helper-text">Glass installer templates AFTER tile is complete — coordination between tile and glass contractors is critical. Blocking must be installed before tile. Glass cannot be templated until tile grout is cured (minimum 72 hours for most grouts).</div>
+    <select data-field="tile_coord"><option value="">-- Select --</option><option>Yes — tile contractor still working, coordination needed</option><option>No — tile complete, ready to template</option><option>N/A — new construction GC coordinating</option></select></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Existing Enclosure Removal</div>
+    <div class="helper-text">Old framed enclosures leave adhesive residue, track holes, and may reveal tile damage or waterproofing gaps behind the frame. Removal scope must be explicitly assigned — if it's not in the glazier's scope, it must be clearly excluded and assigned to the GC or owner.</div>
+    <select data-field="existing_removal"><option value="">-- Select --</option><option>Yes — glazier removes and disposes</option><option>Yes — owner removes before glazier arrives</option><option>Yes — GC removes as part of demo scope</option><option>No — new construction, no existing enclosure</option></select></div>
+  <div class="field-unit"><div class="field-label">Altitude / Elevation of Property</div>
+    <div class="helper-text">Relevant primarily for IGU work in combined scopes. At Utah altitudes (4,500–8,000+ ft), shower steam condensation patterns differ from sea-level — ventilation adequacy matters more at altitude for protecting hardware and silicone longevity.</div>
+    <input type="number" data-field="site_elevation" placeholder="e.g. 4,300 ft (Salt Lake Valley)"></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">ADA Requirements Apply?</div>
+    <div class="helper-text">Commercial properties, hotels, gyms, and multi-family housing may require ADA-compliant shower entries: min 36" clear opening width, curbless threshold, and door swing that doesn't reduce clear width below 32". Confirm with AHJ if commercial occupancy.</div>
+    <select data-field="ada_req"><option value="">-- Select --</option><option>Yes — ADA required (commercial or multi-family)</option><option>No — residential, ADA not required</option><option>Voluntary ADA compliance for accessibility</option><option>Unknown — verify with AHJ</option></select></div>
+  <div class="field-unit"><div class="field-label">Budget Confirmation</div>
+    <div class="helper-text">Confirm from Section 2. Key cost drivers: glass thickness upgrade (3/8" → 1/2": +$150–300), low-iron glass upgrade (+$100–250), protective coating (+$200–400), towel bar through glass (+$80–150), additional fixed panels (per panel).</div>
+    <select data-field="budget_confirm"><option value="">-- Select --</option><option>Under $1,500</option><option>$1,500 – $2,500</option><option>$2,500 – $4,000</option><option>$4,000 – $7,000</option><option>$7,000 – $15,000</option><option>$15,000+</option><option>Unknown / Open</option></select></div>
+</div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Additional Site Notes</div>
+  <div class="helper-text">Any other Utah-specific conditions, unusual bathroom configurations, phasing requirements, or access issues.</div>
+  <textarea data-field="site_notes" placeholder="e.g. Master bath on 2nd floor — glass delivery up stairs, pre-stage hardware day before, coordinate with homeowner for access" rows="3" oninput="autoGrow({target:this})" style="min-height:60px;"></textarea></div></div>
+<div id="s12_site_extras"></div>
+<button class="add-item-btn" onclick="addItem('s12_site_extras','Site Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Site Note</button>
+</div></div>
+</div>
+
+<!-- SECTION 13: PHOTO CHECKLIST -->
+<div class="section-block" id="s13" data-section="s13">
+<div class="section-header"><div class="section-number">13</div><h2 class="section-title">Photo Documentation Checklist</h2></div>
+<div class="field-group"><div class="field-group-header">Required Photos for AI Processing</div><div class="field-group-body">
+<div class="helper-text" style="display:block;margin-bottom:10px;">Check each photo as captured. Photos protect the glazier from post-installation damage claims, prove pre-existing conditions, and document tempered glass labeling. Label photos by enclosure number from Section 3.</div>
+<div class="photo-checklist">
+  <div class="photo-item"><input type="checkbox" data-field="ph_01"><span>Full view of each shower or tub opening showing walls, curb, and tile condition</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_02"><span>Tape measure showing opening width, height, and depth at curb for each enclosure</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_03"><span>Wall plumb check — level held against all three walls at each enclosure</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_04"><span>Tile condition close-up — grout lines, niches, ledges, and any tile damage</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_05"><span>Floor slope and drain location — shows water will flow correctly to drain</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_06"><span>Wall blocking location (if accessible or visible before tile) — for hinge and handle mounting points</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_07"><span>Existing enclosure to be removed — condition of frame, tile behind frame, any mold or damage visible</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_08"><span>Hardware finish sample against existing fixtures — confirms color match before order</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_09"><span>SGCC safety glass temper mark visible on glass panels after installation</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_10"><span>Silicone joints at all glass-to-tile and glass-to-curb connections — continuous bead, no voids</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_11"><span>Door operation — open and closed positions showing sweep contact with curb and consistent gap</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_12"><span>Hardware close-up — hinges, handles, towel bar, clips with rubber cushions visible</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_13"><span>Completed enclosure — full view from bathroom, from inside shower, and at 45-degree angle</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_14"><span>Protective coating application (if field-applied) — before and after shots showing glass clarity</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_15"><span>Water test in progress — shower running with enclosure closed showing no leaks</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_16"><span>Any pre-existing damage, out-of-plumb walls, or unusual conditions noted during site visit</span></div>
+</div>
+<div id="s13_photo_extras"></div>
+<button class="add-item-btn" onclick="addPhotoItem()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Photo Item</button>
+</div></div>
+</div>
+
+<!-- SECTION 14: SIGNATURES -->
+<div class="section-block" id="s14" data-section="s14">
+<div class="section-header"><div class="section-number">14</div><h2 class="section-title">Signatures &amp; Verification</h2></div>
+<div class="field-group"><div class="field-group-header">Data Collector</div><div class="field-group-body">
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Collector Name</div>
+    <div class="helper-text">Full name of person who performed on-site field data collection for this instrument.</div>
+    <textarea data-field="sig_coll_name" placeholder="Full legal name of data collector" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:36px;overflow:hidden;"></textarea></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Company</div>
+    <textarea data-field="sig_coll_co" placeholder="e.g. Wasatch Glass &amp; Shower LLC" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:36px;overflow:hidden;"></textarea></div>
+  <div class="field-unit"><div class="field-label">S240 License #</div>
+    <textarea data-field="sig_coll_dopl" placeholder="e.g. S240-4821" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:36px;overflow:hidden;"></textarea></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Data Collector Signature</div></div>
+  <div class="field-unit"><div class="field-label">Date</div><input type="date" data-field="sig_coll_date"></div>
+</div>
+</div></div>
+<div class="field-group"><div class="field-group-header">Homeowner / Client Acknowledgment</div><div class="field-group-body">
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Homeowner / Client Name</div>
+    <div class="helper-text">Client acknowledges that the site conditions, enclosure specifications, glass and hardware selections, and project scope documented in this instrument are accurate and have been reviewed.</div>
+    <textarea data-field="sig_ho_name" placeholder="Full legal name of homeowner or authorized agent" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:36px;overflow:hidden;"></textarea></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Homeowner / Client Signature</div></div>
+  <div class="field-unit"><div class="field-label">Date</div><input type="date" data-field="sig_ho_date"></div>
+</div>
+</div></div>
+<div class="ai-note"><strong>&#x1F916; AI Note:</strong> GPS coordinates and ISO timestamp captured automatically on save — chain of custody proof that field data was collected on-site at the documented property address. Homeowner signature on specification sign-off confirms glass type, thickness, hardware finish, and coating selections before fabrication begins.</div>
+</div>
+
+
+</div><!-- end content-area -->
+<footer class="document-footer">
+  <span>Shower Enclosures (I-04) Field Data Collection v1.0</span>
+  <span>UtahBidScopes.com</span>
+  <span>&copy; 2026 Utah Home and Garden Ltd Co. All rights reserved.</span>
+</footer>
+
+<!-- EXPORT OVERLAY -->
+<div class="export-overlay" id="exportOverlay">
+  <div class="export-panel">
+    <div class="export-title">Save &amp; Export</div>
+    <div class="export-subtitle" id="exportSummary">Checking completeness...</div>
+    <div class="gap-list" id="gapList" style="display:none"></div>
+    <div class="export-option" onclick="saveJSON()">
+      <div class="export-icon json">{ }</div>
+      <div class="export-text"><h3>Save Project Data (.ubsfield)</h3><p>Structured JSON — reload anytime to continue or re-submit.</p></div>
+    </div>
+    <div class="export-option" onclick="exportPDF()">
+      <div class="export-icon pdf">PDF</div>
+      <div class="export-text"><h3>Export as PDF</h3><p>Print-ready document — placeholder text does not print.</p></div>
+    </div>
+    <button class="export-cancel" onclick="closeExport()">Cancel</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+</div><!-- end document-container -->
+<script>
+function autoGrow(e){var t=e.target||e;t.style.height='auto';t.style.height=t.scrollHeight+'px';}
+document.addEventListener('input',function(e){if(e.target.tagName==='TEXTAREA')autoGrow(e);});
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('textarea').forEach(function(t){if(t.value)autoGrow({target:t});});
+  updateProgress();
+  var dd=document.querySelector('[data-field="doc_date"]');
+  if(dd&&!dd.value){dd.value=new Date().toISOString().slice(0,10);}
+});
+var helpersOn=false;
+function toggleHelpers(){
+  helpersOn=!helpersOn;
+  document.body.classList.toggle('helpers-visible',helpersOn);
+  var b=document.getElementById('helperBtn');
+  b.textContent=helpersOn?'Hide Helpers':'Show Helpers';
+  b.classList.toggle('active',helpersOn);
+}
+function updateProgress(){
+  var secs=document.querySelectorAll('.section-block');
+  var bar=document.getElementById('progressBar');
+  bar.innerHTML='';
+  var total=0,filled=0;
+  secs.forEach(function(sec){
+    var inp=sec.querySelectorAll('input[data-field],select[data-field],textarea[data-field]');
+    var secFilled=false;
+    inp.forEach(function(i){
+      if(i.type==='checkbox'||i.type==='radio'){total++;if(i.checked){secFilled=true;filled++;}}
+      else if(i.tagName==='SELECT'){total++;if(i.selectedIndex>0){secFilled=true;filled++;}}
+      else{total++;if(i.value&&i.value.trim()){secFilled=true;filled++;}}
+    });
+    var pip=document.createElement('div');
+    pip.className='progress-pip'+(secFilled?' filled':'');
+    pip.title=sec.querySelector('.section-title')?sec.querySelector('.section-title').textContent:'';
+    bar.appendChild(pip);
+  });
+  document.getElementById('progressText').textContent=total?Math.round(filled/total*100)+'%':'0%';
+}
+document.addEventListener('input',updateProgress);
+document.addEventListener('change',updateProgress);
+function showToast(msg,type){
+  var t=document.getElementById('toast');t.textContent=msg;t.className='toast '+type;
+  setTimeout(function(){t.className='toast';},3500);
+}
+function getFilename(){
+  var a=(document.querySelector('[data-field="property_address"]')||{}).value||'property';
+  var d=(document.querySelector('[data-field="doc_date"]')||{}).value||new Date().toISOString().slice(0,10);
+  return 'UBS_I04_Shower_'+a.replace(/[^a-zA-Z0-9]/g,'_').substring(0,28)+'_'+d;
+}
+function buildGaps(){
+  var gaps=[];
+  function chk(f,m){
+    var e=document.querySelector('[data-field="'+f+'"]');
+    if(!e)return;
+    if(e.tagName==='SELECT'){if(e.selectedIndex<=0)gaps.push(m);}
+    else if(!e.value||!e.value.trim())gaps.push(m);
+  }
+  chk('property_address','Property address not captured \u2014 instrument cannot be linked to property.');
+  chk('glass_thickness','Glass thickness not selected \u2014 fabrication spec incomplete.');
+  chk('hardware_finish','Hardware finish not selected \u2014 non-returnable once ordered.');
+  chk('water_hardness','Water hardness not recorded \u2014 coating recommendation cannot be calibrated.');
+  var typeBoxes=['type_frameless','type_semi','type_framed','type_sliding','type_neoangle','type_walkin','type_curbless','type_steam','type_tub'];
+  var anyType=typeBoxes.some(function(f){var e=document.querySelector('[data-field="'+f+'"]');return e&&e.checked;});
+  if(!anyType)gaps.push('No enclosure type selected \u2014 scope phase structure cannot be determined.');
+  return gaps;
+}
+function openExport(){
+  var gaps=buildGaps();
+  var el=document.getElementById('exportSummary');
+  var gl=document.getElementById('gapList');
+  if(gaps.length===0){el.textContent='All key sections complete. Ready to export.';gl.style.display='none';}
+  else{el.textContent=gaps.length+' gap(s) detected \u2014 AI will flag these TBD.';
+    gl.innerHTML=gaps.map(function(g){return '<div>&#9888; '+g+'</div>';}).join('');gl.style.display='block';}
+  document.getElementById('exportOverlay').classList.add('show');
+}
+function closeExport(){document.getElementById('exportOverlay').classList.remove('show');}
+function saveJSON(){
+  var data={version:'1.0',trade:'I-04 Shower Enclosures',timestamp:new Date().toISOString(),gps:null,fields:{},radioGroups:{}};
+  if(navigator.geolocation){try{navigator.geolocation.getCurrentPosition(function(p){data.gps={lat:p.coords.latitude,lng:p.coords.longitude,accuracy:p.coords.accuracy};});}catch(e){}}
+  document.querySelectorAll('input[data-field],select[data-field],textarea[data-field]').forEach(function(el){
+    var f=el.getAttribute('data-field');
+    if(el.type==='checkbox')data.fields[f]=el.checked;
+    else if(el.type==='radio'){if(el.checked)data.fields[f]=el.value;}
+    else if(el.tagName==='SELECT')data.fields[f]={selectedIndex:el.selectedIndex,value:el.value};
+    else data.fields[f]=el.value;
+  });
+  document.querySelectorAll('input[type="radio"]:checked').forEach(function(el){if(el.name)data.radioGroups[el.name]=el.value;});
+  var fn=getFilename()+'.ubsfield';
+  var js=JSON.stringify(data,null,2);
+  closeExport();
+  var mob=/Android|iPhone|iPad|Samsung|Mobile/i.test(navigator.userAgent)||window.innerWidth<768;
+  if(!mob){
+    try{var b=new Blob([js],{type:'application/json'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(u);},1200);showToast('Saved: '+fn,'success');return;}catch(e){}
+  }
+  mobileSave(js,fn);
+}
+function mobileSave(js,fn){
+  var w=window.open('','_blank');
+  if(w){
+    var css=[
+      'body{font-family:-apple-system,sans-serif;padding:20px;background:#f5f7f9;}',
+      '.hdr{background:#3b82b6;color:#fff;padding:16px;border-radius:8px 8px 0 0;font-weight:600;font-size:15px;}',
+      '.acts{background:#fff;padding:14px 16px;border-bottom:1px solid #e0e0e0;display:flex;gap:10px;}',
+      '.btn{padding:12px 20px;border:none;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;flex:1;text-align:center;}',
+      '.bc{background:#3b82b6;color:#fff;}.be{background:#4d5d6b;color:#fff;}',
+      '.msg{padding:10px 16px;background:#e8f5e9;color:#2e7d32;font-size:13px;display:none;margin:0;}',
+      '.inst{background:#fff;padding:12px 16px;font-size:12px;color:#666;border-bottom:1px solid #e0e0e0;line-height:1.5;}',
+      '.dat{background:#fff;padding:16px;border-radius:0 0 8px 8px;overflow:auto;max-height:55vh;}',
+      'pre{font-size:10px;white-space:pre-wrap;word-break:break-all;user-select:all;-webkit-user-select:all;margin:0;}'
+    ].join('');
+    var safe=js.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    var html=[
+      '<!DOCTYPE html><html><head>',
+      '<meta charset="UTF-8">',
+      '<meta name="viewport" content="width=device-width,initial-scale=1">',
+      '<title>',fn,'</title>',
+      '<style>',css,'</style>',
+      '</head><body>',
+      '<div class="hdr">',fn,'</div>',
+      '<div class="acts">',
+      '<button class="btn bc" onclick="doCopy()">&#x1F4CB; Copy All</button>',
+      '<button class="btn be" onclick="doEmail()">&#x1F4E7; Email</button>',
+      '</div>',
+      '<div class="msg" id="msg">&#x2713; Copied! Paste into a text file and save as .ubsfield</div>',
+      '<div class="inst"><strong>Samsung / Android:</strong> Tap Copy All, open Samsung Notes or email, paste, and save as <em>',fn,'</em></div>',
+      '<div class="dat"><pre id="d">',safe,'</pre></div>',
+      '<script>',
+      'function doCopy(){',
+        'var pre=document.getElementById("d");',
+        'if(navigator.clipboard){',
+          'navigator.clipboard.writeText(pre.textContent).then(function(){',
+            'var m=document.getElementById("msg");m.style.display="block";',
+            'setTimeout(function(){m.style.display="none";},3500);',
+          '});',
+        '}else{',
+          'var r=document.createRange();r.selectNode(pre);',
+          'window.getSelection().removeAllRanges();window.getSelection().addRange(r);',
+          'document.execCommand("copy");',
+        '}',
+      '}',
+      'function doEmail(){',
+        'var subj=encodeURIComponent("UBS Field Data - ',fn,'");',
+        'var body=encodeURIComponent(document.getElementById("d").textContent);',
+        'window.location.href="mailto:?subject="+subj+"&body="+body;',
+      '}',
+      '<\/script>',
+      '</body></html>'
+    ].join('');
+    w.document.write(html);
+    w.document.close();
+    showToast('Save page opened','success');
+  } else {
+    navigator.clipboard.writeText(js).then(function(){showToast('Copied \u2014 paste into file and save as .ubsfield','success');}).catch(function(){showToast('Allow popups and try again','error');});
+  }
+}
+
+function autoGrow(e){var t=e.target||e;t.style.height='auto';t.style.height=t.scrollHeight+'px';}
+document.addEventListener('input',function(e){if(e.target.tagName==='TEXTAREA')autoGrow(e);});
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('textarea').forEach(function(t){if(t.value)autoGrow({target:t});});
+  updateProgress();
+  var dd=document.querySelector('[data-field="doc_date"]');
+  if(dd&&!dd.value){dd.value=new Date().toISOString().slice(0,10);}
+});
+var helpersOn=false;
+function toggleHelpers(){
+  helpersOn=!helpersOn;
+  document.body.classList.toggle('helpers-visible',helpersOn);
+  var b=document.getElementById('helperBtn');
+  b.textContent=helpersOn?'Hide Helpers':'Show Helpers';
+  b.classList.toggle('active',helpersOn);
+}
+function updateProgress(){
+  var secs=document.querySelectorAll('.section-block');
+  var bar=document.getElementById('progressBar');
+  bar.innerHTML='';
+  var total=0,filled=0;
+  secs.forEach(function(sec){
+    var inp=sec.querySelectorAll('input[data-field],select[data-field],textarea[data-field]');
+    var secFilled=false;
+    inp.forEach(function(i){
+      if(i.type==='checkbox'||i.type==='radio'){total++;if(i.checked){secFilled=true;filled++;}}
+      else if(i.tagName==='SELECT'){total++;if(i.selectedIndex>0){secFilled=true;filled++;}}
+      else{total++;if(i.value&&i.value.trim()){secFilled=true;filled++;}}
+    });
+    var pip=document.createElement('div');
+    pip.className='progress-pip'+(secFilled?' filled':'');
+    pip.title=sec.querySelector('.section-title')?sec.querySelector('.section-title').textContent:'';
+    bar.appendChild(pip);
+  });
+  document.getElementById('progressText').textContent=total?Math.round(filled/total*100)+'%':'0%';
+}
+document.addEventListener('input',updateProgress);
+document.addEventListener('change',updateProgress);
+function showToast(msg,type){
+  var t=document.getElementById('toast');t.textContent=msg;t.className='toast '+type;
+  setTimeout(function(){t.className='toast';},3500);
+}
+function getFilename(){
+  var a=(document.querySelector('[data-field="property_address"]')||{}).value||'property';
+  var d=(document.querySelector('[data-field="doc_date"]')||{}).value||new Date().toISOString().slice(0,10);
+  return 'UBS_I04_Shower_'+a.replace(/[^a-zA-Z0-9]/g,'_').substring(0,28)+'_'+d;
+}
+function buildGaps(){
+  var gaps=[];
+  function chk(f,m){
+    var e=document.querySelector('[data-field="'+f+'"]');
+    if(!e)return;
+    if(e.tagName==='SELECT'){if(e.selectedIndex<=0)gaps.push(m);}
+    else if(!e.value||!e.value.trim())gaps.push(m);
+  }
+  chk('property_address','Property address not captured \u2014 instrument cannot be linked to property.');
+  chk('glass_thickness','Glass thickness not selected \u2014 fabrication spec incomplete.');
+  chk('hardware_finish','Hardware finish not selected \u2014 non-returnable once ordered.');
+  chk('water_hardness','Water hardness not recorded \u2014 coating recommendation cannot be calibrated.');
+  var typeBoxes=['type_frameless','type_semi','type_framed','type_sliding','type_neoangle','type_walkin','type_curbless','type_steam','type_tub'];
+  var anyType=typeBoxes.some(function(f){var e=document.querySelector('[data-field="'+f+'"]');return e&&e.checked;});
+  if(!anyType)gaps.push('No enclosure type selected \u2014 scope phase structure cannot be determined.');
+  return gaps;
+}
+function openExport(){
+  var gaps=buildGaps();
+  var el=document.getElementById('exportSummary');
+  var gl=document.getElementById('gapList');
+  if(gaps.length===0){el.textContent='All key sections complete. Ready to export.';gl.style.display='none';}
+  else{el.textContent=gaps.length+' gap(s) detected \u2014 AI will flag these TBD.';
+    gl.innerHTML=gaps.map(function(g){return '<div>&#9888; '+g+'</div>';}).join('');gl.style.display='block';}
+  document.getElementById('exportOverlay').classList.add('show');
+}
+function closeExport(){document.getElementById('exportOverlay').classList.remove('show');}
+function saveJSON(){
+  var data={version:'1.0',trade:'I-04 Shower Enclosures',timestamp:new Date().toISOString(),gps:null,fields:{},radioGroups:{}};
+  if(navigator.geolocation){try{navigator.geolocation.getCurrentPosition(function(p){data.gps={lat:p.coords.latitude,lng:p.coords.longitude,accuracy:p.coords.accuracy};});}catch(e){}}
+  document.querySelectorAll('input[data-field],select[data-field],textarea[data-field]').forEach(function(el){
+    var f=el.getAttribute('data-field');
+    if(el.type==='checkbox')data.fields[f]=el.checked;
+    else if(el.type==='radio'){if(el.checked)data.fields[f]=el.value;}
+    else if(el.tagName==='SELECT')data.fields[f]={selectedIndex:el.selectedIndex,value:el.value};
+    else data.fields[f]=el.value;
+  });
+  document.querySelectorAll('input[type="radio"]:checked').forEach(function(el){if(el.name)data.radioGroups[el.name]=el.value;});
+  var fn=getFilename()+'.ubsfield';
+  var js=JSON.stringify(data,null,2);
+  closeExport();
+  var mob=/Android|iPhone|iPad|Samsung|Mobile/i.test(navigator.userAgent)||window.innerWidth<768;
+  if(!mob){
+    try{var b=new Blob([js],{type:'application/json'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(u);},1200);showToast('Saved: '+fn,'success');return;}catch(e){}
+  }
+  mobileSave(js,fn);
+}
+function mobileSave(js,fn){
+  var w=window.open('','_blank');
+  if(w){
+    var H=['<!DOCTYPE html><html><head>',
+      '<meta charset="UTF-8">',
+      '<title>',fn,'</title>',
+      '<style>body{font-family:-apple-system,sans-serif;padding:20px;background:#f5f7f9}',
+      '.hdr{background:#3b82b6;color:#fff;padding:16px;border-radius:8px 8px 0 0;font-weight:600;font-size:15px}',
+      '.acts{background:#fff;padding:14px 16px;border-bottom:1px solid #ddd;display:flex;gap:10px}',
+      '.btn{padding:12px 20px;border:none;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;flex:1;text-align:center}',
+      '.bc{background:#3b82b6;color:#fff}.be{background:#4d5d6b;color:#fff}',
+      '.msg{padding:10px 16px;background:#e8f5e9;color:#2e7d32;font-size:13px;display:none;margin:0}',
+      '.inst{background:#fff;padding:12px 16px;font-size:12px;color:#666;border-bottom:1px solid #ddd;line-height:1.5}',
+      '.dat{background:#fff;padding:16px;border-radius:0 0 8px 8px;overflow:auto;max-height:55vh}',
+      'pre{font-size:10px;white-space:pre-wrap;word-break:break-all;user-select:all;-webkit-user-select:all;margin:0}',
+      '</style></head><body>',
+      '<div class="hdr">',fn,'</div>',
+      '<div class="acts">',
+      '<button class="btn bc" onclick="doCopy()">Copy All</button>',
+      '<button class="btn be" onclick="doEmail()">Email</button>',
+      '</div>',
+      '<div class="msg" id="msgBox">Copied! Paste into a text file and save as .ubsfield</div>',
+      '<div class="inst">Samsung/Android: Tap Copy All, open Notes, paste, save as ',fn,'</div>',
+      '<div class="dat"><pre id="dataBox">',js.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'),'</pre></div>',
+      '<sc'+'ript>',
+      'function doCopy(){var el=document.getElementById("dataBox");navigator.clipboard&&navigator.clipboard.writeText(el.textContent).then(function(){var m=document.getElementById("msgBox");m.style.display="block";setTimeout(function(){m.style.display="none";},3000);}).catch(function(){var r=document.createRange();r.selectNode(el);window.getSelection().removeAllRanges();window.getSelection().addRange(r);document.execCommand("copy");});}',
+      'function doEmail(){var txt=document.getElementById("dataBox").textContent;window.location.href="mailto:?subject=UBS%20Field%20Data%20-%20"+encodeURIComponent(document.title)+"&body="+encodeURIComponent(txt);}',
+      '<'+'/sc'+'ript></body></html>'
+    ];
+    w.document.write(H.join(''));w.document.close();showToast('Save page opened','success');
+  } else {
+    navigator.clipboard.writeText(js).then(function(){showToast('Copied - paste and save as .ubsfield','success');}).catch(function(){showToast('Allow popups and try again','error');});
+  }
+}
+function loadFromFile(ev){
+  var f=ev.target.files[0];if(!f)return;
+  var r=new FileReader();
+  r.onload=function(e){
+    try{
+      var d=JSON.parse(e.target.result);
+      if(d.fields){Object.keys(d.fields).forEach(function(fid){
+        var el=document.querySelector('[data-field="'+fid+'"]');if(!el)return;
+        var v=d.fields[fid];
+        if(el.type==='checkbox')el.checked=!!v;
+        else if(el.type==='radio')el.checked=(el.value===v);
+        else if(el.tagName==='SELECT'){if(typeof v==='object'&&v.selectedIndex!==undefined)el.selectedIndex=v.selectedIndex;else el.value=v||'';}
+        else{el.value=v||'';}
+      });}
+      if(d.radioGroups){Object.keys(d.radioGroups).forEach(function(n){var rb=document.querySelector('input[type="radio"][name="'+n+'"][value="'+d.radioGroups[n]+'"]');if(rb)rb.checked=true;});}
+      document.querySelectorAll('textarea').forEach(function(t){if(t.value)autoGrow({target:t});});
+      updateProgress();showToast('Loaded: '+f.name,'success');
+    }catch(err){showToast('Load error: '+err.message,'error');}
+  };
+  r.readAsText(f);ev.target.value='';
+}
+function clearAll(){
+  if(!confirm('Clear ALL data from this form? This cannot be undone.'))return;
+  document.querySelectorAll('input[data-field],textarea[data-field]').forEach(function(el){
+    if(el.type==='checkbox'||el.type==='radio')el.checked=false;else el.value='';
+  });
+  document.querySelectorAll('select[data-field]').forEach(function(el){el.selectedIndex=0;});
+  document.querySelectorAll('input[type="radio"]').forEach(function(el){el.checked=false;});
+  document.querySelectorAll('[id$="_extras"]').forEach(function(c){c.innerHTML='';});
+  updateProgress();showToast('All data cleared','success');
+}
+window.addEventListener('scroll',function(){
+  var secs=document.querySelectorAll('.section-block');
+  var links=document.querySelectorAll('.section-nav a');
+  var cur='';
+  secs.forEach(function(s){if(window.scrollY>=s.offsetTop-130)cur=s.id;});
+  links.forEach(function(l){l.classList.toggle('active',l.getAttribute('href')==='#'+cur);});
+});
+var _ac=0;
+function addItem(cid,lbl){
+  _ac++;var c=document.getElementById(cid);if(!c)return;
+  var div=document.createElement('div');div.className='added-item';
+  var hdr=document.createElement('div');hdr.style.cssText='display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;';
+  var l=document.createElement('span');l.className='field-label';l.textContent=lbl+' (Added)';
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.onclick=function(){div.remove();updateProgress();};
+  hdr.appendChild(l);hdr.appendChild(rm);
+  var ta=document.createElement('textarea');ta.setAttribute('data-field','ai_'+cid+'_'+_ac);ta.placeholder='Enter details';ta.rows=2;ta.style.cssText='resize:vertical;min-height:44px;width:100%;';ta.addEventListener('input',function(e){autoGrow(e);});
+  div.appendChild(hdr);div.appendChild(ta);c.appendChild(div);updateProgress();
+}
+function addScopeRow(cid){
+  _ac++;var id=_ac;var c=document.getElementById(cid);if(!c)return;
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:10px;align-items:flex-start;';
+  var chk=document.createElement('input');chk.type='checkbox';chk.setAttribute('data-field','asc_'+id+'_chk');chk.style.cssText='width:auto;accent-color:var(--copper);margin-top:10px;flex-shrink:0;';
+  var mid=document.createElement('div');mid.style.cssText='flex:1;';
+  var lbl=document.createElement('div');lbl.className='field-label';lbl.textContent='Custom Scope Item';
+  var ta1=document.createElement('textarea');ta1.setAttribute('data-field','asc_'+id+'_item');ta1.placeholder='Scope item description';ta1.rows=1;ta1.style.cssText='margin-bottom:6px;resize:vertical;min-height:30px;width:100%;';ta1.addEventListener('input',function(e){autoGrow(e);});
+  var ta2=document.createElement('textarea');ta2.setAttribute('data-field','asc_'+id+'_note');ta2.placeholder='Notes / specifications for this item';ta2.rows=2;ta2.style.cssText='resize:vertical;min-height:40px;width:100%;';ta2.addEventListener('input',function(e){autoGrow(e);});
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};
+  mid.appendChild(lbl);mid.appendChild(ta1);mid.appendChild(ta2);
+  wrap.appendChild(chk);wrap.appendChild(mid);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+function addEnclosureCard(){
+  _ac++;var id='e'+Date.now();
+  var lc=0;document.querySelectorAll('.unit-card[id^="encCard_"]').forEach(function(){lc++;});
+  var rn=lc+1;
+  var container=document.getElementById('enclosureCards');if(!container)return;
+  var configOpts=['Alcove (3 walls)','Corner (2 walls, 2 glass panels)','Neo-Angle (corner, angled door)','Walk-In / Open Entry','Curbless / Zero-Threshold','Tub Surround','Steam Shower','Custom'];
+  var typeOpts=['Frameless \u2014 Pivot Door','Frameless \u2014 Hinged Door','Frameless \u2014 Fixed Panel Only','Semi-Frameless','Framed','Sliding / Bypass','Bi-Fold'];
+  var swingOpts=['In','Out','Both / Reversible','N/A \u2014 Fixed'];
+  var thickOpts=['3/8" Tempered','1/2" Tempered','TBD'];
+  var glassOpts=['Clear','Low-Iron / Ultra-Clear','Frosted','Rain','Patterned'];
+  var hwOpts=['Brushed Nickel','Matte Black','Chrome','Brushed Gold','Oil-Rubbed Bronze','Satin Brass'];
+  var coatOpts=['ShowerGuard (factory)','EnduroShield (field)','Diamon-Fusion (field)','ClearShield (field)','No Coating','TBD'];
+  var curbOpts=['Curb (raised threshold)','Curbless / Zero-Threshold','Tub Deck'];
+  var removeOpts=['Yes \u2014 remove existing','No \u2014 new construction','Partial removal'];
+  var tileOpts=['Complete and cured \u2713','In progress \u2014 not ready','Not started','Unknown'];
+  function mkSel(f,opts,defLabel){var s=document.createElement('select');s.setAttribute('data-field',f);var o=document.createElement('option');o.value='';o.textContent=defLabel||'-- Select --';s.appendChild(o);opts.forEach(function(op){var e=document.createElement('option');e.value=op;e.textContent=op;s.appendChild(e);});return s;}
+  function mkTA(f,ph){var t=document.createElement('textarea');t.setAttribute('data-field',f);t.rows=1;t.placeholder=ph||'';t.style.cssText='min-height:34px;resize:vertical;overflow:hidden;';t.addEventListener('input',function(e){autoGrow(e);});return t;}
+  function mkNum(f,ph){var i=document.createElement('input');i.type='number';i.setAttribute('data-field',f);i.placeholder=ph||'';return i;}
+  function mkCell(cls,lbl,el){var d=document.createElement('div');d.className='card-cell '+cls;var l=document.createElement('div');l.className='card-label';l.textContent=lbl;d.appendChild(l);d.appendChild(el);return d;}
+  var card=document.createElement('div');card.className='unit-card';card.id='encCard_'+id;
+  var hdr=document.createElement('div');hdr.className='unit-card-header';
+  var numSpan=document.createElement('span');numSpan.className='unit-card-num';
+  var numIn=document.createElement('input');numIn.type='text';numIn.value=rn;numIn.setAttribute('data-field',id+'_num');numIn.style.cssText='width:32px;border:none;border-bottom:1px solid var(--field-border);background:transparent;font-size:12px;font-weight:600;color:var(--copper);padding:0 2px;';
+  numIn.style.fontFamily='IBM Plex Mono,monospace';
+  numSpan.appendChild(document.createTextNode('Enclosure #'));numSpan.appendChild(numIn);
+  var rm=document.createElement('button');rm.className='remove-item-btn no-print';rm.innerHTML='&times;';rm.onclick=function(){card.remove();updateProgress();};
+  hdr.appendChild(numSpan);hdr.appendChild(rm);
+  var body=document.createElement('div');body.className='unit-card-body';
+  var r1=document.createElement('div');r1.className='card-row';
+  r1.appendChild(mkCell('w-lg','Location / Bathroom',mkTA(id+'_loc','e.g. Master Bath, Guest Bath 2nd Fl, Pool Shower')));
+  r1.appendChild(mkCell('w-md','Configuration',mkSel(id+'_config',configOpts)));
+  r1.appendChild(mkCell('w-md','Enclosure Type',mkSel(id+'_type',typeOpts)));
+  r1.appendChild(mkCell('w-xs','Door Swing',mkSel(id+'_swing',swingOpts,'--')));
+  var r2=document.createElement('div');r2.className='card-row';
+  r2.appendChild(mkCell('w-sm','Opening Width (in)',mkNum(id+'_w','e.g. 60')));
+  r2.appendChild(mkCell('w-sm','Height (in)',mkNum(id+'_h','e.g. 76')));
+  r2.appendChild(mkCell('w-sm','Glass Thickness',mkSel(id+'_thick',thickOpts,'--')));
+  r2.appendChild(mkCell('w-sm','Glass Visual',mkSel(id+'_glass',glassOpts,'--')));
+  r2.appendChild(mkCell('w-md','Hardware Finish',mkSel(id+'_hw',hwOpts,'--')));
+  r2.appendChild(mkCell('w-md','Protective Coating',mkSel(id+'_coat',coatOpts,'--')));
+  var r3=document.createElement('div');r3.className='card-row';
+  r3.appendChild(mkCell('w-md','Curb or Curbless?',mkSel(id+'_curb',curbOpts,'--')));
+  r3.appendChild(mkCell('w-md','Existing to Remove?',mkSel(id+'_remove',removeOpts,'--')));
+  r3.appendChild(mkCell('w-md','Tile Status',mkSel(id+'_tile',tileOpts,'--')));
+  r3.appendChild(mkCell('w-lg','Notes / Special Conditions',mkTA(id+'_notes','e.g. Out-of-plumb left wall 3/8 in., niche cutout on fixed panel, towel bar requested')));
+  body.appendChild(r1);body.appendChild(r2);body.appendChild(r3);
+  card.appendChild(hdr);card.appendChild(body);
+  container.appendChild(card);updateProgress();
+}
+function addRespRow(){
+  _ac++;var n='ar_'+_ac;var c=document.getElementById('s08_resp_extras');if(!c)return;
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:10px;align-items:center;flex-wrap:wrap;';
+  var ta=document.createElement('textarea');ta.setAttribute('data-field',n+'_item');ta.placeholder='Responsibility item description';ta.rows=1;ta.style.cssText='flex:1;min-width:180px;resize:vertical;min-height:30px;';ta.addEventListener('input',function(e){autoGrow(e);});
+  var bw=document.createElement('div');bw.style.cssText='display:flex;gap:10px;align-items:center;flex-wrap:wrap;flex-shrink:0;';
+  ['contractor','owner','shared'].forEach(function(v){
+    var lbl=document.createElement('label');lbl.style.cssText='font-size:12px;white-space:nowrap;display:flex;align-items:center;gap:5px;';
+    var rb=document.createElement('input');rb.type='radio';rb.name=n;rb.value=v;rb.style.cssText='width:auto;accent-color:var(--copper);';
+    lbl.appendChild(rb);lbl.appendChild(document.createTextNode(v.charAt(0).toUpperCase()+v.slice(1)));
+    bw.appendChild(lbl);
+  });
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(ta);wrap.appendChild(bw);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+function addClarityRow(){
+  _ac++;var id=_ac;var c=document.getElementById('s09_clarity_extras');if(!c)return;
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:10px;align-items:center;flex-wrap:wrap;';
+  var ta=document.createElement('textarea');ta.setAttribute('data-field','acl_'+id+'_item');ta.placeholder='Line item description';ta.rows=1;ta.style.cssText='flex:1;min-width:160px;resize:vertical;min-height:30px;';ta.addEventListener('input',function(e){autoGrow(e);});
+  var bw=document.createElement('div');bw.style.cssText='display:flex;gap:12px;align-items:center;flex-wrap:wrap;flex-shrink:0;';
+  [{v:'i',l:'Incl.'},{v:'e',l:'Excl.'},{v:'o',l:'Owner'},{v:'co',l:'C.O.'}].forEach(function(t){
+    var lbl=document.createElement('label');lbl.style.cssText='font-size:11px;white-space:nowrap;display:flex;align-items:center;gap:5px;';
+    var chk=document.createElement('input');chk.type='checkbox';chk.setAttribute('data-field','acl_'+id+'_'+t.v);chk.style.cssText='width:auto;accent-color:var(--copper);';
+    lbl.appendChild(chk);lbl.appendChild(document.createTextNode(t.l));bw.appendChild(lbl);
+  });
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(ta);wrap.appendChild(bw);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+function addBidRow(){
+  _ac++;var id=_ac;var c=document.getElementById('s11_bid_extras');if(!c)return;
+  var div=document.createElement('div');div.className='added-item';
+  var lbl=document.createElement('div');lbl.className='field-label';lbl.textContent='Custom Comparison Row';lbl.style.marginBottom='8px';
+  var row=document.createElement('div');row.style.cssText='display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start;';
+  function mkTA(f,ph){var t=document.createElement('textarea');t.setAttribute('data-field',f);t.placeholder=ph||'';t.rows=1;t.style.cssText='flex:1;min-width:120px;resize:vertical;min-height:28px;';t.addEventListener('input',function(e){autoGrow(e);});return t;}
+  row.appendChild(mkTA('abd_'+id+'_item','Item label'));
+  row.appendChild(mkTA('abd_'+id+'_b1','Bid 1 response'));
+  row.appendChild(mkTA('abd_'+id+'_b2','Bid 2 response'));
+  row.appendChild(mkTA('abd_'+id+'_b3','Bid 3 response'));
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};
+  row.appendChild(rm);div.appendChild(lbl);div.appendChild(row);c.appendChild(div);updateProgress();
+}
+function addPhotoItem(){
+  _ac++;var id=_ac;var c=document.getElementById('s13_photo_extras');if(!c)return;
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:10px;align-items:flex-start;';
+  var chk=document.createElement('input');chk.type='checkbox';chk.setAttribute('data-field','aph_'+id+'_chk');chk.style.cssText='width:auto;accent-color:var(--copper);margin-top:8px;flex-shrink:0;';
+  var ta=document.createElement('textarea');ta.setAttribute('data-field','aph_'+id+'_desc');ta.placeholder='Photo description \u2014 what to capture and why';ta.rows=1;ta.style.cssText='flex:1;resize:vertical;min-height:34px;overflow:hidden;';ta.addEventListener('input',function(e){autoGrow(e);});
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(chk);wrap.appendChild(ta);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+
+</script>
+</body></html>

@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teleprompter Consejos DOPL en Español | UtahBidScopes.com</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:#1b3a5c; --orange:#e8750a; --green:#1e7a4a; --red:#c0392b;
+    --bg:#0d1117; --text-bright:#fff; --text-dim:#8fa3bc;
+    --border:#2a3a4a; --panel:#141c26;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { height: 100%; }
+  body { background: var(--bg); color: var(--text-bright); font-family: 'Barlow', sans-serif; height: 100%; overflow: hidden; user-select: none; }
+
+  /* SETUP */
+  #setup-screen { position: fixed; inset: 0; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 100; padding: 20px; }
+  .setup-logo { width: 52px; height: 52px; background: var(--orange); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 22px; color: #fff; margin-bottom: 14px; }
+  .setup-brand { font-family: 'Barlow Condensed', sans-serif; font-size: 15px; font-weight: 700; color: var(--text-dim); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 28px; }
+  .setup-title { font-family: 'Barlow Condensed', sans-serif; font-size: 40px; font-weight: 900; color: #fff; text-transform: uppercase; text-align: center; line-height: 1; margin-bottom: 6px; }
+  .setup-title span { color: var(--orange); }
+  .setup-sub { font-size: 14px; color: var(--text-dim); text-align: center; margin-bottom: 36px; }
+  .setup-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%; max-width: 700px; margin-bottom: 28px; }
+  .setup-card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; cursor: pointer; transition: all .2s; }
+  .setup-card:hover { border-color: var(--orange); }
+  .setup-card.selected { border-color: var(--orange); background: rgba(232,117,10,.1); }
+  .setup-card h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 800; text-transform: uppercase; margin-bottom: 6px; color: #fff; }
+  .setup-card p { font-size: 12.5px; color: var(--text-dim); line-height: 1.5; }
+  .setup-card .icon { font-size: 28px; margin-bottom: 8px; }
+  .setup-selects { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-bottom: 28px; }
+  .select-group { display: flex; flex-direction: column; gap: 5px; }
+  .select-group label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--text-dim); }
+  select { background: var(--panel); border: 1px solid var(--border); border-radius: 6px; color: #fff; font-family: 'Barlow', sans-serif; font-size: 13px; padding: 8px 12px; outline: none; cursor: pointer; }
+  select:focus { border-color: var(--orange); }
+  .start-btn { background: var(--orange); color: #fff; border: none; border-radius: 8px; font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; padding: 14px 48px; cursor: pointer; transition: background .15s; }
+  .start-btn:hover { background: #d06000; }
+
+  /* PROMPTER */
+  #prompt-screen { display: none; position: fixed; inset: 0; flex-direction: column; }
+  .top-bar { background: rgba(0,0,0,0.7); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); padding: 10px 20px; display: flex; align-items: center; gap: 14px; flex-shrink: 0; z-index: 10; }
+  .top-brand { font-family: 'Barlow Condensed', sans-serif; font-size: 14px; font-weight: 800; color: var(--text-dim); }
+  .top-brand span { color: var(--orange); }
+  .top-tip-info { font-family: 'Barlow Condensed', sans-serif; font-size: 17px; font-weight: 700; color: #fff; text-transform: uppercase; flex: 1; }
+  .top-tip-info .tip-num { color: var(--orange); }
+  .top-controls { display: flex; gap: 8px; align-items: center; }
+  .ctrl-btn { background: var(--panel); border: 1px solid var(--border); border-radius: 5px; color: #fff; font-family: 'Barlow Condensed', sans-serif; font-size: 14px; font-weight: 700; text-transform: uppercase; padding: 6px 14px; cursor: pointer; transition: all .13s; white-space: nowrap; }
+  .ctrl-btn:hover { border-color: var(--orange); color: var(--orange); }
+  .speed-wrap { display: flex; align-items: center; gap: 6px; }
+  .speed-label { font-size: 11px; color: var(--text-dim); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+  input[type=range] { width: 80px; accent-color: var(--orange); cursor: pointer; }
+  .speed-val { font-size: 11px; color: var(--orange); font-weight: 700; min-width: 24px; }
+  .toggle { width: 36px; height: 20px; background: var(--border); border-radius: 10px; cursor: pointer; position: relative; transition: background .2s; flex-shrink: 0; }
+  .toggle.on { background: var(--orange); }
+  .toggle::after { content: ''; width: 16px; height: 16px; background: #fff; border-radius: 50%; position: absolute; top: 2px; left: 2px; transition: left .2s; }
+  .toggle.on::after { left: 18px; }
+  .reading-guide-line { position: fixed; left: 0; right: 0; z-index: 5; pointer-events: none; display: none; }
+  .reading-guide-line.show { display: block; }
+  .scroll-area { flex: 1; overflow-y: auto; overflow-x: hidden; scroll-behavior: smooth; }
+  .scroll-area::-webkit-scrollbar { width: 6px; }
+  .scroll-area::-webkit-scrollbar-track { background: transparent; }
+  .scroll-area::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  .scroll-area.mirrored { transform: scaleX(-1); }
+  .scroll-area.mirrored .prompt-text { transform: scaleX(-1); }
+  .prompt-content { padding: 60vh 10vw 70vh; }
+  .section-label { display: inline-block; font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; padding: 4px 12px; border-radius: 3px; margin-bottom: 14px; }
+  .sl-hook  { background: rgba(232,117,10,.2); color: var(--orange); border: 1px solid rgba(232,117,10,.4); }
+  .sl-body  { background: rgba(27,58,92,.5); color: #7aabdd; border: 1px solid rgba(74,143,196,.3); }
+  .sl-cta   { background: rgba(30,122,74,.2); color: #6fcc9a; border: 1px solid rgba(30,122,74,.4); }
+  .script-block { margin-bottom: 80px; }
+  .script-header { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 28px; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .script-num-badge { font-family: 'Barlow Condensed', sans-serif; font-size: 48px; font-weight: 900; color: var(--orange); line-height: 1; flex-shrink: 0; min-width: 64px; }
+  .script-meta { flex: 1; }
+  .script-title { font-family: 'Barlow Condensed', sans-serif; font-size: 32px; font-weight: 900; text-transform: uppercase; color: #fff; line-height: 1.1; margin-bottom: 8px; }
+  .script-meta-row { display: flex; gap: 12px; flex-wrap: wrap; font-size: 11px; color: var(--text-dim); font-weight: 500; text-transform: uppercase; letter-spacing: 1px; }
+  .script-meta-row .law-tag { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; color: var(--text-dim); background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); padding: 2px 8px; border-radius: 3px; }
+  .prompt-text { font-family: 'Barlow', sans-serif; font-weight: 500; line-height: 1.7; color: rgba(255,255,255,0.92); letter-spacing: 0.01em; }
+  .prompt-para { margin-bottom: 1.2em; }
+  .prompt-para:last-child { margin-bottom: 0; }
+  .script-divider { text-align: center; margin: 60px 0; display: flex; align-items: center; gap: 20px; }
+  .script-divider::before, .script-divider::after { content: ''; flex: 1; height: 1px; background: rgba(255,255,255,0.06); }
+  .script-divider span { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: rgba(255,255,255,0.15); }
+  .bottom-bar { background: rgba(0,0,0,0.8); backdrop-filter: blur(10px); border-top: 1px solid var(--border); padding: 10px 20px; display: flex; align-items: center; gap: 14px; flex-shrink: 0; z-index: 10; }
+  .nav-prev, .nav-next { background: var(--panel); border: 1px solid var(--border); border-radius: 5px; color: #fff; font-family: 'Barlow Condensed', sans-serif; font-size: 15px; font-weight: 700; text-transform: uppercase; padding: 8px 20px; cursor: pointer; transition: all .13s; }
+  .nav-prev:hover { border-color: #7aabdd; color: #7aabdd; }
+  .nav-next:hover { border-color: var(--orange); color: var(--orange); }
+  .nav-prev:disabled, .nav-next:disabled { opacity: .3; cursor: default; }
+  .progress-track { flex: 1; height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--orange); border-radius: 2px; transition: width .3s; }
+  .progress-label { font-size: 12px; color: var(--text-dim); white-space: nowrap; }
+  .play-btn { width: 44px; height: 44px; border-radius: 50%; background: var(--orange); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; transition: background .13s; flex-shrink: 0; }
+  .play-btn:hover { background: #d06000; }
+
+  /* Font sizes */
+  .font-xs .prompt-text { font-size: 18px; }
+  .font-sm .prompt-text { font-size: 22px; }
+  .font-md .prompt-text { font-size: 28px; }
+  .font-lg .prompt-text { font-size: 36px; }
+  .font-xl .prompt-text { font-size: 44px; }
+  .font-xs .script-title { font-size: 22px; }
+  .font-sm .script-title { font-size: 26px; }
+  .font-md .script-title { font-size: 32px; }
+  .font-lg .script-title { font-size: 40px; }
+  .font-xl .script-title { font-size: 48px; }
+
+  /* Themes */
+  body.theme-white { background: #f0f4f7; }
+  body.theme-white .prompt-text { color: #1a2535; }
+  body.theme-white .top-bar, body.theme-white .bottom-bar { background: rgba(240,244,247,.9); }
+  body.theme-white .script-title { color: #1b3a5c; }
+  body.theme-amber { background: #1a1000; }
+  body.theme-amber .prompt-text { color: #ffe0a0; }
+
+  .kb-hint { position: fixed; bottom: 70px; right: 20px; z-index: 20; background: rgba(0,0,0,0.6); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; font-size: 11px; color: var(--text-dim); line-height: 1.8; opacity: 0; transition: opacity .3s; pointer-events: none; }
+  .kb-hint.show { opacity: 1; }
+  .kb-hint kbd { background: var(--border); border-radius: 3px; padding: 1px 5px; font-family: monospace; font-size: 10px; color: #fff; }
+
+  @media(max-width:600px) {
+    .setup-grid { grid-template-columns: 1fr; }
+    .hide-mobile { display: none !important; }
+    .prompt-content { padding: 50vh 5vw 70vh; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SETUP -->
+<div id="setup-screen">
+  <div class="setup-logo">UBS</div>
+  <div class="setup-brand">UtahBidScopes.com &nbsp;·&nbsp; UtahHomeAndGarden.com</div>
+  <h1 class="setup-title">Teleprompter<br><span>Consejos DOPL</span></h1>
+  <p class="setup-sub">35 guiones de video en español · Elige tu modo y configuración, luego empieza a grabar</p>
+
+  <div class="setup-grid">
+    <div class="setup-card selected" id="mode-auto" onclick="selectMode('auto')">
+      <div class="icon">▶️</div>
+      <h3>Desplazamiento Automático</h3>
+      <p>El guión se desplaza automáticamente a la velocidad elegida. Manos libres — ideal para grabar frente a la cámara.</p>
+    </div>
+    <div class="setup-card" id="mode-manual" onclick="selectMode('manual')">
+      <div class="icon">👆</div>
+      <h3>Manual / Toque</h3>
+      <p>Toque la pantalla o presione la barra espaciadora para avanzar párrafo a párrafo. Control total.</p>
+    </div>
+  </div>
+
+  <div class="setup-selects">
+    <div class="select-group">
+      <label>Consejo Inicial #</label>
+      <select id="sel-start">
+        <option value="0">Consejo 1 — ¿Verificó la Licencia de Su Sub?</option>
+        <option value="1">Consejo 2 — La Regla de los $3,000</option>
+        <option value="2">Consejo 3 — ¿Qué Pasa Si Su Licencia Vence?</option>
+        <option value="3">Consejo 4 — El COI</option>
+        <option value="4">Consejo 5 — Comp. al Trabajador $1K/Día</option>
+        <option value="5">Consejo 6 — Aviso Preliminar 20 Días</option>
+        <option value="6">Consejo 7 — Su Número de Licencia va en Todo</option>
+        <option value="7">Consejo 8 — Responsabilidad Oculta del CG</option>
+        <option value="8">Consejo 9 — Órdenes de Paro de Obra</option>
+        <option value="9">Consejo 10 — Órdenes de Cambio por Escrito</option>
+        <option value="10">Consejo 11 — ¿Quién Puede Tramitar un Permiso?</option>
+        <option value="11">Consejo 12 — Calificador de Registro</option>
+        <option value="12">Consejo 13 — Exención de Propietario Único</option>
+        <option value="13">Consejo 14 — Lo Que DOPL Puede Hacer</option>
+        <option value="14">Consejo 15 — 4 Tipos de Exenciones de Gravamen</option>
+        <option value="15">Consejo 16 — Responsabilidad Escalera Arriba</option>
+        <option value="16">Consejo 17 — Verificar en 30 Segundos</option>
+        <option value="17">Consejo 18 — Conservación de Registros</option>
+        <option value="18">Consejo 19 — Aviso de Inicio</option>
+        <option value="19">Consejo 20 — Regla del 50% de Depósito</option>
+        <option value="20">Consejo 21 — Reglas de Publicidad</option>
+        <option value="21">Consejo 22 — Electricistas: Dos Licencias</option>
+        <option value="22">Consejo 23 — Límites de la Licencia S370</option>
+        <option value="23">Consejo 24 — Edificios Pre-1980</option>
+        <option value="24">Consejo 25 — Blue Stakes 811</option>
+        <option value="25">Consejo 26 — Proceso de Quejas DOPL</option>
+        <option value="26">Consejo 27 — Cláusula de Derechos de Gravamen</option>
+        <option value="27">Consejo 28 — Plazos Residencial vs. Comercial</option>
+        <option value="28">Consejo 29 — Conducta No Profesional</option>
+        <option value="29">Consejo 30 — La Trampa del Propietario Único</option>
+        <option value="30">Consejo 31 — Aviso de Inicio y SU Plazo</option>
+        <option value="31">Consejo 32 — ¿Puede el Propietario Tramitar el Permiso?</option>
+        <option value="32">Consejo 33 — Período de Gracia de Renovación DOPL</option>
+        <option value="33">Consejo 34 — Requisito de Asegurado Adicional</option>
+        <option value="34">Consejo 35 — ¿Qué Hace Anulable un Contrato?</option>
+      </select>
+    </div>
+    <div class="select-group">
+      <label>Tamaño de Fuente</label>
+      <select id="sel-font">
+        <option value="font-sm">Pequeño</option>
+        <option value="font-md" selected>Mediano</option>
+        <option value="font-lg">Grande</option>
+        <option value="font-xl">Extra Grande</option>
+      </select>
+    </div>
+    <div class="select-group">
+      <label>Tema</label>
+      <select id="sel-theme">
+        <option value="">Oscuro (predeterminado)</option>
+        <option value="theme-white">Claro / Blanco</option>
+        <option value="theme-amber">Ámbar / Cálido</option>
+      </select>
+    </div>
+    <div class="select-group">
+      <label>Mostrar Guiones</label>
+      <select id="sel-view">
+        <option value="single">Uno a la vez</option>
+        <option value="all">Todos desplazando</option>
+      </select>
+    </div>
+  </div>
+
+  <button class="start-btn" onclick="startPrompter()">▶ Iniciar Teleprompter</button>
+  <p style="font-size:11px;color:rgba(255,255,255,0.25);margin-top:14px;">Atajos de teclado disponibles durante el uso &nbsp;·&nbsp; Presione Esc para volver a la configuración</p>
+</div>
+
+<!-- PROMPTER SCREEN -->
+<div id="prompt-screen">
+  <div class="reading-guide-line" id="readingGuide" style="top:50%;height:3px;background:linear-gradient(90deg,transparent 0%,rgba(232,117,10,0.3) 20%,rgba(232,117,10,0.5) 50%,rgba(232,117,10,0.3) 80%,transparent 100%);"></div>
+
+  <div class="top-bar">
+    <div class="top-brand">Utah<span>BidScopes</span> Consejos DOPL</div>
+    <div class="top-tip-info" id="currentTipInfo"><span class="tip-num">CONSEJO #01</span> &nbsp; ¿Verificó la Licencia de Su Sub?</div>
+    <div class="top-controls">
+      <div class="speed-wrap hide-mobile" id="speedWrap">
+        <span class="speed-label">Velocidad</span>
+        <input type="range" id="speedSlider" min="10" max="200" value="50" oninput="updateSpeed()">
+        <span class="speed-val" id="speedVal">50</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;" class="hide-mobile">
+        <span class="speed-label">Espejo</span>
+        <div class="toggle" id="mirrorToggle" onclick="toggleMirror()"></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;" class="hide-mobile">
+        <span class="speed-label">Guía</span>
+        <div class="toggle" id="guideToggle" onclick="toggleGuide()"></div>
+      </div>
+      <button class="ctrl-btn" onclick="changeFontSize(-1)">A−</button>
+      <button class="ctrl-btn" onclick="changeFontSize(1)">A+</button>
+      <button class="ctrl-btn" onclick="goSetup()">⚙ Ajustes</button>
+    </div>
+  </div>
+
+  <div class="scroll-area font-md" id="scrollArea">
+    <div class="prompt-content" id="promptContent"></div>
+  </div>
+
+  <div class="bottom-bar">
+    <button class="nav-prev" id="prevTipBtn" onclick="prevTip()" disabled>◀ Anterior</button>
+    <button class="play-btn" id="playBtn" onclick="togglePlay()">▶</button>
+    <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    <span class="progress-label" id="progressLabel">Consejo 1 / 35</span>
+    <button class="nav-next" id="nextTipBtn" onclick="nextTip()">Siguiente ▶</button>
+  </div>
+</div>
+
+<div class="kb-hint" id="kbHint">
+  <strong style="color:#fff;display:block;margin-bottom:4px;">Atajos de Teclado</strong>
+  <kbd>Espacio</kbd> Reproducir / Pausar &nbsp;&nbsp; <kbd>←</kbd><kbd>→</kbd> Consejo ant./sig.<br>
+  <kbd>+</kbd><kbd>-</kbd> Velocidad &nbsp;&nbsp; <kbd>F</kbd> Fuente &nbsp;&nbsp; <kbd>M</kbd> Espejo<br>
+  <kbd>G</kbd> Línea guía &nbsp;&nbsp; <kbd>Esc</kbd> Configuración
+</div>
+
+<script>
+const SCRIPTS = [
+  { num:1, title:"¿Verificó la Licencia de Su Subcontratista?", law:"Código de Utah § 58-55-302(2)", hook:"Oigan — rápido — si usted es un contratista general en Utah y contrató a un subcontratista que NO tiene licencia de DOPL, acaba de poner su propia licencia en riesgo.", body:`Así funciona esto. El Código de Utah § 58-55-302 dice que toda persona que realice trabajo de contratista — sea el CG o un sub — debe tener una licencia activa de DOPL para el oficio específico que está realizando. No importa si es su amigo. No importa si cobra barato. No importa si lleva 20 años haciéndolo.
+
+Si no tiene una licencia vigente de Utah y DOPL se entera de que usted lo contrató, USTED puede enfrentar acciones disciplinarias. Eso significa multas, probatoria, o que suspendan su licencia.
+
+¿La solución? Toma 30 segundos. Vaya a secure.utah.gov/llv/search y busque el nombre de cada sub antes de darles cualquier trabajo. Cada vez.`, cta:"Vaya a verificar a sus subcontratistas ahora mismo. Voy a poner el enlace en la descripción. No arriesgue su licencia por el problema de otra persona." },
+
+  { num:2, title:"La Regla de los $3,000 — Cuándo Necesita Licencia", law:"Código de Utah § 58-55-302(3)", hook:"Una rápida para hoy — hay un umbral de dinero en Utah que determina cuándo usted legalmente necesita una licencia de contratista. Y mucha gente se equivoca en esto.", body:`Según el Código de Utah § 58-55-302, si usted está realizando trabajo — mano de obra Y materiales combinados — valorado en tres mil dólares o más, necesita una licencia de DOPL. Punto.
+
+Ahora sé lo que está pensando: "Voy a facturarlo como dos trabajos separados de menos de tres mil." No lo haga. Eso se llama estructurar, y los investigadores de DOPL lo han visto todo. Si el trabajo forma parte del mismo alcance del proyecto, van a ver el total.
+
+Y esto es lo que atrapa a la gente: no solo es construcción nueva. Remodelaciones, reparaciones, paisajismo, concreto, techado — si llega a ese umbral, necesita licencia.`, cta:"Si usted está haciendo cualquier tipo de trabajo de contratista en Utah y no está seguro de si necesita licencia — asuma que sí la necesita y vaya a obtenerla. dopl.utah.gov es donde empieza." },
+
+  { num:3, title:"¿Qué Pasa Si Su Licencia Vence?", law:"Código de Utah § 58-55-302 | R156-55a-304", hook:"Su licencia de contratista de Utah venció. No se dio cuenta. Siguió trabajando. Aquí le explico qué significa eso legalmente.", body:`Las licencias de contratistas de Utah se renuevan cada dos años. Cuando esa licencia vence y usted sigue trabajando — aunque sea un día — legalmente está en la misma posición que alguien que no tiene ninguna licencia. Eso significa que se enfrenta a un Delito Menor Clase B en la primera infracción.
+
+DOPL no siempre le manda un aviso de recordatorio. Eso es su responsabilidad. Ahora mismo busque su licencia en el portal de DOPL y vea su fecha de vencimiento.
+
+Ahora la buena noticia — hay un período de gracia de hasta 30 días después del vencimiento en el que puede renovar pagando una tarifa adicional. Pero si su licencia lleva más de dos años vencida, es posible que tenga que empezar el proceso de solicitud de nuevo.`, cta:"Revise su fecha de vencimiento hoy. Configure un recordatorio en el calendario con 90 días de anticipación. Este es un error simple que atrapa a la gente cada año." },
+
+  { num:4, title:"El COI — Qué Es y Por Qué Siempre Lo Necesita", law:"Código de Utah § 58-55-306 | § 58-55-501(2)", hook:"COI. Certificado de Seguro. Si alguna vez le ha pedido uno a un sub y lo miraron con cara de confusión, este consejo es para ellos — y para usted.", body:`Un Certificado de Seguro, o COI, es un documento de una página — normalmente el formulario ACORD 25 — que prueba que usted tiene seguro de responsabilidad general activo. Y en Utah, tener ese seguro no es opcional. Es una condición de su licencia DOPL según la Sección § 58-55-306.
+
+No hay ningún estatuto en Utah que diga específicamente que debe entregar un COI al propietario en cada trabajo. Pero en la práctica, si un CG lo pide, si un prestamista lo requiere, si un contrato comercial lo requiere — y usted se niega a proporcionarlo — eso puede considerarse tergiversación bajo las reglas de conducta de DOPL.
+
+¿Qué necesita mostrar? Su número de póliza, su asegurador, fechas activas, tipo de cobertura — eso significa Responsabilidad General Comercial y Operaciones Completadas — y límites de cobertura que cumplan los mínimos de DOPL.`, cta:"Mantenga un COI actual disponible en todo momento. Actualícelo en cada renovación de póliza. Tarda cinco minutos y es lo primero que le va a pedir un CG o proyecto comercial." },
+
+  { num:5, title:"Compensación al Trabajador — El Error de $1,000 al Día", law:"Código de Utah § 34A-2-201 | § 34A-2-209", hook:"Si usted tiene empleados y no lleva compensación al trabajador en Utah, está a una lesión de perderlo todo. Y lo digo literalmente.", body:`El Código de Utah § 34A-2-201 dice que si usted tiene uno o más empleados — tiempo parcial, completo, temporal, jornaleros — está obligado a llevar seguro de compensación al trabajador. Y la multa por no tenerlo comienza en mil dólares por día de incumplimiento. Cada día sin cobertura es otro mil dólares.
+
+Y empeora. Si uno de sus trabajadores se lesiona y usted no tiene cobertura, no solo se enfrenta a multas — es personalmente responsable de sus facturas médicas y reclamaciones de discapacidad. No hay límite máximo. Eso puede ser cientos de miles de dólares.
+
+Ahora para los propietarios únicos sin empleados — hay una exención. Puede presentar una Exención de Propietario Único ante la Comisión Laboral de Utah. Pero en el momento en que contrate a alguien, esa exención queda sin efecto y necesita cobertura de inmediato.`, cta:"Este no es el lugar para recortar costos. Llame a su corredor de seguros hoy si no está seguro de su situación de compensación al trabajador. Una lesión lo cambia todo." },
+
+  { num:6, title:"El Aviso Preliminar de 20 Días — No Se Lo Pierda", law:"Código de Utah § 38-1a-501", hook:"Si usted es un subcontratista en Utah y no está presentando Avisos Preliminares, está trabajando sin red de seguridad. Aquí le explico por qué.", body:`Según la Ley de Gravamen de Servicios de Construcción de Utah — Sección § 38-1a-501 — si usted es un subcontratista o proveedor que NO contrató directamente con el propietario de la propiedad, debe presentar un Aviso Preliminar dentro de los 20 días desde que pise ese sitio de trabajo o entregue esos primeros materiales.
+
+¿A quién se lo notifica? Al propietario, al contratista general, y al prestamista de construcción si hay uno.
+
+¿Pierde ese plazo de 20 días? No solo pierde algunos derechos de gravamen. Pierde TODOS los derechos de gravamen por todo lo que hizo antes de que finalmente envió ese aviso tardío. Si ha estado en el trabajo dos meses sin enviarlo, dos meses de trabajo potencialmente son imposibles de cobrar si el propietario o el CG no le paga.
+
+Los CGs que contratan directamente con el propietario — ustedes están exentos de esto. Pero cada sub y proveedor bajo usted, no.`, cta:"Envíe ese aviso preliminar el día uno. No el día quince. No el día diecinueve. El día uno. Hay servicios en línea en Utah que hacen esto muy sencillo. Búsquelo ahora." },
+
+  { num:7, title:"Su Número de Licencia Va en TODAS PARTES", law:"Código de Utah § 58-55-501(2)(j) | R156-55a-502", hook:"Consejo rápido de cumplimiento — su número de licencia DOPL de Utah necesita aparecer en más lugares de los que probablemente piensa.", body:`Las reglas de DOPL bajo el Código Administrativo R156-55a-502 y los estándares de conducta bajo § 58-55-501 requieren su número de licencia en toda publicidad del contratista. Eso significa:
+
+Sus tarjetas de presentación. El letrero de su camión. Sus señales de obra. Su sitio web. Su perfil de Google Business. Sus redes sociales. Sus anuncios de Facebook. Sus presupuestos. Sus propuestas. Sus contratos. Sus facturas.
+
+Todo.
+
+Si está anunciando servicios de contratista en Utah sin su número de licencia visible, está en infracción y DOPL puede citarlo. También puede constituir fraude al consumidor según la ley de Utah.
+
+Y hay otro punto — si firma un contrato con un propietario y su número de licencia no está en ese contrato, ese contrato podría ser declarado anulable. Eso significa que el propietario podría tener fundamentos para retirarse del mismo — incluso después de que usted ya realizó el trabajo.`, cta:"Revise ahora su tarjeta de presentación, su sitio web, su último contrato. ¿Está su número de licencia DOPL en todos ellos? Si no — arréglelo hoy." },
+
+  { num:8, title:"La Responsabilidad Oculta del CG por Subs Sin Licencia", law:"Código de Utah § 58-55-302(2) | § 58-55-501(2)", hook:"Contratistas generales — este es específicamente para ustedes. Cuando contratan a un subcontratista, asumen una responsabilidad legal que la mayoría de los contratistas no entienden completamente.", body:`Según el Código de Utah § 58-55-302, usted como contratista general es legalmente responsable de verificar que cada subcontratista que contrate tenga una licencia DOPL de Utah vigente, activa y correctamente clasificada para el oficio específico que está realizando.
+
+No solo cualquier licencia — la licencia CORRECTA para lo que realmente están haciendo. Una licencia de techado S370 no cubre encuadre. Una licencia de concreto S140 no cubre paisajismo. La clasificación de su licencia debe coincidir con el alcance del trabajo que les está dando.
+
+Y aquí está lo crítico — si DOPL investiga una queja en su proyecto y descubre que tiene un sub sin licencia en el sitio, usted no solo recibe una advertencia. Puede enfrentar acciones disciplinarias, multas de hasta diez mil dólares por infracción, y arriesgar su propia licencia.
+
+"No sabía que no tenían licencia" no es una defensa. La verificación es su responsabilidad.`, cta:"Cada sub, cada proyecto, cada vez — verifique en secure.utah.gov/llv/search antes de que toquen cualquier cosa en su obra. Voy a poner el enlace abajo." },
+
+  { num:9, title:"Órdenes de Paro de Obra — Qué Las Activa", law:"Código de Utah § 15A-1-208", hook:"Nada paraliza una obra y un flujo de caja más rápido que una Orden de Paro de Obra. Aquí le explico exactamente qué las activa en Utah para que pueda evitarlas.", body:`Los funcionarios de construcción — inspectores de la ciudad o el condado — pueden emitir una Orden de Paro de Obra en el acto por varias razones. El número uno es comenzar a trabajar sin un permiso válido. Ese es el grande. Tramite su permiso antes de romper el suelo, no después.
+
+El número dos es trabajo que se desvía de sus planos aprobados. Si el inspector llega y lo que construyó no coincide con lo que se presentó, puede detenerlo.
+
+El número tres es saltar inspecciones requeridas. Cada jurisdicción tiene hitos de inspección — encuadre, plomería aproximada, eléctrico aproximado, aislamiento. Saltarse uno y puede ser detenido hasta que se corrija.
+
+El número cuatro es un contratista sin licencia realizando trabajo en el sitio.
+
+Y esto es lo que la mayoría no sabe — después de que se publica una Orden de Paro de Obra, continuar trabajando no es solo un problema de DOPL. Es un Delito Menor Clase B según el Código de Utah § 15A-1-208. Ese es un cargo criminal.`, cta:"Tramite su permiso primero. Programe sus inspecciones a tiempo. Verifique que sus subs tengan licencia. Estos tres hábitos previenen las órdenes de paro de obra." },
+
+  { num:10, title:"Órdenes de Cambio por Escrito — Cada Vez", law:"Código de Utah § 58-55-501(6)(g)", hook:"Voy a ser directo con usted — la fuente número uno de disputas entre contratistas y clientes en Utah son las órdenes de cambio verbales. Así es como protegerse.", body:`Cuando cambia el alcance de su trabajo — cualquier cosa que agregue, modifique o elimine del contrato original — ese cambio debe ser documentado en una orden de cambio escrita. Firmada por ambas partes. Antes de que ocurra el trabajo.
+
+El Código de Utah § 58-55-501(6)(g) requiere autorización escrita para órdenes de cambio en contratos residenciales. Pero más allá del requisito legal, es simplemente buen negocio.
+
+Sí, técnicamente un acuerdo verbal para hacer trabajo adicional puede ser ejecutable en Utah. Pero intente probarlo cuando el propietario diga "yo nunca acordé eso" y usted no tiene nada por escrito. Ahí es cuando se presentan las quejas de DOPL. Ahí es cuando se involucran los abogados.
+
+Sé la tentación — el propietario dice "hazlo, ya arreglamos el dinero después." No lo haga. Envíele una orden de cambio escrita. Que le responda por texto "aprobado." Guarde ese mensaje. Eso es autorización documentada.`, cta:"Sin orden de cambio escrita — sin trabajo adicional. Conviértalo en política. Conviértalo en hábito. Le va a salvar de las peores disputas de su carrera." },
+
+  { num:11, title:"¿Quién Puede Tramitar un Permiso en Utah?", law:"Código de Utah § 15A-1-204 | IBC", hook:"Esto es algo que parece sencillo pero tiene dientes legales reales — ¿quién está realmente autorizado para tramitar un permiso de construcción en Utah?", body:`Un contratista general con licencia puede tramitar permisos para todo el trabajo dentro de su clasificación de licencia. Un subcontratista especializado con licencia puede tramitar permisos para su oficio específico — así que un contratista eléctrico con licencia S280 puede tramitar el permiso eléctrico, un plomero con licencia S200 puede tramitar el permiso de plomería. Eso tiene sentido.
+
+Un propietario puede tramitar permisos para su propia residencia principal. Esa es la exención del constructor-propietario — y es legítima, pero viene con condiciones.
+
+Lo que NO es legal: una persona sin licencia tramitando un permiso en nombre de otra persona. O un contratista tramitando un permiso para trabajo para el que no tiene licencia. Eso es tergiversación fraudulenta — y puede resultar en cargos penales.
+
+He visto situaciones donde un contratista le dice al propietario que tramite el permiso para evitar el escrutinio. Si ese contratista está haciendo trabajo que requiere licencia, acaba de involucrar al propietario en una tergiversación ante el departamento de construcción.`, cta:"Si usted es un contratista con licencia — tramite sus propios permisos. No delegue eso al propietario para evitar papeleo. Crea responsabilidad para todos." },
+
+  { num:12, title:"El Calificador de Registro — Qué Significa para Su LLC", law:"Código de Utah § 58-55-304 | R156-55a-302", hook:"Si su negocio de contratista es una LLC, corporación o sociedad — esto es algo que absolutamente necesita entender sobre cómo funciona realmente su licencia de DOPL.", body:`En Utah, cuando una entidad comercial tiene una licencia de contratista, debe haber una persona real detrás de ella llamada Calificador de Registro. Esta es una persona que tiene licencia personal de DOPL y que asume responsabilidad legal por las actividades de construcción realizadas bajo la licencia de la empresa.
+
+El calificador debe estar activamente involucrado en las operaciones diarias del negocio. No puede simplemente poner su nombre en una licencia y ser un socio silencioso en algún otro lugar.
+
+Aquí es donde se vuelve crítico — una persona generalmente no puede ser el calificador de registro de más de una empresa al mismo tiempo sin la aprobación escrita de DOPL. Y si su calificador deja la empresa — ya sea que renuncie, se jubile, o tengan una mala separación — tiene 30 días para notificar a DOPL y designar un nuevo calificador. Si no puede, la empresa tiene que dejar de operar bajo esa licencia.`, cta:"Si dirige una LLC o corporación, asegúrese de que su situación de calificador sea clara y esté documentada. Y asegúrese de que esa persona esté realmente comprometida con el negocio." },
+
+  { num:13, title:"¿Propietario Único? Aquí Está Su Exención de Comp.", law:"Código de Utah § 34A-2-104", hook:"Si usted es un contratista propietario único que trabaja en Utah sin empleados, hay una opción de compensación al trabajador que debe conocer — y algunos límites importantes que entender.", body:`El Código de Utah § 34A-2-104 permite a los propietarios únicos sin empleados presentar una Exención de Propietario Único ante la Comisión Laboral de Utah. Esto le permite optar por no cumplir el requisito de compensación al trabajador para usted mismo.
+
+Lo presenta por escrito antes de comenzar a trabajar, y proporciona una copia a los CGs para los que subcontrata. Esa es su documentación mostrando que ejerció la exención.
+
+Ahora aquí está lo que NO hace. No lo cubre si usted se lesiona en el trabajo. Si se cae de un techo, esa exención no paga sus facturas médicas. Solo dice que el estado no lo penalizará por no tener cobertura sobre usted mismo.
+
+Y en el momento en que contrate a alguien — un ayudante, un jornalero, aunque sea por un día — esa exención queda sin efecto. Ahora tiene un empleado y necesita compensación al trabajador de inmediato. Esto atrapa a la gente todo el tiempo.`, cta:"Presente la exención si califica, dé copias a sus CGs, pero entienda sus límites. Y en el momento en que su situación cambie — obtenga cobertura." },
+
+  { num:14, title:"Lo Que DOPL Puede Hacer a Su Licencia", law:"Código de Utah § 58-55-501 | § 58-1-401", hook:"DOPL no es solo una oficina de licencias. También es una autoridad disciplinaria — y el rango de acciones que pueden tomar contra la licencia de un contratista es más amplio de lo que la mayoría se imagina.", body:`Cuando se presenta una queja contra un contratista con licencia, el personal de aplicación de DOPL investiga. Pueden revisar sus registros del proyecto, visitar los sitios de trabajo, entrevistar a las partes y solicitar documentación del proyecto.
+
+Al final de ese proceso, si se encuentran infracciones, DOPL tiene varias herramientas. Pueden emitir una citación o carta de advertencia. Pueden colocar su licencia en probatoria con condiciones. Pueden suspender su licencia por un período definido — durante el cual no puede trabajar legalmente. O pueden revocar su licencia por completo.
+
+Las multas civiles pueden llegar hasta diez mil dólares por infracción. Y estas acciones son registro público — aparecen en su perfil de DOPL que cualquiera puede consultar.
+
+Ahora aquí está la parte importante — usted tiene derechos de debido proceso durante todo este proceso. Recibe aviso de cualquier queja y la oportunidad de responder por escrito. Si llega a una audiencia formal, tiene derecho a estar representado. Y puede apelar las decisiones de DOPL al Tribunal de Distrito de Utah.`, cta:"Si se presenta una queja contra usted, no la ignore. Responda rápido, de manera profesional y con documentación. Ese período de respuesta es crítico." },
+
+  { num:15, title:"Los 4 Tipos de Exenciones de Gravamen en Utah", law:"Código de Utah § 38-1a-802", hook:"Exenciones de gravamen — probablemente ha firmado una o ha pedido una. Pero ¿conoce los cuatro tipos específicos que reconoce la ley de Utah y cuándo usar cada uno?", body:`El Código de Utah § 38-1a-802 define cuatro formularios estatutarios de exención de gravamen. Usar el correcto en el momento correcto importa.
+
+Primero — Exención Condicional por Pago Parcial. Use esta cuando está liberando derechos de gravamen sobre el trabajo completado hasta ahora, pero solo una vez que un pago específico se acredite efectivamente. La exención está condicionada a ese pago.
+
+Segundo — Exención Incondicional por Pago Parcial. Esta libera los derechos de gravamen por trabajo hasta la fecha independientemente de si el pago se acredita. Solo firme esta cuando el dinero ya esté en su cuenta.
+
+Tercero — Exención Condicional por Pago Final. El mismo concepto, pero para el pago final. Los derechos de gravamen se liberan una vez que ese último cheque se acredite.
+
+Cuarto — Exención Incondicional por Pago Final. Liberación completa de todos los derechos de gravamen del proyecto completo. No firme esto hasta que haya sido pagado en su totalidad y los fondos se hayan acreditado.
+
+La ley en Utah requiere usar el formulario estatutario. Si alguien le entrega un formulario de exención personalizado que no coincide con el lenguaje del § 38-1a-802, puede no sostenerse legalmente.`, cta:"Sepa qué exención está firmando antes de firmarla. Condicional e incondicional no son lo mismo — y esa diferencia puede costarle toda su reclamación." },
+
+  { num:16, title:"Responsabilidad 'Escalera Arriba' — La Regla Que Sorprende a los CGs", law:"Código de Utah § 34A-2-103", hook:"Aquí hay un escenario de compensación al trabajador que sorprende a los contratistas generales cada vez que surge. Se llama responsabilidad escalera arriba y puede destruir financieramente a un CG.", body:`Según el Código de Utah § 34A-2-103, Utah reconoce el concepto de empleador estatutario. Así funciona en español sencillo.
+
+Usted contrata a un subcontratista. Ese subcontratista tiene empleados — o está usando jornaleros — y no tiene seguro de compensación al trabajador. Uno de esos trabajadores se lesiona en su obra.
+
+Debido a que ese sub no tiene cobertura de comp., la reclamación del trabajador lesionado sube al siguiente responsable de esa cobertura. Eso es usted — el CG. Acaba de convertirse en el empleador estatutario de esa reclamación.
+
+Ahora está pagando las facturas médicas de ese trabajador, el salario perdido y potencialmente una reclamación de discapacidad a largo plazo. Y las reclamaciones de compensación al trabajador pueden llegar fácilmente a seis cifras o más.
+
+La solución es simple — exija prueba de compensación al trabajador de cada subcontratista antes de que pisen su obra. No el día que empiezan. Antes de que empiecen.`, cta:"Certificados de comp. al trabajador de cada sub, cada proyecto, antes de la movilización. No es burocracia — es protegerse de que el problema de otra persona se convierta en su ruina financiera." },
+
+  { num:17, title:"Cómo Verificar la Licencia de un Sub en 30 Segundos", law:"Código de Utah § 58-55-302(2)", hook:"Contratistas generales — aquí está el paso a paso exacto para verificar la licencia de un subcontratista de Utah antes de darles cualquier trabajo. Literalmente tarda 30 segundos.", body:`Vaya a secure.utah.gov/llv/search. Esa es la Búsqueda de Licencias de Utah.
+
+Escriba el nombre de la empresa o el nombre de la persona. Presione buscar.
+
+Cuando aparezca el resultado, está verificando tres cosas. Uno — ¿el estado de la licencia es ACTIVO? No vencido, no suspendido, no inactivo.
+
+Dos — ¿la clasificación de la licencia coincide con el trabajo que está asignando? Un sub eléctrico debe tener S280 en su licencia. Un sub de concreto debe tener S140. Un sub de techado debe tener S370. Si la clasificación no coincide con el alcance — no pueden hacer ese trabajo legalmente bajo esa licencia.
+
+Tres — ¿tienen licencia como individuo o como entidad comercial? Si está contratando con la empresa, la empresa necesita tener licencia. No solo el individuo.
+
+Capture una pantalla del resultado y póngala en el archivo de su proyecto. Esa es su verificación registrada. Si DOPL pregunta alguna vez, tiene prueba de que hizo su diligencia debida.`, cta:"Treinta segundos en secure.utah.gov/llv/search antes de cada subcontrato. Eso es todo lo que se necesita. Pondré el enlace abajo." },
+
+  { num:18, title:"Conservación de Registros — Qué Guardar y Por Cuánto Tiempo", law:"Código de Utah § 58-55-501 | § 38-1a", hook:"Rápido para hoy — ¿por cuánto tiempo debe guardar los registros de sus proyectos? Aquí está qué parece la mejor práctica para contratistas de Utah, porque la respuesta es más tiempo de lo que cree.", body:`Para sus contratos, órdenes de cambio y toda la correspondencia del proyecto — guárdelos un mínimo de cinco años después de la finalización del proyecto. Eso incluye mensajes de texto y correos electrónicos si documentan aprobaciones o discusiones de alcance.
+
+Registros financieros y documentación de pago — cheques, facturas, recibos — guárdelos de cinco a siete años por razones tributarias y posibles reclamaciones legales.
+
+Exenciones de gravamen que haya recibido o entregado — guárdelas por la duración del proyecto más al menos tres años. Los disputas de gravamen pueden surgir bien después de que un proyecto cierre.
+
+Registros de cumplimiento de subcontratistas — capturas de pantalla de verificación de licencia, sus COIs, sus certificados de comp. al trabajador — guárdelos cinco años por proyecto.
+
+¿Y los registros de permisos y aprobaciones de inspección final? Guárdelos permanentemente. No hay estatuto de limitaciones que haga seguro tirarlos.`, cta:"Establezca un sistema de archivo — digital o físico — y comprométase con él. La única vez que reciba una queja de DOPL o una demanda civil, esos registros son toda su defensa." },
+
+  { num:19, title:"Aviso de Inicio — Qué lo Activa", law:"Código de Utah § 38-1a-301", hook:"Aviso de Inicio — este es un documento que cambia el panorama del gravamen en un proyecto en el momento en que se presenta. Aquí está lo que necesita saber.", body:`Según el Código de Utah § 38-1a-301, un propietario de la propiedad o un contratista general pueden presentar un Aviso de Inicio ante el registrador del condado donde se ubica la propiedad. Este documento oficialmente pone a todos los subcontratistas y proveedores en aviso de que un proyecto está comenzando.
+
+Una vez que se presenta un Aviso de Inicio, el reloj del aviso preliminar de 20 días comienza a correr para cada sub y proveedor desde su fecha individual de primer suministro. Así que si hay un Aviso de Inicio en el expediente, y usted es un sub que comenzó a trabajar el día uno — su aviso preliminar vence el día 21.
+
+El Aviso de Inicio debe incluir la descripción de la propiedad, la información del propietario, la información del contratista general y la información del prestamista de construcción si hay uno.
+
+Como CG, presentar un Aviso de Inicio en realidad puede ayudarle — pone todas las obligaciones de aviso de gravamen en el registro y crea un rastro de papel para el proyecto desde el inicio.`, cta:"Al comienzo de cada proyecto, pregúntele al CG — ¿se ha presentado un Aviso de Inicio? Verifique en el sitio web del registrador del condado la dirección de la propiedad. Y envíe su Aviso Preliminar el día uno de todos modos." },
+
+  { num:20, title:"La Regla del 50% de Depósito para Trabajo Residencial", law:"Código de Utah § 58-55-501", hook:"Un contratista de Utah le pidió a un propietario un depósito del 70% antes de comenzar una remodelación. Eso no solo es mal negocio — es una infracción de DOPL. Aquí está la regla.", body:`Según el Código de Utah § 58-55-501, en construcción y remodelación residencial, es ilegal exigir o cobrar un depósito que supere el 50% del precio total del contrato antes de que comience el trabajo.
+
+Eso parece sencillo, pero déjenme ser muy claro — no puede pedir más de la mitad del costo total del trabajo como depósito en un proyecto residencial. Esto protege a los propietarios de contratistas que toman mucho dinero por adelantado y luego realizan el trabajo de manera deficiente, lenta, o simplemente desaparecen.
+
+Y del otro lado de la ecuación — no puede exigir el pago final antes de la finalización sustancial del trabajo. Si ha hecho el 80% del trabajo, el propietario tiene derecho a retener el pago final hasta que el trabajo esté realmente terminado.
+
+Ahora, para depósitos de materiales en artículos de pedido especial — esa es una conversación diferente. Documéntelos por separado y claramente en su contrato.`, cta:"En trabajos residenciales, mantenga su depósito en o por debajo del 50%. Y nunca exija el pago final antes de que el trabajo esté sustancialmente completo. Esta es una regla de conducta de DOPL — no una sugerencia." },
+
+  { num:21, title:"Publicitar Su Negocio de Contratista — La Regla Que Más Se Pasa Por Alto", law:"Código de Utah § 58-55-501(2)(j) | R156-55a-502", hook:"Pregunta rápida — ¿aparece su número de licencia DOPL en su publicidad? Porque si no, tiene un problema de cumplimiento ahora mismo.", body:`El Código Administrativo de Utah R156-55a-502 y los estándares de conducta de DOPL bajo § 58-55-501 requieren que su número de licencia aparezca en toda publicidad del contratista. Esto no es opcional y no es solo para empresas grandes.
+
+Tarjetas de presentación — número de licencia requerido. Gráficos del camión — número de licencia requerido. Señal en la obra — número de licencia requerido. Su sitio web — número de licencia requerido. Su listado de Google Business — número de licencia requerido. Su página de Facebook, perfil de Instagram, cualquier anuncio que publique en redes sociales — número de licencia requerido. Cada presupuesto, propuesta, contrato y factura — número de licencia requerido.
+
+Y si está anunciando sin ninguna licencia — eso es fraude al consumidor. DOPL puede referir esos casos para procesamiento penal.
+
+El propósito aquí es transparencia. Los propietarios y otros contratistas tienen derecho a verificar el estado de su licencia antes de contratarle.`, cta:"Ahora mismo — después de este video — revise cada lugar donde aparece el nombre de su negocio. Si su número de licencia no está ahí, agréguelo hoy. Toma diez minutos y lo mantiene en pleno cumplimiento." },
+
+  { num:22, title:"Contratistas Eléctricos — Las Dos Licencias Que Realmente Necesita", law:"Código de Utah § 58-55 | R156-55e", hook:"Si está haciendo trabajo de contratista eléctrico en Utah, hay un requisito de dos licencias que no todos entienden completamente. Déjenme explicarlo.", body:`Para realizar trabajo de contratista eléctrico en Utah, generalmente necesita dos credenciales separadas en juego. Primero — la licencia de contratista S280 de DOPL. Esta es la licencia a nivel empresarial que le permite operar como contratista eléctrico.
+
+Segundo — un Maestro Electricista con licencia, ya sea en plantilla o bajo contrato, debe supervisar el trabajo eléctrico real en el sitio. Esta es la clasificación M100. El Maestro Electricista aporta la supervisión técnica y la responsabilidad del código.
+
+Estas son licencias distintas. Una empresa con S280 puede contratar para trabajo eléctrico — pero alguien con M100 tiene que supervisar activamente el trabajo que se está realizando.
+
+Además de esto, todo el trabajo eléctrico en Utah debe cumplir con el Código Eléctrico de Utah bajo el Código Administrativo R156-55e y el Código Eléctrico Nacional — el NEC. Su trabajo se inspecciona según esos estándares.`, cta:"Si dirige un negocio de contratista eléctrico — asegúrese de que su S280 esté vigente Y que su relación con el Maestro Electricista esté documentada. Ambas necesitan estar en su lugar." },
+
+  { num:23, title:"Contratistas de Techado — Lo Que Su S370 NO Cubre", law:"Código de Utah § 58-55-302", hook:"Si usted es un subcontratista de techado con una licencia S370, necesita escuchar esto — porque hay cosas que la gente asume que cubre su licencia que absolutamente no cubre.", body:`Su licencia de Techado S370 cubre techado. Tejas, TPO, techos planos EPDM, subbase, tapajuntas, canaletas. Ese es su carril.
+
+No cubre reparaciones de encuadre — eso es S100. Si sube ahí y encuentra madera podrida que necesita reparación estructural completa, o necesita un contratista de encuadre con licencia por separado, o tiene que subcontratar ese alcance específico a alguien con la clasificación correcta.
+
+No cubre revestimiento — eso es S460. El trabajo de revestimiento exterior, incluso el trabajo que conecta directamente con la línea del techo, requiere una clasificación de revestimiento si va más allá de su alcance de techado.
+
+¿Por qué importa esto? Porque si DOPL investiga una queja en su proyecto y descubre que está realizando trabajo fuera de su clasificación de licencia, está en infracción del § 58-55-302. Y el CG que lo contrató está potencialmente en infracción por dejar que suceda.
+
+Esto es cierto para cada oficio — su código de licencia define su alcance legal de trabajo.`, cta:"Conozca su clasificación, conozca sus límites. Cuando el trabajo exceda el alcance de su licencia — traiga a un sub con licencia para esa porción en lugar de arriesgar una infracción de DOPL." },
+
+  { num:24, title:"Edificios Pre-1980 — La Regla de Asbesto y Plomo", law:"Utah DAQ | Regla EPA RRP", hook:"Si está licitando o realizando cualquier tipo de renovación, demolición, o reparación importante en un edificio construido antes de 1980 en Utah — deténgase y escuche esto antes de empezar.", body:`Los edificios construidos antes de 1980 pueden contener tanto asbesto como pintura con plomo. Y la ley federal y estatal impone requisitos específicos antes de que usted perturbe esos materiales.
+
+Para el asbesto — la División de Calidad del Aire de Utah tiene regulaciones que pueden requerir una inspección y estudio de asbesto antes de que comience el trabajo de demolición o renovación. Si el asbesto está presente y se perturba, se enfrentan a graves consecuencias legales y de salud. La remoción de asbesto requiere certificación separada — no está cubierta bajo su licencia general de contratista o de especialidad.
+
+Para la pintura con plomo — la Regla de Renovación, Reparación y Pintura de la EPA, conocida como la Regla RRP, aplica a edificios residenciales construidos antes de 1978. Si está perturbando más de seis pies cuadrados por habitación en interiores o veinte pies cuadrados en exteriores, y la estructura es una casa pre-1978, necesita certificación EPA RRP y debe seguir estándares específicos de práctica laboral.
+
+El incumplimiento de la EPA RRP puede resultar en multas civiles federales de hasta treinta y siete mil dólares por infracción por día.`, cta:"Antes de licitar cualquier edificio pre-1980 — pregunte sobre asbesto y plomo. Incluya cualquier prueba y remoción requerida en su alcance y presupuesto. Esto no es opcional." },
+
+  { num:25, title:"Blue Stakes 811 — La Llamada Que Debe Hacer Antes de Excavar", law:"Código de Utah § 54-8a", hook:"Antes de cualquier excavación en Utah — no me importa si es un poste de cerca o una cimentación completa — legalmente está obligado a hacer una llamada. Aquí está por qué importa.", body:`El Código de Utah § 54-8a — la Ley de Prevención de Daños a Instalaciones Subterráneas — requiere que contacte a Blue Stakes, que es el servicio 811 de Utah, con al menos dos días hábiles antes de que comience cualquier excavación. Dos días hábiles. No dos días calendario.
+
+Llama al 811 o envía en línea en utahbluestakes.com, les dice dónde está excavando, y las compañías de servicios — gas, electricidad, agua, alcantarillado, telecomunicaciones — marcarán sus líneas subterráneas en su sitio con banderas y pintura.
+
+No llamar es una infracción estatutaria. Y más importante — si golpea una línea de gas, una línea de fibra óptica, o un conducto eléctrico porque no llamó, ahora es personalmente responsable del costo total de la reparación. Esos costos pueden llegar fácilmente a decenas de miles de dólares.
+
+Esto aplica a paisajistas, excavadores, contratistas de cimentación, cualquier persona que esté nivelando, instalando irrigación — cualquier vez que se esté rompiendo el suelo, la llamada es requerida.`, cta:"Conviértalo en política — no se mueve tierra en ningún proyecto sin una solicitud completada del 811 con al menos dos días hábiles de anticipación. Póngalo en su lista de verificación previa al trabajo." },
+
+  { num:26, title:"Quejas de DOPL — Qué Pasa Cuando Se Presenta Una Contra Usted", law:"Código de Utah § 58-1-401 | § 63G-4-401", hook:"Se presentó una queja de DOPL contra un contratista que conozco. Aquí está exactamente lo que sucedió — paso a paso — y qué debe hacer usted si alguna vez le pasa.", body:`Cuando se presenta una queja ante DOPL — por un propietario, otro contratista, un municipio, o quien sea — DOPL abre un expediente y le envía un aviso formal. Esta es su oportunidad oficial de responder por escrito.
+
+No ignore este aviso. Su respuesta escrita y la documentación de soporte que proporcione son frecuentemente la parte más importante del proceso.
+
+Después de revisar su respuesta, DOPL puede cerrar el asunto si no encuentra ninguna infracción. O puede investigar más — lo que puede incluir solicitar registros del proyecto, inspeccionar el sitio de trabajo, o entrevistar testigos.
+
+Si se encuentra una infracción, DOPL típicamente ofrece una estipulación — una resolución negociada — antes de llevarlo a una audiencia formal. Puede aceptar la estipulación o solicitar una audiencia administrativa formal donde puede presentar su caso.
+
+Si la audiencia no va a su favor, tiene derecho a apelar al Tribunal de Distrito de Utah según la Ley de Procedimientos Administrativos de Utah.`, cta:"Si una queja de DOPL le cae encima — responda rápido, de manera profesional y con documentación. Y seriamente considere consultar a un abogado que maneje asuntos de licencias profesionales." },
+
+  { num:27, title:"La Cláusula Contractual Que Protege Sus Derechos de Gravamen", law:"Código de Utah § 38-1a | § 58-55-501(6)", hook:"Hay una cláusula que debería estar en cada acuerdo de contratista y subcontratista en Utah — y la mayoría de los contratos no la tienen. Protege su derecho a cobrar.", body:`Su contrato escrito debe incluir lenguaje explícito sobre los derechos de gravamen y el proceso de aviso preliminar. Aquí está por qué.
+
+Si usted es un subcontratista y firmó un contrato con un CG que incluye una exención de gravamen que es más amplia de lo que permite la ley de Utah, o que renuncia a su derecho a presentar un aviso preliminar — esa cláusula puede no ser ejecutable. Pero crea confusión y conflicto.
+
+El Código de Utah § 38-1a protege su derecho a presentar un Aviso Preliminar y presentar un gravamen de mecánicos si no le pagan. Ningún lenguaje contractual puede quitarle eso. Pero usted quiere que su contrato reconozca el proceso, no que luche contra él.
+
+Su contrato también debe indicar claramente los términos de pago — cuándo vencen las facturas, qué activa el pago final, cuál es el proceso para montos en disputa, y qué pasa si el pago se retrasa.
+
+Y para los CGs — sus acuerdos de subcontratación deben requerir que los subs presenten sus Avisos Preliminares a tiempo.`, cta:"Que un abogado revise el lenguaje de su contrato estándar para los derechos de gravamen y los términos de pago. Unos cientos de dólares en revisión legal pueden prevenir una disputa de cinco cifras después." },
+
+  { num:28, title:"Plazos de Gravamen Comercial vs. Residencial", law:"Código de Utah § 38-1a-501 | § 38-1a-502", hook:"Los plazos de gravamen en Utah son diferentes para proyectos residenciales y comerciales — y confundirlos puede costarle todo su derecho a cobrar. Aquí están los números.", body:`Para un proyecto residencial — una vivienda unifamiliar, un condominio, una casa adosada — si usted es un subcontratista o proveedor, necesita presentar su Aviso Preliminar dentro de los 20 días del primer suministro. Luego, si no le pagan y necesita presentar un gravamen, ese gravamen debe registrarse dentro de los 90 días desde la última fecha en que suministró mano de obra o materiales.
+
+Para un proyecto comercial — comercio minorista, oficinas, industrial, multifamiliar por encima de cierto umbral — aplica la misma regla del Aviso Preliminar de 20 días. Pero su ventana de presentación del gravamen se extiende a 180 días desde la última fecha de suministro. Eso le da seis meses para presentar en lugar de tres.
+
+Una vez que haya presentado un gravamen — residencial o comercial — tiene 180 días para presentar una acción de ejecución ante el tribunal para hacerlo cumplir. Si pierde esa ventana, el gravamen caduca y usted ha perdido su recurso legal.
+
+Estos son plazos fijos. Los tribunales en Utah no los extienden por buenas razones o errores honestos.`, cta:"Marque estas fechas en un calendario el día que comience cada proyecto. Residencial — 90 días. Comercial — 180 días. Ejecución — 180 días desde la presentación. Configure alertas. No las pierda." },
+
+  { num:29, title:"Lo Que 'Conducta No Profesional' Realmente Significa para DOPL", law:"Código de Utah § 58-55-501", hook:"DOPL puede disciplinar su licencia por 'conducta no profesional' — pero ¿qué significa eso exactamente? La definición es más amplia de lo que la mayoría de los contratistas piensan.", body:`El Código de Utah § 58-55-501 define la conducta no profesional para los contratistas. Y va mucho más allá de cosas obvias como fraude o robo.
+
+El abandono de un proyecto después de recibir pago es conducta no profesional. Aunque tenga una razón legítima — problemas financieros, disputa con el propietario — alejarse de un trabajo por el que le han pagado es una infracción de DOPL.
+
+El incumplimiento intencional de los códigos de construcción aplicables es conducta no profesional. No un error — incumplimiento intencional. Conocer un requisito del código e ignorarlo deliberadamente.
+
+Tergiversar costos del proyecto o sustituir materiales sin autorización — conducta no profesional.
+
+Ayudar u apoyar a una persona sin licencia para que realice trabajo de contratista — eso es usted ayudando a un amigo sin licencia a hacer un trabajo y cobrar dinero.
+
+No divulgar un hecho material que afecte la calidad o el costo del trabajo. Si sabe algo significativo sobre el alcance del proyecto y lo oculta para ganar la licitación — esa es una infracción de DOPL.`, cta:"Dirija su negocio con integridad. El estándar que DOPL le exige no es solo 'no cometa crímenes.' Es 'conduzca su negocio a un nivel profesional.' Actúe en consecuencia." },
+
+  { num:30, title:"La Trampa del Propietario Único — Cuándo las Exenciones No Lo Protegen", law:"Código de Utah § 34A-2-104 | § 34A-2-201", hook:"Veo este error todo el tiempo con contratistas propietarios únicos — creen que su exención de comp. al trabajador cubre cada situación. No es así. Aquí está dónde la gente resulta perjudicada.", body:`Si presentó una Exención de Propietario Único válida ante la Comisión Laboral de Utah, está legalmente exento del requisito de compensación al trabajador — siempre y cuando no tenga empleados. La exención es real y legítima.
+
+Pero aquí está la trampa — en el momento en que traiga a alguien que le ayude, puede que legalmente sea considerado su empleado. No importa si lo llama subcontratista, ayudante, o amigo haciéndole un favor. Si está trabajando bajo su dirección en su proyecto, la Comisión Laboral de Utah puede clasificarlo como empleado.
+
+Y si eso sucede, y alguien resulta lesionado, su exención no le protege. Ahora es un empleador sin comp. al trabajador. Eso significa multas que comienzan en mil dólares por día más responsabilidad por todos los costos médicos y salarios perdidos.
+
+La otra parte que la gente pasa por alto — la exención NO le protege a usted como propietario si se lesiona personalmente en el trabajo.`, cta:"La exención es una herramienta, no un escudo. Entienda exactamente cuándo aplica y cuándo no antes de depender de ella. Cuando tenga dudas — obtenga cobertura." },
+
+  { num:31, title:"Lo Que un Aviso de Inicio Hace a SU Plazo", law:"Código de Utah § 38-1a-301", hook:"Si un CG o propietario presenta un Aviso de Inicio en un proyecto en el que está trabajando — su plazo de Aviso Preliminar puede ya haber comenzado. Aquí está por qué eso importa.", body:`La mayoría de los subcontratistas saben que tienen 20 días desde el primer suministro para presentar su Aviso Preliminar. Pero lo que algunos no saben es que el Aviso de Inicio puede interactuar con ese plazo.
+
+Cuando se presenta un Aviso de Inicio ante el registrador del condado y se notifica correctamente, pone a todos los subcontratistas y proveedores en aviso de que un proyecto ha comenzado oficialmente. Si usted comenzó a trabajar después de que se presentó el Aviso de Inicio, su reloj de 20 días corre desde su primer día de trabajo.
+
+El problema práctico es este — a veces los subs ni siquiera saben que se presentó un Aviso de Inicio. No lo verifican. Llegan, hacen una semana de trabajo, y luego descubren después del hecho que había un Aviso de Inicio desde el día uno.
+
+La mejor práctica: al inicio de cada proyecto, pregúntele al CG — ¿se ha presentado un Aviso de Inicio? Verifique en el sitio web del registrador del condado la dirección de la propiedad. Y envíe su Aviso Preliminar el día uno de todos modos.`, cta:"Al inicio de cada proyecto — pregunte sobre el Aviso de Inicio y envíe su Aviso Preliminar de inmediato. No espere hasta el día 15 para pensarlo." },
+
+  { num:32, title:"¿Puede un Propietario Tramitar Su Propio Permiso? Sí — Pero...", law:"Código de Utah § 15A-1-204 | IBC", hook:"¿Puede un propietario en Utah tramitar su propio permiso de construcción? Respuesta corta — sí. Pero hay algunas condiciones y riesgos importantes que tanto propietarios como contratistas necesitan entender.", body:`Utah permite a los propietarios tramitar permisos para su propia residencia principal bajo la exención del constructor-propietario. Esto es legítimo. Los propietarios pueden legalmente actuar como su propio contratista general para una casa que tienen la intención de ocupar.
+
+Pero aquí está donde sale mal. He visto situaciones donde un contratista le dice al propietario — "usted tramite el permiso y yo hago el trabajo." Este arreglo tiene problemas legales reales si el contratista no tiene licencia, si el contratista está tratando de evitar el escrutinio, o si el trabajo resulta estar fuera de la capacidad del propietario para supervisarlo correctamente.
+
+El propietario asume una responsabilidad significativa cuando tramita el permiso. Está atestiguando ante el departamento de construcción que está supervisando la construcción. Si el trabajo falla en la inspección, si se encuentran infracciones del código, si alguien resulta lesionado — el permiso está a su nombre.
+
+Para los contratistas — tramitar un permiso requiere que usted atestigüe que tiene licencia para hacer el trabajo. Ayudar a un propietario a tramitar el permiso para trabajo que usted debería tener licencia para hacer es tergiversación ante el departamento de construcción.`, cta:"La exención del constructor-propietario es legítima cuando se usa correctamente. Es un problema legal cuando se usa como forma de eludir los requisitos de licencia del contratista." },
+
+  { num:33, title:"Renovación DOPL — El Período de Gracia Que Mayoría No Conoce", law:"Código de Utah § 58-55-302 | R156-55a-304", hook:"¿Venció su licencia de contratista de Utah y no lo captó a tiempo? En realidad hay una ventana corta donde podría poder arreglar esto sin empezar desde cero. Aquí está el trato.", body:`En Utah, hay un período de gracia de hasta 30 días después de la fecha de vencimiento de su licencia en el que puede renovar — pero pagará una tarifa adicional sobre la tarifa de renovación estándar. Esto le da un pequeño margen si se perdió su fecha de renovación.
+
+Aquí está la parte crítica sin embargo — incluso durante ese período de gracia, no puede realizar trabajo de contratista legalmente. La ley trata una licencia vencida igual que ninguna licencia. El período de gracia es solo para la renovación administrativa, no para operación continua.
+
+Si su licencia ha estado vencida por más de 30 días pero menos de dos años, se enfrenta a un proceso de reinstatement más significativo — tarifas adicionales, potencialmente una revisión de sus credenciales, y una espera más larga.
+
+Si su licencia ha estado vencida por más de dos años, DOPL puede requerirle que vuelva a solicitar como si fuera un nuevo solicitante.`, cta:"No espere hasta que su licencia venza para pensar en la renovación. Con 90 días de anticipación — comience el proceso. Y si ya la dejó vencer, llame a DOPL directamente para averiguar exactamente dónde está." },
+
+  { num:34, title:"Seguro del Subcontratista — El Requisito del Asegurado Adicional", law:"Código de Utah § 58-55-306 | Estándar de la Industria", hook:"Contratistas generales — si no están requiriendo que sus subs los listen como Asegurado Adicional en su póliza de seguro, están dejando una brecha significativa en su protección. Aquí está por qué importa.", body:`Cuando un subcontratista lo agrega a usted como Asegurado Adicional en su póliza de responsabilidad general, su protección bajo ese seguro se extiende a usted como CG si surge una reclamación derivada del trabajo del sub en su proyecto. Sin ello, si un sub causa daño o lesión y su seguro paga — usted no está cubierto bajo la póliza del sub.
+
+En proyectos comerciales, ser listado como Asegurado Adicional es casi universalmente requerido por el contrato. En proyectos residenciales, es menos estándar pero igualmente inteligente.
+
+Además del estatus de Asegurado Adicional, los CGs deberían considerar requerir un endoso de renuncia de subrogación. Esto evita que la compañía de seguros del sub se vuelva y lo demande a usted para recuperar el dinero que pagaron en una reclamación.
+
+También vale la pena requerir — cobertura de operaciones completadas. Esto extiende la cobertura de responsabilidad del sub a reclamaciones que surgen de su trabajo después de que el proyecto ha terminado.
+
+Todo esto debe estar especificado en su acuerdo de subcontratación — no como un después, sino como condición de movilización.`, cta:"Revise su plantilla de subcontrato hoy. Asegúrese de que los requisitos de Asegurado Adicional, renuncia de subrogación y operaciones completadas estén en ella. Su corredor puede ayudarle a verificar el lenguaje." },
+
+  { num:35, title:"¿Qué Hace Anulable un Contrato en Utah?", law:"Código de Utah § 58-55-501 | § 38-1a", hook:"Un contrato anulable significa que un propietario puede tener el derecho legal de retirarse de un acuerdo — potencialmente después de que usted ya realizó el trabajo. Aquí está lo que hace anulable un contrato de contratista de Utah.", body:`Varias cosas pueden hacer que un acuerdo de contratista sea anulable según la ley de Utah.
+
+Primero — si su número de licencia DOPL no está en el contrato. Las reglas de conducta de DOPL y el peso de la jurisprudencia de Utah sugieren que un contrato con un contratista con licencia que omite el número de licencia puede dar al propietario de la propiedad fundamentos para impugnar su ejecutabilidad.
+
+Segundo — si usted no tenía licencia al momento de firmar el contrato. Un contratista sin licencia generalmente no puede hacer cumplir un contrato de construcción en Utah. El propietario puede anularlo y puede incluso tener derecho a recuperar el dinero ya pagado.
+
+Tercero — contratos que contienen disposiciones ilegales. Exigir más del 50% de depósito por adelantado. Requerir el pago final antes de la finalización sustancial. Renunciar a los derechos de gravamen de maneras que contradicen la Ley de Gravamen de Servicios de Construcción. Estas disposiciones pueden hacer que un contrato sea anulable o inaplicable en su totalidad o en parte.
+
+La solución es sencilla — use una plantilla de contrato correctamente redactada, asegúrese de que su número de licencia esté en ella, asegúrese de que su licencia esté vigente cuando la firme, y asegúrese de que todos los términos de pago cumplan con la ley de Utah.`, cta:"Si está usando una plantilla de contrato que descargó hace años — haga que un abogado de construcción de Utah la revise. Un mal contrato es peor que ningún contrato en algunas situaciones." },
+];
+
+// ── STATE ──
+let mode = 'auto';
+let viewMode = 'single';
+let currentTip = 0;
+let isPlaying = false;
+let scrollInterval = null;
+let scrollSpeed = 50;
+let fontSizes = ['font-xs','font-sm','font-md','font-lg','font-xl'];
+let fontIdx = 2;
+let mirrored = false;
+let guideOn = false;
+let manualParaIdx = 0;
+let allParaEls = [];
+let kbTimeout = null;
+
+function selectMode(m) {
+  mode = m;
+  document.getElementById('mode-auto').classList.toggle('selected', m==='auto');
+  document.getElementById('mode-manual').classList.toggle('selected', m==='manual');
+}
+
+function startPrompter() {
+  currentTip = parseInt(document.getElementById('sel-start').value);
+  fontIdx = fontSizes.indexOf(document.getElementById('sel-font').value);
+  viewMode = document.getElementById('sel-view').value;
+  const theme = document.getElementById('sel-theme').value;
+  document.body.className = theme;
+  document.getElementById('setup-screen').style.display = 'none';
+  const ps = document.getElementById('prompt-screen');
+  ps.style.display = 'flex';
+  const sa = document.getElementById('scrollArea');
+  sa.className = 'scroll-area ' + fontSizes[fontIdx];
+  buildContent();
+  updateTopBar();
+  updateBottomBar();
+  document.getElementById('speedWrap').style.display = mode === 'auto' ? 'flex' : 'none';
+  setTimeout(() => scrollToTip(currentTip), 100);
+}
+
+function buildContent() {
+  const container = document.getElementById('promptContent');
+  container.innerHTML = '';
+  if (viewMode === 'single') {
+    container.appendChild(buildScriptEl(SCRIPTS[currentTip]));
+  } else {
+    SCRIPTS.forEach((s, i) => {
+      container.appendChild(buildScriptEl(s));
+      if (i < SCRIPTS.length - 1) {
+        const div = document.createElement('div');
+        div.className = 'script-divider';
+        div.innerHTML = `<span>— SIGUIENTE CONSEJO —</span>`;
+        container.appendChild(div);
+      }
+    });
+  }
+}
+
+function buildScriptEl(s) {
+  const el = document.createElement('div');
+  el.className = 'script-block';
+  el.dataset.tipIdx = SCRIPTS.indexOf(s);
+  el.innerHTML = `
+    <div class="script-header">
+      <div class="script-num-badge">${String(s.num).padStart(2,'0')}</div>
+      <div class="script-meta">
+        <div class="script-title">${s.title}</div>
+        <div class="script-meta-row">
+          <span class="law-tag">${s.law}</span>
+          <span>#ConsejosDopl &nbsp; #UtahBidScopes</span>
+        </div>
+      </div>
+    </div>
+    <div class="prompt-text">
+      <div class="section-label sl-hook" style="margin-bottom:12px;">⚡ Gancho — Abre Con Esto</div>
+      <div class="prompt-para" data-para="hook">${s.hook}</div>
+      <div class="section-label sl-body" style="margin:20px 0 12px;">📢 Cuerpo</div>
+      ${s.body.split('\n\n').filter(p=>p.trim()).map(p=>`<div class="prompt-para" data-para="body">${p.trim()}</div>`).join('')}
+      <div class="section-label sl-cta" style="margin:20px 0 12px;">✅ Llamada a la Acción</div>
+      <div class="prompt-para" data-para="cta">${s.cta}</div>
+    </div>
+  `;
+  return el;
+}
+
+function buildManualParas() {
+  allParaEls = Array.from(document.querySelectorAll('.prompt-para'));
+  manualParaIdx = 0;
+  allParaEls.forEach((el, i) => {
+    el.style.opacity = i === 0 ? '1' : '0.1';
+    el.style.transition = 'opacity 0.4s';
+  });
+  document.querySelectorAll('.section-label').forEach(el => el.style.opacity = '0.4');
+}
+
+function scrollToTip(idx) {
+  if (viewMode === 'single') { document.getElementById('scrollArea').scrollTop = 0; return; }
+  const el = document.querySelector(`[data-tip-idx="${idx}"]`);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function updateTopBar() {
+  const s = SCRIPTS[currentTip];
+  document.getElementById('currentTipInfo').innerHTML =
+    `<span class="tip-num">CONSEJO #${String(s.num).padStart(2,'0')}</span> &nbsp; ${s.title}`;
+}
+
+function updateBottomBar() {
+  document.getElementById('progressFill').style.width = ((currentTip+1)/SCRIPTS.length*100)+'%';
+  document.getElementById('progressLabel').textContent = `Consejo ${currentTip+1} / ${SCRIPTS.length}`;
+  document.getElementById('prevTipBtn').disabled = currentTip === 0;
+  document.getElementById('nextTipBtn').disabled = currentTip >= SCRIPTS.length-1;
+}
+
+function togglePlay() {
+  if (mode === 'manual') { advanceManualPara(); return; }
+  isPlaying = !isPlaying;
+  document.getElementById('playBtn').textContent = isPlaying ? '⏸' : '▶';
+  if (isPlaying) startScroll(); else stopScroll();
+}
+
+function startScroll() {
+  stopScroll();
+  const sa = document.getElementById('scrollArea');
+  const speed = 210 - scrollSpeed;
+  scrollInterval = setInterval(() => {
+    sa.scrollTop += 1;
+    if (viewMode === 'all') {
+      document.querySelectorAll('.script-block').forEach(b => {
+        const rect = b.getBoundingClientRect();
+        if (rect.top >= 0 && rect.top < window.innerHeight * 0.35) {
+          const idx = parseInt(b.dataset.tipIdx);
+          if (!isNaN(idx) && idx !== currentTip) { currentTip = idx; updateTopBar(); updateBottomBar(); }
+        }
+      });
+    }
+  }, speed);
+}
+
+function stopScroll() {
+  if (scrollInterval) clearInterval(scrollInterval);
+  scrollInterval = null;
+}
+
+function updateSpeed() {
+  scrollSpeed = parseInt(document.getElementById('speedSlider').value);
+  document.getElementById('speedVal').textContent = scrollSpeed;
+  if (isPlaying) { stopScroll(); startScroll(); }
+}
+
+function advanceManualPara() {
+  if (!allParaEls.length) return;
+  if (manualParaIdx < allParaEls.length - 1) manualParaIdx++;
+  allParaEls.forEach((el, i) => { el.style.opacity = i === manualParaIdx ? '1' : i < manualParaIdx ? '0.35' : '0.1'; });
+  allParaEls[manualParaIdx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function prevTip() {
+  if (currentTip > 0) {
+    currentTip--; isPlaying = false; stopScroll();
+    document.getElementById('playBtn').textContent = '▶';
+    if (viewMode === 'single') buildContent();
+    manualParaIdx = 0;
+    if (mode === 'manual') buildManualParas();
+    updateTopBar(); updateBottomBar();
+    setTimeout(() => scrollToTip(currentTip), 100);
+  }
+}
+
+function nextTip() {
+  if (currentTip < SCRIPTS.length - 1) {
+    currentTip++; isPlaying = false; stopScroll();
+    document.getElementById('playBtn').textContent = '▶';
+    if (viewMode === 'single') buildContent();
+    manualParaIdx = 0;
+    if (mode === 'manual') buildManualParas();
+    updateTopBar(); updateBottomBar();
+    setTimeout(() => scrollToTip(currentTip), 100);
+  }
+}
+
+function changeFontSize(dir) {
+  fontIdx = Math.max(0, Math.min(fontSizes.length-1, fontIdx + dir));
+  const sa = document.getElementById('scrollArea');
+  sa.className = 'scroll-area ' + fontSizes[fontIdx] + (mirrored ? ' mirrored' : '');
+}
+
+function toggleMirror() {
+  mirrored = !mirrored;
+  document.getElementById('mirrorToggle').classList.toggle('on', mirrored);
+  document.getElementById('scrollArea').classList.toggle('mirrored', mirrored);
+}
+
+function toggleGuide() {
+  guideOn = !guideOn;
+  document.getElementById('guideToggle').classList.toggle('on', guideOn);
+  document.getElementById('readingGuide').classList.toggle('show', guideOn);
+}
+
+function goSetup() {
+  stopScroll(); isPlaying = false;
+  document.getElementById('prompt-screen').style.display = 'none';
+  document.getElementById('setup-screen').style.display = 'flex';
+}
+
+document.addEventListener('keydown', e => {
+  if (document.getElementById('setup-screen').style.display !== 'none') return;
+  showKbHint();
+  switch(e.key) {
+    case ' ':         e.preventDefault(); togglePlay(); break;
+    case 'ArrowLeft': prevTip(); break;
+    case 'ArrowRight':nextTip(); break;
+    case '+': case '=': scrollSpeed = Math.min(200, scrollSpeed+10); document.getElementById('speedSlider').value = scrollSpeed; updateSpeed(); break;
+    case '-':           scrollSpeed = Math.max(10,  scrollSpeed-10); document.getElementById('speedSlider').value = scrollSpeed; updateSpeed(); break;
+    case 'f': case 'F': changeFontSize(1); break;
+    case 'm': case 'M': toggleMirror(); break;
+    case 'g': case 'G': toggleGuide(); break;
+    case 'Escape':      goSetup(); break;
+  }
+});
+
+function showKbHint() {
+  const hint = document.getElementById('kbHint');
+  hint.classList.add('show');
+  clearTimeout(kbTimeout);
+  kbTimeout = setTimeout(() => hint.classList.remove('show'), 3000);
+}
+
+document.getElementById('scrollArea')?.addEventListener('click', () => {
+  if (mode === 'manual') advanceManualPara();
+});
+</script>
+</body>
+</html>

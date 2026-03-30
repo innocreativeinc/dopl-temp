@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Utah Preliminary Notice Generator | UtahHomeAndGarden.com</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Barlow:wght@300;400;500;600;700&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1b3a5c;--navy2:#234b78;--orange:#e8750a;--green:#1e7a4a;
+    --red:#c0392b;--amber:#b86d00;--blue:#2d5f96;
+    --white:#fff;--bg:#f4f6f9;--border:#dde3ec;--border2:#c4cdd9;
+    --text:#2e3d4f;--mid:#536070;--muted:#8fa3bc;
+    --green-bg:#eaf5ef;--green-border:#aad8bc;
+    --red-bg:#fdf0f0;--red-border:#f0bfbf;
+    --blue-bg:#edf4fb;--blue-border:#b0cfe8;
+    --amber-bg:#fdf5e0;--amber-border:#f0d898;
+    --stripe:#f8f9fb;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:'Barlow',sans-serif;font-size:15px;line-height:1.6;}
+
+  /* HEADER */
+  .site-header{background:var(--white);border-bottom:4px solid var(--orange);box-shadow:0 2px 10px rgba(27,58,92,.08);}
+  .header-top{display:flex;align-items:center;justify-content:center;gap:18px;padding:13px 32px;border-bottom:1px solid var(--border);flex-wrap:wrap;}
+  .logo{width:44px;height:44px;background:var(--orange);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:14px;color:#fff;flex-shrink:0;}
+  .brand{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:20px;color:var(--navy);}
+  .brand-sub{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1.3px;margin-top:1px;}
+  .header-hero{padding:22px 32px 20px;text-align:center;}
+  .hero-badge{display:inline-flex;align-items:center;gap:6px;background:var(--amber);color:#fff;font-family:'Barlow',sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;padding:3px 11px;border-radius:3px;margin-bottom:10px;}
+  .hero-title{font-family:'Barlow Condensed',sans-serif;font-size:40px;font-weight:900;line-height:1;color:var(--navy);text-transform:uppercase;}
+  .hero-title span{color:var(--orange);}
+  .hero-sub{font-size:14px;color:var(--mid);margin-top:7px;max-width:660px;margin-left:auto;margin-right:auto;line-height:1.6;}
+  .deadline-banner{display:inline-flex;align-items:center;gap:10px;margin-top:12px;background:var(--red-bg);border:1px solid var(--red-border);border-left:4px solid var(--red);border-radius:4px;padding:8px 16px;font-size:13px;color:#6a2020;}
+  .deadline-banner strong{color:var(--red);}
+
+  /* LAYOUT */
+  .app-wrap{max-width:1100px;margin:0 auto;padding:24px 20px 60px;display:grid;grid-template-columns:360px 1fr;gap:22px;align-items:start;}
+  @media(max-width:880px){.app-wrap{grid-template-columns:1fr;}}
+
+  /* DEADLINE COUNTER */
+  .deadline-card{background:linear-gradient(135deg,var(--red-bg) 0%,#fff 100%);border:1px solid var(--red-border);border-top:4px solid var(--red);border-radius:8px;padding:14px 16px;margin-bottom:16px;}
+  .dc-title{font-family:'Barlow',sans-serif;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--red);margin-bottom:8px;}
+  .dc-row{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+  .dc-label{font-size:12px;color:var(--mid);}
+  .dc-val{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;color:var(--red);}
+  .dc-val.ok{color:var(--green);}
+  .dc-val.warn{color:var(--amber);}
+  .dc-field{background:var(--white);border:1.5px solid var(--border2);border-radius:5px;padding:7px 10px;font-family:'Barlow',sans-serif;font-size:13px;color:var(--text);outline:none;transition:border-color .14s;width:100%;margin-top:6px;}
+  .dc-field:focus{border-color:var(--orange);}
+
+  /* PANEL */
+  .panel-card{background:var(--white);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:14px;box-shadow:0 1px 4px rgba(27,58,92,.06);}
+  .panel-header{background:#f0f4f9;border-bottom:1px solid var(--border);padding:11px 16px;display:flex;align-items:center;gap:8px;}
+  .panel-step{width:22px;height:22px;background:var(--navy);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:900;color:#fff;flex-shrink:0;}
+  .panel-title{font-family:'Barlow',sans-serif;font-size:14px;font-weight:700;text-transform:uppercase;color:var(--navy);letter-spacing:.3px;}
+  .panel-body{padding:14px 16px;}
+
+  .field{margin-bottom:11px;}
+  .field label{display:block;font-size:11px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px;}
+  .field input,.field select,.field textarea{width:100%;border:1.5px solid var(--border2);border-radius:5px;padding:8px 10px;font-family:'Barlow',sans-serif;font-size:13.5px;color:var(--text);background:var(--white);outline:none;transition:border-color .14s;}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--orange);}
+  .field textarea{min-height:62px;resize:vertical;}
+  .field-note{font-size:10.5px;color:var(--muted);margin-top:3px;}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .req{color:var(--orange);}
+  .optional-tag{font-size:10px;color:var(--muted);font-weight:400;text-transform:none;letter-spacing:0;}
+
+  .gen-btn{width:100%;background:var(--orange);color:#fff;border:none;border-radius:6px;padding:13px;font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;text-transform:uppercase;letter-spacing:1px;cursor:pointer;transition:background .14s;margin-top:4px;}
+  .gen-btn:hover{background:#c45f00;}
+  .clear-btn{width:100%;background:var(--white);color:var(--mid);border:1px solid var(--border);border-radius:5px;padding:8px;font-family:'Barlow',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all .14s;margin-top:6px;}
+  .clear-btn:hover{border-color:var(--red);color:var(--red);}
+
+  /* PREVIEW */
+  .preview-toolbar{background:var(--white);border:1px solid var(--border);border-radius:8px 8px 0 0;border-bottom:none;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .preview-label{font-family:'Barlow',sans-serif;font-size:13px;font-weight:600;color:var(--muted);letter-spacing:1px;flex:1;}
+  .tb-btn{font-family:'Barlow',sans-serif;font-size:13px;font-weight:600;padding:7px 18px;border-radius:5px;border:1px solid;cursor:pointer;transition:all .14s;white-space:nowrap;}
+  .btn-print{background:var(--navy);color:#fff;border-color:var(--navy);}
+  .btn-print:hover{background:var(--navy2);}
+  .btn-copy{background:var(--white);color:var(--navy);border-color:var(--border2);}
+  .btn-copy:hover{border-color:var(--navy);}
+  .preview-box{background:var(--white);border:1px solid var(--border);border-radius:0 0 8px 8px;min-height:500px;box-shadow:0 1px 4px rgba(27,58,92,.06);}
+
+  /* PLACEHOLDER */
+  #placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:500px;padding:40px;text-align:center;}
+  .ph-icon{font-size:48px;margin-bottom:16px;opacity:.3;}
+  .ph-title{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:800;text-transform:uppercase;color:var(--navy);opacity:.4;margin-bottom:8px;}
+  .ph-sub{font-size:13px;color:var(--muted);line-height:1.6;}
+  .ph-tip{margin-top:20px;background:var(--amber-bg);border:1px solid var(--amber-border);border-left:3px solid var(--amber);border-radius:5px;padding:12px 16px;max-width:380px;text-align:left;font-size:12.5px;color:#7a4500;}
+  .ph-tip strong{color:var(--amber);}
+
+  /* NOTICE DOCUMENT */
+  #noticeDoc{display:none;padding:36px 44px;}
+  .nd-header{border-bottom:3px solid var(--navy);padding-bottom:14px;margin-bottom:18px;}
+  .nd-brand-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;}
+  .nd-brand{font-family:'Barlow',sans-serif;font-size:14px;font-weight:700;color:var(--navy);}
+  .nd-brand span{color:var(--orange);}
+  .nd-badge{font-family:'Barlow',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:3px 10px;border-radius:3px;background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-border);}
+  .nd-title{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:900;text-transform:uppercase;color:var(--navy);line-height:1.1;}
+  .nd-authority{font-size:11px;color:var(--muted);margin-top:3px;}
+  .nd-authority strong{color:var(--navy);}
+
+  .nd-deadline-box{background:var(--red-bg);border:1px solid var(--red-border);border-left:4px solid var(--red);border-radius:4px;padding:10px 14px;margin-bottom:16px;font-size:12.5px;color:#6a2020;line-height:1.6;}
+  .nd-deadline-box strong{color:var(--red);}
+
+  .nd-section{margin-bottom:16px;}
+  .nd-section-title{font-family:'Barlow',sans-serif;font-size:12.5px;font-weight:700;color:var(--orange);border-bottom:1px solid var(--border);padding-bottom:4px;margin-bottom:8px;}
+  .nd-fields{width:100%;border-collapse:collapse;font-size:13px;}
+  .nd-fields tr{border-bottom:1px solid var(--border);}
+  .nd-fields tr:last-child{border-bottom:none;}
+  .nd-fields td{padding:6px 10px;vertical-align:top;}
+  .nd-fields td:first-child{font-weight:700;color:var(--navy);width:35%;white-space:nowrap;}
+  .nd-fields tr:nth-child(even){background:var(--stripe);}
+
+  .nd-statement{background:var(--blue-bg);border:1px solid var(--blue-border);border-left:4px solid var(--blue);border-radius:4px;padding:12px 16px;margin:14px 0;font-size:12.5px;color:var(--text);line-height:1.7;}
+  .nd-statement-title{font-family:'Barlow',sans-serif;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--blue);margin-bottom:7px;}
+
+  .nd-service-section{margin-bottom:16px;}
+  .nd-service-title{font-family:'Barlow',sans-serif;font-size:13px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:10px;letter-spacing:.3px;}
+  .service-box{border:1px solid var(--border);border-radius:5px;overflow:hidden;margin-bottom:8px;}
+  .sb-header{background:var(--navy);padding:7px 12px;font-family:'Barlow',sans-serif;font-size:12.5px;font-weight:700;color:#fff;letter-spacing:.5px;}
+  .sb-body{padding:10px 12px;font-size:12.5px;line-height:1.7;}
+  .sb-body strong{color:var(--navy);}
+  .sb-body .fill{font-style:italic;color:var(--navy);}
+
+  .nd-sig-section{margin-top:20px;padding-top:16px;border-top:2px solid var(--border);}
+  .nd-sig-title{font-family:'Barlow',sans-serif;font-size:13px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:14px;letter-spacing:.3px;}
+  .nd-sig-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .sig-line{border-bottom:1.5px solid var(--navy);height:34px;margin-bottom:4px;}
+  .sig-lbl{font-size:10.5px;color:var(--mid);font-weight:600;text-transform:uppercase;letter-spacing:.8px;}
+
+  .nd-footer{margin-top:20px;padding-top:10px;border-top:1px solid var(--border);font-size:10.5px;color:var(--muted);text-align:center;line-height:1.7;}
+
+  @media print{
+    body{background:#fff!important;}
+    .site-header,.left-panel,.preview-toolbar,.app-wrap{display:block!important;}
+    .site-header,.left-panel,.preview-toolbar{display:none!important;}
+    .app-wrap{display:block;padding:0;margin:0;}
+    .preview-box{border:none;border-radius:0;box-shadow:none;}
+    #noticeDoc{display:block!important;padding:20px 28px;}
+    #placeholder{display:none!important;}
+    .no-print{display:none!important;}
+  }
+  @media(max-width:600px){
+    .hero-title{font-size:28px;}
+    .app-wrap{padding:14px 12px 48px;}
+    .field-row{grid-template-columns:1fr;}
+    #noticeDoc{padding:16px;}
+    .nd-sig-grid{grid-template-columns:1fr;}
+    .nd-fields td:first-child{white-space:normal;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-top">
+    <div class="logo">UHAG</div>
+    <div>
+      <div class="brand">UtahHomeAndGarden.com</div>
+      <div class="brand-sub">Contractor Tools Platform</div>
+    </div>
+    <div style="width:1px;height:32px;background:var(--border);"></div>
+    <div style="font-size:13px;color:var(--mid);font-weight:500;">Also at <strong style="color:var(--navy);">UtahBidScopes.com</strong></div>
+  </div>
+  <div class="header-hero">
+    <div class="hero-badge">⏰ 20-Day Deadline Tool</div>
+    <h1 class="hero-title">Utah Preliminary Notice <span>Generator</span></h1>
+    <p class="hero-sub">Generate a ready-to-serve Utah Preliminary Notice per <strong>Utah Code § 38-1a-501</strong>. Subcontractors and suppliers must serve this within <strong>20 days</strong> of first furnishing labor or materials or lose lien rights.</p>
+    <div class="deadline-banner">
+      <strong>⚠ Hard Deadline:</strong> Miss the 20-day window and you forfeit ALL lien rights for work performed before the late notice date. Courts will not extend this deadline.
+    </div>
+  </div>
+</header>
+
+<div class="app-wrap">
+  <!-- LEFT FORM -->
+  <div class="left-panel" style="position:sticky;top:16px;">
+
+    <!-- DEADLINE CALCULATOR -->
+    <div class="deadline-card">
+      <div class="dc-title">⏰ 20-Day Deadline Calculator</div>
+      <label style="font-size:11px;color:var(--mid);display:block;margin-bottom:4px;">Date You First Furnished Labor or Materials</label>
+      <input type="date" class="dc-field" id="firstFurnish" oninput="calcDeadline()">
+      <div class="dc-row" style="margin-top:10px;">
+        <div>
+          <div class="dc-label">Notice Due By</div>
+          <div class="dc-val" id="deadlineDate">—</div>
+        </div>
+        <div style="text-align:right;">
+          <div class="dc-label">Days Remaining</div>
+          <div class="dc-val" id="daysLeft">—</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 1: CLAIMANT -->
+    <div class="panel-card">
+      <div class="panel-header"><div class="panel-step">1</div><div class="panel-title">Your Information (Claimant)</div></div>
+      <div class="panel-body">
+        <div class="field">
+          <label>Your Company / Individual Name <span class="req">*</span></label>
+          <input type="text" id="claimantName" placeholder="Your company name or your name">
+        </div>
+        <div class="field">
+          <label>DOPL License Number</label>
+          <input type="text" id="claimantLicense" placeholder="e.g. 123456-5501">
+        </div>
+        <div class="field">
+          <label>Your Address <span class="req">*</span></label>
+          <input type="text" id="claimantAddr" placeholder="Street, City, State, ZIP">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Phone</label>
+            <input type="text" id="claimantPhone" placeholder="(801) 555-0100">
+          </div>
+          <div class="field">
+            <label>Email <span class="optional-tag">(optional)</span></label>
+            <input type="text" id="claimantEmail" placeholder="you@company.com">
+          </div>
+        </div>
+        <div class="field">
+          <label>Your Role on This Project <span class="req">*</span></label>
+          <select id="claimantRole">
+            <option value="">— Select —</option>
+            <option value="Subcontractor">Subcontractor</option>
+            <option value="Material Supplier">Material Supplier</option>
+            <option value="Equipment Lessor">Equipment Lessor</option>
+            <option value="Sub-Subcontractor">Sub-Subcontractor</option>
+            <option value="Design Professional">Design Professional</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Description of Labor / Materials / Services <span class="req">*</span></label>
+          <textarea id="workDesc" placeholder="e.g. Roofing labor and materials — installation of shingle roofing system on residential structure"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2: PROJECT -->
+    <div class="panel-card">
+      <div class="panel-header"><div class="panel-step">2</div><div class="panel-title">Project Information</div></div>
+      <div class="panel-body">
+        <div class="field">
+          <label>Project / Property Name <span class="req">*</span></label>
+          <input type="text" id="projectName" placeholder="e.g. Johnson Residence — Kitchen Remodel">
+        </div>
+        <div class="field">
+          <label>Property Address <span class="req">*</span></label>
+          <input type="text" id="propertyAddr" placeholder="123 Main St, Salt Lake City, UT 84101">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>County</label>
+            <select id="county">
+              <option value="">— County —</option>
+              <option>Salt Lake County</option><option>Utah County</option>
+              <option>Davis County</option><option>Weber County</option>
+              <option>Washington County</option><option>Cache County</option>
+              <option>Box Elder County</option><option>Tooele County</option>
+              <option>Summit County</option><option>Iron County</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Project Type</label>
+            <select id="projectType">
+              <option value="Residential">Residential</option>
+              <option value="Commercial">Commercial</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>First Furnish Date <span class="req">*</span></label>
+            <input type="date" id="firstFurnish2" oninput="syncDate()">
+            <div class="field-note">Date you first set foot on site or delivered materials</div>
+          </div>
+          <div class="field">
+            <label>Notice Date</label>
+            <input type="date" id="noticeDate">
+          </div>
+        </div>
+        <div class="field">
+          <label>Approximate Value of Your Work / Materials</label>
+          <input type="text" id="workValue" placeholder="e.g. $45,000">
+          <div class="field-note">Estimate — not legally required but helpful for context</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3: PARTIES -->
+    <div class="panel-card">
+      <div class="panel-header"><div class="panel-step">3</div><div class="panel-title">Parties to Notify</div></div>
+      <div class="panel-body">
+        <div class="field">
+          <label>Property Owner Name <span class="req">*</span></label>
+          <input type="text" id="ownerName" placeholder="Full legal name of property owner">
+        </div>
+        <div class="field">
+          <label>Owner Address <span class="req">*</span></label>
+          <input type="text" id="ownerAddr" placeholder="Mailing address of property owner">
+        </div>
+        <div class="field">
+          <label>General Contractor Name <span class="req">*</span></label>
+          <input type="text" id="gcName" placeholder="GC company name">
+        </div>
+        <div class="field">
+          <label>GC Address</label>
+          <input type="text" id="gcAddr" placeholder="GC mailing address">
+        </div>
+        <div class="field">
+          <label>GC DOPL License # <span class="optional-tag">(if known)</span></label>
+          <input type="text" id="gcLicense" placeholder="GC license number">
+        </div>
+        <div class="field">
+          <label>Construction Lender <span class="optional-tag">(if applicable)</span></label>
+          <input type="text" id="lenderName" placeholder="Bank or lender name (if project has a construction loan)">
+        </div>
+        <div class="field">
+          <label>Lender Address <span class="optional-tag">(if applicable)</span></label>
+          <input type="text" id="lenderAddr" placeholder="Lender mailing address">
+        </div>
+        <div class="field">
+          <label>Who Hired You? <span class="req">*</span></label>
+          <select id="hiredBy">
+            <option value="General Contractor">General Contractor</option>
+            <option value="Property Owner">Property Owner (direct)</option>
+            <option value="Another Subcontractor">Another Subcontractor</option>
+            <option value="Developer">Developer</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 4: SIGNATORY -->
+    <div class="panel-card">
+      <div class="panel-header"><div class="panel-step">4</div><div class="panel-title">Signature Block</div></div>
+      <div class="panel-body">
+        <div class="field-row">
+          <div class="field">
+            <label>Signatory Name <span class="req">*</span></label>
+            <input type="text" id="sigName" placeholder="Full name">
+          </div>
+          <div class="field">
+            <label>Title</label>
+            <input type="text" id="sigTitle" placeholder="Owner, PM, etc.">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="gen-btn" onclick="generate()">▶ Generate Preliminary Notice</button>
+    <button class="clear-btn" style="color:var(--orange);border-color:#f5cfa0;background:#fff8f0;margin-top:6px;" onclick="loadSampleData()">🎯 Load Sample Data</button>
+    <button class="clear-btn" onclick="clearForm()">✕ Clear Form</button>
+  </div>
+
+  <!-- PREVIEW -->
+  <div class="preview-wrap">
+    <div class="preview-toolbar no-print">
+      <span class="preview-label">📄 Notice Preview</span>
+      <button class="tb-btn btn-copy" onclick="copyText()">⎘ Copy Text</button>
+      <button class="tb-btn btn-print" onclick="window.print()">🖨 Print / Save PDF</button>
+    </div>
+    <div class="preview-box">
+      <div id="placeholder">
+        <div class="ph-icon">📬</div>
+        <div class="ph-title">Fill the Form to Generate</div>
+        <div class="ph-sub">Complete the fields on the left and click Generate to create your Preliminary Notice.<br><br>The notice will be ready to print, sign, and serve via certified mail.</div>
+        <div class="ph-tip">
+          <strong>⚠ Who Must File This:</strong> Subcontractors, sub-subcontractors, material suppliers, and equipment lessors who did NOT contract directly with the property owner must serve a Preliminary Notice within <strong>20 days</strong> of first furnishing. GCs who contract directly with the owner are exempt.<br><br>
+          <strong>Serve on:</strong> (1) Property Owner, (2) General Contractor, (3) Construction Lender (if any).<br><br>
+          <strong>Send by:</strong> Certified mail, personal service, or the Utah Preliminary Notice Registry.
+        </div>
+      </div>
+      <div id="noticeDoc"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+function fmt(id,fallback){return document.getElementById(id)?.value.trim()||fallback||'___________________________';}
+function fmtOpt(id,fallback){const v=document.getElementById(id)?.value.trim();return v||fallback||'';}
+function fmtDate(dateStr){
+  if(!dateStr)return'___________________________';
+  const d=new Date(dateStr+'T12:00:00');
+  return d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+}
+
+function calcDeadline(){
+  const d=document.getElementById('firstFurnish').value;
+  if(!d){document.getElementById('deadlineDate').textContent='—';document.getElementById('daysLeft').textContent='—';return;}
+  const start=new Date(d+'T12:00:00');
+  const due=new Date(start);due.setDate(due.getDate()+20);
+  const today=new Date();today.setHours(12,0,0,0);
+  const diff=Math.round((due-today)/(1000*60*60*24));
+  const dueEl=document.getElementById('deadlineDate');
+  const leftEl=document.getElementById('daysLeft');
+  dueEl.textContent=due.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+  if(diff<0){leftEl.textContent=Math.abs(diff)+' days OVERDUE';leftEl.className='dc-val';}
+  else if(diff<=5){leftEl.textContent=diff+' days left';leftEl.className='dc-val warn';}
+  else{leftEl.textContent=diff+' days left';leftEl.className='dc-val ok';}
+  // Sync to form
+  document.getElementById('firstFurnish2').value=d;
+}
+
+function syncDate(){
+  const d=document.getElementById('firstFurnish2').value;
+  document.getElementById('firstFurnish').value=d;
+  calcDeadline();
+}
+
+function generate(){
+  const d={
+    claimantName:fmt('claimantName'),
+    claimantLicense:fmtOpt('claimantLicense'),
+    claimantAddr:fmt('claimantAddr'),
+    claimantPhone:fmtOpt('claimantPhone'),
+    claimantEmail:fmtOpt('claimantEmail'),
+    claimantRole:fmt('claimantRole','Subcontractor'),
+    workDesc:fmt('workDesc'),
+    projectName:fmt('projectName'),
+    propertyAddr:fmt('propertyAddr'),
+    county:fmtOpt('county'),
+    projectType:fmtOpt('projectType','Residential'),
+    firstFurnish:fmtDate(document.getElementById('firstFurnish2').value),
+    noticeDate:fmtDate(document.getElementById('noticeDate').value)||(()=>{const t=new Date();return t.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});})(),
+    workValue:fmtOpt('workValue'),
+    ownerName:fmt('ownerName'),
+    ownerAddr:fmt('ownerAddr'),
+    gcName:fmt('gcName'),
+    gcAddr:fmtOpt('gcAddr'),
+    gcLicense:fmtOpt('gcLicense'),
+    lenderName:fmtOpt('lenderName'),
+    lenderAddr:fmtOpt('lenderAddr'),
+    hiredBy:fmtOpt('hiredBy','General Contractor'),
+    sigName:fmt('sigName'),
+    sigTitle:fmtOpt('sigTitle'),
+  };
+
+  // Calculate deadline
+  const rawDate=document.getElementById('firstFurnish2').value;
+  let deadlineStr='___________________________';
+  if(rawDate){
+    const due=new Date(rawDate+'T12:00:00');due.setDate(due.getDate()+20);
+    deadlineStr=due.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  }
+
+  const lenderSection=d.lenderName?`
+    <div class="service-box">
+      <div class="sb-header">Copy 3: Construction Lender</div>
+      <div class="sb-body">
+        <strong>To:</strong> <span class="fill">${d.lenderName}</span><br>
+        ${d.lenderAddr?`<strong>Address:</strong> <span class="fill">${d.lenderAddr}</span><br>`:''}
+        <strong>Method:</strong> Certified Mail — Return Receipt Requested<br>
+        <strong>USPS Tracking #:</strong> ___________________________
+      </div>
+    </div>` : '';
+
+  const html=`
+    <div class="nd-header">
+      <div class="nd-brand-row">
+        <div class="nd-brand">Utah<span>HomeAndGarden</span>.com &nbsp;·&nbsp; Utah<span>BidScopes</span>.com</div>
+        <div class="nd-badge">§ 38-1a-501 Notice</div>
+      </div>
+      <div class="nd-title">Preliminary Notice<br>of Right to Claim a Lien</div>
+      <div class="nd-authority">Pursuant to <strong>Utah Code § 38-1a-501</strong> — Construction Services Lien Act &nbsp;·&nbsp; State of Utah</div>
+    </div>
+
+    <div class="nd-deadline-box">
+      <strong>⚠ Notice Deadline:</strong> This notice must be served within <strong>20 days</strong> of first furnishing labor or materials. First Furnish Date: <strong>${d.firstFurnish}</strong> — Notice Due By: <strong>${deadlineStr}</strong>
+    </div>
+
+    <div class="nd-section">
+      <div class="nd-section-title">Claimant (Party Serving This Notice)</div>
+      <table class="nd-fields">
+        <tr><td>Claimant Name:</td><td><strong>${d.claimantName}</strong></td></tr>
+        ${d.claimantLicense?`<tr><td>DOPL License #:</td><td>${d.claimantLicense}</td></tr>`:''}
+        <tr><td>Claimant Address:</td><td>${d.claimantAddr}</td></tr>
+        ${d.claimantPhone?`<tr><td>Phone:</td><td>${d.claimantPhone}</td></tr>`:''}
+        ${d.claimantEmail?`<tr><td>Email:</td><td>${d.claimantEmail}</td></tr>`:''}
+        <tr><td>Role on Project:</td><td>${d.claimantRole}</td></tr>
+        <tr><td>Hired By:</td><td>${d.hiredBy}</td></tr>
+      </table>
+    </div>
+
+    <div class="nd-section">
+      <div class="nd-section-title">Project &amp; Property</div>
+      <table class="nd-fields">
+        <tr><td>Project Name:</td><td><strong>${d.projectName}</strong></td></tr>
+        <tr><td>Property Address:</td><td>${d.propertyAddr}</td></tr>
+        ${d.county?`<tr><td>County:</td><td>${d.county}</td></tr>`:''}
+        <tr><td>Project Type:</td><td>${d.projectType}</td></tr>
+        <tr><td>Date First Furnished:</td><td><strong>${d.firstFurnish}</strong></td></tr>
+        ${d.workValue?`<tr><td>Est. Value of Work:</td><td>${d.workValue}</td></tr>`:''}
+      </table>
+    </div>
+
+    <div class="nd-section">
+      <div class="nd-section-title">Description of Labor, Materials, or Services</div>
+      <table class="nd-fields">
+        <tr><td colspan="2" style="padding:10px;">${d.workDesc}</td></tr>
+      </table>
+    </div>
+
+    <div class="nd-section">
+      <div class="nd-section-title">Parties</div>
+      <table class="nd-fields">
+        <tr><td>Property Owner:</td><td><strong>${d.ownerName}</strong> — ${d.ownerAddr}</td></tr>
+        <tr><td>General Contractor:</td><td><strong>${d.gcName}</strong>${d.gcAddr?' — '+d.gcAddr:''}${d.gcLicense?' — License: '+d.gcLicense:''}</td></tr>
+        ${d.lenderName?`<tr><td>Construction Lender:</td><td>${d.lenderName}${d.lenderAddr?' — '+d.lenderAddr:''}</td></tr>`:''}
+      </table>
+    </div>
+
+    <div class="nd-statement">
+      <div class="nd-statement-title">📋 Statutory Notice Language — Utah Code § 38-1a-501</div>
+      PLEASE TAKE NOTICE that the undersigned, <strong>${d.claimantName}</strong>, is furnishing or has furnished labor, services, equipment, or materials of the following type: <strong>${d.workDesc}</strong>, for the improvement of the real property commonly known as: <strong>${d.propertyAddr}</strong>.<br><br>
+      The undersigned is a <strong>${d.claimantRole}</strong> and was hired by: <strong>${d.hiredBy}</strong>. The first date upon which labor, services, equipment, or materials were furnished was: <strong>${d.firstFurnish}</strong>.<br><br>
+      This Notice is given pursuant to <strong>Utah Code § 38-1a-501</strong>. The undersigned hereby gives notice of its intent to claim a lien against said property if not paid for the labor, services, equipment, or materials furnished.
+    </div>
+
+    <div class="nd-service-section">
+      <div class="nd-service-title">Service Certificates — Complete One Per Recipient</div>
+      <div style="font-size:12px;color:var(--mid);margin-bottom:10px;">This notice must be served on ALL applicable parties. Keep a copy with proof of service (certified mail receipt or personal service affidavit) for your records.</div>
+
+      <div class="service-box">
+        <div class="sb-header">Copy 1: Property Owner</div>
+        <div class="sb-body">
+          <strong>To:</strong> <span class="fill">${d.ownerName}</span><br>
+          <strong>Address:</strong> <span class="fill">${d.ownerAddr}</span><br>
+          <strong>Method:</strong> Certified Mail — Return Receipt Requested<br>
+          <strong>USPS Tracking #:</strong> ___________________________ &nbsp;&nbsp; <strong>Date Mailed:</strong> _______________
+        </div>
+      </div>
+
+      <div class="service-box">
+        <div class="sb-header">Copy 2: General Contractor</div>
+        <div class="sb-body">
+          <strong>To:</strong> <span class="fill">${d.gcName}</span><br>
+          ${d.gcAddr?`<strong>Address:</strong> <span class="fill">${d.gcAddr}</span><br>`:'<strong>Address:</strong> ___________________________<br>'}
+          <strong>Method:</strong> Certified Mail — Return Receipt Requested<br>
+          <strong>USPS Tracking #:</strong> ___________________________ &nbsp;&nbsp; <strong>Date Mailed:</strong> _______________
+        </div>
+      </div>
+
+      ${lenderSection}
+    </div>
+
+    <div class="nd-sig-section">
+      <div class="nd-sig-title">Verification &amp; Signature</div>
+      <div style="font-size:12.5px;color:var(--mid);margin-bottom:14px;">I declare under penalty of perjury that the foregoing is true and correct to the best of my knowledge.</div>
+      <div class="nd-sig-grid">
+        <div><div class="sig-line"></div><div class="sig-lbl">Signature of Claimant or Authorized Representative</div></div>
+        <div><div class="sig-line"></div><div class="sig-lbl">Date Signed</div></div>
+        <div><div style="padding:5px 0;border-bottom:1px solid var(--navy);font-size:13px;">${d.sigName}</div><div class="sig-lbl">Printed Name</div></div>
+        <div><div style="padding:5px 0;border-bottom:1px solid var(--navy);font-size:13px;">${d.sigTitle||'&nbsp;'}</div><div class="sig-lbl">Title</div></div>
+      </div>
+    </div>
+
+    <div class="nd-footer">
+      <strong>Utah Code § 38-1a-501</strong> — Construction Services Lien Act &nbsp;·&nbsp; This notice is generated based on Utah statutory requirements.<br>
+      Retain a copy of this notice AND proof of service (certified mail receipts) in your project file for a minimum of 5 years.<br>
+      Generated by UtahHomeAndGarden.com / UtahBidScopes.com — A Utah Home and Garden Ltd Co. Resource<br>
+      This is not legal advice. Consult a licensed Utah attorney for guidance on your specific situation.
+    </div>
+  `;
+
+  document.getElementById('placeholder').style.display='none';
+  document.getElementById('noticeDoc').style.display='block';
+  document.getElementById('noticeDoc').innerHTML=html;
+}
+
+function clearForm(){
+  document.querySelectorAll('input,select,textarea').forEach(el=>{
+    if(el.type==='date'||el.tagName==='SELECT')el.value='';
+    else el.value='';
+  });
+  document.getElementById('deadlineDate').textContent='—';
+  document.getElementById('daysLeft').textContent='—';
+  document.getElementById('placeholder').style.display='flex';
+  document.getElementById('noticeDoc').style.display='none';
+  // Reset today for noticeDate
+  document.getElementById('noticeDate').value=new Date().toISOString().split('T')[0];
+}
+
+function copyText(){
+  const doc=document.getElementById('noticeDoc');
+  if(!doc.innerHTML){alert('Generate a notice first.');return;}
+  navigator.clipboard.writeText(doc.innerText).then(()=>{
+    const btn=document.querySelector('.btn-copy');
+    btn.textContent='✓ Copied!';
+    setTimeout(()=>btn.textContent='⎘ Copy Text',2000);
+  });
+}
+
+document.getElementById('noticeDate').value=new Date().toISOString().split('T')[0];
+
+// ─── SAMPLE DATA ─────────────────────────────────────────────
+const PN_SAMPLES = [
+  {
+    claimantName:'Summit Roofing & Exteriors LLC',
+    claimantLicense:'10045823-5501',
+    claimantAddr:'3341 W 5400 S, Salt Lake City, UT 84118',
+    claimantPhone:'(801) 555-0147',
+    claimantEmail:'office@summitroofing-ut.com',
+    claimantRole:'Subcontractor',
+    workDesc:'Roofing labor and materials — complete tear-off and replacement of existing shingle roofing system with Owens Corning Duration architectural shingles, synthetic underlayment, ice & water shield, drip edge, and all associated flashings',
+    projectName:'Andersen Residence — Roof Replacement',
+    propertyAddr:'2847 Sage Hollow Dr, South Jordan, UT 84095',
+    county:'Salt Lake County',
+    projectType:'Residential',
+    workValue:'$14,800',
+    ownerName:'Mark & Lisa Andersen',
+    ownerAddr:'2847 Sage Hollow Dr, South Jordan, UT 84095',
+    gcName:'Apex Construction & Remodeling LLC',
+    gcAddr:'1200 E 3900 S Suite 210, Salt Lake City, UT 84124',
+    gcLicense:'10031204-5100',
+    lenderName:'',
+    lenderAddr:'',
+    hiredBy:'General Contractor',
+    sigName:'Jason Merrill',
+    sigTitle:'Owner / Qualifier of Record',
+  },
+  {
+    claimantName:'Frontier Electric Inc.',
+    claimantLicense:'10078341-5280',
+    claimantAddr:'890 N 400 W, Orem, UT 84057',
+    claimantPhone:'(801) 555-0213',
+    claimantEmail:'bids@frontierelectric-ut.com',
+    claimantRole:'Subcontractor',
+    workDesc:'Electrical rough-in and finish for tenant improvement buildout — new 200A subpanel, all branch circuits, lighting per reflected ceiling plan, receptacles, data conduit, and connection of owner-furnished equipment per electrical plans E1.0–E3.2',
+    projectName:'Mountainview Office Park — Suite 220 Tenant Improvement',
+    propertyAddr:'450 S 400 W Suite 220, Salt Lake City, UT 84101',
+    county:'Salt Lake County',
+    projectType:'Commercial',
+    workValue:'$38,500',
+    ownerName:'Western Properties Group LLC',
+    ownerAddr:'299 S Main St Suite 1300, Salt Lake City, UT 84111',
+    gcName:'Mountain West General Contractors Inc.',
+    gcAddr:'2200 W 2300 S, West Valley City, UT 84119',
+    gcLicense:'10022891-5100',
+    lenderName:'Zions Bank — Construction Lending',
+    lenderAddr:'1 S Main St, Salt Lake City, UT 84133',
+    hiredBy:'General Contractor',
+    sigName:'Rachel Torres',
+    sigTitle:'Project Manager',
+  },
+  {
+    claimantName:'Canyon Plumbing & Mechanical LLC',
+    claimantLicense:'10058872-5200',
+    claimantAddr:'725 E State Rd, Pleasant Grove, UT 84062',
+    claimantPhone:'(801) 555-0394',
+    claimantEmail:'',
+    claimantRole:'Subcontractor',
+    workDesc:'Complete plumbing rough-in and finish for new single-family residence — water service, all supply and DWV piping, gas piping, fixture installation per plumbing schedule, 50-gallon water heater, and all exterior hose bibs',
+    projectName:'Lot 44 — Ridgeline Estates New Construction',
+    propertyAddr:'7188 N Ridgeline Pkwy, Eagle Mountain, UT 84005',
+    county:'Utah County',
+    projectType:'Residential',
+    workValue:'$22,100',
+    ownerName:'Ridgeline Homes LLC',
+    ownerAddr:'4500 N University Ave Suite 100, Provo, UT 84604',
+    gcName:'Ridgeline Homes LLC',
+    gcAddr:'4500 N University Ave Suite 100, Provo, UT 84604',
+    gcLicense:'10019034-5100',
+    lenderName:'America First Credit Union — Construction Loan',
+    lenderAddr:'1344 W 4675 S, Taylorsville, UT 84123',
+    hiredBy:'General Contractor',
+    sigName:'Dave Okonkwo',
+    sigTitle:'Owner',
+  },
+  {
+    claimantName:'Wasatch Building Supply Inc.',
+    claimantLicense:'',
+    claimantAddr:'5500 W 700 S, Salt Lake City, UT 84104',
+    claimantPhone:'(801) 555-0571',
+    claimantEmail:'credit@wasatchsupply.com',
+    claimantRole:'Material Supplier',
+    workDesc:'Lumber, engineered wood products, structural hardware, and miscellaneous framing materials per purchase orders #20241–20248 — including LVL beams, TJI joists, OSB sheathing, and all associated fasteners and connectors',
+    projectName:'Parkway Commons — Building C Mixed-Use Development',
+    propertyAddr:'3300 S Main St, Salt Lake City, UT 84115',
+    county:'Salt Lake County',
+    projectType:'Commercial',
+    workValue:'$87,300',
+    ownerName:'Parkway Commons Development Partners LLC',
+    ownerAddr:'222 S Main St Suite 500, Salt Lake City, UT 84101',
+    gcName:'Henriksen Construction Group',
+    gcAddr:'6200 S Redwood Rd Suite 100, Taylorsville, UT 84123',
+    gcLicense:'10044512-5100',
+    lenderName:'Wells Fargo Bank — Construction Finance',
+    lenderAddr:'299 S Main St, Salt Lake City, UT 84111',
+    hiredBy:'General Contractor',
+    sigName:'Linda Park',
+    sigTitle:'Credit Manager',
+  },
+];
+
+function pnOffsetDate(days) {
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  return d.toISOString().split('T')[0];
+}
+
+function pnSetField(id, value) {
+  const el = document.getElementById(id);
+  if (el) el.value = value || '';
+}
+
+function loadSampleData() {
+  const idx = (parseInt(localStorage.getItem('pn-sample-idx') || '0')) % PN_SAMPLES.length;
+  localStorage.setItem('pn-sample-idx', idx + 1);
+  const s = PN_SAMPLES[idx];
+
+  // Set first furnish to 5–18 days ago depending on sample
+  const daysAgo = [5, 12, 3, 18][idx] || 5;
+  const firstDate = pnOffsetDate(-daysAgo);
+
+  pnSetField('claimantName',    s.claimantName);
+  pnSetField('claimantLicense', s.claimantLicense);
+  pnSetField('claimantAddr',    s.claimantAddr);
+  pnSetField('claimantPhone',   s.claimantPhone);
+  pnSetField('claimantEmail',   s.claimantEmail);
+  pnSetField('claimantRole',    s.claimantRole);
+  pnSetField('workDesc',        s.workDesc);
+  pnSetField('projectName',     s.projectName);
+  pnSetField('propertyAddr',    s.propertyAddr);
+  pnSetField('county',          s.county);
+  pnSetField('projectType',     s.projectType);
+  pnSetField('firstFurnish',    firstDate);
+  pnSetField('firstFurnish2',   firstDate);
+  pnSetField('noticeDate',      new Date().toISOString().split('T')[0]);
+  pnSetField('workValue',       s.workValue);
+  pnSetField('ownerName',       s.ownerName);
+  pnSetField('ownerAddr',       s.ownerAddr);
+  pnSetField('gcName',          s.gcName);
+  pnSetField('gcAddr',          s.gcAddr);
+  pnSetField('gcLicense',       s.gcLicense);
+  pnSetField('lenderName',      s.lenderName);
+  pnSetField('lenderAddr',      s.lenderAddr);
+  pnSetField('hiredBy',         s.hiredBy);
+  pnSetField('sigName',         s.sigName);
+  pnSetField('sigTitle',        s.sigTitle);
+
+  // Trigger deadline recalc and auto-generate
+  calcDeadline();
+  generate();
+}
+</script>
+</body>
+</html>

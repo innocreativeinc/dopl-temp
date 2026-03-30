@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DOPL Quick Tips Flashcards | UtahBidScopes.com</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;500;600;700&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1b3a5c; --orange: #e8750a; --green: #1e7a4a; --red: #c0392b; --amber: #b86d00; --blue: #2d5f96;
+    --bg: #f2f4f7; --white: #fff; --border: #dde3ec; --text: #2e3d4f; --mid: #536070; --muted: #8fa3bc;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); font-family: 'Barlow', sans-serif; color: var(--text); min-height: 100vh; }
+
+  /* HEADER */
+  .header { background: var(--white); border-bottom: 4px solid var(--orange); box-shadow: 0 2px 8px rgba(27,58,92,0.08); }
+  .header-top { display: flex; align-items: center; justify-content: center; gap: 20px; padding: 13px 32px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+  .logo { width: 42px; height: 42px; background: var(--orange); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 18px; color: #fff; flex-shrink: 0; }
+  .brand { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 20px; color: var(--navy); }
+  .brand-sub { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1.3px; margin-top: 1px; }
+  .divider-v { width: 1px; height: 36px; background: var(--border); }
+  .co { font-size: 13px; color: var(--mid); font-weight: 500; }
+  .co strong { color: var(--navy); }
+
+  .header-hero { padding: 20px 32px 18px; text-align: center; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--orange); color: #fff; font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 3px 10px; border-radius: 3px; margin-bottom: 10px; }
+  .hero-title { font-family: 'Barlow Condensed', sans-serif; font-size: 40px; font-weight: 900; color: var(--navy); text-transform: uppercase; line-height: 1.0; }
+  .hero-title span { color: var(--orange); }
+  .hero-sub { font-size: 14px; color: var(--mid); margin-top: 6px; }
+
+  /* CONTROLS */
+  .controls { max-width: 900px; margin: 20px auto 0; padding: 0 20px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+  .progress-bar { background: var(--border); border-radius: 99px; height: 8px; flex: 1; min-width: 160px; overflow: hidden; }
+  .progress-fill { background: var(--orange); height: 100%; border-radius: 99px; transition: width 0.3s; }
+  .progress-text { font-size: 13px; font-weight: 600; color: var(--navy); white-space: nowrap; }
+  .score-box { display: flex; gap: 10px; }
+  .score-pill { font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 99px; border: 1px solid; }
+  .score-know   { color: var(--green);  background: #eaf5ef; border-color: #a8d8bc; }
+  .score-review { color: var(--red);    background: #fdf0f0; border-color: #f0bfbf; }
+
+  .filter-bar { max-width: 900px; margin: 12px auto 0; padding: 0 20px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .filter-btn { font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 3px; border: 1px solid var(--border); background: var(--white); color: var(--mid); cursor: pointer; transition: all 0.14s; font-family: 'Barlow', sans-serif; }
+  .filter-btn:hover { border-color: var(--navy); color: var(--navy); }
+  .filter-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  /* CARD AREA */
+  .card-area { max-width: 900px; margin: 24px auto 0; padding: 0 20px; }
+
+  .card-counter { font-family: 'Source Code Pro', monospace; font-size: 12px; color: var(--muted); margin-bottom: 10px; text-align: center; letter-spacing: 0.5px; }
+
+  .scene { width: 100%; perspective: 1200px; }
+  .card-inner { position: relative; width: 100%; min-height: 280px; transform-style: preserve-3d; transition: transform 0.5s cubic-bezier(0.4,0,0.2,1); cursor: pointer; }
+  .scene.flipped .card-inner { transform: rotateY(180deg); }
+
+  .card-face { position: absolute; width: 100%; min-height: 280px; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 10px; display: flex; flex-direction: column; }
+
+  /* FRONT */
+  .card-front { background: var(--white); border: 1px solid var(--border); box-shadow: 0 2px 12px rgba(27,58,92,0.08); }
+  .card-front-header { background: var(--navy); padding: 14px 20px 12px; border-radius: 9px 9px 0 0; }
+  .card-num { font-family: 'Source Code Pro', monospace; font-size: 11px; color: rgba(255,255,255,0.5); margin-bottom: 4px; }
+  .card-category { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; color: var(--orange); margin-bottom: 6px; }
+  .card-front-header h2 { font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 800; color: #fff; line-height: 1.2; text-transform: uppercase; }
+  .card-front-body { flex: 1; padding: 20px; display: flex; align-items: center; }
+  .question { font-size: 20px; font-weight: 600; color: var(--navy); line-height: 1.4; text-align: center; width: 100%; }
+  .tap-hint { font-size: 12px; color: var(--muted); text-align: center; padding: 12px 20px; border-top: 1px solid var(--border); }
+
+  /* BACK */
+  .card-back { background: var(--white); border: 1px solid var(--border); box-shadow: 0 2px 12px rgba(27,58,92,0.08); transform: rotateY(180deg); }
+  .card-back-header { padding: 12px 20px 10px; border-bottom: 1px solid var(--border); background: #f0f4f9; border-radius: 9px 9px 0 0; }
+  .answer-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--orange); margin-bottom: 4px; }
+  .card-back-header .q-echo { font-size: 13px; color: var(--mid); font-style: italic; }
+  .card-back-body { flex: 1; padding: 18px 20px; }
+  .answer { font-size: 16px; color: var(--text); line-height: 1.6; }
+  .answer strong { color: var(--navy); }
+  .answer .highlight { color: var(--orange); font-weight: 700; }
+  .cite-row { padding: 10px 20px 12px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 5px; }
+  .cite-tag { font-family: 'Source Code Pro', monospace; font-size: 11px; color: var(--navy); background: #e4ecf5; border: 1px solid #c0cfdf; padding: 2px 7px; border-radius: 3px; }
+  .cite-tag::before { content: '§ '; color: var(--orange); }
+
+  /* ANSWER BUTTONS */
+  .answer-btns { display: flex; gap: 12px; max-width: 900px; margin: 14px auto 0; padding: 0 20px; }
+  .btn { flex: 1; padding: 12px; border-radius: 6px; border: 2px solid; font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: 0.5px; cursor: pointer; transition: all 0.14s; text-transform: uppercase; }
+  .btn-know   { background: var(--white); border-color: var(--green); color: var(--green); }
+  .btn-know:hover   { background: var(--green); color: #fff; }
+  .btn-review { background: var(--white); border-color: var(--red);   color: var(--red); }
+  .btn-review:hover { background: var(--red); color: #fff; }
+
+  /* NAV */
+  .nav-row { display: flex; gap: 10px; max-width: 900px; margin: 12px auto 0; padding: 0 20px; justify-content: center; }
+  .nav-btn { padding: 9px 22px; border-radius: 5px; border: 1px solid var(--border); background: var(--white); color: var(--navy); font-family: 'Barlow Condensed', sans-serif; font-size: 16px; font-weight: 700; cursor: pointer; transition: all 0.14s; }
+  .nav-btn:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .nav-btn:disabled { opacity: 0.35; cursor: default; }
+  .nav-btn.shuffle { border-color: var(--orange); color: var(--orange); }
+  .nav-btn.shuffle:hover { background: var(--orange); color: #fff; }
+  .nav-btn.restart { border-color: var(--blue); color: var(--blue); }
+  .nav-btn.restart:hover { background: var(--blue); color: #fff; }
+
+  /* COMPLETE */
+  .complete { display: none; text-align: center; background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 40px 30px; box-shadow: 0 2px 12px rgba(27,58,92,0.08); }
+  .complete.show { display: block; }
+  .complete h2 { font-family: 'Barlow Condensed', sans-serif; font-size: 36px; font-weight: 900; color: var(--navy); text-transform: uppercase; margin-bottom: 10px; }
+  .complete .final-score { font-size: 48px; font-weight: 900; color: var(--orange); font-family: 'Barlow Condensed', sans-serif; margin: 10px 0; }
+  .complete p { font-size: 16px; color: var(--mid); margin-bottom: 20px; }
+  .complete-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .complete-btn { padding: 11px 24px; border-radius: 5px; font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 700; cursor: pointer; border: 2px solid; text-transform: uppercase; transition: all 0.14s; }
+
+  /* FOOTER */
+  .page-footer { background: var(--navy); border-top: 3px solid var(--orange); padding: 18px 32px; margin-top: 40px; }
+  .footer-inner { max-width: 900px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .footer-brand { font-family: 'Barlow Condensed', sans-serif; font-size: 16px; font-weight: 800; color: #fff; }
+  .footer-brand span { color: #f5a03a; }
+  .footer-note { font-size: 12px; color: rgba(255,255,255,0.4); }
+
+  @media(max-width:600px) {
+    .hero-title { font-size: 28px; }
+    .card-front-header h2 { font-size: 18px; }
+    .question { font-size: 17px; }
+    .answer { font-size: 15px; }
+    .btn { font-size: 15px; padding: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-top">
+    <div class="logo">UBS</div>
+    <div>
+      <div class="brand">UtahBidScopes.com</div>
+      <div class="brand-sub">Field Intelligence Platform</div>
+    </div>
+    <div class="divider-v"></div>
+    <div class="co">Also distributed by <strong>UtahHomeAndGarden.com</strong></div>
+  </div>
+  <div class="header-hero">
+    <div class="hero-badge">🃏 Flashcard Deck</div>
+    <h1 class="hero-title">DOPL Quick Tips <span>Flashcards</span></h1>
+    <p class="hero-sub">45 cards covering Utah contractor licensing law, lien deadlines, COI requirements, WC rules, penalties &amp; more.</p>
+  </div>
+</header>
+
+<div class="controls">
+  <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:200px;">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    <div class="progress-text" id="progressText">0 / 45</div>
+  </div>
+  <div class="score-box">
+    <div class="score-pill score-know" id="scoreKnow">✓ Know It: 0</div>
+    <div class="score-pill score-review" id="scoreReview">↺ Review: 0</div>
+  </div>
+</div>
+
+<div class="filter-bar">
+  <span style="font-size:12px;color:var(--mid);font-weight:600;margin-right:4px;">FILTER:</span>
+  <button class="filter-btn active" onclick="setFilter('all',this)">All 45</button>
+  <button class="filter-btn" onclick="setFilter('licensing',this)">Licensing</button>
+  <button class="filter-btn" onclick="setFilter('insurance',this)">Insurance/COI</button>
+  <button class="filter-btn" onclick="setFilter('wc',this)">Workers' Comp</button>
+  <button class="filter-btn" onclick="setFilter('lien',this)">Lien Law</button>
+  <button class="filter-btn" onclick="setFilter('contracts',this)">Contracts</button>
+  <button class="filter-btn" onclick="setFilter('permits',this)">Permits</button>
+  <button class="filter-btn" onclick="setFilter('dopl',this)">DOPL Rules</button>
+  <button class="filter-btn" onclick="setFilter('penalties',this)">Penalties</button>
+</div>
+
+<div class="card-area">
+  <div class="card-counter" id="cardCounter">Card 1 of 45</div>
+
+  <div class="scene" id="scene" onclick="flipCard()">
+    <div class="card-inner" id="cardInner">
+      <div class="card-face card-front" id="cardFront">
+        <div class="card-front-header">
+          <div class="card-num" id="cardNum">CARD 01</div>
+          <div class="card-category" id="cardCategory">LICENSING</div>
+          <h2 id="cardTitle">Card Title</h2>
+        </div>
+        <div class="card-front-body">
+          <div class="question" id="cardQuestion">Question text here</div>
+        </div>
+        <div class="tap-hint">Tap card to reveal answer</div>
+      </div>
+      <div class="card-face card-back" id="cardBack">
+        <div class="card-back-header">
+          <div class="answer-label">Answer</div>
+          <div class="q-echo" id="backQuestion">question echo</div>
+        </div>
+        <div class="card-back-body">
+          <div class="answer" id="cardAnswer">Answer text</div>
+        </div>
+        <div class="cite-row" id="cardCites"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="answer-btns" id="answerBtns" style="display:none;">
+    <button class="btn btn-review" onclick="markCard('review')">↺ Need to Review</button>
+    <button class="btn btn-know"   onclick="markCard('know')">✓ Know It</button>
+  </div>
+
+  <div class="nav-row">
+    <button class="nav-btn" id="prevBtn" onclick="prevCard()" disabled>◀ Prev</button>
+    <button class="nav-btn shuffle" onclick="shuffleDeck()">⇄ Shuffle</button>
+    <button class="nav-btn restart" onclick="restartDeck()">↺ Restart</button>
+    <button class="nav-btn" id="nextBtn" onclick="nextCard()">Next ▶</button>
+  </div>
+
+  <div class="complete" id="completePage">
+    <h2>🎉 Deck Complete!</h2>
+    <div class="final-score" id="finalScore">—</div>
+    <p id="finalMsg">Here's how you did</p>
+    <div class="complete-btns">
+      <button class="complete-btn" style="border-color:var(--red);color:var(--red);" onclick="reviewOnly()">Study Review Cards</button>
+      <button class="complete-btn" style="border-color:var(--orange);color:var(--orange);" onclick="shuffleDeck()">Shuffle &amp; Restart</button>
+      <button class="complete-btn" style="border-color:var(--navy);color:var(--navy);" onclick="restartDeck()">Start Over</button>
+    </div>
+  </div>
+</div>
+
+<footer class="page-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">Utah<span>BidScopes</span>.com  |  Utah<span>HomeAndGarden</span>.com</div>
+    <div class="footer-note">DOPL Quick Tips Flashcard Deck  ·  Utah Home and Garden Ltd Co.  ·  For educational use only.</div>
+  </div>
+</footer>
+
+<script>
+const ALL_CARDS = [
+  // ── LICENSING ──
+  { id:1, category:"LICENSING", title:"The Licensing Threshold", q:"At what dollar amount does a contractor in Utah legally need a DOPL license?", a:"<strong>$3,000 or more</strong> in combined labor and materials on a single project scope. Below that threshold, limited work may be performed under the handyman exemption — but the $3,000 trigger is the key number for most contractor work.", cites:["Utah Code § 58-55-302(3)"] },
+  { id:2, category:"LICENSING", title:"Unlicensed Contracting", q:"What happens if a contractor performs work without a valid DOPL license in Utah?", a:"It is a <strong>Class B Misdemeanor</strong> on first offense, escalating to <strong>Class A</strong> for repeat violations. DOPL can also impose civil fines up to $10,000 per violation. Criminal prosecution is handled by the Utah AG or County Attorney.", cites:["Utah Code § 58-55-302","Utah Code § 58-1-501"] },
+  { id:3, category:"LICENSING", title:"Subcontractor Licensing Requirement", q:"Does a subcontractor in Utah need their own DOPL license, or does the GC's license cover them?", a:"Every subcontractor must hold their <strong>own active DOPL license</strong> for the specific trade they are performing. The GC's license does not cover subcontractor work. A GC who knowingly hires an unlicensed sub can face disciplinary action, fines, and license suspension.", cites:["Utah Code § 58-55-302","Utah Code § 58-55-302(2)"] },
+  { id:4, category:"LICENSING", title:"GC's Legal Responsibility", q:"A GC hires a subcontractor who turns out to be unlicensed. Is the GC responsible?", a:"<strong>Yes.</strong> Under § 58-55-302(2), the GC is legally responsible for verifying that every subcontractor holds a current, active, appropriately classified DOPL license before work begins. \"I didn't know\" is not a defense. Verification records should be retained for 5 years.", cites:["Utah Code § 58-55-302(2)","Utah Code § 58-55-501(2)"] },
+  { id:5, category:"LICENSING", title:"License Classification Scope", q:"Can a contractor licensed as S370 (Roofing) legally perform framing work on the same project?", a:"<strong>No.</strong> A license classification defines the legal scope of work. An S370 covers roofing only. Performing framing (S100) under a roofing license violates § 58-55-302. Each trade classification requires its own license. GCs must verify the sub's classification matches the work assigned.", cites:["Utah Code § 58-55-302"] },
+  { id:6, category:"LICENSING", title:"Qualifier of Record", q:"What is a Qualifier of Record, and why does it matter for contractor entities?", a:"A <strong>Qualifier of Record</strong> is the personally licensed individual who holds legal responsibility for all construction activities conducted under a business entity's license. Every LLC, corp, or partnership holding a contractor license must have one. If the qualifier leaves, the company must notify DOPL within <strong>30 days</strong> and designate a replacement or cease operations.", cites:["Utah Code § 58-55-304","Utah Admin. Code R156-55a-302"] },
+  { id:7, category:"LICENSING", title:"License Renewal", q:"How often must Utah contractor licenses be renewed, and what happens if you miss the deadline?", a:"Licenses renew every <strong>two years</strong>. There is a grace period of up to <strong>30 days</strong> after expiration to renew with a late fee — but you cannot legally work during that period. Licenses expired more than 2 years may require full re-application. Working on an expired license is treated the same as working without a license.", cites:["Utah Code § 58-55-302","Utah Admin. Code R156-55a-304"] },
+  { id:8, category:"LICENSING", title:"Verify a Sub's License", q:"What website do you use to verify a Utah contractor's license, and what are you checking for?", a:"Use <strong>secure.utah.gov/llv/search</strong>. You are checking: (1) Status is ACTIVE, (2) License <span class='highlight'>classification matches the scope</span> of work being assigned, and (3) the license is in the name of the entity or individual you're contracting with. Screenshot the result and keep it in your project file.", cites:["Utah Code § 58-55-302(2)"] },
+  { id:9, category:"LICENSING", title:"License on Business Cards", q:"Is a Utah contractor required to display their DOPL license number in advertising?", a:"<strong>Yes.</strong> DOPL rules require the license number in all contractor advertising — business cards, truck wraps, websites, social media, Google Ads, job site signs, and all contracts, proposals, and invoices. Advertising without a license number is a DOPL violation and may constitute consumer fraud.", cites:["Utah Code § 58-55-501(2)(j)","Utah Admin. Code R156-55a-502"] },
+  { id:10, category:"LICENSING", title:"Homeowner Exemption", q:"Can a homeowner in Utah perform contractor work on their own home without a license?", a:"<strong>Yes</strong> — the homeowner exemption allows property owners to perform work on their own <span class='highlight'>primary residence</span> without a contractor license. However, any contractor they hire must still be fully licensed. The exemption does not extend to rental properties, spec homes, or homes being built for sale.", cites:["Utah Code § 58-55-302"] },
+
+  // ── INSURANCE / COI ──
+  { id:11, category:"INSURANCE/COI", title:"GL Insurance Requirement", q:"Is general liability insurance required to hold a Utah contractor license?", a:"<strong>Yes.</strong> Under § 58-55-306, maintaining GL insurance is a condition of licensure. Minimum coverage for B100/E100 GCs is approximately $300,000 per occurrence / $600,000 aggregate. Specialty subs range from $100K–$300K per occurrence. Cancellation of coverage triggers automatic license suspension.", cites:["Utah Code § 58-55-306","Utah Admin. Code R156-55a-503"] },
+  { id:12, category:"INSURANCE/COI", title:"COI Legal Requirement", q:"Does Utah law require a contractor to provide a Certificate of Insurance to every property owner?", a:"There is <strong>no explicit Utah statute</strong> requiring COI delivery on every residential job. However, COI delivery is required by GCs on permitted projects, commercial contracts, lender-required projects, and any contract with a COI clause. Refusing to provide one when requested can constitute misrepresentation under § 58-55-501(2).", cites:["Utah Code § 58-55-306","Utah Code § 58-55-501(2)"] },
+  { id:13, category:"INSURANCE/COI", title:"COI Form Standard", q:"What form is typically used for a Certificate of Insurance, and what must it show?", a:"The industry standard is the <strong>ACORD 25</strong> form. It must show: policy number and carrier name, policy effective/expiration dates, coverage types (CGL + Completed Operations), coverage limits meeting DOPL minimums, Named Insured matching the licensed entity, Additional Insured endorsement if required, and 30-day cancellation notice.", cites:["Utah Code § 58-55-306"] },
+  { id:14, category:"INSURANCE/COI", title:"Additional Insured", q:"What does it mean to be named as 'Additional Insured' on a subcontractor's policy?", a:"When a GC is named as <strong>Additional Insured</strong> on a sub's GL policy, the GC's protection under that policy extends to claims arising from the sub's work on that project. Without it, the GC must rely entirely on their own policy if the sub causes damage. Commercial projects almost universally require this.", cites:["Utah Code § 58-55-306"] },
+  { id:15, category:"INSURANCE/COI", title:"Completed Operations Coverage", q:"What is 'Completed Operations' coverage and why does it matter for contractors?", a:"<strong>Completed Operations</strong> is an extension of GL coverage that protects against claims arising from your work <em>after</em> the project is finished. Defects, failures, and injuries don't always surface during construction. Many commercial contracts require subs to maintain completed operations coverage for <span class='highlight'>2+ years</span> post-project.", cites:["Utah Code § 58-55-306"] },
+
+  // ── WORKERS' COMP ──
+  { id:16, category:"WORKERS' COMP", title:"WC Requirement Threshold", q:"How many employees must a Utah contractor have before workers' compensation is legally required?", a:"<strong>One or more employees.</strong> Under § 34A-2-201, any employer with at least one employee — part-time, full-time, seasonal, or day labor — is required to carry workers' compensation insurance. Construction is one of the most heavily enforced industries in Utah.", cites:["Utah Code § 34A-2-201"] },
+  { id:17, category:"WORKERS' COMP", title:"WC Daily Penalty", q:"What is the daily fine for failing to carry workers' compensation in Utah?", a:"Fines start at <strong>$1,000 per day</strong> of non-compliance under § 34A-2-209. This is in addition to full personal exposure for medical bills, lost wages, and disability claims of any injured worker. There is no cap on liability for injured worker claims.", cites:["Utah Code § 34A-2-209"] },
+  { id:18, category:"WORKERS' COMP", title:"Sole Proprietor Exemption", q:"Can a sole proprietor contractor avoid workers' compensation requirements in Utah?", a:"<strong>Yes</strong> — a sole proprietor with <strong>zero employees</strong> can file a Sole Proprietor Exemption with the Utah Labor Commission. However, the exemption does NOT cover personal injury to the owner, and the moment any worker is hired, WC must be obtained immediately. GCs should collect the exemption certificate from each sole-prop sub.", cites:["Utah Code § 34A-2-104"] },
+  { id:19, category:"WORKERS' COMP", title:"Up the Ladder Liability", q:"A subcontractor doesn't have workers' comp and one of their workers is injured. Who is liable?", a:"Under Utah's statutory employer doctrine, the <strong>General Contractor can become the statutory employer</strong> and be held liable for the full WC claim. This is called \"up the ladder\" liability under § 34A-2-103. This is one of the most significant hidden financial risks for GCs — which is why WC certificates from every sub must be verified before mobilization.", cites:["Utah Code § 34A-2-103","Utah Code § 34A-2-201"] },
+  { id:20, category:"WORKERS' COMP", title:"Independent Contractor Classification", q:"Can a GC classify workers as independent contractors to avoid WC obligations?", a:"<strong>Risk: Yes, but</strong> — misclassification is aggressively enforced. If the Utah Labor Commission determines a worker classified as an independent contractor is actually an employee, WC penalties apply <span class='highlight'>retroactively</span>. The Labor Commission uses economic reality and behavioral control tests to determine employee status.", cites:["Utah Code § 34A-2-201","Utah Code § 34A-2-103"] },
+
+  // ── LIEN LAW ──
+  { id:21, category:"LIEN LAW", title:"Preliminary Notice Deadline", q:"How many days does a Utah subcontractor have to serve a Preliminary Notice after first furnishing labor or materials?", a:"<strong>20 days</strong> from first furnishing labor or materials. Missing this deadline forfeits all lien rights for work performed before the late notice date. The notice must be served on the owner, GC, and construction lender (if any). GCs who directly contract with the owner are exempt.", cites:["Utah Code § 38-1a-501"] },
+  { id:22, category:"LIEN LAW", title:"Residential Lien Filing Deadline", q:"What is the deadline to file a mechanics' lien on a residential project in Utah?", a:"<strong>90 days</strong> from the last date labor or materials were furnished. This is a hard deadline — courts do not extend it for honest mistakes. After filing, a lien foreclosure action must be filed within <strong>180 days</strong> of the lien recording date or the lien expires.", cites:["Utah Code § 38-1a-501","Utah Code § 38-1a-502"] },
+  { id:23, category:"LIEN LAW", title:"Commercial Lien Filing Deadline", q:"What is the lien filing deadline for a commercial project in Utah?", a:"<strong>180 days</strong> from the last date labor or materials were furnished — double the residential window. Foreclosure action must still be filed within <strong>180 days</strong> of the lien recording date. Preliminary Notice must still be served within 20 days of first furnishing.", cites:["Utah Code § 38-1a-501","Utah Code § 38-1a-502"] },
+  { id:24, category:"LIEN LAW", title:"Notice of Commencement", q:"What is a Notice of Commencement and who can file one?", a:"A <strong>Notice of Commencement (NOC)</strong> is a document filed by a property owner or GC with the county recorder that officially puts all subs and suppliers on notice a project has begun. It triggers the 20-day Preliminary Notice clock for each sub from their individual date of first service. It must include property description, owner, GC, and lender info.", cites:["Utah Code § 38-1a-301"] },
+  { id:25, category:"LIEN LAW", title:"Lien Waiver Types", q:"How many types of lien waivers does Utah law recognize, and what are they?", a:"<strong>Four types</strong> under § 38-1a-802: (1) Conditional Waiver on Progress Payment, (2) Unconditional Waiver on Progress Payment, (3) Conditional Waiver on Final Payment, (4) Unconditional Waiver on Final Payment. Always use the <span class='highlight'>statutory form from § 38-1a-802</span> — deviating from it may render the waiver legally ineffective.", cites:["Utah Code § 38-1a-802"] },
+  { id:26, category:"LIEN LAW", title:"Conditional vs. Unconditional Waiver", q:"What is the difference between a conditional and unconditional lien waiver?", a:"A <strong>conditional waiver</strong> releases lien rights only after the specified payment actually clears — if the check bounces, your lien rights are preserved. An <strong>unconditional waiver</strong> releases lien rights regardless of whether payment clears. <span class='highlight'>Never sign an unconditional waiver until funds are confirmed in your account.</span>", cites:["Utah Code § 38-1a-802"] },
+  { id:27, category:"LIEN LAW", title:"Who Must File Preliminary Notice", q:"Does a general contractor who contracts directly with the property owner need to file a Preliminary Notice?", a:"<strong>No.</strong> GCs who contract directly with the property owner are exempt from the Preliminary Notice requirement. Subcontractors and suppliers who did NOT contract directly with the owner must file within 20 days of first furnishing or they lose lien rights for prior work.", cites:["Utah Code § 38-1a-501"] },
+  { id:28, category:"LIEN LAW", title:"Lien Act Name", q:"What is the name of the Utah statute that governs mechanics' liens for construction?", a:"The <strong>Utah Construction Services Lien Act</strong>, codified at Utah Code Title 38, Chapter 1a. It covers lien rights for contractors, subcontractors, material suppliers, and equipment lessors who furnish labor or materials to a construction project in Utah.", cites:["Utah Code § 38-1a"] },
+
+  // ── CONTRACTS ──
+  { id:29, category:"CONTRACTS", title:"Written Contract Threshold", q:"At what dollar amount does Utah law require contractors to provide a written contract for residential work?", a:"A written contract is required when the project value exceeds <strong>$1,000</strong>. The contract must include the contractor's DOPL license number, work description, total price, payment schedule, start/completion dates, change order process, permit responsibility, and notice of the owner's right to a lien waiver.", cites:["Utah Code § 58-55-501(6)","Utah Admin. Code R156-55a-501"] },
+  { id:30, category:"CONTRACTS", title:"Max Deposit Rule", q:"What is the maximum deposit a Utah contractor can legally require on a residential project before starting work?", a:"No more than <strong>50% of the total contract price</strong>. Demanding more than 50% upfront on a residential project is a DOPL conduct violation under § 58-55-501. Similarly, requiring final payment before substantial completion is also prohibited.", cites:["Utah Code § 58-55-501"] },
+  { id:31, category:"CONTRACTS", title:"Change Order Requirements", q:"Are verbal change orders legally valid in Utah? What is best practice?", a:"Verbal change orders are <strong>technically enforceable</strong> in Utah but extremely difficult to prove in a dispute. Best practice is always a written change order signed by both parties <span class='highlight'>before the additional work begins</span>. Even text/email approvals should be saved as documentation. Verbal disputes are one of the most common sources of DOPL complaints.", cites:["Utah Code § 58-55-501(6)(g)"] },
+  { id:32, category:"CONTRACTS", title:"Voidable Contract", q:"What makes a Utah construction contract voidable by the property owner?", a:"A contract may be voidable if: (1) the contractor's DOPL license number is missing, (2) the contractor was unlicensed at the time of signing, (3) the contract contains unlawful provisions (e.g., >50% deposit), or (4) lien waiver language conflicts with the Construction Services Lien Act. An unlicensed contractor generally <span class='highlight'>cannot enforce a construction contract</span> in Utah.", cites:["Utah Code § 58-55-501"] },
+  { id:33, category:"CONTRACTS", title:"License Number on Contracts", q:"A contractor signs a residential contract without including their DOPL license number. What is the risk?", a:"The contract may be deemed <strong>voidable</strong> by the property owner. Beyond that, failing to include a license number on contracts is a DOPL conduct violation under § 58-55-501(2)(j). The license number must appear on all contracts, proposals, invoices, and advertising.", cites:["Utah Code § 58-55-501","Utah Code § 58-55-501(2)(j)"] },
+
+  // ── PERMITS ──
+  { id:34, category:"PERMITS", title:"Building Code Adoption", q:"What building codes has Utah adopted statewide?", a:"Utah has adopted the <strong>International Building Code (IBC), International Residential Code (IRC), and International Mechanical Code (IMC)</strong> with state amendments. These are enforced by local jurisdictions (city/county building departments). The 2021 editions are the current adoption.", cites:["Utah Code § 15A-1-204","IBC 2021 (Utah adoption)"] },
+  { id:35, category:"PERMITS", title:"Who Can Pull a Permit", q:"Who is legally authorized to pull a building permit in Utah?", a:"(1) A <strong>licensed GC</strong> (within their classification), (2) a <strong>licensed specialty sub</strong> (for their specific trade), and (3) a <strong>homeowner</strong> for their own primary residence (owner-builder exemption). An unlicensed person pulling a permit on behalf of another party is committing fraudulent misrepresentation — a criminal offense.", cites:["Utah Code § 15A-1-204"] },
+  { id:36, category:"PERMITS", title:"Stop-Work Order Triggers", q:"What actions can result in a Stop-Work Order being issued on a Utah construction project?", a:"A building official can issue a Stop-Work Order for: (1) work started without a valid permit, (2) work deviating from approved plans, (3) failure to schedule required inspections, (4) safety violations, and (5) unlicensed contractor performing work. Continuing work after a Stop-Work Order is a <span class='highlight'>Class B Misdemeanor</span>.", cites:["Utah Code § 15A-1-208"] },
+  { id:37, category:"PERMITS", title:"Permit Before Work", q:"When must a building permit be obtained relative to when work starts?", a:"<strong>Before work begins</strong> — not after. Permits must be pulled, approved, and posted prior to starting construction. After-the-fact permits are available in some jurisdictions but come with additional fees, retroactive inspections, and potential requirements to open walls. Unpermitted work may require demolition.", cites:["Utah Code § 15A-1-204"] },
+
+  // ── DOPL RULES ──
+  { id:38, category:"DOPL RULES", title:"DOPL Contact Info", q:"What is DOPL, what does it do, and how can you verify a license or file a complaint?", a:"<strong>DOPL</strong> is the Utah Division of Occupational and Professional Licensing — the agency that issues, regulates, and disciplines contractor licenses under the Utah Department of Commerce. License lookup: <strong>secure.utah.gov/llv/search</strong>. Complaints: <strong>dopl.utah.gov/complaint</strong>. Phone: <strong>(801) 530-6628</strong>.", cites:["Utah Code § 58-55-302","Utah Admin. Code R156-55a"] },
+  { id:39, category:"DOPL RULES", title:"Unprofessional Conduct", q:"Name four actions that constitute 'unprofessional conduct' under Utah DOPL rules.", a:"(1) <strong>Abandonment</strong> of a project after receiving payment. (2) <strong>Willful disregard</strong> of applicable building codes. (3) <strong>Misrepresentation or fraud</strong> in obtaining a contract or license. (4) <strong>Aiding or abetting</strong> an unlicensed person to perform contractor work. Also includes: failing to disclose material facts, pattern of code violations.", cites:["Utah Code § 58-55-501"] },
+  { id:40, category:"DOPL RULES", title:"Record Retention", q:"How long must Utah contractors retain project records, contracts, and subcontractor compliance documents?", a:"Contracts, change orders, and correspondence: <strong>5 years</strong>. Financial records: <strong>5–7 years</strong>. Lien waivers: <strong>project duration + 3 years</strong>. Subcontractor license and insurance records: <strong>5 years</strong>. Permit and final inspection records: <strong>permanently</strong>. Records are essential if a DOPL complaint or civil lawsuit arises.", cites:["Utah Code § 58-55-501","Utah Code § 38-1a"] },
+  { id:41, category:"DOPL RULES", title:"DOPL Complaint Process", q:"What happens after a complaint is filed against a Utah contractor with DOPL?", a:"DOPL sends formal notice to the licensee with an opportunity to respond. Enforcement staff investigates — may include site visits and document requests. DOPL may offer a stipulation/settlement or schedule a formal administrative hearing. Disciplinary actions can include citation, probation, suspension, or revocation plus civil fines up to $10,000. Appeals go to Utah District Court.", cites:["Utah Code § 58-1-401","Utah Code § 63G-4-401"] },
+
+  // ── PENALTIES ──
+  { id:42, category:"PENALTIES", title:"DOPL Maximum Civil Fine", q:"What is the maximum civil fine DOPL can impose on a licensed contractor per violation?", a:"DOPL may impose civil fines of up to <strong>$10,000 per violation</strong> through administrative action, separate from and in addition to license suspension, revocation, or criminal charges. Each separate violation can trigger its own fine.", cites:["Utah Code § 58-1-501(2)"] },
+  { id:43, category:"PENALTIES", title:"Criminal Penalty for Unlicensed Work", q:"What is the criminal penalty for performing contractor work without a license in Utah?", a:"A <strong>Class B Misdemeanor</strong> on first offense, escalating to a <strong>Class A Misdemeanor</strong> for repeat violations. Criminal prosecution is handled by the Utah Attorney General or the County Attorney. Class A Misdemeanors can result in up to 364 days in jail and a $2,500 fine.", cites:["Utah Code § 58-55-302","Utah Code § 58-1-501"] },
+  { id:44, category:"PENALTIES", title:"Blue Stakes 811 Requirement", q:"What is the Utah law requiring contractors to notify utilities before excavating, and what is the deadline?", a:"Utah Code § 54-8a — the Underground Facilities Damage Prevention Act — requires contacting Blue Stakes (call <strong>811</strong>) at least <strong>2 business days</strong> before any excavation begins. Failure to call is a statutory violation. If you hit a utility line without calling, you are personally liable for all repair costs and any resulting injuries.", cites:["Utah Code § 54-8a"] },
+  { id:45, category:"PENALTIES", title:"The Full Compliance Picture", q:"Name the five most critical compliance items a Utah contractor must maintain to stay fully legal.", a:"(1) <strong>Active DOPL license</strong> in the correct classification. (2) <strong>General liability insurance</strong> meeting DOPL minimums. (3) <strong>Workers' compensation</strong> coverage (or valid sole proprietor exemption). (4) <strong>Written contracts</strong> with license number included. (5) <strong>Verified, licensed subcontractors</strong> on every project. Miss any one of these and you face fines, liability, or license action.", cites:["Utah Code § 58-55-302","Utah Code § 58-55-306","Utah Code § 34A-2-201"] },
+];
+
+const CATEGORIES = {
+  all: ALL_CARDS,
+  licensing: ALL_CARDS.filter(c => c.category === "LICENSING"),
+  insurance: ALL_CARDS.filter(c => c.category === "INSURANCE/COI"),
+  wc: ALL_CARDS.filter(c => c.category === "WORKERS' COMP"),
+  lien: ALL_CARDS.filter(c => c.category === "LIEN LAW"),
+  contracts: ALL_CARDS.filter(c => c.category === "CONTRACTS"),
+  permits: ALL_CARDS.filter(c => c.category === "PERMITS"),
+  dopl: ALL_CARDS.filter(c => c.category === "DOPL RULES"),
+  penalties: ALL_CARDS.filter(c => c.category === "PENALTIES"),
+};
+
+let deck = [...ALL_CARDS];
+let idx = 0;
+let isFlipped = false;
+let results = {};
+
+function setFilter(key, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  deck = [...CATEGORIES[key]];
+  idx = 0; isFlipped = false; results = {};
+  document.getElementById('scene').classList.remove('flipped');
+  document.getElementById('completePage').classList.remove('show');
+  document.getElementById('cardInner').style.display = '';
+  document.getElementById('answerBtns').style.display = 'none';
+  renderCard();
+  updateProgress();
+}
+
+function renderCard() {
+  if (idx >= deck.length) { showComplete(); return; }
+  const c = deck[idx];
+  document.getElementById('cardNum').textContent = `CARD ${String(c.id).padStart(2,'0')}`;
+  document.getElementById('cardCategory').textContent = c.category;
+  document.getElementById('cardTitle').textContent = c.title;
+  document.getElementById('cardQuestion').textContent = c.q;
+  document.getElementById('backQuestion').textContent = c.q;
+  document.getElementById('cardAnswer').innerHTML = c.a;
+  const citeRow = document.getElementById('cardCites');
+  citeRow.innerHTML = c.cites.map(ct => `<span class="cite-tag">${ct}</span>`).join('');
+  document.getElementById('cardCounter').textContent = `Card ${idx+1} of ${deck.length}`;
+  document.getElementById('prevBtn').disabled = idx === 0;
+  document.getElementById('nextBtn').disabled = idx >= deck.length - 1;
+}
+
+function flipCard() {
+  if (idx >= deck.length) return;
+  isFlipped = !isFlipped;
+  document.getElementById('scene').classList.toggle('flipped', isFlipped);
+  document.getElementById('answerBtns').style.display = isFlipped ? 'flex' : 'none';
+}
+
+function markCard(mark) {
+  results[deck[idx].id] = mark;
+  nextCard();
+}
+
+function nextCard() {
+  if (idx < deck.length - 1) {
+    idx++;
+    isFlipped = false;
+    document.getElementById('scene').classList.remove('flipped');
+    document.getElementById('answerBtns').style.display = 'none';
+    renderCard();
+    updateProgress();
+  } else {
+    showComplete();
+  }
+}
+
+function prevCard() {
+  if (idx > 0) {
+    idx--;
+    isFlipped = false;
+    document.getElementById('scene').classList.remove('flipped');
+    document.getElementById('answerBtns').style.display = 'none';
+    renderCard();
+    updateProgress();
+  }
+}
+
+function updateProgress() {
+  const done = Object.keys(results).length;
+  const total = deck.length;
+  const know = Object.values(results).filter(r => r === 'know').length;
+  const review = Object.values(results).filter(r => r === 'review').length;
+  document.getElementById('progressFill').style.width = (done/total*100)+'%';
+  document.getElementById('progressText').textContent = `${done} / ${total}`;
+  document.getElementById('scoreKnow').textContent = `✓ Know It: ${know}`;
+  document.getElementById('scoreReview').textContent = `↺ Review: ${review}`;
+}
+
+function showComplete() {
+  document.getElementById('cardInner').style.display = 'none';
+  document.getElementById('answerBtns').style.display = 'none';
+  const know = Object.values(results).filter(r=>r==='know').length;
+  const total = deck.length;
+  const pct = total > 0 ? Math.round(know/total*100) : 0;
+  document.getElementById('finalScore').textContent = `${pct}% — ${know}/${total} known`;
+  const msgs = pct===100?'Perfect score! You know this cold.':pct>=80?'Strong performance — review the flagged cards.':pct>=60?'Good start — focus on the review cards.':'Keep studying — you\'ll get there!';
+  document.getElementById('finalMsg').textContent = msgs;
+  document.getElementById('completePage').classList.add('show');
+}
+
+function shuffleDeck() {
+  for (let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}
+  idx=0; isFlipped=false; results={};
+  document.getElementById('scene').classList.remove('flipped');
+  document.getElementById('cardInner').style.display='';
+  document.getElementById('completePage').classList.remove('show');
+  document.getElementById('answerBtns').style.display='none';
+  renderCard(); updateProgress();
+}
+
+function restartDeck() {
+  idx=0; isFlipped=false; results={};
+  document.getElementById('scene').classList.remove('flipped');
+  document.getElementById('cardInner').style.display='';
+  document.getElementById('completePage').classList.remove('show');
+  document.getElementById('answerBtns').style.display='none';
+  renderCard(); updateProgress();
+}
+
+function reviewOnly() {
+  const reviewIds = Object.keys(results).filter(id=>results[id]==='review').map(Number);
+  if(reviewIds.length===0){alert('No cards marked for review!');return;}
+  deck = ALL_CARDS.filter(c=>reviewIds.includes(c.id));
+  idx=0; isFlipped=false; results={};
+  document.getElementById('scene').classList.remove('flipped');
+  document.getElementById('cardInner').style.display='';
+  document.getElementById('completePage').classList.remove('show');
+  document.getElementById('answerBtns').style.display='none';
+  renderCard(); updateProgress();
+}
+
+renderCard();
+updateProgress();
+</script>
+</body>
+</html>

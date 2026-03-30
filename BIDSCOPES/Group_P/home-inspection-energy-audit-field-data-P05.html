@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Utah Bid Scopes &mdash; Home Inspection &amp; Energy Audit (P-05) Field Data Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--copper:#3b82b6;--copper-light:#5a9fd4;--copper-glow:rgba(59,130,182,0.08);--charcoal:#4d5d6b;--cream:#f5f7f9;--warm-white:#ffffff;--sand:#e8ecf0;--sand-light:#f0f3f6;--stone:#b8c4ce;--text-primary:#2c3338;--text-secondary:#5f6b73;--text-helper:#8b959e;--field-bg:#ffffff;--field-border:#d1d7dd;--section-divider:#e8ecf0;--alert-bg:#f0f6fc;--alert-border:#3b82b6;--sev-safety:#c62828;--sev-major:#e65100;--sev-minor:#f57f17;--sev-maint:#2e7d32;}
+@media print{.no-print{display:none!important;}.helper-text{display:block!important;font-size:8pt;color:#666;}.document-header,.field-group-header,.ai-note,.photo-item,.document-footer{-webkit-print-color-adjust:exact;print-color-adjust:exact;}.add-item-btn,.remove-row-btn,.remove-item-btn{display:none!important;}.toast,.export-overlay{display:none!important;}input::placeholder,textarea::placeholder{color:transparent!important;}}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'IBM Plex Sans',sans-serif;font-weight:400;font-size:14px;line-height:1.55;color:var(--text-primary);background:var(--sand-light);}
+.document-container{max-width:900px;margin:0 auto;background:var(--warm-white);box-shadow:0 2px 40px rgba(0,0,0,0.08);}
+.document-header{background:var(--warm-white);padding:40px 48px 36px;position:relative;overflow:hidden;border-bottom:3px solid var(--copper);}
+.document-header::before{content:'';position:absolute;top:0;right:0;width:260px;height:100%;background:linear-gradient(135deg,transparent 40%,rgba(59,130,182,0.04));pointer-events:none;}
+.brand-line{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--copper);margin-bottom:14px;}
+.document-title{font-family:'DM Serif Display',serif;font-size:32px;font-weight:400;line-height:1.2;color:var(--copper);margin-bottom:8px;}
+.document-subtitle{font-size:14px;font-weight:300;color:var(--text-secondary);max-width:520px;}
+.doc-id-strip{display:flex;gap:24px;margin-top:20px;padding-top:16px;border-top:1px solid var(--section-divider);flex-wrap:wrap;}
+.doc-id-item{font-family:'IBM Plex Mono',monospace;font-size:11px;flex-shrink:0;}.doc-id-item:last-child{flex:1;}
+.doc-id-item label{color:var(--text-secondary);display:block;margin-bottom:2px;}
+.doc-id-item input{color:var(--text-primary);background:transparent;border:none;border-bottom:1px solid var(--field-border);font-family:inherit;font-size:inherit;padding:2px 0;width:140px;outline:none;}
+.doc-id-item:last-child input{width:100%;}.doc-id-item input::placeholder{color:var(--text-helper);}.doc-id-item input:focus{border-bottom-color:var(--copper);}
+.toolbar{position:sticky;top:0;z-index:100;background:var(--warm-white);border-bottom:1px solid var(--section-divider);padding:8px 24px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.tb{font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;padding:6px 14px;border:1px solid var(--field-border);border-radius:4px;background:var(--warm-white);color:var(--text-secondary);cursor:pointer;transition:all 0.15s;white-space:nowrap;}
+.tb:hover{border-color:var(--copper);color:var(--copper);}.tb.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.tb-save{background:var(--copper);color:#fff;border-color:var(--copper);}.tb-save:hover{background:#2d6da0;}
+.progress-bar{display:flex;gap:3px;align-items:center;margin-left:auto;}
+.progress-pip{width:8px;height:8px;border-radius:50%;background:var(--sand);transition:background 0.3s;}.progress-pip.filled{background:var(--copper);}
+.progress-text{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--stone);margin-left:6px;}
+.section-nav{position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:4px;max-height:80vh;overflow-y:auto;}
+.section-nav a{display:block;width:28px;height:28px;border-radius:50%;background:var(--warm-white);border:1px solid var(--section-divider);color:var(--text-secondary);font-size:10px;font-weight:600;text-align:center;line-height:28px;text-decoration:none;transition:all 0.15s;}
+.section-nav a:hover,.section-nav a.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.content-area{padding:0 48px 48px;}
+.section-block{padding-top:32px;}
+.section-header{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--copper);margin-bottom:20px;}
+.section-number{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--copper);background:var(--copper-glow);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.section-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--charcoal);}
+.field-group{margin-bottom:24px;border:1px solid var(--section-divider);border-radius:6px;overflow:hidden;}
+.field-group-header{background:var(--copper);color:#fff;padding:10px 16px;font-weight:600;font-size:13px;letter-spacing:0.3px;}
+.field-group-body{padding:16px;}
+.field-row{display:flex;gap:16px;margin-bottom:12px;}
+.field-unit{flex:1;min-width:140px;}
+.field-label{font-size:12px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:4px;}
+.helper-text{display:none;font-size:11px;color:var(--text-helper);margin-top:2px;font-style:italic;margin-bottom:4px;}
+.helpers-visible .helper-text{display:block;}
+input,select,textarea{width:100%;padding:8px 10px;font-family:'IBM Plex Sans',sans-serif;font-size:13px;border:1px solid var(--field-border);border-radius:4px;background:var(--field-bg);color:var(--text-primary);transition:border-color 0.15s,box-shadow 0.15s;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--copper);box-shadow:0 0 0 3px rgba(59,130,182,0.1);}
+textarea{resize:vertical;min-height:60px;overflow:auto;}
+.photo-checklist{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.photo-item{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;background:var(--cream);border-radius:5px;border:1px solid var(--section-divider);}
+.photo-item input[type=checkbox]{accent-color:var(--copper);margin-top:3px;width:auto;}
+.ai-note{background:var(--alert-bg);border-left:3px solid var(--alert-border);padding:10px 14px;margin:12px 0;border-radius:0 5px 5px 0;font-size:12px;color:var(--text-secondary);}
+.ai-note strong{color:var(--copper);font-size:11px;text-transform:uppercase;letter-spacing:0.5px;}
+.warn-box{background:#fff8e1;border-left:3px solid #f59e0b;padding:12px 16px;border-radius:0 6px 6px 0;font-size:12px;color:#78350f;margin:12px 0;}
+.warn-box strong{display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;color:#d97706;}
+.scope-table{width:100%;border-collapse:collapse;font-size:13px;}
+.scope-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.scope-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.scope-table tr:hover{background:var(--copper-glow);}
+.scope-table input[type=checkbox]{accent-color:var(--copper);width:auto;}
+.scope-table textarea{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-height:60px;resize:vertical;overflow:auto;}
+.scope-table td:first-child{min-width:34px;width:34px;}.scope-table td:nth-child(2){min-width:240px;}.scope-table td:nth-child(3){min-width:220px;}
+.resp-table{width:100%;border-collapse:collapse;font-size:13px;}
+.resp-table th{text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.resp-table th:first-child{text-align:left;}.resp-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:middle;}
+.resp-table td:not(:first-child){text-align:center;}.resp-table input[type=radio]{accent-color:var(--copper);width:auto;}
+.clarity-card{border:1px solid var(--section-divider);border-radius:6px;margin-bottom:10px;overflow:hidden;}
+.clarity-card-title{background:var(--cream);padding:9px 14px;font-size:13px;font-weight:500;color:var(--charcoal);border-bottom:1px solid var(--section-divider);}
+.clarity-row{display:flex;flex-wrap:wrap;}
+.clarity-cell{flex:1;min-width:80px;padding:10px 14px;display:flex;flex-direction:column;align-items:center;gap:5px;border-right:1px solid var(--section-divider);}
+.clarity-cell:last-child{border-right:none;}
+.clarity-cell span{font-size:10px;color:var(--text-secondary);font-weight:600;text-transform:uppercase;letter-spacing:0.4px;}
+.clarity-cell input[type=checkbox]{accent-color:var(--copper);width:18px;height:18px;}
+.findings-table{width:100%;border-collapse:collapse;font-size:13px;}
+.findings-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.findings-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.findings-table td:first-child{font-weight:500;font-size:12px;min-width:200px;}
+.findings-table select,.findings-table input{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;}
+.findings-table textarea{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;resize:vertical;overflow:auto;width:100%;}
+.sev-badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;}
+.sev-safety{background:#fdecea;color:var(--sev-safety);}
+.sev-major{background:#fff3e0;color:var(--sev-major);}
+.sev-minor{background:#fff8e1;color:var(--sev-minor);}
+.sev-maint{background:#e8f5e9;color:var(--sev-maint);}
+.sev-legend{display:flex;gap:10px;flex-wrap:wrap;padding:10px 0 14px;font-size:11px;}
+.sev-legend span{display:flex;align-items:center;gap:5px;}
+.energy-metrics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:14px;}
+.metric-card{background:var(--cream);border:1px solid var(--section-divider);border-radius:6px;padding:12px 14px;}
+.metric-card label{font-size:11px;font-weight:600;text-transform:uppercase;color:var(--text-secondary);display:block;margin-bottom:4px;}
+.metric-card input{font-size:13px;}
+.add-item-btn{display:flex;align-items:center;gap:6px;margin-top:12px;padding:8px 16px;font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;color:var(--copper);background:transparent;border:1px dashed var(--copper);border-radius:5px;cursor:pointer;transition:all 0.15s;width:100%;justify-content:center;}
+.add-item-btn:hover{background:var(--copper-glow);border-style:solid;}
+.add-item-btn svg{width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2;}
+.remove-row-btn,.remove-item-btn{background:none;border:none;color:#c0392b;cursor:pointer;font-size:16px;padding:2px 6px;opacity:0.4;transition:opacity 0.15s;line-height:1;}
+.remove-row-btn:hover,.remove-item-btn:hover{opacity:1;}
+.added-item{border:1px solid var(--section-divider);border-radius:5px;padding:14px 16px;margin-top:10px;background:var(--cream);animation:slideIn 0.2s ease;}
+@keyframes slideIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+.sig-line{border-bottom:1px solid var(--charcoal);min-height:36px;margin:8px 0 4px;width:100%;}
+.sig-label{font-size:10px;color:var(--text-helper);text-transform:uppercase;letter-spacing:0.5px;}
+.export-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;justify-content:center;align-items:center;}
+.export-overlay.show{display:flex;}
+.export-panel{background:#fff;border-radius:10px;padding:32px;max-width:480px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.3);max-height:90vh;overflow-y:auto;}
+.export-title{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:8px;}
+.export-subtitle{font-size:13px;color:var(--text-secondary);margin-bottom:20px;}
+.gap-list{max-height:200px;overflow-y:auto;font-size:12px;color:#c0392b;margin:8px 0 16px;padding:8px;background:#fef6f6;border-radius:5px;line-height:1.6;}
+.export-option{display:flex;gap:14px;padding:14px;border:1px solid var(--section-divider);border-radius:8px;cursor:pointer;transition:all 0.15s;margin-bottom:10px;}
+.export-option:hover{border-color:var(--copper);background:var(--copper-glow);}
+.export-icon{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0;}
+.export-icon.json{background:#e8f5e9;color:#2e7d32;}.export-icon.pdf{background:#fce4ec;color:#c62828;}
+.export-text h3{font-size:14px;margin-bottom:2px;}.export-text p{font-size:12px;color:var(--text-secondary);}
+.export-cancel{width:100%;padding:10px;border:1px solid var(--section-divider);border-radius:6px;background:transparent;color:var(--text-secondary);cursor:pointer;font-size:13px;margin-top:6px;}
+.toast{position:fixed;bottom:24px;right:24px;padding:12px 20px;border-radius:6px;color:#fff;font-size:13px;font-weight:500;z-index:300;animation:slideIn 0.3s ease;display:none;}
+.toast.success{background:#2e7d32;display:block;}.toast.error{background:#c62828;display:block;}
+.document-footer{padding:24px 48px;background:var(--cream);color:var(--text-secondary);font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:2px solid var(--copper);}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px;}
+select{min-width:0;max-width:100%;}td select,td input,td textarea{min-width:60px;}
+@media(max-width:768px){.document-header{padding:28px 24px 24px;}.document-title{font-size:24px;}.content-area{padding:0 16px 32px;}.field-row{flex-direction:column;}.photo-checklist{grid-template-columns:1fr;}.section-nav{display:none;}.document-footer{flex-direction:column;padding:20px 24px;}.doc-id-strip{gap:16px;}.doc-id-item input{width:120px;}.clarity-row{flex-direction:column;}.clarity-cell{flex-direction:row;justify-content:space-between;border-right:none;border-bottom:1px solid var(--section-divider);}.energy-metrics{grid-template-columns:1fr 1fr;}}
+</style></head>
+<body><div class="document-container" id="docContainer">
+<header class="document-header">
+  <div class="brand-line">UtahBidScopes&trade; by UtahHomeandGarden.com</div>
+  <h1 class="document-title">Home Inspection &amp; Energy Audit &mdash; Field Data Collection</h1>
+  <p class="document-subtitle">Category P-05 | Utah License: DOPL (inspectors) / BPI-HERS (energy). Pre-purchase inspection, energy audit, blower door testing, thermal imaging, and specialized add-ons.</p>
+  <div class="doc-id-strip">
+    <div class="doc-id-item"><label>DOC ID</label><input type="text" data-field="doc_id" placeholder="UBS-P05-XXXX"></div>
+    <div class="doc-id-item"><label>DATE</label><input type="date" data-field="doc_date"></div>
+    <div class="doc-id-item"><label>COLLECTOR</label><input type="text" data-field="collector_name" placeholder="Full name"></div>
+  </div>
+</header>
+<div class="toolbar no-print">
+  <button class="tb" onclick="toggleHelpers()" id="helperBtn">Show Helpers</button>
+  <button class="tb" onclick="document.getElementById('loadInput').click()">Load File</button>
+  <input type="file" id="loadInput" accept=".ubsfield" style="display:none" onchange="loadFromFile(event)">
+  <button class="tb tb-save" onclick="openExport()">&#x1F4BE; Save &amp; Export</button>
+  <button class="tb" onclick="clearAll()">Clear All</button>
+  <div class="progress-bar" id="progressBar"></div>
+  <span class="progress-text" id="progressText">0%</span>
+</div>
+<nav class="section-nav no-print">
+  <a href="#s01" title="1: Property">1</a>
+  <a href="#s02" title="2: Contact">2</a>
+  <a href="#s03" title="3: Utah Conditions">3</a>
+  <a href="#sA" title="A: Standard Inspection">A</a>
+  <a href="#sB" title="B: Add-On Services">B</a>
+  <a href="#sC" title="C: Energy Audit">C</a>
+  <a href="#sD" title="D: Deliverables">D</a>
+  <a href="#s04" title="4: Responsibility">4</a>
+  <a href="#s05" title="5: Scope Clarity">5</a>
+  <a href="#s06" title="6: Findings Log">6</a>
+  <a href="#s07" title="7: Photos">7</a>
+  <a href="#s08" title="8: Signatures">8</a>
+</nav>
+<div class="content-area">
+
+<!-- SECTION 1 -->
+<div class="section-block" id="s01" data-section="s01">
+<div class="section-header"><div class="section-number">1</div><h2 class="section-title">Property &amp; Service Overview</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Service type (pre-purchase vs. pre-listing vs. energy audit only), year built, home size, foundation type, and add-on services requested (radon, sewer scope, energy audit) are the five primary routing fields. Year built determines which Utah-specific conditions apply: pre-1980 homes need asbestos awareness, pre-1990 homes need sewer scope consideration, all Utah homes need radon testing regardless of age. Inspector independence from real estate agents is the primary quality indicator -- capture who selected the inspector and why.</div>
+
+<div class="field-group"><div class="field-group-header">Property &amp; Service Information</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Property Address</div><div class="helper-text">Full street address. Utah inspection concerns vary by location: mountain communities (Park City, Sundance) have specific concerns about ice dam damage, snow load on roofs, and freeze-damaged plumbing. Wasatch Front bench properties have hillside drainage and expansive clay soil foundation concerns. Valley-floor properties in older neighborhoods (pre-1970) have higher probability of clay sewer laterals needing scope. Rural properties need well and septic inspection as separate services -- these are NOT covered in a standard home inspection.</div><textarea data-field="property_address" placeholder="Street address" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">City / Zip</div><textarea data-field="property_city_zip" placeholder="City, UT  XXXXX" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Service Type</div><div class="helper-text">Pre-purchase: buyer hires inspector before purchase is finalized. Most important inspection type -- findings drive negotiation or withdrawal. Inspector attends with buyer, explains findings in person. Pre-listing: seller hires inspector before listing, discovers issues before buyer finds them. Allows seller to price accurately or repair in advance. Annual maintenance: owner hires inspector to catch issues early. No real estate pressure. Energy audit only: separate service focused on energy performance, not structural/mechanical condition. Combined inspection + audit: most efficient for pre-purchase, gets complete picture in one visit.</div>
+<select data-field="service_type"><option value="">-- Select --</option><option>Pre-purchase inspection (buyer -- findings drive negotiation)</option><option>Pre-listing inspection (seller -- discover issues before listing)</option><option>Annual maintenance inspection (no real estate pressure)</option><option>Energy audit only (performance focus, no structural)</option><option>Combined inspection + energy audit (most complete)</option><option>New construction inspection (phase inspections or final)</option><option>Specialized only (radon, sewer scope, thermal -- no full inspection)</option></select></div>
+<div class="field-unit"><div class="field-label">Home Size &amp; Year Built</div><div class="helper-text">Home size (sq ft) affects inspection fee ($300-600 for typical Utah home, larger homes more). Year built is the most diagnostic field: pre-1960 homes often have knob-and-tube wiring, galvanized plumbing, clay sewer pipes. Pre-1980: asbestos and lead paint probable (see P-04). 1978-1995: polybutylene plumbing (PB pipe -- nationwide recall, ongoing failures). 1980-2000: aluminum wiring in some homes. Post-2000: generally better but check for EIFS/Dryvit moisture issues, improper flashing, and undersized electrical panels (100A panels common in early 2000s tract homes). Year built also determines whether FPE or Zinsco electrical panels are probable.</div><textarea data-field="home_size_age" placeholder="e.g. 2,400 sq ft, built 1968. 3 bed / 2 bath, 2-story, full basement." rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Foundation Type</div><div class="helper-text">Foundation type drives which Utah-specific concerns apply. Full basement (finished): moisture seepage and mold risk from Utah's expansive clay soil. Basement (unfinished): better access for inspection, often shows moisture history more clearly. Crawlspace: dark, often damp, limited access -- inspector must physically enter to document condition. Slab-on-grade: no below-grade access; plumbing issues often concealed, slab cracks from soil movement visible at exterior. Post-and-pier: older mountain and rural homes. Each type has specific inspection points that should be addressed in the scope.</div>
+<select data-field="foundation_type"><option value="">-- Select --</option><option>Full basement (finished)</option><option>Full basement (unfinished)</option><option>Crawlspace</option><option>Slab-on-grade</option><option>Post-and-pier (older or mountain home)</option><option>Mixed (partial basement + crawlspace)</option></select></div>
+<div class="field-unit"><div class="field-label">Heating &amp; Cooling Systems</div><div class="helper-text">Documenting system type helps target inspection concerns. Forced-air gas furnace: most common Utah system -- check heat exchanger for cracks (CO risk), filter condition, duct condition. Swamp cooler: common in Utah -- check for moisture damage in ducts, ensure cooler was properly winterized (frozen water lines common if not drained). Mini-split: no ducts -- assess outdoor unit condition and refrigerant charge. Boiler / radiant: check for leaks, expansion tank, pressure. In-floor radiant: difficult to assess without thermal camera. Fireplace / wood stove: requires chimney inspection (add-on). Age and AFUE/SEER rating capture remaining useful life and efficiency.</div><textarea data-field="hvac_systems" placeholder="e.g. Gas forced-air furnace (80% AFUE), age unknown. Central AC. Swamp cooler (secondary). Gas water heater." rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Add-On Services Requested</div><div class="helper-text">These services extend the standard inspection's scope and are priced separately: Radon testing ($150-200): highly recommended for ALL Utah homes -- EPA estimates 1 in 3 Utah homes is above the 4 pCi/L action level. Sewer scope ($150-250): highly recommended for all pre-1990 Utah homes. Clay sewer pipe failures are common and invisible on the surface. Thermal imaging ($100-200 add-on or included with energy audit): reveals insulation gaps and air leaks invisible to the naked eye. Energy audit with blower door ($300-500): quantifies air leakage and prioritizes efficiency investments. Pool/spa inspection: separate specialist, $150-250. Well and septic: separate specialists, rural properties.</div>
+<select data-field="addons_requested"><option value="">-- Select --</option><option>Standard inspection only</option><option>Standard + radon test</option><option>Standard + sewer scope</option><option>Standard + radon + sewer scope (recommended for pre-1990)</option><option>Standard + energy audit + blower door</option><option>Full package: inspection + radon + sewer + energy audit</option><option>Energy audit only (no standard inspection)</option></select></div>
+<div class="field-unit"><div class="field-label">Known Issues / Seller Disclosures</div><div class="helper-text">Document any known issues from seller disclosures, previous inspection reports, or insurance claim history. Seller disclosures in Utah are required to be honest -- but sellers often disclose minimally ("some roof issues" vs. "multiple active leaks documented in 2019 report"). Previous inspection reports, if available, are extremely valuable context for the current inspector. Insurance claims on the property (often discoverable through CLUE report) reveal past water damage, fire, or structural events that may have been repaired cosmetically but not structurally. Known issues should be inspected with extra scrutiny, not treated as already-resolved.</div><textarea data-field="known_issues" placeholder="e.g. Seller disclosed roof replaced 2019. Previous inspection report from 2020 noted foundation crack (east wall) and polybutylene plumbing. No insurance claims. Request previous reports from seller." rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div id="s01_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_extras','Property Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Property Detail</button>
+</div></div>
+</div>
+
+<!-- SECTION 2 -->
+<div class="section-block" id="s02" data-section="s02">
+<div class="section-header"><div class="section-number">2</div><h2 class="section-title">Client Contact &amp; Preferences</h2></div>
+<div class="field-group"><div class="field-group-header">Contact Information</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Client Name</div><textarea data-field="ho_name" placeholder="Full name (buyer, seller, or owner)" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Phone</div><textarea data-field="ho_phone" placeholder="(801) 555-0000" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Email</div><textarea data-field="ho_email" placeholder="email@example.com" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Client Role</div><div class="helper-text">Client role determines what the inspection findings will be used for and who owns the report. Buyer: inspection contingency, findings used for negotiation or withdrawal. Seller: pre-listing, findings used for pricing or pre-sale repairs. Owner (no transaction): maintenance focus. Lender or investor: may have specific scope requirements. The report belongs to whoever hired the inspector -- it should not be shared with other parties without the client's explicit permission. This matters particularly in pre-purchase inspections where the seller may try to obtain the buyer's inspection report.</div>
+<select data-field="client_role"><option value="">-- Select --</option><option>Buyer (pre-purchase inspection)</option><option>Seller (pre-listing inspection)</option><option>Current owner (maintenance or energy)</option><option>Lender / investor</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Preferred Contact</div>
+<select data-field="ho_contact_pref"><option value="">-- Select --</option><option>Phone call</option><option>Text message</option><option>Email</option><option>No preference</option></select></div>
+<div class="field-unit"><div class="field-label">Contact Notes</div>
+<textarea data-field="ho_contact_notes" placeholder="Buyer attending inspection in person. Report needed by end of day -- inspection contingency expires 5 days from today. Radon and sewer scope also requested. Inspector chosen independently (not agent referral)." rows="2" oninput="autoGrow(this)"></textarea></div>
+</div>
+<div id="s02_extras"></div>
+<button class="add-item-btn" onclick="addItem('s02_extras','Contact Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Contact Detail</button>
+</div></div>
+</div>
+
+<!-- SECTION 3: UTAH CONDITIONS -->
+<div class="section-block" id="s03" data-section="s03">
+<div class="section-header"><div class="section-number">3</div><h2 class="section-title">Utah-Specific Inspection Conditions</h2></div>
+<div class="warn-box"><strong>&#x26A0; Test for Radon -- 1 in 3 Utah Homes Is Above the EPA Action Level</strong>Utah has some of the highest radon concentrations in the western United States due to the geology of the Wasatch Front and surrounding mountain ranges. The EPA estimates that approximately 1 in 3 Utah homes has indoor radon levels above 4 pCi/L -- the agency's action level at which mitigation is recommended. Radon is a naturally occurring radioactive gas that seeps from soil and rock into homes through foundation cracks, sump pits, and utility penetrations. It is odorless, colorless, and tasteless. It is the #2 cause of lung cancer in the United States after smoking and kills approximately 21,000 Americans per year. Testing costs $150-200 and takes 48 hours. Radon mitigation systems cost $800-1,500 and are highly effective (typically reduce levels by 80-99%). There is no reason not to test every Utah home. A pre-purchase inspection without radon testing in Utah is an incomplete inspection.</div>
+<div class="warn-box"><strong>&#x26A0; Sewer Scope Every Pre-1990 Utah Home -- Clay Pipe Failures Are Invisible and Expensive</strong>Utah's older neighborhoods -- built largely before 1980 -- have clay sewer lateral pipes connecting homes to the city main. Clay pipe degrades over time: tree roots penetrate through joints, pipe sections separate from settlement, and the pipe cracks and collapses. These problems are completely invisible from the surface and are not covered in a standard home inspection (which is non-invasive and above-ground). A sewer scope sends a camera through the entire lateral from the house cleanout to the city main connection. Cost: $150-250. What it can find: $5,000-20,000+ in pipe repair or replacement work that was invisible on the surface and would have been a surprise expense for the new owner. Any pre-1990 Utah home purchase without a sewer scope carries material financial risk. Orangeburg pipe (a compressed-wood sewer pipe product from the 1940s-1970s) is particularly common in Utah and is known to collapse -- if the property was built before 1975, Orangeburg is a real possibility.</div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Radon test included, sewer scope included, year built relative to 1990 (clay pipe threshold) and 1978 (lead paint threshold), mountain vs. valley location (ice dam and snow load vs. clay soil and water table), and whether well and septic are present (separate inspections required) are the five Utah-specific conditions that most affect inspection scope and risk profile. Radon testing is the highest-value add-on for any Utah inspection.</div>
+
+<div class="field-group"><div class="field-group-header">Utah-Specific Site Conditions</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Radon Testing Plan</div><div class="helper-text">Short-term test (48-hour charcoal canister or CRM): adequate for real estate transactions, provides results quickly. CRM (continuous radon monitor): more accurate than charcoal canister, provides hour-by-hour data showing whether result is stable or variable. Long-term test (90+ days): more accurate annual average but not practical for real estate timing. If elevated at or above 4 pCi/L: mitigation is recommended. At or above 10 pCi/L: mitigation is strongly recommended as soon as possible. Utah geology: particularly elevated radon risk in Sandy, Draper, South Jordan, and communities near the Wasatch Front granite geology.</div>
+<select data-field="radon_plan"><option value="">-- Select --</option><option>Included in inspection (charcoal canister -- 48 hour)</option><option>Included in inspection (CRM -- continuous monitor, more accurate)</option><option>Add-on requested (separate fee -- confirm method)</option><option>Not requested (buyer accepting this risk)</option><option>Previously tested -- results on file (document result below)</option></select></div>
+<div class="field-unit"><div class="field-label">Previous Radon Result</div><div class="helper-text">If previous testing was done: document the result, test date, method, and whether mitigation was installed. Radon levels vary seasonally (higher in winter when homes are sealed) and can change if the home's air sealing has changed. A test done more than 2 years ago, or after significant renovation, should be re-tested. Mitigation systems should be verified to be operating (check the manometer gauge -- liquid should be displaced when system is running).</div><input type="text" data-field="prev_radon_result" placeholder="e.g. 3.2 pCi/L tested 2021 (below action level). OR: 8.1 pCi/L -- mitigation installed 2022. OR: no previous test."></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Sewer Scope Plan</div><div class="helper-text">Sewer scope is most critical for homes built before 1990 (clay and Orangeburg pipe era) but is valuable for any home -- even newer homes can have root intrusion, improper installation, or offset joints. The scope requires access to the main sewer cleanout (typically a 4-inch cap in the yard or basement). If no cleanout exists, one must be added before the scope can be performed ($200-400). The scope should run from the house to the city main connection -- some operators only scope part of the line, missing problems near the city end where many failures occur. Ask: does the scope go all the way to the city main?</div>
+<select data-field="sewer_scope_plan"><option value="">-- Select --</option><option>Included in inspection package</option><option>Add-on requested (separate fee)</option><option>Not requested (buyer accepting this risk)</option><option>Previously scoped -- results available</option><option>No cleanout accessible (add cleanout before scope)</option></select></div>
+<div class="field-unit"><div class="field-label">Well / Septic Present?</div><div class="helper-text">Well water and septic systems are NOT covered in a standard home inspection -- they require separate specialists. Well water testing: bacteria (coliform), nitrates (agricultural areas), heavy metals, hardness, and other contaminants depending on location. Well mechanical inspection: pump condition, pressure tank, electrical. Septic inspection: pump the tank, camera inspection, evaluate the drain field. In Utah, septic systems in some counties require a licensed inspector for real estate transactions. Rural Utah properties (Box Elder, Cache, Sanpete, Iron, Beaver counties) frequently have both. Budget: well inspection $200-400, water quality test $150-400. Septic inspection $300-500. These costs should be in the buyer's inspection budget for any rural purchase.</div>
+<select data-field="well_septic"><option value="">-- Select --</option><option>City water and sewer (no well or septic)</option><option>Well water -- testing and mechanical inspection needed (separate specialist)</option><option>Septic system -- inspection needed (separate specialist)</option><option>Both well and septic (two separate specialists)</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Location Type</div><div class="helper-text">Mountain / ski area: additional inspection concerns include snow load capacity (roof structure), ice dam damage history (attic insulation and eaves), freeze damage to pipes and exterior hose bibs (common if home is used seasonally or vacant in winter), and road conditions affecting access. Wasatch Front bench: hillside drainage, expansive clay soil foundation movement, retaining wall conditions. Valley floor: older neighborhoods with higher probability of clay sewer laterals, agricultural irrigation drainage. High altitude: reduced combustion efficiency for gas appliances (altitude derating applies to furnaces and water heaters).</div>
+<select data-field="location_type"><option value="">-- Select --</option><option>Wasatch Front urban / suburban (standard concerns)</option><option>Bench / foothill property (clay soil, drainage, hillside)</option><option>Mountain / ski area (snow load, freeze damage, seasonal)</option><option>Valley floor / older neighborhood (clay sewer, water table)</option><option>Rural / agricultural (well, septic, irrigation drainage)</option></select></div>
+<div class="field-unit"><div class="field-label">Utility Bills Available?</div><div class="helper-text">Twelve months of gas and electric utility bills are required for a complete energy audit -- without them, the auditor cannot calculate actual energy use intensity (EUI) or benchmark the home against comparable structures. The utility bills reveal seasonal patterns: very high winter gas usage = poor insulation or inefficient furnace; high summer electric = inefficient AC or uninsulated attic. Ask the seller or utility company for 12-month billing history before the audit appointment. Rocky Mountain Power and Dominion Energy (gas) can often provide bills directly to customers upon request.</div>
+<select data-field="utility_bills"><option value="">-- Select --</option><option>Yes -- 12 months of gas and electric available (ideal)</option><option>Partial -- less than 12 months available</option><option>No -- must request from utility before audit</option><option>Energy audit not requested (N/A)</option></select></div>
+</div>
+<div id="s03_extras"></div>
+<button class="add-item-btn" onclick="addItem('s03_extras','Site Condition Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Site Condition Detail</button>
+</div></div>
+</div>
+
+<!-- SECTION A: STANDARD HOME INSPECTION -->
+<div class="section-block" id="sA" data-section="sA">
+<div class="section-header"><div class="section-number">A</div><h2 class="section-title">A. Standard Home Inspection</h2></div>
+<div class="warn-box"><strong>&#x26A0; A Home Inspection Is Visual and Non-Invasive -- Understand What It Does and Does Not Cover</strong>A standard home inspection follows InterNACHI or ASHI standards of practice and is a visual, non-invasive assessment. The inspector does not: move furniture or personal belongings, cut into walls, remove drywall, dig at foundations, access areas that are not safely accessible, or disassemble mechanical systems. Concealed defects -- problems hidden behind finished walls, under floors, underground, or in areas the inspector cannot safely access -- are outside the scope of a standard inspection. This is a known limitation, not negligence. Specialized services (sewer scope, thermal imaging, structural engineer) extend this scope. The inspection is a snapshot of condition at the time of inspection -- it does not predict future failures. The client should attend the inspection, walk through the property with the inspector, and ask questions -- the verbal explanation of findings is as valuable as the written report.    </div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Electrical panel brand (FPE Stab-Lok and Zinsco panels are known defective products -- flag immediately), plumbing material type (polybutylene = probable failure, galvanized = assess remaining life), HVAC age and condition (furnace heat exchanger condition = CO risk), attic bathroom fan termination (to attic = mold source per P-03), and crawlspace/basement moisture evidence are the five standard inspection scope items most likely to produce significant findings in Utah homes.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; A. Standard Home Inspection (InterNACHI / ASHI)</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_a">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sa_0_c"></td><td>Roof: covering material and age, flashing at penetrations, gutters and downspouts, soffit and fascia -- hail damage common in Utah</td><td><textarea data-field="sa_0_n" placeholder="Roof: asphalt shingles, age est. X years. Condition: ___. Hail damage: none observed / granule loss at ___. Flashing: ___. Gutters: ___." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_1_c"></td><td>Exterior: siding, trim, grading (slopes away from foundation?), vegetation clearance, walkways, retaining walls</td><td><textarea data-field="sa_1_n" placeholder="Siding: ___. Grading: positive slope all sides / negative at ___. Vegetation: clearance adequate / plants against foundation at ___. Windows: ___." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_2_c"></td><td>Foundation: visible cracks (note type: horizontal/vertical/stair-step), settlement evidence, efflorescence, moisture intrusion</td><td><textarea data-field="sa_2_n" placeholder="Foundation: poured / block. Cracks: none / horizontal (structural concern) / vertical / stair-step. Efflorescence: ___. Moisture evidence: ___. Bowing: none / present at ___." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_3_c"></td><td>Electrical: panel brand and capacity, wiring type (flag: FPE Stab-Lok, Zinsco, aluminum), GFCI protection, smoke and CO detectors</td><td><textarea data-field="sa_3_n" placeholder="Panel: ___. Brand: (flag if FPE Stab-Lok or Zinsco). Capacity: ___A. Wiring: copper / aluminum (flag). GFCI: installed / missing at ___. Smoke: ___. CO: ___." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_4_c"></td><td>Plumbing: supply material (flag: polybutylene, galvanized), drain condition, water pressure, water heater age and condition</td><td><textarea data-field="sa_4_n" placeholder="Supply: copper / PEX / polybutylene (flag -- recall) / galvanized (age: ___). Drain: ___. Pressure: ___ psi (normal 45-80). Water heater: age ___, condition ___." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_5_c"></td><td>HVAC: furnace type and age, heat exchanger condition (CO risk if cracked), AC condition, filter, ductwork visible condition</td><td><textarea data-field="sa_5_n" placeholder="Furnace: gas FA, age ___, AFUE est. ___%. Heat exchanger: no visible cracks (cannot fully inspect without disassembly). AC: age ___, condition ___. Filter: clean / dirty. Ducts: ___." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_6_c"></td><td>Attic: insulation type and depth, ventilation (ridge + soffit), moisture evidence, bathroom fan termination (to exterior or into attic?)</td><td><textarea data-field="sa_6_n" placeholder="Attic: accessible. Insulation: ___ inches R-value est. ___. Ventilation: ridge + soffit / inadequate. Moisture: none / evidence at ___. Bath fan: to exterior / into attic (mold risk)." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_7_c"></td><td>Crawlspace / Basement: accessible, moisture evidence, structural condition, insulation, pest evidence, vapor barrier present?</td><td><textarea data-field="sa_7_n" placeholder="Crawlspace / basement: accessed. Moisture: none / evidence (active / historical staining / efflorescence). Vapor barrier: present / absent. Pest: none / evidence. Structure: ___." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_8_c"></td><td>Interior: wall and ceiling condition, window operation, door operation and alignment, stair condition, visible floor issues</td><td><textarea data-field="sa_8_n" placeholder="Interior: cracks at ___. Windows: operational / stuck / seals failed at ___. Doors: operational / sticking at ___. Floors: level / sloped at ___. Stairs: ___." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_9_c"></td><td>Bathrooms: exhaust fan present and functional, caulk and grout condition, toilet secure, water pressure at fixtures</td><td><textarea data-field="sa_9_n" placeholder="Bathrooms: exhaust fans: present / absent (___). Caulk: ___. Grout: ___. Toilets: secure / movement. Moisture evidence under vanities: none / present at ___." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_10_c"></td><td>Kitchen: appliance operation, sink drain, dishwasher, exhaust fan, cabinet and countertop condition</td><td><textarea data-field="sa_10_n" placeholder="Kitchen: appliances: ___. Range: ___. Dishwasher: operational / leaking. Exhaust: ducted / recirculating. Under sink: no leaks / moisture at ___." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_11_c"></td><td>Garage: fire separation (door and drywall between garage and living space), door opener safety reversal, floor condition</td><td><textarea data-field="sa_11_n" placeholder="Garage: fire door: solid-core / hollow (deficiency). Fire separation drywall: present / gaps. Opener: safety reversal functional. Floor: cracking / oil staining." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sA_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sA_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION B: SPECIALIZED ADD-ONS -->
+<div class="section-block" id="sB" data-section="sB">
+<div class="section-header"><div class="section-number">B</div><h2 class="section-title">B. Specialized Add-On Services</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Radon test result (at or above 4 pCi/L triggers mitigation recommendation), sewer scope finding (root intrusion / offset / collapse triggers immediate referral estimate), thermal imaging findings (insulation gaps and air leaks revealed only with camera), and well/septic conditions are the four add-on findings with the most significant financial and safety implications for Utah buyers. Any pre-1990 Utah home without radon and sewer scope data has incomplete due diligence.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; B. Specialized Add-On Services</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_b">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sb_0_c"></td><td>Radon test: device placed at lowest habitable level (basement or first floor if slab), 48-hour minimum, lab analyzed</td><td><textarea data-field="sb_0_n" placeholder="Radon device: charcoal canister / CRM. Location: basement / lowest habitable. Placed: ___. Retrieved: ___. Result: ___ pCi/L. Action level: 4.0 pCi/L. Mitigation: recommended / not needed." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_1_c"></td><td>Sewer scope: camera from cleanout to city main connection -- root intrusion, pipe material, offsets, collapse, Orangeburg pipe</td><td><textarea data-field="sb_1_n" placeholder="Sewer scope: cleanout accessible. Pipe material: clay / PVC / cast iron / Orangeburg (flag). Conditions: clear / root intrusion at ___ ft / offset at ___ ft / collapse. Repair estimate: $___." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_2_c"></td><td>Thermal imaging (infrared): identifies insulation gaps, air leaks, moisture behind walls, electrical hot spots -- best in winter</td><td><textarea data-field="sb_2_n" placeholder="Thermal imaging: interior scan. Insulation gaps: none / at ___. Air leaks: at ___. Moisture anomaly: at ___. Electrical hot spot: at ___. Best performed: winter (temp differential needed)." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_3_c"></td><td>Pool and spa inspection: structure, equipment, safety barriers, electrical bonding -- separate specialist</td><td><textarea data-field="sb_3_n" placeholder="Pool: present / absent. Specialist: ___. Structure: ___. Equipment: pump ___, filter ___. Safety barrier: code compliant / deficient. Electrical bonding: verified." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_4_c"></td><td>Well water testing: bacteria, nitrates, heavy metals, pH, hardness -- rural and semi-rural Utah properties</td><td><textarea data-field="sb_4_n" placeholder="Well: drilled / dug. Depth: ___ ft. Pump age: ___. Water test: bacteria (___), nitrates (___), hardness (___), pH (___), other (___). Potable: yes / no." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_5_c"></td><td>Septic system: pump tank, camera lateral if accessible, drain field evaluation -- separate specialist required</td><td><textarea data-field="sb_5_n" placeholder="Septic: tank size ___ gal, last pumped ___. Tank condition: ___. Inlet and outlet baffles: intact. Drain field: functional / saturated / failing at ___. Repair estimate: $___." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sB_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sB_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION C: ENERGY AUDIT -->
+<div class="section-block" id="sC" data-section="sC">
+<div class="section-header"><div class="section-number">C</div><h2 class="section-title">C. Energy Audit</h2></div>
+<div class="warn-box"><strong>&#x26A0; Do the Audit Before Spending on Upgrades -- Air Sealing and Insulation Beat Windows and HVAC for ROI</strong>The most common and most costly mistake Utah homeowners make when improving energy efficiency is investing in expensive upgrades (replacement windows, high-efficiency HVAC) before addressing the fundamental issues that are responsible for most energy loss. New windows typically reduce energy loss by 10-15% and cost $10,000-25,000+. Air sealing and insulation improvements typically reduce energy loss by 25-40% and cost $2,000-6,000. A blower door test quantifies total air leakage (ACH50 number) and thermal imaging identifies exactly where those leaks are. This data tells you precisely where to spend money and in what order -- before you commit to any improvement. Rocky Mountain Power and Dominion Energy (Questar Gas) both offer energy efficiency rebate programs for Utah customers. A BPI or RESNET-certified auditor should know these programs and help you apply for rebates that can offset 10-30% of improvement costs. Subsidized audits are also available through some utility programs -- ask before paying full price.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; C. Energy Audit</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_c">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sc_0_c"></td><td>Utility bill analysis: 12 months gas and electric -- establishes actual usage baseline and identifies seasonal anomalies</td><td><textarea data-field="sc_0_n" placeholder="Gas: 12-month total ___ therms. Peak month: ___ (___). Electric: 12-month total ___ kWh. Peak: ___ (summer AC / winter resistance heat). EUI calculated." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_1_c"></td><td>Blower door test: depressurize home to 50 Pa, measure total air flow -- ACH50 result quantifies overall air leakage</td><td><textarea data-field="sc_1_n" placeholder="Blower door: ACH50 = ___. Utah code (2021 IECC): 3.0 ACH50 for new construction. Existing Utah homes avg: 8-15+ ACH50. Result: tight / average / leaky. Thermal imaging: performed simultaneously." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_2_c"></td><td>Thermal imaging during blower door: identifies specific air leak and insulation gap locations while home is depressurized</td><td><textarea data-field="sc_2_n" placeholder="Thermal findings: top-plate air leaks (attic interface) at ___. Rim joist: ___. Window frames: ___. Recessed lights: ___. Exterior walls: insulation gap at ___." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_3_c"></td><td>Insulation documentation: attic depth and R-value, wall assembly estimate, basement/crawlspace insulation vs. current code</td><td><textarea data-field="sc_3_n" placeholder="Attic: ___ inches, R-___ (code R-49). Walls: R-___ (est. -- 2x4 with batt = R-13). Crawlspace / basement: R-___ on walls / floor. Gap to code: attic ___R, walls ___R." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_4_c"></td><td>Duct leakage test (duct blaster): measures HVAC duct air loss -- leaky ducts waste 20-30% of heating and cooling in Utah</td><td><textarea data-field="sc_4_n" placeholder="Duct leakage: CFM25 = ___. As % of system airflow: ___%. Utah code (new): 4 CFM25/100 sq ft. Existing homes: 15-30% loss common. Sealing potential savings: $ estimated." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_5_c"></td><td>Combustion safety: CO levels, draft test at furnace and water heater, gas leak check -- before tightening air sealing</td><td><textarea data-field="sc_5_n" placeholder="CO: ambient ___ppm (normal: 0-2ppm). Spillage: none / present at ___. Draft: negative (normal) / positive (spillage risk). Gas leak: not detected / detected at ___." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_6_c"></td><td>HVAC efficiency: furnace AFUE and age, AC SEER and age, water heater efficiency and age vs. current standards</td><td><textarea data-field="sc_6_n" placeholder="Furnace: AFUE ___% (code: 80% min), age ___ yrs. AC: SEER ___ (code: 13 SEER min), age ___. Water heater: EF ___, age ___. Replacement ROI: furnace ___ yrs, AC ___ yrs." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_7_c"></td><td>Prioritized improvement list with estimated costs and savings: ranked by ROI for Utah climate and energy costs</td><td><textarea data-field="sc_7_n" placeholder="#1: Attic air sealing + insulation to R-49 ($2,000-3,500 / saves ~$400/yr / 6-8 yr payback). #2: Duct sealing ($500-1,500 / saves ~$300/yr). #3: Rim joist insulation. #4: Windows (last -- high cost, low ROI)." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_8_c"></td><td>Utility rebates: Rocky Mountain Power and Dominion Energy programs -- identify available rebates before improvements begin</td><td><textarea data-field="sc_8_n" placeholder="Rocky Mountain Power rebates: insulation ($0.10/sq ft), air sealing (up to $300), HVAC (up to $500 AC, $200 furnace). Dominion Energy: water heater rebate. Total available: ~$X. Apply before work." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sC_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sC_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION D: DELIVERABLES -->
+<div class="section-block" id="sD" data-section="sD">
+<div class="section-header"><div class="section-number">D</div><h2 class="section-title">D. Deliverables</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Report delivery timeline (24-48 hours -- critical for inspection contingency deadlines), format (PDF vs. online vs. printed), verbal walkthrough at inspection (client should attend), prioritized summary (safety / major / minor / maintenance), and re-inspection availability after repairs are the five deliverable scope items most important for real estate transaction use. The report format should be reviewed before hiring -- ask for a sample report from a previous inspection.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; D. Deliverables</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_d">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sd_0_c"></td><td>Verbal walkthrough with client at time of inspection: inspector explains findings in person, client asks questions</td><td><textarea data-field="sd_0_n" placeholder="Client attended: yes / no. Walkthrough: comprehensive verbal explanation of all findings. Duration: X hours. Questions answered: ___. Verbal summary recorded (if requested)." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_1_c"></td><td>Written report with photos: delivered within 24-48 hours, PDF or online platform, comprehensive with photos at each finding</td><td><textarea data-field="sd_1_n" placeholder="Report format: PDF / online platform (___). Delivery: same day / next day / within 48 hrs. Photos: at each finding (X total). Narrative descriptions: yes. Sample report available: yes / no." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_2_c"></td><td>Prioritized summary page: Safety / Major Defect / Minor Defect / Maintenance categories -- executive summary for negotiation use</td><td><textarea data-field="sd_2_n" placeholder="Summary: safety items (X), major defects (X), minor defects (X), maintenance items (X). Priority items highlighted for negotiation or urgent action." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_3_c"></td><td>Cost estimates for major findings: ballpark ranges for repair / replacement -- helps buyer negotiate or budget</td><td><textarea data-field="sd_3_n" placeholder="Cost estimates: included / not included. Estimates are ballpark -- contractor bids will vary. Major findings: roof replacement ($X-X), electrical panel ($X-X), plumbing ($X-X)." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_4_c"></td><td>Re-inspection availability: return visit after repairs to verify work was completed correctly -- scope and fee defined upfront</td><td><textarea data-field="sd_4_n" placeholder="Re-inspection: available. Fee: $___. Scope: targeted items from original report only. Timing: after all repairs completed. NOT a full re-inspection -- verifies specific items." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sD_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sD_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION 4: RESPONSIBILITY -->
+<div class="section-block" id="s04" data-section="s04">
+<div class="section-header"><div class="section-number">4</div><h2 class="section-title">Responsibility Allocation Matrix</h2></div>
+<div class="field-group"><div class="field-group-header">Who Is Responsible?</div><div class="field-group-body">
+<div class="table-scroll"><table class="resp-table" id="resp_table">
+<thead><tr><th style="min-width:260px;">Responsibility</th><th style="min-width:100px;">Inspector</th><th style="min-width:100px;">Client</th><th style="min-width:100px;">Shared</th></tr></thead>
+<tbody>
+<tr><td>Attending inspection (strongly recommended for buyer)</td><td><input type="radio" name="resp_0" value="contractor"></td><td><input type="radio" name="resp_0" value="owner"></td><td><input type="radio" name="resp_0" value="shared"></td></tr>
+<tr><td>Reviewing report and following up on significant findings with specialists</td><td><input type="radio" name="resp_1" value="contractor"></td><td><input type="radio" name="resp_1" value="owner"></td><td><input type="radio" name="resp_1" value="shared"></td></tr>
+<tr><td>Providing 12-month utility bills for energy audit (client responsibility)</td><td><input type="radio" name="resp_2" value="contractor"></td><td><input type="radio" name="resp_2" value="owner"></td><td><input type="radio" name="resp_2" value="shared"></td></tr>
+<tr><td>Arranging well and septic inspection (separate specialists)</td><td><input type="radio" name="resp_3" value="contractor"></td><td><input type="radio" name="resp_3" value="owner"></td><td><input type="radio" name="resp_3" value="shared"></td></tr>
+<tr><td>Sharing inspection report with other parties (buyer's discretion)</td><td><input type="radio" name="resp_4" value="contractor"></td><td><input type="radio" name="resp_4" value="owner"></td><td><input type="radio" name="resp_4" value="shared"></td></tr>
+<tr><td>Applying for utility rebates after energy audit</td><td><input type="radio" name="resp_5" value="contractor"></td><td><input type="radio" name="resp_5" value="owner"></td><td><input type="radio" name="resp_5" value="shared"></td></tr>
+<tr><td>Prioritizing and funding repairs identified in inspection</td><td><input type="radio" name="resp_6" value="contractor"></td><td><input type="radio" name="resp_6" value="owner"></td><td><input type="radio" name="resp_6" value="shared"></td></tr>
+<tr><td>Coordinating access to all areas (attic, crawlspace, HVAC room)</td><td><input type="radio" name="resp_7" value="contractor"></td><td><input type="radio" name="resp_7" value="owner"></td><td><input type="radio" name="resp_7" value="shared"></td></tr>
+<tr><td>Implementing seasonal maintenance recommendations from report</td><td><input type="radio" name="resp_8" value="contractor"></td><td><input type="radio" name="resp_8" value="owner"></td><td><input type="radio" name="resp_8" value="shared"></td></tr>
+<tr><td>Requesting re-inspection after repairs are completed</td><td><input type="radio" name="resp_9" value="contractor"></td><td><input type="radio" name="resp_9" value="owner"></td><td><input type="radio" name="resp_9" value="shared"></td></tr>
+<tr><td>Radon mitigation if result above 4 pCi/L action level</td><td><input type="radio" name="resp_10" value="contractor"></td><td><input type="radio" name="resp_10" value="owner"></td><td><input type="radio" name="resp_10" value="shared"></td></tr>
+</tbody></table></div>
+<div id="s04_resp_extras"></div>
+<button class="add-item-btn" onclick="addRespRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Responsibility Item</button>
+</div></div>
+</div>
+
+<!-- SECTION 5 -->
+<div class="section-block" id="s05" data-section="s05">
+<div class="section-header"><div class="section-number">5</div><h2 class="section-title">Scope Clarity Grid</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Home inspection pricing inconsistencies most commonly arise from: (1) add-on services listed separately but buyer assumes included -- radon, sewer scope, and thermal imaging are almost always add-on fees, (2) energy audit scope varying widely -- some "energy audits" are visual only with no blower door test, (3) report format and delivery timeline not defined -- matters critically for inspection contingency deadlines, (4) re-inspection scope and fee not defined upfront, (5) E&O insurance limits -- some inspectors carry minimal coverage. Ask for proof of E&O before hiring.</div>
+<div class="field-group"><div class="field-group-header">Item-by-Item Scope Clarification</div><div class="field-group-body">
+<div class="clarity-card"><div class="clarity-card-title">Standard home inspection -- InterNACHI or ASHI standards of practice (which standard used?)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_std_inspection_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_std_inspection_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_std_inspection_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_std_inspection_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Inspector DOPL license verified + InterNACHI or ASHI certification</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_inspector_creds_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_inspector_creds_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_inspector_creds_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_inspector_creds_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Radon testing: method (charcoal vs. CRM), duration (48-hour minimum), included or add-on fee</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_radon_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_radon_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_radon_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_radon_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Sewer scope: camera inspection from cleanout to city connection, included or add-on fee</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_sewer_scope_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_sewer_scope_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_sewer_scope_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_sewer_scope_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Thermal imaging (infrared): full home scan, included or add-on, best performed in winter</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_thermal_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_thermal_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_thermal_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_thermal_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Energy audit with blower door test (ACH50 result), included or separate service</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_energy_audit_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_energy_audit_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_energy_audit_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_energy_audit_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Duct leakage test (duct blaster -- measures % duct loss), included or add-on</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_duct_test_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_duct_test_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_duct_test_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_duct_test_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Combustion safety testing: CO, draft, gas leak at HVAC and water heater</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_combustion_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_combustion_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_combustion_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_combustion_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">HERS rating (if applicable -- new construction or loan requirement)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_hers_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_hers_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_hers_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_hers_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Utility bill analysis (12-month history -- required for complete energy audit)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_utility_bills_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_utility_bills_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_utility_bills_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_utility_bills_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Utility rebate guidance: Rocky Mountain Power + Dominion Energy programs</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_rebates_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_rebates_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_rebates_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_rebates_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Pool and spa inspection (if applicable -- separate specialist)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_pool_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_pool_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_pool_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_pool_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Well water testing (bacteria, nitrates, heavy metals, hardness -- rural properties)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_well_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_well_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_well_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_well_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Septic system inspection (pump, inspect, drain field -- rural properties)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_septic_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_septic_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_septic_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_septic_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Written report delivered within 24-48 hours with photos and prioritized findings</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_report_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_report_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_report_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_report_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Re-inspection after repairs (scope and fee -- verifies work was completed)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_reinspection_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_reinspection_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_reinspection_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_reinspection_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Errors and omissions (E&O) insurance -- inspector's professional liability coverage</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_eo_insurance_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_eo_insurance_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_eo_insurance_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_eo_insurance_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Inspector independence confirmed: not referred by or financially connected to real estate agents</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_independence_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_independence_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_independence_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_independence_co"></div></div></div>
+
+<div id="s05_clarity_extras"></div>
+<button class="add-item-btn" onclick="addClarityItem()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Clarity Item</button>
+</div></div>
+</div>
+
+<!-- SECTION 6: FINDINGS SUMMARY LOG -->
+<div class="section-block" id="s06" data-section="s06">
+<div class="section-header"><div class="section-number">6</div><h2 class="section-title">Findings Summary Log</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> The Findings Summary Log captures key findings by system with severity classification and estimated cost range. Safety and Major Defect items drive negotiation requests in real estate transactions. The structured format enables direct comparison between inspection reports and provides the data needed to generate a repair request to the seller. Severity definitions: Safety = immediate danger to occupants; Major Defect = significant cost to repair ($1,000+) or functional failure; Minor Defect = functional but substandard; Maintenance = recommended upkeep, no deficiency.</div>
+<div class="field-group"><div class="field-group-header">Key Findings by System</div><div class="field-group-body">
+<div class="sev-legend">
+<span><span class="sev-badge sev-safety">Safety</span> Immediate danger</span>
+<span><span class="sev-badge sev-major">Major Defect</span> Significant cost / failure</span>
+<span><span class="sev-badge sev-minor">Minor Defect</span> Substandard</span>
+<span><span class="sev-badge sev-maint">Maintenance</span> Upkeep recommended</span>
+</div>
+<div class="table-scroll"><table class="findings-table" id="findings_table">
+<thead><tr>
+<th style="min-width:190px;">System</th>
+<th style="min-width:100px;">Severity</th>
+<th style="min-width:180px;">Finding Description</th>
+<th style="min-width:100px;">Est. Cost</th>
+<th style="min-width:130px;">Recommended Action</th>
+</tr></thead>
+<tbody id="findings_tbody"><tr>
+<td style="font-size:12px;font-weight:500;">Roof (covering, flashing, gutters, fascia)</td>
+<td><select data-field="sys_roof_sev"><option value="">--</option><option>Safety</option><option>Major Defect</option><option>Minor Defect</option><option>Maintenance</option><option>No Issues</option></select></td>
+<td><textarea data-field="sys_roof_finding" placeholder="Finding..." rows="2" oninput="autoGrow(this)"></textarea></td>
+<td><input type="text" data-field="sys_roof_cost" placeholder="$X-X"></td>
+<td><textarea data-field="sys_roof_action" placeholder="Action..." rows="2" oninput="autoGrow(this)"></textarea></td>
+</tr><tr>
+<td style="font-size:12px;font-weight:500;">Exterior (siding, trim, grading, drainage)</td>
+<td><select data-field="sys_exterior_sev"><option value="">--</option><option>Safety</option><option>Major Defect</option><option>Minor Defect</option><option>Maintenance</option><option>No Issues</option></select></td>
+<td><textarea data-field="sys_exterior_finding" placeholder="Finding..." rows="2" oninput="autoGrow(this)"></textarea></td>
+<td><input type="text" data-field="sys_exterior_cost" placeholder="$X-X"></td>
+<td><textarea data-field="sys_exterior_action" placeholder="Action..." rows="2" oninput="autoGrow(this)"></textarea></td>
+</tr><tr>
+<td style="font-size:12px;font-weight:500;">Foundation (cracks, settlement, moisture signs)</td>
+<td><select data-field="sys_foundation_sev"><option value="">--</option><option>Safety</option><option>Major Defect</option><option>Minor Defect</option><option>Maintenance</option><option>No Issues</option></select></td>
+<td><textarea data-field="sys_foundation_finding" placeholder="Finding..." rows="2" oninput="autoGrow(this)"></textarea></td>
+<td><input type="text" data-field="sys_foundation_cost" placeholder="$X-X"></td>
+<td><textarea data-field="sys_foundation_action" placeholder="Action..." rows="2" oninput="autoGrow(this)"></textarea></td>
+</tr><tr>
+<td style="font-size:12px;font-weight:500;">Structure (framing, floor levelness, beams)</td>
+<td><select data-field="sys_structure_sev"><option value="">--</option><option>Safety</option><option>Major Defect</option><option>Minor Defect</option><option>Maintenance</option><option>No Issues</option></select></td>
+<td><textarea data-field="sys_structure_finding" placeholder="Finding..." rows="2" oninput="autoGrow(this)"></textarea></td>
+<td><input type="text" data-field="sys_structure_cost" placeholder="$X-X"></td>
+<td><textarea data-field="sys_structure_action" placeholder="Action..." rows="2" oninput="autoGrow(this)"></textarea></td>
+</tr><tr>
+<td style="font-size:12px;font-weight:500;">Attic (insulation, ventilation, moisture, fan termination)</td>
+<td><select data-field="sys_attic_sev"><option value="">--</option><option>Safety</option><option>Major Defect</option><option>Minor Defect</option><option>Maintenance</option><option>No Issues</option></select></td>
+<td><textarea data-field="sys_attic_finding" placeholder="Finding..." rows="2" oninput="autoGrow(this)"></textarea></td>
+<td><input type="text" data-field="sys_attic_cost" placeholder="$X-X"></td>
+<td><textarea data-field="sys_attic_action" placeholder="Action..." rows="2" oninput="autoGrow(this)"></textarea></td>
+</tr><tr>
+<td style="font-size:12px;font-weight:500;">Electrical (panel, wiring, GFCI, smoke/CO alarms)</td>
+<td><select data-field="sys_electrical_sev"><option value="">--</option><option>Safety</option><option>Major Defect</option><option>Minor Defect</option><option>Maintenance</option><option>No Issues</option></select></td>
+<td><textarea data-field="sys_electrical_finding" placeholder="Finding..." rows="2" oninput="autoGrow(this)"></textarea></td>
+<td><input type="text" data-field="sys_electrical_cost" placeholder="$X-X"></td>
+<td><textarea data-field="sys_electrical_action" placeholder="Action..." rows="2" oninput="autoGrow(this)"></textarea></td>
+</tr><tr>
+<td style="font-size:12px;font-weight:500;">Plumbing (supply material, drains, water heater, pressure)</td>
+<td><select data-field="sys_plumbing_sev"><option value="">--</option><option>Safety</option><option>Major Defect</option><option>Minor Defect</option><option>Maintenance</option><option>No Issues</option></select></td>
+<td><textarea data-field="sys_plumbing_finding" placeholder="Finding..." rows="2" oninput="autoGrow(this)"></textarea></td>
+<td><input type="text" data-field="sys_plumbing_cost" placeholder="$X-X"></td>
+<td><textarea data-field="sys_plumbing_action" placeholder="Action..." rows="2" oninput="autoGrow(this)"></textarea></td>
+</tr><tr>
+<td style="font-size:12px;font-weight:500;">HVAC (furnace, AC, ductwork, filter, age)</td>
+<td><select data-field="sys_hvac_sev"><option value="">--</option><option>Safety</option><option>Major Defect</option><option>Minor Defect</option><option>Maintenance</option><option>No Issues</option></select></td>
+<td><textarea data-field="sys_hvac_finding" placeholder="Finding..." rows="2" oninput="autoGrow(this)"></textarea></td>
+<td><input type="text" data-field="sys_hvac_cost" placeholder="$X-X"></td>
+<td><textarea data-field="sys_hvac_action" placeholder="Action..." rows="2" oninput="autoGrow(this)"></textarea></td>
+</tr><tr>
+<td style="font-size:12px;font-weight:500;">Interior (walls, ceilings, floors, doors, windows)</td>
+<td><select data-field="sys_interior_sev"><option value="">--</option><option>Safety</option><option>Major Defect</option><option>Minor Defect</option><option>Maintenance</option><option>No Issues</option></select></td>
+<td><textarea data-field="sys_interior_finding" placeholder="Finding..." rows="2" oninput="autoGrow(this)"></textarea></td>
+<td><input type="text" data-field="sys_interior_cost" placeholder="$X-X"></td>
+<td><textarea data-field="sys_interior_action" placeholder="Action..." rows="2" oninput="autoGrow(this)"></textarea></td>
+</tr><tr>
+<td style="font-size:12px;font-weight:500;">Crawlspace / Basement (moisture, insulation, structural)</td>
+<td><select data-field="sys_crawlspace_sev"><option value="">--</option><option>Safety</option><option>Major Defect</option><option>Minor Defect</option><option>Maintenance</option><option>No Issues</option></select></td>
+<td><textarea data-field="sys_crawlspace_finding" placeholder="Finding..." rows="2" oninput="autoGrow(this)"></textarea></td>
+<td><input type="text" data-field="sys_crawlspace_cost" placeholder="$X-X"></td>
+<td><textarea data-field="sys_crawlspace_action" placeholder="Action..." rows="2" oninput="autoGrow(this)"></textarea></td>
+</tr><tr>
+<td style="font-size:12px;font-weight:500;">Garage (fire separation, door opener safety, floor)</td>
+<td><select data-field="sys_garage_sev"><option value="">--</option><option>Safety</option><option>Major Defect</option><option>Minor Defect</option><option>Maintenance</option><option>No Issues</option></select></td>
+<td><textarea data-field="sys_garage_finding" placeholder="Finding..." rows="2" oninput="autoGrow(this)"></textarea></td>
+<td><input type="text" data-field="sys_garage_cost" placeholder="$X-X"></td>
+<td><textarea data-field="sys_garage_action" placeholder="Action..." rows="2" oninput="autoGrow(this)"></textarea></td>
+</tr><tr>
+<td style="font-size:12px;font-weight:500;">Fireplace / Chimney (firebox, damper -- visual only)</td>
+<td><select data-field="sys_fireplace_sev"><option value="">--</option><option>Safety</option><option>Major Defect</option><option>Minor Defect</option><option>Maintenance</option><option>No Issues</option></select></td>
+<td><textarea data-field="sys_fireplace_finding" placeholder="Finding..." rows="2" oninput="autoGrow(this)"></textarea></td>
+<td><input type="text" data-field="sys_fireplace_cost" placeholder="$X-X"></td>
+<td><textarea data-field="sys_fireplace_action" placeholder="Action..." rows="2" oninput="autoGrow(this)"></textarea></td>
+</tr></tbody></table></div>
+<div id="findings_extras"></div>
+<button class="add-item-btn" onclick="addFindingRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Finding</button>
+</div></div>
+
+<div class="field-group"><div class="field-group-header">Energy Audit Key Metrics</div><div class="field-group-body">
+<div class="energy-metrics">
+<div class="metric-card"><label>ACH50 (Blower Door Result)</label><input type="text" data-field="ach50" placeholder="e.g. 9.2 ACH50"></div>
+<div class="metric-card"><label>Duct Leakage (CFM25)</label><input type="text" data-field="duct_leakage" placeholder="e.g. 280 CFM25 (18%)"></div>
+<div class="metric-card"><label>Radon Result (pCi/L)</label><input type="text" data-field="radon_result" placeholder="e.g. 5.8 pCi/L (above 4.0)"></div>
+<div class="metric-card"><label>Attic Insulation (R-value)</label><input type="text" data-field="attic_r" placeholder="e.g. R-19 (code: R-49)"></div>
+<div class="metric-card"><label>Furnace Age / AFUE</label><input type="text" data-field="furnace_age" placeholder="e.g. 22 yrs / 80% AFUE"></div>
+<div class="metric-card"><label>Top Energy Priority</label><input type="text" data-field="top_priority" placeholder="e.g. Attic air sealing + insulation"></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Summary of Top 3 Findings for Negotiation</div>
+<textarea data-field="top3_findings" placeholder="1. FPE Stab-Lok panel: safety hazard, replace ($2,500-4,000). 2. Polybutylene plumbing throughout: failure risk, re-pipe ($8,000-14,000). 3. Sewer scope: significant root intrusion at 42 ft ($3,500-6,000 repair)." rows="3" oninput="autoGrow(this)"></textarea></div>
+<div class="field-unit"><div class="field-label">Top 3 Energy Improvements by ROI</div>
+<textarea data-field="top3_energy" placeholder="1. Attic air sealing + R-49 insulation ($2,500-3,500 / saves ~$420/yr / RMP rebate $200). 2. Duct sealing ($600-1,200 / saves ~$280/yr). 3. Rim joist insulation ($400-800 / saves ~$160/yr)." rows="3" oninput="autoGrow(this)"></textarea></div>
+</div>
+</div></div>
+</div>
+
+<!-- SECTION 7: PHOTOS -->
+<div class="section-block" id="s07" data-section="s07">
+<div class="section-header"><div class="section-number">7</div><h2 class="section-title">Photo Documentation</h2></div>
+<div class="field-group"><div class="field-group-header">Required Photos</div><div class="field-group-body">
+<div class="photo-checklist">
+<div class="photo-item"><input type="checkbox" data-field="photo_0"><span>Electrical panel (label, brand, breaker condition)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_1"><span>FPE or Zinsco panel label (if present -- safety flag)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_2"><span>Foundation cracks (ruler in frame for scale)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_3"><span>Attic: insulation depth and bathroom fan termination</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_4"><span>Crawlspace / basement moisture evidence</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_5"><span>Polybutylene or galvanized plumbing (if present)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_6"><span>Roof condition and hail damage evidence</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_7"><span>Sewer scope video still (finding location and footage mark)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_8"><span>Radon test device placement and result</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_9"><span>Thermal images showing air leaks and insulation gaps</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_10"><span>Blower door test setup and ACH50 reading</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_11"><span>Inspector DOPL license and InterNACHI/ASHI certification</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_12"><span>Energy auditor BPI or HERS certification</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_13"><span>Furnace and water heater age data plates</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_14"><span>All Safety and Major Defect findings (close-up with context)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_15"><span>Sample of report output (report format confirmation)</span></div>
+</div>
+<div id="s07_photo_extras"></div>
+<button class="add-item-btn" onclick="addPhotoItem()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Photo Item</button>
+<div class="field-row" style="margin-top:16px;"><div class="field-unit"><div class="field-label">Photo Notes</div>
+<textarea data-field="photo_notes" placeholder="FPE Stab-Lok panel confirmed (safety). Polybutylene supply plumbing throughout. Sewer scope: root intrusion at 38 and 54 ft. Radon: 5.8 pCi/L (above action level -- mitigation recommended). ACH50: 9.2 (leaky)." rows="2" oninput="autoGrow(this)"></textarea></div></div>
+</div></div>
+</div>
+
+<!-- SECTION 8: SIGNATURES -->
+<div class="section-block" id="s08" data-section="s08">
+<div class="section-header"><div class="section-number">8</div><h2 class="section-title">Inspector Credentials &amp; Independence</h2></div>
+<div class="field-group"><div class="field-group-header">Inspector Qualification Verification</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Inspector Name &amp; DOPL License #</div><div class="helper-text">Utah home inspectors must be licensed through DOPL (Division of Occupational and Professional Licensing). Verify at the DOPL website before hiring. Also check: InterNACHI or ASHI membership (voluntary but indicates commitment to professional standards), years of experience in Utah specifically (Utah climate and construction practices have specific concerns), number of inspections completed annually (full-time inspectors typically do 200-400 per year -- higher volume = more pattern recognition). E&O insurance limits matter: some inspectors carry $100,000; others carry $1,000,000+. For a significant real estate transaction, higher limits are prudent.</div><textarea data-field="sig_inspector_dopl" placeholder="Inspector: ___. DOPL License #: ___. Verify at: dopl.utah.gov. InterNACHI cert #: ___ / ASHI cert #: ___." rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Energy Auditor Credentials</div><div class="helper-text">BPI (Building Performance Institute) certification: the primary energy auditor certification. BPI Building Analyst is the relevant credential for residential energy audits -- this includes blower door operation, combustion safety testing, and energy modeling. RESNET / HERS rater: primarily for rating energy performance of new homes for mortgages, but also performs audits. An energy "audit" performed without BPI or RESNET certification and without a blower door test is a visual assessment, not a true audit. Ask before scheduling: do you hold BPI Building Analyst certification, and does the audit include blower door testing?</div><textarea data-field="sig_energy_creds" placeholder="Auditor: ___. BPI Building Analyst cert #: ___ / RESNET HERS Rater cert #: ___. Or: inspector performing audit (no energy cert -- note limitation)." rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Inspector Independence Confirmed</div><div class="helper-text">The home inspector works for the CLIENT -- not the real estate agents, not the transaction. Inspectors who are consistently referred by the same real estate agents can develop subtle financial incentives to minimize findings (agents don't refer inspectors who kill deals). The inspector should be selected independently by the buyer -- from online reviews, professional directories (InterNACHI, ASHI), or personal referrals from people with no financial interest in the transaction. Ask the inspector directly: do you receive referrals from real estate agents in this transaction? A quality inspector will answer honestly and will not have their objectivity compromised by referral relationships.</div>
+<select data-field="sig_independence"><option value="">-- Inspector Independence --</option><option>Selected independently by client (no agent referral) -- highest objectivity</option><option>Referred by buyer's agent (potential but manageable conflict)</option><option>Referred by seller's agent (significant conflict of interest -- reconsider)</option><option>Not yet determined</option></select></div>
+<div class="field-unit"><div class="field-label">E&amp;O Insurance Verified</div><div class="helper-text">Errors and Omissions (E&O) insurance is the professional liability insurance that covers claims arising from inspection mistakes or missed defects. Standard general liability insurance does not cover this. Ask every inspector for their certificate of E&O insurance and note the coverage limits. Minimum adequate: $100,000. Preferred for higher-value homes: $500,000-$1,000,000. Some inspection companies cap claims at the inspection fee -- read the inspection agreement carefully. An inspector without E&O insurance is a red flag -- it means there is no financial protection if they miss something significant.</div>
+<select data-field="sig_eo_insurance"><option value="">-- E&O Insurance --</option><option>E&O confirmed -- limits $500,000+ (adequate)</option><option>E&O confirmed -- limits $100,000-499,000 (standard)</option><option>E&O confirmed -- limits under $100,000 (minimal)</option><option>No E&O insurance (red flag)</option><option>Not yet requested</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Collector Name</div><textarea data-field="sig_collector_name" placeholder="Full name" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Date</div><input type="date" data-field="sig_collector_date"></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Data Collector Signature</div></div>
+</div>
+<div id="s08_extras"></div>
+<button class="add-item-btn" onclick="addItem('s08_extras','Inspector Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Inspector Note</button>
+</div></div>
+<div class="field-group"><div class="field-group-header">Client Acknowledgment</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit"><div class="field-label">Client Name</div><textarea data-field="sig_ho_name" placeholder="Client full name" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div></div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Client Signature</div></div>
+<div class="field-unit"><div class="field-label">Date</div><input type="date" data-field="sig_ho_date"></div>
+</div>
+</div></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> GPS and timestamp auto-captured on Save. Service type, radon test result (pCi/L), sewer scope finding, ACH50 blower door result, top 3 findings by severity, inspector independence confirmation, and E&O insurance status are the seven critical fields. Inspector independence from real estate agents is the single most diagnostic quality indicator in home inspection -- it determines whether the inspector is working for the client or the transaction.</div>
+</div>
+
+</div><!-- /content-area -->
+<footer class="document-footer">
+  <span>Home Inspection &amp; Energy Audit (P-05) Field Data Collection v1.0</span>
+  <span>UtahBidScopes.com</span>
+  <span>&copy; 2026 Utah Home and Garden Ltd Co. All rights reserved.</span>
+</footer>
+<div class="export-overlay" id="exportOverlay">
+  <div class="export-panel">
+    <div class="export-title">Save &amp; Export</div>
+    <div class="export-subtitle" id="exportSummary">Completeness summary loading...</div>
+    <div class="gap-list" id="gapList" style="display:none"></div>
+    <div class="export-option" onclick="saveJSON()"><div class="export-icon json">{ }</div><div class="export-text"><h3>Save Project Data (.ubsfield)</h3><p>Structured data file. Reload anytime to continue or send to AI processing.</p></div></div>
+    <div class="export-option" onclick="exportPDF()"><div class="export-icon pdf">PDF</div><div class="export-text"><h3>Export as PDF</h3><p>Clean, print-ready PDF with all fields and helper text visible.</p></div></div>
+    <button class="export-cancel" onclick="closeExport()">Cancel</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+function autoGrow(el){if(el&&el.style){el.style.height="auto";el.style.height=el.scrollHeight+"px";}}
+document.addEventListener("input",function(e){if(e.target.tagName==="TEXTAREA")autoGrow(e.target);});
+document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll("textarea").forEach(function(ta){if(ta.value){autoGrow(ta);}else if(ta.placeholder){ta.value=ta.placeholder;autoGrow(ta);ta.value="";}});});
+var helpersOn=false;
+function toggleHelpers(){helpersOn=!helpersOn;document.body.classList.toggle("helpers-visible",helpersOn);var b=document.getElementById("helperBtn");b.textContent=helpersOn?"Hide Helpers":"Show Helpers";b.classList.toggle("active",helpersOn);}
+function updateProgress(){var sections=document.querySelectorAll(".section-block");var bar=document.getElementById("progressBar");bar.innerHTML="";var total=0,filled=0;sections.forEach(function(sec){var inputs=sec.querySelectorAll("input[data-field],select[data-field],textarea[data-field]");var secFilled=false;inputs.forEach(function(i){if(i.type==="checkbox"||i.type==="radio"){if(i.checked){secFilled=true;filled++;}total++;}else if(i.tagName==="SELECT"){total++;if(i.selectedIndex>0){secFilled=true;filled++;}}else{total++;if(i.value&&i.value.trim()){secFilled=true;filled++;}}});var pip=document.createElement("div");pip.className="progress-pip"+(secFilled?" filled":"");bar.appendChild(pip);});var pct=total?Math.round(filled/total*100):0;document.getElementById("progressText").textContent=pct+"%";}
+document.addEventListener("input",updateProgress);document.addEventListener("change",updateProgress);setTimeout(updateProgress,500);
+function showToast(msg,type){var t=document.getElementById("toast");t.textContent=msg;t.className="toast "+type;setTimeout(function(){t.className="toast";},4000);}
+function openExport(){var gaps=[];function chk(f,msg){var el=document.querySelector("[data-field="+JSON.stringify(f)+"]");if(!el||!(el.tagName==="SELECT"?el.selectedIndex>0:el.value.trim()))gaps.push(msg);}chk("service_type","Service type not captured -- scope routing not possible. Marked TBD.");chk("radon_plan","Radon testing plan not captured -- highest-value Utah add-on not addressed. Marked TBD.");chk("sewer_scope_plan","Sewer scope plan not captured -- significant financial risk for pre-1990 homes. Marked TBD.");chk("client_role","Client role not captured -- report ownership and use cannot be determined. Marked TBD.");chk("sig_independence","Inspector independence not captured -- primary quality indicator missing. Marked TBD.");chk("sig_eo_insurance","E&O insurance not captured -- professional liability protection unknown. Marked TBD.");var allInputs=document.querySelectorAll("input[data-field],select[data-field],textarea[data-field]");var total=allInputs.length,filled=0;allInputs.forEach(function(el){if(el.type==="checkbox"||el.type==="radio"){if(el.checked)filled++;}else if(el.tagName==="SELECT"){if(el.selectedIndex>0)filled++;}else{if(el.value&&el.value.trim())filled++;}});var pct=total?Math.round(filled/total*100):0;var summary=pct+"% complete -- "+filled+" of "+total+" fields captured.";if(gaps.length)summary+=" "+gaps.length+" critical gap"+(gaps.length>1?"s":"")+" identified.";document.getElementById("exportSummary").textContent=summary;var gl=document.getElementById("gapList");if(gaps.length){gl.innerHTML=gaps.map(function(g){return "<div style='margin-bottom:5px;'>"+g+"</div>";}).join("");gl.style.display="block";}else{gl.innerHTML="";gl.style.display="none";}document.getElementById("exportOverlay").classList.add("show");}
+function closeExport(){document.getElementById("exportOverlay").classList.remove("show");}
+function collectData(){var fields={},radioGroups={};document.querySelectorAll("[data-field]").forEach(function(el){var f=el.getAttribute("data-field");if(el.type==="checkbox")fields[f]=el.checked;else if(el.type==="radio"){if(el.checked)radioGroups[el.name]=el.value;}else if(el.tagName==="SELECT")fields[f]={value:el.value,selectedIndex:el.selectedIndex};else fields[f]=el.value;});return{meta:{doc:"UBS-P05 Home Inspection Energy Audit Field Data",version:"1.0",timestamp:new Date().toISOString(),gps:{lat:null,lon:null}},fields:fields,radioGroups:radioGroups};}
+function saveJSON(){closeExport();var data=collectData();var addr=document.querySelector("[data-field=property_address]");var slug=addr&&addr.value.trim()?addr.value.trim().replace(/[^a-zA-Z0-9]/g,"-").substring(0,30):"P05";var fn="UBS-P05-"+slug+"-"+new Date().toISOString().slice(0,10)+".ubsfield";var str=JSON.stringify(data,null,2);if(navigator.geolocation){navigator.geolocation.getCurrentPosition(function(pos){data.meta.gps={lat:pos.coords.latitude,lon:pos.coords.longitude};str=JSON.stringify(data,null,2);doSave(str,fn);},function(){doSave(str,fn);},{timeout:5000});}else{doSave(str,fn);}}
+function doSave(str,fn){if(navigator.share&&navigator.canShare){try{var file=new File([str],fn,{type:"application/json"});if(navigator.canShare({files:[file]})){navigator.share({files:[file],title:fn});showToast("Share menu opened","success");return;}}catch(e){}}if(!(/Android|iPhone|iPad/i.test(navigator.userAgent))||window.innerWidth>=768){try{var blob=new Blob([str],{type:"application/json"});var url=URL.createObjectURL(blob);var a=document.createElement("a");a.href=url;a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url);},1000);showToast("Saved: "+fn,"success");return;}catch(e){}}mobileSave(str,fn);}
+function mobileSave(str,fn){var escaped=str.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");var content="<!DOCTYPE html><html><head><meta charset=UTF-8><meta name=viewport content=width=device-width,initial-scale=1><title>"+fn+"</title><style>*{margin:0;padding:0;box-sizing:border-box;}body{font-family:-apple-system,sans-serif;padding:20px;background:#f5f7f9;}.hdr{background:#3b82b6;color:#fff;padding:16px 20px;border-radius:8px 8px 0 0;font-weight:600;}.acts{background:#fff;padding:16px;display:flex;gap:10px;flex-wrap:wrap;border-bottom:1px solid #e0e0e0;}.btn{padding:12px 20px;border:none;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer;flex:1;min-width:130px;}.bc{background:#3b82b6;color:#fff;}.be{background:#4d5d6b;color:#fff;}.msg{padding:12px 16px;background:#e8f5e9;color:#2e7d32;font-size:14px;display:none;}.inst{background:#fff;padding:12px 16px;font-size:13px;color:#666;border-bottom:1px solid #e0e0e0;}.data{background:#fff;padding:16px;border-radius:0 0 8px 8px;overflow:auto;max-height:50vh;}pre{font-size:11px;white-space:pre-wrap;word-break:break-all;user-select:all;-webkit-user-select:all;}</style></head><body><div class=hdr>"+fn+"</div><div class=acts><button class='btn bc' id=cbtn>Copy</button><button class='btn be' id=ebtn>Email</button></div><div class=msg id=cmsg>Copied! Save as .ubsfield</div><div class=inst><b>Samsung:</b> Tap Copy, paste into Drive or email. Save with .ubsfield extension.</div><div class=data><pre id=dta>"+escaped+"</pre></div></body></html>";var w=window.open("","_blank");if(w){w.document.open();w.document.write(content);w.document.close();setTimeout(function(){try{w.document.getElementById("cbtn").onclick=function(){w.navigator.clipboard.writeText(w.document.getElementById("dta").textContent).then(function(){var m=w.document.getElementById("cmsg");m.style.display="block";setTimeout(function(){m.style.display="none";},3000);}).catch(function(){var r=w.document.createRange();r.selectNode(w.document.getElementById("dta"));w.getSelection().removeAllRanges();w.getSelection().addRange(r);w.document.execCommand("copy");});};w.document.getElementById("ebtn").onclick=function(){w.location.href="mailto:?subject="+encodeURIComponent("UBS-P05 Home Inspection Field Data")+"&body="+encodeURIComponent(w.document.getElementById("dta").textContent);};}catch(e){}},300);showToast("Save page opened","success");}else{navigator.clipboard.writeText(str).then(function(){showToast("Copied to clipboard","success");}).catch(function(){showToast("Allow popups and try again","error");});}}
+function exportPDF(){closeExport();document.body.classList.add("helpers-visible");setTimeout(function(){try{window.print();}catch(e){showToast("Use browser Print to save as PDF","error");}},500);}
+function loadFromFile(ev){var f=ev.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(e){try{var d=JSON.parse(e.target.result);if(d.fields)Object.keys(d.fields).forEach(function(fid){var el=document.querySelector("[data-field="+JSON.stringify(fid)+"]");if(!el)return;var v=d.fields[fid];if(el.type==="checkbox")el.checked=!!v;else if(el.type==="radio")el.checked=(el.value===v);else if(el.tagName==="SELECT"){if(typeof v==="object"&&v.selectedIndex!==undefined)el.selectedIndex=v.selectedIndex;else el.value=v;}else el.value=v||"";});if(d.radioGroups)Object.keys(d.radioGroups).forEach(function(name){var radio=document.querySelector("input[type=radio][name="+JSON.stringify(name)+"][value="+JSON.stringify(d.radioGroups[name])+"]");if(radio)radio.checked=true;});document.querySelectorAll("textarea").forEach(function(ta){if(ta.value){autoGrow(ta);}else if(ta.placeholder){ta.value=ta.placeholder;autoGrow(ta);ta.value="";}});updateProgress();showToast("Loaded: "+f.name,"success");}catch(err){showToast("Error: "+err.message,"error");}};r.readAsText(f);ev.target.value="";}
+function clearAll(){if(!confirm("Clear ALL data? This cannot be undone."))return;document.querySelectorAll("input[data-field],textarea[data-field]").forEach(function(el){if(el.type==="checkbox"||el.type==="radio")el.checked=false;else el.value="";});document.querySelectorAll("select[data-field]").forEach(function(el){el.selectedIndex=0;});document.querySelectorAll("input[type=radio]").forEach(function(el){el.checked=false;});document.querySelectorAll("[id$=_extras]").forEach(function(c){c.innerHTML="";});document.querySelectorAll("textarea[data-field]").forEach(function(ta){if(ta.placeholder){ta.value=ta.placeholder;autoGrow(ta);ta.value="";}});updateProgress();showToast("All data cleared","success");}
+var addedCount=0;
+function addItem(cId,label){addedCount++;var c=document.getElementById(cId);if(!c)return;var div=document.createElement("div");div.className="added-item";var hdr=document.createElement("div");hdr.style.cssText="display:flex;justify-content:space-between;align-items:start;gap:8px;margin-bottom:8px;";var lbl=document.createElement("div");lbl.className="field-label";lbl.textContent=label+" (Added)";var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.onclick=function(){div.remove();updateProgress();};hdr.appendChild(lbl);hdr.appendChild(rm);var ta=document.createElement("textarea");ta.setAttribute("data-field","added_item_"+addedCount);ta.placeholder="Enter details";ta.rows=2;ta.style.cssText="resize:vertical;min-height:40px;width:100%;";ta.addEventListener("input",function(){autoGrow(ta);});div.appendChild(hdr);div.appendChild(ta);c.appendChild(div);updateProgress();}
+function addScopeRow(extrasId){addedCount++;var id=addedCount;var c=document.getElementById(extrasId);if(!c)return;var div=document.createElement("div");div.className="added-item";var wrap=document.createElement("div");wrap.style.cssText="display:flex;gap:8px;align-items:start;";var chk=document.createElement("input");chk.type="checkbox";chk.setAttribute("data-field","added_scope_"+id+"_chk");chk.style.cssText="width:auto;margin-top:10px;accent-color:var(--copper);flex-shrink:0;";var mid=document.createElement("div");mid.style.flex="1";var lbl=document.createElement("div");lbl.className="field-label";lbl.textContent="Custom Scope Item";var ta1=document.createElement("textarea");ta1.setAttribute("data-field","added_scope_"+id+"_item");ta1.placeholder="Scope item description";ta1.rows=2;ta1.style.cssText="margin-bottom:6px;resize:vertical;min-height:40px;width:100%;";ta1.addEventListener("input",function(){autoGrow(ta1);});var ta2=document.createElement("textarea");ta2.setAttribute("data-field","added_scope_"+id+"_note");ta2.placeholder="Notes / specifications";ta2.rows=3;ta2.style.cssText="resize:vertical;min-height:60px;width:100%;overflow:auto;";ta2.addEventListener("input",function(){autoGrow(ta2);});var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.style.flexShrink="0";rm.onclick=function(){div.remove();updateProgress();};mid.appendChild(lbl);mid.appendChild(ta1);mid.appendChild(ta2);wrap.appendChild(chk);wrap.appendChild(mid);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();}
+function addRespRow(){addedCount++;var name="added_resp_"+addedCount;var c=document.getElementById("s04_resp_extras");if(!c)return;var div=document.createElement("div");div.className="added-item";var wrap=document.createElement("div");wrap.style.cssText="display:flex;gap:8px;align-items:start;flex-wrap:wrap;";var ta=document.createElement("textarea");ta.setAttribute("data-field",name+"_item");ta.placeholder="Responsibility item";ta.rows=1;ta.style.cssText="flex:1;min-width:200px;resize:vertical;min-height:34px;";ta.addEventListener("input",function(){autoGrow(ta);});var rw=document.createElement("div");rw.style.cssText="display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-top:4px;";["contractor","owner","shared"].forEach(function(v){var lbl=document.createElement("label");lbl.style.cssText="font-size:12px;white-space:nowrap;display:flex;align-items:center;gap:3px;";var rb=document.createElement("input");rb.type="radio";rb.name=name;rb.value=v;rb.style.cssText="width:auto;accent-color:var(--copper);";lbl.appendChild(rb);lbl.appendChild(document.createTextNode(v.charAt(0).toUpperCase()+v.slice(1)));rw.appendChild(lbl);});var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.onclick=function(){div.remove();updateProgress();};wrap.appendChild(ta);wrap.appendChild(rw);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();}
+function addClarityItem(){addedCount++;var id=addedCount;var c=document.getElementById("s05_clarity_extras");if(!c)return;var div=document.createElement("div");div.className="clarity-card added-item";div.style.marginTop="10px";var hdr=document.createElement("div");hdr.style.cssText="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 14px;background:var(--cream);border-bottom:1px solid var(--section-divider);";var ta=document.createElement("textarea");ta.setAttribute("data-field","added_clar_"+id+"_title");ta.placeholder="Scope item to clarify";ta.rows=1;ta.style.cssText="flex:1;resize:vertical;min-height:30px;border:none;background:transparent;font-size:13px;";ta.addEventListener("input",function(){autoGrow(ta);});var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.onclick=function(){div.remove();updateProgress();};hdr.appendChild(ta);hdr.appendChild(rm);var row=document.createElement("div");row.className="clarity-row";["Included","Excluded","Owner Furnished","Change Order"].forEach(function(lbl,i){var cell=document.createElement("div");cell.className="clarity-cell";var sp=document.createElement("span");sp.textContent=lbl;var ck=document.createElement("input");ck.type="checkbox";ck.setAttribute("data-field","added_clar_"+id+"_"+i);ck.style.cssText="accent-color:var(--copper);width:18px;height:18px;";cell.appendChild(sp);cell.appendChild(ck);row.appendChild(cell);});div.appendChild(hdr);div.appendChild(row);c.appendChild(div);updateProgress();}
+function addFindingRow(){addedCount++;var id=addedCount;var tb=document.getElementById("findings_tbody");if(!tb)return;var tr=document.createElement("tr");var sevOpts=[["","--"],["Safety","Safety"],["Major Defect","Major Defect"],["Minor Defect","Minor Defect"],["Maintenance","Maintenance"],["No Issues","No Issues"]];var i1=document.createElement("input");i1.type="text";i1.setAttribute("data-field","finding_"+id+"_sys");i1.placeholder="System / area";i1.style.width="100%";var s1=document.createElement("select");s1.setAttribute("data-field","finding_"+id+"_sev");sevOpts.forEach(function(o){var op=document.createElement("option");op.value=o[0];op.textContent=o[1];s1.appendChild(op);});var ta1=document.createElement("textarea");ta1.setAttribute("data-field","finding_"+id+"_desc");ta1.placeholder="Finding...";ta1.rows=2;ta1.oninput=function(){autoGrow(this);};var i2=document.createElement("input");i2.type="text";i2.setAttribute("data-field","finding_"+id+"_cost");i2.placeholder="$X-X";var ta2=document.createElement("textarea");ta2.setAttribute("data-field","finding_"+id+"_action");ta2.placeholder="Action...";ta2.rows=2;ta2.oninput=function(){autoGrow(this);};[i1,s1,ta1,i2,ta2].forEach(function(el){var td=document.createElement("td");td.appendChild(el);tr.appendChild(td);});var tdr=document.createElement("td");var rm=document.createElement("button");rm.className="remove-row-btn";rm.innerHTML="&times;";rm.onclick=function(){tr.remove();updateProgress();};tdr.appendChild(rm);tr.appendChild(tdr);tb.appendChild(tr);updateProgress();}
+function addPhotoItem(){addedCount++;var id=addedCount;var c=document.getElementById("s07_photo_extras");if(!c)return;var div=document.createElement("div");div.className="added-item";var wrap=document.createElement("div");wrap.style.cssText="display:flex;gap:8px;align-items:start;";var chk=document.createElement("input");chk.type="checkbox";chk.setAttribute("data-field","added_photo_"+id+"_chk");chk.style.cssText="width:auto;accent-color:var(--copper);margin-top:8px;flex-shrink:0;";var ta=document.createElement("textarea");ta.setAttribute("data-field","added_photo_"+id+"_desc");ta.placeholder="Photo description";ta.rows=1;ta.style.cssText="flex:1;resize:vertical;min-height:34px;";ta.addEventListener("input",function(){autoGrow(ta);});var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.style.flexShrink="0";rm.onclick=function(){div.remove();updateProgress();};wrap.appendChild(chk);wrap.appendChild(ta);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();}
+window.addEventListener("scroll",function(){var sections=document.querySelectorAll(".section-block");var links=document.querySelectorAll(".section-nav a");var current="";sections.forEach(function(s){if(window.scrollY>=s.offsetTop-120)current=s.id;});links.forEach(function(l){l.classList.toggle("active",l.getAttribute("href")==="#"+current);});});
+</script>
+</body></html>

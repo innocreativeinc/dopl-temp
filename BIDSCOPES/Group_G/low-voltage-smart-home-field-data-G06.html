@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Utah Bid Scopes — Low Voltage & Smart Home (G-06) Field Data Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--warmblack:#3a4a58;--charcoal:#4d5d6b;--walnut:#3d454d;--copper:#3b82b6;--copper-light:#5a9fd4;--copper-glow:rgba(59,130,182,0.08);--cream:#f5f7f9;--warm-white:#ffffff;--sand:#e8ecf0;--sand-light:#f0f3f6;--stone:#b8c4ce;--text-primary:#2c3338;--text-secondary:#5f6b73;--text-helper:#8b959e;--field-bg:#ffffff;--field-border:#d1d7dd;--section-divider:#e8ecf0;--alert-bg:#f0f6fc;--alert-border:#3b82b6;}
+@media print{.no-print{display:none!important;}.helper-text{display:block!important;font-size:8pt;color:#666;}.document-header,.field-group-header,.ai-note,.photo-item,.document-footer{-webkit-print-color-adjust:exact;print-color-adjust:exact;}.add-item-btn,.remove-row-btn,.remove-item-btn{display:none!important;}.toast,.export-overlay{display:none!important;}}
+*{margin:0;padding:0;box-sizing:border-box;}body{font-family:'IBM Plex Sans',sans-serif;font-weight:400;font-size:14px;line-height:1.55;color:var(--text-primary);background:var(--sand-light);}
+.document-container{max-width:900px;margin:0 auto;background:var(--warm-white);box-shadow:0 2px 40px rgba(0,0,0,0.08);}
+.document-header{background:var(--warm-white);color:var(--text-primary);padding:40px 48px 36px;position:relative;overflow:hidden;border-bottom:3px solid var(--copper);}.document-header::before{content:'';position:absolute;top:0;right:0;width:260px;height:100%;background:linear-gradient(135deg,transparent 40%,rgba(59,130,182,0.04));pointer-events:none;}
+.brand-line{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--copper);margin-bottom:14px;}
+.document-title{font-family:'DM Serif Display',serif;font-size:32px;font-weight:400;line-height:1.2;color:var(--copper);margin-bottom:8px;}
+.document-subtitle{font-size:14px;font-weight:300;color:var(--text-secondary);max-width:520px;}
+.doc-id-strip{display:flex;gap:24px;margin-top:20px;padding-top:16px;border-top:1px solid var(--section-divider);flex-wrap:wrap;}
+.doc-id-item{font-family:'IBM Plex Mono',monospace;font-size:11px;flex-shrink:0;}.doc-id-item:last-child{flex:1;}
+.doc-id-item label{color:var(--text-secondary);display:block;margin-bottom:2px;}
+.doc-id-item input{color:var(--text-primary);background:transparent;border:none;border-bottom:1px solid var(--field-border);font-family:inherit;font-size:inherit;padding:2px 0;width:140px;outline:none;}.doc-id-item:last-child input{width:100%;}.doc-id-item input::placeholder{color:var(--text-helper);}.doc-id-item input:focus{border-bottom-color:var(--copper);}
+.toolbar{position:sticky;top:0;z-index:100;background:var(--warm-white);border-bottom:1px solid var(--section-divider);padding:8px 24px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.tb{font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;padding:6px 14px;border:1px solid var(--field-border);border-radius:4px;background:var(--warm-white);color:var(--text-secondary);cursor:pointer;transition:all 0.15s;white-space:nowrap;}.tb:hover{border-color:var(--copper);color:var(--copper);}.tb.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.tb-save{background:var(--copper);color:#fff;border-color:var(--copper);display:flex;align-items:center;gap:6px;}.tb-save:hover{background:#2d6da0;}
+.progress-bar{display:flex;gap:3px;align-items:center;margin-left:auto;}.progress-pip{width:8px;height:8px;border-radius:50%;background:var(--sand);transition:background 0.3s;}.progress-pip.filled{background:var(--copper);}.progress-text{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--stone);margin-left:6px;}
+.section-nav{position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:4px;max-height:80vh;overflow-y:auto;}.section-nav a{display:block;width:28px;height:28px;border-radius:50%;background:var(--warm-white);border:1px solid var(--section-divider);color:var(--text-secondary);font-size:10px;font-weight:600;text-align:center;line-height:28px;text-decoration:none;transition:all 0.15s;}.section-nav a:hover,.section-nav a.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.content-area{padding:0 48px 48px;}.section-block{padding-top:32px;}
+.section-header{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--copper);margin-bottom:20px;}
+.section-number{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--copper);background:var(--copper-glow);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.section-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--charcoal);}
+.field-group{margin-bottom:24px;border:1px solid var(--section-divider);border-radius:6px;overflow:hidden;}
+.field-group-header{background:var(--copper);color:#fff;padding:10px 16px;font-weight:600;font-size:13px;letter-spacing:0.3px;}
+.field-group-body{padding:16px;}.field-row{display:flex;gap:16px;margin-bottom:12px;}.field-unit{flex:1;min-width:0;}
+.field-label{font-size:12px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:4px;}
+.helper-text{display:none;font-size:11px;color:var(--text-helper);margin-top:2px;font-style:italic;}.helpers-visible .helper-text{display:block;}
+input,select,textarea{width:100%;padding:8px 10px;font-family:'IBM Plex Sans',sans-serif;font-size:13px;border:1px solid var(--field-border);border-radius:4px;background:var(--field-bg);color:var(--text-primary);transition:border-color 0.15s,box-shadow 0.15s;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--copper);box-shadow:0 0 0 3px rgba(59,130,182,0.1);}textarea{resize:vertical;min-height:60px;}
+.photo-checklist{display:grid;grid-template-columns:1fr 1fr;gap:10px;}.photo-item{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;background:var(--cream);border-radius:5px;border:1px solid var(--section-divider);}.photo-item input[type="checkbox"]{accent-color:var(--copper);margin-top:3px;width:auto;}
+.ai-note{background:var(--alert-bg);border-left:3px solid var(--alert-border);padding:10px 14px;margin:12px 0;border-radius:0 5px 5px 0;font-size:12px;color:var(--text-secondary);}.ai-note strong{color:var(--copper);font-size:11px;text-transform:uppercase;letter-spacing:0.5px;}
+.scope-table{width:100%;border-collapse:collapse;font-size:13px;}.scope-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}.scope-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}.scope-table tr:hover{background:var(--copper-glow);}.scope-table input[type="checkbox"]{accent-color:var(--copper);width:auto;}.scope-table textarea{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-height:30px;resize:vertical;overflow:hidden;}
+.resp-table{width:100%;border-collapse:collapse;font-size:13px;}.resp-table th{text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}.resp-table th:first-child{text-align:left;}.resp-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}.resp-table td:not(:first-child){text-align:center;}.resp-table input[type="radio"]{accent-color:var(--copper);width:auto;}
+.clarity-table{width:100%;border-collapse:collapse;font-size:13px;}.clarity-table th{text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}.clarity-table th:first-child{text-align:left;}.clarity-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}.clarity-table td:not(:first-child){text-align:center;}.clarity-table input[type="radio"]{accent-color:var(--copper);width:auto;}
+.compliance-table{width:100%;border-collapse:collapse;font-size:12px;}.compliance-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}.compliance-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}.compliance-table td:first-child{font-weight:600;width:25%;color:var(--charcoal);}
+.add-item-btn{display:flex;align-items:center;gap:6px;margin-top:12px;padding:8px 16px;font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;color:var(--copper);background:transparent;border:1px dashed var(--copper);border-radius:5px;cursor:pointer;transition:all 0.15s;width:100%;justify-content:center;}.add-item-btn:hover{background:var(--copper-glow);border-style:solid;}.add-item-btn svg{width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2;}
+.remove-row-btn,.remove-item-btn{background:none;border:none;color:#c0392b;cursor:pointer;font-size:16px;padding:2px 6px;opacity:0.4;transition:opacity 0.15s;line-height:1;}.remove-row-btn:hover,.remove-item-btn:hover{opacity:1;}
+.added-item{border:1px solid var(--section-divider);border-radius:5px;padding:14px 16px;margin-top:10px;background:var(--cream);position:relative;animation:slideIn 0.2s ease;}
+@keyframes slideIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+.sig-line{border-bottom:1px solid var(--charcoal);min-height:36px;margin:8px 0 4px;width:100%;}.sig-label{font-size:10px;color:var(--text-helper);text-transform:uppercase;letter-spacing:0.5px;}
+.export-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;justify-content:center;align-items:center;}.export-overlay.show{display:flex;}
+.export-panel{background:#fff;border-radius:10px;padding:32px;max-width:480px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.3);max-height:90vh;overflow-y:auto;}
+.export-title{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:8px;}.export-subtitle{font-size:13px;color:var(--text-secondary);margin-bottom:20px;}
+.gap-list{max-height:180px;overflow-y:auto;font-size:12px;color:#c0392b;margin:8px 0 16px;padding:8px;background:#fef6f6;border-radius:5px;}
+.export-option{display:flex;gap:14px;padding:14px;border:1px solid var(--section-divider);border-radius:8px;cursor:pointer;transition:all 0.15s;margin-bottom:10px;}.export-option:hover{border-color:var(--copper);background:var(--copper-glow);}
+.export-icon{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0;}.export-icon.json{background:#e8f5e9;color:#2e7d32;}.export-icon.pdf{background:#fce4ec;color:#c62828;}
+.export-text h3{font-size:14px;margin-bottom:2px;}.export-text p{font-size:12px;color:var(--text-secondary);}
+.export-cancel{width:100%;padding:10px;border:1px solid var(--section-divider);border-radius:6px;background:transparent;color:var(--text-secondary);cursor:pointer;font-size:13px;margin-top:6px;}
+.toast{position:fixed;bottom:24px;right:24px;padding:12px 20px;border-radius:6px;color:#fff;font-size:13px;font-weight:500;z-index:300;animation:slideIn 0.3s ease;display:none;}.toast.success{background:#2e7d32;display:block;}.toast.error{background:#c62828;display:block;}
+.document-footer{padding:24px 48px;background:var(--cream);color:var(--text-secondary);font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:2px solid var(--copper);}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px;}.table-scroll table{min-width:600px;}
+@media(max-width:768px){.table-scroll{margin:0 -8px;padding:0 8px;}.table-scroll table{min-width:500px;}.field-unit{min-width:100%;}td select{font-size:12px;padding:6px 4px;}.document-header{padding:28px 24px 24px;}.document-title{font-size:24px;}.content-area{padding:0 16px 32px;}.field-row{flex-direction:column;}.photo-checklist{grid-template-columns:1fr;}.section-nav{display:none;}.document-footer{flex-direction:column;padding:20px 24px;}.doc-id-strip{gap:16px;}.doc-id-item input{width:120px;}.scope-table,.resp-table,.clarity-table,.compliance-table{font-size:11px;}}
+</style></head>
+<body><div class="document-container" id="docContainer">
+<header class="document-header">
+  <div class="brand-line">UtahBidScopes™ by UtahHomeandGarden.com</div>
+  <h1 class="document-title">Low Voltage &amp; Smart Home — Field Data Collection</h1>
+  <p class="document-subtitle">Category G-06 | Utah License: S200 / Exempt. Structured wiring, home automation, audio/video, security, network, and smart home systems.</p>
+  <div class="doc-id-strip">
+    <div class="doc-id-item"><label>DOC ID</label><div class="helper-text">Auto-assigned or use your tracking system.</div><input type="text" data-field="doc_id" placeholder="UBS-G06-XXXX"></div>
+    <div class="doc-id-item"><label>DATE</label><div class="helper-text">Date of on-site data collection.</div><input type="date" data-field="doc_date"></div>
+    <div class="doc-id-item"><label>COLLECTOR</label><div class="helper-text">Person collecting data on-site.</div><input type="text" data-field="collector_name" placeholder="Name"></div>
+  </div>
+</header>
+<div class="toolbar no-print">
+  <button class="tb" onclick="toggleHelpers()" id="helperBtn">Show Helpers</button>
+  <button class="tb" onclick="document.getElementById('loadInput').click()">Load File</button>
+  <input type="file" id="loadInput" accept=".ubsfield" style="display:none" onchange="loadFromFile(event)">
+  <button class="tb tb-save" onclick="openExport()">💾 Save &amp; Export</button>
+  <button class="tb" onclick="clearAll()">Clear All</button>
+  <div class="progress-bar" id="progressBar"></div>
+  <span class="progress-text" id="progressText">0%</span>
+</div>
+<nav class="section-nav no-print">
+  <a href="#s01" title="Section 1">1</a>
+  <a href="#s02" title="Section 2">2</a>
+  <a href="#s03" title="Section 3">3</a>
+  <a href="#s04" title="Section 4">4</a>
+  <a href="#s05" title="Section 5">5</a>
+  <a href="#sA" title="Section A">A</a>
+  <a href="#sB" title="Section B">B</a>
+  <a href="#sC" title="Section C">C</a>
+  <a href="#sD" title="Section D">D</a>
+  <a href="#sE" title="Section E">E</a>
+  <a href="#s06" title="Section 6">6</a>
+  <a href="#s07" title="Section 7">7</a>
+  <a href="#s08" title="Section 8">8</a>
+  <a href="#s09" title="Section 9">9</a>
+  <a href="#s10" title="Section 10">10</a>
+</nav>
+<div class="content-area">
+<div class="section-block" id="s01" data-section="s01">
+  <div class="section-header"><div class="section-number">1</div><h2 class="section-title">Homeowner &amp; Project Overview</h2></div>
+<div class="field-group"><div class="field-group-header">Homeowner Contact</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Homeowner Name(s)</div>
+  <div class="helper-text">Property owner(s).</div>
+  <textarea data-field="ho_name" placeholder="Full name(s)" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Phone</div>
+  <div class="helper-text">Best number for scheduling. Smart home projects often involve multiple visits: site assessment, pre-wire/rough-in, trim-out, and programming/training.</div>
+  <textarea data-field="ho_phone" placeholder="(801) 555-0000" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div><div class="field-unit">
+  <div class="field-label">Email</div>
+  <div class="helper-text">Used for bid scope documents, system documentation, app account setup, and password management.</div>
+  <textarea data-field="ho_email" placeholder="email@example.com" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Preferred Contact Method</div>
+  <div class="helper-text">How does the homeowner prefer to be reached?</div>
+  <select data-field="ho_contact_method"><option value="-- Select --">-- Select --</option><option value="Phone">Phone</option><option value="Text">Text</option><option value="Email">Email</option><option value="No Preference">No Preference</option></select>
+</div></div>
+<div id="s01_contact_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_contact_extras','Contact')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Contact</button></div></div>
+<div class="field-group"><div class="field-group-header">Collector Credentials</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Company Name</div>
+  <div class="helper-text">Technology integration or low-voltage wiring company.</div>
+  <textarea data-field="coll_company" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">DOPL License # (S200, if applicable)</div>
+  <div class="helper-text">Low voltage wiring may be exempt from S200 licensing in some Utah jurisdictions. However, any work involving line voltage (120V/240V — outlets for equipment, smart switches) requires S200. Complex integrations that touch both low and line voltage should use a licensed electrician.</div>
+  <textarea data-field="coll_dopl" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div><div class="field-unit">
+  <div class="field-label">Role / Title</div>
+  <div class="helper-text">Your role on this project. Smart home projects may involve network specialists, AV designers, automation programmers, and electricians.</div>
+  <textarea data-field="coll_role" placeholder="e.g. Technology Integrator, AV Designer, Network Specialist" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Certifications</div>
+  <div class="helper-text">Professional certifications for smart home and low-voltage work. Control4, Savant, and Crestron dealers have manufacturer training for their respective platforms. BICSI certification covers structured cabling standards.</div>
+  <textarea data-field="coll_certs" placeholder="e.g. Control4 Dealer, Savant Authorized, Crestron Certified, BICSI, Ubiquiti Certified" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div id="s01_cred_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_cred_extras','Credential')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Credential</button></div></div>
+<div class="field-group"><div class="field-group-header">Budget &amp; Timeline</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Budget Range</div>
+  <div class="helper-text">Approximate budget. Network-only upgrade: $2,000–$5,000. Security cameras: $3,000–$8,000. Whole-home audio: $5,000–$20,000. Full smart home new construction pre-wire + equipment: $15,000–$100,000+. Control4/Savant systems: $25,000–$100,000+.</div>
+  <select data-field="budget_range"><option value="-- Select --">-- Select --</option><option value="Under $2,000">Under $2,000</option><option value="$2,000–$5,000">$2,000–$5,000</option><option value="$5,000–$10,000">$5,000–$10,000</option><option value="$10,000–$25,000">$10,000–$25,000</option><option value="$25,000–$50,000">$25,000–$50,000</option><option value="$50,000–$100,000">$50,000–$100,000</option><option value="$100,000+">$100,000+</option><option value="Not Sure">Not Sure</option></select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Desired Start Window</div>
+  <div class="helper-text">When work should begin. New construction pre-wire must happen during rough-in phase — coordinate with the builder and electrician. Missing the pre-wire window means costly retrofit after drywall.</div>
+  <select data-field="timeline"><option value="-- Select --">-- Select --</option><option value="ASAP">ASAP</option><option value="Within 2 Weeks">Within 2 Weeks</option><option value="Within 1 Month">Within 1 Month</option><option value="Within 3 Months">Within 3 Months</option><option value="Tied to Construction Schedule">Tied to Construction Schedule</option><option value="Planning Phase">Planning Phase</option></select>
+</div></div>
+<div id="s01_budget_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_budget_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button></div></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Contact info and credentials establish chain of custody. Licensing depends on scope: low-voltage-only may be exempt, but line-voltage work (outlets, switches) requires S200. GPS and timestamp on save prove on-site data collection.</div>
+</div>
+<div class="section-block" id="s02" data-section="s02">
+  <div class="section-header"><div class="section-number">2</div><h2 class="section-title">Property &amp; Infrastructure</h2></div>
+<div class="field-group"><div class="field-group-header">Property Information</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Property Address</div>
+  <div class="helper-text">Full street address.</div>
+  <textarea data-field="property_address" placeholder="Street address" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">City / Zip Code</div>
+  <div class="helper-text">Location for permit requirements and ISP availability.</div>
+  <textarea data-field="city_zip" placeholder="City, UT ZIP" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div><div class="field-unit">
+  <div class="field-label">County</div>
+  <div class="helper-text">Building department jurisdiction if permits are needed.</div>
+  <select data-field="county"><option value="-- Select --">-- Select --</option><option value="Salt Lake">Salt Lake</option><option value="Utah">Utah</option><option value="Davis">Davis</option><option value="Weber">Weber</option><option value="Cache">Cache</option><option value="Washington">Washington</option><option value="Iron">Iron</option><option value="Summit">Summit</option><option value="Wasatch">Wasatch</option><option value="Tooele">Tooele</option><option value="Box Elder">Box Elder</option><option value="Other">Other</option></select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Home Square Footage</div>
+  <div class="helper-text">Total home square footage. Determines WiFi access point count (approximately 1 per 1,000–1,500 sq ft), number of Cat6A drops, and system complexity. Larger homes need more infrastructure.</div>
+  <textarea data-field="sqft" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div><div class="field-unit">
+  <div class="field-label">Number of Floors</div>
+  <div class="helper-text">Multi-story homes need WiFi access points on each floor, vertical cable pathways between floors, and potentially fiber backbone between structured wiring panels. Cable routing between floors is the most challenging part of retrofit installations.</div>
+  <select data-field="num_floors"><option value="-- Select --">-- Select --</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4+">4+</option></select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Year Built</div>
+  <div class="helper-text">New construction vs. existing affects the entire approach. New construction: full pre-wire during rough-in (ideal). Existing homes: retrofit through attic, basement, or exterior conduit. Homes built before 2010 likely have inadequate low-voltage infrastructure.</div>
+  <textarea data-field="year_built" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div><div class="field-unit">
+  <div class="field-label">Property Type</div>
+  <div class="helper-text">Affects cable routing options. Single-family: full access to attic, basement, walls. Townhome/condo: limited to interior, may need HOA approval for exterior cameras. Custom new build: pre-wire everything during rough-in.</div>
+  <select data-field="property_type"><option value="-- Select --">-- Select --</option><option value="Single-Family">Single-Family</option><option value="Townhome">Townhome</option><option value="Condo">Condo</option><option value="Multi-Family">Multi-Family</option><option value="Custom Home (New Build)">Custom Home (New Build)</option><option value="Other">Other</option></select>
+</div></div>
+<div id="s02_prop_extras"></div>
+<button class="add-item-btn" onclick="addItem('s02_prop_extras','Property Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Property Detail</button></div></div>
+<div class="field-group"><div class="field-group-header">Project Type &amp; Scope</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Project Type</div>
+  <div class="helper-text">New construction pre-wire: all cabling before drywall. Retrofit: strategic routing through attic, basement, or conduit. Upgrade: replace or expand existing system. Each has dramatically different labor costs — pre-wire is 3–5x cheaper than retrofit for the same scope.</div>
+  <select data-field="project_type"><option value="-- Select --">-- Select --</option><option value="New Construction Pre-Wire">New Construction Pre-Wire</option><option value="Retrofit / Existing Home">Retrofit / Existing Home</option><option value="Upgrade Existing System">Upgrade Existing System</option><option value="Troubleshoot / Repair">Troubleshoot / Repair</option><option value="Add-On to Existing System">Add-On to Existing System</option><option value="Multiple — See Notes">Multiple — See Notes</option></select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Smart Home Scope</div>
+  <div class="helper-text">What systems does the homeowner want? Full automation includes network, security, audio, video, lighting control, shades, and climate. Most projects start with network + security + audio and expand over time.</div>
+  <select data-field="smart_scope"><option value="-- Select --">-- Select --</option><option value="Full Home Automation (Everything)">Full Home Automation (Everything)</option><option value="Network + Security Only">Network + Security Only</option><option value="Audio/Video Only">Audio/Video Only</option><option value="Network Infrastructure Only">Network Infrastructure Only</option><option value="Security Cameras Only">Security Cameras Only</option><option value="Lighting Control Only">Lighting Control Only</option><option value="Specific Systems — See Notes">Specific Systems — See Notes</option></select>
+</div></div>
+<div id="s02_project_extras"></div>
+<button class="add-item-btn" onclick="addItem('s02_project_extras','Project Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Project Detail</button></div></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Project type dramatically affects cost. New construction pre-wire is 3–5x cheaper than retrofit for equivalent scope. The AI uses project type, square footage, and desired systems to estimate cable run counts and equipment needs.</div>
+</div>
+<div class="section-block" id="s03" data-section="s03">
+  <div class="section-header"><div class="section-number">3</div><h2 class="section-title">Utah-Specific &amp; Network Conditions</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Utah-specific factors affect outdoor equipment ratings (temperature extremes), WiFi coverage (stucco walls, large lots), and camera performance (snow, condensation). The AI flags outdoor-rated specifications and WiFi coverage calculations.</div>
+<div class="field-group"><div class="field-group-header">Existing Network Infrastructure</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Current Internet Service Provider</div>
+  <div class="helper-text">ISP determines available bandwidth and connection type. Google Fiber and Utopia provide fiber-to-the-home (1–10 Gbps). Xfinity provides cable (up to 1.2 Gbps). CenturyLink provides fiber or DSL depending on area. Network infrastructure should match or exceed ISP capability.</div>
+  <textarea data-field="isp" placeholder="e.g. Google Fiber, Xfinity, CenturyLink, Utopia" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div><div class="field-unit">
+  <div class="field-label">Internet Speed (Current)</div>
+  <div class="helper-text">Current internet speed. Security cameras, streaming, and smart home devices all consume bandwidth. A typical 8-camera system uses 40–80 Mbps. 4K streaming uses 25 Mbps per stream. Enterprise-grade WiFi and a managed network ensure bandwidth is allocated properly.</div>
+  <textarea data-field="internet_speed" placeholder="e.g. 1 Gbps download" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Current WiFi Equipment</div>
+  <div class="helper-text">Consumer mesh systems are adequate for basic use but struggle with many IoT devices, camera streams, and large homes. Enterprise-grade access points (Ubiquiti UniFi, Ruckus, Aruba) with wired Cat6A backhaul provide dramatically better performance, coverage, and device management.</div>
+  <select data-field="current_wifi"><option value="-- Select --">-- Select --</option><option value="ISP-Provided Router/WiFi">ISP-Provided Router/WiFi</option><option value="Consumer Mesh System (Eero, Google, etc.)">Consumer Mesh System (Eero, Google, etc.)</option><option value="Enterprise Access Points (Ubiquiti, Ruckus, etc.)">Enterprise Access Points (Ubiquiti, Ruckus, etc.)</option><option value="None / New Install">None / New Install</option><option value="Unknown">Unknown</option></select>
+</div><div class="field-unit">
+  <div class="field-label">WiFi Dead Zones?</div>
+  <div class="helper-text">Utah homes with stucco exterior walls, metal framing, multiple floors, or large footprints (3,000+ sq ft) commonly have WiFi dead zones. Enterprise access points with wired backhaul solve this. Document which areas have poor coverage.</div>
+  <select data-field="wifi_dead_zones"><option value="-- Select --">-- Select --</option><option value="No — Full Coverage">No — Full Coverage</option><option value="Yes — Some Dead Zones">Yes — Some Dead Zones</option><option value="Yes — Significant Coverage Issues">Yes — Significant Coverage Issues</option><option value="Unknown">Unknown</option></select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Existing Low-Voltage Infrastructure</div>
+  <div class="helper-text">Document existing low-voltage cabling. Old phone and coax wiring is largely obsolete. Cat5e supports gigabit but not 10Gbps. Cat6A is the current standard supporting 10Gbps over 100 meters. Existing Cat6A can be reused; older cabling should be supplemented.</div>
+  <select data-field="existing_lv"><option value="-- Select --">-- Select --</option><option value="None / Minimal">None / Minimal</option><option value="Basic Coax and Phone">Basic Coax and Phone</option><option value="Some Cat5e / Cat6">Some Cat5e / Cat6</option><option value="Cat6A Structured Wiring">Cat6A Structured Wiring</option><option value="Full Structured Panel with Cat6A">Full Structured Panel with Cat6A</option><option value="Unknown">Unknown</option></select>
+</div><div class="field-unit">
+  <div class="field-label">Structured Wiring Panel Location</div>
+  <div class="helper-text">Where is the central wiring hub? All low-voltage cables converge here. This location needs: adequate ventilation (equipment generates heat), power (dedicated circuit recommended), and physical access for maintenance. A small closet or utility room is ideal.</div>
+  <textarea data-field="panel_location" placeholder="e.g. Basement utility closet, garage, master closet" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div id="s03_network_extras"></div>
+<button class="add-item-btn" onclick="addItem('s03_network_extras','Network Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Network Detail</button></div></div>
+<div class="field-group"><div class="field-group-header">Cable Routing Access</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Attic Access?</div>
+  <div class="helper-text">Attic access is essential for retrofit cable routing. Cables run through the attic and drop down into wall cavities. Limited attic clearance makes routing difficult. Vaulted ceilings mean no attic space above those rooms — cables must be routed differently.</div>
+  <select data-field="attic_access"><option value="-- Select --">-- Select --</option><option value="Yes — Full Attic Access">Yes — Full Attic Access</option><option value="Yes — Partial (Limited Clearance)">Yes — Partial (Limited Clearance)</option><option value="No — No Attic Access">No — No Attic Access</option><option value="Vaulted Ceilings (No Attic Over Some Rooms)">Vaulted Ceilings (No Attic Over Some Rooms)</option><option value="Not Applicable">Not Applicable</option></select>
+</div><div class="field-unit">
+  <div class="field-label">Basement / Crawlspace Access?</div>
+  <div class="helper-text">Basement or crawlspace provides cable routing from below. Slab foundations limit routing to attic-only or exterior conduit. Combined attic + basement access is ideal for retrofit.</div>
+  <select data-field="basement_access"><option value="-- Select --">-- Select --</option><option value="Yes — Full Basement">Yes — Full Basement</option><option value="Yes — Crawlspace">Yes — Crawlspace</option><option value="No — Slab Foundation">No — Slab Foundation</option><option value="Partial">Partial</option><option value="Not Applicable">Not Applicable</option></select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Wall Construction</div>
+  <div class="helper-text">Wall construction affects cable routing difficulty and WiFi signal penetration. Standard wood frame with drywall is easiest to route cables. Plaster, steel stud, and concrete walls are progressively more difficult and expensive. Steel studs and concrete also significantly reduce WiFi signal strength.</div>
+  <select data-field="wall_type"><option value="-- Select --">-- Select --</option><option value="Standard Wood Frame + Drywall">Standard Wood Frame + Drywall</option><option value="Wood Frame + Plaster">Wood Frame + Plaster</option><option value="Steel Stud + Drywall">Steel Stud + Drywall</option><option value="Concrete / Block">Concrete / Block</option><option value="Mixed">Mixed</option><option value="Unknown">Unknown</option></select>
+</div><div class="field-unit">
+  <div class="field-label">Exterior Wall Material</div>
+  <div class="helper-text">Exterior wall material affects WiFi signal penetration (stucco with metal lath blocks WiFi significantly), exterior camera mounting, and outdoor cable routing. Stucco homes frequently need more interior WiFi access points because signal doesn’t penetrate well.</div>
+  <select data-field="ext_wall"><option value="-- Select --">-- Select --</option><option value="Stucco">Stucco</option><option value="Brick">Brick</option><option value="Siding (Vinyl/Fiber Cement)">Siding (Vinyl/Fiber Cement)</option><option value="Stone">Stone</option><option value="Mixed">Mixed</option><option value="Other">Other</option></select>
+</div></div>
+<div id="s03_routing_extras"></div>
+<button class="add-item-btn" onclick="addItem('s03_routing_extras','Routing Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Routing Detail</button></div></div>
+<div class="field-group"><div class="field-group-header">Smart Home Platform</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Smart Home Platform Preference</div>
+  <div class="helper-text">Platform choice affects device compatibility, integration capabilities, and cost. Consumer platforms (Apple, Google, Amazon): DIY-friendly, lower cost, limited integration. Professional platforms (Control4, Savant, Crestron): dealer-installed, higher cost, deep integration, centralized control. Josh.ai: privacy-focused voice control.</div>
+  <select data-field="platform"><option value="-- Select --">-- Select --</option><option value="Apple HomeKit">Apple HomeKit</option><option value="Google Home">Google Home</option><option value="Amazon Alexa">Amazon Alexa</option><option value="Control4">Control4</option><option value="Savant">Savant</option><option value="Crestron">Crestron</option><option value="Josh.ai">Josh.ai</option><option value="Home Assistant">Home Assistant</option><option value="No Preference">No Preference</option><option value="Multiple Platforms">Multiple Platforms</option></select>
+</div><div class="field-unit">
+  <div class="field-label">Voice Assistant Preference</div>
+  <div class="helper-text">Voice assistants control smart home devices by voice command. Alexa has the broadest device compatibility. Google integrates well with Google services. Siri works best in the Apple ecosystem. Josh.ai is a premium privacy-focused option used with Control4/Savant.</div>
+  <select data-field="voice_assistant"><option value="-- Select --">-- Select --</option><option value="Amazon Alexa">Amazon Alexa</option><option value="Google Assistant">Google Assistant</option><option value="Apple Siri">Apple Siri</option><option value="Josh.ai">Josh.ai</option><option value="Multiple">Multiple</option><option value="None">None</option></select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Existing Smart Devices</div>
+  <div class="helper-text">Document all existing smart home devices. Brand compatibility matters — not all devices work with all platforms. Existing devices may be retained, integrated, or replaced depending on the chosen platform.</div>
+  <textarea data-field="existing_devices" placeholder="e.g. Nest thermostat, Ring doorbell, Sonos speakers, Lutron switches" rows="2" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div id="s03_platform_extras"></div>
+<button class="add-item-btn" onclick="addItem('s03_platform_extras','Platform Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Platform Detail</button></div></div>
+</div>
+<div class="section-block" id="s04" data-section="s04">
+  <div class="section-header"><div class="section-number">4</div><h2 class="section-title">System Requirements &amp; Desired Features</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> System requirements drive cable run counts, equipment selection, and programming scope. The AI uses room counts, camera locations, audio zones, and TV locations to generate detailed cable and equipment lists.</div>
+<div class="field-group"><div class="field-group-header">Network &amp; WiFi</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Number of Cat6A Drops Needed</div>
+  <div class="helper-text">Rule of thumb for new construction: minimum 2 Cat6A drops per room, 4 in office and family room, 1 per camera, 1 per WiFi access point, 1 per TV location. A typical 3,000 sq ft home needs 40–60 Cat6A drops. Each drop is a home run from the location back to the structured wiring panel.</div>
+  <textarea data-field="cat6a_drops" placeholder="e.g. 45 drops total" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div><div class="field-unit">
+  <div class="field-label">WiFi Access Point Count</div>
+  <div class="helper-text">Approximately 1 access point per 1,000–1,500 sq ft for reliable coverage. Each AP needs a Cat6A home run and PoE power. Place APs centrally on each floor. Outdoor areas (patio, pool) need outdoor-rated APs. Each AP handles 30–50 devices comfortably.</div>
+  <textarea data-field="wifi_ap_count" placeholder="e.g. 4 APs" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">PoE Switch Desired?</div>
+  <div class="helper-text">Power over Ethernet switches provide power through the Cat6A cable to cameras, access points, and other devices. This eliminates the need for separate power at each device. PoE+ (802.3at) provides 30W per port — sufficient for cameras and APs. PoE++ (802.3bt) provides 60–90W for high-power devices.</div>
+  <select data-field="poe_switch"><option value="-- Select --">-- Select --</option><option value="Yes — PoE+ Switch for Cameras and APs">Yes — PoE+ Switch for Cameras and APs</option><option value="Yes — PoE++ for High-Power Devices">Yes — PoE++ for High-Power Devices</option><option value="No — Separate Power for Devices">No — Separate Power for Devices</option><option value="Undecided">Undecided</option></select>
+</div></div>
+<div id="s04_network_extras"></div>
+<button class="add-item-btn" onclick="addItem('s04_network_extras','Network Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Network Detail</button></div></div>
+<div class="field-group"><div class="field-group-header">Security &amp; Camera</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Number of Security Cameras</div>
+  <div class="helper-text">Camera count and placement. Typical residential: 4–8 exterior cameras covering all entry points, driveway, and backyard. Interior cameras as desired. Each camera needs a Cat6A home run for PoE power and data.</div>
+  <textarea data-field="camera_count" placeholder="e.g. 8 cameras (6 exterior, 2 interior)" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div><div class="field-unit">
+  <div class="field-label">Camera Resolution</div>
+  <div class="helper-text">4K (8MP) is the current recommended resolution — provides clear identification at distance. 2K is a good balance of quality and storage. 1080p is adequate for general monitoring but lacks detail for identification. Higher resolution requires more storage and network bandwidth.</div>
+  <select data-field="camera_resolution"><option value="-- Select --">-- Select --</option><option value="4K / 8MP (Recommended)">4K / 8MP (Recommended)</option><option value="2K / 4MP">2K / 4MP</option><option value="1080p / 2MP">1080p / 2MP</option><option value="Mix of Resolutions">Mix of Resolutions</option><option value="Undecided">Undecided</option></select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">NVR or Cloud Recording?</div>
+  <div class="helper-text">Local NVR: one-time purchase, no monthly fees, full control. Cloud: monthly subscription, accessible anywhere, provider manages storage. Both: local for continuous recording, cloud for backup and remote access. Local NVR needs a dedicated location with power and network.</div>
+  <select data-field="recording_type"><option value="-- Select --">-- Select --</option><option value="Local NVR (On-Site Storage)">Local NVR (On-Site Storage)</option><option value="Cloud Recording">Cloud Recording</option><option value="Both (Local + Cloud Backup)">Both (Local + Cloud Backup)</option><option value="Undecided">Undecided</option></select>
+</div><div class="field-unit">
+  <div class="field-label">Alarm / Security Panel?</div>
+  <div class="helper-text">A full alarm system includes door/window sensors, motion detectors, glass break sensors, a control panel, and keypad. Professional monitoring ($15–40/month) dispatches police/fire. Self-monitoring sends alerts to your phone. The alarm panel needs cellular backup for reliability independent of internet.</div>
+  <select data-field="alarm_panel"><option value="-- Select --">-- Select --</option><option value="Yes — Full Alarm System">Yes — Full Alarm System</option><option value="Yes — Basic Sensors + Monitoring">Yes — Basic Sensors + Monitoring</option><option value="No — Cameras Only">No — Cameras Only</option><option value="Undecided">Undecided</option></select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Doorbell Camera?</div>
+  <div class="helper-text">Video doorbell cameras provide visitor identification, package delivery monitoring, and two-way communication. Wired doorbells (Ring Pro, Nest Hello) need existing doorbell wiring and may need a transformer upgrade. Wireless options available but less reliable.</div>
+  <select data-field="doorbell_camera"><option value="-- Select --">-- Select --</option><option value="Yes">Yes</option><option value="No">No</option><option value="Already Installed">Already Installed</option></select>
+</div><div class="field-unit">
+  <div class="field-label">Smart Locks?</div>
+  <div class="helper-text">Smart locks provide keyless entry, temporary codes for guests, and auto-lock. Choose locks compatible with your smart home platform. Z-Wave locks work with most automation hubs. WiFi locks work independently. Consider: deadbolt replacement vs. retrofit.</div>
+  <select data-field="smart_locks"><option value="-- Select --">-- Select --</option><option value="Yes — Front Door Only">Yes — Front Door Only</option><option value="Yes — Multiple Doors">Yes — Multiple Doors</option><option value="No">No</option><option value="Already Installed">Already Installed</option></select>
+</div></div>
+<div id="s04_security_extras"></div>
+<button class="add-item-btn" onclick="addItem('s04_security_extras','Security Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Security Detail</button></div></div>
+<div class="field-group"><div class="field-group-header">Audio / Video</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Number of Audio Zones</div>
+  <div class="helper-text">An audio zone is an area with independent volume and source control. Each zone needs speaker wire runs from the amplifier location to the speaker locations. In-ceiling speakers are the most common. Outdoor zones need weatherproof speakers. Each zone needs a source (streaming, TV audio, turntable).</div>
+  <textarea data-field="audio_zones" placeholder="e.g. 6 zones: kitchen, living, master, patio, office, basement" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div><div class="field-unit">
+  <div class="field-label">Number of TV Locations</div>
+  <div class="helper-text">Each TV location needs: Cat6A (for streaming devices/Apple TV), HDMI conduit (for future cables), and power. In-wall rated power kits move the outlet behind the TV for a clean look. HDMI runs over 15 feet should use fiber HDMI or HDMI-over-Cat6A baluns.</div>
+  <textarea data-field="tv_locations" placeholder="e.g. 5 TVs: living, master, basement, kitchen, patio" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Home Theater / Media Room?</div>
+  <div class="helper-text">Dedicated home theater: projector, acoustically treated, surround sound (5.1, 7.1, Atmos), controlled lighting, motorized screen. Media room: large TV, sound system, open to living space. Home theater pre-wire includes: all surround speaker locations, subwoofer, projector power/HDMI, screen power, lighting control, acoustic treatment planning.</div>
+  <select data-field="home_theater"><option value="-- Select --">-- Select --</option><option value="Yes — Dedicated Home Theater Room">Yes — Dedicated Home Theater Room</option><option value="Yes — Media Room (Open to House)">Yes — Media Room (Open to House)</option><option value="No">No</option><option value="Planning for Future">Planning for Future</option></select>
+</div><div class="field-unit">
+  <div class="field-label">Outdoor Audio?</div>
+  <div class="helper-text">Outdoor speakers need weatherproof ratings. Landscape audio systems use burial-rated speakers and subwoofers distributed across the yard. Pool/hot tub areas need speakers rated for high moisture. All outdoor speaker wire should be rated for direct burial or run in conduit.</div>
+  <select data-field="outdoor_audio"><option value="-- Select --">-- Select --</option><option value="Yes — Patio / Deck Speakers">Yes — Patio / Deck Speakers</option><option value="Yes — Full Landscape Audio">Yes — Full Landscape Audio</option><option value="Yes — Pool / Hot Tub Area">Yes — Pool / Hot Tub Area</option><option value="No">No</option></select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Motorized Shades?</div>
+  <div class="helper-text">Motorized shades need power at each window head (low voltage or line voltage depending on brand). Pre-wiring during construction is critical — adding power to window heads after drywall is expensive. Lutron, Hunter Douglas, and Somfy are common brands. Shades integrate with lighting scenes.</div>
+  <select data-field="motorized_shades"><option value="-- Select --">-- Select --</option><option value="Yes — Whole Home">Yes — Whole Home</option><option value="Yes — Select Windows">Yes — Select Windows</option><option value="Pre-Wire Only (Shades Later)">Pre-Wire Only (Shades Later)</option><option value="No">No</option></select>
+</div></div>
+<div id="s04_av_extras"></div>
+<button class="add-item-btn" onclick="addItem('s04_av_extras','AV Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add AV Detail</button></div></div>
+<div class="field-group"><div class="field-group-header">Lighting &amp; Automation</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Smart Lighting Control?</div>
+  <div class="helper-text">Smart switches replace standard wall switches with connected versions. Lutron is the gold standard for reliability. Z-Wave and Zigbee require a hub. WiFi switches work independently but can overload the WiFi network with many devices. Smart dimmers enable lighting scenes (movie, dinner, sleep).</div>
+  <select data-field="smart_lighting"><option value="-- Select --">-- Select --</option><option value="Yes — Whole-Home Smart Switches">Yes — Whole-Home Smart Switches</option><option value="Yes — Select Rooms Only">Yes — Select Rooms Only</option><option value="Yes — Lutron Caseta / RA2 / RA3">Yes — Lutron Caseta / RA2 / RA3</option><option value="Yes — Smart Switches (Z-Wave / Zigbee / WiFi)">Yes — Smart Switches (Z-Wave / Zigbee / WiFi)</option><option value="No">No</option><option value="Undecided">Undecided</option></select>
+</div><div class="field-unit">
+  <div class="field-label">Number of Smart Switches / Dimmers</div>
+  <div class="helper-text">Count of smart switches and dimmers needed. Every switch that controls lights you want to automate needs to be replaced. Three-way and four-way switches need special attention — some smart switch brands handle multi-way differently.</div>
+  <textarea data-field="switch_count" placeholder="e.g. 25 switches, 10 dimmers" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Smart Thermostat?</div>
+  <div class="helper-text">Smart thermostats (Ecobee, Nest, Honeywell) provide scheduling, geofencing, and integration with automation scenes. Ecobee includes room sensors for multi-zone comfort. Check: does the existing HVAC system have a C-wire (common wire)? Many older Utah thermostats lack a C-wire, requiring an adapter or new wire.</div>
+  <select data-field="smart_thermostat"><option value="-- Select --">-- Select --</option><option value="Yes — Already Installed (specify brand)">Yes — Already Installed (specify brand)</option><option value="Yes — Need to Install">Yes — Need to Install</option><option value="No">No</option><option value="Undecided">Undecided</option></select>
+</div><div class="field-unit">
+  <div class="field-label">Automation Scenes Desired?</div>
+  <div class="helper-text">Automation scenes trigger multiple devices with one action. Examples: "Movie" dims lights, closes shades, turns on projector, sets audio. "Goodnight" locks doors, arms alarm, turns off all lights, sets thermostat. "Away" arms alarm, adjusts thermostat, turns on random lights. Scene programming is a significant part of system value.</div>
+  <select data-field="automation_scenes"><option value="-- Select --">-- Select --</option><option value="Yes — Comprehensive Scenes">Yes — Comprehensive Scenes</option><option value="Yes — Basic (Away, Home, Sleep)">Yes — Basic (Away, Home, Sleep)</option><option value="No — Individual Device Control Only">No — Individual Device Control Only</option><option value="Undecided">Undecided</option></select>
+</div></div>
+<div id="s04_automation_extras"></div>
+<button class="add-item-btn" onclick="addItem('s04_automation_extras','Automation Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Automation Detail</button></div></div>
+</div>
+<div class="section-block" id="s05" data-section="s05">
+  <div class="section-header"><div class="section-number">5</div><h2 class="section-title">Existing System Assessment</h2></div>
+<div class="field-group"><div class="field-group-header">Current System Condition</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Existing Low-Voltage Condition</div>
+  <div class="helper-text">Assess existing low-voltage cabling. Modern Cat6A in good condition can be reused. Old Cat5e may work for basic networking but should be supplemented. Phone and coax wiring is largely obsolete. Document what exists and its condition.</div>
+  <select data-field="existing_lv_condition"><option value="-- Select --">-- Select --</option><option value="Good — Modern Cat6A, Organized">Good — Modern Cat6A, Organized</option><option value="Fair — Some Cat5e/Cat6, Partially Organized">Fair — Some Cat5e/Cat6, Partially Organized</option><option value="Poor — Outdated, Disorganized">Poor — Outdated, Disorganized</option><option value="None — No Low-Voltage Infrastructure">None — No Low-Voltage Infrastructure</option><option value="Not Applicable (New Construction)">Not Applicable (New Construction)</option></select>
+</div><div class="field-unit">
+  <div class="field-label">Existing Structured Panel?</div>
+  <div class="helper-text">A structured wiring panel is the central hub. If one exists, assess its condition, capacity, and organization. If none exists, one must be installed. Location needs ventilation, power, and access.</div>
+  <select data-field="existing_panel"><option value="-- Select --">-- Select --</option><option value="Yes — Organized Panel">Yes — Organized Panel</option><option value="Yes — Disorganized / Messy">Yes — Disorganized / Messy</option><option value="No — No Central Panel">No — No Central Panel</option><option value="Not Applicable">Not Applicable</option></select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Existing Security System</div>
+  <div class="helper-text">Document existing security equipment. Wired alarm sensors can often be reused with a new panel. IP cameras with standard protocols can be integrated. Proprietary systems (old ADT, Vivint) may not be compatible with new equipment and may be under contract.</div>
+  <select data-field="existing_security"><option value="-- Select --">-- Select --</option><option value="None">None</option><option value="Basic Alarm (ADT, Vivint, etc.)">Basic Alarm (ADT, Vivint, etc.)</option><option value="IP Camera System (self-monitored)">IP Camera System (self-monitored)</option><option value="Professional System (Control4, etc.)">Professional System (Control4, etc.)</option><option value="Obsolete / Non-Functional">Obsolete / Non-Functional</option></select>
+</div><div class="field-unit">
+  <div class="field-label">Existing Audio System</div>
+  <div class="helper-text">Document existing audio equipment. Sonos integrates with most smart home systems. Existing in-ceiling speakers can often be reused with a new amplifier. Speaker wire gauge and condition should be assessed. 16 AWG is minimum; 14 AWG preferred for longer runs.</div>
+  <select data-field="existing_audio"><option value="-- Select --">-- Select --</option><option value="None">None</option><option value="Sonos / Wireless Speakers">Sonos / Wireless Speakers</option><option value="In-Ceiling / In-Wall Speakers">In-Ceiling / In-Wall Speakers</option><option value="Whole-Home Audio System">Whole-Home Audio System</option><option value="Basic Soundbar(s)">Basic Soundbar(s)</option></select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Known Issues or Pain Points</div>
+  <div class="helper-text">What frustrates the homeowner about their current setup? WiFi dead zones, unreliable smart devices, cameras with poor coverage, systems that don’t talk to each other, too many apps. These pain points drive the scope of improvement.</div>
+  <textarea data-field="known_issues" placeholder="WiFi dead zones, camera blind spots, devices not working together, etc." rows="2" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div id="s05_system_extras"></div>
+<button class="add-item-btn" onclick="addItem('s05_system_extras','System Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add System Detail</button></div></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Existing infrastructure determines what can be reused vs. replaced. Cat6A can be reused. Cat5e is marginal. Phone and coax are obsolete. Existing speaker wire in good condition can be reused with a new amplifier.</div>
+</div>
+<div class="section-block" id="sA" data-section="sA">
+  <div class="section-header"><div class="section-number">A</div><h2 class="section-title">A. Network Infrastructure</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> The network is the foundation of all smart home systems. Plan for 10x current needs — the number of connected devices in a home doubles every 2–3 years. Cat6A supports 10Gbps and is future-proof for at least 15–20 years. The AI uses drop counts and AP locations to generate cable quantities.</div>
+<div class="field-group"><div class="field-group-header">Scope Items — A. Network Infrastructure</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_a"><thead><tr><th style="width:30px">✓</th><th>Scope Item</th><th style="width:40%">Notes / Specifications</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-field="scope_a_0_chk"></td>
+<td>Structured wiring panel installation (central location, ventilated, powered)</td>
+<td><textarea data-field="scope_a_0_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_1_chk"></td>
+<td>Network rack or enclosure (wall-mount or floor-standing — sized for current + future)</td>
+<td><textarea data-field="scope_a_1_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_2_chk"></td>
+<td>Cat6A cable runs to every room (minimum 2 per room, 4 in office/family room)</td>
+<td><textarea data-field="scope_a_2_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_3_chk"></td>
+<td>Cat6A to every WiFi access point location (one per 1,000–1,500 sq ft per floor)</td>
+<td><textarea data-field="scope_a_3_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_4_chk"></td>
+<td>Cat6A to every security camera location (one per camera)</td>
+<td><textarea data-field="scope_a_4_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_5_chk"></td>
+<td>Cat6A to every TV location (for streaming devices)</td>
+<td><textarea data-field="scope_a_5_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_6_chk"></td>
+<td>Conduit to every TV location (for future HDMI, fiber, or additional cables)</td>
+<td><textarea data-field="scope_a_6_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_7_chk"></td>
+<td>Fiber optic backbone between floors or buildings (if applicable)</td>
+<td><textarea data-field="scope_a_7_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_8_chk"></td>
+<td>Network switch installation (managed, PoE+ for cameras and access points)</td>
+<td><textarea data-field="scope_a_8_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_9_chk"></td>
+<td>WiFi access point installation and configuration (enterprise-grade — Ubiquiti, Ruckus, Aruba)</td>
+<td><textarea data-field="scope_a_9_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_10_chk"></td>
+<td>ISP connection to structured wiring panel (router placement, modem location)</td>
+<td><textarea data-field="scope_a_10_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_11_chk"></td>
+<td>UPS battery backup for network equipment (router, switch, NVR)</td>
+<td><textarea data-field="scope_a_11_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_12_chk"></td>
+<td>VLAN configuration for IoT device security (separate network segment for smart devices)</td>
+<td><textarea data-field="scope_a_12_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_13_chk"></td>
+<td>Cable testing and certification (every run tested and documented)</td>
+<td><textarea data-field="scope_a_13_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_14_chk"></td>
+<td>All cable termination, labeling, and patch panel organization</td>
+<td><textarea data-field="scope_a_14_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_15_chk"></td>
+<td>Dedicated electrical circuit for network equipment (recommended)</td>
+<td><textarea data-field="scope_a_15_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_16_chk"></td>
+<td>Outdoor-rated cable and conduit for exterior runs (UV-resistant, direct burial)</td>
+<td><textarea data-field="scope_a_16_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+</tbody></table>
+<div id="scope_a_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('scope_a','scope_a_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+<div id="scope_a_group_extras"></div>
+<button class="add-item-btn" onclick="addItem('scope_a_group_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button></div></div>
+</div>
+<div class="section-block" id="sB" data-section="sB">
+  <div class="section-header"><div class="section-number">B</div><h2 class="section-title">B. Security &amp; Cameras</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> PoE cameras are powered through Cat6A cable, eliminating separate power at each location. This is the standard approach. Outdoor cameras in Utah must handle −20°F to 100°F+, snow buildup, and condensation. The AI generates camera placement recommendations based on property layout.</div>
+<div class="field-group"><div class="field-group-header">Scope Items — B. Security &amp; Cameras</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_b"><thead><tr><th style="width:30px">✓</th><th>Scope Item</th><th style="width:40%">Notes / Specifications</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-field="scope_b_0_chk"></td>
+<td>Security camera installation and mounting (exterior and interior locations)</td>
+<td><textarea data-field="scope_b_0_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_1_chk"></td>
+<td>Camera type specification (PoE IP, resolution, night vision, wide-angle, PTZ)</td>
+<td><textarea data-field="scope_b_1_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_2_chk"></td>
+<td>Cat6A cable run to each camera location (PoE power and data)</td>
+<td><textarea data-field="scope_b_2_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_3_chk"></td>
+<td>Camera placement for perimeter coverage (entry points, driveway, backyard, sides)</td>
+<td><textarea data-field="scope_b_3_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_4_chk"></td>
+<td>NVR installation and configuration (local recording, storage capacity)</td>
+<td><textarea data-field="scope_b_4_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_5_chk"></td>
+<td>Cloud recording setup (if applicable — subscription service)</td>
+<td><textarea data-field="scope_b_5_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_6_chk"></td>
+<td>Doorbell camera installation (wiring, transformer upgrade if needed)</td>
+<td><textarea data-field="scope_b_6_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_7_chk"></td>
+<td>Smart lock installation and integration with automation platform</td>
+<td><textarea data-field="scope_b_7_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_8_chk"></td>
+<td>Alarm panel installation (control panel, keypad, cellular backup)</td>
+<td><textarea data-field="scope_b_8_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_9_chk"></td>
+<td>Door and window sensors (per zone — specify count)</td>
+<td><textarea data-field="scope_b_9_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_10_chk"></td>
+<td>Motion sensors (interior and exterior — specify count and locations)</td>
+<td><textarea data-field="scope_b_10_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_11_chk"></td>
+<td>Glass break sensors (per room or area — specify count)</td>
+<td><textarea data-field="scope_b_11_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_12_chk"></td>
+<td>Alarm monitoring service setup (professional or self-monitoring)</td>
+<td><textarea data-field="scope_b_12_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_13_chk"></td>
+<td>Security system integration with smart home platform</td>
+<td><textarea data-field="scope_b_13_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_14_chk"></td>
+<td>Outdoor camera rated for Utah temperature extremes (−20°F to 100°F+)</td>
+<td><textarea data-field="scope_b_14_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_15_chk"></td>
+<td>Camera view optimization (angle, focus, night vision IR range)</td>
+<td><textarea data-field="scope_b_15_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+</tbody></table>
+<div id="scope_b_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('scope_b','scope_b_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+<div id="scope_b_group_extras"></div>
+<button class="add-item-btn" onclick="addItem('scope_b_group_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button></div></div>
+</div>
+<div class="section-block" id="sC" data-section="sC">
+  <div class="section-header"><div class="section-number">C</div><h2 class="section-title">C. Audio / Video</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Audio and video pre-wiring is exponentially cheaper during construction than retrofit. Speaker wire, HDMI conduit, and network cables should all be run before drywall. The AI uses zone count and TV locations to generate speaker wire and cable quantities.</div>
+<div class="field-group"><div class="field-group-header">Scope Items — C. Audio / Video</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_c"><thead><tr><th style="width:30px">✓</th><th>Scope Item</th><th style="width:40%">Notes / Specifications</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-field="scope_c_0_chk"></td>
+<td>Speaker wire to each audio zone (16 AWG minimum, 14 AWG for long runs)</td>
+<td><textarea data-field="scope_c_0_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_1_chk"></td>
+<td>In-ceiling speaker rough-in (back boxes, brackets, paint-ready)</td>
+<td><textarea data-field="scope_c_1_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_2_chk"></td>
+<td>In-wall speaker rough-in (back boxes, brackets)</td>
+<td><textarea data-field="scope_c_2_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_3_chk"></td>
+<td>Outdoor speaker installation (weatherproof, direct burial subwoofer if applicable)</td>
+<td><textarea data-field="scope_c_3_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_4_chk"></td>
+<td>Subwoofer pre-wire (dedicated run to subwoofer location per zone)</td>
+<td><textarea data-field="scope_c_4_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_5_chk"></td>
+<td>Audio distribution amplifier installation (multi-zone, streaming-capable)</td>
+<td><textarea data-field="scope_c_5_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_6_chk"></td>
+<td>Audio source integration (streaming services, turntable, TV audio)</td>
+<td><textarea data-field="scope_c_6_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_7_chk"></td>
+<td>Home theater pre-wire (surround sound, projector, screen, subwoofer)</td>
+<td><textarea data-field="scope_c_7_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_8_chk"></td>
+<td>HDMI runs (in-wall rated HDMI 2.1 or fiber HDMI for runs over 15 ft)</td>
+<td><textarea data-field="scope_c_8_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_9_chk"></td>
+<td>TV mount pre-wire at each location (power, HDMI, Cat6A behind mount)</td>
+<td><textarea data-field="scope_c_9_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_10_chk"></td>
+<td>In-wall power kit at TV locations (moves outlet behind TV for clean look)</td>
+<td><textarea data-field="scope_c_10_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_11_chk"></td>
+<td>Conduit behind TV locations (for future cable flexibility)</td>
+<td><textarea data-field="scope_c_11_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_12_chk"></td>
+<td>Media room or home theater surround sound wiring (5.1, 7.1, or Atmos)</td>
+<td><textarea data-field="scope_c_12_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_13_chk"></td>
+<td>Projector mount pre-wire (HDMI, Cat6A, power at ceiling location)</td>
+<td><textarea data-field="scope_c_13_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_14_chk"></td>
+<td>Audio calibration per zone (volume levels, EQ, source routing)</td>
+<td><textarea data-field="scope_c_14_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+</tbody></table>
+<div id="scope_c_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('scope_c','scope_c_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+<div id="scope_c_group_extras"></div>
+<button class="add-item-btn" onclick="addItem('scope_c_group_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button></div></div>
+</div>
+<div class="section-block" id="sD" data-section="sD">
+  <div class="section-header"><div class="section-number">D</div><h2 class="section-title">D. Automation &amp; Control</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Automation programming is where the smart home comes alive. Scenes, schedules, and triggers make the system intuitive. The AI uses the device inventory to generate scene recommendations. Programming time is a significant part of the project cost.</div>
+<div class="field-group"><div class="field-group-header">Scope Items — D. Automation &amp; Control</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_d"><thead><tr><th style="width:30px">✓</th><th>Scope Item</th><th style="width:40%">Notes / Specifications</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-field="scope_d_0_chk"></td>
+<td>Smart lighting switch and dimmer installation (specify brand, count per room)</td>
+<td><textarea data-field="scope_d_0_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_1_chk"></td>
+<td>Lighting scene programming (movie, dinner, away, sleep, morning, party)</td>
+<td><textarea data-field="scope_d_1_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_2_chk"></td>
+<td>Smart thermostat installation and integration (schedule, geofencing, C-wire if needed)</td>
+<td><textarea data-field="scope_d_2_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_3_chk"></td>
+<td>Motorized shade pre-wire (power at each window head)</td>
+<td><textarea data-field="scope_d_3_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_4_chk"></td>
+<td>Motorized shade installation and programming (schedule, sun position, scenes)</td>
+<td><textarea data-field="scope_d_4_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_5_chk"></td>
+<td>Automation hub or controller installation (Control4, Savant, Hubitat, etc.)</td>
+<td><textarea data-field="scope_d_5_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_6_chk"></td>
+<td>Touchscreen panel installation at key locations (entry, master, kitchen)</td>
+<td><textarea data-field="scope_d_6_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_7_chk"></td>
+<td>Voice assistant integration (Alexa, Google, Siri — configure for all devices)</td>
+<td><textarea data-field="scope_d_7_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_8_chk"></td>
+<td>Smart garage door controller installation and integration</td>
+<td><textarea data-field="scope_d_8_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_9_chk"></td>
+<td>Smart irrigation controller integration (weather-based, app control)</td>
+<td><textarea data-field="scope_d_9_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_10_chk"></td>
+<td>Geofencing automation (arrive home: unlock, disarm, lights on; leave: lock, arm, lights off)</td>
+<td><textarea data-field="scope_d_10_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_11_chk"></td>
+<td>Scene programming and testing (every scene verified with homeowner)</td>
+<td><textarea data-field="scope_d_11_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_12_chk"></td>
+<td>Remote access setup (app configuration, VPN if needed)</td>
+<td><textarea data-field="scope_d_12_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_13_chk"></td>
+<td>Automation logic programming (if/then rules, schedules, triggers)</td>
+<td><textarea data-field="scope_d_13_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+</tbody></table>
+<div id="scope_d_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('scope_d','scope_d_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+<div id="scope_d_group_extras"></div>
+<button class="add-item-btn" onclick="addItem('scope_d_group_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button></div></div>
+</div>
+<div class="section-block" id="sE" data-section="sE">
+  <div class="section-header"><div class="section-number">E</div><h2 class="section-title">E. Completion &amp; Training</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Training is essential — the best smart home system is useless if the homeowner can’t operate it. Documentation including network diagrams, device lists, and passwords is critical for future maintenance and troubleshooting. The AI generates a system documentation template.</div>
+<div class="field-group"><div class="field-group-header">Scope Items — E. Completion</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_e"><thead><tr><th style="width:30px">✓</th><th>Scope Item</th><th style="width:40%">Notes / Specifications</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-field="scope_e_0_chk"></td>
+<td>Cable testing and certification (every run tested, documented, and labeled)</td>
+<td><textarea data-field="scope_e_0_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_1_chk"></td>
+<td>System commissioning (every device, scene, and automation verified working)</td>
+<td><textarea data-field="scope_e_1_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_2_chk"></td>
+<td>Network performance verification (speed test, coverage map, device connectivity)</td>
+<td><textarea data-field="scope_e_2_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_3_chk"></td>
+<td>Camera view optimization (angle, focus, night vision, motion zones configured)</td>
+<td><textarea data-field="scope_e_3_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_4_chk"></td>
+<td>Audio calibration per zone (volume, EQ, source routing verified)</td>
+<td><textarea data-field="scope_e_4_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_5_chk"></td>
+<td>Smart home walkthrough with homeowner (demonstrate every system)</td>
+<td><textarea data-field="scope_e_5_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_6_chk"></td>
+<td>Owner training session (apps, voice commands, scenes, troubleshooting, battery replacement)</td>
+<td><textarea data-field="scope_e_6_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_7_chk"></td>
+<td>Documentation package (network diagram, cable map, device list, passwords, support contacts)</td>
+<td><textarea data-field="scope_e_7_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_8_chk"></td>
+<td>All login credentials documented and provided to homeowner securely</td>
+<td><textarea data-field="scope_e_8_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_9_chk"></td>
+<td>Remote support access configured (installer remote access for troubleshooting)</td>
+<td><textarea data-field="scope_e_9_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_10_chk"></td>
+<td>Firmware and software updates completed (all devices current at handoff)</td>
+<td><textarea data-field="scope_e_10_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_11_chk"></td>
+<td>Ongoing maintenance plan discussed (firmware updates, battery replacement, quarterly check)</td>
+<td><textarea data-field="scope_e_11_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_12_chk"></td>
+<td>Warranty documentation for all installed equipment</td>
+<td><textarea data-field="scope_e_12_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_13_chk"></td>
+<td>Before and after photos provided</td>
+<td><textarea data-field="scope_e_13_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+</tbody></table>
+<div id="scope_e_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('scope_e','scope_e_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+<div id="scope_e_group_extras"></div>
+<button class="add-item-btn" onclick="addItem('scope_e_group_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button></div></div>
+</div>
+<div class="section-block" id="s06" data-section="s06">
+  <div class="section-header"><div class="section-number">6</div><h2 class="section-title">Responsibility Allocation</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Smart home projects involve technology integrator, electrician (if line voltage), ISP, and potentially security monitoring company. Clear responsibility assignment prevents gaps, especially for ongoing subscriptions and maintenance.</div>
+<div class="field-group"><div class="field-group-header">Responsibility Matrix</div><div class="field-group-body">
+<div class="table-scroll"><table class="resp-table"><thead><tr><th>Responsibility</th><th>Contractor</th><th>Owner</th><th>Shared</th></tr></thead><tbody>
+<tr><td>Smart home platform and ecosystem selection</td><td><input type="radio" name="resp_0" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_0" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_0" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Equipment selection (cameras, speakers, switches, etc.)</td><td><input type="radio" name="resp_1" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_1" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_1" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>ISP service, modem, and internet connection</td><td><input type="radio" name="resp_2" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_2" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_2" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Smart home app accounts and passwords</td><td><input type="radio" name="resp_3" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_3" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_3" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Ongoing subscription services (monitoring, cloud storage)</td><td><input type="radio" name="resp_4" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_4" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_4" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Camera system procurement (cameras, NVR, cables)</td><td><input type="radio" name="resp_5" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_5" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_5" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Network equipment procurement (router, switches, APs, rack)</td><td><input type="radio" name="resp_6" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_6" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_6" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Audio equipment procurement (speakers, amplifiers, sources)</td><td><input type="radio" name="resp_7" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_7" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_7" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Lighting control device procurement (smart switches, dimmers)</td><td><input type="radio" name="resp_8" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_8" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_8" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Smart lock procurement and installation</td><td><input type="radio" name="resp_9" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_9" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_9" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Motorized shade procurement and installation</td><td><input type="radio" name="resp_10" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_10" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_10" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Professional monitoring service subscription</td><td><input type="radio" name="resp_11" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_11" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_11" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>WiFi password management and network security</td><td><input type="radio" name="resp_12" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_12" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_12" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>System updates and ongoing firmware maintenance</td><td><input type="radio" name="resp_13" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_13" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_13" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Annual maintenance and support contract</td><td><input type="radio" name="resp_14" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_14" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_14" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+</tbody></table></div>
+<div id="s06_resp_extras"></div>
+<button class="add-item-btn" onclick="addItem('s06_resp_extras','Responsibility Item')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Responsibility Item</button>
+<button class="add-item-btn" onclick="addRespRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Responsibility Row</button>
+</div></div>
+</div>
+<div class="section-block" id="s07" data-section="s07">
+  <div class="section-header"><div class="section-number">7</div><h2 class="section-title">Scope Clarity Grid</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Every item Included, Excluded, Owner-provided, or Change Order. Smart home bids are complex — equipment, cabling, programming, and training should all be explicitly addressed.</div>
+<div class="field-group"><div class="field-group-header">Scope Clarity</div><div class="field-group-body">
+<div class="table-scroll"><table class="clarity-table"><thead><tr><th>Item</th><th>Incl.</th><th>Excl.</th><th>Owner</th><th>C.O.</th></tr></thead><tbody>
+<tr><td>Structured wiring panel and rack</td><td><input type="radio" name="clarity_0" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_0" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_0" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_0" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>All Cat6A cable runs (specify count)</td><td><input type="radio" name="clarity_1" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_1" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_1" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_1" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>All cable termination and testing</td><td><input type="radio" name="clarity_2" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_2" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_2" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_2" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Network switch (PoE)</td><td><input type="radio" name="clarity_3" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_3" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_3" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_3" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>WiFi access points (count)</td><td><input type="radio" name="clarity_4" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_4" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_4" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_4" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>UPS for network equipment</td><td><input type="radio" name="clarity_5" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_5" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_5" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_5" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Security cameras (count, brand/model)</td><td><input type="radio" name="clarity_6" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_6" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_6" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_6" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>NVR and storage</td><td><input type="radio" name="clarity_7" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_7" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_7" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_7" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Doorbell camera</td><td><input type="radio" name="clarity_8" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_8" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_8" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_8" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Alarm system (panel, sensors, keypads)</td><td><input type="radio" name="clarity_9" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_9" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_9" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_9" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Alarm monitoring setup</td><td><input type="radio" name="clarity_10" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_10" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_10" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_10" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Smart locks</td><td><input type="radio" name="clarity_11" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_11" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_11" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_11" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Speaker wire runs (count)</td><td><input type="radio" name="clarity_12" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_12" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_12" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_12" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>In-ceiling/wall speakers (supplied?)</td><td><input type="radio" name="clarity_13" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_13" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_13" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_13" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Audio amplifier/receiver</td><td><input type="radio" name="clarity_14" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_14" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_14" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_14" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Outdoor speakers</td><td><input type="radio" name="clarity_15" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_15" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_15" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_15" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Home theater wiring</td><td><input type="radio" name="clarity_16" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_16" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_16" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_16" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>HDMI runs</td><td><input type="radio" name="clarity_17" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_17" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_17" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_17" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>TV mount pre-wire (count)</td><td><input type="radio" name="clarity_18" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_18" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_18" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_18" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Smart switches/dimmers (count, brand)</td><td><input type="radio" name="clarity_19" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_19" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_19" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_19" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Smart thermostat</td><td><input type="radio" name="clarity_20" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_20" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_20" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_20" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Motorized shade pre-wire and shades</td><td><input type="radio" name="clarity_21" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_21" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_21" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_21" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Automation hub/controller</td><td><input type="radio" name="clarity_22" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_22" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_22" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_22" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>System programming and scenes</td><td><input type="radio" name="clarity_23" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_23" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_23" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_23" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Owner training session</td><td><input type="radio" name="clarity_24" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_24" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_24" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_24" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Documentation package</td><td><input type="radio" name="clarity_25" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_25" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_25" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_25" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Ongoing support/maintenance contract</td><td><input type="radio" name="clarity_26" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_26" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_26" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_26" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>All equipment procurement</td><td><input type="radio" name="clarity_27" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_27" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_27" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_27" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+</tbody></table></div>
+<div id="s07_clarity_extras"></div>
+<button class="add-item-btn" onclick="addItem('s07_clarity_extras','Clarity Item')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Clarity Item</button>
+<button class="add-item-btn" onclick="addClarityRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Clarity Row</button>
+</div></div>
+</div>
+<div class="section-block" id="s08" data-section="s08">
+  <div class="section-header"><div class="section-number">8</div><h2 class="section-title">Utah Compliance Awareness</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Compliance items are educational reference, not legal advice.</div>
+<div class="field-group"><div class="field-group-header">Utah Compliance Reference</div><div class="field-group-body">
+<div class="table-scroll"><table class="compliance-table"><thead><tr><th style="width:25%">Item</th><th>What You Need to Know</th></tr></thead><tbody>
+<tr><td>Licensing</td><td>Low voltage wiring may be exempt from S200 licensing in some Utah jurisdictions. Any work involving line voltage (120V/240V — outlets, smart switches with neutral wire) requires S200. Complex integrations touching both should use a licensed electrician.</td></tr>
+<tr><td>Cable Standards</td><td>Cat6A is the current standard for all new data runs. It supports 10Gbps over 100 meters and is future-proof for 15–20 years. Cat5e is obsolete for new installations. Run Cat6A even where WiFi seems sufficient — access points need wired backhaul.</td></tr>
+<tr><td>Pre-Wire Timing</td><td>New construction low-voltage wiring must happen during rough-in phase, coordinated with the electrician for shared pathways. Missing the pre-wire window means costly retrofit after drywall — 3–5x more expensive.</td></tr>
+<tr><td>PoE Cameras</td><td>Power over Ethernet cameras are powered through the Cat6A cable, eliminating separate power. This is the standard modern approach. Each camera needs one Cat6A home run to the NVR or network switch.</td></tr>
+<tr><td>WiFi Design</td><td>Utah homes with stucco exterior (metal lath blocks WiFi), multiple floors, or large footprints need enterprise-grade access points with wired backhaul — dramatically better than consumer mesh systems.</td></tr>
+<tr><td>Winter Cameras</td><td>Outdoor cameras must handle Utah temperature extremes (−20°F to 100°F+), snow buildup, and condensation. Use cameras rated for the full range. Position to avoid direct snow and ice accumulation on the lens.</td></tr>
+<tr><td>Smart Home Security</td><td>Every smart device is a potential network vulnerability. Use VLAN segmentation for IoT devices, strong unique passwords, and regular firmware updates. A managed network switch enables proper security configuration.</td></tr>
+</tbody></table></div>
+<div id="s08_compliance_extras"></div>
+<button class="add-item-btn" onclick="addItem('s08_compliance_extras','Compliance Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Compliance Note</button></div></div>
+</div>
+<div class="section-block" id="s09" data-section="s09">
+  <div class="section-header"><div class="section-number">9</div><h2 class="section-title">Photo Documentation</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Photos document existing infrastructure, cable routing access, camera sight lines, and speaker/TV locations. For new construction, photos of rough-in are essential before drywall covers everything.</div>
+<div class="field-group"><div class="field-group-header">Required Photos</div><div class="field-group-body">
+<div class="photo-checklist">
+<div class="photo-item"><input type="checkbox" data-field="photo_01"><span>Structured wiring panel or proposed location</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_02"><span>Existing network equipment (router, switches, modem)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_03"><span>Attic access and routing pathways</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_04"><span>Basement or crawlspace routing pathways</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_05"><span>Each proposed camera location (exterior)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_06"><span>Camera sight lines (what each camera will see)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_07"><span>Each TV wall location</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_08"><span>Proposed speaker locations (ceiling or wall)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_09"><span>Home theater or media room</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_10"><span>Smart switch locations (existing switches to replace)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_11"><span>Thermostat location and wiring</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_12"><span>Motorized shade window locations</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_13"><span>WiFi dead zone areas</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_14"><span>Exterior wall material (for WiFi penetration assessment)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_15"><span>Doorbell location and wiring</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_16"><span>Existing security panel (if applicable)</span></div>
+</div>
+<div id="s09_photo_extras"></div>
+<button class="add-item-btn" onclick="addPhotoItem()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Photo Item</button>
+<div id="s09_extras"></div>
+<button class="add-item-btn" onclick="addItem('s09_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button></div></div>
+</div>
+<div class="section-block" id="s10" data-section="s10">
+  <div class="section-header"><div class="section-number">10</div><h2 class="section-title">Signatures &amp; Verification</h2></div>
+<div class="field-group"><div class="field-group-header">Data Collector</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit"><div class="field-label">Collector Name</div><div class="helper-text">Person who collected the data on-site.</div><textarea data-field="sig_collector_name" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea></div></div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Company</div><div class="helper-text">Technology integration company they represent.</div><textarea data-field="sig_collector_company" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea></div>
+<div class="field-unit"><div class="field-label">License / Certifications</div><div class="helper-text">S200 if line voltage, or technology certifications (Control4, BICSI, etc.).</div><textarea data-field="sig_collector_dopl" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea></div></div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Data Collector Signature</div></div>
+<div class="field-unit"><div class="field-label">Date</div><div class="helper-text">Date of collection.</div><input type="date" data-field="sig_collector_date"></div></div>
+<div id="s10_coll_extras"></div>
+<button class="add-item-btn" onclick="addItem('s10_coll_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button></div></div>
+<div class="field-group"><div class="field-group-header">Homeowner Acknowledgment</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit"><div class="field-label">Homeowner Name</div><div class="helper-text">Homeowner acknowledging data accuracy.</div><textarea data-field="sig_ho_name" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea></div></div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Homeowner Signature</div></div>
+<div class="field-unit"><div class="field-label">Date</div><div class="helper-text">Date of acknowledgment.</div><input type="date" data-field="sig_ho_date"></div></div>
+<div id="s10_ho_extras"></div>
+<button class="add-item-btn" onclick="addItem('s10_ho_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button></div></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> GPS coordinates and timestamp captured automatically on save. Smart home documentation including network diagrams, device lists, and passwords is critical for future maintenance and troubleshooting.</div>
+</div>
+</div>
+<footer class="document-footer">
+  <span>Low Voltage &amp; Smart Home (G-06) Field Data Collection v1.0</span>
+  <span>UtahBidScopes.com</span>
+  <span>&copy; 2026 Utah Home and Garden Ltd Co.</span>
+</footer>
+<div class="export-overlay" id="exportOverlay">
+  <div class="export-panel">
+    <div class="export-title">Save &amp; Export</div>
+    <div class="export-subtitle" id="exportSummary">Completeness summary loading...</div>
+    <div class="gap-list" id="gapList" style="display:none"></div>
+    <div class="export-option" onclick="saveJSON()">
+      <div class="export-icon json">{ }</div>
+      <div class="export-text"><h3>Save Project Data (.ubsfield)</h3><p>Structured data file. Reload anytime to continue.</p></div>
+    </div>
+    <div class="export-option" onclick="exportPDF()">
+      <div class="export-icon pdf">PDF</div>
+      <div class="export-text"><h3>Export as PDF</h3><p>Clean, print-ready PDF with all fields and helper text.</p></div>
+    </div>
+    <button class="export-cancel" onclick="closeExport()">Cancel</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+function autoGrow(e){var t=e.target||e;t.style.height='auto';t.style.height=t.scrollHeight+'px';}
+document.addEventListener('input',function(e){if(e.target.tagName==='TEXTAREA'){autoGrow(e);}});
+document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('textarea').forEach(function(ta){if(ta.value) autoGrow({target:ta});});});
+
+var helpersOn=false;
+function toggleHelpers(){helpersOn=!helpersOn;document.body.classList.toggle('helpers-visible',helpersOn);document.getElementById('helperBtn').textContent=helpersOn?'Hide Helpers':'Show Helpers';document.getElementById('helperBtn').classList.toggle('active',helpersOn);}
+
+function updateProgress(){
+  var sections=document.querySelectorAll('.section-block');var bar=document.getElementById('progressBar');bar.innerHTML='';var total=0,filled=0;
+  sections.forEach(function(sec){var inputs=sec.querySelectorAll('input[data-field],select[data-field],textarea[data-field]');var secFilled=false;
+    inputs.forEach(function(i){if(i.type==='checkbox'||i.type==='radio'){if(i.checked){secFilled=true;filled++;}total++;}else if(i.tagName==='SELECT'){total++;if(i.selectedIndex>0){secFilled=true;filled++;}}else{total++;if(i.value&&i.value.trim()){secFilled=true;filled++;}}});
+    var pip=document.createElement('div');pip.className='progress-pip'+(secFilled?' filled':'');bar.appendChild(pip);});
+  var pct=total?Math.round(filled/total*100):0;document.getElementById('progressText').textContent=pct+'%';
+}
+document.addEventListener('input',updateProgress);document.addEventListener('change',updateProgress);setTimeout(updateProgress,500);
+
+function showToast(msg,type){var t=document.getElementById('toast');t.textContent=msg;t.className='toast '+type;setTimeout(function(){t.className='toast';},3000);}
+
+var addedCount=0;
+function addItem(containerId,label){addedCount++;var id=addedCount;var c=document.getElementById(containerId);var div=document.createElement('div');div.className='added-item';var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;';var mid=document.createElement('div');mid.style.flex='1';var lbl=document.createElement('div');lbl.className='field-label';lbl.textContent='Custom '+label;var ta=document.createElement('textarea');ta.setAttribute('data-field','added_'+containerId+'_'+id);ta.placeholder=label+' details';ta.rows=2;ta.style.cssText='resize:vertical;min-height:40px;width:100%;';ta.addEventListener('input',autoGrow);var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};mid.appendChild(lbl);mid.appendChild(ta);wrap.appendChild(mid);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();}
+
+function addScopeRow(tableId,extrasId){addedCount++;var id=addedCount;var c=document.getElementById(extrasId);var div=document.createElement('div');div.className='added-item';var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;';var chk=document.createElement('input');chk.type='checkbox';chk.setAttribute('data-field','added_scope_'+id+'_chk');chk.style.cssText='width:auto;accent-color:var(--copper);margin-top:12px;';var mid=document.createElement('div');mid.style.flex='1';var lbl=document.createElement('div');lbl.className='field-label';lbl.textContent='Custom Scope Item';var ta1=document.createElement('textarea');ta1.setAttribute('data-field','added_scope_'+id+'_item');ta1.placeholder='Scope item description';ta1.rows=1;ta1.style.cssText='margin-bottom:6px;resize:vertical;min-height:30px;width:100%;';ta1.addEventListener('input',autoGrow);var ta2=document.createElement('textarea');ta2.setAttribute('data-field','added_scope_'+id+'_note');ta2.placeholder='Notes / specifications';ta2.rows=2;ta2.style.cssText='resize:vertical;min-height:40px;width:100%;';ta2.addEventListener('input',autoGrow);var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};mid.appendChild(lbl);mid.appendChild(ta1);mid.appendChild(ta2);wrap.appendChild(chk);wrap.appendChild(mid);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();}
+
+function addRespRow(){addedCount++;var name='added_resp_'+addedCount;var c=document.getElementById('s06_resp_extras');var div=document.createElement('div');div.className='added-item';var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;flex-wrap:wrap;';var ta=document.createElement('textarea');ta.setAttribute('data-field',name+'_item');ta.placeholder='Responsibility item';ta.rows=1;ta.style.cssText='flex:1;min-width:200px;resize:vertical;min-height:30px;';ta.addEventListener('input',autoGrow);var radios='<label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="contractor" style="width:auto;accent-color:var(--copper);"> Contractor</label><label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="owner" style="width:auto;accent-color:var(--copper);"> Owner</label><label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="shared" style="width:auto;accent-color:var(--copper);"> Shared</label>';var radioWrap=document.createElement('div');radioWrap.style.cssText='display:flex;gap:8px;align-items:center;';radioWrap.innerHTML=radios;var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.onclick=function(){div.remove();updateProgress();};wrap.appendChild(ta);wrap.appendChild(radioWrap);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();}
+
+function addClarityRow(){addedCount++;var name='added_clarity_'+addedCount;var c=document.getElementById('s07_clarity_extras');var div=document.createElement('div');div.className='added-item';var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;flex-wrap:wrap;';var ta=document.createElement('textarea');ta.setAttribute('data-field',name+'_item');ta.placeholder='Scope item';ta.rows=1;ta.style.cssText='flex:1;min-width:200px;resize:vertical;min-height:30px;';ta.addEventListener('input',autoGrow);var radios='<label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="included" style="width:auto;accent-color:var(--copper);"> Incl.</label><label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="excluded" style="width:auto;accent-color:var(--copper);"> Excl.</label><label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="owner" style="width:auto;accent-color:var(--copper);"> Owner</label><label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="change_order" style="width:auto;accent-color:var(--copper);"> C.O.</label>';var radioWrap=document.createElement('div');radioWrap.style.cssText='display:flex;gap:8px;align-items:center;flex-wrap:wrap;';radioWrap.innerHTML=radios;var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.onclick=function(){div.remove();updateProgress();};wrap.appendChild(ta);wrap.appendChild(radioWrap);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();}
+
+function addPhotoItem(){addedCount++;var id=addedCount;var c=document.getElementById('s09_photo_extras');var div=document.createElement('div');div.className='added-item';var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;';var chk=document.createElement('input');chk.type='checkbox';chk.setAttribute('data-field','added_photo_'+id+'_chk');chk.style.cssText='width:auto;accent-color:var(--copper);margin-top:8px;';var ta=document.createElement('textarea');ta.setAttribute('data-field','added_photo_'+id+'_desc');ta.placeholder='Photo description';ta.rows=1;ta.style.cssText='flex:1;resize:vertical;min-height:34px;overflow:hidden;';ta.addEventListener('input',autoGrow);var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};wrap.appendChild(chk);wrap.appendChild(ta);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();}
+
+function clearAll(){if(!confirm('Clear all fields? This cannot be undone.'))return;document.querySelectorAll('input[data-field],select[data-field],textarea[data-field]').forEach(function(el){if(el.type==='checkbox'||el.type==='radio')el.checked=false;else if(el.tagName==='SELECT')el.selectedIndex=0;else el.value='';});document.querySelectorAll('input[type="radio"]').forEach(function(el){el.checked=false;});document.querySelectorAll('.added-item').forEach(function(el){el.remove();});updateProgress();showToast('All fields cleared','success');}
+
+function getFilenameBase(){var addr=document.querySelector('[data-field="property_address"]');var dt=document.querySelector('[data-field="doc_date"]');var base='UBS-G06';if(addr&&addr.value&&addr.value.trim())base+='-'+addr.value.trim().replace(/[^a-zA-Z0-9]/g,'_').substring(0,30);if(dt&&dt.value)base+='-'+dt.value;return base;}
+
+function buildGaps(){
+  var gaps=[];
+  var chk=function(fid,msg){var el=document.querySelector('[data-field="'+fid+'"]');if(!el)return;if(el.tagName==='SELECT'){if(el.selectedIndex<=0)gaps.push(msg);}else if(!el.value||!el.value.trim())gaps.push(msg);};
+  chk('property_address','Property address not captured — document cannot be linked to a specific property.');
+  chk('project_type','Project type not captured — cannot determine new construction pre-wire vs. retrofit approach. This dramatically affects cost (pre-wire is 3–5x cheaper than retrofit).');
+  chk('smart_scope','Smart home scope not captured — cannot determine which systems are included (network, security, audio, automation).');
+  chk('sqft','Home square footage not captured — cannot estimate WiFi access point count, Cat6A drop count, or system complexity.');
+  chk('num_floors','Number of floors not captured — cannot determine vertical cable routing needs or WiFi AP placement per floor.');
+  chk('platform','Smart home platform not captured — cannot verify device compatibility or recommend equipment. Platform choice affects entire system design.');
+  chk('current_wifi','Current WiFi equipment not captured — cannot determine if network upgrade is needed.');
+  chk('wifi_dead_zones','WiFi dead zone status not captured — cannot determine WiFi access point count or placement.');
+  chk('existing_lv','Existing low-voltage infrastructure not captured — cannot determine what can be reused vs. new cable runs needed.');
+  chk('panel_location','Structured wiring panel location not captured — cannot plan cable routing or equipment placement.');
+  chk('attic_access','Attic access status not captured — critical for retrofit cable routing planning.');
+  chk('basement_access','Basement/crawlspace access not captured — affects retrofit cable routing options.');
+  chk('wall_type','Wall construction type not captured — affects cable routing difficulty and WiFi signal penetration.');
+  chk('ext_wall','Exterior wall material not captured — affects WiFi penetration and exterior camera mounting.');
+  chk('camera_count','Security camera count not captured — cannot determine Cat6A runs, NVR storage, or PoE switch sizing for cameras.');
+  chk('recording_type','Recording type not captured — cannot determine NVR equipment or cloud subscription scope.');
+  chk('audio_zones','Audio zone count not captured — cannot determine speaker wire runs, amplifier channels, or equipment scope.');
+  chk('tv_locations','TV location count not captured — cannot determine Cat6A, HDMI, and power pre-wire scope.');
+  chk('budget_range','Budget range not captured — scope recommendations cannot be calibrated to budget.');
+  var scopeIds=["scope_a","scope_b","scope_c","scope_d","scope_e"];
+  var scopeNames=["Network Infrastructure","Security & Cameras","Audio / Video","Automation & Control","Completion & Training"];
+  scopeIds.forEach(function(sid,idx){var checks=document.querySelectorAll('[data-field^="'+sid+'_"][data-field$="_chk"]:checked');if(checks.length===0)gaps.push('No scope items checked in '+scopeNames[idx]+' — entire section will be excluded from bid scope.');});
+  return gaps;
+}
+
+function openExport(){
+  var gaps=buildGaps();var summary=document.getElementById('exportSummary');var gl=document.getElementById('gapList');
+  if(gaps.length===0){summary.textContent='All critical fields captured. Ready for AI processing.';gl.style.display='none';}
+  else{summary.textContent=gaps.length+' gap'+(gaps.length>1?'s':'')+' detected. The AI will mark affected sections TBD:';gl.innerHTML=gaps.map(function(g){return '\u26A0 '+g;}).join('<br>');gl.style.display='block';}
+  document.getElementById('exportOverlay').classList.add('show');
+}
+function closeExport(){document.getElementById('exportOverlay').classList.remove('show');}
+
+function saveJSON(){
+  var data={version:'1.0',trade:'Low Voltage & Smart Home (G-06)',timestamp:new Date().toISOString(),fields:{},radioGroups:{},addedItems:{}};
+  if(navigator.geolocation){try{navigator.geolocation.getCurrentPosition(function(pos){data.gps={lat:pos.coords.latitude,lng:pos.coords.longitude,accuracy:pos.coords.accuracy};});}catch(e){}}
+  document.querySelectorAll('input[data-field],select[data-field],textarea[data-field]').forEach(function(el){var f=el.getAttribute('data-field');if(el.type==='checkbox')data.fields[f]=el.checked;else if(el.type==='radio'){if(el.checked)data.fields[f]=el.value;}else if(el.tagName==='SELECT')data.fields[f]={selectedIndex:el.selectedIndex,value:el.value};else data.fields[f]=el.value;});
+  document.querySelectorAll('input[type="radio"]:checked').forEach(function(el){if(el.name)data.radioGroups[el.name]=el.value;});
+  document.querySelectorAll('[id$="_extras"]').forEach(function(container){if(container.children.length>0){var items=[];container.querySelectorAll('.added-item').forEach(function(item){var inputs={};item.querySelectorAll('input,textarea,select').forEach(function(inp){var f=inp.getAttribute('data-field')||inp.name||'';if(inp.type==='checkbox')inputs[f]=inp.checked;else if(inp.type==='radio'){if(inp.checked)inputs[f]=inp.value;}else inputs[f]=inp.value;});items.push(inputs);});if(items.length)data.addedItems[container.id]=items;}});
+  var fn=getFilenameBase()+'.ubsfield';var jsonStr=JSON.stringify(data,null,2);closeExport();downloadFile(jsonStr,fn);
+}
+
+function downloadFile(jsonStr,fn){
+  var isMobile=/Android|iPhone|iPad|iPod|Samsung/i.test(navigator.userAgent)||window.innerWidth<768;
+  if(!isMobile){try{var blob=new Blob([jsonStr],{type:'application/json'});var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url);},1000);showToast('Saved: '+fn,'success');return;}catch(e){}}
+  mobileSave(jsonStr,fn);
+}
+
+function mobileSave(jsonStr,fn){
+  if(navigator.share&&navigator.canShare){try{var file=new File([jsonStr],fn,{type:'application/json'});if(navigator.canShare({files:[file]})){navigator.share({files:[file],title:'UtahBidScopes Field Data'}).then(function(){showToast('Shared successfully','success');}).catch(function(){mobileSaveFallback(jsonStr,fn);});return;}}catch(e){}}
+  mobileSaveFallback(jsonStr,fn);
+}
+
+function mobileSaveFallback(jsonStr,fn){
+  try{var a=document.createElement('a');a.href='data:application/json;charset=utf-8,'+encodeURIComponent(jsonStr);a.download=fn;a.style.display='none';document.body.appendChild(a);a.click();document.body.removeChild(a);showToast('Saved: '+fn,'success');return;}catch(e){}
+  var w=window.open('','_blank');
+  if(w){w.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+fn+'</title><style>*{margin:0;padding:0;box-sizing:border-box;}body{font-family:-apple-system,sans-serif;padding:20px;background:#f5f7f9;}.header{background:#3b82b6;color:#fff;padding:16px 20px;border-radius:8px 8px 0 0;font-weight:600;font-size:16px;}.actions{background:#fff;padding:16px 20px;border-bottom:1px solid #e0e0e0;display:flex;gap:10px;flex-wrap:wrap;}.btn{padding:12px 24px;border:none;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer;flex:1;min-width:140px;text-align:center;}.btn-copy{background:#3b82b6;color:#fff;}.btn-copy:active{background:#2a6a9a;}.btn-email{background:#4d5d6b;color:#fff;}.btn-email:active{background:#3a4a58;}.msg{padding:12px 20px;background:#e8f5e9;color:#2e7d32;font-size:14px;display:none;font-weight:500;}.instructions{background:#fff;padding:16px 20px;font-size:13px;color:#666;border-bottom:1px solid #e0e0e0;}.instructions b{color:#333;}.data{background:#fff;padding:16px 20px;border-radius:0 0 8px 8px;overflow:auto;max-height:50vh;}pre{font-size:11px;white-space:pre-wrap;word-break:break-all;color:#333;user-select:all;-webkit-user-select:all;}</style></head><body><div class="header">\u2705 '+fn+'</div><div class="actions"><button class="btn btn-copy" onclick="copyData()">\uD83D\uDCCB Copy to Clipboard</button><button class="btn btn-email" onclick="emailData()">\uD83D\uDCE7 Email to Myself</button></div><div class="msg" id="msg">Copied! Paste into a file and save as .ubsfield</div><div class="instructions"><b>Samsung users:</b> Tap <b>Copy</b> above, then paste into Notes, Google Drive, or an email. The file extension should be <b>.ubsfield</b>. Or use <b>Email</b> to send it to yourself.</div><div class="data"><pre id="jsonData">'+jsonStr.replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</pre></div><script>function copyData(){var t=document.getElementById("jsonData").textContent;navigator.clipboard.writeText(t).then(function(){document.getElementById("msg").style.display="block";setTimeout(function(){document.getElementById("msg").style.display="none";},3000);}).catch(function(){var r=document.createRange();r.selectNode(document.getElementById("jsonData"));window.getSelection().removeAllRanges();window.getSelection().addRange(r);document.execCommand("copy");document.getElementById("msg").style.display="block";});}function emailData(){var t=document.getElementById("jsonData").textContent;var s="UtahBidScopes Field Data - Low Voltage & Smart Home";var b=encodeURIComponent(t);window.location.href="mailto:?subject="+encodeURIComponent(s)+"&body="+b;}<\/script></body></html>');w.document.close();showToast('Save page opened — copy or email your data','success');}
+  else{navigator.clipboard.writeText(jsonStr).then(function(){showToast('Data copied to clipboard — paste into a file and save as .ubsfield','success');}).catch(function(){showToast('Please allow popups for this site and try again','error');});}
+}
+
+function exportPDF(){closeExport();document.body.classList.add('helpers-visible');setTimeout(function(){try{window.print();}catch(e){showToast('Use your browser\'s Share or Print option to save as PDF','error');}},500);}
+
+function loadFromFile(event){
+  var file=event.target.files[0];if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(e){
+    try{
+      var data=JSON.parse(e.target.result);
+      if(data.fields){Object.keys(data.fields).forEach(function(f){var el=document.querySelector('[data-field="'+f+'"]');if(!el)return;var val=data.fields[f];if(el.type==='checkbox')el.checked=!!val;else if(el.type==='radio')el.checked=(el.value===val);else if(el.tagName==='SELECT'){if(typeof val==='object'&&val.selectedIndex!==undefined)el.selectedIndex=val.selectedIndex;else el.value=val;}else{el.value=val||'';if(el.tagName==='TEXTAREA')autoGrow({target:el});}});}
+      if(data.radioGroups){Object.keys(data.radioGroups).forEach(function(name){var radio=document.querySelector('input[type="radio"][name="'+name+'"][value="'+data.radioGroups[name]+'"]');if(radio)radio.checked=true;});}
+      if(data.addedItems){Object.keys(data.addedItems).forEach(function(containerId){var items=data.addedItems[containerId];items.forEach(function(itemData){if(containerId.indexOf('photo')>-1)addPhotoItem();else if(containerId.indexOf('scope_a_extras')>-1||containerId.indexOf('scope_b_extras')>-1||containerId.indexOf('scope_c_extras')>-1||containerId.indexOf('scope_d_extras')>-1){var tableId=containerId.replace('_extras','');addScopeRow(tableId,containerId);}else if(containerId==='s06_resp_extras')addRespRow();else if(containerId==='s07_clarity_extras')addClarityRow();else{var lbl=containerId.replace(/_extras$/,'').replace(/^s\d+_/,'');addItem(containerId,lbl||'Item');}var container=document.getElementById(containerId);if(container&&container.lastElementChild){var lastItem=container.lastElementChild;Object.keys(itemData).forEach(function(f){var inp=lastItem.querySelector('[data-field="'+f+'"]')||lastItem.querySelector('[name="'+f+'"]');if(!inp){lastItem.querySelectorAll('input,textarea,select').forEach(function(el){var df=el.getAttribute('data-field')||el.name||'';if(df&&df===f)inp=el;});}if(inp){if(inp.type==='checkbox')inp.checked=!!itemData[f];else if(inp.type==='radio')inp.checked=(inp.value===itemData[f]);else{inp.value=itemData[f]||'';if(inp.tagName==='TEXTAREA')autoGrow({target:inp});}}});}});});}
+      updateProgress();showToast('Loaded: '+file.name,'success');
+    }catch(err){showToast('Error loading file: '+err.message,'error');}
+  };
+  reader.readAsText(file);event.target.value='';
+}
+
+window.addEventListener('scroll',function(){var sections=document.querySelectorAll('.section-block');var links=document.querySelectorAll('.section-nav a');var current='';sections.forEach(function(s){if(window.scrollY>=s.offsetTop-120)current=s.id;});links.forEach(function(l){l.classList.toggle('active',l.getAttribute('href')==='#'+current);});});
+</script>
+</body></html>

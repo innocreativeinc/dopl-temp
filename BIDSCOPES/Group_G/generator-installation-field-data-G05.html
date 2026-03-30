@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Utah Bid Scopes — Generator Installation (G-05) Field Data Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--warmblack:#3a4a58;--charcoal:#4d5d6b;--walnut:#3d454d;--copper:#3b82b6;--copper-light:#5a9fd4;--copper-glow:rgba(59,130,182,0.08);--cream:#f5f7f9;--warm-white:#ffffff;--sand:#e8ecf0;--sand-light:#f0f3f6;--stone:#b8c4ce;--text-primary:#2c3338;--text-secondary:#5f6b73;--text-helper:#8b959e;--field-bg:#ffffff;--field-border:#d1d7dd;--section-divider:#e8ecf0;--alert-bg:#f0f6fc;--alert-border:#3b82b6;}
+@media print{.no-print{display:none!important;}.helper-text{display:block!important;font-size:8pt;color:#666;}.document-header,.field-group-header,.ai-note,.photo-item,.document-footer{-webkit-print-color-adjust:exact;print-color-adjust:exact;}.add-item-btn,.remove-row-btn,.remove-item-btn{display:none!important;}.toast,.export-overlay{display:none!important;}}
+*{margin:0;padding:0;box-sizing:border-box;}body{font-family:'IBM Plex Sans',sans-serif;font-weight:400;font-size:14px;line-height:1.55;color:var(--text-primary);background:var(--sand-light);}
+.document-container{max-width:900px;margin:0 auto;background:var(--warm-white);box-shadow:0 2px 40px rgba(0,0,0,0.08);}
+.document-header{background:var(--warm-white);color:var(--text-primary);padding:40px 48px 36px;position:relative;overflow:hidden;border-bottom:3px solid var(--copper);}.document-header::before{content:'';position:absolute;top:0;right:0;width:260px;height:100%;background:linear-gradient(135deg,transparent 40%,rgba(59,130,182,0.04));pointer-events:none;}
+.brand-line{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--copper);margin-bottom:14px;}
+.document-title{font-family:'DM Serif Display',serif;font-size:32px;font-weight:400;line-height:1.2;color:var(--copper);margin-bottom:8px;}
+.document-subtitle{font-size:14px;font-weight:300;color:var(--text-secondary);max-width:520px;}
+.doc-id-strip{display:flex;gap:24px;margin-top:20px;padding-top:16px;border-top:1px solid var(--section-divider);flex-wrap:wrap;}
+.doc-id-item{font-family:'IBM Plex Mono',monospace;font-size:11px;flex-shrink:0;}.doc-id-item:last-child{flex:1;}
+.doc-id-item label{color:var(--text-secondary);display:block;margin-bottom:2px;}
+.doc-id-item input{color:var(--text-primary);background:transparent;border:none;border-bottom:1px solid var(--field-border);font-family:inherit;font-size:inherit;padding:2px 0;width:140px;outline:none;}.doc-id-item:last-child input{width:100%;}.doc-id-item input::placeholder{color:var(--text-helper);}.doc-id-item input:focus{border-bottom-color:var(--copper);}
+.toolbar{position:sticky;top:0;z-index:100;background:var(--warm-white);border-bottom:1px solid var(--section-divider);padding:8px 24px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.tb{font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;padding:6px 14px;border:1px solid var(--field-border);border-radius:4px;background:var(--warm-white);color:var(--text-secondary);cursor:pointer;transition:all 0.15s;white-space:nowrap;}.tb:hover{border-color:var(--copper);color:var(--copper);}.tb.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.tb-save{background:var(--copper);color:#fff;border-color:var(--copper);display:flex;align-items:center;gap:6px;}.tb-save:hover{background:#2d6da0;}
+.progress-bar{display:flex;gap:3px;align-items:center;margin-left:auto;}.progress-pip{width:8px;height:8px;border-radius:50%;background:var(--sand);transition:background 0.3s;}.progress-pip.filled{background:var(--copper);}.progress-text{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--stone);margin-left:6px;}
+.section-nav{position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:4px;max-height:80vh;overflow-y:auto;}.section-nav a{display:block;width:28px;height:28px;border-radius:50%;background:var(--warm-white);border:1px solid var(--section-divider);color:var(--text-secondary);font-size:10px;font-weight:600;text-align:center;line-height:28px;text-decoration:none;transition:all 0.15s;}.section-nav a:hover,.section-nav a.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.content-area{padding:0 48px 48px;}.section-block{padding-top:32px;}
+.section-header{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--copper);margin-bottom:20px;}
+.section-number{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--copper);background:var(--copper-glow);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.section-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--charcoal);}
+.field-group{margin-bottom:24px;border:1px solid var(--section-divider);border-radius:6px;overflow:hidden;}
+.field-group-header{background:var(--copper);color:#fff;padding:10px 16px;font-weight:600;font-size:13px;letter-spacing:0.3px;}
+.field-group-body{padding:16px;}.field-row{display:flex;gap:16px;margin-bottom:12px;}.field-unit{flex:1;min-width:0;}
+.field-label{font-size:12px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:4px;}
+.helper-text{display:none;font-size:11px;color:var(--text-helper);margin-top:2px;font-style:italic;}.helpers-visible .helper-text{display:block;}
+input,select,textarea{width:100%;padding:8px 10px;font-family:'IBM Plex Sans',sans-serif;font-size:13px;border:1px solid var(--field-border);border-radius:4px;background:var(--field-bg);color:var(--text-primary);transition:border-color 0.15s,box-shadow 0.15s;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--copper);box-shadow:0 0 0 3px rgba(59,130,182,0.1);}textarea{resize:vertical;min-height:60px;}
+.photo-checklist{display:grid;grid-template-columns:1fr 1fr;gap:10px;}.photo-item{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;background:var(--cream);border-radius:5px;border:1px solid var(--section-divider);}.photo-item input[type="checkbox"]{accent-color:var(--copper);margin-top:3px;width:auto;}
+.ai-note{background:var(--alert-bg);border-left:3px solid var(--alert-border);padding:10px 14px;margin:12px 0;border-radius:0 5px 5px 0;font-size:12px;color:var(--text-secondary);}.ai-note strong{color:var(--copper);font-size:11px;text-transform:uppercase;letter-spacing:0.5px;}
+.scope-table{width:100%;border-collapse:collapse;font-size:13px;}.scope-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}.scope-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}.scope-table tr:hover{background:var(--copper-glow);}.scope-table input[type="checkbox"]{accent-color:var(--copper);width:auto;}.scope-table textarea{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-height:30px;resize:vertical;overflow:hidden;}
+.resp-table{width:100%;border-collapse:collapse;font-size:13px;}.resp-table th{text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}.resp-table th:first-child{text-align:left;}.resp-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}.resp-table td:not(:first-child){text-align:center;}.resp-table input[type="radio"]{accent-color:var(--copper);width:auto;}
+.clarity-table{width:100%;border-collapse:collapse;font-size:13px;}.clarity-table th{text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}.clarity-table th:first-child{text-align:left;}.clarity-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}.clarity-table td:not(:first-child){text-align:center;}.clarity-table input[type="radio"]{accent-color:var(--copper);width:auto;}
+.compliance-table{width:100%;border-collapse:collapse;font-size:12px;}.compliance-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}.compliance-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}.compliance-table td:first-child{font-weight:600;width:25%;color:var(--charcoal);}
+.add-item-btn{display:flex;align-items:center;gap:6px;margin-top:12px;padding:8px 16px;font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;color:var(--copper);background:transparent;border:1px dashed var(--copper);border-radius:5px;cursor:pointer;transition:all 0.15s;width:100%;justify-content:center;}.add-item-btn:hover{background:var(--copper-glow);border-style:solid;}.add-item-btn svg{width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2;}
+.remove-row-btn,.remove-item-btn{background:none;border:none;color:#c0392b;cursor:pointer;font-size:16px;padding:2px 6px;opacity:0.4;transition:opacity 0.15s;line-height:1;}.remove-row-btn:hover,.remove-item-btn:hover{opacity:1;}
+.added-item{border:1px solid var(--section-divider);border-radius:5px;padding:14px 16px;margin-top:10px;background:var(--cream);position:relative;animation:slideIn 0.2s ease;}
+@keyframes slideIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+.sig-line{border-bottom:1px solid var(--charcoal);min-height:36px;margin:8px 0 4px;width:100%;}.sig-label{font-size:10px;color:var(--text-helper);text-transform:uppercase;letter-spacing:0.5px;}
+.export-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;justify-content:center;align-items:center;}.export-overlay.show{display:flex;}
+.export-panel{background:#fff;border-radius:10px;padding:32px;max-width:480px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.3);max-height:90vh;overflow-y:auto;}
+.export-title{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:8px;}.export-subtitle{font-size:13px;color:var(--text-secondary);margin-bottom:20px;}
+.gap-list{max-height:180px;overflow-y:auto;font-size:12px;color:#c0392b;margin:8px 0 16px;padding:8px;background:#fef6f6;border-radius:5px;}
+.export-option{display:flex;gap:14px;padding:14px;border:1px solid var(--section-divider);border-radius:8px;cursor:pointer;transition:all 0.15s;margin-bottom:10px;}.export-option:hover{border-color:var(--copper);background:var(--copper-glow);}
+.export-icon{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0;}.export-icon.json{background:#e8f5e9;color:#2e7d32;}.export-icon.pdf{background:#fce4ec;color:#c62828;}
+.export-text h3{font-size:14px;margin-bottom:2px;}.export-text p{font-size:12px;color:var(--text-secondary);}
+.export-cancel{width:100%;padding:10px;border:1px solid var(--section-divider);border-radius:6px;background:transparent;color:var(--text-secondary);cursor:pointer;font-size:13px;margin-top:6px;}
+.toast{position:fixed;bottom:24px;right:24px;padding:12px 20px;border-radius:6px;color:#fff;font-size:13px;font-weight:500;z-index:300;animation:slideIn 0.3s ease;display:none;}.toast.success{background:#2e7d32;display:block;}.toast.error{background:#c62828;display:block;}
+.document-footer{padding:24px 48px;background:var(--cream);color:var(--text-secondary);font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:2px solid var(--copper);}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px;}.table-scroll table{min-width:600px;}
+@media(max-width:768px){.table-scroll{margin:0 -8px;padding:0 8px;}.table-scroll table{min-width:500px;}.field-unit{min-width:100%;}td select{font-size:12px;padding:6px 4px;}.document-header{padding:28px 24px 24px;}.document-title{font-size:24px;}.content-area{padding:0 16px 32px;}.field-row{flex-direction:column;}.photo-checklist{grid-template-columns:1fr;}.section-nav{display:none;}.document-footer{flex-direction:column;padding:20px 24px;}.doc-id-strip{gap:16px;}.doc-id-item input{width:120px;}.scope-table,.resp-table,.clarity-table,.compliance-table{font-size:11px;}}
+</style></head>
+<body><div class="document-container" id="docContainer">
+<header class="document-header">
+  <div class="brand-line">UtahBidScopes™ by UtahHomeandGarden.com</div>
+  <h1 class="document-title">Generator Installation — Field Data Collection</h1>
+  <p class="document-subtitle">Category G-05 | Utah License: S200 / S210. Standby generators, portable generator hookups, and backup power systems.</p>
+  <div class="doc-id-strip">
+    <div class="doc-id-item"><label>DOC ID</label><div class="helper-text">Auto-assigned or use your tracking system.</div><input type="text" data-field="doc_id" placeholder="UBS-G05-XXXX"></div>
+    <div class="doc-id-item"><label>DATE</label><div class="helper-text">Date of on-site data collection.</div><input type="date" data-field="doc_date"></div>
+    <div class="doc-id-item"><label>COLLECTOR</label><div class="helper-text">Person collecting data on-site.</div><input type="text" data-field="collector_name" placeholder="Name"></div>
+  </div>
+</header>
+<div class="toolbar no-print">
+  <button class="tb" onclick="toggleHelpers()" id="helperBtn">Show Helpers</button>
+  <button class="tb" onclick="document.getElementById('loadInput').click()">Load File</button>
+  <input type="file" id="loadInput" accept=".ubsfield" style="display:none" onchange="loadFromFile(event)">
+  <button class="tb tb-save" onclick="openExport()">💾 Save &amp; Export</button>
+  <button class="tb" onclick="clearAll()">Clear All</button>
+  <div class="progress-bar" id="progressBar"></div>
+  <span class="progress-text" id="progressText">0%</span>
+</div>
+<nav class="section-nav no-print">
+  <a href="#s01" title="Section 1">1</a>
+  <a href="#s02" title="Section 2">2</a>
+  <a href="#s03" title="Section 3">3</a>
+  <a href="#s04" title="Section 4">4</a>
+  <a href="#s05" title="Section 5">5</a>
+  <a href="#sA" title="Section A">A</a>
+  <a href="#sB" title="Section B">B</a>
+  <a href="#sC" title="Section C">C</a>
+  <a href="#sD" title="Section D">D</a>
+  <a href="#sE" title="Section E">E</a>
+  <a href="#s06" title="Section 6">6</a>
+  <a href="#s07" title="Section 7">7</a>
+  <a href="#s08" title="Section 8">8</a>
+  <a href="#s09" title="Section 9">9</a>
+  <a href="#s10" title="Section 10">10</a>
+</nav>
+<div class="content-area">
+<div class="section-block" id="s01" data-section="s01">
+  <div class="section-header"><div class="section-number">1</div><h2 class="section-title">Homeowner &amp; Project Overview</h2></div>
+<div class="field-group"><div class="field-group-header">Homeowner Contact</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Homeowner Name(s)</div>
+  <div class="helper-text">All owners on title if applicable.</div>
+  <textarea data-field="ho_name" placeholder="Full name(s)" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Phone</div>
+  <div class="helper-text">Best number for scheduling. Generator installations typically take 1–2 days for electrical and a separate visit for gas line work.</div>
+  <textarea data-field="ho_phone" placeholder="(801) 555-0000" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div><div class="field-unit">
+  <div class="field-label">Email</div>
+  <div class="helper-text">Used for bid scope documents, permit updates, warranty registration, and remote monitoring setup.</div>
+  <textarea data-field="ho_email" placeholder="email@example.com" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Preferred Contact Method</div>
+  <div class="helper-text">How does the homeowner prefer to be reached?</div>
+  <select data-field="ho_contact_method"><option value="-- Select --">-- Select --</option><option value="Phone">Phone</option><option value="Text">Text</option><option value="Email">Email</option><option value="No Preference">No Preference</option></select>
+</div></div>
+<div id="s01_contact_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_contact_extras','Contact')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Contact</button></div></div>
+<div class="field-group"><div class="field-group-header">Collector Credentials</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Company Name</div>
+  <div class="helper-text">Company performing the field data collection.</div>
+  <textarea data-field="coll_company" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">DOPL License # (S200 Electrical)</div>
+  <div class="helper-text">Utah S200 Electrical license required for transfer switch and all electrical wiring.</div>
+  <textarea data-field="coll_s200" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div><div class="field-unit">
+  <div class="field-label">DOPL License # (S210 Plumbing/Gas)</div>
+  <div class="helper-text">S210 license required for gas line installation. If the installer doesn’t hold S210, they must subcontract a licensed gas contractor for the fuel line. Verify both trades are covered.</div>
+  <textarea data-field="coll_s210" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Authorized Dealer?</div>
+  <div class="helper-text">Authorized dealers typically have manufacturer training, access to parts, and can process warranty claims directly. Not required but preferred for standby generator installations.</div>
+  <select data-field="authorized_dealer"><option value="-- Select --">-- Select --</option><option value="Yes — Generac">Yes — Generac</option><option value="Yes — Kohler">Yes — Kohler</option><option value="Yes — Cummins">Yes — Cummins</option><option value="Yes — Briggs & Stratton">Yes — Briggs & Stratton</option><option value="Yes — Multiple Brands">Yes — Multiple Brands</option><option value="No — Independent Installer">No — Independent Installer</option></select>
+</div><div class="field-unit">
+  <div class="field-label">Role / Title</div>
+  <div class="helper-text">Your role on this project.</div>
+  <textarea data-field="coll_role" placeholder="e.g. Master Electrician, Generator Specialist, Estimator" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div id="s01_cred_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_cred_extras','Credential')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Credential</button></div></div>
+<div class="field-group"><div class="field-group-header">Budget &amp; Timeline</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Budget Range</div>
+  <div class="helper-text">Approximate budget. Manual transfer switch + portable hookup: $1,500–$3,000. Standby generator (essential circuits): $8,000–$15,000. Whole-house standby: $15,000–$25,000+. Gas line, pad, and permits add to the turnkey cost.</div>
+  <select data-field="budget_range"><option value="-- Select --">-- Select --</option><option value="Under $5,000">Under $5,000</option><option value="$5,000–$8,000">$5,000–$8,000</option><option value="$8,000–$12,000">$8,000–$12,000</option><option value="$12,000–$18,000">$12,000–$18,000</option><option value="$18,000–$25,000">$18,000–$25,000</option><option value="$25,000+">$25,000+</option><option value="Not Sure">Not Sure</option></select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Desired Start Window</div>
+  <div class="helper-text">When the homeowner wants installation. Standby generators can have 4–12+ week lead times for the unit. Gas line coordination with Dominion Energy adds time. Plan early — demand surges after major storms and lead times extend significantly.</div>
+  <select data-field="timeline"><option value="-- Select --">-- Select --</option><option value="ASAP">ASAP</option><option value="Within 1 Month">Within 1 Month</option><option value="Within 3 Months">Within 3 Months</option><option value="Within 6 Months">Within 6 Months</option><option value="Before Winter">Before Winter</option><option value="Flexible">Flexible</option><option value="Planning Phase">Planning Phase</option></select>
+</div></div>
+<div id="s01_budget_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_budget_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button></div></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Contact info and credentials establish chain of custody. Generator installation requires BOTH S200 (Electrical) and S210 (Gas) licenses. Verify the contractor covers both or coordinates licensed trades. GPS and timestamp on save prove on-site data collection.</div>
+</div>
+<div class="section-block" id="s02" data-section="s02">
+  <div class="section-header"><div class="section-number">2</div><h2 class="section-title">Property &amp; Electrical Service</h2></div>
+<div class="field-group"><div class="field-group-header">Property Information</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Property Address</div>
+  <div class="helper-text">Full street address.</div>
+  <textarea data-field="property_address" placeholder="Street address" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">City / Zip Code</div>
+  <div class="helper-text">Determines building department, noise ordinances, setback requirements, and utility service area.</div>
+  <textarea data-field="city_zip" placeholder="City, UT ZIP" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div><div class="field-unit">
+  <div class="field-label">County</div>
+  <div class="helper-text">Building department jurisdiction for permits (electrical and gas).</div>
+  <select data-field="county"><option value="-- Select --">-- Select --</option><option value="Salt Lake">Salt Lake</option><option value="Utah">Utah</option><option value="Davis">Davis</option><option value="Weber">Weber</option><option value="Cache">Cache</option><option value="Washington">Washington</option><option value="Iron">Iron</option><option value="Summit">Summit</option><option value="Wasatch">Wasatch</option><option value="Tooele">Tooele</option><option value="Box Elder">Box Elder</option><option value="Other">Other</option></select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Property Type</div>
+  <div class="helper-text">Affects generator placement, setbacks, and noise considerations. Rural properties may have well pumps and septic systems that require backup power. Townhomes and condos may have restricted placement options and HOA requirements.</div>
+  <select data-field="property_type"><option value="-- Select --">-- Select --</option><option value="Single-Family">Single-Family</option><option value="Townhome">Townhome</option><option value="Condo">Condo</option><option value="Multi-Family">Multi-Family</option><option value="Commercial">Commercial</option><option value="Agricultural / Rural">Agricultural / Rural</option><option value="Other">Other</option></select>
+</div><div class="field-unit">
+  <div class="field-label">Year Built</div>
+  <div class="helper-text">Older homes may have undersized electrical panels. A standby generator with an automatic transfer switch may require a panel upgrade if the existing panel is 100A or 150A.</div>
+  <textarea data-field="year_built" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div id="s02_prop_extras"></div>
+<button class="add-item-btn" onclick="addItem('s02_prop_extras','Property Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Property Detail</button></div></div>
+<div class="field-group"><div class="field-group-header">Existing Electrical Service</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Current Panel Size (Amps)</div>
+  <div class="helper-text">Main panel amperage. A whole-house standby generator with an automatic transfer switch (ATS) is installed between the utility meter and the main panel. Essential circuits backup may use a load center (sub-panel). Panel size affects ATS sizing and installation approach.</div>
+  <select data-field="panel_size"><option value="-- Select --">-- Select --</option><option value="100A">100A</option><option value="125A">125A</option><option value="150A">150A</option><option value="200A">200A</option><option value="320A">320A</option><option value="400A">400A</option><option value="Unknown">Unknown</option></select>
+</div><div class="field-unit">
+  <div class="field-label">Panel Brand</div>
+  <div class="helper-text">Panel brand and type. The transfer switch must be compatible with the panel. Federal Pacific and Zinsco panels should be replaced during generator installation.</div>
+  <textarea data-field="panel_brand" placeholder="e.g. Square D, Eaton" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Available Panel Spaces</div>
+  <div class="helper-text">For essential-circuits backup, circuits must be moved to a load center. Available spaces affect the complexity of this work. Whole-house backup with a service-rated ATS doesn’t require moving circuits.</div>
+  <textarea data-field="panel_spaces" placeholder="e.g. 6 open spaces" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div><div class="field-unit">
+  <div class="field-label">Panel Location</div>
+  <div class="helper-text">Transfer switch is installed adjacent to the main panel. Distance from panel to generator affects conduit and wire cost.</div>
+  <textarea data-field="panel_location" placeholder="e.g. Garage east wall, basement" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Utility Provider</div>
+  <div class="helper-text">Utility notification may be required for standby generator installation. Rocky Mountain Power may have specific requirements for the transfer switch to prevent backfeed.</div>
+  <select data-field="utility_provider"><option value="-- Select --">-- Select --</option><option value="Rocky Mountain Power">Rocky Mountain Power</option><option value="Municipal Power (specify)">Municipal Power (specify)</option><option value="Co-op">Co-op</option><option value="Other">Other</option></select>
+</div></div>
+<div id="s02_electrical_extras"></div>
+<button class="add-item-btn" onclick="addItem('s02_electrical_extras','Electrical Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Electrical Detail</button></div></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Panel size determines transfer switch approach. Whole-house ATS is installed between meter and panel (service-rated). Essential-circuits approach uses a load center. 100A panels may need upgrade for larger generators. Missing panel data = entire electrical scope TBD.</div>
+</div>
+<div class="section-block" id="s03" data-section="s03">
+  <div class="section-header"><div class="section-number">3</div><h2 class="section-title">Utah-Specific Generator Conditions</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> ALTITUDE DERATING IS CRITICAL IN UTAH. Generators lose ~3.5% of rated output per 1,000 ft above sea level. A 22kW generator at sea level produces only ~18.5kW at 4,500 ft (Salt Lake City) and ~17kW at 6,000 ft (Park City). The generator MUST be sized using derated output, not the nameplate rating. Failing to account for altitude derating is the most common sizing error in Utah.</div>
+<div class="field-group"><div class="field-group-header">Altitude &amp; Derating</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Property Altitude (Feet)</div>
+  <div class="helper-text">CRITICAL: Utah elevations range from 4,200 ft (St. George) to 7,000+ ft (Park City, Heber). Generators lose approximately 3.5% of rated output per 1,000 ft above sea level. This must be factored into generator sizing. Salt Lake Valley: ~4,300–4,500 ft. Utah Valley: ~4,500–4,700 ft. Mountain communities: 5,500–7,500 ft.</div>
+  <textarea data-field="altitude" placeholder="e.g. 4,500 ft" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div><div class="field-unit">
+  <div class="field-label">Derating Factor</div>
+  <div class="helper-text">Calculate: altitude in feet × 3.5% per 1,000 ft = derating percentage. Example: 4,500 ft × 0.035 = 15.75% derating. A 22kW nameplate generator produces only ~18.5kW at 4,500 ft. The AI calculates derated output from altitude and nameplate kW.</div>
+  <textarea data-field="derating_factor" placeholder="e.g. 15.75% at 4,500 ft" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div id="s03_altitude_extras"></div>
+<button class="add-item-btn" onclick="addItem('s03_altitude_extras','Altitude Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Altitude Detail</button></div></div>
+<div class="field-group"><div class="field-group-header">Fuel Source</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Natural Gas Available?</div>
+  <div class="helper-text">Natural gas is the preferred fuel for standby generators in Utah where available. Lowest ongoing fuel cost, unlimited supply (no tank), and clean burning. If natural gas is not available, propane (LP) is the most common alternative. Diesel generators are less common for residential.</div>
+  <select data-field="natural_gas"><option value="-- Select --">-- Select --</option><option value="Yes — Dominion Energy Service">Yes — Dominion Energy Service</option><option value="Yes — Municipal Gas">Yes — Municipal Gas</option><option value="No — Propane Required">No — Propane Required</option><option value="No — Diesel">No — Diesel</option><option value="Unknown">Unknown</option></select>
+</div><div class="field-unit">
+  <div class="field-label">Gas Meter Size / Capacity</div>
+  <div class="helper-text">CRITICAL: A standby generator requires substantial gas flow. A 22kW generator may need 250+ CFH (cubic feet per hour). The existing gas meter may not have enough capacity for the generator PLUS all other gas appliances running simultaneously. Coordinate with Dominion Energy early — a meter upgrade can take 4–8 weeks.</div>
+  <textarea data-field="gas_meter_size" placeholder="e.g. 250 CFH meter" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Gas Pressure (WC Inches)</div>
+  <div class="helper-text">Natural gas pressure at the meter in inches of water column. Standard residential is 7” WC. Some Utah homes have low-pressure service that limits generator size. Measure at the meter with a manometer. Generator manufacturers specify minimum required pressure.</div>
+  <textarea data-field="gas_pressure" placeholder="e.g. 7" WC at meter" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div><div class="field-unit">
+  <div class="field-label">Existing Gas Line Condition</div>
+  <div class="helper-text">If the existing gas system is near capacity (furnace + water heater + range + dryer already on gas), adding a generator may require a gas service upgrade from Dominion Energy. This adds significant lead time and cost.</div>
+  <select data-field="gas_line_condition"><option value="-- Select --">-- Select --</option><option value="Good — Modern CSST or Black Iron">Good — Modern CSST or Black Iron</option><option value="Fair — Functional but Near Capacity">Fair — Functional but Near Capacity</option><option value="Poor — Undersized or Corroded">Poor — Undersized or Corroded</option><option value="Unknown">Unknown</option><option value="Not Applicable (Propane/Diesel)">Not Applicable (Propane/Diesel)</option></select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Propane Tank Present?</div>
+  <div class="helper-text">If no natural gas, a propane tank is needed. 500-gallon tank provides approximately 24–48 hours of runtime at half-load for a 22kW generator. 1,000-gallon provides double. Tank placement requires setbacks from buildings, property lines, and ignition sources. Tank lease vs. purchase affects propane pricing.</div>
+  <select data-field="propane_tank"><option value="-- Select --">-- Select --</option><option value="Not Applicable (Natural Gas)">Not Applicable (Natural Gas)</option><option value="Yes — Existing Tank (specify size)">Yes — Existing Tank (specify size)</option><option value="No — Need New Tank">No — Need New Tank</option><option value="No — Tank Lease Planned">No — Tank Lease Planned</option></select>
+</div><div class="field-unit">
+  <div class="field-label">Propane Tank Size (If Applicable)</div>
+  <div class="helper-text">Tank sizing depends on desired runtime. 500 gallons at 50% load: approximately 24–48 hours for a residential standby. 1,000 gallons doubles runtime. Consider: how long do outages typically last? Do you want to run through a multi-day storm?</div>
+  <textarea data-field="propane_size" placeholder="e.g. 500 gallon" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div id="s03_fuel_extras"></div>
+<button class="add-item-btn" onclick="addItem('s03_fuel_extras','Fuel Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Fuel Detail</button></div></div>
+<div class="field-group"><div class="field-group-header">Generator Placement</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Desired Generator Location</div>
+  <div class="helper-text">Generator placement must satisfy: minimum setbacks from windows/doors (5 ft typical), property lines (per local code), air intakes, and fuel source proximity. Exhaust must be directed AWAY from the home. Shorter gas line and electrical conduit runs reduce cost.</div>
+  <textarea data-field="gen_location" placeholder="e.g. South side of house, 3 ft from foundation, near gas meter" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div><div class="field-unit">
+  <div class="field-label">Distance from Panel to Generator (Feet)</div>
+  <div class="helper-text">Distance from electrical panel to generator location. Affects conduit and wire length and cost. Shorter runs are less expensive and less voltage drop. The transfer switch is at the panel; conduit runs from there to the generator.</div>
+  <textarea data-field="gen_panel_distance" placeholder="e.g. 40 feet" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Distance from Gas Meter to Generator (Feet)</div>
+  <div class="helper-text">Distance from the gas meter (or propane tank) to the generator. Gas line sizing depends on both BTU demand AND distance. Longer runs require larger pipe diameter. Shorter runs are less expensive and maintain better gas pressure.</div>
+  <textarea data-field="gen_gas_distance" placeholder="e.g. 25 feet" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div><div class="field-unit">
+  <div class="field-label">Setback Clearances Met?</div>
+  <div class="helper-text">Generators require minimum setbacks: typically 5 ft from windows and doors, 18” from the house wall, and local code distance from property lines. Exhaust must not direct into windows, doors, or HVAC air intakes. These are life-safety requirements (CO poisoning).</div>
+  <select data-field="setbacks_clear"><option value="-- Select --">-- Select --</option><option value="Yes — All Setbacks Clear">Yes — All Setbacks Clear</option><option value="Possibly — Needs Measurement">Possibly — Needs Measurement</option><option value="No — Limited Placement Options">No — Limited Placement Options</option><option value="Unknown">Unknown</option></select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Noise Considerations</div>
+  <div class="helper-text">Standby generators produce 65–75 dB at rated load (comparable to a loud conversation or vacuum cleaner). Utah cities have noise ordinances that may restrict generator operation, especially at night. Sound-attenuated enclosures reduce noise by 5–15 dB. Verify local ordinance limits.</div>
+  <select data-field="noise_concerns"><option value="-- Select --">-- Select --</option><option value="No Concerns — Rural / Large Lot">No Concerns — Rural / Large Lot</option><option value="Moderate — Suburban, Neighbors Nearby">Moderate — Suburban, Neighbors Nearby</option><option value="Significant — Close Neighbors, Strict Ordinance">Significant — Close Neighbors, Strict Ordinance</option><option value="HOA Has Noise Restrictions">HOA Has Noise Restrictions</option></select>
+</div><div class="field-unit">
+  <div class="field-label">HOA Restrictions?</div>
+  <div class="helper-text">Some HOAs restrict generator placement or require screening. Unlike solar, Utah law does not specifically protect generator installations from HOA restrictions. Get HOA approval before ordering equipment.</div>
+  <select data-field="hoa_restrictions"><option value="-- Select --">-- Select --</option><option value="No HOA">No HOA</option><option value="HOA — No Generator Restrictions">HOA — No Generator Restrictions</option><option value="HOA — Has Aesthetic/Placement Requirements">HOA — Has Aesthetic/Placement Requirements</option><option value="HOA — Attempting to Restrict">HOA — Attempting to Restrict</option><option value="Unknown">Unknown</option></select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Snow Accumulation at Location</div>
+  <div class="helper-text">Utah snow can accumulate on and around generators. Raised pads (4–6” above grade) help. Snow shields or canopies protect the air intake and exhaust. In heavy snow areas, the generator must be accessible for maintenance even during winter.</div>
+  <select data-field="snow_concern"><option value="-- Select --">-- Select --</option><option value="Minimal — Protected or Low Snow Area">Minimal — Protected or Low Snow Area</option><option value="Moderate — Standard Utah Valley">Moderate — Standard Utah Valley</option><option value="Heavy — Mountain Community or Drift Zone">Heavy — Mountain Community or Drift Zone</option><option value="Unknown">Unknown</option></select>
+</div><div class="field-unit">
+  <div class="field-label">Wind Exposure</div>
+  <div class="helper-text">Utah wind (especially in Davis/Weber County and mountain communities) can affect generator operation and noise. Exposed locations may need wind barriers. Generator enclosures must be rated for local wind loads.</div>
+  <select data-field="wind_exposure"><option value="-- Select --">-- Select --</option><option value="Sheltered — Behind Building or Fence">Sheltered — Behind Building or Fence</option><option value="Moderate — Some Wind Exposure">Moderate — Some Wind Exposure</option><option value="Exposed — Open Area or Ridge">Exposed — Open Area or Ridge</option><option value="Unknown">Unknown</option></select>
+</div></div>
+<div id="s03_placement_extras"></div>
+<button class="add-item-btn" onclick="addItem('s03_placement_extras','Placement Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Placement Detail</button></div></div>
+</div>
+<div class="section-block" id="s04" data-section="s04">
+  <div class="section-header"><div class="section-number">4</div><h2 class="section-title">Generator &amp; Backup Requirements</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Generator sizing must account for altitude derating, startup surge loads (HVAC compressors, well pumps), and desired backup scope. The AI uses the critical load list and altitude to calculate minimum generator size at derated capacity.</div>
+<div class="field-group"><div class="field-group-header">Generator Specification</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Generator Type</div>
+  <div class="helper-text">Whole-house standby: automatic transfer, backs up everything, largest generator. Essential circuits: automatic transfer, backs up selected circuits (more affordable). Manual transfer: homeowner starts portable generator and flips transfer switch. Interlock kit: simplest portable hookup but homeowner must manage loads.</div>
+  <select data-field="gen_type"><option value="-- Select --">-- Select --</option><option value="Whole-House Standby (Automatic)">Whole-House Standby (Automatic)</option><option value="Essential Circuits Standby (Automatic)">Essential Circuits Standby (Automatic)</option><option value="Manual Transfer Switch (Portable Generator)">Manual Transfer Switch (Portable Generator)</option><option value="Interlock Kit (Portable Generator)">Interlock Kit (Portable Generator)</option><option value="Undecided">Undecided</option></select>
+</div><div class="field-unit">
+  <div class="field-label">Generator Brand / Model</div>
+  <div class="helper-text">Specify generator brand and model. Generac is the market leader (~70% market share). Kohler and Cummins are premium alternatives. Briggs & Stratton is a budget option. Authorized dealer installation ensures proper warranty coverage and parts availability.</div>
+  <textarea data-field="gen_model" placeholder="e.g. Generac Guardian 24kW, Kohler 20RESCL" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Generator Size (kW Nameplate)</div>
+  <div class="helper-text">Nameplate kilowatt rating at sea level. REMEMBER: this must be derated for altitude. A 24kW generator at 4,500 ft produces approximately 20.2kW. Size based on the DERATED output, not the nameplate. The AI calculates derated output from altitude.</div>
+  <textarea data-field="gen_nameplate_kw" placeholder="e.g. 24 kW" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div><div class="field-unit">
+  <div class="field-label">Generator Size (kW at Altitude)</div>
+  <div class="helper-text">Derated kilowatt output at the property’s altitude. This is the ACTUAL power available during an outage. All load calculations should be compared against this number, not the nameplate. If the derated output doesn’t cover the critical loads, size up.</div>
+  <textarea data-field="gen_derated_kw" placeholder="e.g. 20.2 kW at 4,500 ft" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Fuel Type</div>
+  <div class="helper-text">Natural gas: lowest fuel cost where available, unlimited supply. Propane: available everywhere, stored on-site (limited by tank size). Dual fuel: can run on either (flexibility). Diesel: highest energy density, most expensive for residential. Natural gas is preferred in Utah where Dominion Energy service is available.</div>
+  <select data-field="fuel_type"><option value="-- Select --">-- Select --</option><option value="Natural Gas">Natural Gas</option><option value="Propane (LP)">Propane (LP)</option><option value="Dual Fuel (NG + LP)">Dual Fuel (NG + LP)</option><option value="Diesel">Diesel</option><option value="Unknown">Unknown</option></select>
+</div></div>
+<div id="s04_gen_extras"></div>
+<button class="add-item-btn" onclick="addItem('s04_gen_extras','Generator Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Generator Detail</button></div></div>
+<div class="field-group"><div class="field-group-header">Backup Scope &amp; Critical Loads</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Backup Scope</div>
+  <div class="helper-text">Whole-house: largest generator, highest cost, backs up everything including HVAC and EV charger. Essential circuits: moderate generator, backs up HVAC + fridge + lights + selected circuits. Critical only: smallest generator, backs up fridge + lights + medical + sump pump. Load management can bridge the gap.</div>
+  <select data-field="backup_scope"><option value="-- Select --">-- Select --</option><option value="Whole-House (Everything)">Whole-House (Everything)</option><option value="Essential Circuits (Selected Loads)">Essential Circuits (Selected Loads)</option><option value="Critical Only (Minimal)">Critical Only (Minimal)</option><option value="Undecided">Undecided</option></select>
+</div><div class="field-unit">
+  <div class="field-label">Load Management Desired?</div>
+  <div class="helper-text">Load management modules allow a smaller generator to back up a whole house by automatically shedding non-critical loads (EV charger, water heater, secondary HVAC) when total demand exceeds generator capacity. This can allow a 22–24kW generator to handle a house that would otherwise need a 36–48kW unit.</div>
+  <select data-field="load_mgmt"><option value="-- Select --">-- Select --</option><option value="Yes — Smart Load Management">Yes — Smart Load Management</option><option value="No — Manual or No Management">No — Manual or No Management</option><option value="Undecided">Undecided</option></select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Critical Loads to Back Up</div>
+  <div class="helper-text">CRITICAL: List every load that must run during an outage with approximate wattage. HVAC is typically the largest load (3,000–6,000W running + 2–3x startup surge). Well pumps: 1,000–2,000W. Sump pumps: 800–1,500W. Refrigerator: 150–400W. Lights: varies. Medical equipment: varies but life-critical.</div>
+  <textarea data-field="critical_loads" placeholder="List all: HVAC (tons/BTU), refrigerator, freezer, well pump, sump pump, medical equipment, garage door, lighting, internet/modem, security system, etc." rows="3" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">HVAC System to Back Up?</div>
+  <div class="helper-text">HVAC is typically the single largest generator load. Central A/C: 3,000–6,000W running with 2–3x startup surge. Furnace blower: 500–1,000W. Heat pump: 3,000–5,000W. Backing up HVAC significantly increases generator size requirements.</div>
+  <select data-field="hvac_backup"><option value="-- Select --">-- Select --</option><option value="Yes — Central Air + Furnace">Yes — Central Air + Furnace</option><option value="Yes — Furnace Only">Yes — Furnace Only</option><option value="Yes — Heat Pump">Yes — Heat Pump</option><option value="No — HVAC Not Critical">No — HVAC Not Critical</option><option value="Undecided">Undecided</option></select>
+</div><div class="field-unit">
+  <div class="field-label">Well Pump?</div>
+  <div class="helper-text">Well pumps are critical for rural Utah properties. Submersible pumps: 1,000–2,000W running with 3–5x startup surge. No well pump = no water during an outage. Well pump startup surge is one of the biggest generator loads and must be accounted for in sizing.</div>
+  <select data-field="well_pump"><option value="-- Select --">-- Select --</option><option value="Yes — Submersible (Specify HP)">Yes — Submersible (Specify HP)</option><option value="Yes — Jet Pump">Yes — Jet Pump</option><option value="No — Municipal Water">No — Municipal Water</option><option value="Not Applicable">Not Applicable</option></select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Medical Equipment?</div>
+  <div class="helper-text">If medical equipment requires power, the generator system becomes a life-safety requirement. Document specific equipment and wattage. CPAP: 30–90W. Home oxygen concentrator: 300–600W. These loads must be on the highest-priority backup circuits.</div>
+  <select data-field="medical_equipment"><option value="-- Select --">-- Select --</option><option value="Yes — Life-Critical (CPAP, Oxygen, Dialysis)">Yes — Life-Critical (CPAP, Oxygen, Dialysis)</option><option value="Yes — Important but Not Life-Critical">Yes — Important but Not Life-Critical</option><option value="No">No</option><option value="Not Applicable">Not Applicable</option></select>
+</div><div class="field-unit">
+  <div class="field-label">Sump Pump?</div>
+  <div class="helper-text">Many Utah homes have sump pumps for high water tables or basement water management. A sump pump that stops during a power outage can result in a flooded basement within hours. This is a high-priority backup load: 800–1,500W running with 2–3x startup surge.</div>
+  <select data-field="sump_pump"><option value="-- Select --">-- Select --</option><option value="Yes — Active Sump Pump">Yes — Active Sump Pump</option><option value="Yes — Seasonal">Yes — Seasonal</option><option value="No">No</option><option value="Not Applicable">Not Applicable</option></select>
+</div></div>
+<div id="s04_load_extras"></div>
+<button class="add-item-btn" onclick="addItem('s04_load_extras','Load Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Load Detail</button></div></div>
+<div class="field-group"><div class="field-group-header">Transfer Switch</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Transfer Switch Type</div>
+  <div class="helper-text">ATS service-rated: whole-house, installed between meter and panel, automatic operation. ATS load center: essential circuits transferred to a dedicated sub-panel, automatic operation. Manual transfer: homeowner starts generator and flips the switch. Interlock kit: simplest but requires manual load management and generator start.</div>
+  <select data-field="transfer_type"><option value="-- Select --">-- Select --</option><option value="Automatic Transfer Switch (ATS) — Service Rated">Automatic Transfer Switch (ATS) — Service Rated</option><option value="Automatic Transfer Switch (ATS) — Load Center">Automatic Transfer Switch (ATS) — Load Center</option><option value="Manual Transfer Switch">Manual Transfer Switch</option><option value="Manual Interlock Kit">Manual Interlock Kit</option><option value="Undecided">Undecided</option></select>
+</div><div class="field-unit">
+  <div class="field-label">Transfer Switch Brand</div>
+  <div class="helper-text">The transfer switch should match or be compatible with the generator brand. Generac generators pair with Generac ATS. Kohler generators pair with Kohler RXT. Third-party ATS units work but may void manufacturer’s system warranty.</div>
+  <textarea data-field="transfer_brand" placeholder="e.g. Generac RXSW200A3, Kohler RXT" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div id="s04_transfer_extras"></div>
+<button class="add-item-btn" onclick="addItem('s04_transfer_extras','Transfer Switch Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Transfer Switch Detail</button></div></div>
+</div>
+<div class="section-block" id="s05" data-section="s05">
+  <div class="section-header"><div class="section-number">5</div><h2 class="section-title">Existing System Assessment</h2></div>
+<div class="field-group"><div class="field-group-header">Current System Condition</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Overall Electrical System Condition</div>
+  <div class="helper-text">Generator installation requires a safe, functional electrical system. Federal Pacific and Zinsco panels should be replaced before or during generator installation. Undersized panels may need upgrading.</div>
+  <select data-field="system_condition"><option value="-- Select --">-- Select --</option><option value="Good — Modern, Adequate">Good — Modern, Adequate</option><option value="Fair — Functional but Dated">Fair — Functional but Dated</option><option value="Poor — Panel or Wiring Concerns">Poor — Panel or Wiring Concerns</option><option value="Hazardous — Replace Panel First">Hazardous — Replace Panel First</option><option value="Unknown">Unknown</option></select>
+</div><div class="field-unit">
+  <div class="field-label">Power Outage History</div>
+  <div class="helper-text">Document the homeowner’s outage experience: frequency, duration, and cause. This helps justify the investment and determine backup scope. Rural Utah and mountain communities experience more frequent and longer outages than urban areas.</div>
+  <textarea data-field="outage_history" placeholder="e.g. 3 outages last year, longest was 14 hours during windstorm" rows="2" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">Existing Generator or Backup?</div>
+  <div class="helper-text">If an existing portable generator is present without a transfer switch, the homeowner may be backfeeding through the panel — this is LETHAL to utility workers and illegal. Installing a proper transfer switch for a portable generator is a safety-critical upgrade.</div>
+  <select data-field="existing_backup"><option value="-- Select --">-- Select --</option><option value="None">None</option><option value="Portable Generator (No Transfer Switch)">Portable Generator (No Transfer Switch)</option><option value="Portable Generator with Manual Transfer">Portable Generator with Manual Transfer</option><option value="Older Standby Generator (Replacing)">Older Standby Generator (Replacing)</option><option value="Battery Backup (Solar + Battery)">Battery Backup (Solar + Battery)</option><option value="Other">Other</option></select>
+</div></div>
+<div class="field-row"><div class="field-unit">
+  <div class="field-label">CO Detectors Present?</div>
+  <div class="helper-text">Generator exhaust contains lethal carbon monoxide. CO detectors inside the home are essential near sleeping areas and on every level. If not present, they should be installed as part of the generator project. This is a life-safety requirement.</div>
+  <select data-field="co_detectors"><option value="-- Select --">-- Select --</option><option value="Yes — All Required Locations">Yes — All Required Locations</option><option value="Partial">Partial</option><option value="No">No</option><option value="Unknown">Unknown</option></select>
+</div></div>
+<div id="s05_system_extras"></div>
+<button class="add-item-btn" onclick="addItem('s05_system_extras','System Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add System Detail</button></div></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Existing system condition affects scope. Hazardous panels change the scope to panel replacement first. Existing portable generators without transfer switches are a life-safety concern — backfeeding kills utility workers. CO detector installation should be included if not already present.</div>
+</div>
+<div class="section-block" id="sA" data-section="sA">
+  <div class="section-header"><div class="section-number">A</div><h2 class="section-title">A. Sizing &amp; Planning</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Generator sizing must account for altitude derating, startup surge loads, and desired backup scope. The AI uses altitude, critical loads, and backup scope to calculate minimum generator size. Undersized generators trip on overload during startup surges.</div>
+<div class="field-group"><div class="field-group-header">Scope Items — A. Sizing &amp; Planning</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_a"><thead><tr><th style="width:30px">✓</th><th>Scope Item</th><th style="width:40%">Notes / Specifications</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-field="scope_a_0_chk"></td>
+<td>Load calculation for generator sizing (list all backup circuits with wattage and startup surge)</td>
+<td><textarea data-field="scope_a_0_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_1_chk"></td>
+<td>Altitude derating calculation (size generator larger to compensate for elevation power loss)</td>
+<td><textarea data-field="scope_a_1_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_2_chk"></td>
+<td>Generator brand and model selection (matched to load, fuel, and budget)</td>
+<td><textarea data-field="scope_a_2_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_3_chk"></td>
+<td>Generator pad location selection (setbacks from windows, doors, property lines, fuel source)</td>
+<td><textarea data-field="scope_a_3_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_4_chk"></td>
+<td>Transfer switch type selection (automatic vs. manual, whole-house vs. load center)</td>
+<td><textarea data-field="scope_a_4_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_5_chk"></td>
+<td>Fuel source assessment (natural gas line capacity, propane tank sizing, meter upgrade needed?)</td>
+<td><textarea data-field="scope_a_5_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_6_chk"></td>
+<td>Gas meter capacity verification with Dominion Energy (can existing meter support generator?)</td>
+<td><textarea data-field="scope_a_6_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_7_chk"></td>
+<td>Sound level verification (decibels at property line vs. local noise ordinance limit)</td>
+<td><textarea data-field="scope_a_7_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_8_chk"></td>
+<td>Permit applications (electrical + gas — both required)</td>
+<td><textarea data-field="scope_a_8_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_9_chk"></td>
+<td>HOA application submittal (if applicable)</td>
+<td><textarea data-field="scope_a_9_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_10_chk"></td>
+<td>Utility notification (Rocky Mountain Power — required for standby generator)</td>
+<td><textarea data-field="scope_a_10_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_a_11_chk"></td>
+<td>Equipment ordering and lead time coordination</td>
+<td><textarea data-field="scope_a_11_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+</tbody></table>
+<div id="scope_a_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('scope_a','scope_a_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+<div id="scope_a_group_extras"></div>
+<button class="add-item-btn" onclick="addItem('scope_a_group_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button></div></div>
+</div>
+<div class="section-block" id="sB" data-section="sB">
+  <div class="section-header"><div class="section-number">B</div><h2 class="section-title">B. Generator Installation</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Generator installation includes pad construction, unit placement, anchoring, weather protection, and cold weather kit. In Utah, cold weather kits (block heater, battery warmer) are essential — without them, the generator may fail to start in winter when it’s needed most.</div>
+<div class="field-group"><div class="field-group-header">Scope Items — B. Generator Installation</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_b"><thead><tr><th style="width:30px">✓</th><th>Scope Item</th><th style="width:40%">Notes / Specifications</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-field="scope_b_0_chk"></td>
+<td>Generator pad construction (concrete pad, gravel pad, or prefab composite — level, sized per unit)</td>
+<td><textarea data-field="scope_b_0_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_1_chk"></td>
+<td>Generator placement and leveling on pad</td>
+<td><textarea data-field="scope_b_1_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_2_chk"></td>
+<td>Generator anchoring (seismic consideration — Utah is in seismic zone)</td>
+<td><textarea data-field="scope_b_2_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_3_chk"></td>
+<td>Vibration isolation mounting (rubber pads or spring mounts — reduce noise transmission)</td>
+<td><textarea data-field="scope_b_3_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_4_chk"></td>
+<td>Battery installation (cold-cranking amps rated for Utah winters)</td>
+<td><textarea data-field="scope_b_4_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_5_chk"></td>
+<td>Battery tender / charger connection (maintains battery during standby periods)</td>
+<td><textarea data-field="scope_b_5_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_6_chk"></td>
+<td>Cold weather kit installation (block heater + battery warmer — ESSENTIAL for Utah)</td>
+<td><textarea data-field="scope_b_6_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_7_chk"></td>
+<td>Exhaust direction verification (away from windows, doors, HVAC air intakes)</td>
+<td><textarea data-field="scope_b_7_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_8_chk"></td>
+<td>Sound attenuated enclosure upgrade (if noise is a concern)</td>
+<td><textarea data-field="scope_b_8_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_9_chk"></td>
+<td>Snow shield or raised pad (for heavy snow areas)</td>
+<td><textarea data-field="scope_b_9_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_10_chk"></td>
+<td>Generator cover for additional weather protection</td>
+<td><textarea data-field="scope_b_10_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_b_11_chk"></td>
+<td>Aesthetic screening (if HOA or homeowner requires visual screening)</td>
+<td><textarea data-field="scope_b_11_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+</tbody></table>
+<div id="scope_b_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('scope_b','scope_b_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+<div id="scope_b_group_extras"></div>
+<button class="add-item-btn" onclick="addItem('scope_b_group_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button></div></div>
+</div>
+<div class="section-block" id="sC" data-section="sC">
+  <div class="section-header"><div class="section-number">C</div><h2 class="section-title">C. Electrical Installation</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> The transfer switch prevents backfeeding the utility grid — which is LETHAL to utility workers. NEC requires a UL-listed transfer switch. There is no legal way to connect a generator without one. The AI specifies transfer switch type and ATS programming based on backup scope.</div>
+<div class="field-group"><div class="field-group-header">Scope Items — C. Electrical</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_c"><thead><tr><th style="width:30px">✓</th><th>Scope Item</th><th style="width:40%">Notes / Specifications</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-field="scope_c_0_chk"></td>
+<td>Automatic transfer switch (ATS) installation adjacent to main panel (utility-approved type)</td>
+<td><textarea data-field="scope_c_0_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_1_chk"></td>
+<td>ATS wiring to main panel (service-rated or load center — per backup scope)</td>
+<td><textarea data-field="scope_c_1_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_2_chk"></td>
+<td>Load center (sub-panel) installation and circuit transfer (if essential-circuits backup)</td>
+<td><textarea data-field="scope_c_2_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_3_chk"></td>
+<td>Load management module installation (smart load shedding for whole-house with smaller generator)</td>
+<td><textarea data-field="scope_c_3_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_4_chk"></td>
+<td>Generator connection wiring from ATS to generator (conduit, wire gauge per distance)</td>
+<td><textarea data-field="scope_c_4_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_5_chk"></td>
+<td>Conduit installation from panel area to generator location</td>
+<td><textarea data-field="scope_c_5_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_6_chk"></td>
+<td>Generator disconnect switch (accessible, within sight of generator)</td>
+<td><textarea data-field="scope_c_6_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_7_chk"></td>
+<td>Grounding and bonding (generator, transfer switch, panel — per NEC)</td>
+<td><textarea data-field="scope_c_7_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_8_chk"></td>
+<td>Load shed programming (sequence and priority — HVAC, water heater shed first)</td>
+<td><textarea data-field="scope_c_8_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_9_chk"></td>
+<td>Transfer switch programming (delay timers, transfer time, exercise schedule)</td>
+<td><textarea data-field="scope_c_9_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_10_chk"></td>
+<td>Exercise schedule programming (weekly 15-minute test run — day and time selected by owner)</td>
+<td><textarea data-field="scope_c_10_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_11_chk"></td>
+<td>Transfer switch testing (simulate outage, verify automatic transfer and return-to-normal)</td>
+<td><textarea data-field="scope_c_11_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_12_chk"></td>
+<td>Manual interlock kit installation (if portable generator hookup instead of standby ATS)</td>
+<td><textarea data-field="scope_c_12_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_c_13_chk"></td>
+<td>Panel directory update (label all generator-backed circuits)</td>
+<td><textarea data-field="scope_c_13_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+</tbody></table>
+<div id="scope_c_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('scope_c','scope_c_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+<div id="scope_c_group_extras"></div>
+<button class="add-item-btn" onclick="addItem('scope_c_group_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button></div></div>
+</div>
+<div class="section-block" id="sD" data-section="sD">
+  <div class="section-header"><div class="section-number">D</div><h2 class="section-title">D. Fuel System Installation</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Gas line sizing must account for generator BTU demand at full load. A 22kW natural gas generator may need 250+ CFH. The AI verifies gas line diameter against BTU demand and distance. Undersized gas lines cause low pressure and generator shutdown under load.</div>
+<div class="field-group"><div class="field-group-header">Scope Items — D. Fuel System</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_d"><thead><tr><th style="width:30px">✓</th><th>Scope Item</th><th style="width:40%">Notes / Specifications</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-field="scope_d_0_chk"></td>
+<td>Natural gas line from meter to generator (sized for BTU demand at full load)</td>
+<td><textarea data-field="scope_d_0_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_1_chk"></td>
+<td>Gas line sizing calculation (BTU demand, pipe diameter, distance from meter)</td>
+<td><textarea data-field="scope_d_1_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_2_chk"></td>
+<td>Gas line route from meter to generator (buried or exterior-mounted — specify)</td>
+<td><textarea data-field="scope_d_2_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_3_chk"></td>
+<td>Gas pressure regulator at generator (step-down to generator specification)</td>
+<td><textarea data-field="scope_d_3_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_4_chk"></td>
+<td>Gas shut-off valve at generator (accessible emergency shut-off)</td>
+<td><textarea data-field="scope_d_4_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_5_chk"></td>
+<td>Gas leak testing of completed line (pressure test, document results)</td>
+<td><textarea data-field="scope_d_5_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_6_chk"></td>
+<td>Gas line permit and inspection (separate from electrical)</td>
+<td><textarea data-field="scope_d_6_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_7_chk"></td>
+<td>Dominion Energy meter upgrade coordination (if existing meter insufficient)</td>
+<td><textarea data-field="scope_d_7_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_8_chk"></td>
+<td>Propane tank installation and placement (if LP fuel — 500 or 1,000 gallon)</td>
+<td><textarea data-field="scope_d_8_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_9_chk"></td>
+<td>Propane tank setback verification (from buildings, property lines, ignition sources)</td>
+<td><textarea data-field="scope_d_9_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_10_chk"></td>
+<td>Propane regulator and line from tank to generator</td>
+<td><textarea data-field="scope_d_10_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_11_chk"></td>
+<td>Propane tank initial fill coordination</td>
+<td><textarea data-field="scope_d_11_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_d_12_chk"></td>
+<td>Trenching for buried gas line (depth per code, backfill, surface restoration)</td>
+<td><textarea data-field="scope_d_12_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+</tbody></table>
+<div id="scope_d_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('scope_d','scope_d_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+<div id="scope_d_group_extras"></div>
+<button class="add-item-btn" onclick="addItem('scope_d_group_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button></div></div>
+</div>
+<div class="section-block" id="sE" data-section="sE">
+  <div class="section-header"><div class="section-number">E</div><h2 class="section-title">E. Completion &amp; Commissioning</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Commissioning verifies the entire system works: automatic start, transfer, load carrying, return to utility, and exercise schedule. A full-load test is essential — it proves the generator can actually carry the backup loads at altitude. Missing commissioning = system is not verified.</div>
+<div class="field-group"><div class="field-group-header">Scope Items — E. Completion</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_e"><thead><tr><th style="width:30px">✓</th><th>Scope Item</th><th style="width:40%">Notes / Specifications</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-field="scope_e_0_chk"></td>
+<td>Full-load test (simulate outage, verify all backup circuits receive power)</td>
+<td><textarea data-field="scope_e_0_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_1_chk"></td>
+<td>Transfer back to utility test (verify clean return when power is restored)</td>
+<td><textarea data-field="scope_e_1_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_2_chk"></td>
+<td>Generator operation at rated load for minimum 30 minutes</td>
+<td><textarea data-field="scope_e_2_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_3_chk"></td>
+<td>System commissioning with homeowner present (walk through entire operation)</td>
+<td><textarea data-field="scope_e_3_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_4_chk"></td>
+<td>Owner training on manual operation (manual start, transfer, shutdown, fuel shut-off)</td>
+<td><textarea data-field="scope_e_4_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_5_chk"></td>
+<td>Exercise schedule programming verified (weekly 15-minute run)</td>
+<td><textarea data-field="scope_e_5_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_6_chk"></td>
+<td>Remote monitoring setup (WiFi app — alerts for events, maintenance reminders)</td>
+<td><textarea data-field="scope_e_6_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_7_chk"></td>
+<td>Electrical permit inspection passed (inspector sign-off)</td>
+<td><textarea data-field="scope_e_7_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_8_chk"></td>
+<td>Gas permit inspection passed (inspector sign-off)</td>
+<td><textarea data-field="scope_e_8_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_9_chk"></td>
+<td>Manufacturer warranty registration (online — required for full warranty period)</td>
+<td><textarea data-field="scope_e_9_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_10_chk"></td>
+<td>Maintenance schedule documented (oil change intervals, filters, spark plugs, battery)</td>
+<td><textarea data-field="scope_e_10_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_11_chk"></td>
+<td>First-year maintenance included or scheduled (first oil change at 24–50 hours)</td>
+<td><textarea data-field="scope_e_11_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_12_chk"></td>
+<td>CO detector verification or installation (all required locations inside home)</td>
+<td><textarea data-field="scope_e_12_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_13_chk"></td>
+<td>Emergency procedures documentation (fuel shut-off, manual shutdown, CO safety)</td>
+<td><textarea data-field="scope_e_13_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="scope_e_14_chk"></td>
+<td>Before and after photos provided to homeowner</td>
+<td><textarea data-field="scope_e_14_note" placeholder="Specs / notes" rows="1"></textarea></td></tr>
+</tbody></table>
+<div id="scope_e_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('scope_e','scope_e_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+<div id="scope_e_group_extras"></div>
+<button class="add-item-btn" onclick="addItem('scope_e_group_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button></div></div>
+</div>
+<div class="section-block" id="s06" data-section="s06">
+  <div class="section-header"><div class="section-number">6</div><h2 class="section-title">Responsibility Allocation</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Generator projects require coordination between electrical contractor, gas contractor (if separate), Dominion Energy, concrete contractor, and potentially the propane company. Clear assignment prevents scope gaps.</div>
+<div class="field-group"><div class="field-group-header">Responsibility Matrix</div><div class="field-group-body">
+<div class="table-scroll"><table class="resp-table"><thead><tr><th>Responsibility</th><th>Contractor</th><th>Owner</th><th>Shared</th></tr></thead><tbody>
+<tr><td>Generator brand and model selection</td><td><input type="radio" name="resp_0" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_0" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_0" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Fuel type decision (natural gas vs. propane)</td><td><input type="radio" name="resp_1" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_1" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_1" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Propane tank lease or purchase (if propane)</td><td><input type="radio" name="resp_2" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_2" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_2" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Concrete pad construction (or included in bid)</td><td><input type="radio" name="resp_3" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_3" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_3" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Gas meter upgrade coordination with Dominion Energy</td><td><input type="radio" name="resp_4" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_4" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_4" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Gas line installation by licensed gas contractor (S210)</td><td><input type="radio" name="resp_5" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_5" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_5" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Electrical installation by licensed electrician (S200)</td><td><input type="radio" name="resp_6" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_6" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_6" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>HOA approval process</td><td><input type="radio" name="resp_7" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_7" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_7" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Permit fees (electrical and gas)</td><td><input type="radio" name="resp_8" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_8" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_8" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Annual maintenance (service contract or DIY)</td><td><input type="radio" name="resp_9" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_9" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_9" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Ongoing fuel cost</td><td><input type="radio" name="resp_10" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_10" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_10" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Remote monitoring subscription (if applicable)</td><td><input type="radio" name="resp_11" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_11" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_11" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>CO detector installation or verification</td><td><input type="radio" name="resp_12" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_12" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_12" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Propane delivery scheduling (if propane)</td><td><input type="radio" name="resp_13" value="contractor" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_13" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="resp_13" value="shared" style="width:auto;accent-color:var(--copper);"></td></tr>
+</tbody></table></div>
+<div id="s06_resp_extras"></div>
+<button class="add-item-btn" onclick="addItem('s06_resp_extras','Responsibility Item')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Responsibility Item</button>
+<button class="add-item-btn" onclick="addRespRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Responsibility Row</button>
+</div></div>
+</div>
+<div class="section-block" id="s07" data-section="s07">
+  <div class="section-header"><div class="section-number">7</div><h2 class="section-title">Scope Clarity Grid</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Every item Included, Excluded, Owner-provided, or Change Order. Generator bids often exclude the concrete pad, gas line, propane tank, and annual maintenance. Clarify everything.</div>
+<div class="field-group"><div class="field-group-header">Scope Clarity</div><div class="field-group-body">
+<div class="table-scroll"><table class="clarity-table"><thead><tr><th>Item</th><th>Incl.</th><th>Excl.</th><th>Owner</th><th>C.O.</th></tr></thead><tbody>
+<tr><td>Generator unit supply (brand, model, kW)</td><td><input type="radio" name="clarity_0" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_0" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_0" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_0" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Concrete or composite pad</td><td><input type="radio" name="clarity_1" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_1" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_1" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_1" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Generator placement and anchoring</td><td><input type="radio" name="clarity_2" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_2" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_2" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_2" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Automatic transfer switch</td><td><input type="radio" name="clarity_3" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_3" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_3" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_3" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>All electrical wiring and conduit</td><td><input type="radio" name="clarity_4" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_4" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_4" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_4" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Load center (if essential circuits)</td><td><input type="radio" name="clarity_5" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_5" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_5" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_5" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Load management module</td><td><input type="radio" name="clarity_6" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_6" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_6" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_6" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Gas line installation (full run from meter)</td><td><input type="radio" name="clarity_7" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_7" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_7" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_7" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Gas shut-off valve and regulator</td><td><input type="radio" name="clarity_8" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_8" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_8" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_8" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Propane tank (if propane fuel)</td><td><input type="radio" name="clarity_9" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_9" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_9" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_9" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Battery and battery tender</td><td><input type="radio" name="clarity_10" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_10" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_10" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_10" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Cold weather kit (block heater, battery warmer)</td><td><input type="radio" name="clarity_11" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_11" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_11" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_11" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Permit fees (electrical + gas)</td><td><input type="radio" name="clarity_12" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_12" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_12" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_12" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Full-load test and commissioning</td><td><input type="radio" name="clarity_13" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_13" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_13" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_13" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Remote monitoring setup</td><td><input type="radio" name="clarity_14" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_14" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_14" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_14" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Noise attenuation or sound enclosure</td><td><input type="radio" name="clarity_15" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_15" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_15" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_15" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Excavation and trenching for gas line</td><td><input type="radio" name="clarity_16" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_16" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_16" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_16" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Snow shield or raised pad</td><td><input type="radio" name="clarity_17" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_17" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_17" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_17" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>CO detector installation</td><td><input type="radio" name="clarity_18" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_18" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_18" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_18" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Whole-house load management system</td><td><input type="radio" name="clarity_19" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_19" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_19" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_19" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Annual maintenance contract</td><td><input type="radio" name="clarity_20" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_20" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_20" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_20" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Extended warranty purchase</td><td><input type="radio" name="clarity_21" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_21" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_21" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_21" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Aesthetic screening (HOA compliance)</td><td><input type="radio" name="clarity_22" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_22" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_22" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_22" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+<tr><td>Owner training and documentation</td><td><input type="radio" name="clarity_23" value="included" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_23" value="excluded" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_23" value="owner" style="width:auto;accent-color:var(--copper);"></td><td><input type="radio" name="clarity_23" value="change_order" style="width:auto;accent-color:var(--copper);"></td></tr>
+</tbody></table></div>
+<div id="s07_clarity_extras"></div>
+<button class="add-item-btn" onclick="addItem('s07_clarity_extras','Clarity Item')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Clarity Item</button>
+<button class="add-item-btn" onclick="addClarityRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Clarity Row</button>
+</div></div>
+</div>
+<div class="section-block" id="s08" data-section="s08">
+  <div class="section-header"><div class="section-number">8</div><h2 class="section-title">Utah Compliance Awareness</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Compliance items are educational reference, not legal advice. The AI flags applicable code requirements based on generator type, fuel source, and placement.</div>
+<div class="field-group"><div class="field-group-header">Utah Compliance Reference</div><div class="field-group-body">
+<div class="table-scroll"><table class="compliance-table"><thead><tr><th style="width:25%">Item</th><th>What You Need to Know</th></tr></thead><tbody>
+<tr><td>S200 + S210 License</td><td>Generator installation requires S200 (Electrical) for transfer switch and wiring, and S210 (Plumbing/Gas) for fuel line. Verify both trades are covered or coordinated.</td></tr>
+<tr><td>Altitude Derating</td><td>CRITICAL IN UTAH. Generators lose ~3.5% output per 1,000 ft above sea level. A 22kW generator at 4,500 ft produces only ~18.5kW. At 6,000 ft: ~17kW. Size based on DERATED output at your elevation, not nameplate.</td></tr>
+<tr><td>Transfer Switch Required</td><td>NEC requires a transfer switch to prevent backfeeding the utility grid, which is LETHAL to utility workers. Must be UL-listed and installed per manufacturer. No legal way to connect a generator without a transfer switch.</td></tr>
+<tr><td>Gas Line Sizing</td><td>Natural gas generators require substantial gas flow. A 22kW unit may need 250+ CFH. Existing gas meter and lines may need upgrading. Coordinate with Dominion Energy early — meter upgrades take 4–8 weeks.</td></tr>
+<tr><td>Setback Requirements</td><td>Generators must maintain minimum distances from windows (5 ft), doors, property lines, and air intakes. Exhaust must not enter the home. These are CO safety requirements.</td></tr>
+<tr><td>Noise Ordinances</td><td>Standby generators produce 65–75 dB at rated load. Utah cities have noise ordinances. Verify local limits. Sound-attenuated enclosures reduce noise 5–15 dB.</td></tr>
+<tr><td>CO Safety</td><td>Generator exhaust contains lethal carbon monoxide. Proper placement away from openings is critical. CO detectors inside the home are essential near sleeping areas and on every level.</td></tr>
+</tbody></table></div>
+<div id="s08_compliance_extras"></div>
+<button class="add-item-btn" onclick="addItem('s08_compliance_extras','Compliance Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Compliance Note</button></div></div>
+</div>
+<div class="section-block" id="s09" data-section="s09">
+  <div class="section-header"><div class="section-number">9</div><h2 class="section-title">Photo Documentation</h2></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> Photos verify electrical panel, generator placement, fuel source, and setback clearances. Generator location photos with measurements are critical for verifying code compliance.</div>
+<div class="field-group"><div class="field-group-header">Required Photos</div><div class="field-group-body">
+<div class="photo-checklist">
+<div class="photo-item"><input type="checkbox" data-field="photo_01"><span>Electrical panel — door open (breakers, available spaces)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_02"><span>Panel data plate (amperage, bus bar rating)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_03"><span>Proposed generator location (with tape measure showing setbacks)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_04"><span>Windows and doors nearest to proposed location</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_05"><span>Gas meter location and current piping</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_06"><span>Gas meter data plate (capacity)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_07"><span>Proposed gas line route (meter to generator)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_08"><span>Proposed conduit route (panel to generator)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_09"><span>Proposed pad location (ground surface, grade, drainage)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_10"><span>Property line nearest to proposed location</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_11"><span>HVAC outdoor unit and air intakes (for exhaust clearance)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_12"><span>Propane tank location (if applicable)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_13"><span>Existing generator or transfer switch (if replacing)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_14"><span>Utility meter and service entrance</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_15"><span>Noise-sensitive areas (neighbor windows, outdoor living)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_16"><span>Snow accumulation patterns at proposed location</span></div>
+</div>
+<div id="s09_photo_extras"></div>
+<button class="add-item-btn" onclick="addPhotoItem()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Photo Item</button>
+<div id="s09_extras"></div>
+<button class="add-item-btn" onclick="addItem('s09_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button></div></div>
+</div>
+<div class="section-block" id="s10" data-section="s10">
+  <div class="section-header"><div class="section-number">10</div><h2 class="section-title">Signatures &amp; Verification</h2></div>
+<div class="field-group"><div class="field-group-header">Data Collector</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit"><div class="field-label">Collector Name</div><div class="helper-text">Person who collected the data on-site.</div><textarea data-field="sig_collector_name" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea></div></div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Company</div><div class="helper-text">Generator installation company they represent.</div><textarea data-field="sig_collector_company" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea></div>
+<div class="field-unit"><div class="field-label">DOPL License # (S200 / S210)</div><div class="helper-text">Utah Electrical and/or Gas license numbers.</div><textarea data-field="sig_collector_dopl" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea></div></div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Data Collector Signature</div></div>
+<div class="field-unit"><div class="field-label">Date</div><div class="helper-text">Date of collection.</div><input type="date" data-field="sig_collector_date"></div></div>
+<div id="s10_coll_extras"></div>
+<button class="add-item-btn" onclick="addItem('s10_coll_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button></div></div>
+<div class="field-group"><div class="field-group-header">Homeowner Acknowledgment</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit"><div class="field-label">Homeowner Name</div><div class="helper-text">Homeowner acknowledging data accuracy.</div><textarea data-field="sig_ho_name" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea></div></div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Homeowner Signature</div></div>
+<div class="field-unit"><div class="field-label">Date</div><div class="helper-text">Date of acknowledgment.</div><input type="date" data-field="sig_ho_date"></div></div>
+<div id="s10_ho_extras"></div>
+<button class="add-item-btn" onclick="addItem('s10_ho_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button></div></div>
+<div class="ai-note"><strong>🤖 AI Processing Note:</strong> GPS coordinates and timestamp captured automatically on save. Generator installation documentation is critical for warranty, permits, and insurance records. CO safety verification must be documented.</div>
+</div>
+</div>
+<footer class="document-footer">
+  <span>Generator Installation (G-05) Field Data Collection v1.0</span>
+  <span>UtahBidScopes.com</span>
+  <span>&copy; 2026 Utah Home and Garden Ltd Co.</span>
+</footer>
+<div class="export-overlay" id="exportOverlay">
+  <div class="export-panel">
+    <div class="export-title">Save &amp; Export</div>
+    <div class="export-subtitle" id="exportSummary">Completeness summary loading...</div>
+    <div class="gap-list" id="gapList" style="display:none"></div>
+    <div class="export-option" onclick="saveJSON()">
+      <div class="export-icon json">{ }</div>
+      <div class="export-text"><h3>Save Project Data (.ubsfield)</h3><p>Structured data file. Reload anytime to continue.</p></div>
+    </div>
+    <div class="export-option" onclick="exportPDF()">
+      <div class="export-icon pdf">PDF</div>
+      <div class="export-text"><h3>Export as PDF</h3><p>Clean, print-ready PDF with all fields and helper text.</p></div>
+    </div>
+    <button class="export-cancel" onclick="closeExport()">Cancel</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+function autoGrow(e){var t=e.target||e;t.style.height='auto';t.style.height=t.scrollHeight+'px';}
+document.addEventListener('input',function(e){if(e.target.tagName==='TEXTAREA'){autoGrow(e);}});
+document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('textarea').forEach(function(ta){if(ta.value) autoGrow({target:ta});});});
+
+var helpersOn=false;
+function toggleHelpers(){helpersOn=!helpersOn;document.body.classList.toggle('helpers-visible',helpersOn);document.getElementById('helperBtn').textContent=helpersOn?'Hide Helpers':'Show Helpers';document.getElementById('helperBtn').classList.toggle('active',helpersOn);}
+
+function updateProgress(){
+  var sections=document.querySelectorAll('.section-block');var bar=document.getElementById('progressBar');bar.innerHTML='';var total=0,filled=0;
+  sections.forEach(function(sec){var inputs=sec.querySelectorAll('input[data-field],select[data-field],textarea[data-field]');var secFilled=false;
+    inputs.forEach(function(i){if(i.type==='checkbox'||i.type==='radio'){if(i.checked){secFilled=true;filled++;}total++;}else if(i.tagName==='SELECT'){total++;if(i.selectedIndex>0){secFilled=true;filled++;}}else{total++;if(i.value&&i.value.trim()){secFilled=true;filled++;}}});
+    var pip=document.createElement('div');pip.className='progress-pip'+(secFilled?' filled':'');bar.appendChild(pip);});
+  var pct=total?Math.round(filled/total*100):0;document.getElementById('progressText').textContent=pct+'%';
+}
+document.addEventListener('input',updateProgress);document.addEventListener('change',updateProgress);setTimeout(updateProgress,500);
+
+function showToast(msg,type){var t=document.getElementById('toast');t.textContent=msg;t.className='toast '+type;setTimeout(function(){t.className='toast';},3000);}
+
+var addedCount=0;
+function addItem(containerId,label){addedCount++;var id=addedCount;var c=document.getElementById(containerId);var div=document.createElement('div');div.className='added-item';var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;';var mid=document.createElement('div');mid.style.flex='1';var lbl=document.createElement('div');lbl.className='field-label';lbl.textContent='Custom '+label;var ta=document.createElement('textarea');ta.setAttribute('data-field','added_'+containerId+'_'+id);ta.placeholder=label+' details';ta.rows=2;ta.style.cssText='resize:vertical;min-height:40px;width:100%;';ta.addEventListener('input',autoGrow);var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};mid.appendChild(lbl);mid.appendChild(ta);wrap.appendChild(mid);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();}
+
+function addScopeRow(tableId,extrasId){addedCount++;var id=addedCount;var c=document.getElementById(extrasId);var div=document.createElement('div');div.className='added-item';var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;';var chk=document.createElement('input');chk.type='checkbox';chk.setAttribute('data-field','added_scope_'+id+'_chk');chk.style.cssText='width:auto;accent-color:var(--copper);margin-top:12px;';var mid=document.createElement('div');mid.style.flex='1';var lbl=document.createElement('div');lbl.className='field-label';lbl.textContent='Custom Scope Item';var ta1=document.createElement('textarea');ta1.setAttribute('data-field','added_scope_'+id+'_item');ta1.placeholder='Scope item description';ta1.rows=1;ta1.style.cssText='margin-bottom:6px;resize:vertical;min-height:30px;width:100%;';ta1.addEventListener('input',autoGrow);var ta2=document.createElement('textarea');ta2.setAttribute('data-field','added_scope_'+id+'_note');ta2.placeholder='Notes / specifications';ta2.rows=2;ta2.style.cssText='resize:vertical;min-height:40px;width:100%;';ta2.addEventListener('input',autoGrow);var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};mid.appendChild(lbl);mid.appendChild(ta1);mid.appendChild(ta2);wrap.appendChild(chk);wrap.appendChild(mid);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();}
+
+function addRespRow(){addedCount++;var name='added_resp_'+addedCount;var c=document.getElementById('s06_resp_extras');var div=document.createElement('div');div.className='added-item';var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;flex-wrap:wrap;';var ta=document.createElement('textarea');ta.setAttribute('data-field',name+'_item');ta.placeholder='Responsibility item';ta.rows=1;ta.style.cssText='flex:1;min-width:200px;resize:vertical;min-height:30px;';ta.addEventListener('input',autoGrow);var radios='<label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="contractor" style="width:auto;accent-color:var(--copper);"> Contractor</label><label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="owner" style="width:auto;accent-color:var(--copper);"> Owner</label><label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="shared" style="width:auto;accent-color:var(--copper);"> Shared</label>';var radioWrap=document.createElement('div');radioWrap.style.cssText='display:flex;gap:8px;align-items:center;';radioWrap.innerHTML=radios;var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.onclick=function(){div.remove();updateProgress();};wrap.appendChild(ta);wrap.appendChild(radioWrap);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();}
+
+function addClarityRow(){addedCount++;var name='added_clarity_'+addedCount;var c=document.getElementById('s07_clarity_extras');var div=document.createElement('div');div.className='added-item';var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;flex-wrap:wrap;';var ta=document.createElement('textarea');ta.setAttribute('data-field',name+'_item');ta.placeholder='Scope item';ta.rows=1;ta.style.cssText='flex:1;min-width:200px;resize:vertical;min-height:30px;';ta.addEventListener('input',autoGrow);var radios='<label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="included" style="width:auto;accent-color:var(--copper);"> Incl.</label><label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="excluded" style="width:auto;accent-color:var(--copper);"> Excl.</label><label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="owner" style="width:auto;accent-color:var(--copper);"> Owner</label><label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="change_order" style="width:auto;accent-color:var(--copper);"> C.O.</label>';var radioWrap=document.createElement('div');radioWrap.style.cssText='display:flex;gap:8px;align-items:center;flex-wrap:wrap;';radioWrap.innerHTML=radios;var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.onclick=function(){div.remove();updateProgress();};wrap.appendChild(ta);wrap.appendChild(radioWrap);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();}
+
+function addPhotoItem(){addedCount++;var id=addedCount;var c=document.getElementById('s09_photo_extras');var div=document.createElement('div');div.className='added-item';var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;';var chk=document.createElement('input');chk.type='checkbox';chk.setAttribute('data-field','added_photo_'+id+'_chk');chk.style.cssText='width:auto;accent-color:var(--copper);margin-top:8px;';var ta=document.createElement('textarea');ta.setAttribute('data-field','added_photo_'+id+'_desc');ta.placeholder='Photo description';ta.rows=1;ta.style.cssText='flex:1;resize:vertical;min-height:34px;overflow:hidden;';ta.addEventListener('input',autoGrow);var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};wrap.appendChild(chk);wrap.appendChild(ta);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();}
+
+function clearAll(){if(!confirm('Clear all fields? This cannot be undone.'))return;document.querySelectorAll('input[data-field],select[data-field],textarea[data-field]').forEach(function(el){if(el.type==='checkbox'||el.type==='radio')el.checked=false;else if(el.tagName==='SELECT')el.selectedIndex=0;else el.value='';});document.querySelectorAll('input[type="radio"]').forEach(function(el){el.checked=false;});document.querySelectorAll('.added-item').forEach(function(el){el.remove();});updateProgress();showToast('All fields cleared','success');}
+
+function getFilenameBase(){var addr=document.querySelector('[data-field="property_address"]');var dt=document.querySelector('[data-field="doc_date"]');var base='UBS-G05';if(addr&&addr.value&&addr.value.trim())base+='-'+addr.value.trim().replace(/[^a-zA-Z0-9]/g,'_').substring(0,30);if(dt&&dt.value)base+='-'+dt.value;return base;}
+
+function buildGaps(){
+  var gaps=[];
+  var chk=function(fid,msg){var el=document.querySelector('[data-field="'+fid+'"]');if(!el)return;if(el.tagName==='SELECT'){if(el.selectedIndex<=0)gaps.push(msg);}else if(!el.value||!el.value.trim())gaps.push(msg);};
+  chk('property_address','Property address not captured — document cannot be linked to a specific property.');
+  chk('altitude','Property altitude not captured — CRITICAL: cannot calculate altitude derating. Generator sizing will be wrong without this. Utah generators lose ~3.5% output per 1,000 ft.');
+  chk('gen_type','Generator type not captured — cannot determine standby vs. portable vs. manual transfer scope.');
+  chk('gen_nameplate_kw','Generator nameplate kW not captured — cannot verify sizing against critical loads.');
+  chk('gen_derated_kw','Generator derated kW at altitude not captured — cannot verify actual available power. This is the number that matters, not nameplate.');
+  chk('fuel_type','Fuel type not captured — cannot determine gas line, propane tank, or fuel system scope.');
+  chk('natural_gas','Natural gas availability not captured — cannot determine fuel source or propane tank requirement.');
+  chk('backup_scope','Backup scope not captured — cannot determine whole-house vs. essential circuits vs. critical loads approach.');
+  chk('critical_loads','Critical loads not listed — cannot verify generator sizing or program load management. This is essential for proper sizing.');
+  chk('transfer_type','Transfer switch type not captured — cannot specify electrical scope (ATS, load center, manual, or interlock).');
+  chk('panel_size','Electrical panel size not captured — cannot determine transfer switch approach or panel upgrade need.');
+  chk('gen_location','Generator location not captured — cannot verify setbacks, noise compliance, or conduit/gas line routing distances.');
+  chk('gen_panel_distance','Distance from panel to generator not captured — cannot estimate conduit and wire costs.');
+  chk('gen_gas_distance','Distance from gas meter to generator not captured — cannot size gas line or estimate fuel system costs.');
+  chk('setbacks_clear','Setback clearance status not captured — cannot verify code compliance for generator placement. CO safety concern.');
+  chk('noise_concerns','Noise considerations not captured — cannot determine if sound attenuation is needed for local ordinance compliance.');
+  chk('co_detectors','CO detector status not captured — life-safety concern. CO detectors are essential with any generator installation.');
+  chk('budget_range','Budget range not captured — scope recommendations cannot be calibrated to budget.');
+  var scopeIds=["scope_a","scope_b","scope_c","scope_d","scope_e"];
+  var scopeNames=["Sizing & Planning","Generator Installation","Electrical Installation","Fuel System Installation","Completion & Commissioning"];
+  scopeIds.forEach(function(sid,idx){var checks=document.querySelectorAll('[data-field^="'+sid+'_"][data-field$="_chk"]:checked');if(checks.length===0)gaps.push('No scope items checked in '+scopeNames[idx]+' — entire section will be excluded from bid scope.');});
+  return gaps;
+}
+
+function openExport(){
+  var gaps=buildGaps();var summary=document.getElementById('exportSummary');var gl=document.getElementById('gapList');
+  if(gaps.length===0){summary.textContent='All critical fields captured. Ready for AI processing.';gl.style.display='none';}
+  else{summary.textContent=gaps.length+' gap'+(gaps.length>1?'s':'')+' detected. The AI will mark affected sections TBD:';gl.innerHTML=gaps.map(function(g){return '\u26A0 '+g;}).join('<br>');gl.style.display='block';}
+  document.getElementById('exportOverlay').classList.add('show');
+}
+function closeExport(){document.getElementById('exportOverlay').classList.remove('show');}
+
+function saveJSON(){
+  var data={version:'1.0',trade:'Generator Installation (G-05)',timestamp:new Date().toISOString(),fields:{},radioGroups:{},addedItems:{}};
+  if(navigator.geolocation){try{navigator.geolocation.getCurrentPosition(function(pos){data.gps={lat:pos.coords.latitude,lng:pos.coords.longitude,accuracy:pos.coords.accuracy};});}catch(e){}}
+  document.querySelectorAll('input[data-field],select[data-field],textarea[data-field]').forEach(function(el){var f=el.getAttribute('data-field');if(el.type==='checkbox')data.fields[f]=el.checked;else if(el.type==='radio'){if(el.checked)data.fields[f]=el.value;}else if(el.tagName==='SELECT')data.fields[f]={selectedIndex:el.selectedIndex,value:el.value};else data.fields[f]=el.value;});
+  document.querySelectorAll('input[type="radio"]:checked').forEach(function(el){if(el.name)data.radioGroups[el.name]=el.value;});
+  document.querySelectorAll('[id$="_extras"]').forEach(function(container){if(container.children.length>0){var items=[];container.querySelectorAll('.added-item').forEach(function(item){var inputs={};item.querySelectorAll('input,textarea,select').forEach(function(inp){var f=inp.getAttribute('data-field')||inp.name||'';if(inp.type==='checkbox')inputs[f]=inp.checked;else if(inp.type==='radio'){if(inp.checked)inputs[f]=inp.value;}else inputs[f]=inp.value;});items.push(inputs);});if(items.length)data.addedItems[container.id]=items;}});
+  var fn=getFilenameBase()+'.ubsfield';var jsonStr=JSON.stringify(data,null,2);closeExport();downloadFile(jsonStr,fn);
+}
+
+function downloadFile(jsonStr,fn){
+  var isMobile=/Android|iPhone|iPad|iPod|Samsung/i.test(navigator.userAgent)||window.innerWidth<768;
+  if(!isMobile){try{var blob=new Blob([jsonStr],{type:'application/json'});var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url);},1000);showToast('Saved: '+fn,'success');return;}catch(e){}}
+  mobileSave(jsonStr,fn);
+}
+
+function mobileSave(jsonStr,fn){
+  if(navigator.share&&navigator.canShare){try{var file=new File([jsonStr],fn,{type:'application/json'});if(navigator.canShare({files:[file]})){navigator.share({files:[file],title:'UtahBidScopes Field Data'}).then(function(){showToast('Shared successfully','success');}).catch(function(){mobileSaveFallback(jsonStr,fn);});return;}}catch(e){}}
+  mobileSaveFallback(jsonStr,fn);
+}
+
+function mobileSaveFallback(jsonStr,fn){
+  try{var a=document.createElement('a');a.href='data:application/json;charset=utf-8,'+encodeURIComponent(jsonStr);a.download=fn;a.style.display='none';document.body.appendChild(a);a.click();document.body.removeChild(a);showToast('Saved: '+fn,'success');return;}catch(e){}
+  var w=window.open('','_blank');
+  if(w){w.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+fn+'</title><style>*{margin:0;padding:0;box-sizing:border-box;}body{font-family:-apple-system,sans-serif;padding:20px;background:#f5f7f9;}.header{background:#3b82b6;color:#fff;padding:16px 20px;border-radius:8px 8px 0 0;font-weight:600;font-size:16px;}.actions{background:#fff;padding:16px 20px;border-bottom:1px solid #e0e0e0;display:flex;gap:10px;flex-wrap:wrap;}.btn{padding:12px 24px;border:none;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer;flex:1;min-width:140px;text-align:center;}.btn-copy{background:#3b82b6;color:#fff;}.btn-copy:active{background:#2a6a9a;}.btn-email{background:#4d5d6b;color:#fff;}.btn-email:active{background:#3a4a58;}.msg{padding:12px 20px;background:#e8f5e9;color:#2e7d32;font-size:14px;display:none;font-weight:500;}.instructions{background:#fff;padding:16px 20px;font-size:13px;color:#666;border-bottom:1px solid #e0e0e0;}.instructions b{color:#333;}.data{background:#fff;padding:16px 20px;border-radius:0 0 8px 8px;overflow:auto;max-height:50vh;}pre{font-size:11px;white-space:pre-wrap;word-break:break-all;color:#333;user-select:all;-webkit-user-select:all;}</style></head><body><div class="header">\u2705 '+fn+'</div><div class="actions"><button class="btn btn-copy" onclick="copyData()">\uD83D\uDCCB Copy to Clipboard</button><button class="btn btn-email" onclick="emailData()">\uD83D\uDCE7 Email to Myself</button></div><div class="msg" id="msg">Copied! Paste into a file and save as .ubsfield</div><div class="instructions"><b>Samsung users:</b> Tap <b>Copy</b> above, then paste into Notes, Google Drive, or an email. The file extension should be <b>.ubsfield</b>. Or use <b>Email</b> to send it to yourself.</div><div class="data"><pre id="jsonData">'+jsonStr.replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</pre></div><script>function copyData(){var t=document.getElementById("jsonData").textContent;navigator.clipboard.writeText(t).then(function(){document.getElementById("msg").style.display="block";setTimeout(function(){document.getElementById("msg").style.display="none";},3000);}).catch(function(){var r=document.createRange();r.selectNode(document.getElementById("jsonData"));window.getSelection().removeAllRanges();window.getSelection().addRange(r);document.execCommand("copy");document.getElementById("msg").style.display="block";});}function emailData(){var t=document.getElementById("jsonData").textContent;var s="UtahBidScopes Field Data - Generator Installation";var b=encodeURIComponent(t);window.location.href="mailto:?subject="+encodeURIComponent(s)+"&body="+b;}<\/script></body></html>');w.document.close();showToast('Save page opened — copy or email your data','success');}
+  else{navigator.clipboard.writeText(jsonStr).then(function(){showToast('Data copied to clipboard — paste into a file and save as .ubsfield','success');}).catch(function(){showToast('Please allow popups for this site and try again','error');});}
+}
+
+function exportPDF(){closeExport();document.body.classList.add('helpers-visible');setTimeout(function(){try{window.print();}catch(e){showToast('Use your browser\'s Share or Print option to save as PDF','error');}},500);}
+
+function loadFromFile(event){
+  var file=event.target.files[0];if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(e){
+    try{
+      var data=JSON.parse(e.target.result);
+      if(data.fields){Object.keys(data.fields).forEach(function(f){var el=document.querySelector('[data-field="'+f+'"]');if(!el)return;var val=data.fields[f];if(el.type==='checkbox')el.checked=!!val;else if(el.type==='radio')el.checked=(el.value===val);else if(el.tagName==='SELECT'){if(typeof val==='object'&&val.selectedIndex!==undefined)el.selectedIndex=val.selectedIndex;else el.value=val;}else{el.value=val||'';if(el.tagName==='TEXTAREA')autoGrow({target:el});}});}
+      if(data.radioGroups){Object.keys(data.radioGroups).forEach(function(name){var radio=document.querySelector('input[type="radio"][name="'+name+'"][value="'+data.radioGroups[name]+'"]');if(radio)radio.checked=true;});}
+      if(data.addedItems){Object.keys(data.addedItems).forEach(function(containerId){var items=data.addedItems[containerId];items.forEach(function(itemData){if(containerId.indexOf('photo')>-1)addPhotoItem();else if(containerId.indexOf('scope_a_extras')>-1||containerId.indexOf('scope_b_extras')>-1||containerId.indexOf('scope_c_extras')>-1||containerId.indexOf('scope_d_extras')>-1){var tableId=containerId.replace('_extras','');addScopeRow(tableId,containerId);}else if(containerId==='s06_resp_extras')addRespRow();else if(containerId==='s07_clarity_extras')addClarityRow();else{var lbl=containerId.replace(/_extras$/,'').replace(/^s\d+_/,'');addItem(containerId,lbl||'Item');}var container=document.getElementById(containerId);if(container&&container.lastElementChild){var lastItem=container.lastElementChild;Object.keys(itemData).forEach(function(f){var inp=lastItem.querySelector('[data-field="'+f+'"]')||lastItem.querySelector('[name="'+f+'"]');if(!inp){lastItem.querySelectorAll('input,textarea,select').forEach(function(el){var df=el.getAttribute('data-field')||el.name||'';if(df&&df===f)inp=el;});}if(inp){if(inp.type==='checkbox')inp.checked=!!itemData[f];else if(inp.type==='radio')inp.checked=(inp.value===itemData[f]);else{inp.value=itemData[f]||'';if(inp.tagName==='TEXTAREA')autoGrow({target:inp});}}});}});});}
+      updateProgress();showToast('Loaded: '+file.name,'success');
+    }catch(err){showToast('Error loading file: '+err.message,'error');}
+  };
+  reader.readAsText(file);event.target.value='';
+}
+
+window.addEventListener('scroll',function(){var sections=document.querySelectorAll('.section-block');var links=document.querySelectorAll('.section-nav a');var current='';sections.forEach(function(s){if(window.scrollY>=s.offsetTop-120)current=s.id;});links.forEach(function(l){l.classList.toggle('active',l.getAttribute('href')==='#'+current);});});
+</script>
+</body></html>

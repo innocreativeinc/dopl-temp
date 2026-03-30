@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DOPL Quick Tips Teleprompter | UtahBidScopes.com</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:#1b3a5c; --orange:#e8750a; --green:#1e7a4a; --red:#c0392b;
+    --white:#fff; --bg:#0d1117; --text-bright:#fff; --text-dim:#8fa3bc;
+    --border:#2a3a4a; --panel:#141c26;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { height: 100%; }
+  body {
+    background: var(--bg); color: var(--text-bright);
+    font-family: 'Barlow', sans-serif; height: 100%; overflow: hidden;
+    user-select: none;
+  }
+
+  /* ═══ SETUP SCREEN ═══ */
+  #setup-screen {
+    position: fixed; inset: 0; background: var(--bg);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    z-index: 100; padding: 20px;
+  }
+  .setup-logo {
+    width: 52px; height: 52px; background: var(--orange); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 22px;
+    color: #fff; margin-bottom: 14px;
+  }
+  .setup-brand {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 15px; font-weight: 700;
+    color: var(--text-dim); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 28px;
+  }
+  .setup-title {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 42px; font-weight: 900;
+    color: #fff; text-transform: uppercase; text-align: center; line-height: 1;
+    margin-bottom: 6px;
+  }
+  .setup-title span { color: var(--orange); }
+  .setup-sub { font-size: 14px; color: var(--text-dim); text-align: center; margin-bottom: 36px; }
+
+  .setup-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%; max-width: 700px; margin-bottom: 28px; }
+  .setup-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+    padding: 18px 20px; cursor: pointer; transition: all .2s;
+  }
+  .setup-card:hover { border-color: var(--orange); }
+  .setup-card.selected { border-color: var(--orange); background: rgba(232,117,10,.1); }
+  .setup-card h3 {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 800;
+    text-transform: uppercase; margin-bottom: 6px; color: #fff;
+  }
+  .setup-card p { font-size: 12.5px; color: var(--text-dim); line-height: 1.5; }
+  .setup-card .icon { font-size: 28px; margin-bottom: 8px; }
+
+  .setup-selects { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-bottom: 28px; }
+  .select-group { display: flex; flex-direction: column; gap: 5px; }
+  .select-group label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--text-dim); }
+  select {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 6px;
+    color: #fff; font-family: 'Barlow', sans-serif; font-size: 13px; padding: 8px 12px;
+    outline: none; cursor: pointer;
+  }
+  select:focus { border-color: var(--orange); }
+
+  .start-btn {
+    background: var(--orange); color: #fff; border: none; border-radius: 8px;
+    font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 1px; padding: 14px 48px;
+    cursor: pointer; transition: background .15s;
+  }
+  .start-btn:hover { background: #d06000; }
+
+  /* ═══ TELEPROMPTER SCREEN ═══ */
+  #prompt-screen { display: none; position: fixed; inset: 0; flex-direction: column; }
+
+  /* TOP BAR */
+  .top-bar {
+    background: rgba(0,0,0,0.7); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+    display: flex; align-items: center; gap: 14px; flex-shrink: 0; z-index: 10;
+  }
+  .top-brand { font-family: 'Barlow Condensed', sans-serif; font-size: 14px; font-weight: 800; color: var(--text-dim); }
+  .top-brand span { color: var(--orange); }
+  .top-tip-info {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 17px; font-weight: 700;
+    color: #fff; text-transform: uppercase; flex: 1;
+  }
+  .top-tip-info .tip-num { color: var(--orange); }
+  .top-controls { display: flex; gap: 8px; align-items: center; }
+  .ctrl-btn {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 5px;
+    color: #fff; font-family: 'Barlow Condensed', sans-serif; font-size: 14px; font-weight: 700;
+    text-transform: uppercase; padding: 6px 14px; cursor: pointer; transition: all .13s;
+    white-space: nowrap;
+  }
+  .ctrl-btn:hover { border-color: var(--orange); color: var(--orange); }
+  .ctrl-btn.active { background: var(--orange); border-color: var(--orange); color: #fff; }
+  .ctrl-btn.danger:hover { border-color: var(--red); color: var(--red); }
+
+  /* SPEED CONTROL */
+  .speed-wrap { display: flex; align-items: center; gap: 6px; }
+  .speed-label { font-size: 11px; color: var(--text-dim); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+  input[type=range] {
+    width: 80px; accent-color: var(--orange); cursor: pointer;
+  }
+  .speed-val { font-size: 11px; color: var(--orange); font-weight: 700; min-width: 24px; }
+
+  /* MIRROR TOGGLE */
+  .mirror-wrap { display: flex; align-items: center; gap: 6px; }
+  .mirror-label { font-size: 11px; color: var(--text-dim); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+  .toggle {
+    width: 36px; height: 20px; background: var(--border); border-radius: 10px;
+    cursor: pointer; position: relative; transition: background .2s; flex-shrink: 0;
+  }
+  .toggle.on { background: var(--orange); }
+  .toggle::after {
+    content: ''; width: 16px; height: 16px; background: #fff; border-radius: 50%;
+    position: absolute; top: 2px; left: 2px; transition: left .2s;
+  }
+  .toggle.on::after { left: 18px; }
+
+  /* READING GUIDE */
+  .reading-guide-line {
+    position: fixed; left: 0; right: 0; z-index: 5; pointer-events: none;
+    display: none;
+  }
+  .reading-guide-line.show { display: block; }
+
+  /* SCROLL AREA */
+  .scroll-area {
+    flex: 1; overflow-y: auto; overflow-x: hidden;
+    padding: 0;
+    scroll-behavior: smooth;
+  }
+  .scroll-area::-webkit-scrollbar { width: 6px; }
+  .scroll-area::-webkit-scrollbar-track { background: transparent; }
+  .scroll-area::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  .scroll-area.mirrored { transform: scaleX(-1); }
+  .scroll-area.mirrored .prompt-text { transform: scaleX(-1); }
+
+  /* CONTENT */
+  .prompt-content { padding: 60vh 10vw 70vh; }
+
+  /* SECTION labels */
+  .section-label {
+    display: inline-block;
+    font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 2px;
+    padding: 4px 12px; border-radius: 3px; margin-bottom: 14px;
+  }
+  .sl-hook    { background: rgba(232,117,10,.2); color: var(--orange); border: 1px solid rgba(232,117,10,.4); }
+  .sl-body    { background: rgba(27,58,92,.5);   color: #7aabdd;        border: 1px solid rgba(74,143,196,.3); }
+  .sl-cta     { background: rgba(30,122,74,.2);  color: #6fcc9a;        border: 1px solid rgba(30,122,74,.4); }
+
+  /* SCRIPT BLOCK */
+  .script-block { margin-bottom: 80px; }
+  .script-header {
+    display: flex; align-items: flex-start; gap: 16px; margin-bottom: 28px;
+    padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .script-num-badge {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 48px; font-weight: 900;
+    color: var(--orange); line-height: 1; flex-shrink: 0; min-width: 64px;
+  }
+  .script-meta { flex: 1; }
+  .script-title {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 32px; font-weight: 900;
+    text-transform: uppercase; color: #fff; line-height: 1.1; margin-bottom: 8px;
+  }
+  .script-meta-row {
+    display: flex; gap: 12px; flex-wrap: wrap;
+    font-size: 11px; color: var(--text-dim); font-weight: 500; text-transform: uppercase; letter-spacing: 1px;
+  }
+  .script-meta-row .law-tag {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 11px;
+    color: var(--text-dim); background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.1); padding: 2px 8px; border-radius: 3px;
+  }
+
+  /* PROMPT TEXT */
+  .prompt-text {
+    font-family: 'Barlow', sans-serif;
+    font-weight: 500;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.92);
+    letter-spacing: 0.01em;
+  }
+
+  .prompt-para { margin-bottom: 1.2em; }
+  .prompt-para:last-child { margin-bottom: 0; }
+
+  /* SCRIPT DIVIDER */
+  .script-divider {
+    text-align: center; margin: 60px 0;
+    display: flex; align-items: center; gap: 20px;
+  }
+  .script-divider::before, .script-divider::after {
+    content: ''; flex: 1; height: 1px; background: rgba(255,255,255,0.06);
+  }
+  .script-divider span {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 2px; color: rgba(255,255,255,0.15);
+  }
+
+  /* BOTTOM BAR */
+  .bottom-bar {
+    background: rgba(0,0,0,0.8); backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border);
+    padding: 10px 20px;
+    display: flex; align-items: center; gap: 14px; flex-shrink: 0; z-index: 10;
+  }
+  .nav-prev, .nav-next {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 5px;
+    color: #fff; font-family: 'Barlow Condensed', sans-serif; font-size: 15px; font-weight: 700;
+    text-transform: uppercase; padding: 8px 20px; cursor: pointer; transition: all .13s;
+  }
+  .nav-prev:hover { border-color: #7aabdd; color: #7aabdd; }
+  .nav-next:hover { border-color: var(--orange); color: var(--orange); }
+  .nav-prev:disabled, .nav-next:disabled { opacity: .3; cursor: default; }
+  .progress-track {
+    flex: 1; height: 4px; background: var(--border); border-radius: 2px; overflow: hidden;
+  }
+  .progress-fill { height: 100%; background: var(--orange); border-radius: 2px; transition: width .3s; }
+  .progress-label { font-size: 12px; color: var(--text-dim); white-space: nowrap; }
+
+  /* PLAY/PAUSE button */
+  .play-btn {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--orange); border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; transition: background .13s; flex-shrink: 0;
+  }
+  .play-btn:hover { background: #d06000; }
+
+  /* FULLSCREEN MSG */
+  .fs-hint { font-size: 11px; color: rgba(255,255,255,0.2); display: none; }
+
+  /* FONT SIZE */
+  .font-xs .prompt-text { font-size: 18px; }
+  .font-sm .prompt-text { font-size: 22px; }
+  .font-md .prompt-text { font-size: 28px; }
+  .font-lg .prompt-text { font-size: 36px; }
+  .font-xl .prompt-text { font-size: 44px; }
+
+  .font-xs .script-title { font-size: 22px; }
+  .font-sm .script-title { font-size: 26px; }
+  .font-md .script-title { font-size: 32px; }
+  .font-lg .script-title { font-size: 40px; }
+  .font-xl .script-title { font-size: 48px; }
+
+  /* THEME */
+  body.theme-white { background: #f0f4f7; }
+  body.theme-white .prompt-text { color: #1a2535; }
+  body.theme-white .top-bar, body.theme-white .bottom-bar { background: rgba(240,244,247,.9); }
+  body.theme-white .script-title { color: #1b3a5c; }
+  body.theme-white .section-label.sl-body { background: #e4ecf5; color: #1b3a5c; border-color: #c0cfdf; }
+
+  body.theme-amber { background: #1a1000; }
+  body.theme-amber .prompt-text { color: #ffe0a0; }
+
+  /* KEYBOARD HINT */
+  .kb-hint {
+    position: fixed; bottom: 70px; right: 20px; z-index: 20;
+    background: rgba(0,0,0,0.6); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 14px;
+    font-size: 11px; color: var(--text-dim); line-height: 1.8;
+    opacity: 0; transition: opacity .3s; pointer-events: none;
+  }
+  .kb-hint.show { opacity: 1; }
+  .kb-hint kbd {
+    background: var(--border); border-radius: 3px; padding: 1px 5px;
+    font-family: monospace; font-size: 10px; color: #fff;
+  }
+
+  @media(max-width:600px) {
+    .setup-grid { grid-template-columns: 1fr; }
+    .hide-mobile { display: none !important; }
+    .prompt-content { padding: 50vh 5vw 70vh; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ SETUP SCREEN ═══ -->
+<div id="setup-screen">
+  <div class="setup-logo">UBS</div>
+  <div class="setup-brand">UtahBidScopes.com &nbsp;·&nbsp; UtahHomeAndGarden.com</div>
+  <h1 class="setup-title">DOPL Quick Tips<br><span>Teleprompter</span></h1>
+  <p class="setup-sub">35 video scripts · Choose your mode and settings, then start recording</p>
+
+  <div class="setup-grid">
+    <div class="setup-card selected" id="mode-auto" onclick="selectMode('auto')">
+      <div class="icon">▶️</div>
+      <h3>Auto-Scroll</h3>
+      <p>Script scrolls automatically at your chosen speed. Hands-free — great for recording to camera. Adjust speed with the slider during playback.</p>
+    </div>
+    <div class="setup-card" id="mode-manual" onclick="selectMode('manual')">
+      <div class="icon">👆</div>
+      <h3>Manual / Tap</h3>
+      <p>Tap the screen or press spacebar to advance paragraph by paragraph. Full control — good for practicing delivery.</p>
+    </div>
+  </div>
+
+  <div class="setup-selects">
+    <div class="select-group">
+      <label>Starting Tip #</label>
+      <select id="sel-start">
+        <option value="0">Tip 1 — Did Your Sub Check Their License?</option>
+        <option value="1">Tip 2 — The $3,000 Rule</option>
+        <option value="2">Tip 3 — What Happens If License Expires?</option>
+        <option value="3">Tip 4 — The COI</option>
+        <option value="4">Tip 5 — Workers' Comp $1K/Day</option>
+        <option value="5">Tip 6 — 20-Day Lien Notice</option>
+        <option value="6">Tip 7 — License Number Everywhere</option>
+        <option value="7">Tip 8 — GC Hidden Liability</option>
+        <option value="8">Tip 9 — Stop-Work Orders</option>
+        <option value="9">Tip 10 — Change Orders in Writing</option>
+        <option value="10">Tip 11 — Who Can Pull a Permit?</option>
+        <option value="11">Tip 12 — Qualifier of Record</option>
+        <option value="12">Tip 13 — Sole Prop WC Exemption</option>
+        <option value="13">Tip 14 — What DOPL Can Do</option>
+        <option value="14">Tip 15 — 4 Types of Lien Waivers</option>
+        <option value="15">Tip 16 — Up the Ladder Liability</option>
+        <option value="16">Tip 17 — Verify in 30 Seconds</option>
+        <option value="17">Tip 18 — Record Retention</option>
+        <option value="18">Tip 19 — Notice of Commencement</option>
+        <option value="19">Tip 20 — 50% Deposit Rule</option>
+        <option value="20">Tip 21 — Advertising Rules</option>
+        <option value="21">Tip 22 — Electrical Two Licenses</option>
+        <option value="22">Tip 23 — Roofing S370 Limits</option>
+        <option value="23">Tip 24 — Pre-1980 Buildings</option>
+        <option value="24">Tip 25 — Blue Stakes 811</option>
+        <option value="25">Tip 26 — DOPL Complaint Process</option>
+        <option value="26">Tip 27 — Lien Rights Contract Clause</option>
+        <option value="27">Tip 28 — Commercial vs Residential Lien</option>
+        <option value="28">Tip 29 — Unprofessional Conduct</option>
+        <option value="29">Tip 30 — Sole Prop Trap</option>
+        <option value="30">Tip 31 — NOC and YOUR Deadline</option>
+        <option value="31">Tip 32 — Homeowner Pull Permit</option>
+        <option value="32">Tip 33 — License Renewal Grace Period</option>
+        <option value="33">Tip 34 — Additional Insured</option>
+        <option value="34">Tip 35 — What Makes Contract Voidable</option>
+      </select>
+    </div>
+    <div class="select-group">
+      <label>Font Size</label>
+      <select id="sel-font">
+        <option value="font-sm">Small</option>
+        <option value="font-md" selected>Medium</option>
+        <option value="font-lg">Large</option>
+        <option value="font-xl">Extra Large</option>
+      </select>
+    </div>
+    <div class="select-group">
+      <label>Theme</label>
+      <select id="sel-theme">
+        <option value="">Dark (default)</option>
+        <option value="theme-white">Light / White</option>
+        <option value="theme-amber">Amber / Warm</option>
+      </select>
+    </div>
+    <div class="select-group">
+      <label>Show All Scripts</label>
+      <select id="sel-view">
+        <option value="single">One at a time</option>
+        <option value="all">All scrolling</option>
+      </select>
+    </div>
+  </div>
+
+  <button class="start-btn" onclick="startPrompter()">▶ Start Teleprompter</button>
+  <p style="font-size:11px;color:rgba(255,255,255,0.25);margin-top:14px;">Keyboard shortcuts available during use &nbsp;·&nbsp; Press Esc to return to setup</p>
+</div>
+
+<!-- ═══ TELEPROMPTER SCREEN ═══ -->
+<div id="prompt-screen">
+
+  <!-- Reading guide overlay -->
+  <div class="reading-guide-line" id="readingGuide" style="top:50%;height:3px;background:linear-gradient(90deg,transparent 0%,rgba(232,117,10,0.3) 20%,rgba(232,117,10,0.5) 50%,rgba(232,117,10,0.3) 80%,transparent 100%);"></div>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="top-brand">Utah<span>BidScopes</span> DOPL Tips</div>
+    <div class="top-tip-info" id="currentTipInfo"><span class="tip-num">TIP #01</span> &nbsp; Did Your Sub Check Their License?</div>
+    <div class="top-controls">
+      <!-- Speed -->
+      <div class="speed-wrap hide-mobile" id="speedWrap">
+        <span class="speed-label">Speed</span>
+        <input type="range" id="speedSlider" min="10" max="200" value="50" oninput="updateSpeed()">
+        <span class="speed-val" id="speedVal">50</span>
+      </div>
+      <!-- Mirror -->
+      <div class="mirror-wrap hide-mobile">
+        <span class="mirror-label">Mirror</span>
+        <div class="toggle" id="mirrorToggle" onclick="toggleMirror()"></div>
+      </div>
+      <!-- Guide line -->
+      <div class="mirror-wrap hide-mobile">
+        <span class="mirror-label">Guide</span>
+        <div class="toggle" id="guideToggle" onclick="toggleGuide()"></div>
+      </div>
+      <!-- Font up/down -->
+      <button class="ctrl-btn" onclick="changeFontSize(-1)">A−</button>
+      <button class="ctrl-btn" onclick="changeFontSize(1)">A+</button>
+      <!-- Settings -->
+      <button class="ctrl-btn" onclick="goSetup()">⚙ Setup</button>
+    </div>
+  </div>
+
+  <!-- SCROLL AREA -->
+  <div class="scroll-area font-md" id="scrollArea">
+    <div class="prompt-content" id="promptContent"></div>
+  </div>
+
+  <!-- BOTTOM BAR -->
+  <div class="bottom-bar">
+    <button class="nav-prev" id="prevTipBtn" onclick="prevTip()" disabled>◀ Prev</button>
+    <button class="play-btn" id="playBtn" onclick="togglePlay()">▶</button>
+    <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    <span class="progress-label" id="progressLabel">Tip 1 / 35</span>
+    <button class="nav-next" id="nextTipBtn" onclick="nextTip()">Next ▶</button>
+  </div>
+</div>
+
+<!-- KEYBOARD HINT -->
+<div class="kb-hint" id="kbHint">
+  <strong style="color:#fff;display:block;margin-bottom:4px;">Keyboard Shortcuts</strong>
+  <kbd>Space</kbd> Play / Pause &nbsp;&nbsp; <kbd>←</kbd><kbd>→</kbd> Prev / Next tip<br>
+  <kbd>+</kbd><kbd>-</kbd> Speed &nbsp;&nbsp; <kbd>F</kbd> Font size &nbsp;&nbsp; <kbd>M</kbd> Mirror<br>
+  <kbd>G</kbd> Guide line &nbsp;&nbsp; <kbd>Esc</kbd> Setup
+</div>
+
+<script>
+const SCRIPTS = [
+  { num:1, title:"Did Your Sub Check Their License?", law:"Utah Code § 58-55-302(2)", hook:"Hey — real quick — if you're a general contractor in Utah and you hired a subcontractor who is NOT licensed with DOPL, you just put your own license on the line.", body:`Here's the deal. Utah Code Section 58-55-302 says every single person performing contracting work — whether they're the GC or a sub — has to hold an active DOPL license for the specific trade they're doing. Doesn't matter if they're your buddy. Doesn't matter if they're cheap. Doesn't matter if they've been doing it for 20 years.
+
+If they don't have a current Utah license, and DOPL finds out you hired them, YOU can face disciplinary action. That means fines, probation, or your license getting suspended.
+
+The fix? Takes 30 seconds. Go to secure.utah.gov/llv/search and run their name before you hand them any work. Every single time.`, cta:"Go verify your subs right now. I'll put the link in the description. Don't risk your license for someone else's problem." },
+  { num:2, title:"The $3,000 Rule — When You NEED a License", law:"Utah Code § 58-55-302(3)", hook:"Quick one for you today — there's a dollar threshold in Utah that determines when you legally need a contractor license. And a lot of people get this wrong.", body:`Under Utah Code 58-55-302, if you are performing work — labor AND materials combined — valued at three thousand dollars or more, you need a DOPL license. Period.
+
+Now I know what you're thinking — "I'll just bill it as two separate jobs under three thousand." Don't. That's called structuring, and DOPL investigators have seen it all. If the work is part of the same project scope, they'll look at the total.
+
+And here's what catches people: it's not just new construction. Remodels, repairs, landscaping, concrete, roofing — if it hits that threshold, you need a license. Handyman exemptions only apply to very limited, specific low-value work.`, cta:"If you're doing any kind of contractor work in Utah and you're not sure if you need a license — assume you do and go get one. dopl.utah.gov is where you start." },
+  { num:3, title:"What Happens If Your License Expires?", law:"Utah Code § 58-55-302 | R156-55a-304", hook:"Your Utah contractor license expired. You didn't notice. You kept working. Here's what that means legally.", body:`Utah contractor licenses renew every two years. When that license expires and you keep working — even for one day — you are legally in the same position as someone who has no license at all. That means you're looking at a Class B Misdemeanor on a first offense. It can escalate to a Class A for repeat violations.
+
+DOPL doesn't always send you a reminder. That's your responsibility. Pull up your license right now on the DOPL portal and look at your expiration date.
+
+Now the good news — there is a grace period of up to 30 days past expiration where you can renew with a penalty fee. But if you're more than two years expired, you may have to start the whole application process over, including potentially re-testing.`, cta:"Check your expiration date today. Set a calendar reminder 90 days out. This is a simple one that catches people off guard every single year." },
+  { num:4, title:"The COI — What It Is and Why You Always Need One", law:"Utah Code § 58-55-306 | § 58-55-501(2)", hook:"COI. Certificate of Insurance. If you've ever asked a sub for one and they looked at you confused, this tip is for them — and for you.", body:`A Certificate of Insurance, or COI, is a one-page document — usually an ACORD 25 form — that proves you have active general liability insurance. And in Utah, having that insurance isn't optional. It's a condition of your DOPL license under Section 58-55-306.
+
+Now there's no Utah law that specifically says you must hand a COI to a homeowner on every job. But in practice? If a GC asks for it, if a lender requires it, if a commercial project contract requires it — and you refuse to provide one — that can be considered misrepresentation under DOPL conduct rules.
+
+What needs to be on it? Your policy number, your carrier, active dates, coverage type — that means Commercial General Liability and Completed Operations — and coverage limits that meet DOPL minimums. If a GC needs you listed as additional insured, that has to be on there too.`, cta:"Keep a current COI ready at all times. Update it every policy renewal. It takes five minutes and it's the first thing a GC or commercial project will ask for." },
+  { num:5, title:"Workers' Comp — The $1,000 a Day Mistake", law:"Utah Code § 34A-2-201 | § 34A-2-209", hook:"If you have employees and you don't carry workers' compensation in Utah, you are one injury away from losing everything. And I mean that literally.", body:`Utah Code Section 34A-2-201 says if you have one or more employees — part time, full time, seasonal, day labor — you are required to carry workers' compensation insurance. And the penalty for not having it starts at one thousand dollars per day of non-compliance. Every single day you're uninsured is another thousand dollars.
+
+And it gets worse. If one of your workers gets hurt and you don't have coverage, you're not just looking at fines — you're personally liable for their medical bills and disability claims. There's no cap. That can be hundreds of thousands of dollars.
+
+Now for sole proprietors with zero employees — there is an exemption. You can file a Sole Proprietor Exemption with the Utah Labor Commission. But the second you hire someone, that exemption is void and you need coverage immediately.`, cta:"This is not the place to cut corners. Call your insurance broker today if you're not sure about your workers' comp status. One injury changes everything." },
+  { num:6, title:"The 20-Day Lien Notice — Don't Miss It", law:"Utah Code § 38-1a-501", hook:"If you are a subcontractor in Utah and you are not serving Preliminary Notices, you are working without a safety net. Here's why.", body:`Under Utah's Construction Services Lien Act — Section 38-1a-501 — if you are a subcontractor or supplier who did not contract directly with the property owner, you must serve a Preliminary Notice within 20 days of first setting foot on that job or delivering those first materials.
+
+Serve it on who? The owner, the general contractor, and the construction lender if there is one.
+
+Miss that 20-day window? You don't just lose some lien rights. You lose ALL lien rights for everything you did before you finally sent that notice. If you've been on the job for two months without sending it, two months of work is potentially uncollectible if the owner or GC doesn't pay.
+
+GCs who directly contract with the owner — you're exempt from this one. But every sub and supplier under you is not.`, cta:"Send that preliminary notice on day one. Not day fifteen. Not day nineteen. Day one. There are online services in Utah that make this simple. Put the link in your browser right now." },
+  { num:7, title:"Your License Number Goes WHERE?", law:"Utah Code § 58-55-501(2)(j) | R156-55a-502", hook:"Quick compliance tip — your Utah DOPL license number needs to appear in more places than you probably think.", body:`DOPL rules under Admin Code R156-55a-502 and conduct standards under 58-55-501 require your license number on all contractor advertising. That means:
+
+Your business cards. Your truck wrap. Your yard signs. Your website. Your Google Business profile. Your social media bios. Your Facebook ads. Your estimates. Your proposals. Your contracts. Your invoices.
+
+All of it.
+
+If you're advertising contractor services in Utah without your license number visible, you are in violation and DOPL can cite you for it. It can also constitute consumer fraud under Utah law.
+
+And here's the other piece — if you sign a contract with a homeowner and your license number isn't on that contract? That contract could potentially be deemed voidable. Meaning the homeowner might have grounds to walk away from it — including after you've done the work.`, cta:"Pull up your business card, your website, your last contract. Is your DOPL license number on all of them? If not — fix it today. Takes five minutes." },
+  { num:8, title:"The GC's Hidden Liability for Unlicensed Subs", law:"Utah Code § 58-55-302(2) | § 58-55-501(2)", hook:"GCs — this one is specifically for you. When you hire a subcontractor, you take on a legal responsibility most contractors don't fully understand.", body:`Under Utah Code Section 58-55-302, you as the general contractor are legally responsible for verifying that every subcontractor you hire holds a current, active DOPL license for the specific trade they're performing.
+
+Not just any license — the RIGHT license for what they're actually doing. An S370 roofing license doesn't cover framing. An S140 concrete license doesn't cover landscaping. Their license classification has to match the scope of work you're giving them.
+
+And here's the kicker — if DOPL investigates a complaint on your project and discovers you've got an unlicensed sub on site, you don't just get a warning. You can face disciplinary action, fines up to ten thousand dollars per violation, and you risk your own license.
+
+"I didn't know they weren't licensed" is not a defense. Verification is your responsibility.`, cta:"Every sub, every project, every time — verify at secure.utah.gov/llv/search before they touch anything on your job site. I'll put the link below." },
+  { num:9, title:"Stop-Work Orders — What Triggers Them", law:"Utah Code § 15A-1-208", hook:"Nothing shuts down a job site and a cash flow faster than a Stop-Work Order. Here's exactly what triggers them in Utah so you can avoid them.", body:`Building officials — inspectors from the city or county — can issue a Stop-Work Order on the spot for several reasons. Number one is starting work without a valid permit. That's the big one. Pull your permit before you break ground, not after.
+
+Number two is work that deviates from your approved plans. If the inspector shows up and what you built doesn't match what was submitted, they can stop you.
+
+Number three is skipping required inspections. Every jurisdiction has inspection milestones — rough framing, rough plumbing, electrical rough, insulation. Miss one and you can be stopped until it's corrected.
+
+Number four is an unlicensed contractor performing work on the site.
+
+And here's what most people don't know — after a Stop-Work Order is posted, continuing to work is not just a DOPL problem. It's a Class B Misdemeanor under Utah Code Section 15A-1-208. That's a criminal charge.`, cta:"Pull your permit first. Schedule your inspections on time. Verify your subs are licensed. These three habits prevent stop-work orders." },
+  { num:10, title:"Change Orders in Writing — Every Single Time", law:"Utah Code § 58-55-501(6)(g)", hook:"I'm going to be straight with you — the number one source of contractor-client disputes in Utah? Verbal change orders. Here's how to protect yourself.", body:`When your scope of work changes — anything you add, modify, or remove from the original contract — that change needs to be in writing. Signed by both parties. Before the work happens.
+
+Utah Code Section 58-55-501(6)(g) requires written authorization for change orders in residential contracts. But beyond the legal requirement, it's just smart business.
+
+Yes, technically an oral agreement to do additional work can be enforceable in Utah. But try proving it when the homeowner says "I never agreed to that" and you've got nothing in writing. That's when DOPL complaints get filed. That's when lawyers get involved.
+
+I know the temptation — the homeowner says "just do it, we'll sort the money out later." Don't. Text them a written change order. Have them text back "approved." Save that message. That is documented authorization.`, cta:"No written change order — no additional work. Make it a policy. Make it a habit. It will save you from the worst disputes of your career." },
+  { num:11, title:"Who Can Legally Pull a Permit in Utah?", law:"Utah Code § 15A-1-204 | IBC 2021", hook:"This is one of those things that seems simple but has some real legal teeth behind it — who is actually allowed to pull a building permit in Utah?", body:`A licensed general contractor can pull permits for all work within their license classification. A licensed specialty subcontractor can pull permits for their specific trade — so an S280 electrical contractor can pull the electrical permit, an S200 plumber can pull the plumbing permit. That makes sense.
+
+A homeowner can pull permits for their own primary residence. That's the owner-builder exemption — and it's legitimate, but it comes with conditions.
+
+Here's what's NOT legal: an unlicensed person pulling a permit on behalf of someone else. Or a contractor pulling a permit for work they're not licensed to do. That's fraudulent misrepresentation — and it can result in criminal charges.
+
+I've seen situations where a contractor tells a homeowner to pull the permit themselves to avoid scrutiny. If that contractor is doing work that requires a license, they've just involved the homeowner in a misrepresentation to the building department.`, cta:"If you're a licensed contractor — pull your own permits. Don't outsource that to the homeowner to avoid paperwork. It creates liability for everyone." },
+  { num:12, title:"The Qualifier of Record — What It Means for Your LLC", law:"Utah Code § 58-55-304 | R156-55a-302", hook:"If your contracting business is an LLC, a corporation, or a partnership — this is something you absolutely need to understand about how your DOPL license actually works.", body:`In Utah, when a business entity holds a contractor license, there has to be a real individual behind it called the Qualifier of Record. This is a person who is personally licensed by DOPL and who takes legal responsibility for the construction activities conducted under the company's license.
+
+The qualifier has to be actively involved in the business's day-to-day operations. You can't just put your name on a license and be a silent partner somewhere else.
+
+Here's where it gets critical — one person generally cannot be the qualifier of record for more than one company at a time without DOPL's written approval. And if your qualifier leaves the company — whether they quit, retire, or you have a falling out — you have 30 days to notify DOPL and designate a new qualifier. If you can't, the company has to stop operating under that license.`, cta:"If you're running an LLC or corporation, make sure your qualifier situation is clear and documented. And make sure that person is actually engaged in the business, not just a name on paper." },
+  { num:13, title:"Sole Proprietor? Here's Your WC Exemption", law:"Utah Code § 34A-2-104", hook:"If you're a sole proprietor doing contracting work in Utah with zero employees, there's a workers' compensation option you should know about — and some important limits to understand.", body:`Utah Code Section 34A-2-104 allows sole proprietors with no employees to file a Sole Proprietor Exemption with the Utah Labor Commission. This lets you opt out of the workers' comp requirement for yourself.
+
+You file the exemption in writing before you start work, and you provide a copy to the GCs you sub for. That's their documentation showing you've exercised the exemption.
+
+Now here's what it does NOT do. It does not cover you if you get hurt on the job. If you fall off a roof, that exemption doesn't pay your medical bills. It just says the state won't penalize you for not having coverage on yourself.
+
+And the second you hire anyone — a helper, a laborer, even for one day — that exemption is void. You now have an employee and you need workers' comp immediately. This trips people up all the time.`, cta:"File the exemption if you qualify, give copies to your GCs, but understand its limits. And the moment your situation changes — get coverage." },
+  { num:14, title:"What DOPL Can Do to Your License", law:"Utah Code § 58-55-501 | § 58-1-401", hook:"DOPL isn't just a licensing office. They're also a disciplinary authority — and the range of actions they can take against a contractor's license is wider than most people realize.", body:`When a complaint is filed against a licensed contractor, DOPL enforcement staff investigates. They can review your project records, visit job sites, interview property owners, and subpoena documentation.
+
+At the end of that process, if violations are found, DOPL has several tools. They can issue a citation or letter of concern. They can place your license on probation with conditions. They can suspend your license for a defined period — during which you cannot legally work. Or they can revoke your license entirely.
+
+Civil fines can reach up to ten thousand dollars per violation. And these actions are public record — they show up on your DOPL profile that anyone can look up.
+
+Now here's the important part — you do have due process rights throughout this process. You get notice of any complaint and the opportunity to respond in writing. If it goes to a formal hearing, you have the right to be represented. And you can appeal DOPL decisions to Utah District Court.`, cta:"If a complaint is filed against you, do not ignore it. Respond promptly, professionally, and with documentation. That response period is critical." },
+  { num:15, title:"The 4 Lien Waiver Types in Utah", law:"Utah Code § 38-1a-802", hook:"Lien waivers — you've probably signed one or asked for one. But do you know the four specific types that Utah law recognizes and when to use each one?", body:`Utah Code Section 38-1a-802 defines four statutory lien waiver forms. Using the right one at the right time matters.
+
+First — Conditional Waiver on Progress Payment. Use this when you're releasing lien rights on work completed so far, but only once a specific payment actually clears. The waiver is conditional on that payment.
+
+Second — Unconditional Waiver on Progress Payment. This one releases lien rights for work to date regardless of whether payment clears. Only sign this when money is already in your account.
+
+Third — Conditional Waiver on Final Payment. Same concept, but for the final payment. Lien rights release once that final check clears.
+
+Fourth — Unconditional Waiver on Final Payment. Full release of all lien rights for the entire project. Do not sign this until you have been paid in full and the funds have cleared.
+
+The law in Utah requires using the statutory form. If someone hands you a custom waiver form that doesn't match the language in 38-1a-802, it may not hold up legally.`, cta:"Know which waiver you're signing before you sign it. Conditional and unconditional are not the same thing — and that difference can cost you your entire claim." },
+  { num:16, title:"Up the Ladder Liability — The Rule That Surprises GCs", law:"Utah Code § 34A-2-103", hook:"Here is a workers' compensation scenario that surprises general contractors every single time it comes up. It's called up-the-ladder liability and it can destroy a GC financially.", body:`Under Utah Code Section 34A-2-103, Utah recognizes the concept of a statutory employer. Here's how it works in plain English.
+
+You hire a subcontractor. That subcontractor has employees — or they're using day laborers — and they don't have workers' compensation insurance. One of those workers gets hurt on your job site.
+
+Because that sub doesn't have WC coverage, the injured worker's claim travels up to the next party who should have been responsible for that coverage. That's you — the GC. You just became the statutory employer for that claim.
+
+Now you're on the hook for that worker's medical bills, lost wages, and potentially a long-term disability claim. And workers' comp claims can easily reach six figures or more.
+
+The fix is simple — require proof of workers' comp from every single subcontractor before they step foot on your site. Not the day they start. Before they start.`, cta:"WC certificates from every sub, every project, before mobilization. It's not bureaucracy — it's protecting yourself from someone else's problem becoming your financial ruin." },
+  { num:17, title:"How to Verify a Sub's License in 30 Seconds", law:"Utah Code § 58-55-302(2)", hook:"GCs — here's the exact step-by-step to verify a subcontractor's Utah license before you give them any work. This literally takes 30 seconds.", body:`Go to secure.utah.gov/llv/search. That's the Utah License Lookup.
+
+Type in the business name or the individual's name. Hit search.
+
+When the result comes up, you're checking three things. One — is the license status ACTIVE? Not expired, not suspended, not inactive.
+
+Two — does the license classification match the work you're assigning? An electrical sub should have S280 on their license. A concrete sub should have S140. A roofing sub should have S370. If the classification doesn't match the scope — they cannot legally do that work under that license.
+
+Three — are they licensed as an individual or as a business entity? If you're contracting with the business, the business needs to be licensed. Not just the individual.
+
+Screenshot the result and put it in your project file. That's your verification record. If DOPL ever asks, you have proof you did your due diligence.`, cta:"Thirty seconds at secure.utah.gov/llv/search before every subcontract. That's all it takes. I'll put the link below." },
+  { num:18, title:"Record Retention — What to Keep and How Long", law:"Utah Code § 58-55-501 | § 38-1a", hook:"Quick one for you — how long should you be keeping your project records? Here's what best practice looks like for Utah contractors, because the answer is longer than you think.", body:`For your contracts, change orders, and all project correspondence — keep them five years minimum after project completion. That includes text messages and emails if they document approvals or scope discussions.
+
+Financial records and payment documentation — checks, invoices, receipts — keep those five to seven years for tax purposes and potential legal claims.
+
+Lien waivers you've received or given — keep those for the duration of the project plus at least three years. Lien disputes can surface well after a project closes.
+
+Subcontractor compliance records — their license verification screenshots, their COIs, their WC certificates — keep those five years per project.
+
+And permit records and final inspection approvals? Keep those permanently. There is no statute of limitations that makes those safe to throw away.`, cta:"Get a filing system — digital or physical — and commit to it. The one time you get a DOPL complaint or a civil claim, those records are your entire defense." },
+  { num:19, title:"Notice of Commencement — What Triggers It", law:"Utah Code § 38-1a-301", hook:"Notice of Commencement — this is a document that changes the lien landscape on a project the moment it gets filed. Here's what you need to know.", body:`Under Utah Code Section 38-1a-301, a property owner or a general contractor can file a Notice of Commencement with the county recorder where the property is located. This document officially puts all subcontractors and suppliers on notice that a project is beginning.
+
+Once a Notice of Commencement is filed, the 20-day preliminary notice clock starts running for every sub and supplier from their individual date of first furnishing. So if a Notice of Commencement is on file, and you're a sub who started work on day one — your preliminary notice is due by day 21.
+
+The NOC has to include the property description, the owner's information, the general contractor's information, and the construction lender's information if there is one.
+
+As a GC, filing a NOC can actually help you — it puts all the lien notice obligations on record and creates a paper trail for the project from the start.`, cta:"If you're a GC, talk to your attorney about whether filing a Notice of Commencement makes sense on your larger projects. If you're a sub, always check if one has been filed before you start work." },
+  { num:20, title:"The 50% Deposit Rule for Residential Work", law:"Utah Code § 58-55-501", hook:"A Utah contractor asked a homeowner for a 70% deposit upfront before starting a remodel. That's not just bad business — it's a DOPL violation. Here's the rule.", body:`Under Utah Code Section 58-55-501, in residential construction and remodeling, it is unlawful to demand or collect a deposit that exceeds 50% of the total contract price before work has begun.
+
+That seems straightforward, but let me make it crystal clear — you cannot ask for more than half of the total job cost as a deposit on a residential project. This protects homeowners from contractors who take big money upfront and then perform poorly, slowly, or not at all.
+
+And on the other side of the equation — you cannot require final payment before substantial completion of the work. If you've done 80% of the job, the homeowner has the right to withhold final payment until the job is actually done.
+
+Now, for material deposits on special-order items — that's a different conversation. Document those separately and clearly in your contract.`, cta:"On residential jobs, keep your deposit at or under 50%. And never demand final payment before the job is substantially complete. This is a DOPL conduct rule — not a suggestion." },
+  { num:21, title:"Advertising Your Contracting Business — The Rule Most Miss", law:"Utah Code § 58-55-501(2)(j) | R156-55a-502", hook:"Quick question — is your DOPL license number showing up in your advertising? Because if it's not, you've got a compliance problem right now.", body:`Utah Admin Code R156-55a-502 and DOPL conduct standards under 58-55-501 require that your license number appear in all contractor advertising. This is not optional and it's not just for big companies.
+
+Business cards — license number required. Truck wrap — license number required. Job site sign — license number required. Your website homepage — license number required. Your Google Business listing — license number required. Your Facebook page, Instagram bio, any ad you run on social media — license number required. Every estimate, proposal, contract, and invoice — license number required.
+
+And if you're advertising without a license at all — that's consumer fraud. DOPL can refer those cases for criminal prosecution.
+
+The purpose here is transparency. Homeowners and other contractors have the right to look up your license status before hiring you.`, cta:"Right now — after this video — check every place your business name appears. If your license number isn't there, add it today. Takes ten minutes and keeps you fully compliant." },
+  { num:22, title:"Electrical Subs — The Two Licenses You Actually Need", law:"Utah Code § 58-55 | R156-55e", hook:"If you're doing electrical contracting work in Utah, there's a two-license requirement that not everyone fully understands. Let me break it down.", body:`To perform electrical contracting work in Utah, you generally need two separate credentials in play. First — the S280 contractor license from DOPL. This is the business-level license that allows you to operate as an electrical contractor.
+
+Second — a licensed Master Electrician, either on staff or under contract, must supervise the actual on-site electrical work. This is the M100 classification. The Master Electrician brings the technical oversight and code accountability.
+
+These are distinct licenses. A company with an S280 can contract for electrical work — but someone with an M100 has to be actively supervising the work being performed.
+
+On top of this, all electrical work in Utah must comply with the Utah Electrical Code under Admin Code R156-55e and the National Electrical Code — the NEC. Your work gets inspected against those standards.`, cta:"If you're running an electrical contracting business — make sure your S280 is current AND your Master Electrician relationship is documented. Both need to be in place." },
+  { num:23, title:"Roofing Subs — What Your S370 Does NOT Cover", law:"Utah Code § 58-55-302", hook:"If you're a roofing subcontractor with an S370 license, you need to hear this — because there are things that people assume your license covers that it absolutely does not.", body:`Your S370 Roofing license covers roofing. Shingles, TPO, EPDM flat roofs, underlayment, flashing, gutters. That's your lane.
+
+It does not cover framing repairs — that's S100. If you get up there and find rotten decking that needs full structural repair, you either need a separately licensed framing contractor or you need to subcontract that specific scope to someone with the right classification.
+
+It does not cover siding — that's S460. Exterior cladding work, even work that connects directly to the roofline, requires a siding classification if it goes beyond your roofing scope.
+
+Why does this matter? Because if DOPL investigates a complaint on your project and finds you performing work outside your license classification, you're in violation of Section 58-55-302. And the GC who hired you is potentially in violation for letting it happen.
+
+This is true for every trade — your license code defines your legal scope. Stay in your lane.`, cta:"Know your classification, know your limits. When work exceeds your license scope — bring in a licensed sub for that portion rather than risk a DOPL violation." },
+  { num:24, title:"Pre-1980 Buildings — The Asbestos and Lead Rule", law:"Utah DAQ | EPA RRP Rule", hook:"If you're bidding or performing any kind of renovation, demolition, or major repair on a building built before 1980 in Utah — stop and listen to this before you start.", body:`Buildings constructed before 1980 may contain both asbestos and lead-based paint. And federal and state law impose specific requirements before you disturb those materials.
+
+For asbestos — Utah's Division of Air Quality has regulations that may require an asbestos inspection and survey before demolition or renovation work begins. If asbestos is present and gets disturbed, you're looking at serious health and legal consequences. Asbestos abatement requires separate certification — it's not covered under your general contractor or specialty license.
+
+For lead-based paint — the EPA's Renovation, Repair, and Painting Rule, known as the RRP Rule, applies to residential buildings built before 1978. If you're disturbing more than six square feet per room indoors or twenty square feet outdoors, and the structure is a pre-1978 home, you need EPA RRP certification and must follow specific work practice standards.
+
+Non-compliance with EPA RRP can result in federal civil penalties up to thirty-seven thousand dollars per violation per day.`, cta:"Before you bid any pre-1980 building — ask about asbestos and lead. Build any required testing and abatement into your scope and budget. This is not optional." },
+  { num:25, title:"Blue Stakes 811 — The Call You Must Make Before You Dig", law:"Utah Code § 54-8a", hook:"Before any excavation in Utah — I don't care if it's a fence post or a full foundation — you are legally required to make one phone call. Here's why it matters.", body:`Utah Code Section 54-8a — the Underground Facilities Damage Prevention Act — requires that you contact Blue Stakes, which is Utah's 811 service, at least two business days before any excavation begins. Two business days. Not two calendar days.
+
+You call 811 or submit online at utahbluestakes.com, tell them where you're digging, and the utilities — gas, electric, water, sewer, telecom — will mark their underground lines at your site with flags and paint.
+
+Failure to call is a statutory violation. And more importantly — if you hit a gas line, a fiber optic line, or an electrical conduit because you didn't call, you are now personally liable for the full cost of repair. Those costs can easily reach tens of thousands of dollars.
+
+This applies to landscapers, excavators, foundation contractors, anyone doing grading, irrigation installation — any time ground is being broken, the call is required.`, cta:"Make it a policy — no dirt moves on any project without a completed 811 request at least two business days prior. Put it on your pre-job checklist. It's that simple." },
+  { num:26, title:"DOPL Complaints — What Happens When One Is Filed on You", law:"Utah Code § 58-1-401 | § 63G-4-401", hook:"A homeowner filed a DOPL complaint against a contractor I know. Here's exactly what happened — step by step — and what you should do if it ever happens to you.", body:`When a complaint is filed with DOPL — by a homeowner, another contractor, a municipality, or anyone — DOPL enforcement opens a file and sends you a formal notice. This is your official opportunity to respond in writing.
+
+Do not ignore this notice. Your written response and the supporting documentation you provide are often the most important part of the process.
+
+After reviewing your response, DOPL may close the matter if they find no violation. Or they may investigate further — which can include requesting project records, inspecting the job site, or interviewing witnesses.
+
+If a violation is found, DOPL will typically offer a stipulation — a negotiated resolution — before taking it to a formal hearing. You can accept the stipulation or request a formal administrative hearing where you can present your case.
+
+If the hearing doesn't go your way, you have the right to appeal to Utah District Court under the Utah Administrative Procedures Act.`, cta:"If a DOPL complaint lands on you — respond promptly, professionally, and with documentation. And seriously consider consulting an attorney who handles professional licensing matters." },
+  { num:27, title:"The Contract Clause That Protects Your Lien Rights", law:"Utah Code § 38-1a | § 58-55-501(6)", hook:"There's one clause that should be in every contractor and subcontractor agreement in Utah — and most contracts don't have it. It protects your right to get paid.", body:`Your written contract should include explicit language about lien rights and the preliminary notice process. Here's why.
+
+If you're a subcontractor and you signed a contract with a GC that includes a lien waiver that's broader than what Utah law allows, or that waives your right to file a preliminary notice — that clause may not be enforceable. But it creates confusion and conflict.
+
+Utah Code Section 38-1a protects your right to serve a Preliminary Notice and file a mechanics' lien if you're not paid. No contract language can take that away. But you want your contract to acknowledge the process, not fight it.
+
+Your contract should also clearly state payment terms — when invoices are due, what triggers final payment, what the process is for disputed amounts, and what happens if payment is late.
+
+And for GCs — your subcontract agreements should require subs to serve their Preliminary Notices on time.`, cta:"Have an attorney review your standard contract language for lien rights and payment terms. A few hundred dollars in legal review can prevent a five-figure dispute later." },
+  { num:28, title:"Commercial vs. Residential Lien Deadlines", law:"Utah Code § 38-1a-501 | § 38-1a-502", hook:"The lien deadlines in Utah are different for residential and commercial projects — and mixing them up can cost you your entire right to collect. Here are the numbers.", body:`For a residential project — a single-family home, a condo, a townhome — if you're a subcontractor or supplier, you need to file your Preliminary Notice within 20 days of first furnishing. Then if you're not paid and you need to file a lien, that lien must be recorded within 90 days of the last date you furnished labor or materials.
+
+For a commercial project — retail, office, industrial, multi-family over a certain threshold — the same 20-day Preliminary Notice rule applies. But your lien filing window extends to 180 days from the last date of furnishing. That gives you six months to file instead of three.
+
+Once you've filed a lien — residential or commercial — you have 180 days to file a foreclosure action in court to enforce it. If you miss that window, the lien expires and you've lost your legal remedy.
+
+These are hard deadlines. Courts in Utah do not extend them for good reasons or honest mistakes.`, cta:"Mark these dates on a calendar the day you start every project. Residential — 90 days. Commercial — 180 days. Foreclosure — 180 days from filing. Set alerts. Do not miss them." },
+  { num:29, title:"What 'Unprofessional Conduct' Actually Means to DOPL", law:"Utah Code § 58-55-501", hook:"DOPL can discipline your license for 'unprofessional conduct' — but what does that actually mean? The definition is broader than most contractors think.", body:`Utah Code Section 58-55-501 defines unprofessional conduct for contractors. And it goes well beyond obvious things like fraud or theft.
+
+Abandoning a project after receiving payment is unprofessional conduct. Even if you have a legitimate reason — financial trouble, dispute with the owner — walking off a job you've been paid for is a DOPL violation.
+
+Willful disregard of applicable building codes is unprofessional conduct. Not a mistake — willful disregard. Knowing a code requirement and ignoring it deliberately.
+
+Misrepresenting project costs or substituting materials without authorization — unprofessional conduct.
+
+Aiding or abetting an unlicensed person to perform contractor work — that's you helping an unlicensed buddy do a job and collect money.
+
+Failing to disclose a material fact that affects the quality or cost of the work. If you know something significant about the project scope and you hide it to win the bid — that's a DOPL violation.`, cta:"Run your business with integrity. The standard DOPL holds you to isn't just 'don't commit crimes.' It's 'conduct your business at a professional level.' Act accordingly." },
+  { num:30, title:"The Sole Proprietor Trap — When Exemptions Don't Protect You", law:"Utah Code § 34A-2-104 | § 34A-2-201", hook:"I see this mistake all the time with sole proprietor contractors — they think their WC exemption covers every situation. It doesn't. Here's where people get burned.", body:`If you filed a valid Sole Proprietor Exemption with the Utah Labor Commission, you're legally exempt from the workers' compensation requirement — as long as you have zero employees. The exemption is real and it's legitimate.
+
+But here's the trap — the moment you bring in anyone to help you, they may legally be considered your employee. It doesn't matter if you call them a subcontractor, a helper, a buddy doing you a favor. If they're working under your direction on your project, Utah's Labor Commission may classify them as an employee.
+
+And if that happens, and someone gets hurt, your exemption doesn't protect you. You're now an employer without workers' comp. That means fines starting at a thousand dollars a day plus liability for all medical costs and lost wages.
+
+The other piece people miss — the exemption does NOT protect you as the owner if you personally get hurt on the job.`, cta:"The exemption is a tool, not a shield. Understand exactly when it applies and when it doesn't before relying on it. When in doubt — get coverage." },
+  { num:31, title:"What a Notice of Commencement Does to YOUR Deadline", law:"Utah Code § 38-1a-301", hook:"If a GC or owner files a Notice of Commencement on a project you're working — your Preliminary Notice deadline may have already started running. Here's why that matters.", body:`Most subcontractors know they have 20 days from first furnishing to serve their Preliminary Notice. But what some don't know is that the Notice of Commencement can interact with that timeline.
+
+When a Notice of Commencement is filed with the county recorder and properly served, it puts all subcontractors and suppliers on notice that a project has officially commenced. If you started work after the NOC was filed, your 20-day clock runs from your first day of work.
+
+The practical issue is this — sometimes subs don't even know a NOC has been filed. They don't check. They show up, do a week's worth of work, and then find out after the fact that a NOC was on file from day one.
+
+Best practice: at the start of every project, ask the GC — has a Notice of Commencement been filed? Check the county recorder's website for the property address. And send your Preliminary Notice on day one regardless.`, cta:"Start of every project — ask about the NOC and send your Preliminary Notice immediately. Don't wait until day 15 to think about it." },
+  { num:32, title:"Can a Homeowner Pull Their Own Permit? Yes — But...", law:"Utah Code § 15A-1-204 | IBC", hook:"Can a homeowner in Utah pull their own building permit? Short answer — yes. But there are some important conditions and risks that both homeowners and contractors need to understand.", body:`Utah allows homeowners to pull permits for their own primary residence under the owner-builder exemption. This is legitimate. Homeowners can legally act as their own general contractor for a home they intend to occupy.
+
+But here's where it goes wrong. I've seen situations where a licensed contractor tells a homeowner — "you pull the permit and I'll do the work." This arrangement has real legal problems if the contractor is unlicensed, if the contractor is trying to avoid scrutiny, or if the work turns out to be outside the homeowner's ability to oversee properly.
+
+The homeowner assumes significant liability when they pull the permit. They're attesting to the building department that they're overseeing the construction. If work fails inspection, if code violations are found, if someone gets hurt — the permit is in their name.
+
+For contractors — pulling a permit requires you to attest that you're licensed to do the work. Helping a homeowner pull the permit for work you should be licensed to do is misrepresentation to the building department.`, cta:"Owner-builder exemption is legitimate when used properly. It's a legal problem when it's used as a workaround for contractor licensing requirements." },
+  { num:33, title:"DOPL Renewal — The Grace Period Most Contractors Don't Know About", law:"Utah Code § 58-55-302 | R156-55a-304", hook:"Did your Utah contractor license expire and you didn't catch it in time? There's actually a short window where you might be able to fix this without starting over. Here's the deal.", body:`In Utah, there is a grace period of up to 30 days after your license expiration date during which you can renew — but you'll pay a late fee on top of the standard renewal fee. This gives you a small buffer if you missed your renewal date.
+
+Here's the critical part though — even during that grace period, you cannot legally perform contractor work. The law treats an expired license the same as no license. The grace period is for administrative renewal only, not continued operation.
+
+If your license has been expired for more than 30 days but less than two years, you're looking at a more significant reinstatement process — additional fees, potentially a review of your credentials, and a longer wait.
+
+If your license has been expired for more than two years, DOPL may require you to reapply as if you're a new applicant.`, cta:"Don't wait until your license expires to think about renewal. Ninety days out — start the process. And if you've already let it lapse, call DOPL directly to find out exactly where you stand." },
+  { num:34, title:"Subcontractor Insurance — The Additional Insured Requirement", law:"Utah Code § 58-55-306 | Industry Standard", hook:"GCs — if you're not requiring your subs to list you as Additional Insured on their insurance policy, you're leaving a significant gap in your protection. Here's why this matters.", body:`When a subcontractor adds you as Additional Insured on their general liability policy, your protection under their insurance extends to you as the GC if a claim arises from their work on your project. Without it, if a sub causes damage or injury and their insurance pays out — you're not covered under their policy.
+
+On commercial projects, being listed as Additional Insured is almost universally required by the contract. On residential projects, it's less standard but equally smart.
+
+In addition to Additional Insured status, GCs should consider requiring a waiver of subrogation endorsement. This prevents the sub's insurance company from turning around and suing you to recover money they paid out on a claim.
+
+Also worth requiring — completed operations coverage. This extends the sub's liability coverage to claims that arise from their work after the project is finished.
+
+All of this should be spelled out in your subcontract agreement — not as an afterthought but as a condition of mobilization.`, cta:"Review your subcontract template today. Make sure Additional Insured, waiver of subrogation, and completed operations requirements are in there. Your broker can help you verify the language." },
+  { num:35, title:"What Makes a Contract Voidable in Utah?", law:"Utah Code § 58-55-501 | § 38-1a", hook:"A voidable contract means a homeowner may have the legal right to walk away from an agreement — potentially after you've already done the work. Here's what makes a Utah contractor contract voidable.", body:`Several things can make a contractor agreement voidable under Utah law.
+
+First — if your DOPL license number is not on the contract. DOPL conduct rules and the weight of Utah case law suggest that a contract with a licensed contractor that omits the license number may give the property owner grounds to challenge its enforceability.
+
+Second — if you were unlicensed at the time you signed the contract. An unlicensed contractor generally cannot enforce a construction contract in Utah. The owner can void it and may even be entitled to recover money already paid.
+
+Third — contracts that contain unlawful provisions. Demanding more than 50% deposit upfront. Requiring final payment before substantial completion. Waiving lien rights in ways that contradict the Construction Services Lien Act. These provisions can make a contract voidable or unenforceable in whole or in part.
+
+The fix is simple — use a properly drafted contract template, make sure your license number is on it, make sure your license is current when you sign it, and make sure all payment terms comply with Utah law.`, cta:"If you're using a contract template you downloaded years ago — get it reviewed by a Utah construction attorney. A bad contract is worse than no contract in some situations." },
+];
+
+// ── STATE ──
+let mode = 'auto';        // 'auto' | 'manual'
+let viewMode = 'single';  // 'single' | 'all'
+let currentTip = 0;
+let isPlaying = false;
+let scrollInterval = null;
+let scrollSpeed = 50;
+let fontSizes = ['font-xs','font-sm','font-md','font-lg','font-xl'];
+let fontIdx = 2;
+let mirrored = false;
+let guideOn = false;
+let manualParaIdx = 0;
+let allParaEls = [];
+let kbTimeout = null;
+
+// ── SETUP ──
+function selectMode(m) {
+  mode = m;
+  document.getElementById('mode-auto').classList.toggle('selected', m==='auto');
+  document.getElementById('mode-manual').classList.toggle('selected', m==='manual');
+}
+
+function startPrompter() {
+  currentTip = parseInt(document.getElementById('sel-start').value);
+  fontIdx = fontSizes.indexOf(document.getElementById('sel-font').value);
+  viewMode = document.getElementById('sel-view').value;
+  const theme = document.getElementById('sel-theme').value;
+
+  document.body.className = theme;
+  document.getElementById('setup-screen').style.display = 'none';
+  const ps = document.getElementById('prompt-screen');
+  ps.style.display = 'flex';
+
+  const sa = document.getElementById('scrollArea');
+  sa.className = 'scroll-area ' + fontSizes[fontIdx];
+
+  buildContent();
+  updateTopBar();
+  updateBottomBar();
+
+  if (mode === 'auto') {
+    document.getElementById('speedWrap').style.display = 'flex';
+  } else {
+    document.getElementById('speedWrap').style.display = 'none';
+    buildManualParas();
+  }
+
+  // Scroll to current tip
+  setTimeout(() => scrollToTip(currentTip), 100);
+}
+
+function buildContent() {
+  const container = document.getElementById('promptContent');
+  container.innerHTML = '';
+
+  if (viewMode === 'single') {
+    container.appendChild(buildScriptEl(SCRIPTS[currentTip]));
+  } else {
+    SCRIPTS.forEach((s, i) => {
+      container.appendChild(buildScriptEl(s));
+      if (i < SCRIPTS.length - 1) {
+        const div = document.createElement('div');
+        div.className = 'script-divider';
+        div.innerHTML = `<span>— NEXT TIP —</span>`;
+        div.dataset.divider = i;
+        container.appendChild(div);
+      }
+    });
+  }
+}
+
+function buildScriptEl(s) {
+  const el = document.createElement('div');
+  el.className = 'script-block';
+  el.dataset.tipIdx = SCRIPTS.indexOf(s);
+
+  el.innerHTML = `
+    <div class="script-header">
+      <div class="script-num-badge">${String(s.num).padStart(2,'0')}</div>
+      <div class="script-meta">
+        <div class="script-title">${s.title}</div>
+        <div class="script-meta-row">
+          <span class="law-tag">${s.law}</span>
+          <span>#DOPLQuickTips &nbsp; #UtahBidScopes</span>
+        </div>
+      </div>
+    </div>
+    <div class="prompt-text">
+      <div class="section-label sl-hook" style="margin-bottom:12px;">⚡ Hook — Open With This</div>
+      <div class="prompt-para" data-para="hook">${s.hook}</div>
+      <div class="section-label sl-body" style="margin:20px 0 12px;">📢 Body</div>
+      ${s.body.split('\n\n').filter(p=>p.trim()).map(p=>`<div class="prompt-para" data-para="body">${p.trim()}</div>`).join('')}
+      <div class="section-label sl-cta" style="margin:20px 0 12px;">✅ Call to Action</div>
+      <div class="prompt-para" data-para="cta">${s.cta}</div>
+    </div>
+  `;
+  return el;
+}
+
+function buildManualParas() {
+  allParaEls = Array.from(document.querySelectorAll('.prompt-para'));
+  manualParaIdx = 0;
+  allParaEls.forEach((el, i) => {
+    el.style.opacity = i === 0 ? '1' : '0.1';
+    el.style.transition = 'opacity 0.4s';
+  });
+  // Also dim section labels
+  document.querySelectorAll('.section-label').forEach(el => {
+    el.style.opacity = '0.4';
+  });
+}
+
+function scrollToTip(idx) {
+  if (viewMode === 'single') {
+    const sa = document.getElementById('scrollArea');
+    sa.scrollTop = 0;
+    return;
+  }
+  const el = document.querySelector(`[data-tip-idx="${idx}"]`);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function updateTopBar() {
+  const s = SCRIPTS[currentTip];
+  document.getElementById('currentTipInfo').innerHTML =
+    `<span class="tip-num">TIP #${String(s.num).padStart(2,'0')}</span> &nbsp; ${s.title}`;
+}
+
+function updateBottomBar() {
+  const total = viewMode === 'all' ? SCRIPTS.length : 1;
+  const num = viewMode === 'all' ? currentTip + 1 : 1;
+  document.getElementById('progressFill').style.width = ((currentTip+1)/SCRIPTS.length*100)+'%';
+  document.getElementById('progressLabel').textContent = `Tip ${currentTip+1} / ${SCRIPTS.length}`;
+  document.getElementById('prevTipBtn').disabled = currentTip === 0;
+  document.getElementById('nextTipBtn').disabled = currentTip >= SCRIPTS.length-1;
+}
+
+// ── PLAY/PAUSE ──
+function togglePlay() {
+  if (mode === 'manual') {
+    advanceManualPara();
+    return;
+  }
+  isPlaying = !isPlaying;
+  document.getElementById('playBtn').textContent = isPlaying ? '⏸' : '▶';
+  if (isPlaying) startScroll(); else stopScroll();
+}
+
+function startScroll() {
+  stopScroll();
+  const sa = document.getElementById('scrollArea');
+  const speed = 210 - scrollSpeed; // invert: higher speed value = faster
+  scrollInterval = setInterval(() => {
+    sa.scrollTop += 1;
+    // Check if we hit a divider that marks the next tip
+    if (viewMode === 'all') {
+      const blocks = document.querySelectorAll('.script-block');
+      blocks.forEach(b => {
+        const rect = b.getBoundingClientRect();
+        if (rect.top >= 0 && rect.top < window.innerHeight * 0.35) {
+          const idx = parseInt(b.dataset.tipIdx);
+          if (!isNaN(idx) && idx !== currentTip) {
+            currentTip = idx;
+            updateTopBar();
+            updateBottomBar();
+          }
+        }
+      });
+    }
+  }, speed);
+}
+
+function stopScroll() {
+  if (scrollInterval) clearInterval(scrollInterval);
+  scrollInterval = null;
+}
+
+function updateSpeed() {
+  scrollSpeed = parseInt(document.getElementById('speedSlider').value);
+  document.getElementById('speedVal').textContent = scrollSpeed;
+  if (isPlaying) { stopScroll(); startScroll(); }
+}
+
+// ── MANUAL MODE ──
+function advanceManualPara() {
+  if (!allParaEls.length) return;
+  if (manualParaIdx < allParaEls.length - 1) manualParaIdx++;
+  allParaEls.forEach((el, i) => {
+    el.style.opacity = i === manualParaIdx ? '1' : i < manualParaIdx ? '0.35' : '0.1';
+  });
+  allParaEls[manualParaIdx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+// ── NAV ──
+function prevTip() {
+  if (currentTip > 0) {
+    currentTip--;
+    isPlaying = false;
+    stopScroll();
+    document.getElementById('playBtn').textContent = '▶';
+    if (viewMode === 'single') buildContent();
+    manualParaIdx = 0;
+    if (mode === 'manual') buildManualParas();
+    updateTopBar(); updateBottomBar();
+    setTimeout(() => scrollToTip(currentTip), 100);
+  }
+}
+
+function nextTip() {
+  if (currentTip < SCRIPTS.length - 1) {
+    currentTip++;
+    isPlaying = false;
+    stopScroll();
+    document.getElementById('playBtn').textContent = '▶';
+    if (viewMode === 'single') buildContent();
+    manualParaIdx = 0;
+    if (mode === 'manual') buildManualParas();
+    updateTopBar(); updateBottomBar();
+    setTimeout(() => scrollToTip(currentTip), 100);
+  }
+}
+
+// ── SETTINGS ──
+function changeFontSize(dir) {
+  fontIdx = Math.max(0, Math.min(fontSizes.length-1, fontIdx + dir));
+  const sa = document.getElementById('scrollArea');
+  sa.className = 'scroll-area ' + fontSizes[fontIdx] + (mirrored ? ' mirrored' : '');
+}
+
+function toggleMirror() {
+  mirrored = !mirrored;
+  document.getElementById('mirrorToggle').classList.toggle('on', mirrored);
+  const sa = document.getElementById('scrollArea');
+  sa.classList.toggle('mirrored', mirrored);
+}
+
+function toggleGuide() {
+  guideOn = !guideOn;
+  document.getElementById('guideToggle').classList.toggle('on', guideOn);
+  document.getElementById('readingGuide').classList.toggle('show', guideOn);
+}
+
+function goSetup() {
+  stopScroll();
+  isPlaying = false;
+  document.getElementById('prompt-screen').style.display = 'none';
+  document.getElementById('setup-screen').style.display = 'flex';
+}
+
+// ── KEYBOARD ──
+document.addEventListener('keydown', e => {
+  if (document.getElementById('setup-screen').style.display !== 'none') return;
+
+  showKbHint();
+  switch(e.key) {
+    case ' ':          e.preventDefault(); togglePlay(); break;
+    case 'ArrowLeft':  prevTip(); break;
+    case 'ArrowRight': nextTip(); break;
+    case '+': case '=': scrollSpeed = Math.min(200, scrollSpeed+10); document.getElementById('speedSlider').value = scrollSpeed; updateSpeed(); break;
+    case '-':           scrollSpeed = Math.max(10,  scrollSpeed-10); document.getElementById('speedSlider').value = scrollSpeed; updateSpeed(); break;
+    case 'f': case 'F': changeFontSize(1); break;
+    case 'm': case 'M': toggleMirror(); break;
+    case 'g': case 'G': toggleGuide(); break;
+    case 'Escape':      goSetup(); break;
+  }
+});
+
+function showKbHint() {
+  const hint = document.getElementById('kbHint');
+  hint.classList.add('show');
+  clearTimeout(kbTimeout);
+  kbTimeout = setTimeout(() => hint.classList.remove('show'), 3000);
+}
+
+// Tap to advance (manual mode) or click anywhere on scroll area
+document.getElementById('scrollArea')?.addEventListener('click', () => {
+  if (mode === 'manual') advanceManualPara();
+});
+</script>
+</body>
+</html>

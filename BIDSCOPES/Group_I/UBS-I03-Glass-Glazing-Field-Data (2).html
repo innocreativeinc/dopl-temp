@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Utah Bid Scopes — Glass &amp; Glazing (I-03) Field Data Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--copper:#3b82b6;--copper-glow:rgba(59,130,182,0.08);--charcoal:#4d5d6b;--cream:#f5f7f9;--warm-white:#ffffff;--sand:#e8ecf0;--sand-light:#f0f3f6;--stone:#b8c4ce;--text-primary:#2c3338;--text-secondary:#5f6b73;--text-helper:#8b959e;--field-bg:#ffffff;--field-border:#d1d7dd;--section-divider:#e8ecf0;--alert-bg:#f0f6fc;}
+@media print{.no-print{display:none!important;}.helper-text{display:block!important;font-size:8pt;color:#666;}.document-header,.field-group-header,.ai-note,.photo-item,.document-footer{-webkit-print-color-adjust:exact;print-color-adjust:exact;}.add-item-btn,.remove-row-btn,.remove-item-btn{display:none!important;}.toast,.export-overlay{display:none!important;}input::placeholder,textarea::placeholder{color:transparent!important;}}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'IBM Plex Sans',sans-serif;font-size:14px;line-height:1.55;color:var(--text-primary);background:var(--sand-light);}
+.document-container{max-width:900px;margin:0 auto;background:var(--warm-white);box-shadow:0 2px 40px rgba(0,0,0,0.08);}
+.document-header{background:var(--warm-white);padding:40px 48px 36px;position:relative;overflow:hidden;border-bottom:3px solid var(--copper);}
+.document-header::before{content:'';position:absolute;top:0;right:0;width:260px;height:100%;background:linear-gradient(135deg,transparent 40%,rgba(59,130,182,0.04));pointer-events:none;}
+.brand-line{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--copper);margin-bottom:14px;}
+.document-title{font-family:'DM Serif Display',serif;font-size:32px;font-weight:400;line-height:1.2;color:var(--copper);margin-bottom:8px;}
+.document-subtitle{font-size:14px;font-weight:300;color:var(--text-secondary);max-width:560px;}
+.doc-id-strip{display:flex;gap:24px;margin-top:20px;padding-top:16px;border-top:1px solid var(--section-divider);flex-wrap:wrap;}
+.doc-id-item{font-family:'IBM Plex Mono',monospace;font-size:11px;flex-shrink:0;}
+.doc-id-item:last-child{flex:1;}
+.doc-id-item label{color:var(--text-secondary);display:block;margin-bottom:2px;}
+.doc-id-item input{color:var(--text-primary);background:transparent;border:none;border-bottom:1px solid var(--field-border);font-family:inherit;font-size:inherit;padding:2px 0;width:140px;outline:none;}
+.doc-id-item:last-child input{width:100%;}
+.doc-id-item input:focus{border-bottom-color:var(--copper);}
+.toolbar{position:sticky;top:0;z-index:100;background:var(--warm-white);border-bottom:1px solid var(--section-divider);padding:8px 24px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.tb{font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;padding:6px 14px;border:1px solid var(--field-border);border-radius:4px;background:var(--warm-white);color:var(--text-secondary);cursor:pointer;transition:all 0.15s;white-space:nowrap;}
+.tb:hover{border-color:var(--copper);color:var(--copper);}
+.tb.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.tb-save{background:var(--copper);color:#fff;border-color:var(--copper);}
+.tb-save:hover{background:#2d6da0;}
+.progress-bar{display:flex;gap:3px;align-items:center;margin-left:auto;}
+.progress-pip{width:8px;height:8px;border-radius:50%;background:var(--sand);transition:background 0.3s;}
+.progress-pip.filled{background:var(--copper);}
+.progress-text{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--stone);margin-left:6px;}
+.section-nav{position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:4px;max-height:80vh;overflow-y:auto;}
+.section-nav a{display:block;width:28px;height:28px;border-radius:50%;background:var(--warm-white);border:1px solid var(--section-divider);color:var(--text-secondary);font-size:10px;font-weight:600;text-align:center;line-height:28px;text-decoration:none;transition:all 0.15s;}
+.section-nav a:hover,.section-nav a.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.content-area{padding:0 48px 48px;}
+.section-block{padding-top:32px;}
+.section-header{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--copper);margin-bottom:20px;}
+.section-number{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--copper);background:var(--copper-glow);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.section-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--charcoal);}
+.field-group{margin-bottom:24px;border:1px solid var(--section-divider);border-radius:6px;overflow:hidden;}
+.field-group-header{background:var(--copper);color:#fff;padding:10px 16px;font-weight:600;font-size:13px;letter-spacing:0.3px;}
+.field-group-body{padding:16px;}
+.field-row{display:flex;gap:16px;margin-bottom:12px;}
+.field-unit{flex:1;min-width:140px;}
+.field-label{font-size:12px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:4px;}
+.helper-text{display:none;font-size:11px;color:var(--text-helper);margin-top:2px;font-style:italic;line-height:1.45;}
+.helpers-visible .helper-text{display:block;}
+input,select,textarea{width:100%;padding:8px 10px;font-family:'IBM Plex Sans',sans-serif;font-size:13px;border:1px solid var(--field-border);border-radius:4px;background:var(--field-bg);color:var(--text-primary);transition:border-color 0.15s;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--copper);box-shadow:0 0 0 3px rgba(59,130,182,0.1);}
+textarea{resize:vertical;min-height:60px;}
+.option-grid{display:flex;flex-wrap:wrap;gap:8px;}
+.option-grid label{display:flex;align-items:center;gap:6px;font-size:13px;padding:7px 14px;border:1px solid var(--field-border);border-radius:4px;cursor:pointer;background:var(--field-bg);}
+.option-grid label:hover{border-color:var(--copper);background:var(--copper-glow);}
+.option-grid input[type=radio],.option-grid input[type=checkbox]{accent-color:var(--copper);width:auto;}
+.photo-checklist{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.photo-item{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;background:var(--cream);border-radius:5px;border:1px solid var(--section-divider);}
+.photo-item input[type=checkbox]{accent-color:var(--copper);margin-top:3px;width:auto;}
+.ai-note{background:var(--alert-bg);border-left:3px solid var(--copper);padding:10px 14px;margin:12px 0;border-radius:0 5px 5px 0;font-size:12px;color:var(--text-secondary);}
+.ai-note strong{color:var(--copper);font-size:11px;text-transform:uppercase;letter-spacing:0.5px;}
+.warn-note{background:#fff8e1;border-left:3px solid #f59e0b;padding:10px 14px;margin:12px 0;border-radius:0 5px 5px 0;font-size:12px;color:#78350f;}
+.warn-note strong{color:#b45309;font-size:11px;text-transform:uppercase;letter-spacing:0.5px;}
+.scope-table{width:100%;border-collapse:collapse;font-size:13px;}
+.scope-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.scope-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.scope-table tr:hover{background:var(--copper-glow);}
+.scope-table input[type=checkbox]{accent-color:var(--copper);width:auto;}
+.scope-table textarea{min-height:26px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;}
+.glass-table{width:100%;border-collapse:collapse;font-size:12px;}
+.glass-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;color:var(--text-secondary);padding:7px 7px;background:var(--cream);border-bottom:2px solid var(--sand);}
+.glass-table td{padding:5px 5px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.glass-table input,.glass-table select{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:3px 2px;font-size:12px;background:transparent;width:100%;}
+.glass-table textarea{min-height:22px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:3px 2px;font-size:12px;background:transparent;width:100%;}
+.resp-table{width:100%;border-collapse:collapse;font-size:13px;}
+.resp-table th{text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;color:#fff;padding:8px 10px;background:var(--copper);}
+.resp-table th:first-child{text-align:left;}
+.resp-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:middle;}
+.resp-table td:not(:first-child){text-align:center;}
+.resp-table input[type=radio]{accent-color:var(--copper);width:auto;}
+.clarity-table{width:100%;border-collapse:collapse;font-size:12px;}
+.clarity-table th{text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;color:#fff;padding:8px 10px;background:var(--copper);}
+.clarity-table th:first-child{text-align:left;}
+.clarity-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:middle;}
+.clarity-table td:not(:first-child){text-align:center;}
+.clarity-table input[type=checkbox]{accent-color:var(--copper);width:auto;}
+.bid-table{width:100%;border-collapse:collapse;font-size:12px;}
+.bid-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;color:#fff;padding:8px 10px;background:var(--copper);}
+.bid-table td{padding:6px 8px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.bid-table td:first-child{font-weight:500;color:var(--charcoal);}
+.bid-table textarea{min-height:24px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:3px 2px;font-size:12px;background:transparent;width:100%;}
+.compliance-table{width:100%;border-collapse:collapse;font-size:12px;}
+.compliance-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;color:#fff;padding:8px 10px;background:var(--copper);}
+.compliance-table td{padding:10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.compliance-table td:first-child{font-weight:600;color:var(--charcoal);width:22%;}
+.add-item-btn{display:flex;align-items:center;gap:6px;margin-top:12px;padding:8px 16px;font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;color:var(--copper);background:transparent;border:1px dashed var(--copper);border-radius:5px;cursor:pointer;transition:all 0.15s;width:100%;justify-content:center;}
+.add-item-btn:hover{background:var(--copper-glow);border-style:solid;}
+.add-item-btn svg{width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2;}
+.remove-row-btn,.remove-item-btn{background:none;border:none;color:#c0392b;cursor:pointer;font-size:16px;padding:2px 6px;opacity:0.4;transition:opacity 0.15s;line-height:1;}
+.remove-row-btn:hover,.remove-item-btn:hover{opacity:1;}
+.added-item{border:1px solid var(--section-divider);border-radius:5px;padding:14px 16px;margin-top:10px;background:var(--cream);animation:fadeIn 0.2s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+.sig-line{border-bottom:1px solid var(--charcoal);min-height:36px;margin:8px 0 4px;width:100%;}
+.sig-label{font-size:10px;color:var(--text-helper);text-transform:uppercase;letter-spacing:0.5px;}
+.export-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;justify-content:center;align-items:center;}
+.export-overlay.show{display:flex;}
+.export-panel{background:#fff;border-radius:10px;padding:32px;max-width:480px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.3);max-height:90vh;overflow-y:auto;}
+.export-title{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:8px;}
+.export-subtitle{font-size:13px;color:var(--text-secondary);margin-bottom:20px;}
+.gap-list{max-height:180px;overflow-y:auto;font-size:12px;color:#c0392b;margin:8px 0 16px;padding:8px;background:#fef6f6;border-radius:5px;}
+.export-option{display:flex;gap:14px;padding:14px;border:1px solid var(--section-divider);border-radius:8px;cursor:pointer;margin-bottom:10px;}
+.export-option:hover{border-color:var(--copper);background:var(--copper-glow);}
+.export-icon{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0;}
+.export-icon.json{background:#e8f5e9;color:#2e7d32;}
+.export-icon.pdf{background:#fce4ec;color:#c62828;}
+.export-text h3{font-size:14px;margin-bottom:2px;}
+.export-text p{font-size:12px;color:var(--text-secondary);}
+.export-cancel{width:100%;padding:10px;border:1px solid var(--section-divider);border-radius:6px;background:transparent;color:var(--text-secondary);cursor:pointer;font-size:13px;margin-top:6px;}
+.toast{position:fixed;bottom:24px;right:24px;padding:12px 20px;border-radius:6px;color:#fff;font-size:13px;font-weight:500;z-index:300;display:none;}
+.toast.success{background:#2e7d32;display:block;}
+.toast.error{background:#c62828;display:block;}
+.document-footer{padding:24px 48px;background:var(--cream);color:var(--text-secondary);font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:2px solid var(--copper);}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.table-scroll table{min-width:600px;}
+.scope-table td:first-child,.scope-table th:first-child{width:36px;min-width:36px;}
+.scope-table td:nth-child(2),.scope-table th:nth-child(2){min-width:240px;}
+.scope-table td:nth-child(3),.scope-table th:nth-child(3){min-width:200px;}
+.resp-table td:first-child{min-width:260px;}
+.clarity-table td:first-child{min-width:220px;}
+.bid-table td:first-child{min-width:200px;}
+.bid-table td:not(:first-child){min-width:110px;}
+.glass-table td:nth-child(2){min-width:120px;}
+.glass-table td:nth-child(3){min-width:110px;}
+.glass-table td{min-width:75px;}
+td select,td input,td textarea{min-width:60px;}
+@media(max-width:768px){.field-unit{min-width:100%;}.document-header{padding:28px 24px 24px;}.document-title{font-size:24px;}.content-area{padding:0 16px 32px;}.field-row{flex-direction:column;}.photo-checklist{grid-template-columns:1fr;}.section-nav{display:none;}.document-footer{flex-direction:column;padding:20px 24px;}.doc-id-strip{gap:16px;}.doc-id-item input{width:110px;}}
+
+/* ── Unit Card Layout (replaces wide horizontal-scroll tables) ─── */
+.unit-cards{display:flex;flex-direction:column;gap:10px;}
+.unit-card{border:1px solid var(--section-divider);border-radius:7px;overflow:hidden;background:var(--warm-white);}
+.unit-card-header{display:flex;align-items:center;justify-content:space-between;padding:7px 12px;background:var(--cream);border-bottom:1px solid var(--section-divider);}
+.unit-card-num{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--copper);}
+.unit-card-body{padding:10px 12px;}
+.card-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;}
+.card-row:last-child{margin-bottom:0;}
+.card-cell{display:flex;flex-direction:column;flex:1;min-width:120px;}
+.card-cell.w-xs{flex:0 0 70px;min-width:70px;}
+.card-cell.w-sm{flex:0 0 100px;min-width:100px;}
+.card-cell.w-md{flex:0 0 150px;min-width:150px;}
+.card-cell.w-lg{flex:1 1 220px;min-width:200px;}
+.card-cell.w-full{flex:1 1 100%;min-width:100%;}
+.card-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.4px;color:var(--text-secondary);margin-bottom:3px;white-space:nowrap;}
+.card-cell input,.card-cell select,.card-cell textarea{font-size:12px;padding:5px 8px;}
+.card-cell textarea{min-height:32px;resize:vertical;overflow:hidden;}
+@media print{.unit-card{break-inside:avoid;border:1px solid #ddd;}.unit-card-header{background:#eee !important;}}
+
+/* ── Placeholder no-clip in table cells ──────────────────────────── */
+.scope-table td textarea,
+.scope-table td input,
+.bid-table td textarea,
+.bid-table td input,
+.resp-table td textarea,
+.clarity-table td textarea,
+.compliance-table td textarea {
+  min-width: 160px;
+  white-space: normal;
+  overflow: visible;
+}
+.scope-table td:nth-child(3) { min-width: 200px; }
+.bid-table td:not(:first-child) { min-width: 130px; }
+.bid-table td:first-child { min-width: 210px; }
+.compliance-table td:nth-child(2) { min-width: 320px; }
+/* Placeholder text wraps instead of clipping */
+textarea::placeholder { white-space: pre-line; overflow: visible; }
+input::placeholder { overflow: visible; text-overflow: clip; }
+
+/* ── Scope table note column: full placeholder visible ───────────── */
+.scope-table td:last-child,
+.scope-table td:nth-child(3) { min-width: 220px; }
+.scope-table td textarea,
+.bid-table td textarea,
+.compliance-table td textarea {
+  min-height: 60px !important;
+  overflow: auto !important;
+  resize: vertical;
+  white-space: pre-wrap;
+}
+/* Placeholder must wrap, never clip */
+.scope-table td textarea::placeholder,
+.bid-table td textarea::placeholder,
+.compliance-table td textarea::placeholder {
+  white-space: normal;
+  overflow: visible;
+  word-wrap: break-word;
+}
+</style></head>
+<body><div class="document-container" id="docContainer">
+<header class="document-header">
+  <div class="brand-line">UtahBidScopes&#x2122; by UtahHomeandGarden.com</div>
+  <h1 class="document-title">Glass &amp; Glazing &#x2014; Field Data Collection</h1>
+  <p class="document-subtitle">Category I-03&nbsp;&nbsp;|&nbsp;&nbsp;Utah License: S240&nbsp;&nbsp;|&nbsp;&nbsp;Custom glass, mirrors, glass railings, storefronts, IGU replacement, and specialty glazing</p>
+  <div class="doc-id-strip">
+    <div class="doc-id-item"><label>DOC ID</label><input type="text" data-field="doc_id" placeholder="UBS-I03-XXXX"></div>
+    <div class="doc-id-item"><label>DATE</label><input type="date" data-field="doc_date"></div>
+    <div class="doc-id-item"><label>COLLECTOR</label><input type="text" data-field="collector_name" placeholder="Name"></div>
+  </div>
+</header>
+
+<div class="toolbar no-print">
+  <button class="tb" onclick="toggleHelpers()" id="helperBtn">Show Helpers</button>
+  <button class="tb" onclick="document.getElementById('loadInput').click()">Load File</button>
+  <input type="file" id="loadInput" accept=".ubsfield" style="display:none" onchange="loadFromFile(event)">
+  <button class="tb tb-save" onclick="openExport()">&#x1F4BE; Save &amp; Export</button>
+  <button class="tb" onclick="clearAll()">Clear All</button>
+  <div class="progress-bar" id="progressBar"></div>
+  <span class="progress-text" id="progressText">0%</span>
+</div>
+
+<nav class="section-nav no-print">
+  <a href="#s01" title="Homeowner &amp; Contact">1</a>
+  <a href="#s02" title="Property &amp; Project">2</a>
+  <a href="#s03" title="Glass Inventory">3</a>
+  <a href="#s04" title="IGU Replacement">4</a>
+  <a href="#s05" title="Mirrors">5</a>
+  <a href="#s06" title="Glass Railings">6</a>
+  <a href="#s07" title="Storefront / Commercial">7</a>
+  <a href="#s08" title="Specialty Glass">8</a>
+  <a href="#s09" title="Completion">9</a>
+  <a href="#s10" title="Responsibility Matrix">10</a>
+  <a href="#s11" title="Scope Clarity">11</a>
+  <a href="#s12" title="Utah Compliance">12</a>
+  <a href="#s13" title="Bid Comparison">13</a>
+  <a href="#s14" title="Utah Conditions">14</a>
+  <a href="#s15" title="Photos">15</a>
+  <a href="#s16" title="Signatures">16</a>
+</nav>
+
+<div class="content-area">
+<!-- SECTION 1: HOMEOWNER & CONTACT -->
+<div class="section-block" id="s01" data-section="s01">
+<div class="section-header"><div class="section-number">1</div><h2 class="section-title">Homeowner &amp; Contact</h2></div>
+<div class="field-group"><div class="field-group-header">Homeowner / Client Contact</div><div class="field-group-body">
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Homeowner / Client Name(s)</div><div class="helper-text">All owners or decision-makers on the project. For commercial clients, include business name and primary contact. Used for chain of custody and warranty registration.</div>
+    <textarea data-field="ho_name" placeholder="Full name(s) or business name" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:36px;overflow:hidden;"></textarea></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Phone</div><div class="helper-text">Best number for scheduling site measurements, delivery coordination, and approval calls (glass orders cannot be changed after fabrication begins).</div>
+    <textarea data-field="ho_phone" placeholder="(801) 555-0000" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:36px;overflow:hidden;"></textarea></div>
+  <div class="field-unit"><div class="field-label">Email</div><div class="helper-text">For bid scope delivery, glass specifications, safety certification documentation, and warranty registration.</div>
+    <textarea data-field="ho_email" placeholder="email@example.com" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:36px;overflow:hidden;"></textarea></div>
+</div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Preferred Contact Method</div><div class="helper-text">Glass projects often require rapid approval on measurements and specifications before fabrication begins — confirm best contact method.</div>
+  <select data-field="ho_contact"><option value="">-- Select --</option><option>Phone</option><option>Text</option><option>Email</option><option>No Preference</option></select></div></div>
+<div id="s01_contact_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_contact_extras','Contact')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Contact</button>
+</div></div>
+
+<div class="field-group"><div class="field-group-header">Collector Credentials</div><div class="field-group-body">
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Company Name</div><div class="helper-text">Glass &amp; glazing company performing this field data collection. For commercial projects, include company legal name for scope documentation.</div>
+    <textarea data-field="coll_company" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:36px;overflow:hidden;" placeholder="e.g. Wasatch Glass Co., Mountain View Windows LLC"></textarea></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">DOPL License # (S240)</div><div class="helper-text">Utah S240 (Glass &amp; Glazing) license is required for glazing work in Utah. Verify license is current and covers the type of work being performed (residential vs. commercial). Confirm at dopl.utah.gov.</div>
+    <textarea data-field="coll_dopl" placeholder="S240-XXXX" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:36px;overflow:hidden;"></textarea></div>
+  <div class="field-unit"><div class="field-label">Role / Title</div><div class="helper-text">Field rep, estimator, glazier, project manager, etc. Commercial storefront work may involve a GC coordinating with the glazing subcontractor.</div>
+    <textarea data-field="coll_role" placeholder="e.g. Glazier, Field Rep, Estimator" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:36px;overflow:hidden;"></textarea></div>
+</div>
+<div id="s01_cred_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_cred_extras','Credential')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Credential</button>
+</div></div>
+<div class="ai-note"><strong>&#x1F916; AI Note:</strong> Contact info and S240 credential establish chain of custody. GPS + timestamp captured on save confirm on-site data collection at the specified property.</div>
+</div>
+<!-- SECTION 2: PROPERTY & PROJECT DETAILS -->
+<div class="section-block" id="s02" data-section="s02">
+<div class="section-header"><div class="section-number">2</div><h2 class="section-title">Property &amp; Project Details</h2></div>
+<div class="field-group"><div class="field-group-header">Property Information</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit"><div class="field-label">Property Address</div><div class="helper-text">Full street address. Required to link this data to the correct property in the AI system and to identify applicable building codes, zoning, and AHJ.</div>
+  <textarea data-field="property_address" placeholder="Street address" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:36px;overflow:hidden;"></textarea></div></div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">City / Zip</div><div class="helper-text">Used for climate zone determination, wind load tables, and local AHJ contact. Utah's mountain locations have different code requirements than valley locations.</div>
+    <textarea data-field="city_zip" placeholder="City, UT ZIP" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:36px;overflow:hidden;"></textarea></div>
+  <div class="field-unit"><div class="field-label">County</div><div class="helper-text">County determines building department, permit requirements, and code amendment tracking.</div>
+    <select data-field="county"><option value="">-- Select --</option><option>Salt Lake</option><option>Utah</option><option>Davis</option><option>Weber</option><option>Cache</option><option>Washington</option><option>Iron</option><option>Summit</option><option>Wasatch</option><option>Tooele</option><option>Box Elder</option><option>Other</option></select></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Property Type</div><div class="helper-text">Determines which code applies — IRC for residential, IBC for commercial. Glass railing and storefront work may require commercial permits regardless of property type.</div>
+    <select data-field="property_type"><option value="">-- Select --</option><option>Single-Family Residential</option><option>Multi-Family Residential</option><option>Commercial (Retail / Office)</option><option>Restaurant / Food Service</option><option>Medical / Clinic</option><option>Industrial / Warehouse</option><option>Mixed Use</option><option>New Construction</option></select></div>
+  <div class="field-unit"><div class="field-label">Building Stories / Height</div><div class="helper-text">Affects wind load calculations for exterior glazing. High-rise and multi-story buildings require engineered glass specifications different from single-story residential.</div>
+    <select data-field="building_stories"><option value="">-- Select --</option><option>1 story</option><option>2 stories</option><option>3 stories</option><option>4–6 stories</option><option>7+ stories (high-rise)</option></select></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Elevation (Approx. Feet)</div><div class="helper-text">CRITICAL: IGUs sealed at low elevation fail more frequently at Utah altitude due to pressure differential expanding and stressing seals. Specify altitude-compensated IGUs above ~4,500 ft. Also affects UV exposure intensity — UV degrades sealants and coatings faster at altitude.</div>
+    <input type="number" data-field="elevation_ft" placeholder="e.g. 4500"></div>
+  <div class="field-unit"><div class="field-label">Year Built</div><div class="helper-text">Affects glass specification matching for IGU replacement (original glass may have specific coatings or dimensions). Pre-1978: check for asbestos glazing compounds in older putty-glazed windows.</div>
+    <textarea data-field="year_built" placeholder="e.g. 1995" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:36px;overflow:hidden;"></textarea></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Current Occupancy During Work</div><div class="helper-text">Occupied buildings require careful glass handling, containment of breakage risk, and temporary security for any openings. Glass work creates fine glass particulates — dust protection for occupants is required.</div>
+    <select data-field="occupancy"><option value="">-- Select --</option><option>Occupied — Residential</option><option>Occupied — Commercial (Business Open)</option><option>Vacant</option><option>Partially Occupied</option><option>New Construction (Pre-Occupancy)</option></select></div>
+  <div class="field-unit"><div class="field-label">Permit Required?</div><div class="helper-text">Permits typically required for: structural glass railings, storefront systems, window enlargements, and new openings. IGU replacement and mirror installation usually do not require permits. Confirm with AHJ.</div>
+    <select data-field="permit_required"><option value="">-- Select --</option><option>Yes — permit applied or required</option><option>No — replacement/repair scope</option><option>Unknown — verify with AHJ</option></select></div>
+</div>
+<div id="s02_prop_extras"></div>
+<button class="add-item-btn" onclick="addItem('s02_prop_extras','Property Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Property Note</button>
+</div></div>
+
+<div class="field-group"><div class="field-group-header">Project Overview</div><div class="field-group-body">
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Primary Work Type(s)</div><div class="helper-text">Select all that apply for this project. Each work type generates a separate scope phase in the AI-generated bid scope. Mixed projects (e.g., storefront + glass railing + IGU replacement) require all applicable phases.</div>
+    <div class="option-grid">
+      <label><input type="checkbox" data-field="type_igu"> IGU Replacement</label>
+      <label><input type="checkbox" data-field="type_mirror"> Mirrors</label>
+      <label><input type="checkbox" data-field="type_railing"> Glass Railings</label>
+      <label><input type="checkbox" data-field="type_storefront"> Storefront / Commercial</label>
+      <label><input type="checkbox" data-field="type_shower"> Shower Enclosures</label>
+      <label><input type="checkbox" data-field="type_partition"> Glass Partitions</label>
+      <label><input type="checkbox" data-field="type_skylight"> Skylights / Overhead</label>
+      <label><input type="checkbox" data-field="type_specialty"> Specialty / Decorative</label>
+      <label><input type="checkbox" data-field="type_tabletop"> Tabletops / Shelves</label>
+    </div></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Total Units / Pieces (Approx.)</div><div class="helper-text">Total count of glass units or pieces across all work types. Used to scale labor, fabrication time, and delivery logistics. Custom-cut glass may take 5–10 business days lead time per fabricator.</div>
+    <input type="number" data-field="total_units" placeholder="e.g. 12 IGUs + 3 mirror panels"></div>
+  <div class="field-unit"><div class="field-label">Custom or Standard Sizes?</div><div class="helper-text">Standard sizes can sometimes be stocked — faster delivery. Custom-cut glass requires precise field measurement, shop drawings in some cases, and longer fabrication lead time. Broken custom glass = restart the order.</div>
+    <select data-field="custom_or_standard"><option value="">-- Select --</option><option>All standard / stocked sizes</option><option>Mix of standard and custom</option><option>All custom-cut / specialty fabrication</option></select></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Interior or Exterior Application?</div><div class="helper-text">Exterior glazing requires weatherproof sealants, thermal performance specifications, wind load compliance, and in some cases structural engineering. Interior glass has fewer code requirements but safety glazing still applies in hazardous locations.</div>
+    <select data-field="int_ext_application"><option value="">-- Select --</option><option>Interior only</option><option>Exterior only</option><option>Both interior and exterior</option></select></div>
+  <div class="field-unit"><div class="field-label">Budget Range</div><div class="helper-text">Glass work pricing varies widely by glass type, safety requirements, and engineering needs. Budget context helps calibrate glass grade, edge treatment, and hardware recommendations.</div>
+    <select data-field="budget_range"><option value="">-- Select --</option><option>Under $2,000</option><option>$2,000 – $5,000</option><option>$5,000 – $15,000</option><option>$15,000 – $30,000</option><option>$30,000 – $75,000</option><option>$75,000+</option><option>Unknown / Open</option></select></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Desired Start Date</div><div class="helper-text">Custom glass fabrication lead times: standard residential glass 3–7 days, custom-cut specialty glass 7–14 days, laminated or insulated specialty units 10–21 days. Plan project timeline accordingly.</div>
+    <input type="date" data-field="desired_start"></div>
+  <div class="field-unit"><div class="field-label">Safety Glazing Required by Location?</div><div class="helper-text">Utah code (IRC R308 / IBC 2406) requires tempered or laminated safety glass in hazardous locations: within 24 in. of doors, in shower and tub enclosures, near floors (within 18 in. of floor if larger than 9 sq ft), in glass railings, in overhead glazing. Document here.</div>
+    <select data-field="safety_glass_req"><option value="">-- Select --</option><option>Yes — location requires tempered or laminated</option><option>No — not a hazardous location</option><option>Partially — some units require safety glass</option><option>Unknown — verify with AHJ</option></select></div>
+</div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Additional Project Notes</div><div class="helper-text">Any unusual conditions, phasing requirements, coordination with other trades (electrician for LED mirrors, GC for structural framing, structural engineer for railings), or project-specific factors.</div>
+  <textarea data-field="project_notes" rows="3" oninput="autoGrow({target:this})" style="min-height:60px;" placeholder="e.g. Phased project — 2nd floor first, HOA approval pending, coordinate with GC on framing schedule"></textarea></div></div>
+<div id="s02_proj_extras"></div>
+<button class="add-item-btn" onclick="addItem('s02_proj_extras','Project Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Project Note</button>
+</div></div>
+<div class="ai-note"><strong>&#x1F916; AI Note:</strong> Work type checkboxes determine which scope phases are included. Elevation triggers altitude-compensated IGU flag. Safety glazing requirement flag triggers IRC R308 / IBC 2406 compliance language. Commercial property type triggers IBC instead of IRC code references.</div>
+</div>
+<!-- SECTION 3: GLASS INVENTORY -->
+<div class="section-block" id="s03" data-section="s03">
+<div class="section-header"><div class="section-number">3</div><h2 class="section-title">Glass &amp; Glazing Unit Inventory</h2></div>
+<div class="field-group"><div class="field-group-header">Per-Unit / Per-Piece Inventory Table</div><div class="field-group-body">
+<div class="ai-note"><strong>&#x1F916; AI Note:</strong> Each row = one glass unit, panel, or piece. This table drives the glass schedule, material list, safety certification requirements, and per-unit scope. "TBD" dimensions trigger a field-measure prerequisite flag — custom glass cannot be ordered without confirmed measurements.</div>
+<div class="helper-text" style="display:block;margin-bottom:10px;">Complete one row per unit or group of identical pieces. Location examples: "Master Bath Mirror," "Deck Railing Panel 1-4," "Entry Storefront Left," "Living Rm IGU South." Type: IGU=Insulated Glass Unit, TMP=Tempered, LAM=Laminated, T-L=Tempered-Laminated, MIR=Mirror, FRT=Frosted, PAT=Patterned. Application: SHW=Shower, RAL=Railing, STF=Storefront, WIN=Window, PAR=Partition, TBL=Tabletop, OVH=Overhead.</div>
+<div class="unit-cards" id="glassCards">
+<!-- Unit Card 1 -->
+<div class="unit-card" id="glassCard_1">
+  <div class="unit-card-header">
+    <span class="unit-card-num">Unit #<input type="text" data-field="gl_1_num" value="1" style="width:32px;border:none;border-bottom:1px solid var(--field-border);background:transparent;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--copper);padding:0 2px;"></span>
+    <button class="remove-item-btn no-print" onclick="this.closest('.unit-card').remove();updateProgress();">&times;</button>
+  </div>
+  <div class="unit-card-body">
+    <div class="card-row">
+      <div class="card-cell w-lg"><div class="card-label">Location / Room</div><textarea data-field="gl_1_loc" rows="1" oninput="autoGrow({target:this})" placeholder="e.g. Master Bath, Deck Railing Panel 1-4, Entry Storefront" style="min-height:32px;"></textarea></div>
+      <div class="card-cell w-md"><div class="card-label">Application</div><select data-field="gl_1_app"><option value="">-- Select --</option><option>IGU Replacement</option><option>Shower Enclosure</option><option>Mirror</option><option>Glass Railing</option><option>Storefront</option><option>Glass Partition</option><option>Skylight / Overhead</option><option>Tabletop / Shelf</option><option>Decorative / Art</option><option>Other</option></select></div>
+      <div class="card-cell w-md"><div class="card-label">Glass Type</div><select data-field="gl_1_type"><option value="">-- Select --</option><option>Tempered</option><option>Laminated</option><option>Tempered-Laminated</option><option>IGU (Double-Pane)</option><option>IGU (Triple-Pane)</option><option>Mirror</option><option>Frosted</option><option>Patterned</option><option>Low-E</option><option>Tinted</option><option>Spandrel</option><option>Art / Etched</option></select></div>
+      <div class="card-cell w-xs"><div class="card-label">Qty</div><input type="number" data-field="gl_1_qty" placeholder="1"></div>
+    </div>
+    <div class="card-row">
+      <div class="card-cell w-xs"><div class="card-label">Width (in)</div><input type="number" data-field="gl_1_w" placeholder="in"></div>
+      <div class="card-cell w-xs"><div class="card-label">Height (in)</div><input type="number" data-field="gl_1_h" placeholder="in"></div>
+      <div class="card-cell w-sm"><div class="card-label">Thickness</div><select data-field="gl_1_thick"><option value="">--</option><option>1/8"</option><option>3/16"</option><option>1/4"</option><option>3/8"</option><option>1/2"</option><option>5/8"</option><option>3/4"</option><option>1"</option><option>Custom</option></select></div>
+      <div class="card-cell w-sm"><div class="card-label">Edge Treatment</div><select data-field="gl_1_edge"><option value="">--</option><option>Seamed</option><option>Polished</option><option>Beveled</option><option>Flat Polished</option><option>Pencil Polish</option><option>Ogee</option><option>Channel / Frame</option><option>No Exposed Edge</option></select></div>
+      <div class="card-cell w-sm"><div class="card-label">Safety Glass?</div><select data-field="gl_1_safety"><option value="">--</option><option>Yes — tempered</option><option>Yes — laminated</option><option>Yes — temp-lam</option><option>No — not required</option><option>Verify with AHJ</option></select></div>
+      <div class="card-cell w-md"><div class="card-label">Special Specs (Low-E, argon, coating...)</div><textarea data-field="gl_1_specs" rows="1" oninput="autoGrow({target:this})" placeholder="e.g. Low-E coating pos 2, argon fill, warm-edge spacer" style="min-height:32px;"></textarea></div>
+      <div class="card-cell w-lg"><div class="card-label">Notes / Flags</div><textarea data-field="gl_1_notes" rows="1" oninput="autoGrow({target:this})" placeholder="Cutouts, altitude-rated, custom shape, breakage risk, etc." style="min-height:32px;"></textarea></div>
+    </div>
+  </div>
+</div>
+</div>
+<button class="add-item-btn" onclick="addGlassRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Glass Unit / Panel Row</button>
+<div id="s03_inv_extras"></div>
+<button class="add-item-btn" onclick="addItem('s03_inv_extras','Inventory Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button>
+</div></div>
+
+<div class="field-group"><div class="field-group-header">General Glass Specifications</div><div class="field-group-body">
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Primary Glass Supplier / Fabricator</div><div class="helper-text">If homeowner or GC has a preferred supplier. Some glass types (fire-rated, structural, specialty art glass) are sourced from specific fabricators. Lead time varies significantly by fabricator and glass type.</div>
+    <textarea data-field="glass_supplier" placeholder="e.g. AAA Glass, Pilkington, or Contractor-Selected" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:36px;overflow:hidden;"></textarea></div>
+  <div class="field-unit"><div class="field-label">Overall Glass Quality / Tier</div><div class="helper-text">Standard/float glass for basic interior applications. Quality/commercial grade for storefronts and visible installations. Low-iron (Starphire, Optiwhite) for premium mirror and decorative applications — eliminates the green tint of standard float glass.</div>
+    <select data-field="glass_tier"><option value="">-- Select --</option><option>Standard Float</option><option>Quality / Commercial Grade</option><option>Low-Iron / Starphire (premium clarity)</option><option>Specialty / Project-Specific</option><option>TBD per unit</option></select></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Hardware Finish (Railings / Shower / Storefront)</div><div class="helper-text">Consistency of hardware finish across all glass work creates a cohesive look. Stainless steel (brushed or polished), matte black, satin brass, or oil-rubbed bronze are common. Confirm against other home hardware if residential.</div>
+    <textarea data-field="hardware_finish" placeholder="e.g. Brushed Stainless, Matte Black, Satin Brass" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:36px;overflow:hidden;"></textarea></div>
+  <div class="field-unit"><div class="field-label">Sealant / Caulk Type</div><div class="helper-text">Exterior glazing requires silicone rated for UV, temperature extremes, and weather. Interior applications may use non-silicone. Structural silicone is required for wet-glazed storefront systems and must match system manufacturer's specification.</div>
+    <select data-field="sealant_type"><option value="">-- Select --</option><option>Silicone (UV-rated — exterior)</option><option>Structural Silicone (storefront)</option><option>Neutral-Cure Silicone (mirror-safe)</option><option>Latex / Non-Silicone (interior)</option><option>TBD per application</option></select></div>
+</div>
+<div id="s03_spec_extras"></div>
+<button class="add-item-btn" onclick="addItem('s03_spec_extras','Specification Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Specification Note</button>
+</div></div>
+<div class="warn-note"><strong>&#x26A0; Safety Note:</strong> Glass in hazardous locations (IRC R308 / IBC 2406) MUST be tempered or laminated. Hazardous locations include: shower and tub enclosures, within 24 in. of a door, glass panels within 36 in. of walking surface and larger than 9 sq ft, all glass railings, all overhead/skylight glazing. Document safety glass requirement per unit in the inventory table above.</div>
+</div>
+<!-- SECTION 4: IGU REPLACEMENT -->
+<div class="section-block" id="s04" data-section="s04">
+<div class="section-header"><div class="section-number">4</div><h2 class="section-title">A &#x2014; IGU Replacement (Foggy Windows)</h2></div>
+<div class="field-group"><div class="field-group-header">Scope: Insulated Glass Unit Replacement</div><div class="field-group-body">
+<div class="helper-text" style="display:block;margin-bottom:10px;">IGU replacement addresses failed insulated glass units (fogged between panes = broken seal). The sash and frame remain — only the glass unit is replaced. Check all scope items that apply and add specifications in the notes column.</div>
+<div class="warn-note" style="margin-bottom:12px;"><strong>&#x26A0; Altitude Note:</strong> Standard IGUs sealed at sea-level or lower elevation expand at Utah altitude due to pressure differential — stressing seals prematurely. Specify altitude-compensated IGUs for all properties above ~4,500 ft. This is a known failure point in Utah.</div>
+<div class="table-scroll"><table class="scope-table">
+<thead><tr><th style="width:36px;">&#10003;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sA_assess"></td><td>Assess all failed IGU units — confirm seal failure vs. surface condensation (fogging between panes = failed seal, not just surface film)</td><td><textarea rows="3" data-field="sA_assess_n" oninput="autoGrow({target:this})" placeholder="e.g. Units 3, 7, 11 confirmed failed — fogging between panes verified"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_measure"></td><td>Measure each IGU for replacement — glass size, thickness, spacer width, and gas fill type verified from existing unit</td><td><textarea rows="3" data-field="sA_measure_n" oninput="autoGrow({target:this})" placeholder="e.g. All 6 units measured: 24×36 IG, 1" unit, warm-edge spacer confirmed"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_glassspec"></td><td>Match glass specification to original — Low-E coating position, argon or krypton fill, spacer type (warm-edge vs. aluminum), glazing tape or wet-glazed</td><td><textarea rows="3" data-field="sA_glassspec_n" oninput="autoGrow({target:this})" placeholder="e.g. Match original: Cardinal 366 Low-E, argon fill, black warm-edge spacer"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_altitude"></td><td>Specify altitude-compensated IGU (required above ~4,500 ft — elevated pressure differential stresses standard seals)</td><td><textarea rows="3" data-field="sA_altitude_n" oninput="autoGrow({target:this})" placeholder="e.g. Site at 5,200 ft — altitude-compensated IGU specified all units"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_order"></td><td>Order replacement IGU — lead time communicated to homeowner; custom sizes may take 5–10 business days</td><td><textarea rows="3" data-field="sA_order_n" oninput="autoGrow({target:this})" placeholder="e.g. Order placed 3/12 — 7 business days lead time, delivery 3/21"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_frameassess"></td><td>Frame condition assessment — confirm frame can accept new IGU without requiring full sash replacement</td><td><textarea rows="3" data-field="sA_frameassess_n" oninput="autoGrow({target:this})" placeholder="e.g. All frames square and solid — IGU-only replacement confirmed viable"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_rmstops"></td><td>Remove glazing stops or sash — access method varies by window system (stops pull or unscrew; sash may tilt in or remove completely)</td><td><textarea rows="3" data-field="sA_rmstops_n" oninput="autoGrow({target:this})" placeholder="e.g. Glazing stops removed — no damage to frames or paint"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_rmigu"></td><td>Remove failed IGU — handle with glass safety equipment; dispose of fogged unit per local regulations</td><td><textarea rows="3" data-field="sA_rmigu_n" oninput="autoGrow({target:this})" placeholder="e.g. Failed IGUs removed and staged for disposal"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_cleanframe"></td><td>Clean frame channel — remove old glazing tape, sealant residue, debris, and moisture before setting new unit</td><td><textarea rows="3" data-field="sA_cleanframe_n" oninput="autoGrow({target:this})" placeholder="e.g. Channels cleaned — old tape removed, no moisture damage in frames"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_setblocks"></td><td>Install new IGU with proper setting blocks and edge spacers — blocks prevent glass-to-frame contact and allow drainage; improper setting = early failure</td><td><textarea rows="3" data-field="sA_setblocks_n" oninput="autoGrow({target:this})" placeholder="e.g. EPDM setting blocks at 1/4 and 3/4 points — glass centered in frame"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_reinstall"></td><td>Reinstall glazing stops or reinstall sash — ensure stops seat firmly and evenly; sash reinstalled level and operating correctly</td><td><textarea rows="3" data-field="sA_reinstall_n" oninput="autoGrow({target:this})" placeholder="e.g. Stops reinstalled — all seated flush, no rattles"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_seal"></td><td>Seal and weatherstrip — interior and exterior glazing tape or sealant per manufacturer specification; UV-rated sealant for exterior applications</td><td><textarea rows="3" data-field="sA_seal_n" oninput="autoGrow({target:this})" placeholder="e.g. Dow 791 silicone exterior — UV-rated, tooled smooth"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_optest"></td><td>Operational test — window opens, closes, locks, and tilts correctly after IGU replacement; no binding or misalignment</td><td><textarea rows="3" data-field="sA_optest_n" oninput="autoGrow({target:this})" placeholder="e.g. All 6 windows test: open, close, tilt, lock — confirmed operational"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sA_altinstall"></td><td>Alternative: glazier removes sash, replaces IGU in shop, reinstalls — preferred method for large or complex sash systems</td><td><textarea rows="3" data-field="sA_altinstall_n" oninput="autoGrow({target:this})" placeholder="e.g. 3 casement sashes removed, IGUs replaced in shop, reinstalled on site"></textarea></td></tr>
+</tbody></table></div>
+<div id="s04_scope_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('s04_scope_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add IGU Scope Item</button>
+</div></div>
+<div class="ai-note"><strong>&#x1F916; AI Note:</strong> Altitude flag from Section 2 triggers altitude-compensated IGU spec language. Frame condition assessment determines if scope is IGU-only or escalates to sash/frame replacement. Gas fill type (argon vs krypton) affects energy performance spec and cost.</div>
+</div>
+<!-- SECTION 5: MIRRORS -->
+<div class="section-block" id="s05" data-section="s05">
+<div class="section-header"><div class="section-number">5</div><h2 class="section-title">B &#x2014; Mirrors</h2></div>
+<div class="field-group"><div class="field-group-header">Scope: Mirror Supply &amp; Installation</div><div class="field-group-body">
+<div class="helper-text" style="display:block;margin-bottom:10px;">Mirrors range from standard bath vanity mirrors to large wall-to-wall feature mirrors. Specification matters: standard mirrors use float glass with silver backing; premium low-iron glass eliminates the green tint for truer reflection. Back-sealing is critical in bathrooms to prevent "black edge" (moisture attacking silver backing). Check all items that apply.</div>
+<div class="table-scroll"><table class="scope-table">
+<thead><tr><th style="width:36px;">&#10003;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sB_measure"></td><td>On-site measurement and template — precise dimensions, note all cutouts for outlets, switch plates, or plumbing</td><td><textarea rows="3" data-field="sB_measure_n" oninput="autoGrow({target:this})" placeholder="e.g. 72×36 main bath — template created, 2 outlet cutouts noted"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sB_spec"></td><td>Mirror specification — glass thickness (standard 1/4", premium 3/16" or 1/4" low-iron), edge type, backing (standard silver or moisture-resistant backing for bathrooms)</td><td><textarea rows="3" data-field="sB_spec_n" oninput="autoGrow({target:this})" placeholder="e.g. 1/4" low-iron mirror, moisture-resistant backing, polished edge"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sB_mount"></td><td>Mounting method specification — mastic adhesive (large flat mirrors), J-channel top and bottom, mirror clips (simple), standoff hardware (decorative), or combination method</td><td><textarea rows="3" data-field="sB_mount_n" oninput="autoGrow({target:this})" placeholder="e.g. Mastic adhesive + J-channel at top — per weight (3.3 lbs/sq ft)"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sB_wallprep"></td><td>Wall preparation — flat, clean, dry, and structurally sound surface required; any high or low spots must be corrected before mirror installation</td><td><textarea rows="3" data-field="sB_wallprep_n" oninput="autoGrow({target:this})" placeholder="e.g. Wall flat within 1/8" over 8 ft — no correction needed"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sB_backing"></td><td>Structural backing verification — large mirrors are heavy (1/4" glass = ~3.3 lbs/sq ft); verify adequate wall blocking, toggle anchors, or backer board to support weight safely</td><td><textarea rows="3" data-field="sB_backing_n" oninput="autoGrow({target:this})" placeholder="e.g. 3/4" plywood blocking confirmed in wall — adequate for 68 lb mirror"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sB_edgetreat"></td><td>Edge treatment specified — seamed (basic, glass is smoothed), polished (bright smooth), beveled (angled facet creates visual frame), pencil polish (rounded); specify per mirror location</td><td><textarea rows="3" data-field="sB_edgetreat_n" oninput="autoGrow({target:this})" placeholder="e.g. Polished edge — 4 sides, radius corners per owner request"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sB_install"></td><td>Mirror installation and leveling — set to plumb and level; mastic applied in vertical beads (not horizontal) to allow moisture drainage behind mirror</td><td><textarea rows="3" data-field="sB_install_n" oninput="autoGrow({target:this})" placeholder="e.g. Mirror set plumb and level — mastic in vertical beads, clips top corners"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sB_cleanup"></td><td>Cleanup and surface protection — remove all fingerprints, adhesive residue, and protective film; protect finished mirror during remaining construction activity</td><td><textarea rows="3" data-field="sB_cleanup_n" oninput="autoGrow({target:this})" placeholder="e.g. All fingerprints and adhesive residue removed — glass cleaner used"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sB_antifog"></td><td>Anti-fog mirror option — heated pad adhered to back of mirror for bathroom use; requires electrical rough-in (120V) behind mirror — coordinate with electrician</td><td><textarea rows="3" data-field="sB_antifog_n" oninput="autoGrow({target:this})" placeholder="e.g. WarmlyYours heated pad 110V — electrician rough-in complete at rough stage"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sB_led"></td><td>LED backlit mirror option — LED strip behind frosted or clear glass perimeter or fully backlit panel; requires electrical rough-in — coordinate with electrician before mirror is set</td><td><textarea rows="3" data-field="sB_led_n" oninput="autoGrow({target:this})" placeholder="e.g. LED perimeter strip wired by electrician — mirror set after rough-in"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sB_lowiron"></td><td>Low-iron glass upgrade — eliminates standard float glass green tint for truer color reflection; recommended for vanity, dressing, and feature mirrors where color accuracy matters</td><td><textarea rows="3" data-field="sB_lowiron_n" oninput="autoGrow({target:this})" placeholder="e.g. Starphire low-iron glass specified — no green tint, true color reflection"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sB_backseal"></td><td>Back-seal / moisture-resistant backing — required for bathroom and high-humidity locations; standard silver backing deteriorates when exposed to moisture, causing "black edge" over time</td><td><textarea rows="3" data-field="sB_backseal_n" oninput="autoGrow({target:this})" placeholder="e.g. Moisture-resistant backing specified — bathroom location confirmed"></textarea></td></tr>
+</tbody></table></div>
+<div id="s05_scope_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('s05_scope_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Mirror Scope Item</button>
+</div></div>
+
+<div class="field-group"><div class="field-group-header">Mirror-Specific Details</div><div class="field-group-body">
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Mirror Locations &amp; Sizes (Summary)</div><div class="helper-text">List each mirror by location and approximate size. Full details captured in inventory table (Section 3). Cutouts for outlets, switches, or plumbing fixtures add fabrication time and cost — note all of them.</div>
+    <textarea data-field="mirror_locations" placeholder="e.g. Master bath vanity 72x36, Powder room 24x36, Gym wall 8x8 ft" rows="3" oninput="autoGrow({target:this})" style="min-height:60px;"></textarea></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Mounting Method Summary</div><div class="helper-text">Mastic adhesive is most common for large flat mirrors. J-channel provides support at top and bottom. Standoffs create a floating look with visible hardware. Clips are simple and cost-effective. Mixed methods are common on large projects.</div>
+    <select data-field="mirror_mount_method"><option value="">-- Select --</option><option>Mastic Adhesive</option><option>J-Channel (top and bottom)</option><option>Mirror Clips</option><option>Standoff Hardware</option><option>Combination Method</option><option>TBD per mirror</option></select></div>
+  <div class="field-unit"><div class="field-label">Electrical Coordination Required?</div><div class="helper-text">LED backlit mirrors and anti-fog heated mirrors require 120V electrical rough-in behind the mirror BEFORE it is set. Coordinate electrician on rough-in timing — extremely difficult to add wiring after mirror is installed.</div>
+    <select data-field="mirror_elec"><option value="">-- Select --</option><option>Yes — LED backlit (electrician required)</option><option>Yes — Anti-fog heated (electrician required)</option><option>No electrical needed</option><option>TBD</option></select></div>
+</div>
+<div id="s05_detail_extras"></div>
+<button class="add-item-btn" onclick="addItem('s05_detail_extras','Mirror Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Mirror Detail</button>
+</div></div>
+<div class="ai-note"><strong>&#x1F916; AI Note:</strong> LED and anti-fog selections trigger electrician coordination note in scope. Bathroom locations trigger moisture-resistant backing specification. Low-iron upgrade triggers premium glass callout. Large mirror weight triggers structural backing verification requirement.</div>
+</div>
+<!-- SECTION 6: GLASS RAILINGS -->
+<div class="section-block" id="s06" data-section="s06">
+<div class="section-header"><div class="section-number">6</div><h2 class="section-title">C &#x2014; Glass Railings</h2></div>
+<div class="field-group"><div class="field-group-header">Scope: Glass Railing Systems</div><div class="field-group-body">
+<div class="helper-text" style="display:block;margin-bottom:10px;">Glass railings are structural glass installations governed by IBC/IRC load requirements. Glass used as a guard must resist a 200 lb concentrated load at the top and 50 psf uniform load per IBC 1607.9. Engineering is almost always required. Check all scope items that apply.</div>
+<div class="warn-note" style="margin-bottom:12px;"><strong>&#x26A0; Structural Note:</strong> Glass railings must be engineered. Tempered-laminated glass is required for most guard/railing applications — if tempered-only glass breaks, the laminate holds shards in place preventing fall-through. Verify engineering calculations before ordering glass or hardware.</div>
+<div class="table-scroll"><table class="scope-table">
+<thead><tr><th style="width:36px;">&#10003;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sC_eng"></td><td>Structural engineering — glass panel size, thickness, and system specification per IBC/IRC wind and crowd load requirements; engineer-stamped drawings required for permit</td><td><textarea rows="3" data-field="sC_eng_n" oninput="autoGrow({target:this})" placeholder="e.g. Engr calc on file — 1/2" temp-lam, 200 lb point load confirmed"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sC_glassspec"></td><td>Glass specification — tempered, laminated, or tempered-laminated per engineer; minimum 3/8" tempered or 1/2" laminated for most residential applications; 1/2" tempered-laminated standard for exterior decks</td><td><textarea rows="3" data-field="sC_glassspec_n" oninput="autoGrow({target:this})" placeholder="e.g. 1/2" tempered-laminated — Goldray, clear, polished edges"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sC_railsys"></td><td>Railing system type — post-mounted (spigot or base shoe), standoff, channel (top and bottom channel), or frameless channel — system determines panel size, hardware, and structural requirements</td><td><textarea rows="3" data-field="sC_railsys_n" oninput="autoGrow({target:this})" placeholder="e.g. CRL base shoe channel — continuous bottom channel, no visible posts"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sC_hwfinish"></td><td>Hardware finish selection — stainless steel (marine or 316 grade for exterior), brushed nickel (interior), matte black, satin brass; verify finish durability for exterior exposure at Utah UV and temperature extremes</td><td><textarea rows="3" data-field="sC_hwfinish_n" oninput="autoGrow({target:this})" placeholder="e.g. 316 marine stainless — brushed finish, matches bath fixtures"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sC_thick"></td><td>Glass thickness per engineer — typical: 3/8" tempered (light residential interior), 1/2" tempered-laminated (deck/exterior), 5/8" or 3/4" tempered-laminated (high-wind or tall panels); never thinner than engineered</td><td><textarea rows="3" data-field="sC_thick_n" oninput="autoGrow({target:this})" placeholder="e.g. 1/2" temp-lam per engineer calc dated 2/28"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sC_structattach"></td><td>Structural attachment verification — deck, balcony, or stair framing must be adequate to resist railing loads; verify framing condition before finalizing post or channel locations</td><td><textarea rows="3" data-field="sC_structattach_n" oninput="autoGrow({target:this})" placeholder="e.g. Deck framing inspected — 2×10 joist blocking added at shoe locations"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sC_postinstall"></td><td>Post or channel installation — set to plumb and level, anchor to structural framing (not decking only), use appropriate fasteners for substrate (concrete anchors, lag bolts to framing)</td><td><textarea rows="3" data-field="sC_postinstall_n" oninput="autoGrow({target:this})" placeholder="e.g. Channel anchored to blocking with 5/8" SS lag bolts at 16" o.c."></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sC_glassinstall"></td><td>Glass panel installation — set with rubber setting blocks, torque hardware to manufacturer specification (over-torquing tempered glass causes stress fractures), align panels for consistent reveal</td><td><textarea rows="3" data-field="sC_glassinstall_n" oninput="autoGrow({target:this})" placeholder="e.g. Panels set, torqued to 40 in-lbs per CRL spec — no stress cracks"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sC_caprail"></td><td>Cap rail installation — wood cap rail (warm look, requires maintenance), stainless steel tube rail, or no top rail (frameless look requires taller panels per code); affects code compliance — verify with AHJ</td><td><textarea rows="3" data-field="sC_caprail_n" oninput="autoGrow({target:this})" placeholder="e.g. 1-1/2" round SS top rail — continuous weld cap, brushed finish"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sC_loadtest"></td><td>Load test documentation — per engineer specification; document that installation meets structural requirements; retain for permit inspection if required</td><td><textarea rows="3" data-field="sC_loadtest_n" oninput="autoGrow({target:this})" placeholder="e.g. Load test performed per engineer spec — documented, photos on file"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sC_sealant"></td><td>Sealant application — UV-rated silicone at post base plates and channel to deck interface; waterproof deck penetrations to prevent substrate rot</td><td><textarea rows="3" data-field="sC_sealant_n" oninput="autoGrow({target:this})" placeholder="e.g. Dow 795 structural silicone at base plate to deck — UV-rated"></textarea></td></tr>
+</tbody></table></div>
+<div id="s06_scope_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('s06_scope_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Railing Scope Item</button>
+</div></div>
+
+<div class="field-group"><div class="field-group-header">Railing System Details</div><div class="field-group-body">
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Railing Location(s)</div><div class="helper-text">Deck, balcony, interior stair, exterior stair, mezzanine, pool surround, etc. Each location may have different load requirements and exposure conditions. List all locations with approximate linear footage.</div>
+    <textarea data-field="railing_locations" placeholder="e.g. Rear deck 28 LF, interior stair 14 LF" rows="2" oninput="autoGrow({target:this})" style="min-height:50px;"></textarea></div>
+  <div class="field-unit"><div class="field-label">Interior or Exterior?</div><div class="helper-text">Exterior railings require marine-grade hardware (316 stainless minimum), UV-rated sealants, and glass with durability for freeze-thaw cycles. Utah temperatures (-20°F to 105°F+) stress hardware and glass connections.</div>
+    <select data-field="railing_int_ext"><option value="">-- Select --</option><option>Interior only</option><option>Exterior only</option><option>Both interior and exterior</option></select></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Railing System Style</div><div class="helper-text">Post-mounted: posts visible with glass panels between. Standoff: glass panels attached to wall/floor with point-fixed hardware. Channel: glass fits into top and/or bottom channel, no visible posts — cleanest look, most glass-intensive.</div>
+    <select data-field="railing_style"><option value="">-- Select --</option><option>Post-Mounted (spigot base)</option><option>Base Shoe Channel</option><option>Standoff / Point-Fixed</option><option>Top and Bottom Channel (frameless)</option><option>TBD per location</option></select></div>
+  <div class="field-unit"><div class="field-label">Top Rail Option</div><div class="helper-text">Wood cap rail: warmth, natural feel, requires periodic refinishing. Stainless tube: contemporary, durable, low maintenance. No top rail (frameless): requires taller glass panels to meet code guard height — verify with AHJ before ordering.</div>
+    <select data-field="railing_toprail"><option value="">-- Select --</option><option>Wood Cap Rail</option><option>Stainless Steel Tube Rail</option><option>No Top Rail (frameless — verify code height)</option><option>TBD</option></select></div>
+</div>
+<div id="s06_detail_extras"></div>
+<button class="add-item-btn" onclick="addItem('s06_detail_extras','Railing Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Railing Detail</button>
+</div></div>
+<div class="ai-note"><strong>&#x1F916; AI Note:</strong> Glass railing scope always triggers structural engineering requirement in bid scope. Top rail selection affects code compliance language. Exterior location triggers UV-rated hardware and sealant specification. Load test documentation triggers permit inspection language.</div>
+</div>
+<!-- SECTION 7: STOREFRONT / COMMERCIAL -->
+<div class="section-block" id="s07" data-section="s07">
+<div class="section-header"><div class="section-number">7</div><h2 class="section-title">D &#x2014; Storefront / Commercial Glazing</h2></div>
+<div class="field-group"><div class="field-group-header">Scope: Storefront &amp; Commercial Glazing Systems</div><div class="field-group-body">
+<div class="helper-text" style="display:block;margin-bottom:10px;">Storefront systems are aluminum framing systems infilled with glass — they are non-structural (the building frame carries loads). Curtain wall systems ARE structural and require engineering. Confirm which system applies before specifying. Check all items that apply.</div>
+<div class="warn-note" style="margin-bottom:12px;"><strong>&#x26A0; Code Note:</strong> Commercial glazing in Utah must comply with the IBC and Utah Energy Code. Thermal break is required in the aluminum framing for energy code compliance. ASTM E1105 water infiltration testing is required for many commercial storefront applications. Confirm requirements with AHJ before system selection.</div>
+<div class="table-scroll"><table class="scope-table">
+<thead><tr><th style="width:36px;">&#10003;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sD_sysspec"></td><td>Storefront system specification — manufacturer, profile series, finish/color, thermal break type; confirm system is rated for Utah's wind load and thermal requirements</td><td><textarea rows="3" data-field="sD_sysspec_n" oninput="autoGrow({target:this})" placeholder="e.g. Kawneer 350T storefront — dark bronze anodized, 2" × 4-1/2" profile"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sD_thermalbreak"></td><td>Thermal break verification — required for energy code compliance in Utah climate; aluminum frames conduct cold without thermal break; specify and confirm with system manufacturer</td><td><textarea rows="3" data-field="sD_thermalbreak_n" oninput="autoGrow({target:this})" placeholder="e.g. Kawneer 350T thermal break confirmed — energy code compliant"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sD_glassspec"></td><td>Glass specification — insulated (IGU), tempered, Low-E coating, tinted, spandrel, or laminated per project requirements; IGUs must be altitude-compensated above 4,500 ft</td><td><textarea rows="3" data-field="sD_glassspec_n" oninput="autoGrow({target:this})" placeholder="e.g. 1" IGU: temp out / lam in, Low-E366 pos 2, argon fill — altitude-rated"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sD_frameinstall"></td><td>Aluminum frame installation — set to plumb, level, and square; anchor to rough opening per system engineered drawings; sill must be waterproofed and sloped to drain</td><td><textarea rows="3" data-field="sD_frameinstall_n" oninput="autoGrow({target:this})" placeholder="e.g. Frame set plumb, level, square — anchor bolts at 24" o.c. to masonry"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sD_glassset"></td><td>Glass setting with setting blocks and edge shims — proper shimming prevents glass-to-frame contact and stress concentration; use manufacturer-specified setting block material and locations</td><td><textarea rows="3" data-field="sD_glassset_n" oninput="autoGrow({target:this})" placeholder="e.g. Setting blocks at 1/4 and 3/4 — 3/16" edge clearance maintained"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sD_silicone"></td><td>Structural silicone or wet-glazed seal — per system requirements; structural silicone must be specified by system manufacturer; improper sealant = system failure and water infiltration</td><td><textarea rows="3" data-field="sD_silicone_n" oninput="autoGrow({target:this})" placeholder="e.g. Dow 995 structural silicone — per Kawneer system specification"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sD_doorhw"></td><td>Storefront door hardware — commercial door closer (specify size and opening force), panic hardware (if required by occupancy), pull handles, locks; specify ADA compliance for lever handles and door force</td><td><textarea rows="3" data-field="sD_doorhw_n" oninput="autoGrow({target:this})" placeholder="e.g. LCN 4041 closer, Von Duprin 98 panic bar, CRL pull — ADA compliant"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sD_ada"></td><td>ADA compliance for doors — opening force max 5 lbs (interior), door hardware must be lever or push/pull type, min 32" clear opening width, proper threshold height</td><td><textarea rows="3" data-field="sD_ada_n" oninput="autoGrow({target:this})" placeholder="e.g. 34" clear opening confirmed, lever hardware, max 5 lb opening force"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sD_weatherseal"></td><td>Weather sealing — full perimeter frame sealant to building, door sweeps, astragals, and weatherstripping; sealant must be compatible with both aluminum frame and building substrate</td><td><textarea rows="3" data-field="sD_weatherseal_n" oninput="autoGrow({target:this})" placeholder="e.g. Full perimeter sealant — Pecora 895 compatible with aluminum and CMU"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sD_curtvwall"></td><td>Curtain wall distinction — confirm if system is infill storefront (non-structural) or curtain wall (structural, carries loads) — curtain wall requires structural engineer; different installation and code requirements</td><td><textarea rows="3" data-field="sD_curtvwall_n" oninput="autoGrow({target:this})" placeholder="e.g. Confirmed infill storefront — not curtain wall, no structural eng req."></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sD_watertest"></td><td>Water infiltration testing — ASTM E1105 or equivalent; verify weather performance post-installation; required by many commercial specifications and may be required by AHJ</td><td><textarea rows="3" data-field="sD_watertest_n" oninput="autoGrow({target:this})" placeholder="e.g. ASTM E1105 test scheduled post-install — test report to be filed"></textarea></td></tr>
+</tbody></table></div>
+<div id="s07_scope_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('s07_scope_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Storefront Scope Item</button>
+</div></div>
+
+<div class="field-group"><div class="field-group-header">Storefront System Details</div><div class="field-group-body">
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">System Manufacturer / Series</div><div class="helper-text">Common Utah commercial glazing systems: Kawneer, YKK AP, Arcadia, United States Aluminum, PRL Glass. System selection affects frame depth, thermal performance, glass bite (how much glass is held by frame), and availability in Utah market.</div>
+    <textarea data-field="sf_manufacturer" placeholder="e.g. Kawneer 350T, YKK AP 500T Series" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:36px;overflow:hidden;"></textarea></div>
+  <div class="field-unit"><div class="field-label">Frame Finish / Color</div><div class="helper-text">Standard anodized (clear, dark bronze, black), painted (Kynar/PVDF coating for durability), or mill finish. Kynar coating provides best UV and chemical resistance for Utah's high UV environment. Confirm availability with selected system.</div>
+    <textarea data-field="sf_finish" placeholder="e.g. Dark Bronze Anodized, Matte Black Kynar" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:36px;overflow:hidden;"></textarea></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Number of Doors</div><div class="helper-text">Each door requires hardware specification: closer type and size, lock cylinder, pull handle, door bottom (sweep or threshold). ADA-required locations must be clearly identified.</div>
+    <input type="number" data-field="sf_num_doors" placeholder="e.g. 2"></div>
+  <div class="field-unit"><div class="field-label">Approximate Total Square Footage</div><div class="helper-text">Total glass area in the storefront system (excluding door glass if separate). Used to calibrate glass order, labor hours, and sealant quantities.</div>
+    <input type="number" data-field="sf_sqft" placeholder="sq ft"></div>
+</div>
+<div id="s07_detail_extras"></div>
+<button class="add-item-btn" onclick="addItem('s07_detail_extras','Storefront Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Storefront Detail</button>
+</div></div>
+<div class="ai-note"><strong>&#x1F916; AI Note:</strong> Commercial property type triggers IBC code references. Thermal break triggers Utah Energy Code compliance language. ADA door selection triggers ADA compliance checklist in scope. Water infiltration testing triggers ASTM E1105 reference. Altitude + IGU triggers altitude-compensated glass spec.</div>
+</div>
+<!-- SECTION 8: SPECIALTY GLASS -->
+<div class="section-block" id="s08" data-section="s08">
+<div class="section-header"><div class="section-number">8</div><h2 class="section-title">E &#x2014; Specialty &amp; Custom Glass</h2></div>
+<div class="field-group"><div class="field-group-header">Scope: Specialty, Decorative &amp; Custom Glass Applications</div><div class="field-group-body">
+<div class="helper-text" style="display:block;margin-bottom:10px;">Specialty glass applications include shower enclosures, glass partitions, overhead/skylight glazing, decorative and etched glass, tabletops, shelving, and any custom fabricated glass work not covered in the primary scope phases above. Check all that apply.</div>
+<div class="table-scroll"><table class="scope-table">
+<thead><tr><th style="width:36px;">&#10003;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sE_shower"></td><td>Shower enclosure — frameless, semi-frameless, or framed; tempered glass required (IRC R308.4.5); specify thickness (3/8" or 1/2" for frameless), hardware, hinge type, and sealing method</td><td><textarea rows="3" data-field="sE_shower_n" oninput="autoGrow({target:this})" placeholder="e.g. Frameless pivot, 1/2" tempered, CRL Ava hinge, brushed nickel"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sE_showerdrains"></td><td>Shower enclosure door — type (pivot, hinged, sliding, bi-fold), swing direction, handle hardware, and threshold or frameless seal to tile; min clearance and ADA requirements if applicable</td><td><textarea rows="3" data-field="sE_showerdrains_n" oninput="autoGrow({target:this})" placeholder="e.g. Hinged door, swing out, 30° open — 28" clear passage confirmed"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sE_partition"></td><td>Glass partition wall — office, bathroom, or room divider; tempered or laminated required; specify framing system (aluminum channel, wood frame, or frameless), privacy (clear, frosted, fritted, or switchable film)</td><td><textarea rows="3" data-field="sE_partition_n" oninput="autoGrow({target:this})" placeholder="e.g. 3/8" tempered, frosted film, CRL base channel — office entry"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sE_overhead"></td><td>Overhead / skylight glazing — laminated glass required per IBC 2409 (must retain broken pieces if glass fails overhead); structural calculation required; drainage and flashing design required</td><td><textarea rows="3" data-field="sE_overhead_n" oninput="autoGrow({target:this})" placeholder="e.g. Velux skylight — 3/8" lam inner lite, structural calc on file"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sE_snowload"></td><td>Snow load consideration for overhead glazing — Utah snow loads vary significantly; structural glass calculations must use local ground snow load (Ps) per ASCE 7; mountain locations may require 100+ psf</td><td><textarea rows="3" data-field="sE_snowload_n" oninput="autoGrow({target:this})" placeholder="e.g. Site at 7,200 ft — Ps=90 psf per ASCE 7, glass calc on file"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sE_tabletop"></td><td>Glass tabletops and shelving — specify tempered (required for tabletops per good practice), thickness (1/4" to 1/2"), edge type, shape (rectangular, rounded corners, custom), and support method</td><td><textarea rows="3" data-field="sE_tabletop_n" oninput="autoGrow({target:this})" placeholder="e.g. 1/4" tempered, 48×24, radius corners, flat polish edge"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sE_etched"></td><td>Etched / sandblasted decorative glass — specify pattern, depth, coverage area, and whether sandblasting is one-side or both; custom artwork adds significant lead time</td><td><textarea rows="3" data-field="sE_etched_n" oninput="autoGrow({target:this})" placeholder="e.g. Sandblast frosted perimeter 4" band — one side, privacy bath"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sE_artglass"></td><td>Art glass / stained glass — specify type (fused, leaded, dalle de verre, glass tile), structural requirements, and whether fabrication or installation only; custom lead time 4–12 weeks</td><td><textarea rows="3" data-field="sE_artglass_n" oninput="autoGrow({target:this})" placeholder="e.g. Custom fused glass entry panel — fabricator: Salt Lake Glass Art"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sE_switchable"></td><td>Switchable / smart glass — electrochromic or PDLC film; switches from clear to frosted with electric switch; requires electrical connection; specify voltage and control method</td><td><textarea rows="3" data-field="sE_switchable_n" oninput="autoGrow({target:this})" placeholder="e.g. PDLC switchable film — electrician rough-in required at rough stage"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sE_backpainted"></td><td>Back-painted glass — solid color painted behind glass for kitchen backsplash, feature wall, or furniture; specify paint color, finish, and whether low-iron glass is needed for true color representation</td><td><textarea rows="3" data-field="sE_backpainted_n" oninput="autoGrow({target:this})" placeholder="e.g. Sherwin Williams SW7006 painted back — low-iron glass for true color"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sE_firerated"></td><td>Fire-rated glass — required in fire-rated assemblies (doors, partitions, and windows per IBC); specify fire rating (20-min, 45-min, 60-min, 90-min), hose-stream requirement, and listed assembly</td><td><textarea rows="3" data-field="sE_firerated_n" oninput="autoGrow({target:this})" placeholder="e.g. 60-min fire-rated glazing — UL listed assembly, permit on file"></textarea></td></tr>
+</tbody></table></div>
+<div id="s08_scope_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('s08_scope_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Specialty Item</button>
+</div></div>
+<div class="ai-note"><strong>&#x1F916; AI Note:</strong> Shower enclosure triggers IRC R308.4.5 tempered glass requirement. Overhead glazing triggers IBC 2409 laminated glass and structural engineering. Snow load triggers ASCE 7 local ground snow load reference. Fire-rated glass triggers UL-listed assembly specification. Switchable glass triggers electrician coordination.</div>
+</div>
+<!-- SECTION 9: COMPLETION & CLOSEOUT -->
+<div class="section-block" id="s09" data-section="s09">
+<div class="section-header"><div class="section-number">9</div><h2 class="section-title">F &#x2014; Completion &amp; Closeout</h2></div>
+<div class="field-group"><div class="field-group-header">Scope: Final Inspection, Testing &amp; Warranty</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table">
+<thead><tr><th style="width:36px;">&#10003;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sF_cleanglass"></td><td>Final glass cleaning — both sides, remove all labels, construction adhesive residue, grout haze, paint overspray, and fingerprints; use appropriate glass cleaner (avoid ammonia on mirror backing)</td><td><textarea rows="3" data-field="sF_cleanglass_n" oninput="autoGrow({target:this})" placeholder="e.g. Both sides cleaned — all labels, adhesive, and debris removed"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sF_safelabel"></td><td>Safety glazing label verification — all tempered and laminated glass must retain permanent SGCC or ANSI Z97.1 certification mark; code requires labels remain; document locations of all safety-glazed units</td><td><textarea rows="3" data-field="sF_safelabel_n" oninput="autoGrow({target:this})" placeholder="e.g. SGCC labels visible on all 6 units — documented and photographed"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sF_optest"></td><td>Operational test for all operable units — windows within storefront, operable shower doors, IGU-replaced windows, any glass panels with hardware; no binding, sticking, or misalignment</td><td><textarea rows="3" data-field="sF_optest_n" oninput="autoGrow({target:this})" placeholder="e.g. All operable units tested — no binding, hardware confirmed tight"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sF_sealinspect"></td><td>Seal and caulk inspection — inspect full perimeter of all glazed units; no gaps, voids, or missed sections; confirm sealant has cured and is bonded to both substrates</td><td><textarea rows="3" data-field="sF_sealinspect_n" oninput="autoGrow({target:this})" placeholder="e.g. Full perimeter inspected — no voids or missed sections found"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sF_warrantreg"></td><td>Warranty registration — register with glass manufacturer and hardware manufacturer within timeframe specified (typically 30–90 days of installation); provide documentation to homeowner or owner</td><td><textarea rows="3" data-field="sF_warrantreg_n" oninput="autoGrow({target:this})" placeholder="e.g. Pilkington warranty registered online — confirmation emailed to owner"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sF_maint"></td><td>Maintenance instructions provided — glass cleaning methods and products (avoid abrasive cleaners on coated glass), hardware lubrication schedule, sealant inspection frequency (annually recommended for exterior), condensation expectations for new IGUs</td><td><textarea rows="3" data-field="sF_maint_n" oninput="autoGrow({target:this})" placeholder="e.g. Cleaning guide and sealant inspection schedule left with owner"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sF_photos"></td><td>Photo documentation of completed installation — all glazed units, hardware, sealant perimeters, safety glass labels visible; before-and-after for IGU replacement</td><td><textarea rows="3" data-field="sF_photos_n" oninput="autoGrow({target:this})" placeholder="e.g. 28 photos taken — before/during/after, labels visible in shots"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sF_debris"></td><td>Glass debris removal — glass fragments, packaging, setting blocks, and all waste removed from site; glass waste requires special handling (not standard recycling)</td><td><textarea rows="3" data-field="sF_debris_n" oninput="autoGrow({target:this})" placeholder="e.g. All glass waste, setting blocks, and packaging removed from site"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sF_railtest"></td><td>Glass railing load test documentation — for structural railing systems; confirm test performed per engineer specification; retain for permit inspection or future verification</td><td><textarea rows="3" data-field="sF_railtest_n" oninput="autoGrow({target:this})" placeholder="e.g. Load test documented — photos and engineer sign-off on file"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sF_wkwarrant"></td><td>Workmanship warranty documentation — written warranty specifying years of coverage, what is covered (sealant failure, installation defects, hardware function), and exclusions</td><td><textarea rows="3" data-field="sF_wkwarrant_n" oninput="autoGrow({target:this})" placeholder="e.g. 2-year workmanship warranty — written copy provided to owner"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sF_sfmaintplan"></td><td>Storefront sealant maintenance plan — commercial storefront sealants should be inspected and re-sealed annually; provide homeowner or building manager with inspection and maintenance schedule</td><td><textarea rows="3" data-field="sF_sfmaintplan_n" oninput="autoGrow({target:this})" placeholder="e.g. Annual sealant inspection schedule provided — first service 3/2027"></textarea></td></tr>
+</tbody></table></div>
+<div id="s09_scope_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('s09_scope_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Closeout Item</button>
+</div></div>
+</div>
+<!-- SECTION 10: RESPONSIBILITY MATRIX -->
+<div class="section-block" id="s10" data-section="s10">
+<div class="section-header"><div class="section-number">10</div><h2 class="section-title">Responsibility Allocation Matrix</h2></div>
+<div class="field-group"><div class="field-group-header">Who Is Responsible for Each Item?</div><div class="field-group-body">
+<div class="helper-text" style="display:block;margin-bottom:10px;">Assign every row. Unassigned items become dispute points. Contractor = glazing contractor. Owner = homeowner or building owner. Shared = joint responsibility or coordination required.</div>
+<div class="table-scroll"><table class="resp-table">
+<thead><tr><th>Responsibility Item</th><th>Contractor</th><th>Owner</th><th>Shared</th></tr></thead>
+<tbody>
+<tr><td>Glass type, edge treatment, and finish selection</td><td><input type="radio" name="resp_glass_sel" data-field="resp_glass_sel" value="contractor"></td><td><input type="radio" name="resp_glass_sel" value="owner"></td><td><input type="radio" name="resp_glass_sel" value="shared"></td></tr>
+<tr><td>Mirror size, shape, and placement decisions</td><td><input type="radio" name="resp_mirror_sel" data-field="resp_mirror_sel" value="contractor"></td><td><input type="radio" name="resp_mirror_sel" value="owner"></td><td><input type="radio" name="resp_mirror_sel" value="shared"></td></tr>
+<tr><td>Glass railing design and hardware finish selection</td><td><input type="radio" name="resp_rail_design" data-field="resp_rail_design" value="contractor"></td><td><input type="radio" name="resp_rail_design" value="owner"></td><td><input type="radio" name="resp_rail_design" value="shared"></td></tr>
+<tr><td>Wall preparation for mirror installation (flat, blocking)</td><td><input type="radio" name="resp_wall_prep" data-field="resp_wall_prep" value="contractor"></td><td><input type="radio" name="resp_wall_prep" value="owner"></td><td><input type="radio" name="resp_wall_prep" value="shared"></td></tr>
+<tr><td>Electrical relocation if mirror covers existing outlets or switches</td><td><input type="radio" name="resp_elec_reloc" data-field="resp_elec_reloc" value="contractor"></td><td><input type="radio" name="resp_elec_reloc" value="owner"></td><td><input type="radio" name="resp_elec_reloc" value="shared"></td></tr>
+<tr><td>Glass procurement — custom sizes, specialty glass (breakage risk and lead time management)</td><td><input type="radio" name="resp_glass_proc" data-field="resp_glass_proc" value="contractor"></td><td><input type="radio" name="resp_glass_proc" value="owner"></td><td><input type="radio" name="resp_glass_proc" value="shared"></td></tr>
+<tr><td>Electrician for LED backlit or anti-fog heated mirror wiring</td><td><input type="radio" name="resp_elec_mirror" data-field="resp_elec_mirror" value="contractor"></td><td><input type="radio" name="resp_elec_mirror" value="owner"></td><td><input type="radio" name="resp_elec_mirror" value="shared"></td></tr>
+<tr><td>Structural engineer for glass railing load calculations</td><td><input type="radio" name="resp_struct_eng" data-field="resp_struct_eng" value="contractor"></td><td><input type="radio" name="resp_struct_eng" value="owner"></td><td><input type="radio" name="resp_struct_eng" value="shared"></td></tr>
+<tr><td>Painter or finisher for storefront frames (if field-painted after install)</td><td><input type="radio" name="resp_painter" data-field="resp_painter" value="contractor"></td><td><input type="radio" name="resp_painter" value="owner"></td><td><input type="radio" name="resp_painter" value="shared"></td></tr>
+<tr><td>General contractor for framing modifications if new opening required for storefront</td><td><input type="radio" name="resp_gc_frame" data-field="resp_gc_frame" value="contractor"></td><td><input type="radio" name="resp_gc_frame" value="owner"></td><td><input type="radio" name="resp_gc_frame" value="shared"></td></tr>
+<tr><td>Annual storefront sealant inspection and re-seal maintenance service</td><td><input type="radio" name="resp_sealant_maint" data-field="resp_sealant_maint" value="contractor"></td><td><input type="radio" name="resp_sealant_maint" value="owner"></td><td><input type="radio" name="resp_sealant_maint" value="shared"></td></tr>
+</tbody></table></div>
+<div id="s10_resp_extras"></div>
+<button class="add-item-btn" onclick="addRespRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Responsibility Item</button>
+</div></div>
+<div class="ai-note"><strong>&#x1F916; AI Note:</strong> Responsibility matrix outputs directly to the bid scope Responsibility Allocation section. Unassigned items are flagged TBD — requiring agreement before contract execution. Electrician and structural engineer items flagged as coordination dependencies.</div>
+</div>
+<!-- SECTION 11: SCOPE CLARITY GRID -->
+<div class="section-block" id="s11" data-section="s11">
+<div class="section-header"><div class="section-number">11</div><h2 class="section-title">Scope Clarity Grid</h2></div>
+<div class="field-group"><div class="field-group-header">Included / Excluded / Owner / Change-Order</div><div class="field-group-body">
+<div class="helper-text" style="display:block;margin-bottom:10px;">Mark every line. Incl = included in base bid. Excl = explicitly excluded (prevents disputes). Owner = owner-furnished. C.O. = change order territory if encountered during work.</div>
+<div class="table-scroll"><table class="clarity-table">
+<thead><tr><th>Line Item</th><th>Incl.</th><th>Excl.</th><th>Owner</th><th>C.O.</th></tr></thead>
+<tbody>
+<tr><td>All glass units (type, size, thickness per inventory)</td><td><input type="checkbox" data-field="cl_glass_i"></td><td><input type="checkbox" data-field="cl_glass_e"></td><td><input type="checkbox" data-field="cl_glass_o"></td><td><input type="checkbox" data-field="cl_glass_co"></td></tr>
+<tr><td>IGU replacement labor — remove, replace, seal, reinstall</td><td><input type="checkbox" data-field="cl_igu_i"></td><td><input type="checkbox" data-field="cl_igu_e"></td><td><input type="checkbox" data-field="cl_igu_o"></td><td><input type="checkbox" data-field="cl_igu_co"></td></tr>
+<tr><td>Mirror supply and installation labor</td><td><input type="checkbox" data-field="cl_mirror_i"></td><td><input type="checkbox" data-field="cl_mirror_e"></td><td><input type="checkbox" data-field="cl_mirror_o"></td><td><input type="checkbox" data-field="cl_mirror_co"></td></tr>
+<tr><td>Glass railing: engineering, glass, hardware, and installation</td><td><input type="checkbox" data-field="cl_railing_i"></td><td><input type="checkbox" data-field="cl_railing_e"></td><td><input type="checkbox" data-field="cl_railing_o"></td><td><input type="checkbox" data-field="cl_railing_co"></td></tr>
+<tr><td>Storefront: frame, glass, doors, and hardware</td><td><input type="checkbox" data-field="cl_sf_i"></td><td><input type="checkbox" data-field="cl_sf_e"></td><td><input type="checkbox" data-field="cl_sf_o"></td><td><input type="checkbox" data-field="cl_sf_co"></td></tr>
+<tr><td>All sealants and caulk (UV-rated silicone for exterior)</td><td><input type="checkbox" data-field="cl_sealant_i"></td><td><input type="checkbox" data-field="cl_sealant_e"></td><td><input type="checkbox" data-field="cl_sealant_o"></td><td><input type="checkbox" data-field="cl_sealant_co"></td></tr>
+<tr><td>Hardware (railing posts, standoffs, shower hinges, cap rail)</td><td><input type="checkbox" data-field="cl_hw_i"></td><td><input type="checkbox" data-field="cl_hw_e"></td><td><input type="checkbox" data-field="cl_hw_o"></td><td><input type="checkbox" data-field="cl_hw_co"></td></tr>
+<tr><td>Old glass disposal and site cleanup</td><td><input type="checkbox" data-field="cl_disposal_i"></td><td><input type="checkbox" data-field="cl_disposal_e"></td><td><input type="checkbox" data-field="cl_disposal_o"></td><td><input type="checkbox" data-field="cl_disposal_co"></td></tr>
+<tr><td>Safety glass certification documentation (SGCC labels retained)</td><td><input type="checkbox" data-field="cl_safecert_i"></td><td><input type="checkbox" data-field="cl_safecert_e"></td><td><input type="checkbox" data-field="cl_safecert_o"></td><td><input type="checkbox" data-field="cl_safecert_co"></td></tr>
+<tr><td>Permit (if structural glass railing or new opening)</td><td><input type="checkbox" data-field="cl_permit_i"></td><td><input type="checkbox" data-field="cl_permit_e"></td><td><input type="checkbox" data-field="cl_permit_o"></td><td><input type="checkbox" data-field="cl_permit_co"></td></tr>
+<tr><td>Tempered or laminated glass upgrade for safety locations per code</td><td><input type="checkbox" data-field="cl_tempered_i"></td><td><input type="checkbox" data-field="cl_tempered_e"></td><td><input type="checkbox" data-field="cl_tempered_o"></td><td><input type="checkbox" data-field="cl_tempered_co"></td></tr>
+<tr><td>Glass railing system (interior stair, balcony, or deck)</td><td><input type="checkbox" data-field="cl_railsys_i"></td><td><input type="checkbox" data-field="cl_railsys_e"></td><td><input type="checkbox" data-field="cl_railsys_o"></td><td><input type="checkbox" data-field="cl_railsys_co"></td></tr>
+<tr><td>LED backlit mirror with electrical rough-in</td><td><input type="checkbox" data-field="cl_ledmir_i"></td><td><input type="checkbox" data-field="cl_ledmir_e"></td><td><input type="checkbox" data-field="cl_ledmir_o"></td><td><input type="checkbox" data-field="cl_ledmir_co"></td></tr>
+<tr><td>Storefront system installation (commercial entry, display window)</td><td><input type="checkbox" data-field="cl_sfinst_i"></td><td><input type="checkbox" data-field="cl_sfinst_e"></td><td><input type="checkbox" data-field="cl_sfinst_o"></td><td><input type="checkbox" data-field="cl_sfinst_co"></td></tr>
+<tr><td>Custom decorative glass (etched, art glass, stained, patterned)</td><td><input type="checkbox" data-field="cl_deco_i"></td><td><input type="checkbox" data-field="cl_deco_e"></td><td><input type="checkbox" data-field="cl_deco_o"></td><td><input type="checkbox" data-field="cl_deco_co"></td></tr>
+<tr><td>Overhead glazing (skylight, canopy, atrium — laminated required)</td><td><input type="checkbox" data-field="cl_overhead_i"></td><td><input type="checkbox" data-field="cl_overhead_e"></td><td><input type="checkbox" data-field="cl_overhead_o"></td><td><input type="checkbox" data-field="cl_overhead_co"></td></tr>
+<tr><td>Glass partition wall (office, bathroom, room divider)</td><td><input type="checkbox" data-field="cl_partition_i"></td><td><input type="checkbox" data-field="cl_partition_e"></td><td><input type="checkbox" data-field="cl_partition_o"></td><td><input type="checkbox" data-field="cl_partition_co"></td></tr>
+<tr><td>Annual storefront sealant inspection and maintenance</td><td><input type="checkbox" data-field="cl_sfmaint_i"></td><td><input type="checkbox" data-field="cl_sfmaint_e"></td><td><input type="checkbox" data-field="cl_sfmaint_o"></td><td><input type="checkbox" data-field="cl_sfmaint_co"></td></tr>
+</tbody></table></div>
+<div id="s11_clarity_extras"></div>
+<button class="add-item-btn" onclick="addClarityRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Line Item</button>
+</div></div>
+<div class="ai-note"><strong>&#x1F916; AI Note:</strong> Scope Clarity Grid outputs to Inclusions/Exclusions section of the bid scope. C.O. items appear in the change order clause. Excl. items generate explicit written exclusion language — essential for preventing "it was understood to be included" disputes on custom glass projects.</div>
+</div>
+<!-- SECTION 12: UTAH COMPLIANCE -->
+<div class="section-block" id="s12" data-section="s12">
+<div class="section-header"><div class="section-number">12</div><h2 class="section-title">Utah Compliance Awareness</h2></div>
+<div class="field-group"><div class="field-group-header">Code &amp; Regulatory Reference for This Project</div><div class="field-group-body">
+<div class="helper-text" style="display:block;margin-bottom:10px;">Educational reference only — not legal advice. Verify all requirements with AHJ before proceeding. Note project-specific observations in each field.</div>
+<div class="table-scroll"><table class="compliance-table">
+<thead><tr><th style="width:28%;">Topic</th><th>Notes for This Project</th></tr></thead>
+<tbody>
+<tr>
+  <td>S240 License</td>
+  <td>Glass and glazing work in Utah requires S240 license through DOPL. Verify license is current and covers the type of work (residential vs. commercial scope may differ). Unlicensed glazing work exposes both contractor and homeowner to liability.<br>
+  <textarea data-field="comp_s240" placeholder="S240 license confirmed — number noted in Section 1" rows="1" oninput="autoGrow({target:this})" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+</tr>
+<tr>
+  <td>Safety Glass Requirements (IRC R308 / IBC 2406)</td>
+  <td>Tempered or laminated safety glass is required in hazardous locations: shower/tub enclosures, within 24 in. of a door, glass within 60 in. of floor level and within 36 in. of a walking surface when taller than 18 in., all glass railings, all overhead glazing. Safety glass must bear permanent SGCC label.<br>
+  <textarea data-field="comp_safety" placeholder="Hazardous locations identified — safety glass specified per inventory" rows="1" oninput="autoGrow({target:this})" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+</tr>
+<tr>
+  <td>IGU Altitude Failure</td>
+  <td>IGUs sealed at low elevation fail more frequently at Utah altitude due to pressure differential expanding and stressing seals. Standard IGUs may fail in 3–7 years at 5,000+ ft vs. 15–20 years at sea level. Altitude-compensated IGUs (capillary tubes or altitude-specific spacer design) required above ~4,500 ft.<br>
+  <textarea data-field="comp_altitude" placeholder="Elevation confirmed — altitude-compensated IGU specified?" rows="1" oninput="autoGrow({target:this})" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+</tr>
+<tr>
+  <td>Glass Railing Engineering (IBC 1607.9 / IRC R312)</td>
+  <td>Glass used as a guard or railing must meet structural load requirements: 200 lb concentrated load at top and 50 psf uniform load per IBC. Engineer-stamped drawings required for permit. Tempered-laminated glass is standard for safety (shards retained if glass breaks).<br>
+  <textarea data-field="comp_railing_eng" placeholder="Engineering required for this project?" rows="1" oninput="autoGrow({target:this})" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+</tr>
+<tr>
+  <td>Overhead Glazing (IBC 2409)</td>
+  <td>Glass used overhead (skylights, canopies, atriums) must be laminated or have a laminated lite to retain broken glass in the opening — prevents fall of broken glass on occupants below. Structural calculation required. In Utah, snow load governs overhead glass design in most mountain locations.<br>
+  <textarea data-field="comp_overhead" placeholder="Overhead glazing on this project? Laminated confirmed?" rows="1" oninput="autoGrow({target:this})" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+</tr>
+<tr>
+  <td>UV on Glass Coatings &amp; Sealants</td>
+  <td>Utah's UV intensity (high altitude, ~300 sunny days/year) degrades some glass coatings and sealants faster than at sea level. Use UV-stabilized silicone sealants for exterior applications. Low-E coating position matters for UV rejection — confirm coating faces interior. Sealant inspection annually recommended for exterior glazing.<br>
+  <textarea data-field="comp_uv" placeholder="UV-rated sealants specified? Low-E coating position confirmed?" rows="1" oninput="autoGrow({target:this})" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+</tr>
+<tr>
+  <td>Thermal Stress &amp; Thermal Shock</td>
+  <td>Utah temperature swings (-20°F to 105°F+) can crack untreated glass through thermal stress — especially dark-tinted glass in direct sun absorbing heat while the framed edges remain cold. Heat-strengthened or tempered glass recommended for large south/west-facing panes. Thermal stress cracking is typically not covered under warranty.<br>
+  <textarea data-field="comp_thermal" placeholder="Large south/west-facing glass? Heat-strengthened or tempered specified?" rows="1" oninput="autoGrow({target:this})" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+</tr>
+<tr>
+  <td>Wind Load (Exterior Glazing)</td>
+  <td>Utah Design Wind Speed varies by location and exposure category. Exterior glass must be specified for design wind pressure based on building height, location, and exposure. Mountain and canyon locations may have significantly higher wind speeds than valley locations. Verify with structural engineer or glazing system manufacturer's technical data.<br>
+  <textarea data-field="comp_wind" placeholder="Exterior glazing — wind load verified with system manufacturer?" rows="1" oninput="autoGrow({target:this})" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+</tr>
+<tr>
+  <td>Seismic Consideration for Glass Systems</td>
+  <td>Utah is an active seismic zone. Glass systems — especially storefronts and curtain walls — should incorporate movement accommodation in frames and railing systems. Structural silicone glazing provides better seismic performance than rigid wet-set glazing. Consult glazing system manufacturer for seismic design guidance.<br>
+  <textarea data-field="comp_seismic" placeholder="Storefront or curtain wall — seismic accommodation specified?" rows="1" oninput="autoGrow({target:this})" style="min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;"></textarea></td>
+</tr>
+</tbody></table></div>
+<div id="s12_comp_extras"></div>
+<button class="add-item-btn" onclick="addItem('s12_comp_extras','Compliance Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Compliance Note</button>
+</div></div>
+</div>
+<!-- SECTION 13: BID COMPARISON -->
+<div class="section-block" id="s13" data-section="s13">
+<div class="section-header"><div class="section-number">13</div><h2 class="section-title">Bid Comparison Worksheet</h2></div>
+<div class="field-group"><div class="field-group-header">Compare Up to Three Glazing Bids Side by Side</div><div class="field-group-body">
+<div class="helper-text" style="display:block;margin-bottom:10px;">Glass bids are difficult to compare without a consistent framework. A lower bid that uses non-altitude-compensated IGUs, skips safety glazing in code-required locations, or omits engineering for railings is not a comparable bid — it is a liability.</div>
+<div class="table-scroll"><table class="bid-table">
+<thead><tr><th>Item</th><th>Bid 1</th><th>Bid 2</th><th>Bid 3</th></tr></thead>
+<tbody>
+<tr><td>Company Name</td><td><textarea data-field="b1_co" oninput="autoGrow({target:this})" placeholder="Company name"></textarea></td><td><textarea data-field="b2_co" oninput="autoGrow({target:this})" placeholder="Company name"></textarea></td><td><textarea data-field="b3_co" oninput="autoGrow({target:this})" placeholder="Company name"></textarea></td></tr>
+<tr><td>S240 License #</td><td><textarea data-field="b1_lic" oninput="autoGrow({target:this})" placeholder="e.g. S240-1234"></textarea></td><td><textarea data-field="b2_lic" oninput="autoGrow({target:this})" placeholder="e.g. S240-1234"></textarea></td><td><textarea data-field="b3_lic" oninput="autoGrow({target:this})" placeholder="e.g. S240-1234"></textarea></td></tr>
+<tr><td>Years in Utah</td><td><textarea data-field="b1_yrs" oninput="autoGrow({target:this})" placeholder="e.g. 12"></textarea></td><td><textarea data-field="b2_yrs" oninput="autoGrow({target:this})" placeholder="e.g. 8"></textarea></td><td><textarea data-field="b3_yrs" oninput="autoGrow({target:this})" placeholder="e.g. 5"></textarea></td></tr>
+<tr><td>Total Bid Amount</td><td><textarea data-field="b1_total" oninput="autoGrow({target:this})" placeholder="e.g. $14,800"></textarea></td><td><textarea data-field="b2_total" oninput="autoGrow({target:this})" placeholder="e.g. $12,200"></textarea></td><td><textarea data-field="b3_total" oninput="autoGrow({target:this})" placeholder="e.g. $16,500"></textarea></td></tr>
+<tr><td>Glass Type per Unit (specify per scope phase)</td><td><textarea data-field="b1_gltype" oninput="autoGrow({target:this})" placeholder="e.g. Tempered, 1/4" clear"></textarea></td><td><textarea data-field="b2_gltype" oninput="autoGrow({target:this})" placeholder="e.g. Temp-lam, 3/8""></textarea></td><td><textarea data-field="b3_gltype" oninput="autoGrow({target:this})" placeholder="e.g. IGU Low-E"></textarea></td></tr>
+<tr><td>IGU Altitude-Compensated? (above 4,500 ft)</td><td><textarea data-field="b1_alt" oninput="autoGrow({target:this})" placeholder="Yes / No / N/A"></textarea></td><td><textarea data-field="b2_alt" oninput="autoGrow({target:this})" placeholder="Yes / No / N/A"></textarea></td><td><textarea data-field="b3_alt" oninput="autoGrow({target:this})" placeholder="Yes / No / N/A"></textarea></td></tr>
+<tr><td>Tempered / Laminated Where Code Requires?</td><td><textarea data-field="b1_tempered" oninput="autoGrow({target:this})" placeholder="Yes — all hazardous locations"></textarea></td><td><textarea data-field="b2_tempered" oninput="autoGrow({target:this})" placeholder="Yes"></textarea></td><td><textarea data-field="b3_tempered" oninput="autoGrow({target:this})" placeholder="Verify"></textarea></td></tr>
+<tr><td>All Sealants UV-Rated? (exterior)</td><td><textarea data-field="b1_sealuv" oninput="autoGrow({target:this})" placeholder="Yes / No"></textarea></td><td><textarea data-field="b2_sealuv" oninput="autoGrow({target:this})" placeholder="Yes / No"></textarea></td><td><textarea data-field="b3_sealuv" oninput="autoGrow({target:this})" placeholder="Yes / No"></textarea></td></tr>
+<tr><td>Hardware Type and Finish</td><td><textarea data-field="b1_hw" oninput="autoGrow({target:this})" placeholder="e.g. CRL SS, brushed"></textarea></td><td><textarea data-field="b2_hw" oninput="autoGrow({target:this})" placeholder="e.g. Schluter SS"></textarea></td><td><textarea data-field="b3_hw" oninput="autoGrow({target:this})" placeholder="e.g. Matte black powder coat"></textarea></td></tr>
+<tr><td>Engineering Included (for railings)?</td><td><textarea data-field="b1_eng" oninput="autoGrow({target:this})" placeholder="Incl. / Excl. / N/A"></textarea></td><td><textarea data-field="b2_eng" oninput="autoGrow({target:this})" placeholder="Incl. / Excl. / N/A"></textarea></td><td><textarea data-field="b3_eng" oninput="autoGrow({target:this})" placeholder="Incl. / Excl. / N/A"></textarea></td></tr>
+<tr><td>Permit Included?</td><td><textarea data-field="b1_permit" oninput="autoGrow({target:this})" placeholder="Yes / No / Included"></textarea></td><td><textarea data-field="b2_permit" oninput="autoGrow({target:this})" placeholder="Yes / No / Included"></textarea></td><td><textarea data-field="b3_permit" oninput="autoGrow({target:this})" placeholder="Yes / No / Included"></textarea></td></tr>
+<tr><td>Estimated Timeline</td><td><textarea data-field="b1_timeline" oninput="autoGrow({target:this})" placeholder="e.g. 3 weeks"></textarea></td><td><textarea data-field="b2_timeline" oninput="autoGrow({target:this})" placeholder="e.g. 4 weeks"></textarea></td><td><textarea data-field="b3_timeline" oninput="autoGrow({target:this})" placeholder="e.g. 2 weeks"></textarea></td></tr>
+<tr><td>Glass Warranty (manufacturer)</td><td><textarea data-field="b1_glwarrant" oninput="autoGrow({target:this})" placeholder="e.g. 10 yr IGU seal"></textarea></td><td><textarea data-field="b2_glwarrant" oninput="autoGrow({target:this})" placeholder="e.g. 5 yr"></textarea></td><td><textarea data-field="b3_glwarrant" oninput="autoGrow({target:this})" placeholder="e.g. Lifetime"></textarea></td></tr>
+<tr><td>Workmanship Warranty (years)</td><td><textarea data-field="b1_wwarrant" oninput="autoGrow({target:this})" placeholder="e.g. 2 years"></textarea></td><td><textarea data-field="b2_wwarrant" oninput="autoGrow({target:this})" placeholder="e.g. 1 year"></textarea></td><td><textarea data-field="b3_wwarrant" oninput="autoGrow({target:this})" placeholder="e.g. 3 years"></textarea></td></tr>
+<tr><td>References Available?</td><td><textarea data-field="b1_refs" oninput="autoGrow({target:this})" placeholder="Available on request"></textarea></td><td><textarea data-field="b2_refs" oninput="autoGrow({target:this})" placeholder="Available on request"></textarea></td><td><textarea data-field="b3_refs" oninput="autoGrow({target:this})" placeholder="Available on request"></textarea></td></tr>
+<tr><td>Price per IGU Replacement (standard double-pane residential)</td><td><textarea data-field="b1_ppu_igu" oninput="autoGrow({target:this})" placeholder="e.g. $320/unit"></textarea></td><td><textarea data-field="b2_ppu_igu" oninput="autoGrow({target:this})" placeholder="e.g. $280/unit"></textarea></td><td><textarea data-field="b3_ppu_igu" oninput="autoGrow({target:this})" placeholder="e.g. $350/unit"></textarea></td></tr>
+<tr><td>Price per Sq Ft (mirror installed — specify edge treatment)</td><td><textarea data-field="b1_ppsf_mir" oninput="autoGrow({target:this})" placeholder="e.g. $28/sq ft polished edge"></textarea></td><td><textarea data-field="b2_ppsf_mir" oninput="autoGrow({target:this})" placeholder="e.g. $24/sq ft"></textarea></td><td><textarea data-field="b3_ppsf_mir" oninput="autoGrow({target:this})" placeholder="e.g. $32/sq ft beveled"></textarea></td></tr>
+<tr><td>Price per LF (glass railing — specify post type and glass thickness)</td><td><textarea data-field="b1_pplf_rail" oninput="autoGrow({target:this})" placeholder="e.g. $420/LF base shoe"></textarea></td><td><textarea data-field="b2_pplf_rail" oninput="autoGrow({target:this})" placeholder="e.g. $380/LF"></textarea></td><td><textarea data-field="b3_pplf_rail" oninput="autoGrow({target:this})" placeholder="e.g. $450/LF post-mount"></textarea></td></tr>
+<tr><td>Price per Sq Ft (storefront system installed)</td><td><textarea data-field="b1_ppsf_sf" oninput="autoGrow({target:this})" placeholder="e.g. $85/sq ft installed"></textarea></td><td><textarea data-field="b2_ppsf_sf" oninput="autoGrow({target:this})" placeholder="e.g. $72/sq ft"></textarea></td><td><textarea data-field="b3_ppsf_sf" oninput="autoGrow({target:this})" placeholder="e.g. $95/sq ft thermal break"></textarea></td></tr>
+<tr><td>Utah Glass / Glazing Projects (last 2 years)</td><td><textarea data-field="b1_expcount" oninput="autoGrow({target:this})" placeholder="e.g. 45 jobs"></textarea></td><td><textarea data-field="b2_expcount" oninput="autoGrow({target:this})" placeholder="e.g. 22 jobs"></textarea></td><td><textarea data-field="b3_expcount" oninput="autoGrow({target:this})" placeholder="e.g. 80 jobs"></textarea></td></tr>
+<tr><td>Commercial Storefront Experience?</td><td><textarea data-field="b1_sfexp" oninput="autoGrow({target:this})" placeholder="Yes — commercial refs available"></textarea></td><td><textarea data-field="b2_sfexp" oninput="autoGrow({target:this})" placeholder="Limited"></textarea></td><td><textarea data-field="b3_sfexp" oninput="autoGrow({target:this})" placeholder="Yes — primary work"></textarea></td></tr>
+<tr><td>Glass Railing Engineering &amp; Installation Experience?</td><td><textarea data-field="b1_railexp" oninput="autoGrow({target:this})" placeholder="Yes — engineered railings"></textarea></td><td><textarea data-field="b2_railexp" oninput="autoGrow({target:this})" placeholder="Residential only"></textarea></td><td><textarea data-field="b3_railexp" oninput="autoGrow({target:this})" placeholder="Yes — commercial and residential"></textarea></td></tr>
+<tr><td>Homeowner Notes / Preference</td><td><textarea data-field="b1_notes" oninput="autoGrow({target:this})" placeholder="Any preference or concern about this bid"></textarea></td><td><textarea data-field="b2_notes" oninput="autoGrow({target:this})" placeholder="Any preference or concern about this bid"></textarea></td><td><textarea data-field="b3_notes" oninput="autoGrow({target:this})" placeholder="Any preference or concern about this bid"></textarea></td></tr>
+</tbody></table></div>
+<div id="s13_bid_extras"></div>
+<button class="add-item-btn" onclick="addBidRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Comparison Row</button>
+</div></div>
+</div>
+<!-- SECTION 14: UTAH SITE CONDITIONS -->
+<div class="section-block" id="s14" data-section="s14">
+<div class="section-header"><div class="section-number">14</div><h2 class="section-title">Utah-Specific Site Conditions</h2></div>
+<div class="field-group"><div class="field-group-header">Altitude, UV, Thermal &amp; Environmental Factors</div><div class="field-group-body">
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Altitude Confirmation (Feet)</div><div class="helper-text">Re-confirm elevation here to ensure altitude-compensated IGU flag is applied throughout the scope. Above ~4,500 ft: altitude-compensated IGUs required. Above 6,000 ft: this is a hard requirement — standard IGUs will fail prematurely.</div>
+    <input type="number" data-field="site_elevation" placeholder="e.g. 5200"></div>
+  <div class="field-unit"><div class="field-label">UV Exposure Level</div><div class="helper-text">Utah UV intensity is high year-round, especially above 5,000 ft. Affects sealant selection (UV-rated silicone required for exterior), Low-E coating specification, and glazing film recommendations. Mountain sites with snow reflection add UV load from below.</div>
+    <select data-field="site_uv"><option value="">-- Select --</option><option>High concern — above 5,000 ft with exposure</option><option>Moderate — valley location with limited exposure</option><option>Lower concern — mostly interior project</option></select></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Safety Glass Required by Location?</div><div class="helper-text">Confirm from inventory table. All hazardous locations per IRC R308 / IBC 2406 must be documented here. Glazier is responsible for identifying and specifying safety glass — failure to use safety glass in code-required locations creates liability.</div>
+    <select data-field="site_safety_glass"><option value="">-- Select --</option><option>Yes — all hazardous locations identified in inventory</option><option>No — no hazardous locations on this project</option><option>Partially — some locations identified, verify others</option><option>Unknown — review inventory and verify</option></select></div>
+  <div class="field-unit"><div class="field-label">Wind Load Concern (Exterior Glazing)</div><div class="helper-text">Canyon locations (Little Cottonwood, Big Cottonwood, American Fork Canyon, Logan Canyon) have dramatically elevated wind loads. Exposed ridge or hilltop properties require engineering for exterior glass. Check with glazing system manufacturer for design wind pressure data.</div>
+    <select data-field="site_wind"><option value="">-- Select --</option><option>High concern — canyon or exposed location</option><option>Standard — typical valley or suburban site</option><option>Low concern — sheltered or interior project</option><option>Unknown — verify with engineer</option></select></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Snow Load Concern (Overhead Glazing)</div><div class="helper-text">If skylights, canopies, or atrium glazing are on the project: Utah snow loads vary from 20 psf in southern valley locations to 200+ psf in Wasatch mountain locations. Structural glass calculations must use the correct ground snow load from ASCE 7 Utah map or AHJ data.</div>
+    <select data-field="site_snow"><option value="">-- Select --</option><option>Yes — overhead glazing present, snow load governs</option><option>No overhead glazing on this project</option><option>Uncertain — verify with structural engineer</option></select></div>
+  <div class="field-unit"><div class="field-label">Building Code Requirements (Confirm)</div><div class="helper-text">Residential projects: IRC applies. Commercial projects: IBC applies. Mixed-use or multi-family may vary by occupancy. Some Utah municipalities have local code amendments. Confirm applicable code edition with AHJ before specifying glazing systems.</div>
+    <select data-field="site_code"><option value="">-- Select --</option><option>IRC (Residential)</option><option>IBC (Commercial)</option><option>Both IRC and IBC (mixed project)</option><option>Other / Special Jurisdiction</option><option>Unknown — verify with AHJ</option></select></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Thermal Stress Risk</div><div class="helper-text">Large south- or west-facing glass panes in dark tint absorb heat rapidly while frame edges stay cold — can cause spontaneous thermal cracking. Heat-strengthened or tempered glass strongly recommended for panes exceeding 50 sq ft in direct sun exposure. Not typically covered by warranty if caused by thermal stress.</div>
+    <select data-field="site_thermal"><option value="">-- Select --</option><option>High risk — large dark-tinted south/west glass in sun</option><option>Moderate risk — some exposed glass</option><option>Low risk — mostly interior or small panels</option></select></div>
+  <div class="field-unit"><div class="field-label">Seismic Consideration</div><div class="helper-text">Wasatch Front is a significant seismic zone (Wasatch Fault). Storefront systems and curtain walls should accommodate seismic drift. Structural silicone glazing provides superior seismic performance vs. rigid wet-set. Note if structural engineer has flagged seismic requirements for this building.</div>
+    <select data-field="site_seismic"><option value="">-- Select --</option><option>Yes — seismic accommodation specified in system</option><option>No special seismic concern noted</option><option>Verify with structural engineer</option></select></div>
+</div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Additional Site Notes</div><div class="helper-text">Any other Utah-specific site conditions affecting glass specification, installation, performance, or code compliance.</div>
+  <textarea data-field="site_notes" rows="3" oninput="autoGrow({target:this})" style="min-height:60px;" placeholder="e.g. Access via side gate, steep driveway, dogs on property — call ahead"></textarea></div></div>
+<div id="s14_site_extras"></div>
+<button class="add-item-btn" onclick="addItem('s14_site_extras','Site Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Site Note</button>
+</div></div>
+
+<div class="field-group"><div class="field-group-header">Budget &amp; Timeline Confirmation</div><div class="field-group-body">
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Budget Range (Confirm)</div><div class="helper-text">Confirm budget from Section 2. AI uses this to calibrate glass tier, hardware grade, and edge treatment recommendations.</div>
+    <select data-field="budget_confirm"><option value="">-- Select --</option><option>Under $2,000</option><option>$2,000 – $5,000</option><option>$5,000 – $15,000</option><option>$15,000 – $30,000</option><option>$30,000 – $75,000</option><option>$75,000+</option><option>Unknown / Open</option></select></div>
+  <div class="field-unit"><div class="field-label">Project Timing Window</div><div class="helper-text">Custom glass fabrication lead times: standard residential glass 3–7 days. Custom-cut panels 7–14 days. Specialty glass (laminated, insulated, fire-rated, patterned) 10–21 days. Art glass 4–12 weeks. Order timing must account for fabrication before install date.</div>
+    <select data-field="project_timing"><option value="">-- Select --</option><option>ASAP</option><option>Within 2 weeks</option><option>2–4 weeks</option><option>1–3 months</option><option>3+ months / flexible</option></select></div>
+</div>
+<div id="s14_budget_extras"></div>
+<button class="add-item-btn" onclick="addItem('s14_budget_extras','Budget / Timeline Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button>
+</div></div>
+</div>
+<!-- SECTION 15: PHOTO CHECKLIST -->
+<div class="section-block" id="s15" data-section="s15">
+<div class="section-header"><div class="section-number">15</div><h2 class="section-title">Photo Documentation Checklist</h2></div>
+<div class="field-group"><div class="field-group-header">Required Photos for AI Processing</div><div class="field-group-body">
+<div class="helper-text" style="display:block;margin-bottom:10px;">Check each photo as captured. Label photos with unit number from inventory table. Glass documentation is especially important — photos prove safety glass labeling, confirm existing conditions, and protect the glazier from post-installation damage claims.</div>
+<div class="photo-checklist">
+  <div class="photo-item"><input type="checkbox" data-field="ph_01"><span>Full view of property / site showing all areas where glass work will occur</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_02"><span>Each existing IGU showing fogging, seal failure, or damage between panes</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_03"><span>NFRC label on existing windows (U-factor, SHGC, VT — if legible)</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_04"><span>Existing frame condition at each IGU replacement location (rot, damage, square)</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_05"><span>Mirror installation location(s) — wall condition, any outlets or plumbing in area</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_06"><span>Wall blocking / structural backing at mirror locations (if visible or accessible)</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_07"><span>Existing railing structure / deck framing condition at glass railing locations</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_08"><span>Tape measure showing railing height and linear footage at each location</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_09"><span>Existing storefront rough opening — framing condition, flashing, substrate</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_10"><span>Storefront opening dimensions with tape measure (width, height, depth)</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_11"><span>Shower or tub enclosure location — existing tile, drain, and threshold conditions</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_12"><span>Any existing glass safety labels (SGCC mark) visible on current glass</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_13"><span>Overhead glazing location — structural framing, existing flashing, and drainage</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_14"><span>Tape measure showing dimensions for each custom glass unit</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_15"><span>Site access conditions — ladder placement, vehicle access for glass delivery</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_16"><span>Any existing glass breakage or cracking on panels NOT being replaced (documents pre-existing condition)</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_17"><span>Exterior sealant condition at existing windows and storefront frames</span></div>
+  <div class="photo-item"><input type="checkbox" data-field="ph_18"><span>Any hardware condition (railing posts, shower hinges, storefront closers) to be reused</span></div>
+</div>
+<div id="s15_photo_extras"></div>
+<button class="add-item-btn" onclick="addPhotoItem()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Photo Item</button>
+<div id="s15_notes_extras"></div>
+<button class="add-item-btn" onclick="addItem('s15_notes_extras','Photo Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button>
+</div></div>
+</div>
+
+<!-- SECTION 16: SIGNATURES -->
+<div class="section-block" id="s16" data-section="s16">
+<div class="section-header"><div class="section-number">16</div><h2 class="section-title">Signatures &amp; Verification</h2></div>
+<div class="field-group"><div class="field-group-header">Data Collector</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit"><div class="field-label">Collector Name</div><div class="helper-text">Full name of person who collected data on-site for this instrument.</div>
+  <textarea data-field="sig_coll_name" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:36px;overflow:hidden;" placeholder="Full legal name"></textarea></div></div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Company</div>
+    <textarea data-field="sig_coll_co" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:36px;overflow:hidden;" placeholder="Company name"></textarea></div>
+  <div class="field-unit"><div class="field-label">S240 License #</div><div class="helper-text">Utah S240 Glass &amp; Glazing license — if applicable to this collector.</div>
+    <textarea data-field="sig_coll_dopl" placeholder="S240-XXXX" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:36px;overflow:hidden;"></textarea></div>
+</div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Data Collector Signature</div></div>
+  <div class="field-unit"><div class="field-label">Date</div><input type="date" data-field="sig_coll_date"></div>
+</div>
+<div id="s16_coll_extras"></div>
+<button class="add-item-btn" onclick="addItem('s16_coll_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button>
+</div></div>
+
+<div class="field-group"><div class="field-group-header">Homeowner / Client Acknowledgment</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit"><div class="field-label">Homeowner / Client Name</div><div class="helper-text">Client acknowledges accuracy of site conditions and project scope recorded in this field data collection instrument.</div>
+  <textarea data-field="sig_ho_name" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:36px;overflow:hidden;" placeholder="Full legal name of homeowner or authorized agent"></textarea></div></div>
+<div class="field-row">
+  <div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Homeowner / Client Signature</div></div>
+  <div class="field-unit"><div class="field-label">Date</div><input type="date" data-field="sig_ho_date"></div>
+</div>
+<div id="s16_ho_extras"></div>
+<button class="add-item-btn" onclick="addItem('s16_ho_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button>
+</div></div>
+<div class="ai-note"><strong>&#x1F916; AI Note:</strong> GPS coordinates and ISO timestamp captured automatically on save — proves on-site data collection at the property address in Section 2. Safety glass acknowledgment confirms hazardous locations were identified and specified in the field.</div>
+</div>
+
+</div><!-- end content-area -->
+
+<footer class="document-footer">
+  <span>Glass &amp; Glazing (I-03) Field Data Collection v1.0</span>
+  <span>UtahBidScopes.com</span>
+  <span>&copy; 2026 Utah Home and Garden Ltd Co. All rights reserved.</span>
+</footer>
+<!-- EXPORT OVERLAY & TOAST -->
+<div class="export-overlay" id="exportOverlay">
+  <div class="export-panel">
+    <div class="export-title">Save &amp; Export</div>
+    <div class="export-subtitle" id="exportSummary">Checking completeness...</div>
+    <div class="gap-list" id="gapList" style="display:none"></div>
+    <div class="export-option" onclick="saveJSON()">
+      <div class="export-icon json">{ }</div>
+      <div class="export-text"><h3>Save Project Data (.ubsfield)</h3><p>Structured JSON — reload anytime to continue or re-submit.</p></div>
+    </div>
+    <div class="export-option" onclick="exportPDF()">
+      <div class="export-icon pdf">PDF</div>
+      <div class="export-text"><h3>Export as PDF</h3><p>Print-ready document with all fields and helper texts.</p></div>
+    </div>
+    <button class="export-cancel" onclick="closeExport()">Cancel</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+</div><!-- end document-container -->
+<script>
+// ── Auto-grow textareas ──────────────────────────────────────────────────
+function autoGrow(e){var t=e.target||e;t.style.height='auto';t.style.height=t.scrollHeight+'px';}
+document.addEventListener('input',function(e){if(e.target.tagName==='TEXTAREA')autoGrow(e);});
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('textarea').forEach(function(t){if(t.value)autoGrow({target:t});});
+  updateProgress();
+  // Auto-set today's date on doc_date if empty
+  var dd=document.querySelector('[data-field="doc_date"]');
+  if(dd&&!dd.value){dd.value=new Date().toISOString().slice(0,10);}
+});
+
+// ── Helper text toggle ───────────────────────────────────────────────────
+var helpersOn=false;
+function toggleHelpers(){
+  helpersOn=!helpersOn;
+  document.body.classList.toggle('helpers-visible',helpersOn);
+  var b=document.getElementById('helperBtn');
+  b.textContent=helpersOn?'Hide Helpers':'Show Helpers';
+  b.classList.toggle('active',helpersOn);
+}
+
+// ── Progress pips ────────────────────────────────────────────────────────
+function updateProgress(){
+  var secs=document.querySelectorAll('.section-block');
+  var bar=document.getElementById('progressBar');
+  bar.innerHTML='';
+  var total=0,filled=0;
+  secs.forEach(function(sec){
+    var inp=sec.querySelectorAll('input[data-field],select[data-field],textarea[data-field]');
+    var secFilled=false;
+    inp.forEach(function(i){
+      if(i.type==='checkbox'||i.type==='radio'){total++;if(i.checked){secFilled=true;filled++;}}
+      else if(i.tagName==='SELECT'){total++;if(i.selectedIndex>0){secFilled=true;filled++;}}
+      else{total++;if(i.value&&i.value.trim()){secFilled=true;filled++;}}
+    });
+    var pip=document.createElement('div');
+    pip.className='progress-pip'+(secFilled?' filled':'');
+    pip.title=sec.querySelector('.section-title')?sec.querySelector('.section-title').textContent:'';
+    bar.appendChild(pip);
+  });
+  document.getElementById('progressText').textContent=total?Math.round(filled/total*100)+'%':'0%';
+}
+document.addEventListener('input',updateProgress);
+document.addEventListener('change',updateProgress);
+
+// ── Toast ────────────────────────────────────────────────────────────────
+function showToast(msg,type){
+  var t=document.getElementById('toast');
+  t.textContent=msg;t.className='toast '+type;
+  setTimeout(function(){t.className='toast';},3500);
+}
+
+// ── Filename helper ──────────────────────────────────────────────────────
+function getFilename(){
+  var a=(document.querySelector('[data-field="property_address"]')||{}).value||'property';
+  var d=(document.querySelector('[data-field="doc_date"]')||{}).value||new Date().toISOString().slice(0,10);
+  return 'UBS_I03_Glass_'+a.replace(/[^a-zA-Z0-9]/g,'_').substring(0,28)+'_'+d;
+}
+
+// ── Gap analysis ─────────────────────────────────────────────────────────
+function buildGaps(){
+  var gaps=[];
+  function chk(f,m){
+    var e=document.querySelector('[data-field="'+f+'"]');
+    if(!e)return;
+    if(e.tagName==='SELECT'){if(e.selectedIndex<=0)gaps.push(m);}
+    else if(e.type==='checkbox'||e.type==='radio'){/* skip \u2014 optional */}
+    else if(!e.value||!e.value.trim())gaps.push(m);
+  }
+  chk('property_address','Property address not captured \u2014 document cannot be linked to property.');
+  chk('project_type','Work type not selected \u2014 scope phases cannot be determined. (Section 2)');
+  chk('total_units','Total unit count not captured \u2014 material list and labor cannot be scoped.');
+  chk('elevation_ft','Elevation not captured \u2014 altitude-compensated IGU requirement cannot be determined.');
+  chk('safety_glass_req','Safety glass requirement not documented \u2014 IRC R308 / IBC 2406 compliance unknown.');
+  chk('budget_range','Budget range not captured \u2014 glass tier recommendations cannot be calibrated.');
+  // Check at least one work type is checked
+  var typeChecks=['type_igu','type_mirror','type_railing','type_storefront','type_shower','type_partition','type_skylight','type_specialty','type_tabletop'];
+  var anyType=typeChecks.some(function(f){var e=document.querySelector('[data-field="'+f+'"]');return e&&e.checked;});
+  if(!anyType)gaps.push('No work type selected \u2014 cannot determine scope phase structure. (Section 2)');
+  return gaps;
+}
+
+// ── Export overlay ───────────────────────────────────────────────────────
+function openExport(){
+  var gaps=buildGaps();
+  var el=document.getElementById('exportSummary');
+  var gl=document.getElementById('gapList');
+  if(gaps.length===0){
+    el.textContent='All key sections have data. Ready to export.';
+    gl.style.display='none';
+  } else {
+    el.textContent=gaps.length+' gap(s) detected. AI will mark these TBD.';
+    gl.innerHTML=gaps.map(function(g){return '<div>&#9888; '+g+'</div>';}).join('');
+    gl.style.display='block';
+  }
+  document.getElementById('exportOverlay').classList.add('show');
+}
+function closeExport(){document.getElementById('exportOverlay').classList.remove('show');}
+
+// ── Save JSON (.ubsfield) ────────────────────────────────────────────────
+function saveJSON(){
+  var data={
+    version:'1.0',
+    trade:'I-03 Glass & Glazing',
+    timestamp:new Date().toISOString(),
+    gps:null,
+    fields:{},
+    radioGroups:{}
+  };
+  // GPS capture
+  if(navigator.geolocation){
+    try{navigator.geolocation.getCurrentPosition(function(p){
+      data.gps={lat:p.coords.latitude,lng:p.coords.longitude,accuracy:p.coords.accuracy};
+    });}catch(e){}
+  }
+  // Collect all data-field elements
+  document.querySelectorAll('input[data-field],select[data-field],textarea[data-field]').forEach(function(el){
+    var f=el.getAttribute('data-field');
+    if(el.type==='checkbox')data.fields[f]=el.checked;
+    else if(el.type==='radio'){if(el.checked)data.fields[f]=el.value;}
+    else if(el.tagName==='SELECT')data.fields[f]={selectedIndex:el.selectedIndex,value:el.value};
+    else data.fields[f]=el.value;
+  });
+  // Collect radio group values
+  document.querySelectorAll('input[type="radio"]:checked').forEach(function(el){
+    if(el.name)data.radioGroups[el.name]=el.value;
+  });
+  var fn=getFilename()+'.ubsfield';
+  var js=JSON.stringify(data,null,2);
+  closeExport();
+  var mob=/Android|iPhone|iPad|Samsung|Mobile/i.test(navigator.userAgent)||window.innerWidth<768;
+  if(!mob){
+    try{
+      var b=new Blob([js],{type:'application/json'});
+      var u=URL.createObjectURL(b);
+      var a=document.createElement('a');
+      a.href=u;a.download=fn;
+      document.body.appendChild(a);a.click();
+      setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(u);},1200);
+      showToast('Saved: '+fn,'success');return;
+    }catch(e){}
+  }
+  // Mobile / Samsung fallback
+  mobileSave(js,fn);
+}
+function mobileSave(js,fn){
+  var w=window.open('','_blank');
+  if(w){
+    w.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+fn+'</title><style>body{font-family:-apple-system,sans-serif;padding:20px;background:#f5f7f9;}.hdr{background:#3b82b6;color:#fff;padding:16px;border-radius:8px 8px 0 0;font-weight:600;font-size:15px;}.acts{background:#fff;padding:14px 16px;border-bottom:1px solid #e0e0e0;display:flex;gap:10px;}.btn{padding:12px 20px;border:none;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;flex:1;text-align:center;}.bc{background:#3b82b6;color:#fff;}.be{background:#4d5d6b;color:#fff;}.msg{padding:10px 16px;background:#e8f5e9;color:#2e7d32;font-size:13px;display:none;margin:0;}.inst{background:#fff;padding:12px 16px;font-size:12px;color:#666;border-bottom:1px solid #e0e0e0;line-height:1.5;}.dat{background:#fff;padding:16px;border-radius:0 0 8px 8px;overflow:auto;max-height:55vh;}pre{font-size:10px;white-space:pre-wrap;word-break:break-all;user-select:all;-webkit-user-select:all;margin:0;}</style></head><body><div class="hdr">'+fn+'</div><div class="acts"><button class="btn bc" onclick="cp()">&#x1F4CB; Copy All</button><button class="btn be" onclick="em()">&#x1F4E7; Email</button></div><div class="msg" id="m">&#x2713; Copied! Paste into a text file and save as .ubsfield</div><div class="inst"><strong>Samsung / Android:</strong> Tap Copy All, open Samsung Notes or email, paste, and save as <em>'+fn+'</em></div><div class="dat"><pre id="d">'+js.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</pre></div><sc'+'ript>function cp(){var pre=document.getElementById("d");navigator.clipboard&&navigator.clipboard.writeText(pre.textContent).then(function(){var m=document.getElementById("m");m.style.display="block";setTimeout(function(){m.style.display="none";},3500);}).catch(function(){var r=document.createRange();r.selectNode(pre);window.getSelection().removeAllRanges();window.getSelection().addRange(r);document.execCommand("copy");});}function em(){window.location.href="mailto:?subject="+encodeURIComponent(\'UBS Field Data \u2014 \'+\''+fn+'\')+\'&body=\'+encodeURIComponent(document.getElementById("d").textContent);}<\/script></body></html>');
+    w.document.close();
+    showToast('Save page opened','success');
+  } else {
+    navigator.clipboard.writeText(js).then(function(){
+      showToast('Copied to clipboard \u2014 paste into file and save as .ubsfield','success');
+    }).catch(function(){showToast('Allow popups and try again','error');});
+  }
+}
+
+// ── PDF Export ───────────────────────────────────────────────────────────
+function exportPDF(){
+  closeExport();
+  document.body.classList.add('helpers-visible');
+  setTimeout(function(){
+    try{window.print();}catch(e){showToast('Use browser Share → Print to save PDF','error');}
+  },450);
+}
+
+// ── Load from .ubsfield ──────────────────────────────────────────────────
+function loadFromFile(ev){
+  var f=ev.target.files[0];if(!f)return;
+  var r=new FileReader();
+  r.onload=function(e){
+    try{
+      var d=JSON.parse(e.target.result);
+      if(d.fields){
+        Object.keys(d.fields).forEach(function(fid){
+          var el=document.querySelector('[data-field="'+fid+'"]');
+          if(!el)return;
+          var v=d.fields[fid];
+          if(el.type==='checkbox')el.checked=!!v;
+          else if(el.type==='radio')el.checked=(el.value===v);
+          else if(el.tagName==='SELECT'){
+            if(typeof v==='object'&&v.selectedIndex!==undefined)el.selectedIndex=v.selectedIndex;
+            else el.value=v||'';
+          }
+          else{el.value=v||'';}
+        });
+      }
+      if(d.radioGroups){
+        Object.keys(d.radioGroups).forEach(function(n){
+          var rb=document.querySelector('input[type="radio"][name="'+n+'"][value="'+d.radioGroups[n]+'"]');
+          if(rb)rb.checked=true;
+        });
+      }
+      document.querySelectorAll('textarea').forEach(function(t){if(t.value)autoGrow({target:t});});
+      updateProgress();
+      showToast('Loaded: '+f.name,'success');
+    }catch(err){showToast('Load error: '+err.message,'error');}
+  };
+  r.readAsText(f);
+  ev.target.value='';
+}
+
+// ── Clear All ────────────────────────────────────────────────────────────
+function clearAll(){
+  if(!confirm('Clear ALL data from this form? This cannot be undone.'))return;
+  document.querySelectorAll('input[data-field],textarea[data-field]').forEach(function(el){
+    if(el.type==='checkbox'||el.type==='radio')el.checked=false;
+    else el.value='';
+  });
+  document.querySelectorAll('select[data-field]').forEach(function(el){el.selectedIndex=0;});
+  document.querySelectorAll('input[type="radio"]').forEach(function(el){el.checked=false;});
+  document.querySelectorAll('[id$="_extras"]').forEach(function(c){c.innerHTML='';});
+  updateProgress();
+  showToast('All data cleared','success');
+}
+
+// ── Section nav scroll spy ────────────────────────────────────────────────
+window.addEventListener('scroll',function(){
+  var secs=document.querySelectorAll('.section-block');
+  var links=document.querySelectorAll('.section-nav a');
+  var cur='';
+  secs.forEach(function(s){if(window.scrollY>=s.offsetTop-130)cur=s.id;});
+  links.forEach(function(l){l.classList.toggle('active',l.getAttribute('href')==='#'+cur);});
+});
+</script>
+<script>
+// ── Add item counter ──────────────────────────────────────────────────────
+var _ac=0;
+function mkSVG(){return '<svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2;"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>';}
+
+// ── Generic text add-item ─────────────────────────────────────────────────
+function addItem(cid,lbl){
+  _ac++;
+  var c=document.getElementById(cid);
+  if(!c)return;
+  var div=document.createElement('div');div.className='added-item';
+  var hdr=document.createElement('div');hdr.style.cssText='display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;';
+  var l=document.createElement('span');l.className='field-label';l.textContent=lbl+' (Added)';
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.onclick=function(){div.remove();updateProgress();};
+  hdr.appendChild(l);hdr.appendChild(rm);
+  var ta=document.createElement('textarea');ta.setAttribute('data-field','ai_'+cid+'_'+_ac);ta.placeholder='Enter details';ta.rows=2;ta.style.cssText='resize:vertical;min-height:44px;width:100%;';ta.addEventListener('input',function(e){autoGrow(e);});
+  div.appendChild(hdr);div.appendChild(ta);c.appendChild(div);updateProgress();
+}
+
+// ── Scope row (checkbox + description + notes) ────────────────────────────
+function addScopeRow(cid){
+  _ac++;var id=_ac;
+  var c=document.getElementById(cid);if(!c)return;
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:10px;align-items:flex-start;';
+  var chk=document.createElement('input');chk.type='checkbox';chk.setAttribute('data-field','asc_'+id+'_chk');chk.style.cssText='width:auto;accent-color:var(--copper);margin-top:10px;flex-shrink:0;';
+  var mid=document.createElement('div');mid.style.cssText='flex:1;';
+  var lbl=document.createElement('div');lbl.className='field-label';lbl.textContent='Custom Scope Item';
+  var ta1=document.createElement('textarea');ta1.setAttribute('data-field','asc_'+id+'_item');ta1.placeholder='Scope item description';ta1.rows=1;ta1.style.cssText='margin-bottom:6px;resize:vertical;min-height:30px;width:100%;';ta1.addEventListener('input',function(e){autoGrow(e);});
+  var ta2=document.createElement('textarea');ta2.setAttribute('data-field','asc_'+id+'_note');ta2.placeholder='Notes / specifications';ta2.rows=2;ta2.style.cssText='resize:vertical;min-height:40px;width:100%;';ta2.addEventListener('input',function(e){autoGrow(e);});
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};
+  mid.appendChild(lbl);mid.appendChild(ta1);mid.appendChild(ta2);
+  wrap.appendChild(chk);wrap.appendChild(mid);wrap.appendChild(rm);
+  div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+
+// ── Glass row (full row in glass inventory table) ─────────────────────────
+function addGlassRow(){
+  var _lc=0;document.querySelectorAll('.unit-card[id^="glassCard_"]').forEach(function(){_lc++;});
+  var id='g'+Date.now();var rn=_lc+1;
+  var container=document.getElementById('glassCards');if(!container)return;
+  var card=document.createElement('div');card.className='unit-card';card.id='glassCard_'+id;
+  var appOpts=['IGU Replacement','Shower Enclosure','Mirror','Glass Railing','Storefront','Glass Partition','Skylight / Overhead','Tabletop / Shelf','Decorative / Art','Other'];
+  var typeOpts=['Tempered','Laminated','Tempered-Laminated','IGU (Double-Pane)','IGU (Triple-Pane)','Mirror','Frosted','Patterned','Low-E','Tinted','Spandrel','Art / Etched'];
+  var thickOpts=['1/8"','3/16"','1/4"','3/8"','1/2"','5/8"','3/4"','1"','Custom'];
+  var edgeOpts=['Seamed','Polished','Beveled','Flat Polished','Pencil Polish','Ogee','Channel / Frame','No Exposed Edge'];
+  var safeOpts=['Yes — tempered','Yes — laminated','Yes — temp-lam','No — not required','Verify with AHJ'];
+  function mkSel(f,opts){var s=document.createElement('select');s.setAttribute('data-field',f);var o=document.createElement('option');o.value='';o.textContent='-- Select --';s.appendChild(o);opts.forEach(function(op){var e=document.createElement('option');e.value=op;e.textContent=op;s.appendChild(e);});return s;}
+  function mkTA(f,ph){var t=document.createElement('textarea');t.setAttribute('data-field',f);t.rows=1;t.placeholder=ph||'';t.style.cssText='min-height:32px;resize:vertical;overflow:hidden;';t.addEventListener('input',function(e){autoGrow(e);});return t;}
+  function mkNum(f,ph){var i=document.createElement('input');i.type='number';i.setAttribute('data-field',f);i.placeholder=ph||'';return i;}
+  function mkCell(cls,lbl,el){var d=document.createElement('div');d.className='card-cell '+cls;var l=document.createElement('div');l.className='card-label';l.textContent=lbl;d.appendChild(l);d.appendChild(el);return d;}
+  // Header
+  var hdr=document.createElement('div');hdr.className='unit-card-header';
+  var numSpan=document.createElement('span');numSpan.className='unit-card-num';
+  var numIn=document.createElement('input');numIn.type='text';numIn.value=rn;numIn.setAttribute('data-field',id+'_num');numIn.style.cssText='width:32px;border:none;border-bottom:1px solid var(--field-border);background:transparent;font-size:12px;font-weight:600;color:var(--copper);padding:0 2px;';numIn.style.fontFamily="'IBM Plex Mono',monospace";
+  numSpan.appendChild(document.createTextNode('Unit #'));numSpan.appendChild(numIn);
+  var rm=document.createElement('button');rm.className='remove-item-btn no-print';rm.innerHTML='&times;';rm.onclick=function(){card.remove();updateProgress();};
+  hdr.appendChild(numSpan);hdr.appendChild(rm);
+  // Body
+  var body=document.createElement('div');body.className='unit-card-body';
+  // Row 1
+  var r1=document.createElement('div');r1.className='card-row';
+  r1.appendChild(mkCell('w-lg','Location / Room',mkTA(id+'_loc','e.g. Master Bath, Deck Railing Panel 1-4, Entry Storefront')));
+  r1.appendChild(mkCell('w-md','Application',mkSel(id+'_app',appOpts)));
+  r1.appendChild(mkCell('w-md','Glass Type',mkSel(id+'_type',typeOpts)));
+  var qIn=document.createElement('input');qIn.type='number';qIn.setAttribute('data-field',id+'_qty');qIn.placeholder='1';
+  r1.appendChild(mkCell('w-xs','Qty',qIn));
+  // Row 2
+  var r2=document.createElement('div');r2.className='card-row';
+  r2.appendChild(mkCell('w-xs','Width (in)',mkNum(id+'_w','in')));
+  r2.appendChild(mkCell('w-xs','Height (in)',mkNum(id+'_h','in')));
+  r2.appendChild(mkCell('w-sm','Thickness',mkSel(id+'_thick',thickOpts)));
+  r2.appendChild(mkCell('w-sm','Edge Treatment',mkSel(id+'_edge',edgeOpts)));
+  r2.appendChild(mkCell('w-sm','Safety Glass?',mkSel(id+'_safety',safeOpts)));
+  r2.appendChild(mkCell('w-md','Special Specs',mkTA(id+'_specs','e.g. Low-E pos 2, argon fill, warm-edge spacer')));
+  r2.appendChild(mkCell('w-lg','Notes / Flags',mkTA(id+'_notes','e.g. altitude-rated required, custom cutout, breakage risk')));
+  body.appendChild(r1);body.appendChild(r2);
+  card.appendChild(hdr);card.appendChild(body);
+  container.appendChild(card);updateProgress();
+}
+
+function addRespRow(){
+  _ac++;var n='ar_'+_ac;
+  var c=document.getElementById('s10_resp_extras');if(!c)return;
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:10px;align-items:center;flex-wrap:wrap;';
+  var ta=document.createElement('textarea');ta.setAttribute('data-field',n+'_item');ta.placeholder='Responsibility item description';ta.rows=1;ta.style.cssText='flex:1;min-width:180px;resize:vertical;min-height:30px;';ta.addEventListener('input',function(e){autoGrow(e);});
+  var bw=document.createElement('div');bw.style.cssText='display:flex;gap:10px;align-items:center;flex-wrap:wrap;flex-shrink:0;';
+  ['contractor','owner','shared'].forEach(function(v){
+    var lbl=document.createElement('label');lbl.style.cssText='font-size:12px;white-space:nowrap;display:flex;align-items:center;gap:5px;';
+    var rb=document.createElement('input');rb.type='radio';rb.name=n;rb.value=v;rb.style.cssText='width:auto;accent-color:var(--copper);';
+    lbl.appendChild(rb);lbl.appendChild(document.createTextNode(v.charAt(0).toUpperCase()+v.slice(1)));
+    bw.appendChild(lbl);
+  });
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(ta);wrap.appendChild(bw);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+
+// ── Scope clarity row ─────────────────────────────────────────────────────
+function addClarityRow(){
+  _ac++;var id=_ac;
+  var c=document.getElementById('s11_clarity_extras');if(!c)return;
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:10px;align-items:center;flex-wrap:wrap;';
+  var ta=document.createElement('textarea');ta.setAttribute('data-field','acl_'+id+'_item');ta.placeholder='Line item description';ta.rows=1;ta.style.cssText='flex:1;min-width:160px;resize:vertical;min-height:30px;';ta.addEventListener('input',function(e){autoGrow(e);});
+  var bw=document.createElement('div');bw.style.cssText='display:flex;gap:12px;align-items:center;flex-wrap:wrap;flex-shrink:0;';
+  [{v:'i',l:'Incl.'},{v:'e',l:'Excl.'},{v:'o',l:'Owner'},{v:'co',l:'C.O.'}].forEach(function(t){
+    var lbl=document.createElement('label');lbl.style.cssText='font-size:11px;white-space:nowrap;display:flex;align-items:center;gap:5px;';
+    var chk=document.createElement('input');chk.type='checkbox';chk.setAttribute('data-field','acl_'+id+'_'+t.v);chk.style.cssText='width:auto;accent-color:var(--copper);';
+    lbl.appendChild(chk);lbl.appendChild(document.createTextNode(t.l));
+    bw.appendChild(lbl);
+  });
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(ta);wrap.appendChild(bw);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+
+// ── Bid comparison row ────────────────────────────────────────────────────
+function addBidRow(){
+  _ac++;var id=_ac;
+  var c=document.getElementById('s13_bid_extras');if(!c)return;
+  var div=document.createElement('div');div.className='added-item';
+  var lbl=document.createElement('div');lbl.className='field-label';lbl.textContent='Custom Comparison Row';lbl.style.marginBottom='8px';
+  var row=document.createElement('div');row.style.cssText='display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start;';
+  function mkTA(f,ph){var t=document.createElement('textarea');t.setAttribute('data-field',f);t.placeholder=ph||'';t.rows=1;t.style.cssText='flex:1;min-width:90px;resize:vertical;min-height:28px;';t.addEventListener('input',function(e){autoGrow(e);});return t;}
+  row.appendChild(mkTA('abd_'+id+'_item','Item label'));
+  row.appendChild(mkTA('abd_'+id+'_b1','Bid 1'));
+  row.appendChild(mkTA('abd_'+id+'_b2','Bid 2'));
+  row.appendChild(mkTA('abd_'+id+'_b3','Bid 3'));
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};
+  row.appendChild(rm);div.appendChild(lbl);div.appendChild(row);c.appendChild(div);updateProgress();
+}
+
+// ── Photo item ────────────────────────────────────────────────────────────
+function addPhotoItem(){
+  _ac++;var id=_ac;
+  var c=document.getElementById('s15_photo_extras');if(!c)return;
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:10px;align-items:flex-start;';
+  var chk=document.createElement('input');chk.type='checkbox';chk.setAttribute('data-field','aph_'+id+'_chk');chk.style.cssText='width:auto;accent-color:var(--copper);margin-top:8px;flex-shrink:0;';
+  var ta=document.createElement('textarea');ta.setAttribute('data-field','aph_'+id+'_desc');ta.placeholder='Photo description';ta.rows=1;ta.style.cssText='flex:1;resize:vertical;min-height:34px;overflow:hidden;';ta.addEventListener('input',function(e){autoGrow(e);});
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(chk);wrap.appendChild(ta);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+</script></body></html>

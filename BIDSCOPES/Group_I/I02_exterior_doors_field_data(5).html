@@ -1,0 +1,2057 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Utah Bid Scopes — Exterior Doors (I-02) Field Data Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --warmblack: #3a4a58;
+  --charcoal: #4d5d6b;
+  --walnut: #3d454d;
+  --copper: #3b82b6;
+  --copper-light: #5a9fd4;
+  --copper-glow: rgba(59, 130, 182, 0.08);
+  --cream: #f5f7f9;
+  --warm-white: #ffffff;
+  --sand: #e8ecf0;
+  --sand-light: #f0f3f6;
+  --stone: #b8c4ce;
+  --text-primary: #2c3338;
+  --text-secondary: #5f6b73;
+  --text-helper: #8b959e;
+  --field-bg: #ffffff;
+  --field-border: #d1d7dd;
+  --section-divider: #e8ecf0;
+  --alert-bg: #f0f6fc;
+  --alert-border: #3b82b6;
+}
+@media print {
+  .no-print{display:none!important;}
+  .helper-text{display:block!important;font-size:8pt;color:#666;}
+  .document-header,.field-group-header,.ai-note,.photo-item,.document-footer{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .add-item-btn,.remove-row-btn,.remove-item-btn{display:none!important;}
+  .toast,.export-overlay{display:none!important;}
+  input::placeholder,textarea::placeholder,select option[value="-- Select --"]{color:transparent!important;}
+  input,textarea{color:var(--text-primary)!important;}
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'IBM Plex Sans',sans-serif;font-weight:400;font-size:14px;line-height:1.55;color:var(--text-primary);background:var(--sand-light);}
+.document-container{max-width:900px;margin:0 auto;background:var(--warm-white);box-shadow:0 2px 40px rgba(0,0,0,0.08);}
+.document-header{background:var(--warm-white);color:var(--text-primary);padding:40px 48px 36px;position:relative;overflow:hidden;border-bottom:3px solid var(--copper);}
+.document-header::before{content:'';position:absolute;top:0;right:0;width:260px;height:100%;background:linear-gradient(135deg,transparent 40%,rgba(59,130,182,0.04));pointer-events:none;}
+.brand-line{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--copper);margin-bottom:14px;}
+.document-title{font-family:'DM Serif Display',serif;font-size:32px;font-weight:400;line-height:1.2;color:var(--copper);margin-bottom:8px;}
+.document-subtitle{font-size:14px;font-weight:300;color:var(--text-secondary);max-width:560px;}
+.doc-id-strip{display:flex;gap:24px;margin-top:20px;padding-top:16px;border-top:1px solid var(--section-divider);flex-wrap:wrap;}
+.doc-id-item{font-family:'IBM Plex Mono',monospace;font-size:11px;flex-shrink:0;}
+.doc-id-item:last-child{flex:1;}
+.doc-id-item label{color:var(--text-secondary);display:block;margin-bottom:2px;}
+.doc-id-item input{color:var(--text-primary);background:transparent;border:none;border-bottom:1px solid var(--field-border);font-family:inherit;font-size:inherit;padding:2px 0;width:140px;outline:none;}
+.doc-id-item:last-child input{width:100%;}
+.doc-id-item input::placeholder{color:var(--text-helper);}
+.doc-id-item input:focus{border-bottom-color:var(--copper);}
+.toolbar{position:sticky;top:0;z-index:100;background:var(--warm-white);border-bottom:1px solid var(--section-divider);padding:8px 24px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.tb{font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;padding:6px 14px;border:1px solid var(--field-border);border-radius:4px;background:var(--warm-white);color:var(--text-secondary);cursor:pointer;transition:all 0.15s;white-space:nowrap;}
+.tb:hover{border-color:var(--copper);color:var(--copper);}
+.tb.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.tb-save{background:var(--copper);color:#fff;border-color:var(--copper);display:flex;align-items:center;gap:6px;}
+.tb-save:hover{background:#2d6da0;}
+.progress-bar{display:flex;gap:3px;align-items:center;margin-left:auto;}
+.progress-pip{width:8px;height:8px;border-radius:50%;background:var(--sand);transition:background 0.3s;}
+.progress-pip.filled{background:var(--copper);}
+.progress-text{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--stone);margin-left:6px;}
+.section-nav{position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:4px;max-height:80vh;overflow-y:auto;}
+.section-nav a{display:block;width:28px;height:28px;border-radius:50%;background:var(--warm-white);border:1px solid var(--section-divider);color:var(--text-secondary);font-size:10px;font-weight:600;text-align:center;line-height:28px;text-decoration:none;transition:all 0.15s;}
+.section-nav a:hover,.section-nav a.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.content-area{padding:0 48px 48px;}
+.section-block{padding-top:32px;}
+.section-header{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--copper);margin-bottom:20px;}
+.section-number{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--copper);background:var(--copper-glow);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.section-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--charcoal);}
+.field-group{margin-bottom:24px;border:1px solid var(--section-divider);border-radius:6px;overflow:hidden;}
+.field-group-header{background:var(--copper);color:#fff;padding:10px 16px;font-weight:600;font-size:13px;letter-spacing:0.3px;}
+.field-group-body{padding:16px;}
+.field-row{display:flex;gap:16px;margin-bottom:12px;}
+.field-row.single{flex-direction:column;}
+.field-unit{flex:1;min-width:0;}
+.field-label{font-size:12px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:4px;}
+.helper-text{display:none;font-size:11px;color:var(--text-helper);margin-top:2px;font-style:italic;margin-bottom:4px;}
+.helpers-visible .helper-text{display:block;}
+input,select,textarea{width:100%;padding:8px 10px;font-family:'IBM Plex Sans',sans-serif;font-size:13px;border:1px solid var(--field-border);border-radius:4px;background:var(--field-bg);color:var(--text-primary);transition:border-color 0.15s,box-shadow 0.15s;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--copper);box-shadow:0 0 0 3px rgba(59,130,182,0.1);}
+textarea{resize:vertical;min-height:60px;}
+.option-grid{display:flex;flex-wrap:wrap;gap:8px;}
+.option-grid label{display:flex;align-items:center;gap:6px;font-size:13px;padding:7px 14px;border:1px solid var(--field-border);border-radius:4px;cursor:pointer;transition:all 0.15s;background:var(--field-bg);}
+.option-grid label:hover{border-color:var(--copper);background:var(--copper-glow);}
+.option-grid input[type="radio"],.option-grid input[type="checkbox"]{accent-color:var(--copper);width:auto;}
+.photo-checklist{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.photo-item{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;background:var(--cream);border-radius:5px;border:1px solid var(--section-divider);}
+.photo-item input[type="checkbox"]{accent-color:var(--copper);margin-top:3px;width:auto;}
+.photo-item-text{font-size:12px;color:var(--text-secondary);line-height:1.4;}
+.photo-item-text strong{color:var(--text-primary);display:block;font-size:13px;margin-bottom:2px;}
+.ai-note{background:var(--alert-bg);border-left:3px solid var(--alert-border);padding:10px 14px;margin:12px 0;border-radius:0 5px 5px 0;font-size:12px;color:var(--text-secondary);}
+.ai-note strong{color:var(--copper);font-size:11px;text-transform:uppercase;letter-spacing:0.5px;}
+.measure-table,.inventory-table{width:100%;border-collapse:collapse;font-size:13px;}
+.measure-table th,.inventory-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-secondary);padding:8px 10px;background:var(--cream);border-bottom:2px solid var(--sand);}
+.measure-table td,.inventory-table td{padding:6px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.measure-table input,.inventory-table input,.inventory-table select{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:13px;background:transparent;}
+.measure-table input:focus,.inventory-table input:focus,.inventory-table select:focus{box-shadow:none;border-bottom-color:var(--copper);}
+.measure-table textarea,.inventory-table textarea{min-height:28px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;}
+.scope-table{width:100%;border-collapse:collapse;font-size:13px;}
+.scope-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.scope-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.scope-table tr:hover{background:var(--copper-glow);}
+.scope-table input[type="checkbox"]{accent-color:var(--copper);width:auto;}
+.scope-table textarea{min-height:52px;resize:vertical;overflow:hidden;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;min-width:200px;}
+.resp-table{width:100%;border-collapse:collapse;font-size:13px;}
+.resp-table th{text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.resp-table th:first-child{text-align:left;}
+.resp-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:middle;}
+.resp-table td:not(:first-child){text-align:center;}
+.resp-table input[type="radio"]{accent-color:var(--copper);width:auto;}
+.clarity-table{width:100%;border-collapse:collapse;font-size:13px;}
+.clarity-table th{text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.clarity-table th:first-child{text-align:left;}
+.clarity-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:middle;}
+.clarity-table td:not(:first-child){text-align:center;}
+.clarity-table input[type="checkbox"]{accent-color:var(--copper);width:auto;}
+.compliance-table{width:100%;border-collapse:collapse;font-size:12px;}
+.compliance-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.compliance-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.compliance-table td:first-child{font-weight:600;width:25%;color:var(--charcoal);}
+.add-item-btn{display:flex;align-items:center;gap:6px;margin-top:12px;padding:8px 16px;font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;color:var(--copper);background:transparent;border:1px dashed var(--copper);border-radius:5px;cursor:pointer;transition:all 0.15s;width:100%;justify-content:center;}
+.add-item-btn:hover{background:var(--copper-glow);border-style:solid;}
+.add-item-btn svg{width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2;}
+.remove-row-btn,.remove-item-btn{background:none;border:none;color:#c0392b;cursor:pointer;font-size:16px;padding:2px 6px;opacity:0.4;transition:opacity 0.15s;line-height:1;}
+.remove-row-btn:hover,.remove-item-btn:hover{opacity:1;}
+.added-item{border:1px solid var(--section-divider);border-radius:5px;padding:14px 16px;margin-top:10px;background:var(--cream);position:relative;animation:slideIn 0.2s ease;}
+@keyframes slideIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+.sig-line{border-bottom:1px solid var(--charcoal);min-height:36px;margin:8px 0 4px;width:100%;}
+.sig-label{font-size:10px;color:var(--text-helper);text-transform:uppercase;letter-spacing:0.5px;}
+.export-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;justify-content:center;align-items:center;}
+.export-overlay.show{display:flex;}
+.export-panel{background:#fff;border-radius:10px;padding:32px;max-width:480px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.3);max-height:90vh;overflow-y:auto;}
+.export-title{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:8px;}
+.export-subtitle{font-size:13px;color:var(--text-secondary);margin-bottom:20px;}
+.gap-list{max-height:180px;overflow-y:auto;font-size:12px;color:#c0392b;margin:8px 0 16px;padding:8px;background:#fef6f6;border-radius:5px;}
+.export-option{display:flex;gap:14px;padding:14px;border:1px solid var(--section-divider);border-radius:8px;cursor:pointer;transition:all 0.15s;margin-bottom:10px;}
+.export-option:hover{border-color:var(--copper);background:var(--copper-glow);}
+.export-icon{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0;}
+.export-icon.json{background:#e8f5e9;color:#2e7d32;}
+.export-icon.pdf{background:#fce4ec;color:#c62828;}
+.export-text h3{font-size:14px;margin-bottom:2px;}
+.export-text p{font-size:12px;color:var(--text-secondary);}
+.export-cancel{width:100%;padding:10px;border:1px solid var(--section-divider);border-radius:6px;background:transparent;color:var(--text-secondary);cursor:pointer;font-size:13px;margin-top:6px;}
+.toast{position:fixed;bottom:24px;right:24px;padding:12px 20px;border-radius:6px;color:#fff;font-size:13px;font-weight:500;z-index:300;animation:slideIn 0.3s ease;display:none;}
+.toast.success{background:#2e7d32;display:block;}
+.toast.error{background:#c62828;display:block;}
+.document-footer{padding:24px 48px;background:var(--cream);color:var(--text-secondary);font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:2px solid var(--copper);}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px;}
+.table-scroll table{min-width:600px;}
+.scope-table td:first-child,.scope-table th:first-child{min-width:30px;}
+.scope-table td:nth-child(2),.scope-table th:nth-child(2){min-width:220px;}
+.scope-table td:nth-child(3),.scope-table th:nth-child(3){min-width:180px;}
+.measure-table td,.measure-table th{min-width:80px;word-wrap:break-word;overflow-wrap:break-word;}
+.measure-table td:first-child,.measure-table th:first-child{min-width:160px;}
+.resp-table td:first-child,.resp-table th:first-child{min-width:200px;}
+.clarity-table td:first-child,.clarity-table th:first-child{min-width:220px;}
+select{min-width:0;max-width:100%;text-overflow:ellipsis;}
+.field-unit{min-width:140px;}
+/* Scope table — notes column must show placeholder text fully */
+.scope-table td:nth-child(3),.scope-table th:nth-child(3){min-width:220px;width:35%;}
+.scope-table td:nth-child(3) textarea{min-width:200px;width:100%;}
+/* Door inventory card layout */
+.door-card{border:1px solid var(--section-divider);border-radius:6px;padding:12px 14px;margin-bottom:12px;background:var(--warm-white);position:relative;}
+.door-card-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:8px;}
+.door-card-row:last-child{margin-bottom:0;}
+.door-card-field{flex:1;min-width:130px;}
+.door-card-field .field-label{font-size:10px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:3px;}
+.door-card-field select,.door-card-field textarea,.door-card-field input{font-size:12px;padding:5px 8px;}
+.door-card-field.wide{flex:2;min-width:180px;}
+.door-card-remove{position:absolute;top:8px;right:8px;background:none;border:none;color:#c0392b;cursor:pointer;font-size:18px;opacity:0.4;line-height:1;}
+.door-card-remove:hover{opacity:1;}
+.door-card-num{font-family:"IBM Plex Mono",monospace;font-size:10px;color:var(--copper);font-weight:600;margin-bottom:8px;}
+@media(max-width:768px){
+  .table-scroll{margin:0 -8px;padding:0 8px;}
+  .table-scroll table{min-width:500px;}
+  .field-unit{min-width:100%;}
+  td select{font-size:12px;padding:6px 4px;}
+  .document-header{padding:28px 24px 24px;}
+  .document-title{font-size:24px;}
+  .content-area{padding:0 16px 32px;}
+  .field-row{flex-direction:column;}
+  .photo-checklist{grid-template-columns:1fr;}
+  .section-nav{display:none;}
+  .document-footer{flex-direction:column;padding:20px 24px;}
+  .doc-id-strip{gap:16px;}
+  .doc-id-item input{width:120px;}
+  .scope-table,.resp-table,.compliance-table,.clarity-table{font-size:11px;}
+}
+</style></head>
+<body><div class="document-container" id="docContainer">
+
+<header class="document-header">
+  <div class="brand-line">UtahBidScopes™ by UtahHomeandGarden.com</div>
+  <h1 class="document-title">Exterior Doors — Field Data Collection</h1>
+  <p class="document-subtitle">Category I-02 | Utah License: R100 / S220 · Entry, patio, French, sliding, storm, and pet door installation and replacement.</p>
+  <div class="doc-id-strip">
+    <div class="doc-id-item"><label>DOC ID</label><div class="helper-text">Auto-assigned or use your tracking system.</div>
+    <input type="text" data-field="doc_id" placeholder="UBS-I02-XXXX"></div>
+    <div class="doc-id-item"><label>DATE</label><div class="helper-text">Date of on-site data collection.</div>
+    <input type="date" data-field="doc_date"></div>
+    <div class="doc-id-item"><label>COLLECTOR</label><div class="helper-text">Person collecting data on-site.</div>
+    <input type="text" data-field="collector_name" placeholder="Name" style="width:100%;"></div>
+  </div>
+</header>
+
+<div class="toolbar no-print">
+  <button class="tb" onclick="toggleHelpers()" id="helperBtn">Show Helpers</button>
+  <button class="tb" onclick="document.getElementById('loadInput').click()">Load File</button>
+  <input type="file" id="loadInput" accept=".ubsfield" style="display:none" onchange="loadFromFile(event)">
+  <button class="tb tb-save" onclick="openExport()">💾 Save &amp; Export</button>
+  <button class="tb" onclick="clearAll()">Clear All</button>
+  <div class="progress-bar" id="progressBar"></div>
+  <span class="progress-text" id="progressText">0%</span>
+</div>
+
+<nav class="section-nav no-print">
+  <a href="#s01" title="Homeowner &amp; Contact">1</a>
+  <a href="#s02" title="Property &amp; Project Details">2</a>
+  <a href="#s03" title="Utah-Specific Conditions">3</a>
+  <a href="#s04" title="Door Inventory &amp; Measurements">4</a>
+  <a href="#sA" title="Scope A — Selection &amp; Ordering">A</a>
+  <a href="#sB" title="Scope B — Entry Door Installation">B</a>
+  <a href="#sC" title="Scope C — Patio/French Doors">C</a>
+  <a href="#sD" title="Scope D — Storm Doors">D</a>
+  <a href="#sE" title="Scope E — Completion">E</a>
+  <a href="#s05" title="Responsibility Matrix">5</a>
+  <a href="#s06" title="Scope Clarity Grid">6</a>
+  <a href="#s07" title="Utah Compliance">7</a>
+  <a href="#s08" title="Photo Documentation">8</a>
+  <a href="#s09" title="Additional Notes">9</a>
+  <a href="#s10" title="Signatures">10</a>
+</nav>
+
+<div class="content-area">
+
+<!-- ===== SECTION 1: HOMEOWNER & PROJECT OVERVIEW ===== -->
+<div class="section-block" id="s01" data-section="s01">
+  <div class="section-header"><div class="section-number">1</div><h2 class="section-title">Homeowner &amp; Project Overview</h2></div>
+
+  <div class="field-group"><div class="field-group-header">Homeowner Contact</div><div class="field-group-body">
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">Homeowner Name(s)</div>
+      <div class="helper-text">All owners on title if applicable. Important for permit applications and warranty registration.</div>
+      <textarea data-field="ho_name" placeholder="Full name(s)" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+    </div></div>
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">Phone</div>
+        <div class="helper-text">Best number for follow-up questions. Needed for scheduling and material lead time coordination.</div>
+        <textarea data-field="ho_phone" placeholder="(801) 555-0000" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">Email</div>
+        <div class="helper-text">Used for sending bid scope documents, material selections, and warranty paperwork.</div>
+        <textarea data-field="ho_email" placeholder="email@example.com" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+      </div>
+    </div>
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">Preferred Contact Method</div>
+      <div class="helper-text">How does the homeowner prefer to be reached? Helps avoid delays during ordering and installation.</div>
+      <select data-field="ho_contact_method">
+        <option value="-- Select --">-- Select --</option>
+        <option value="Phone">Phone</option>
+        <option value="Text">Text</option>
+        <option value="Email">Email</option>
+        <option value="No Preference">No Preference</option>
+      </select>
+    </div></div>
+    <div id="s01_contact_extras"></div>
+    <button class="add-item-btn" onclick="addItem('s01_contact_extras','Contact')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Contact</button>
+  </div></div>
+
+  <div class="field-group"><div class="field-group-header">Collector Credentials</div><div class="field-group-body">
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">Company Name</div>
+      <div class="helper-text">Company performing the field data collection. Establishes chain of custody for the bid document.</div>
+      <textarea data-field="coll_company" placeholder="" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+    </div></div>
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">DOPL License #</div>
+        <div class="helper-text">Utah DOPL license number. Exterior door installation typically requires R100 (Residential Contractor) or S220 (Carpentry). Structural changes require additional licensing.</div>
+        <textarea data-field="coll_dopl" placeholder="R100-XXXXX or S220-XXXXX" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">Role / Title</div>
+        <div class="helper-text">Your role — field rep, estimator, project manager, door installer, etc.</div>
+        <textarea data-field="coll_role" placeholder="e.g. Field Rep, Estimator, Installer" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+      </div>
+    </div>
+    <div id="s01_cred_extras"></div>
+    <button class="add-item-btn" onclick="addItem('s01_cred_extras','Credential')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Credential</button>
+  </div></div>
+
+  <div class="ai-note"><strong>🤖 AI Processing Note:</strong> Contact info and credentials establish chain of custody. DOPL license type determines which scope items are within scope (carpentry-only vs. structural modification). GPS and timestamp on save prove on-site data collection.</div>
+</div>
+
+<!-- ===== SECTION 2: PROPERTY & PROJECT DETAILS ===== -->
+<div class="section-block" id="s02" data-section="s02">
+  <div class="section-header"><div class="section-number">2</div><h2 class="section-title">Property &amp; Project Details</h2></div>
+
+  <div class="field-group"><div class="field-group-header">Property Information</div><div class="field-group-body">
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">Property Address</div>
+      <div class="helper-text">Full street address. This links the data to a specific property for permit applications and warranty registration.</div>
+      <textarea data-field="property_address" placeholder="Street address" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+    </div></div>
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">City / Zip Code</div>
+        <div class="helper-text">City and ZIP determine jurisdiction, energy code requirements, and whether HOA rules apply.</div>
+        <textarea data-field="city_zip" placeholder="City, UT ZIP" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">County</div>
+        <div class="helper-text">County determines which building department has jurisdiction over permit requirements for structural door modifications.</div>
+        <select data-field="county">
+          <option value="-- Select --">-- Select --</option>
+          <option value="Salt Lake">Salt Lake</option>
+          <option value="Utah">Utah</option>
+          <option value="Davis">Davis</option>
+          <option value="Weber">Weber</option>
+          <option value="Cache">Cache</option>
+          <option value="Washington">Washington</option>
+          <option value="Box Elder">Box Elder</option>
+          <option value="Tooele">Tooele</option>
+          <option value="Summit">Summit</option>
+          <option value="Wasatch">Wasatch</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">Year Built</div>
+        <div class="helper-text">Homes built before 1978 require lead paint assessment and EPA RRP-certified renovator practices during removal. Pre-1960 homes may also have asbestos in caulking or thresholds.</div>
+        <textarea data-field="year_built" placeholder="e.g. 1985" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">Home Style</div>
+        <div class="helper-text">Architectural style affects door style restrictions, HOA requirements, and available door product lines. Ranch, Tudor, Craftsman, Modern, etc. all have different door aesthetic norms.</div>
+        <textarea data-field="home_style" placeholder="e.g. Ranch, Craftsman, Modern, Tudor" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">Construction Type</div>
+        <div class="helper-text">Frame type affects door opening preparation, shimming requirements, and header sizing for structural changes.</div>
+        <select data-field="construction_type">
+          <option value="-- Select --">-- Select --</option>
+          <option value="Wood Frame">Wood Frame</option>
+          <option value="Brick Veneer on Wood Frame">Brick Veneer on Wood Frame</option>
+          <option value="Stucco on Wood Frame">Stucco on Wood Frame</option>
+          <option value="EIFS/Synthetic Stucco">EIFS/Synthetic Stucco</option>
+          <option value="Solid Brick/Masonry">Solid Brick/Masonry</option>
+          <option value="ICF (Insulated Concrete Form)">ICF (Insulated Concrete Form)</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">Siding Material</div>
+        <div class="helper-text">Siding type determines how exterior trim integrates with the door frame and whether siding repair scope is needed after full-frame removal.</div>
+        <select data-field="siding_material">
+          <option value="-- Select --">-- Select --</option>
+          <option value="Vinyl Siding">Vinyl Siding</option>
+          <option value="Fiber Cement (Hardie)">Fiber Cement (Hardie)</option>
+          <option value="Wood Lap Siding">Wood Lap Siding</option>
+          <option value="Cedar Shake">Cedar Shake</option>
+          <option value="Brick Veneer">Brick Veneer</option>
+          <option value="Stone Veneer">Stone Veneer</option>
+          <option value="Stucco">Stucco</option>
+          <option value="EIFS">EIFS</option>
+          <option value="T1-11 / OSB Panel">T1-11 / OSB Panel</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+    </div>
+    <div id="s02_prop_extras"></div>
+    <button class="add-item-btn" onclick="addItem('s02_prop_extras','Property Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Property Detail</button>
+  </div></div>
+
+  <div class="field-group"><div class="field-group-header">HOA, Permits &amp; Restrictions</div><div class="field-group-body">
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">HOA Governed?</div>
+        <div class="helper-text">HOAs frequently restrict exterior door colors, materials, and glass configurations. Approval is required before ordering — especially for non-standard materials like iron or dark-stained wood.</div>
+        <select data-field="hoa_governed">
+          <option value="-- Select --">-- Select --</option>
+          <option value="Yes">Yes</option>
+          <option value="No">No</option>
+          <option value="Unknown">Unknown</option>
+        </select>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">HOA Name / Contact</div>
+        <div class="helper-text">If HOA approval is required, who do you contact? Lead time for approval can delay ordering.</div>
+        <textarea data-field="hoa_name" placeholder="HOA name and contact if known" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">HOA Door Restrictions</div>
+        <div class="helper-text">Document any specific HOA rules about door color, material, style, hardware finish, glass type, or transom/sidelight configurations. This drives door selection constraints.</div>
+        <textarea data-field="hoa_restrictions" placeholder="e.g. White or tan only, no full glass, specific hardware finishes" rows="2" oninput="autoGrow({target:this})" style="resize:vertical;min-height:50px;"></textarea>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">Historic District?</div>
+        <div class="helper-text">Historic districts in Utah (e.g., Downtown SLC, Ogden Historic District) have strict material and appearance requirements. May require specific glass styles, wood doors, or architectural review board approval.</div>
+        <select data-field="historic_district">
+          <option value="-- Select --">-- Select --</option>
+          <option value="Yes — ARB Review Required">Yes — ARB Review Required</option>
+          <option value="No">No</option>
+          <option value="Unknown">Unknown</option>
+        </select>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">Permit Required?</div>
+        <div class="helper-text">Standard door replacements (same opening size) typically do not require a permit. Enlarging, adding, or structurally modifying an opening requires a building permit and may require engineering.</div>
+        <select data-field="permit_required">
+          <option value="-- Select --">-- Select --</option>
+          <option value="Yes — Structural Change">Yes — Structural Change</option>
+          <option value="Likely Not Required">Likely Not Required</option>
+          <option value="Verify with Building Dept">Verify with Building Dept</option>
+          <option value="Unknown">Unknown</option>
+        </select>
+      </div>
+    </div>
+    <div id="s02_hoa_extras"></div>
+    <button class="add-item-btn" onclick="addItem('s02_hoa_extras','Restriction')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Restriction</button>
+  </div></div>
+
+  <div class="field-group"><div class="field-group-header">Project Scope &amp; Budget</div><div class="field-group-body">
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">Total Number of Doors</div>
+        <div class="helper-text">Total count of all doors to be replaced or newly installed. Drives project scale and material ordering logistics.</div>
+        <textarea data-field="total_doors" placeholder="e.g. 3 (1 entry, 1 patio slider, 1 storm)" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">Budget Range</div>
+        <div class="helper-text">Rough budget bracket — helps the AI calibrate scope recommendations. Entry-level steel vs. premium fiberglass vs. custom iron are dramatically different price points.</div>
+        <select data-field="budget_range">
+          <option value="-- Select --">-- Select --</option>
+          <option value="Under $1,000">Under $1,000</option>
+          <option value="$1,000 – $3,000">$1,000 – $3,000</option>
+          <option value="$3,000 – $7,000">$3,000 – $7,000</option>
+          <option value="$7,000 – $15,000">$7,000 – $15,000</option>
+          <option value="$15,000 – $30,000">$15,000 – $30,000</option>
+          <option value="Over $30,000">Over $30,000</option>
+          <option value="Unknown / Open">Unknown / Open</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">Desired Start Window</div>
+        <div class="helper-text">When does the homeowner want work to begin? Important for material lead times — custom doors can take 4–12 weeks. Iron and specialty doors may take longer.</div>
+        <select data-field="start_window">
+          <option value="-- Select --">-- Select --</option>
+          <option value="ASAP">ASAP</option>
+          <option value="Within 30 Days">Within 30 Days</option>
+          <option value="1–3 Months">1–3 Months</option>
+          <option value="3–6 Months">3–6 Months</option>
+          <option value="No Rush">No Rush</option>
+        </select>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">Previously Bid?</div>
+        <div class="helper-text">Has the owner already received bids? If so, collect competitor quotes for comparison. Understanding what was already bid helps scope this document appropriately.</div>
+        <select data-field="previously_bid">
+          <option value="-- Select --">-- Select --</option>
+          <option value="Yes">Yes</option>
+          <option value="No">No</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">Project Notes / Owner Priority</div>
+      <div class="helper-text">What does the owner most care about? Security, energy savings, aesthetics, accessibility (ADA threshold), or all of the above? This drives the AI's scope emphasis.</div>
+      <textarea data-field="project_priority" placeholder="e.g. Energy performance is top priority; also wants smart lock on front entry; HOA requires approval first." rows="3" oninput="autoGrow({target:this})" style="resize:vertical;min-height:60px;"></textarea>
+    </div></div>
+    <div id="s02_proj_extras"></div>
+    <button class="add-item-btn" onclick="addItem('s02_proj_extras','Project Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Project Detail</button>
+  </div></div>
+
+  <div class="ai-note"><strong>🤖 AI Processing Note:</strong> Year built triggers lead paint and asbestos flags for pre-1978 homes. HOA status determines if specification options are restricted before ordering. Budget range calibrates whether scope recommendations lean toward stock vs. custom vs. premium product lines.</div>
+</div>
+
+<!-- ===== SECTION 3: UTAH-SPECIFIC CONDITIONS ===== -->
+<div class="section-block" id="s03" data-section="s03">
+  <div class="section-header"><div class="section-number">3</div><h2 class="section-title">Utah-Specific Conditions</h2></div>
+
+  <div class="field-group"><div class="field-group-header">Sun Exposure &amp; UV Factors</div><div class="field-group-body">
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">Primary Entry Door Facing Direction</div>
+        <div class="helper-text">South and west-facing entry doors in Utah receive extreme UV exposure. This accelerates finish degradation and increases thermal stress. South/west-facing entries should steer away from wood doors unless owner is willing to refinish every 1–2 years. Fiberglass or steel with factory UV-resistant finish is strongly recommended.</div>
+        <select data-field="entry_facing">
+          <option value="-- Select --">-- Select --</option>
+          <option value="North">North (minimal UV — wood doors more viable)</option>
+          <option value="South">South (maximum UV and heat — critical selection factor)</option>
+          <option value="East">East (morning sun, moderate UV)</option>
+          <option value="West">West (afternoon sun, high UV and heat)</option>
+          <option value="Northeast">Northeast</option>
+          <option value="Northwest">Northwest</option>
+          <option value="Southeast">Southeast</option>
+          <option value="Southwest">Southwest (aggressive UV — fiberglass/steel preferred)</option>
+          <option value="Multiple / Varies">Multiple / Varies</option>
+        </select>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">Overhang / Covered Entry?</div>
+        <div class="helper-text">A covered porch or overhang significantly reduces UV and weather exposure, making wood doors more viable and extending finish life on any material. Uncovered entries need premium UV-resistant finishes.</div>
+        <select data-field="covered_entry">
+          <option value="-- Select --">-- Select --</option>
+          <option value="Yes — Full Covered Porch">Yes — Full Covered Porch</option>
+          <option value="Partial Overhang (24 in or less)">Partial Overhang (24 in or less)</option>
+          <option value="No Overhang — Fully Exposed">No Overhang — Fully Exposed</option>
+          <option value="Varies by Door">Varies by Door</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">Elevation / Altitude</div>
+      <div class="helper-text">Higher altitudes (4,000 ft+ across much of Utah, 5,000–7,000 ft in mountain communities) increase UV intensity dramatically. At altitude, adhesive cure times for weatherstripping and caulk can vary. Factory finishes are more reliable than field-applied finishes at altitude.</div>
+      <textarea data-field="elevation" placeholder="e.g. Salt Lake City ~4,226 ft, Park City ~6,900 ft, Cedar City ~5,840 ft" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+    </div></div>
+    <div id="s03_uv_extras"></div>
+    <button class="add-item-btn" onclick="addItem('s03_uv_extras','UV/Exposure Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Exposure Note</button>
+  </div></div>
+
+  <div class="field-group"><div class="field-group-header">Wind, Weather &amp; Climate</div><div class="field-group-body">
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">Wind Exposure Level</div>
+        <div class="helper-text">Utah's Wasatch Front experiences strong canyon winds (Cottonwood Canyon drainage, Weber Canyon gap winds). Wind-exposed doors require heavy-duty hinges, pneumatic closers rated for door weight, and positive-pressure weatherstripping. Storm doors on windy sites need heavy-duty closers.</div>
+        <select data-field="wind_exposure">
+          <option value="-- Select --">-- Select --</option>
+          <option value="Sheltered (protected by buildings or terrain)">Sheltered (protected by buildings or terrain)</option>
+          <option value="Moderate (typical residential neighborhood)">Moderate (typical residential neighborhood)</option>
+          <option value="Exposed (open lot, corner lot, or hilltop)">Exposed (open lot, corner lot, or hilltop)</option>
+          <option value="High Wind Zone (canyon mouth, ridge, valley opening)">High Wind Zone (canyon mouth, ridge, valley opening)</option>
+        </select>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">Snow / Ice at Threshold</div>
+        <div class="helper-text">Does snow accumulate at the door threshold or on the patio/entry? Snow load at the threshold can push water under a poorly sealed door. Important for sill pan flashing design and threshold height selection.</div>
+        <select data-field="snow_at_threshold">
+          <option value="-- Select --">-- Select --</option>
+          <option value="Yes — Snow accumulates at this door">Yes — Snow accumulates at this door</option>
+          <option value="Sometimes — Drifting or blowing snow">Sometimes — Drifting or blowing snow</option>
+          <option value="No — Protected from snow accumulation">No — Protected from snow accumulation</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">Freeze-Thaw Considerations</div>
+        <div class="helper-text">Freeze-thaw cycling affects threshold and sill condition. Repeated freezing can lift thresholds, crack sill pans, and work water intrusion into the rough opening. Check the existing sill for frost damage, heaving, and rot.</div>
+        <select data-field="freeze_thaw">
+          <option value="-- Select --">-- Select --</option>
+          <option value="Significant — evidence of frost heave or sill damage">Significant — evidence of frost heave or sill damage</option>
+          <option value="Moderate — some weathering visible">Moderate — some weathering visible</option>
+          <option value="Minimal — well protected or mild location">Minimal — well protected or mild location</option>
+        </select>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">Water Intrusion History</div>
+        <div class="helper-text">Has water leaked under or around any existing doors? This is critical for sill pan and WRB (weather-resistant barrier) scope. The sill pan is the most commonly missed detail and the most common cause of rot at exterior doors in Utah.</div>
+        <select data-field="water_intrusion">
+          <option value="-- Select --">-- Select --</option>
+          <option value="Yes — visible water damage or rot at threshold">Yes — visible water damage or rot at threshold</option>
+          <option value="Yes — staining or soft flooring near door">Yes — staining or soft flooring near door</option>
+          <option value="No known history">No known history</option>
+          <option value="Unknown">Unknown</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">Water Damage / Rot Observations</div>
+      <div class="helper-text">Describe any visible signs of water damage, soft framing, stained flooring near thresholds, or rot in door frames. This determines whether the rough opening needs repair before the new door goes in — a major scope cost driver.</div>
+      <textarea data-field="water_damage_notes" placeholder="e.g. Front entry threshold soft — possible rot in sill framing. Back patio door shows staining on interior floor near track." rows="3" oninput="autoGrow({target:this})" style="resize:vertical;min-height:60px;"></textarea>
+    </div></div>
+    <div id="s03_weather_extras"></div>
+    <button class="add-item-btn" onclick="addItem('s03_weather_extras','Weather Condition')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Weather Condition</button>
+  </div></div>
+
+  <div class="field-group"><div class="field-group-header">Security &amp; Energy Requirements</div><div class="field-group-body">
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">Security Level Required</div>
+        <div class="helper-text">Entry door security depends on door material (solid steel or fiberglass core), reinforced strike plate, deadbolt grade, and hinge type (security hinges for outswing doors). Higher security requirements drive material, hardware, and frame reinforcement scope items.</div>
+        <select data-field="security_level">
+          <option value="-- Select --">-- Select --</option>
+          <option value="Standard Residential">Standard Residential</option>
+          <option value="Enhanced (reinforced strike, Grade 1 deadbolt)">Enhanced (reinforced strike, Grade 1 deadbolt)</option>
+          <option value="High Security (steel door, security hinge, Grade 1, smart lock)">High Security (steel door, security hinge, Grade 1, smart lock)</option>
+          <option value="Rental / Investment Property">Rental / Investment Property</option>
+        </select>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">Smart Lock / Smart Home Integration</div>
+        <div class="helper-text">Smart locks add convenience but require compatible door preparation (backset, bore hole size). WiFi smart locks need proximity to router. Specify brand if owner has a preference — some smart locks require specific deadbolt preps that differ from standard.</div>
+        <select data-field="smart_lock">
+          <option value="-- Select --">-- Select --</option>
+          <option value="Yes — specific brand requested">Yes — specific brand requested</option>
+          <option value="Yes — owner to select">Yes — owner to select</option>
+          <option value="No">No</option>
+          <option value="Undecided">Undecided</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">Smart Lock Brand / Model (if known)</div>
+      <div class="helper-text">Document brand preference here. Common Utah installs: Schlage Encode, Kwikset Halo, Yale Assure, Ring Smart Lock. Some require specific prep work or door thickness. Confirm compatibility with door thickness before ordering.</div>
+      <textarea data-field="smart_lock_brand" placeholder="e.g. Schlage Encode Plus — WiFi, Grade 1" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+    </div></div>
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">Energy Code Compliance</div>
+        <div class="helper-text">Utah IECC requires U-factor ≤ 0.30 for opaque exterior doors and 0.30–0.32 for doors with glass (varies by glass area). Energy Star certified doors meet these requirements. Document the U-factor of the specified door for code documentation.</div>
+        <select data-field="energy_code">
+          <option value="-- Select --">-- Select --</option>
+          <option value="Energy Star Required">Energy Star Required</option>
+          <option value="IECC Minimum (U-factor 0.30)">IECC Minimum (U-factor 0.30)</option>
+          <option value="Owner Preference — Performance">Owner Preference — Performance</option>
+          <option value="No Specific Requirement">No Specific Requirement</option>
+        </select>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">ADA Accessibility Required?</div>
+        <div class="helper-text">ADA thresholds must be no higher than ½ inch. Required for accessible entry paths. Note: standard threshold heights are often 3/4 inch — ADA thresholds require specific installation attention and may affect weatherstripping configuration.</div>
+        <select data-field="ada_required">
+          <option value="-- Select --">-- Select --</option>
+          <option value="Yes — ½ inch max threshold required">Yes — ½ inch max threshold required</option>
+          <option value="No">No</option>
+          <option value="Preferred but not required">Preferred but not required</option>
+        </select>
+      </div>
+    </div>
+    <div id="s03_security_extras"></div>
+    <button class="add-item-btn" onclick="addItem('s03_security_extras','Security/Energy Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Security/Energy Note</button>
+  </div></div>
+
+  <div class="field-group"><div class="field-group-header">Utilities &amp; Jurisdiction</div><div class="field-group-body">
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">Electric Utility</div>
+        <div class="helper-text">Relevant if smart lock requires hardwired power or doorbell wiring integration. Rocky Mountain Power serves most of the Wasatch Front. St. George area served by Dixie Power.</div>
+        <select data-field="electric_utility">
+          <option value="-- Select --">-- Select --</option>
+          <option value="Rocky Mountain Power">Rocky Mountain Power</option>
+          <option value="Dixie Power">Dixie Power</option>
+          <option value="Utah Power / Other">Utah Power / Other</option>
+          <option value="Unknown">Unknown</option>
+        </select>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">Building Jurisdiction</div>
+        <div class="helper-text">Some municipalities have additional requirements beyond state code. Unincorporated county areas use county building departments. Confirm permit authority before structural modifications.</div>
+        <textarea data-field="jurisdiction" placeholder="e.g. Salt Lake City, Murray City, Unincorporated Salt Lake County" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+      </div>
+    </div>
+    <div id="s03_util_extras"></div>
+    <button class="add-item-btn" onclick="addItem('s03_util_extras','Jurisdiction Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Jurisdiction Note</button>
+  </div></div>
+
+  <div class="ai-note"><strong>🤖 AI Processing Note:</strong> Facing direction and overhang status directly drive material recommendations (fiberglass/steel vs. wood viability). Water intrusion history triggers sill pan and rough opening repair scope items. Security level drives hardware grade specification. ADA requirement changes threshold specification and may affect installation detail scope.</div>
+</div>
+
+<!-- ===== SECTION 4: DOOR INVENTORY & MEASUREMENTS ===== -->
+<div class="section-block" id="s04" data-section="s04">
+  <div class="section-header"><div class="section-number">4</div><h2 class="section-title">Door Inventory &amp; Measurements</h2></div>
+
+  <div class="field-group"><div class="field-group-header">Door-by-Door Inventory</div><div class="field-group-body">
+    <div class="ai-note"><strong>🤖 AI Processing Note:</strong> Each door in this table is scoped as a separate line item. Door type determines which installation scope section applies. Rough opening condition and existing frame status drive demolition, framing repair, and sill pan scope. Custom/non-standard sizes significantly increase material cost and lead time — flag immediately.</div>
+    <div class="helper-text" style="display:block;margin-bottom:12px;">Measure each opening three ways: width top/mid/bottom, height left/center/right. Use the smallest dimension. Measure diagonals to check square.</div>
+    <div id="doorInventoryBody">
+
+      <div class="door-card" data-door="0">
+        <div class="door-card-num">DOOR 1</div>
+        <button class="door-card-remove" onclick="this.closest('.door-card').remove();updateProgress();">&times;</button>
+        <div class="door-card-row">
+          <div class="door-card-field wide">
+            <div class="field-label">Location / Name</div>
+            <textarea data-field="door_0_location" placeholder="e.g. Front Entry" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;overflow:hidden;"></textarea>
+          </div>
+          <div class="door-card-field wide">
+            <div class="field-label">Door Type</div>
+            <select data-field="door_0_type"><option value="">-- Select --</option><option>Entry (Single)</option><option>Entry (Double/French)</option><option>Patio Slider</option><option>Hinged Patio/French</option><option>Storm Door</option><option>Dutch Door</option><option>Bi-fold</option><option>Pet Door Only</option><option>Side Entry</option><option>Other</option></select>
+          </div>
+          <div class="door-card-field">
+            <div class="field-label">RO Width (in)</div>
+            <textarea data-field="door_0_ro_width" placeholder='e.g. 36"' rows="1" oninput="autoGrow({target:this})" style="min-height:34px;overflow:hidden;"></textarea>
+          </div>
+          <div class="door-card-field">
+            <div class="field-label">RO Height (in)</div>
+            <textarea data-field="door_0_ro_height" placeholder='e.g. 80"' rows="1" oninput="autoGrow({target:this})" style="min-height:34px;overflow:hidden;"></textarea>
+          </div>
+          <div class="door-card-field">
+            <div class="field-label">Swing Direction</div>
+            <select data-field="door_0_swing"><option value="">-- Select --</option><option>Inswing Left</option><option>Inswing Right</option><option>Outswing Left</option><option>Outswing Right</option><option>Sliding Left</option><option>Sliding Right</option><option>N/A</option></select>
+          </div>
+        </div>
+        <div class="door-card-row">
+          <div class="door-card-field wide">
+            <div class="field-label">Frame Condition</div>
+            <select data-field="door_0_frame_cond"><option value="">-- Select --</option><option>Good — no repair needed</option><option>Fair — minor shimming</option><option>Out of Square</option><option>Rot Present</option><option>Significant Damage</option></select>
+          </div>
+          <div class="door-card-field wide">
+            <div class="field-label">Sill / Threshold Condition</div>
+            <select data-field="door_0_sill_cond"><option value="">-- Select --</option><option>Good</option><option>Minor Wear</option><option>Water Damage</option><option>Rot Present</option><option>Requires Full Replacement</option></select>
+          </div>
+          <div class="door-card-field wide">
+            <div class="field-label">New Door Material</div>
+            <select data-field="door_0_new_mat"><option value="">-- Select --</option><option>Steel</option><option>Fiberglass</option><option>Wood</option><option>Wood Clad Aluminum</option><option>Iron/Decorative</option><option>Match Existing</option><option>Owner to Select</option></select>
+          </div>
+          <div class="door-card-field wide">
+            <div class="field-label">Stock or Custom Size?</div>
+            <select data-field="door_0_size_type"><option value="">-- Select --</option><option>Standard (stock)</option><option>Non-standard (custom)</option><option>Unknown</option></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="door-card" data-door="1">
+        <div class="door-card-num">DOOR 2</div>
+        <button class="door-card-remove" onclick="this.closest('.door-card').remove();updateProgress();">&times;</button>
+        <div class="door-card-row">
+          <div class="door-card-field wide">
+            <div class="field-label">Location / Name</div>
+            <textarea data-field="door_1_location" placeholder="e.g. Back Patio" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;overflow:hidden;"></textarea>
+          </div>
+          <div class="door-card-field wide">
+            <div class="field-label">Door Type</div>
+            <select data-field="door_1_type"><option value="">-- Select --</option><option>Entry (Single)</option><option>Entry (Double/French)</option><option>Patio Slider</option><option>Hinged Patio/French</option><option>Storm Door</option><option>Dutch Door</option><option>Bi-fold</option><option>Pet Door Only</option><option>Side Entry</option><option>Other</option></select>
+          </div>
+          <div class="door-card-field">
+            <div class="field-label">RO Width (in)</div>
+            <textarea data-field="door_1_ro_width" placeholder='e.g. 72"' rows="1" oninput="autoGrow({target:this})" style="min-height:34px;overflow:hidden;"></textarea>
+          </div>
+          <div class="door-card-field">
+            <div class="field-label">RO Height (in)</div>
+            <textarea data-field="door_1_ro_height" placeholder='e.g. 80"' rows="1" oninput="autoGrow({target:this})" style="min-height:34px;overflow:hidden;"></textarea>
+          </div>
+          <div class="door-card-field">
+            <div class="field-label">Swing Direction</div>
+            <select data-field="door_1_swing"><option value="">-- Select --</option><option>Inswing Left</option><option>Inswing Right</option><option>Outswing Left</option><option>Outswing Right</option><option>Sliding Left</option><option>Sliding Right</option><option>N/A</option></select>
+          </div>
+        </div>
+        <div class="door-card-row">
+          <div class="door-card-field wide">
+            <div class="field-label">Frame Condition</div>
+            <select data-field="door_1_frame_cond"><option value="">-- Select --</option><option>Good — no repair needed</option><option>Fair — minor shimming</option><option>Out of Square</option><option>Rot Present</option><option>Significant Damage</option></select>
+          </div>
+          <div class="door-card-field wide">
+            <div class="field-label">Sill / Threshold Condition</div>
+            <select data-field="door_1_sill_cond"><option value="">-- Select --</option><option>Good</option><option>Minor Wear</option><option>Water Damage</option><option>Rot Present</option><option>Requires Full Replacement</option></select>
+          </div>
+          <div class="door-card-field wide">
+            <div class="field-label">New Door Material</div>
+            <select data-field="door_1_new_mat"><option value="">-- Select --</option><option>Steel</option><option>Fiberglass</option><option>Wood</option><option>Wood Clad Aluminum</option><option>Iron/Decorative</option><option>Match Existing</option><option>Owner to Select</option></select>
+          </div>
+          <div class="door-card-field wide">
+            <div class="field-label">Stock or Custom Size?</div>
+            <select data-field="door_1_size_type"><option value="">-- Select --</option><option>Standard (stock)</option><option>Non-standard (custom)</option><option>Unknown</option></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="door-card" data-door="2">
+        <div class="door-card-num">DOOR 3</div>
+        <button class="door-card-remove" onclick="this.closest('.door-card').remove();updateProgress();">&times;</button>
+        <div class="door-card-row">
+          <div class="door-card-field wide">
+            <div class="field-label">Location / Name</div>
+            <textarea data-field="door_2_location" placeholder="e.g. Garage Entry" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;overflow:hidden;"></textarea>
+          </div>
+          <div class="door-card-field wide">
+            <div class="field-label">Door Type</div>
+            <select data-field="door_2_type"><option value="">-- Select --</option><option>Entry (Single)</option><option>Entry (Double/French)</option><option>Patio Slider</option><option>Hinged Patio/French</option><option>Storm Door</option><option>Dutch Door</option><option>Bi-fold</option><option>Pet Door Only</option><option>Side Entry</option><option>Other</option></select>
+          </div>
+          <div class="door-card-field">
+            <div class="field-label">RO Width (in)</div>
+            <textarea data-field="door_2_ro_width" placeholder='e.g. 32"' rows="1" oninput="autoGrow({target:this})" style="min-height:34px;overflow:hidden;"></textarea>
+          </div>
+          <div class="door-card-field">
+            <div class="field-label">RO Height (in)</div>
+            <textarea data-field="door_2_ro_height" placeholder='e.g. 80"' rows="1" oninput="autoGrow({target:this})" style="min-height:34px;overflow:hidden;"></textarea>
+          </div>
+          <div class="door-card-field">
+            <div class="field-label">Swing Direction</div>
+            <select data-field="door_2_swing"><option value="">-- Select --</option><option>Inswing Left</option><option>Inswing Right</option><option>Outswing Left</option><option>Outswing Right</option><option>Sliding Left</option><option>Sliding Right</option><option>N/A</option></select>
+          </div>
+        </div>
+        <div class="door-card-row">
+          <div class="door-card-field wide">
+            <div class="field-label">Frame Condition</div>
+            <select data-field="door_2_frame_cond"><option value="">-- Select --</option><option>Good — no repair needed</option><option>Fair — minor shimming</option><option>Out of Square</option><option>Rot Present</option><option>Significant Damage</option></select>
+          </div>
+          <div class="door-card-field wide">
+            <div class="field-label">Sill / Threshold Condition</div>
+            <select data-field="door_2_sill_cond"><option value="">-- Select --</option><option>Good</option><option>Minor Wear</option><option>Water Damage</option><option>Rot Present</option><option>Requires Full Replacement</option></select>
+          </div>
+          <div class="door-card-field wide">
+            <div class="field-label">New Door Material</div>
+            <select data-field="door_2_new_mat"><option value="">-- Select --</option><option>Steel</option><option>Fiberglass</option><option>Wood</option><option>Wood Clad Aluminum</option><option>Iron/Decorative</option><option>Match Existing</option><option>Owner to Select</option></select>
+          </div>
+          <div class="door-card-field wide">
+            <div class="field-label">Stock or Custom Size?</div>
+            <select data-field="door_2_size_type"><option value="">-- Select --</option><option>Standard (stock)</option><option>Non-standard (custom)</option><option>Unknown</option></select>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div id="door_inv_extras"></div>
+    <button class="add-item-btn" onclick="addDoorRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Door</button>
+  </div></div>
+
+  <div class="field-group"><div class="field-group-header">Door Specifications — Material &amp; Style</div><div class="field-group-body">
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">Primary Door Material Preference</div>
+        <div class="helper-text">Fiberglass is the best all-around choice for Utah's climate — it won't warp, dent, or rot, insulates well, and can mimic wood grain. Steel is most affordable and secure, but conducts cold and can show scratches/dents. Wood is most beautiful but requires regular maintenance and warps in Utah's temperature extremes — only recommended for protected entries on north/east-facing sides.</div>
+        <select data-field="primary_door_material">
+          <option value="-- Select --">-- Select --</option>
+          <option value="Fiberglass (recommended for most Utah applications)">Fiberglass (recommended for most Utah applications)</option>
+          <option value="Steel (budget-focused, high security)">Steel (budget-focused, high security)</option>
+          <option value="Wood (premium, protected entries only)">Wood (premium, protected entries only)</option>
+          <option value="Aluminum-Clad Wood">Aluminum-Clad Wood</option>
+          <option value="Iron / Decorative">Iron / Decorative</option>
+          <option value="Mix — varies by door">Mix — varies by door</option>
+          <option value="Owner to Select">Owner to Select</option>
+        </select>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">Door Style / Panel Configuration</div>
+        <div class="helper-text">Panel configuration (2-panel, 6-panel, craftsman, flush, shaker) affects cost and availability. Describe or sketch the desired style. Fiberglass doors offer the widest range of factory-finished panel styles.</div>
+        <textarea data-field="door_style" placeholder="e.g. 6-panel traditional, Craftsman 3-lite, flush modern, shaker with glass" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">Glass Configuration</div>
+        <div class="helper-text">Glass in the door increases natural light but affects energy performance and security. Specify glass type carefully: Low-E glass reduces heat transfer. Tempered is required near the floor (within 18 inches). Impact-rated glass is available for high-security applications. Privacy glass or decorative glass changes lead time.</div>
+        <select data-field="glass_config">
+          <option value="-- Select --">-- Select --</option>
+          <option value="No glass — solid door">No glass — solid door</option>
+          <option value="Full lite (full glass panel)">Full lite (full glass panel)</option>
+          <option value="Half lite (glass in upper half)">Half lite (glass in upper half)</option>
+          <option value="Small decorative lites">Small decorative lites</option>
+          <option value="Sidelights only (no glass in door slab)">Sidelights only (no glass in door slab)</option>
+          <option value="Sidelights + transom">Sidelights + transom</option>
+          <option value="Transom only">Transom only</option>
+          <option value="Varies by door">Varies by door</option>
+        </select>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">Glass Type (if applicable)</div>
+        <div class="helper-text">Low-E coating is strongly recommended for Utah's temperature swings — reduces summer heat gain and winter heat loss. Tempered glass required within 18 inches of floor by code. Privacy glass adds lead time. Impact glass is heaviest and most expensive but maximum security.</div>
+        <select data-field="glass_type">
+          <option value="-- Select --">-- Select --</option>
+          <option value="Clear insulated (no Low-E)">Clear insulated (no Low-E)</option>
+          <option value="Low-E insulated (recommended)">Low-E insulated (recommended)</option>
+          <option value="Tempered (code required near floor)">Tempered (code required near floor)</option>
+          <option value="Privacy / frosted">Privacy / frosted</option>
+          <option value="Decorative / etched">Decorative / etched</option>
+          <option value="Impact-rated">Impact-rated</option>
+          <option value="N/A — no glass">N/A — no glass</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">Hardware Selection</div>
+        <div class="helper-text">Hardware grade matters for security and longevity. ANSI Grade 1 is highest residential security. Grade 2 is standard. Finish should be specified: oil-rubbed bronze, matte black, satin nickel, polished brass, etc. Note that HOAs may restrict finish options.</div>
+        <textarea data-field="hardware_selection" placeholder="e.g. Schlage B60N satin nickel, Grade 1 deadbolt + handleset to match" rows="2" oninput="autoGrow({target:this})" style="resize:vertical;min-height:50px;"></textarea>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">Finish / Color</div>
+        <div class="helper-text">Door color for exterior face. Factory-finished fiberglass and steel doors have longer-lasting finishes than field-painted. Dark colors absorb more heat — a factor on south/west exposures. Confirm HOA approval before specifying non-standard colors.</div>
+        <textarea data-field="door_finish" placeholder="e.g. Iron Ore factory finish, or Craftsman Brown stain" rows="2" oninput="autoGrow({target:this})" style="resize:vertical;min-height:50px;"></textarea>
+      </div>
+    </div>
+    <div id="s04_spec_extras"></div>
+    <button class="add-item-btn" onclick="addItem('s04_spec_extras','Specification Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Specification Note</button>
+  </div></div>
+
+  <div class="ai-note"><strong>🤖 AI Processing Note:</strong> Rough opening measurements in this table drive door slab sizing. Non-standard sizes trigger custom order flag with cost premium and lead time warning. Rot present in frame or sill triggers rough opening repair scope items before door installation. Each door type routes to the applicable installation scope section.</div>
+</div>
+
+<!-- ===== SCOPE A: DOOR SELECTION & ORDERING ===== -->
+<div class="section-block" id="sA" data-section="sA">
+  <div class="section-header"><div class="section-number">A</div><h2 class="section-title">Scope A — Door Selection &amp; Ordering</h2></div>
+  <div class="field-group"><div class="field-group-header">A. Door Selection &amp; Ordering — Scope Items</div><div class="field-group-body">
+    <div class="helper-text" style="display:block;margin-bottom:8px;">Check all scope items that apply to this project. Add notes or specifications in the right column — the AI uses these notes to generate specific scope language. Leave unchecked items blank; they will be excluded from the bid scope.</div>
+    <div class="table-scroll">
+    <table class="scope-table">
+      <thead><tr><th style="width:30px;">✓</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+      <tbody>
+        <tr><td><input type="checkbox" data-field="sA_field_measure_chk"></td><td>
+          <div>Field measurement of all door openings</div>
+          <div class="helper-text">Measure each opening 3 ways: width at top, middle, bottom; height at left, center, right. Record all 6 measurements per opening plus diagonal for square check. This is the most important pre-order step — wrong measurements cause costly returns and delays.</div>
+        </td><td><textarea data-field="sA_field_measure_note" placeholder="Notes" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sA_frame_assess_chk"></td><td>
+          <div>Frame condition assessment</div>
+          <div class="helper-text">Assess all existing frames for rot, water damage, out-of-plumb, out-of-square, and structural integrity. Document findings per door. Frame condition determines whether a pocket replacement (insert only) or full-frame replacement is required — a major cost driver.</div>
+        </td><td><textarea data-field="sA_frame_assess_note" placeholder="Per door" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sA_door_spec_chk"></td><td>
+          <div>Door specification: brand, material, style, glass</div>
+          <div class="helper-text">Document the specific door product: manufacturer (Therma-Tru, Masonite, Plastpro, Andersen, Pella, etc.), product line, material, panel style, glass package, U-factor, and color/finish. Specificity here prevents disputes at delivery.</div>
+        </td><td><textarea data-field="sA_door_spec_note" placeholder="Brand / model / U-factor" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sA_glass_spec_chk"></td><td>
+          <div>Glass specification (Low-E, tempered, impact-rated, privacy)</div>
+          <div class="helper-text">Specify glass type per opening. Low-E is recommended for Utah climate. Tempered is required by code within 18 inches of the floor. If sidelights or transom included, specify glass type for each. Document U-factor for energy code compliance records.</div>
+        </td><td><textarea data-field="sA_glass_spec_note" placeholder="Type, Low-E, U-factor" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sA_hardware_spec_chk"></td><td>
+          <div>Hardware specification (handleset, deadbolt, hinges, finish)</div>
+          <div class="helper-text">Specify hardware grade (ANSI Grade 1 or 2), manufacturer, model, and finish for handleset, deadbolt, and hinges. Security hinges (non-removable pins) are required on outswing doors. Confirm finish is HOA-compliant if applicable.</div>
+        </td><td><textarea data-field="sA_hardware_spec_note" placeholder="Brand, grade, finish" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sA_sidelight_spec_chk"></td><td>
+          <div>Sidelight and transom specification (if applicable)</div>
+          <div class="helper-text">Sidelights and transoms require their own glass specification and structural considerations. If adding sidelights where none existed, structural work to the rough opening header is required. Specify glass type and dimensions.</div>
+        </td><td><textarea data-field="sA_sidelight_spec_note" placeholder="Dims, glass, structural?" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sA_finish_color_chk"></td><td>
+          <div>Finish / stain / color selection</div>
+          <div class="helper-text">Document interior and exterior finish selections. Factory finish or field-applied? Wood doors need stain or paint plan. Note that on south/west exposures, dark factory finishes absorb significant heat — document the owner's awareness of this.</div>
+        </td><td><textarea data-field="sA_finish_color_note" placeholder="Color, factory/field" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sA_threshold_spec_chk"></td><td>
+          <div>Threshold type specification</div>
+          <div class="helper-text">Specify threshold type: adjustable (recommended — allows fine-tuning after installation), fixed aluminum, interlocking, or ADA-compliant low-profile (max ½ inch). Adjustable thresholds are strongly recommended for Utah's temperature extremes — doors expand and contract with temperature swings.</div>
+        </td><td><textarea data-field="sA_threshold_spec_note" placeholder="Adjustable/ADA?" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sA_sill_pan_plan_chk"></td><td>
+          <div>Sill pan and flashing plan</div>
+          <div class="helper-text">The sill pan is the most critical waterproofing detail — and the most commonly missed in Utah door installations. Sill pan must lap into the WRB (weather-resistant barrier) per ASTM E2112. Flexible membrane or formed metal sill pan? Document the plan before ordering. Most door leaks in Utah are sill failures, not door unit failures.</div>
+        </td><td><textarea data-field="sA_sill_pan_note" placeholder="Type, WRB detail" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sA_owner_review_chk"></td><td>
+          <div>Door and hardware specification review with owner</div>
+          <div class="helper-text">Before ordering, walk through style, color, glass, hardware, and any custom elements with the homeowner. Get written confirmation. Custom and special-order doors are non-returnable — this step prevents costly mistakes.</div>
+        </td><td><textarea data-field="sA_owner_review_note" placeholder="Confirmed items" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sA_structural_assess_chk"></td><td>
+          <div>Structural assessment (if widening or adding opening)</div>
+          <div class="helper-text">If enlarging an existing opening or cutting a new opening, structural engineering is required to properly size the header for the load path. This typically requires a building permit and may require engineering drawings. Flag this immediately — it changes project scope and cost significantly.</div>
+        </td><td><textarea data-field="sA_structural_assess_note" placeholder="Opening change?" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sA_lead_paint_chk"></td><td>
+          <div>Lead paint assessment (pre-1978 homes)</div>
+          <div class="helper-text">Homes built before 1978 require EPA RRP-certified renovator practices during door frame removal. Lead paint testing and/or certified renovator on site is required by federal law. Failure to comply risks significant fines. Document here if pre-1978 home — this drives a mandatory scope item.</div>
+        </td><td><textarea data-field="sA_lead_paint_note" placeholder="Year built, RRP cert" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sA_removal_plan_chk"></td><td>
+          <div>Existing door removal plan (protect flooring and interior finishes)</div>
+          <div class="helper-text">Removing an entry door or patio door leaves the interior exposed. Document the protection plan: floor covering, interior wall protection, weather protection for the opening if overnight. Who disposes of old doors? Heavy doors (solid wood, iron) require special handling.</div>
+        </td><td><textarea data-field="sA_removal_plan_note" placeholder="Protection plan" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sA_order_leadtime_chk"></td><td>
+          <div>Order and lead time documentation</div>
+          <div class="helper-text">Document expected lead time per door. Standard stock doors: 1–2 weeks. Special colors/finishes: 3–6 weeks. Custom/non-standard sizes: 6–12 weeks. Iron/custom doors: 8–16+ weeks. Lead time drives the project schedule and needs to be communicated to the homeowner upfront.</div>
+        </td><td><textarea data-field="sA_order_leadtime_note" placeholder="Lead time per door" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div id="scope_a_extras"></div>
+    <button class="add-item-btn" onclick="addScopeRow('sA','scope_a_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+  </div></div>
+  <div class="ai-note"><strong>🤖 AI Processing Note:</strong> Frame condition assessment results feed the rough opening repair scope. Sill pan plan drives the waterproofing specification. Lead paint assessment result determines if RRP-certified labor is required on every item in Sections B–E. Custom/non-standard sizes trigger long lead time warnings throughout the scope document.</div>
+</div>
+
+<!-- ===== SCOPE B: ENTRY DOOR INSTALLATION ===== -->
+<div class="section-block" id="sB" data-section="sB">
+  <div class="section-header"><div class="section-number">B</div><h2 class="section-title">Scope B — Entry Door Installation</h2></div>
+  <div class="field-group"><div class="field-group-header">B. Entry Door Installation — Scope Items</div><div class="field-group-body">
+    <div class="helper-text" style="display:block;margin-bottom:8px;">Check all scope items applicable to entry door replacement or installation on this project. Add notes per item — door location, specific conditions, specifications, or variations from standard practice.</div>
+    <div class="table-scroll">
+    <table class="scope-table">
+      <thead><tr><th style="width:30px;">✓</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+      <tbody>
+        <tr><td><input type="checkbox" data-field="sB_remove_door_chk"></td><td>
+          <div>Remove existing door, frame, and threshold</div>
+          <div class="helper-text">Full-frame removal exposes the rough opening for assessment. Protects adjacent flooring and interior finishes during removal. Document condition of rough opening framing once door is removed — this is where hidden rot, water damage, and out-of-plumb conditions are discovered.</div>
+        </td><td><textarea data-field="sB_remove_door_note" placeholder="Frame vs. pocket" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sB_inspect_ro_chk"></td><td>
+          <div>Inspect and repair rough opening framing</div>
+          <div class="helper-text">After removal, inspect all rough opening framing for rot, water damage, insect damage, and structural integrity. Repair as needed before proceeding. Document findings here — hidden rot in the rough opening is a common scope change during door installation in Utah homes.</div>
+        </td><td><textarea data-field="sB_inspect_ro_note" placeholder="Condition found" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sB_sill_pan_chk"></td><td>
+          <div>Install sill pan flashing</div>
+          <div class="helper-text">CRITICAL — never skip this step. Sill pan must be installed before the new door frame. Flexible membrane sill pan or formed metal, lapped into WRB per ASTM E2112. The sill pan catches any water that bypasses the threshold and directs it to the exterior. Most door-related water damage in Utah homes is caused by missing or improperly installed sill pans.</div>
+        </td><td><textarea data-field="sB_sill_pan_note" placeholder="Type, WRB lap" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sB_set_frame_chk"></td><td>
+          <div>Set new pre-hung door frame (level, plumb, square)</div>
+          <div class="helper-text">Pre-hung door unit is set into the rough opening level, plumb, and square. Consistent reveal (even gap between door slab and frame) all the way around indicates proper installation. This is the most skill-dependent step — an improperly set frame leads to draft, binding, and hardware problems.</div>
+        </td><td><textarea data-field="sB_set_frame_note" placeholder="Shim plan, reveal" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sB_shim_fasten_chk"></td><td>
+          <div>Shim and fasten frame</div>
+          <div class="helper-text">Proper shimming behind the hinge and strike sides is critical for door operation and security. Long fasteners through shims into framing members (not just sheathing) provide structural connection. Document fastener type and spacing per local code requirements.</div>
+        </td><td><textarea data-field="sB_shim_fasten_note" placeholder="Fastener type" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sB_insulate_chk"></td><td>
+          <div>Insulate around frame (low-expansion foam)</div>
+          <div class="helper-text">Low-expansion foam only — high-expansion foam can push the frame out of square and bind the door. Foam fills the gap between the rough opening and the door frame, eliminating air infiltration. This is a significant energy performance step in Utah's temperature extremes.</div>
+        </td><td><textarea data-field="sB_insulate_note" placeholder="Low-exp foam" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sB_threshold_chk"></td><td>
+          <div>Install threshold and adjust for weathertight seal</div>
+          <div class="helper-text">Threshold must compress the door sweep for a complete seal. Adjustable thresholds are recommended for Utah — the door slab expands and contracts with temperature and humidity, and an adjustable threshold allows fine-tuning without removal. ADA: max ½ inch threshold height if specified.</div>
+        </td><td><textarea data-field="sB_threshold_note" placeholder="Adjustable/ADA" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sB_weatherstrip_chk"></td><td>
+          <div>Install weatherstripping (compression or magnetic)</div>
+          <div class="helper-text">Compression weatherstripping on the stop is standard. Magnetic weatherstripping provides a superior seal and is strongly recommended for Utah's cold winters. The complete weatherstrip seal (top, both sides, and door sweep) must eliminate all daylight gaps when the door is closed. Verify with a flashlight test.</div>
+        </td><td><textarea data-field="sB_weatherstrip_note" placeholder="Type, brand" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sB_hang_adjust_chk"></td><td>
+          <div>Hang door slab and adjust hinges</div>
+          <div class="helper-text">Hinge adjustment for consistent reveal and smooth operation. If pre-hung unit, the slab is already on the frame — adjust hinge screws and add shims behind hinges as needed. Check operation after insulating frame — foam pressure can shift the frame slightly and require re-adjustment.</div>
+        </td><td><textarea data-field="sB_hang_adjust_note" placeholder="Reveal, hinge adj" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sB_lockset_chk"></td><td>
+          <div>Install lockset and deadbolt</div>
+          <div class="helper-text">Install handleset and deadbolt per manufacturer instructions. Deadbolt throw must fully engage strike plate. Strike plate should be reinforced (heavy-duty with 3-inch screws into framing). Security hinge pins required on outswing doors. Test smooth lock and unlock operation before proceeding.</div>
+        </td><td><textarea data-field="sB_lockset_note" placeholder="Grade, strike, hinges" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sB_door_sweep_chk"></td><td>
+          <div>Install door sweep (bottom seal)</div>
+          <div class="helper-text">Door sweep completes the bottom seal with the threshold. Automatic drop seals are preferred for smooth operation and complete compression. Standard sweeps drag on the floor and wear quickly. Specify sweep type — automatic drop seal significantly outperforms standard sweeps in Utah's cold winters.</div>
+        </td><td><textarea data-field="sB_door_sweep_note" placeholder="Auto-drop or std?" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sB_sidelights_chk"></td><td>
+          <div>Install sidelights and transom (if applicable)</div>
+          <div class="helper-text">Sidelights and transoms are installed as part of the pre-hung unit or as separate units. Glass type must match the specification. Structural work required if adding where none existed — the header must carry the new opening width. Document rough opening size change if applicable.</div>
+        </td><td><textarea data-field="sB_sidelights_note" placeholder="Dims, glass, struct" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sB_int_trim_chk"></td><td>
+          <div>Interior trim / casing installation</div>
+          <div class="helper-text">Interior casing frames the door on the inside. Specify profile (colonial, craftsman, modern flat, etc.) and finish (painted vs. stained). Match existing interior trim profile unless replacing throughout. Casing width and reveal from the frame jamb must be consistent with other doors in the home.</div>
+        </td><td><textarea data-field="sB_int_trim_note" placeholder="Profile, finish" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sB_ext_trim_chk"></td><td>
+          <div>Exterior trim / casing and brick mold</div>
+          <div class="helper-text">Exterior brick mold and casing integrates the door frame with the siding. Specify material (wood, PVC, composite) and finish. PVC or composite is recommended for Utah to prevent rot and eliminate painting maintenance. Drip cap above the door is required for water management.</div>
+        </td><td><textarea data-field="sB_ext_trim_note" placeholder="Material, drip cap" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sB_ext_caulk_chk"></td><td>
+          <div>Exterior caulk and sealant</div>
+          <div class="helper-text">Exterior caulk at all brick mold and siding joints. Use a paintable, flexible caulk rated for exterior use. Never caulk the bottom of the brick mold — this blocks the drainage plane and traps water against the frame. All other joints should be fully sealed.</div>
+        </td><td><textarea data-field="sB_ext_caulk_note" placeholder="Type, joints sealed" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sB_int_caulk_chk"></td><td>
+          <div>Interior caulk</div>
+          <div class="helper-text">Caulk interior casing to wall surface. Paintable latex caulk standard. Provides finished appearance and secondary air seal. Document if interior wall finish is textured — may require touch-up after caulk and paint.</div>
+        </td><td><textarea data-field="sB_int_caulk_note" placeholder="Type, touch-up?" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sB_threshold_trans_chk"></td><td>
+          <div>Threshold transition to interior floor</div>
+          <div class="helper-text">The transition between the door threshold and interior flooring must be smooth and code-compliant. ADA maximum is ½ inch. If flooring type changes at the door (tile to hardwood, hardwood to carpet), specify the transition strip type and material. Coordinate with flooring contractor if work is ongoing.</div>
+        </td><td><textarea data-field="sB_threshold_trans_note" placeholder="Strip type, ADA?" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sB_smart_lock_chk"></td><td>
+          <div>Smart lock installation and setup</div>
+          <div class="helper-text">If a smart lock is specified, install per manufacturer instructions. Verify door thickness compatibility (most smart locks require 1-3/8 to 1-3/4 inch door thickness). WiFi locks need proximity to a router or hub. Test all entry methods (code, key, app) before leaving.</div>
+        </td><td><textarea data-field="sB_smart_lock_note" placeholder="Brand, WiFi test" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sB_siding_repair_chk"></td><td>
+          <div>Siding repair at door opening (if full-frame replacement disturbs siding)</div>
+          <div class="helper-text">Full-frame replacement on vinyl or fiber cement siding often disturbs the surrounding siding courses. Document scope of siding repair or replacement needed. Matching existing siding may require sourcing compatible material — document siding brand and profile if known.</div>
+        </td><td><textarea data-field="sB_siding_repair_note" placeholder="Extent, match/replace" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div id="scope_b_extras"></div>
+    <button class="add-item-btn" onclick="addScopeRow('sB','scope_b_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+  </div></div>
+  <div class="ai-note"><strong>🤖 AI Processing Note:</strong> Rough opening repair scope is conditional on frame/sill condition from Section 4. Sill pan installation is a mandatory line item whenever any door frame is removed — the AI will flag if unchecked. Smart lock installation triggers prep verification scope items. Siding repair scope is triggered when full-frame replacement is indicated.</div>
+</div>
+
+<!-- ===== SCOPE C: PATIO / FRENCH DOORS ===== -->
+<div class="section-block" id="sC" data-section="sC">
+  <div class="section-header"><div class="section-number">C</div><h2 class="section-title">Scope C — Patio &amp; French Door Installation</h2></div>
+  <div class="field-group"><div class="field-group-header">C. Patio / French Door Installation — Scope Items</div><div class="field-group-body">
+    <div class="helper-text" style="display:block;margin-bottom:8px;">Check items that apply to sliding patio doors, hinged patio doors, or French door (double-door) installations. These door types have unique scope items related to tracks, rollers, astragals, multi-point locks, and screen systems.</div>
+    <div class="table-scroll">
+    <table class="scope-table">
+      <thead><tr><th style="width:30px;">✓</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+      <tbody>
+        <tr><td><input type="checkbox" data-field="sC_remove_patio_chk"></td><td>
+          <div>Remove existing patio door, frame, and track</div>
+          <div class="helper-text">Patio door removal exposes the rough opening and sill area. The track area is a common location for water damage and rot due to condensation and wind-driven rain. Document condition of sill framing after removal — this is a frequent hidden scope change.</div>
+        </td><td><textarea data-field="sC_remove_patio_note" placeholder="Track, sill cond" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sC_inspect_ro_chk"></td><td>
+          <div>Inspect and repair rough opening (including sill framing)</div>
+          <div class="helper-text">Patio door sill framing is particularly susceptible to rot from condensation draining into the track. Probe all sill framing before proceeding. Even slight softness indicates rot that must be replaced — installing a heavy patio door on compromised framing causes settlement, binding, and future failure.</div>
+        </td><td><textarea data-field="sC_inspect_ro_note" placeholder="Sill cond, rot?" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sC_sill_pan_chk"></td><td>
+          <div>Sill pan flashing (critical for water management)</div>
+          <div class="helper-text">Sill pan under patio door is even more critical than on entry doors because sliding door tracks sit low and accumulate water. A formed metal sill pan with weep holes is the standard approach. Must integrate with the WRB and drain water to the exterior. Document method used.</div>
+        </td><td><textarea data-field="sC_sill_pan_note" placeholder="Type, weep, WRB" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sC_set_frame_track_chk"></td><td>
+          <div>Set new door frame and track (level, plumb, square)</div>
+          <div class="helper-text">The track must be perfectly level for proper sliding door operation. A track that isn't level causes uneven roller wear and seal failure over time. Shim and level before fastening. For French doors, both vertical jambs must be plumb and parallel for the astragal seal to work properly.</div>
+        </td><td><textarea data-field="sC_set_frame_note" placeholder="Level, shim, plumb" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sC_panels_rollers_chk"></td><td>
+          <div>Install door panels and rollers (sliding) or hinges (French)</div>
+          <div class="helper-text">Sliding panels must be properly set on the track with rollers fully seated. Roller height adjustment is critical for smooth operation and proper seal. Heavy patio doors (especially multi-panel units) require lift-and-slide hardware. Document roller brand and configuration if specified.</div>
+        </td><td><textarea data-field="sC_panels_rollers_note" placeholder="Panel, roller type" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sC_roller_adjust_chk"></td><td>
+          <div>Adjust roller height and alignment (sliding patio doors)</div>
+          <div class="helper-text">Roller height adjustment sets the door height in the track and determines how well the door seals when closed. Too low and the door drags; too high and it won't seal. Adjust until the door operates smoothly and the seal compresses evenly all around. Test multiple times.</div>
+        </td><td><textarea data-field="sC_roller_adjust_note" placeholder="Height, op test" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sC_multipoint_lock_chk"></td><td>
+          <div>Install multi-point locking hardware</div>
+          <div class="helper-text">French doors and hinged patio doors typically use multi-point locking systems that secure the door at the top, middle, and bottom with a single lever throw. All lock points must engage properly and smoothly. Test operation thoroughly — multi-point locks are complex and require precise alignment.</div>
+        </td><td><textarea data-field="sC_multipoint_lock_note" placeholder="Brand, points" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sC_astragal_chk"></td><td>
+          <div>French door astragal adjustment</div>
+          <div class="helper-text">The astragal seals between the active and inactive leaf of a French door. Proper adjustment creates a continuous seal with no gaps. Both automatic and manual astragal configurations available. Automatic drop astragals provide better sealing in Utah's wind-driven conditions. Document type specified.</div>
+        </td><td><textarea data-field="sC_astragal_note" placeholder="Auto-drop/manual" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sC_screen_chk"></td><td>
+          <div>Screen door installation</div>
+          <div class="helper-text">Screen door type must be compatible with the door type and swing direction. Retractable screens are preferred for patio and French doors — they don't block the view when not in use. Sliding screen doors for sliding patio doors. Verify screen operation and latch function.</div>
+        </td><td><textarea data-field="sC_screen_note" placeholder="Type, op test" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sC_threshold_sill_chk"></td><td>
+          <div>Threshold and sill adjustment</div>
+          <div class="helper-text">Patio door thresholds must seal against the bottom of the door panel when closed. Adjustable thresholds allow fine-tuning after installation and are strongly recommended. Check for ADA compliance if required (½ inch max). Weep holes in the track must remain clear — document cleaning procedure for homeowner.</div>
+        </td><td><textarea data-field="sC_threshold_sill_note" placeholder="Adjust, ADA?" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sC_trim_chk"></td><td>
+          <div>Interior and exterior trim / casing</div>
+          <div class="helper-text">Interior and exterior trim for patio and French doors follows the same principles as entry doors. Exterior brick mold and drip cap for water management. Interior casing to match existing profile. Specify all trim materials and finishes.</div>
+        </td><td><textarea data-field="sC_trim_note" placeholder="Profile, finish" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sC_weatherstrip_verify_chk"></td><td>
+          <div>Weatherstripping verification (no drafts, continuous seal)</div>
+          <div class="helper-text">After all adjustments are complete, verify the complete seal: no daylight visible around the closed door or between the door panels, no draft felt. Test with a flashlight from outside after dark. Utah's wind-driven conditions make a complete patio door seal especially important — leaking patio doors are a significant heat loss source in winter.</div>
+        </td><td><textarea data-field="sC_weatherstrip_note" placeholder="Gaps found/fixed" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div id="scope_c_extras"></div>
+    <button class="add-item-btn" onclick="addScopeRow('sC','scope_c_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+  </div></div>
+  <div class="ai-note"><strong>🤖 AI Processing Note:</strong> Roller adjustment and multi-point lock operation are quality verification scope items — both must be checked. If patio door sill rot is found during rough opening inspection, it triggers framing repair scope before sill pan installation. Retractable screen vs. sliding screen selection affects material specification in the bid scope.</div>
+</div>
+
+<!-- ===== SCOPE D: STORM DOOR INSTALLATION ===== -->
+<div class="section-block" id="sD" data-section="sD">
+  <div class="section-header"><div class="section-number">D</div><h2 class="section-title">Scope D — Storm Door Installation</h2></div>
+  <div class="field-group"><div class="field-group-header">D. Storm Door Installation — Scope Items</div><div class="field-group-body">
+    <div class="helper-text" style="display:block;margin-bottom:8px;">Storm doors add an additional layer of weather protection, energy efficiency, and security. Check all applicable scope items. Note that storm door installation is typically done after the entry door is in place and may require compatibility verification with the entry door type.</div>
+    <div class="table-scroll">
+    <table class="scope-table">
+      <thead><tr><th style="width:30px;">✓</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+      <tbody>
+        <tr><td><input type="checkbox" data-field="sD_measure_chk"></td><td>
+          <div>Measure existing entry door opening for storm door</div>
+          <div class="helper-text">Storm doors mount to the entry door frame (brick mold or exterior casing). Measure the door opening between brick mold edges — not the rough opening. Standard storm doors are 32 or 36 inches. Verify that installing a storm door won't void the entry door manufacturer's warranty — some manufacturers have restrictions.</div>
+        </td><td><textarea data-field="sD_measure_note" placeholder="Width, BM-to-BM" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sD_door_selection_chk"></td><td>
+          <div>Storm door selection (full view, ventilating, retractable screen)</div>
+          <div class="helper-text">Full-view storm doors maximize light and visibility. Ventilating storm doors have interchangeable glass and screen panels (seasonal swap). Retractable screen models are most convenient. Heavy-duty models with triple hinges are recommended for Utah's canyon winds. Specify type, brand, and model.</div>
+        </td><td><textarea data-field="sD_door_selection_note" placeholder="Type, brand, HD?" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sD_hinge_select_chk"></td><td>
+          <div>Hinge selection (heavy-duty for Utah wind conditions)</div>
+          <div class="helper-text">Utah's canyon winds (particularly in Wasatch Front communities) can catch an open storm door and bend the door or damage the hinge system. Heavy-duty storm doors with reinforced hinge systems and pneumatic closers rated for the door weight are strongly recommended. Document door exposure conditions here.</div>
+        </td><td><textarea data-field="sD_hinge_select_note" placeholder="Hinge, closer rtg" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sD_mount_frame_chk"></td><td>
+          <div>Mount storm door frame (drill into brick/siding/frame)</div>
+          <div class="helper-text">Storm door frame mounts to the entry door's exterior brick mold or casing. For brick veneer entries, masonry anchors are required. For vinyl siding, blocking may be required behind the siding for solid fastening. Document mounting surface type and any special fastening requirements.</div>
+        </td><td><textarea data-field="sD_mount_frame_note" placeholder="Surface, anchors?" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sD_install_hardware_chk"></td><td>
+          <div>Install storm door and hardware</div>
+          <div class="helper-text">Hang storm door on frame, install closer, chain assembly (if included), and handle/latch. Verify door hangs plumb and operates smoothly. Closer tension should be set to close the door firmly but not slam. Chain prevents door from opening too wide and stressing the hinge system.</div>
+        </td><td><textarea data-field="sD_install_hardware_note" placeholder="Tension, chain" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sD_closer_tension_chk"></td><td>
+          <div>Adjust closer tension</div>
+          <div class="helper-text">Storm door closer tension must be calibrated for the door weight and wind exposure. Too light and the door won't close completely; too heavy and the door slams and stresses hinges. On wind-exposed entries, a wind chain is essential to prevent the door from being caught by gusts and damaged.</div>
+        </td><td><textarea data-field="sD_closer_tension_note" placeholder="Model, chain?" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sD_glass_screen_chk"></td><td>
+          <div>Screen and glass panel operation test</div>
+          <div class="helper-text">For ventilating storm doors, test seasonal swap of glass and screen panels. Panels should insert and lock smoothly. For retractable screens, test full extension and retraction. Verify all latch points engage. Document any binding or misalignment found during testing.</div>
+        </td><td><textarea data-field="sD_glass_screen_note" placeholder="Panel swap, latch" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sD_color_coord_chk"></td><td>
+          <div>Storm door color coordination with entry door</div>
+          <div class="helper-text">Storm door frame color should coordinate with the entry door or trim color. Document color selection and verify HOA approval if applicable. Factory finish on storm door frame should complement (not compete with) the entry door finish.</div>
+        </td><td><textarea data-field="sD_color_coord_note" placeholder="Color, HOA OK?" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sD_handle_compat_chk"></td><td>
+          <div>Storm door handle and lock compatibility with entry door</div>
+          <div class="helper-text">The storm door handle and latch must not interfere with the entry door hardware. Some storm door handle positions conflict with entry door handlesets. Test that both doors can be operated independently. Document any conflicts found during installation.</div>
+        </td><td><textarea data-field="sD_handle_compat_note" placeholder="Clearance, align" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sD_drip_cap_chk"></td><td>
+          <div>Storm door drip cap and weatherstripping (complete weather seal)</div>
+          <div class="helper-text">Storm door frame includes drip cap at the top and weatherstripping on all four sides. Verify complete seal after installation — no daylight gaps. Drip cap at head must overlap the entry door casing and direct water away from the opening. Seal caulk at sides and head of storm door frame.</div>
+        </td><td><textarea data-field="sD_drip_cap_note" placeholder="Cap, seal, caulk" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div id="scope_d_extras"></div>
+    <button class="add-item-btn" onclick="addScopeRow('sD','scope_d_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+  </div></div>
+  <div class="ai-note"><strong>🤖 AI Processing Note:</strong> Wind exposure level from Section 3 drives heavy-duty closer and wind chain scope items. Masonry mounting surface triggers masonry anchor specification. Warranty compatibility check with entry door manufacturer is flagged when storm door is added to a newly replaced entry door.</div>
+</div>
+
+<!-- ===== SCOPE E: COMPLETION ===== -->
+<div class="section-block" id="sE" data-section="sE">
+  <div class="section-header"><div class="section-number">E</div><h2 class="section-title">Scope E — Completion &amp; Closeout</h2></div>
+  <div class="field-group"><div class="field-group-header">E. Completion — Scope Items</div><div class="field-group-body">
+    <div class="helper-text" style="display:block;margin-bottom:8px;">Check all applicable completion and closeout scope items. These are the verification steps that prove the installation meets specification before the project is closed out.</div>
+    <div class="table-scroll">
+    <table class="scope-table">
+      <thead><tr><th style="width:30px;">✓</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+      <tbody>
+        <tr><td><input type="checkbox" data-field="sE_operation_test_chk"></td><td>
+          <div>Final operation test with owner (every door on the project)</div>
+          <div class="helper-text">Walk the owner through each door: open, close, lock deadbolt, test smart lock (if applicable), test screen. Owner should operate each door themselves, not just observe. Document any issues found during final test and confirm they are resolved before sign-off.</div>
+        </td><td><textarea data-field="sE_operation_test_note" placeholder="All doors tested" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sE_weatherstrip_verify_chk"></td><td>
+          <div>Weatherstripping seal verification (no drafts, no daylight)</div>
+          <div class="helper-text">Perform flashlight test on every door: shine a flashlight from outside with interior dark — no light should be visible through any gap when door is closed. Also check with back of hand around door perimeter for draft. This is the single most important performance test. Document results per door.</div>
+        </td><td><textarea data-field="sE_weatherstrip_verify_note" placeholder="Gaps corrected" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sE_glass_clean_chk"></td><td>
+          <div>Glass and hardware cleaning</div>
+          <div class="helper-text">Clean all glass panels, sidelights, and transoms. Remove all protective film from glass, hardware, and frames (new doors ship with film). Polish hardware. This step matters — the first impression the homeowner has of the new door is how it looks at completion.</div>
+        </td><td><textarea data-field="sE_glass_clean_note" placeholder="Film off, cleaned" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sE_debris_chk"></td><td>
+          <div>Debris removal and site cleanup</div>
+          <div class="helper-text">Remove all old door units, packaging, cutoffs, and debris. Vacuum interior around door areas. Leave the project site in move-in condition. Old doors (especially solid wood or iron) are heavy — document disposal plan.</div>
+        </td><td><textarea data-field="sE_debris_note" placeholder="Disposal, cleanup" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sE_finish_touchup_chk"></td><td>
+          <div>Finish touch-up (paint, stain, or caulk)</div>
+          <div class="helper-text">Touch up any paint or stain on trim, casing, or adjacent surfaces disturbed during installation. Fill and caulk any nail holes in trim. If new trim profile doesn't match existing wall paint, document paint touch-up scope. For wood doors, apply first coat of exterior finish if not factory finished.</div>
+        </td><td><textarea data-field="sE_finish_touchup_note" placeholder="Touch-up areas" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sE_warranty_reg_chk"></td><td>
+          <div>Manufacturer warranty registration (door, glass, hardware)</div>
+          <div class="helper-text">Most door manufacturers require registration within 30 days of installation for warranty to be valid. Register door unit, glass package, and hardware separately if required. Keep U-factor labels from glass for potential energy code inspection. Document warranty terms: door frame, slab, glass unit, hardware, finish.</div>
+        </td><td><textarea data-field="sE_warranty_reg_note" placeholder="Registered, terms" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sE_maintenance_chk"></td><td>
+          <div>Maintenance instructions provided to owner</div>
+          <div class="helper-text">Wood doors: exterior refinishing schedule (south/west exposure: every 1–2 years; north/east: every 3–5 years). All doors: hardware lubrication schedule, weatherstripping inspection, threshold adjustment procedure. Patio doors: track cleaning and roller lubrication. Provide written instructions.</div>
+        </td><td><textarea data-field="sE_maintenance_note" placeholder="Schedule, lube" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sE_energy_docs_chk"></td><td>
+          <div>Energy code documentation (retain U-factor label)</div>
+          <div class="helper-text">Retain the U-factor certification label from each door unit for potential building department inspection and Energy Star documentation. File with project records. Utah IECC requires U-factor ≤ 0.30 for exterior doors — document compliance for each door installed.</div>
+        </td><td><textarea data-field="sE_energy_docs_note" placeholder="Label retained" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+        <tr><td><input type="checkbox" data-field="sE_photos_chk"></td><td>
+          <div>Before and after photos (exterior and interior — every door)</div>
+          <div class="helper-text">Document before photos showing existing door condition, rough opening after removal, any rot or damage found, and finished installation from both interior and exterior. Photos provide project documentation, support warranty claims, and demonstrate workmanship quality.</div>
+        </td><td><textarea data-field="sE_photos_note" placeholder="Before/after done" rows="1" oninput="autoGrow({target:this})" style="min-height:52px;overflow:hidden;"></textarea></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div id="scope_e_extras"></div>
+    <button class="add-item-btn" onclick="addScopeRow('sE','scope_e_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+  </div></div>
+  <div class="ai-note"><strong>🤖 AI Processing Note:</strong> Weatherstripping verification and final operation test are mandatory closeout items — the AI will flag if these are not checked. Warranty registration drives the 30-day post-installation timeline. Energy code documentation scope is triggered when glass-in-door is specified. Maintenance instructions are calibrated to the door material specified.</div>
+</div>
+
+<!-- ===== SECTION 5: RESPONSIBILITY MATRIX ===== -->
+<div class="section-block" id="s05" data-section="s05">
+  <div class="section-header"><div class="section-number">5</div><h2 class="section-title">Responsibility Allocation Matrix</h2></div>
+  <div class="field-group"><div class="field-group-header">Who Is Responsible for Each Item?</div><div class="field-group-body">
+    <div class="helper-text" style="display:block;margin-bottom:8px;">For each responsibility item, mark Contractor, Owner, or Shared. This matrix prevents disputes about who procures materials, who coordinates with other trades, and who is responsible for ancillary work. Unchecked items will appear as TBD in the bid scope.</div>
+    <div class="table-scroll">
+    <table class="resp-table">
+      <thead><tr><th>Responsibility</th><th>Contractor</th><th>Owner</th><th>Shared</th></tr></thead>
+      <tbody>
+        <tr><td>
+          <div>Door style and material selection</div>
+          <div class="helper-text">Who makes the final decision on door brand, style, and material? Owner typically selects; contractor advises.</div>
+        </td><td><input type="radio" name="resp_door_style" value="contractor" data-field="resp_door_style"></td><td><input type="radio" name="resp_door_style" value="owner" data-field="resp_door_style"></td><td><input type="radio" name="resp_door_style" value="shared" data-field="resp_door_style"></td></tr>
+        <tr><td>
+          <div>Hardware and finish selection</div>
+          <div class="helper-text">Who selects handleset, deadbolt, hinge finish, and door color? If owner-supplied hardware, document grade and confirm compatibility before ordering door.</div>
+        </td><td><input type="radio" name="resp_hardware_select" value="contractor" data-field="resp_hardware_select"></td><td><input type="radio" name="resp_hardware_select" value="owner" data-field="resp_hardware_select"></td><td><input type="radio" name="resp_hardware_select" value="shared" data-field="resp_hardware_select"></td></tr>
+        <tr><td>
+          <div>Glass type selection</div>
+          <div class="helper-text">Who specifies the glass package — Low-E, tempered, privacy, decorative? Glass drives energy performance and cost significantly.</div>
+        </td><td><input type="radio" name="resp_glass_select" value="contractor" data-field="resp_glass_select"></td><td><input type="radio" name="resp_glass_select" value="owner" data-field="resp_glass_select"></td><td><input type="radio" name="resp_glass_select" value="shared" data-field="resp_glass_select"></td></tr>
+        <tr><td>
+          <div>Smart lock selection and initial setup</div>
+          <div class="helper-text">Who selects the smart lock brand and model? Who sets up the app and programs access codes? Both parties often contribute here — contractor installs, owner configures the app.</div>
+        </td><td><input type="radio" name="resp_smart_lock" value="contractor" data-field="resp_smart_lock"></td><td><input type="radio" name="resp_smart_lock" value="owner" data-field="resp_smart_lock"></td><td><input type="radio" name="resp_smart_lock" value="shared" data-field="resp_smart_lock"></td></tr>
+        <tr><td>
+          <div>Door manufacturer procurement (ordering)</div>
+          <div class="helper-text">Who places the order and coordinates lead time? If owner-supplied door, contractor must verify dimensions and condition on delivery. Owner-supplied materials shift responsibility for specification errors to the owner.</div>
+        </td><td><input type="radio" name="resp_door_order" value="contractor" data-field="resp_door_order"></td><td><input type="radio" name="resp_door_order" value="owner" data-field="resp_door_order"></td><td><input type="radio" name="resp_door_order" value="shared" data-field="resp_door_order"></td></tr>
+        <tr><td>
+          <div>Hardware procurement</div>
+          <div class="helper-text">Who purchases the handleset, deadbolt, and hinges? Owner-supplied hardware must be grade-verified before installation. Contractor-supplied hardware ensures compatibility and warranty coverage.</div>
+        </td><td><input type="radio" name="resp_hardware_proc" value="contractor" data-field="resp_hardware_proc"></td><td><input type="radio" name="resp_hardware_proc" value="owner" data-field="resp_hardware_proc"></td><td><input type="radio" name="resp_hardware_proc" value="shared" data-field="resp_hardware_proc"></td></tr>
+        <tr><td>
+          <div>Interior trim procurement and installation</div>
+          <div class="helper-text">Who supplies and installs interior casing? If owner has existing trim stock to match, who installs? Trim installation often falls at the end of a project — document clearly to prevent delays.</div>
+        </td><td><input type="radio" name="resp_int_trim" value="contractor" data-field="resp_int_trim"></td><td><input type="radio" name="resp_int_trim" value="owner" data-field="resp_int_trim"></td><td><input type="radio" name="resp_int_trim" value="shared" data-field="resp_int_trim"></td></tr>
+        <tr><td>
+          <div>Exterior paint or stain (if wood door, field-applied)</div>
+          <div class="helper-text">If a wood door is specified and requires field painting or staining (rather than factory-finished), who applies it? Factory-finishing before installation is preferred — field finish after install requires careful masking and affects trim and siding.</div>
+        </td><td><input type="radio" name="resp_ext_finish" value="contractor" data-field="resp_ext_finish"></td><td><input type="radio" name="resp_ext_finish" value="owner" data-field="resp_ext_finish"></td><td><input type="radio" name="resp_ext_finish" value="shared" data-field="resp_ext_finish"></td></tr>
+        <tr><td>
+          <div>Interior painting / staining (if not factory-finished)</div>
+          <div class="helper-text">Interior face of wood doors and new trim casing often require painting after installation. Who is responsible? If owner is doing their own painting, confirm schedule — contractor may need to leave trim unpainted for owner's painter.</div>
+        </td><td><input type="radio" name="resp_int_paint" value="contractor" data-field="resp_int_paint"></td><td><input type="radio" name="resp_int_paint" value="owner" data-field="resp_int_paint"></td><td><input type="radio" name="resp_int_paint" value="shared" data-field="resp_int_paint"></td></tr>
+        <tr><td>
+          <div>HOA approval (if applicable)</div>
+          <div class="helper-text">Who submits the HOA application? If HOA approval is required, this must be obtained before ordering. Delays in HOA approval delay the entire project — document responsibility clearly.</div>
+        </td><td><input type="radio" name="resp_hoa" value="contractor" data-field="resp_hoa"></td><td><input type="radio" name="resp_hoa" value="owner" data-field="resp_hoa"></td><td><input type="radio" name="resp_hoa" value="shared" data-field="resp_hoa"></td></tr>
+        <tr><td>
+          <div>Siding repair at door opening</div>
+          <div class="helper-text">If full-frame replacement disturbs siding, who repairs it? Siding repair may involve a separate subcontractor. Document scope clearly — if not included in this bid, homeowner must arrange separately.</div>
+        </td><td><input type="radio" name="resp_siding" value="contractor" data-field="resp_siding"></td><td><input type="radio" name="resp_siding" value="owner" data-field="resp_siding"></td><td><input type="radio" name="resp_siding" value="shared" data-field="resp_siding"></td></tr>
+        <tr><td>
+          <div>Flooring transition at threshold</div>
+          <div class="helper-text">If the threshold transition strip requires flooring work (tile setting, hardwood cutting, carpet binding), who coordinates? If a flooring contractor is involved, document coordination responsibility.</div>
+        </td><td><input type="radio" name="resp_floor_trans" value="contractor" data-field="resp_floor_trans"></td><td><input type="radio" name="resp_floor_trans" value="owner" data-field="resp_floor_trans"></td><td><input type="radio" name="resp_floor_trans" value="shared" data-field="resp_floor_trans"></td></tr>
+        <tr><td>
+          <div>Permit application (if structural change required)</div>
+          <div class="helper-text">If enlarging an opening or structural modification is included in scope, who pulls the permit? Contractor is typically the permit applicant — document permit fee responsibility.</div>
+        </td><td><input type="radio" name="resp_permit" value="contractor" data-field="resp_permit"></td><td><input type="radio" name="resp_permit" value="owner" data-field="resp_permit"></td><td><input type="radio" name="resp_permit" value="shared" data-field="resp_permit"></td></tr>
+        <tr><td>
+          <div>Exterior finish maintenance (ongoing — especially wood doors)</div>
+          <div class="helper-text">After project completion, wood doors on south/west exposures need refinishing every 1–2 years. This is owner responsibility after delivery. Document maintenance expectations clearly — premature finish failure due to owner neglect is not a warranty item.</div>
+        </td><td><input type="radio" name="resp_ext_maint" value="contractor" data-field="resp_ext_maint"></td><td><input type="radio" name="resp_ext_maint" value="owner" data-field="resp_ext_maint"></td><td><input type="radio" name="resp_ext_maint" value="shared" data-field="resp_ext_maint"></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div id="s05_resp_extras"></div>
+    <button class="add-item-btn" onclick="addRespRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Responsibility Item</button>
+  </div></div>
+  <div class="ai-note"><strong>🤖 AI Processing Note:</strong> Owner-supplied materials shift responsibility language in the bid scope — the AI adds clauses about dimension verification at delivery and grade confirmation. HOA approval responsibility determines scheduling logic in the scope. Exterior maintenance responsibility drives the warranty scope language for wood doors.</div>
+</div>
+
+<!-- ===== SECTION 6: SCOPE CLARITY GRID ===== -->
+<div class="section-block" id="s06" data-section="s06">
+  <div class="section-header"><div class="section-number">6</div><h2 class="section-title">Scope Clarity Grid</h2></div>
+  <div class="field-group"><div class="field-group-header">Included / Excluded / Owner-Supplied / Change Order Items</div><div class="field-group-body">
+    <div class="helper-text" style="display:block;margin-bottom:8px;">For each line item, mark whether it is Included in this contractor's scope, Excluded (not in scope), Owner-supplied (owner provides materials, contractor installs), or a Change Order item (requires separate pricing). This grid drives the exclusion language in the bid scope and prevents disputes.</div>
+    <div class="table-scroll">
+    <table class="clarity-table">
+      <thead><tr><th style="min-width:220px;">Scope Item</th><th style="min-width:60px;">Incl.</th><th style="min-width:60px;">Excl.</th><th style="min-width:70px;">Owner</th><th style="min-width:60px;">C.O.</th></tr></thead>
+      <tbody>
+        <tr><td>
+          <div>Door unit(s) supply (brand, style, material, glass)</div>
+          <div class="helper-text">Who supplies the door? Contractor typically provides and installs — marks the specification for the bid. If owner-supplied, contractor must verify dimensions and condition on delivery.</div>
+        </td><td><input type="checkbox" data-field="cl_door_supply_incl"></td><td><input type="checkbox" data-field="cl_door_supply_excl"></td><td><input type="checkbox" data-field="cl_door_supply_owner"></td><td><input type="checkbox" data-field="cl_door_supply_co"></td></tr>
+        <tr><td>
+          <div>Hardware supply (handleset, deadbolt, hinges)</div>
+          <div class="helper-text">Hardware supplied by contractor or owner? If owner, confirm grade and compatibility with door before installation begins.</div>
+        </td><td><input type="checkbox" data-field="cl_hardware_incl"></td><td><input type="checkbox" data-field="cl_hardware_excl"></td><td><input type="checkbox" data-field="cl_hardware_owner"></td><td><input type="checkbox" data-field="cl_hardware_co"></td></tr>
+        <tr><td>
+          <div>Smart lock (supply and setup)</div>
+          <div class="helper-text">Smart lock supplied and installed by contractor, or owner-supplied and contractor installs? App configuration is typically owner's responsibility.</div>
+        </td><td><input type="checkbox" data-field="cl_smartlock_incl"></td><td><input type="checkbox" data-field="cl_smartlock_excl"></td><td><input type="checkbox" data-field="cl_smartlock_owner"></td><td><input type="checkbox" data-field="cl_smartlock_co"></td></tr>
+        <tr><td>
+          <div>Frame and threshold</div>
+          <div class="helper-text">New pre-hung door unit includes frame. Separate threshold if owner selects premium or ADA-compliant option.</div>
+        </td><td><input type="checkbox" data-field="cl_frame_incl"></td><td><input type="checkbox" data-field="cl_frame_excl"></td><td><input type="checkbox" data-field="cl_frame_owner"></td><td><input type="checkbox" data-field="cl_frame_co"></td></tr>
+        <tr><td>
+          <div>Sill pan flashing</div>
+          <div class="helper-text">Sill pan should always be included — it is the most critical water management detail. If not included, document exclusion explicitly and require homeowner sign-off acknowledging the risk.</div>
+        </td><td><input type="checkbox" data-field="cl_sill_pan_incl"></td><td><input type="checkbox" data-field="cl_sill_pan_excl"></td><td><input type="checkbox" data-field="cl_sill_pan_owner"></td><td><input type="checkbox" data-field="cl_sill_pan_co"></td></tr>
+        <tr><td>
+          <div>Installation labor</div>
+          <div class="helper-text">All door removal, rough opening preparation, and installation labor.</div>
+        </td><td><input type="checkbox" data-field="cl_labor_incl"></td><td><input type="checkbox" data-field="cl_labor_excl"></td><td><input type="checkbox" data-field="cl_labor_owner"></td><td><input type="checkbox" data-field="cl_labor_co"></td></tr>
+        <tr><td>
+          <div>Insulation around frame (foam)</div>
+          <div class="helper-text">Low-expansion foam insulation around frame perimeter. Should always be included — critical for air sealing in Utah's temperature extremes.</div>
+        </td><td><input type="checkbox" data-field="cl_insulation_incl"></td><td><input type="checkbox" data-field="cl_insulation_excl"></td><td><input type="checkbox" data-field="cl_insulation_owner"></td><td><input type="checkbox" data-field="cl_insulation_co"></td></tr>
+        <tr><td>
+          <div>Interior trim / casing</div>
+          <div class="helper-text">New interior casing both sides. May be separate scope if homeowner is repainting entire room and wants to paint casing first.</div>
+        </td><td><input type="checkbox" data-field="cl_int_trim_incl"></td><td><input type="checkbox" data-field="cl_int_trim_excl"></td><td><input type="checkbox" data-field="cl_int_trim_owner"></td><td><input type="checkbox" data-field="cl_int_trim_co"></td></tr>
+        <tr><td>
+          <div>Exterior trim / brick mold</div>
+          <div class="helper-text">New brick mold and exterior casing. Should match siding type and include drip cap.</div>
+        </td><td><input type="checkbox" data-field="cl_ext_trim_incl"></td><td><input type="checkbox" data-field="cl_ext_trim_excl"></td><td><input type="checkbox" data-field="cl_ext_trim_owner"></td><td><input type="checkbox" data-field="cl_ext_trim_co"></td></tr>
+        <tr><td>
+          <div>Interior and exterior caulk</div>
+          <div class="helper-text">All exterior caulk at brick mold and siding joints (not bottom — drainage plane). Interior caulk at casing to wall.</div>
+        </td><td><input type="checkbox" data-field="cl_caulk_incl"></td><td><input type="checkbox" data-field="cl_caulk_excl"></td><td><input type="checkbox" data-field="cl_caulk_owner"></td><td><input type="checkbox" data-field="cl_caulk_co"></td></tr>
+        <tr><td>
+          <div>Weatherstripping</div>
+          <div class="helper-text">Weatherstripping included as part of pre-hung unit and supplemented as needed. Compression or magnetic.</div>
+        </td><td><input type="checkbox" data-field="cl_weatherstrip_incl"></td><td><input type="checkbox" data-field="cl_weatherstrip_excl"></td><td><input type="checkbox" data-field="cl_weatherstrip_owner"></td><td><input type="checkbox" data-field="cl_weatherstrip_co"></td></tr>
+        <tr><td>
+          <div>Door sweep (bottom seal)</div>
+          <div class="helper-text">Door sweep completes bottom seal. Automatic drop seal preferred for Utah conditions.</div>
+        </td><td><input type="checkbox" data-field="cl_sweep_incl"></td><td><input type="checkbox" data-field="cl_sweep_excl"></td><td><input type="checkbox" data-field="cl_sweep_owner"></td><td><input type="checkbox" data-field="cl_sweep_co"></td></tr>
+        <tr><td>
+          <div>Screen door (patio doors)</div>
+          <div class="helper-text">Sliding screen or retractable screen for patio door. Specify type — retractable preferred.</div>
+        </td><td><input type="checkbox" data-field="cl_screen_incl"></td><td><input type="checkbox" data-field="cl_screen_excl"></td><td><input type="checkbox" data-field="cl_screen_owner"></td><td><input type="checkbox" data-field="cl_screen_co"></td></tr>
+        <tr><td>
+          <div>Storm door (supply and install)</div>
+          <div class="helper-text">Storm door for entry door. If included, specify type and brand separately in Scope D.</div>
+        </td><td><input type="checkbox" data-field="cl_storm_incl"></td><td><input type="checkbox" data-field="cl_storm_excl"></td><td><input type="checkbox" data-field="cl_storm_owner"></td><td><input type="checkbox" data-field="cl_storm_co"></td></tr>
+        <tr><td>
+          <div>Sidelight and transom units</div>
+          <div class="helper-text">Sidelight and transom specification and installation. If adding where none existed, structural work is an additional scope item.</div>
+        </td><td><input type="checkbox" data-field="cl_sidelight_incl"></td><td><input type="checkbox" data-field="cl_sidelight_excl"></td><td><input type="checkbox" data-field="cl_sidelight_owner"></td><td><input type="checkbox" data-field="cl_sidelight_co"></td></tr>
+        <tr><td>
+          <div>Old door disposal</div>
+          <div class="helper-text">Removal and disposal of existing doors, frames, and hardware. Heavy iron or solid wood doors require special handling.</div>
+        </td><td><input type="checkbox" data-field="cl_disposal_incl"></td><td><input type="checkbox" data-field="cl_disposal_excl"></td><td><input type="checkbox" data-field="cl_disposal_owner"></td><td><input type="checkbox" data-field="cl_disposal_co"></td></tr>
+        <tr><td>
+          <div>Lead-safe practices (pre-1978 homes)</div>
+          <div class="helper-text">EPA RRP-certified renovator and lead-safe work practices. Required by federal law for pre-1978 homes. Never exclude if year built is before 1978.</div>
+        </td><td><input type="checkbox" data-field="cl_leadsafe_incl"></td><td><input type="checkbox" data-field="cl_leadsafe_excl"></td><td><input type="checkbox" data-field="cl_leadsafe_owner"></td><td><input type="checkbox" data-field="cl_leadsafe_co"></td></tr>
+        <tr><td>
+          <div>Rough opening repair (framing, rot replacement)</div>
+          <div class="helper-text">Repair of damaged framing in the rough opening. Often a change order item — condition is unknown until existing door is removed.</div>
+        </td><td><input type="checkbox" data-field="cl_ro_repair_incl"></td><td><input type="checkbox" data-field="cl_ro_repair_excl"></td><td><input type="checkbox" data-field="cl_ro_repair_owner"></td><td><input type="checkbox" data-field="cl_ro_repair_co"></td></tr>
+        <tr><td>
+          <div>Structural header (if enlarging or adding opening)</div>
+          <div class="helper-text">Engineering and installation of structural header for modified or new opening. Requires permit and engineering drawings. Significant cost driver — scope as separate line item.</div>
+        </td><td><input type="checkbox" data-field="cl_header_incl"></td><td><input type="checkbox" data-field="cl_header_excl"></td><td><input type="checkbox" data-field="cl_header_owner"></td><td><input type="checkbox" data-field="cl_header_co"></td></tr>
+        <tr><td>
+          <div>Painting / staining (factory or field finish)</div>
+          <div class="helper-text">Interior and exterior finish for door, trim, and casing. Factory-finished preferred — document if field-applied finish is in scope.</div>
+        </td><td><input type="checkbox" data-field="cl_painting_incl"></td><td><input type="checkbox" data-field="cl_painting_excl"></td><td><input type="checkbox" data-field="cl_painting_owner"></td><td><input type="checkbox" data-field="cl_painting_co"></td></tr>
+        <tr><td>
+          <div>Siding repair at door opening</div>
+          <div class="helper-text">Repair or replacement of siding disturbed by full-frame removal. Often a change order item — scope depends on what is found after removal.</div>
+        </td><td><input type="checkbox" data-field="cl_siding_repair_incl"></td><td><input type="checkbox" data-field="cl_siding_repair_excl"></td><td><input type="checkbox" data-field="cl_siding_repair_owner"></td><td><input type="checkbox" data-field="cl_siding_repair_co"></td></tr>
+        <tr><td>
+          <div>Flooring transition at threshold</div>
+          <div class="helper-text">Transition strip between door threshold and interior flooring. May require separate flooring contractor coordination.</div>
+        </td><td><input type="checkbox" data-field="cl_floor_trans_incl"></td><td><input type="checkbox" data-field="cl_floor_trans_excl"></td><td><input type="checkbox" data-field="cl_floor_trans_owner"></td><td><input type="checkbox" data-field="cl_floor_trans_co"></td></tr>
+        <tr><td>
+          <div>Iron or decorative entry door (custom design, security glass)</div>
+          <div class="helper-text">Custom iron or decorative entry door — custom fabrication, longer lead time, premium installation scope. Document design specifications and fabricator.</div>
+        </td><td><input type="checkbox" data-field="cl_iron_incl"></td><td><input type="checkbox" data-field="cl_iron_excl"></td><td><input type="checkbox" data-field="cl_iron_owner"></td><td><input type="checkbox" data-field="cl_iron_co"></td></tr>
+        <tr><td>
+          <div>ADA-compliant threshold modification</div>
+          <div class="helper-text">Modification of threshold and floor transition for ADA compliance (½ inch max height). May require subfloor adjustment.</div>
+        </td><td><input type="checkbox" data-field="cl_ada_incl"></td><td><input type="checkbox" data-field="cl_ada_excl"></td><td><input type="checkbox" data-field="cl_ada_owner"></td><td><input type="checkbox" data-field="cl_ada_co"></td></tr>
+        <tr><td>
+          <div>Permit (if structural change required)</div>
+          <div class="helper-text">Building permit for structural modifications. Contractor typically pulls the permit — document fee responsibility.</div>
+        </td><td><input type="checkbox" data-field="cl_permit_incl"></td><td><input type="checkbox" data-field="cl_permit_excl"></td><td><input type="checkbox" data-field="cl_permit_owner"></td><td><input type="checkbox" data-field="cl_permit_co"></td></tr>
+        <tr><td>
+          <div>Wood door refinishing service (annual or biannual, ongoing)</div>
+          <div class="helper-text">Ongoing exterior refinishing for wood doors — typically owner responsibility after project completion. If contractor offers this as a maintenance service, document pricing.</div>
+        </td><td><input type="checkbox" data-field="cl_refinish_incl"></td><td><input type="checkbox" data-field="cl_refinish_excl"></td><td><input type="checkbox" data-field="cl_refinish_owner"></td><td><input type="checkbox" data-field="cl_refinish_co"></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div id="s06_clarity_extras"></div>
+    <button class="add-item-btn" onclick="addClarityRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Clarity Item</button>
+  </div></div>
+  <div class="ai-note"><strong>🤖 AI Processing Note:</strong> All Excluded items generate explicit exclusion language in the bid scope. All C.O. items generate change-order-pending language. If sill pan is marked Excluded, the AI inserts a risk disclosure statement. If lead-safe is Excluded on a pre-1978 home, the AI inserts a legal notice requiring signed owner acknowledgment.</div>
+</div>
+
+<!-- ===== SECTION 7: UTAH COMPLIANCE AWARENESS ===== -->
+<div class="section-block" id="s07" data-section="s07">
+  <div class="section-header"><div class="section-number">7</div><h2 class="section-title">Utah Compliance Awareness</h2></div>
+  <div class="field-group"><div class="field-group-header">Utah Code, Licensing &amp; Compliance Reference</div><div class="field-group-body">
+    <div class="helper-text" style="display:block;margin-bottom:8px;">This section documents Utah-specific compliance considerations for exterior door installation. It is an educational reference — not legal advice. Document the project's compliance approach for each applicable item.</div>
+    <div class="table-scroll">
+    <table class="compliance-table">
+      <thead><tr><th style="min-width:180px;">Compliance Item</th><th>Project Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Licensing — R100 / S220</td><td>
+          <div class="helper-text">Door installation typically requires R100 (Residential Contractor) or S220 (Carpentry) license. Structural changes (enlarging openings) require engineering and appropriate structural license. Confirm license type covers all scope items in this project.</div>
+          <textarea data-field="comp_licensing" placeholder="License type held, structural work requires additional licensing?" rows="2" oninput="autoGrow({target:this})" style="min-height:40px;"></textarea>
+        </td></tr>
+        <tr><td>Energy Code — IECC U-factor</td><td>
+          <div class="helper-text">Utah IECC requires U-factor ≤ 0.30 for opaque exterior doors and 0.30–0.32 for doors with glass. Verify the specified door meets this requirement. Energy Star certified doors meet or exceed these requirements. Retain U-factor labels for inspection documentation.</div>
+          <textarea data-field="comp_energy_code" placeholder="Door U-factor, Energy Star certified?, label retention plan" rows="2" oninput="autoGrow({target:this})" style="min-height:40px;"></textarea>
+        </td></tr>
+        <tr><td>Lead Paint — Pre-1978 (EPA RRP)</td><td>
+          <div class="helper-text">Federal law requires EPA RRP-certified renovator practices on homes built before 1978. Door frame removal is a renovation activity. Document certified renovator on site, containment method, and disposal procedures. Violation fines can exceed $37,500 per violation.</div>
+          <textarea data-field="comp_lead_paint" placeholder="Year built, RRP cert held by installer, testing done?" rows="2" oninput="autoGrow({target:this})" style="min-height:40px;"></textarea>
+        </td></tr>
+        <tr><td>Threshold Height — ADA</td><td>
+          <div class="helper-text">ADA thresholds must be no higher than ½ inch. Standard thresholds are often 3/4 inch. If ADA compliance is required (aging-in-place, accessibility), specify ADA-compliant threshold and verify installation. May require subfloor modification for flush transition.</div>
+          <textarea data-field="comp_ada" placeholder="ADA required? Threshold height specified, subfloor modification needed?" rows="2" oninput="autoGrow({target:this})" style="min-height:40px;"></textarea>
+        </td></tr>
+        <tr><td>UV / Finish — South/West Exposure</td><td>
+          <div class="helper-text">Utah's altitude intensifies UV exposure significantly — equivalent to 2,000 feet more UV than coastal locations at the same latitude. South and west-facing entries: factory-finished fiberglass or steel strongly recommended. Wood doors on south/west exposures: refinish every 1–2 years or finish degradation will void the door warranty.</div>
+          <textarea data-field="comp_uv" placeholder="Exposure direction, material choice rationale, owner informed of maintenance?" rows="2" oninput="autoGrow({target:this})" style="min-height:40px;"></textarea>
+        </td></tr>
+        <tr><td>Sill Pan Flashing — ASTM E2112</td><td>
+          <div class="helper-text">ASTM E2112 governs sill pan installation for exterior doors. A properly installed sill pan laps into the WRB and directs water to the exterior. This is the single most important water management detail in exterior door installation — and the most commonly missed in the field. Document sill pan type and WRB integration method.</div>
+          <textarea data-field="comp_sill_pan" placeholder="Sill pan type, WRB lap detail, drainage direction confirmed" rows="2" oninput="autoGrow({target:this})" style="min-height:40px;"></textarea>
+        </td></tr>
+        <tr><td>Security — Deadbolt Grade &amp; Strike Plate</td><td>
+          <div class="helper-text">ANSI Grade 1 deadbolts and reinforced strike plates with 3-inch screws into framing provide meaningful security upgrade over standard hardware. Security hinges (non-removable pins) required on outswing doors. Document hardware grade and any security upgrade scope here.</div>
+          <textarea data-field="comp_security" placeholder="Deadbolt grade, reinforced strike, security hinges if outswing" rows="2" oninput="autoGrow({target:this})" style="min-height:40px;"></textarea>
+        </td></tr>
+        <tr><td>Permit — Structural Modifications</td><td>
+          <div class="helper-text">Building permit required when: enlarging an existing opening, cutting a new opening, or adding sidelights/transoms that require structural header modification. Standard door replacements (same rough opening size) typically do not require a permit — verify with local building department for each jurisdiction.</div>
+          <textarea data-field="comp_permit" placeholder="Structural change? Permit required, jurisdiction, status" rows="2" oninput="autoGrow({target:this})" style="min-height:40px;"></textarea>
+        </td></tr>
+        <tr><td>HOA Compliance</td><td>
+          <div class="helper-text">HOA approval must be obtained before ordering. Document approval status, any restrictions on color/material/style, and approval document number if available. Proceeding without HOA approval can require costly reversals.</div>
+          <textarea data-field="comp_hoa" placeholder="Approval status, restrictions documented, approval number if obtained" rows="2" oninput="autoGrow({target:this})" style="min-height:40px;"></textarea>
+        </td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div id="s07_comp_extras"></div>
+    <button class="add-item-btn" onclick="addItem('s07_comp_extras','Compliance Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Compliance Note</button>
+  </div></div>
+  <div class="ai-note"><strong>🤖 AI Processing Note:</strong> This section drives compliance language throughout the bid scope. Lead paint flag on pre-1978 homes activates RRP language on every scope item involving frame removal. Permit status determines whether code inspection scope items appear. U-factor documentation drives energy compliance section of the bid scope.</div>
+</div>
+
+<!-- ===== SECTION 8: PHOTO DOCUMENTATION ===== -->
+<div class="section-block" id="s08" data-section="s08">
+  <div class="section-header"><div class="section-number">8</div><h2 class="section-title">Photo Documentation Checklist</h2></div>
+  <div class="field-group"><div class="field-group-header">Required Photos — Check When Captured</div><div class="field-group-body">
+    <div class="helper-text" style="display:block;margin-bottom:8px;">These are the specific photos the AI uses to process the bid scope. Photos document existing conditions, confirm rough opening dimensions, capture hidden damage, and prove installation quality. Check each photo as you take it during the site visit.</div>
+    <div class="photo-checklist">
+      <div class="photo-item"><input type="checkbox" data-field="photo_ext_each_door"><div class="photo-item-text"><strong>Exterior — Each Existing Door</strong>Full exterior view of each door being replaced. Shows current condition, finish, frame, and surrounding siding.</div></div>
+      <div class="photo-item"><input type="checkbox" data-field="photo_int_each_door"><div class="photo-item-text"><strong>Interior — Each Existing Door</strong>Interior view of each door: casing condition, threshold, floor transition, and door slab from inside.</div></div>
+      <div class="photo-item"><input type="checkbox" data-field="photo_frame_closeup"><div class="photo-item-text"><strong>Frame Close-Up — Each Door</strong>Close-up of existing frame jambs and sill. Shows rot, water staining, paint condition, and any damage. Critical for rough opening assessment.</div></div>
+      <div class="photo-item"><input type="checkbox" data-field="photo_threshold_sill"><div class="photo-item-text"><strong>Threshold &amp; Sill — Each Door</strong>Close-up of threshold and sill area. Check for water staining, soft wood, rot, or damaged caulk. The sill area is the most common failure point.</div></div>
+      <div class="photo-item"><input type="checkbox" data-field="photo_weatherstrip_gap"><div class="photo-item-text"><strong>Weatherstripping &amp; Gap Test</strong>Photo of door closed with any visible light gaps or weatherstripping damage. Flashlight test photo if gaps are visible. Shows current air seal performance.</div></div>
+      <div class="photo-item"><input type="checkbox" data-field="photo_hardware_existing"><div class="photo-item-text"><strong>Existing Hardware</strong>Current handleset, deadbolt, hinges, and any smart lock on each door. Documents what is being replaced and shows condition of existing hardware.</div></div>
+      <div class="photo-item"><input type="checkbox" data-field="photo_ro_measurements"><div class="photo-item-text"><strong>Rough Opening Measurements</strong>Photo of measuring tape in rough opening showing width and height. Confirms on-site measurements for door ordering. Photograph all three width positions and three height positions.</div></div>
+      <div class="photo-item"><input type="checkbox" data-field="photo_patio_track"><div class="photo-item-text"><strong>Patio Door Track &amp; Rollers (if applicable)</strong>Current condition of sliding door track, rollers, and bottom rail. Shows debris accumulation, roller wear, and track damage. Patio door track area is a common water damage location.</div></div>
+      <div class="photo-item"><input type="checkbox" data-field="photo_water_damage"><div class="photo-item-text"><strong>Water Damage / Rot Evidence</strong>Any visible water staining, soft wood, discoloration near thresholds or frame corners. These photos document pre-existing conditions and justify rough opening repair scope.</div></div>
+      <div class="photo-item"><input type="checkbox" data-field="photo_exterior_context"><div class="photo-item-text"><strong>Exterior Context — Each Door Location</strong>Wider shot showing door in context: surrounding siding, entryway, overhang, landscaping. Documents sun exposure, wind exposure, and any obstructions that affect installation access.</div></div>
+      <div class="photo-item"><input type="checkbox" data-field="photo_siding_condition"><div class="photo-item-text"><strong>Siding Condition at Door Opening</strong>Siding immediately adjacent to each door frame. Shows whether full-frame replacement will disturb siding and documents current siding condition before work begins.</div></div>
+      <div class="photo-item"><input type="checkbox" data-field="photo_floor_transition"><div class="photo-item-text"><strong>Interior Floor Transition</strong>Current floor transition at each door threshold. Shows flooring types on each side and transition strip condition. Drives floor transition scope and material selection.</div></div>
+      <div class="photo-item"><input type="checkbox" data-field="photo_interior_casing"><div class="photo-item-text"><strong>Interior Casing Profile</strong>Interior casing profile on existing doors. Used to match new casing to existing home trim profile. Photograph clearly to capture profile shape.</div></div>
+      <div class="photo-item"><input type="checkbox" data-field="photo_hoa_context"><div class="photo-item-text"><strong>HOA Context (if applicable)</strong>Photo of neighborhood to document existing door styles and finishes. Helps confirm proposed door selection is HOA-compatible before ordering.</div></div>
+    </div>
+    <div id="s08_photo_extras"></div>
+    <button class="add-item-btn" onclick="addPhotoItem()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Photo</button>
+  </div></div>
+  <div class="ai-note"><strong>🤖 AI Processing Note:</strong> Water damage photos trigger rough opening repair as a probable scope item in the bid scope. Weatherstripping gap photos drive weatherstrip replacement scope. Frame close-up photos allow AI to assess whether pocket replacement or full-frame replacement is appropriate. If fewer than 50% of required photos are checked, the AI flags incomplete documentation in the bid scope header.</div>
+</div>
+
+<!-- ===== SECTION 9: ADDITIONAL NOTES ===== -->
+<div class="section-block" id="s09" data-section="s09">
+  <div class="section-header"><div class="section-number">9</div><h2 class="section-title">Additional Notes &amp; Special Conditions</h2></div>
+
+  <div class="field-group"><div class="field-group-header">Site-Specific Observations</div><div class="field-group-body">
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">Access and Logistics Notes</div>
+      <div class="helper-text">Document any access issues: narrow entryways, landscape obstacles, HOA delivery restrictions, elevator-only buildings, restricted work hours, or any factors that affect material delivery and installation logistics. Heavy iron doors or large patio door units require specific delivery and rigging considerations.</div>
+      <textarea data-field="notes_access" placeholder="e.g. Narrow side gate for backyard patio door access — measure before delivery. HOA restricts deliveries to 8am–5pm weekdays." rows="3" oninput="autoGrow({target:this})" style="resize:vertical;min-height:60px;"></textarea>
+    </div></div>
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">Existing Conditions Not Captured Above</div>
+      <div class="helper-text">Document any conditions observed on site that don't fit other sections: unusual construction methods, non-standard materials, access panels, buried utilities near the door area, or anything that affects the installation approach. Hidden conditions discovered after work begins are the most common source of disputes — document everything observed.</div>
+      <textarea data-field="notes_conditions" placeholder="e.g. Brick veneer runs directly to door frame with no wood buck — will need custom shimming approach. Existing sill has an unusual formed metal pan, condition TBD until removed." rows="3" oninput="autoGrow({target:this})" style="resize:vertical;min-height:60px;"></textarea>
+    </div></div>
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">Coordination Required with Other Trades</div>
+      <div class="helper-text">Document any coordination needed: electrician for smart lock wiring or doorbell, flooring contractor for threshold transition, painter for wood door finish, landscaper for threshold access, or structural engineer if header work is needed. Note who coordinates and when.</div>
+      <textarea data-field="notes_coordination" placeholder="e.g. Electrician needed for Ring doorbell wiring at front entry before storm door goes on. Flooring contractor to do tile threshold after door install." rows="3" oninput="autoGrow({target:this})" style="resize:vertical;min-height:60px;"></textarea>
+    </div></div>
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">Open Questions / Outstanding Decisions</div>
+      <div class="helper-text">List any decisions that haven't been made yet: door color selection pending HOA approval, hardware finish not confirmed, smart lock brand TBD, etc. These become TBD items in the bid scope and are flagged for follow-up before ordering can proceed.</div>
+      <textarea data-field="notes_open_questions" placeholder="e.g. HOA approval pending for Iron Ore color. Smart lock brand TBD — owner to decide. Front entry door transom: glass or no glass still open." rows="3" oninput="autoGrow({target:this})" style="resize:vertical;min-height:60px;"></textarea>
+    </div></div>
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">General Project Notes</div>
+      <div class="helper-text">Any additional notes, special requirements, owner preferences, or project-specific conditions not captured in the sections above. This text feeds directly into the AI's project overview and special conditions section of the bid scope.</div>
+      <textarea data-field="notes_general" placeholder="General observations, owner concerns, special instructions..." rows="4" oninput="autoGrow({target:this})" style="resize:vertical;min-height:80px;"></textarea>
+    </div></div>
+    <div id="s09_notes_extras"></div>
+    <button class="add-item-btn" onclick="addItem('s09_notes_extras','Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Note</button>
+  </div></div>
+
+  <div class="ai-note"><strong>🤖 AI Processing Note:</strong> Open questions from this section become TBD items in the bid scope with flags for follow-up. Coordination requirements generate scheduling notes in the bid scope. Existing conditions observations feed the project-specific risk disclosure section.</div>
+</div>
+
+<!-- ===== SECTION 10: SIGNATURES ===== -->
+<div class="section-block" id="s10" data-section="s10">
+  <div class="section-header"><div class="section-number">10</div><h2 class="section-title">Signatures &amp; Attestation</h2></div>
+
+  <div class="field-group"><div class="field-group-header">Data Collector Signature</div><div class="field-group-body">
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">Collector Name (Print)</div>
+        <div class="helper-text">Print name of the person who collected this data on site. This establishes who was present and is responsible for the accuracy of the data captured.</div>
+        <textarea data-field="sig_collector_name" placeholder="Print full name" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">Date</div>
+        <div class="helper-text">Date data collection was completed on site.</div>
+        <input type="date" data-field="sig_collector_date">
+      </div>
+    </div>
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">Collector Signature</div>
+      <div class="helper-text">Sign to attest that the data collected in this document was gathered on-site at the property address listed in Section 2 and is accurate to the best of your knowledge.</div>
+      <div class="sig-line"></div>
+      <div class="sig-label">Collector Signature</div>
+    </div></div>
+    <div id="s10_collector_extras"></div>
+    <button class="add-item-btn" onclick="addItem('s10_collector_extras','Collector Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Collector Note</button>
+  </div></div>
+
+  <div class="field-group"><div class="field-group-header">Homeowner Acknowledgment</div><div class="field-group-body">
+    <div class="field-row">
+      <div class="field-unit">
+        <div class="field-label">Homeowner Name (Print)</div>
+        <div class="helper-text">Homeowner's printed name. By signing, the homeowner acknowledges that the information collected in this document reflects their project requirements as understood at the time of the site visit.</div>
+        <textarea data-field="sig_owner_name" placeholder="Print full name" rows="1" oninput="autoGrow({target:this})" style="resize:vertical;min-height:34px;overflow:hidden;"></textarea>
+      </div>
+      <div class="field-unit">
+        <div class="field-label">Date</div>
+        <div class="helper-text">Date homeowner reviewed and signed this data collection document.</div>
+        <input type="date" data-field="sig_owner_date">
+      </div>
+    </div>
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">Homeowner Signature</div>
+      <div class="helper-text">Homeowner signs to confirm that the project scope, door specifications, and site conditions documented here are an accurate representation of their project as discussed during the site visit. This is not a contract — it is a data collection record.</div>
+      <div class="sig-line"></div>
+      <div class="sig-label">Homeowner Signature</div>
+    </div></div>
+    <div class="field-row"><div class="field-unit">
+      <div class="field-label">Homeowner Notes / Corrections</div>
+      <div class="helper-text">Space for the homeowner to note any corrections, additions, or clarifications to the data collected before signing. Important for capturing any discrepancy between what was discussed and what was recorded.</div>
+      <textarea data-field="sig_owner_notes" placeholder="Homeowner may note any corrections or additions here before signing." rows="3" oninput="autoGrow({target:this})" style="resize:vertical;min-height:60px;"></textarea>
+    </div></div>
+    <div id="s10_owner_extras"></div>
+    <button class="add-item-btn" onclick="addItem('s10_owner_extras','Homeowner Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Homeowner Note</button>
+  </div></div>
+
+  <div style="margin-top:20px;padding:12px 16px;background:var(--cream);border-radius:6px;border:1px solid var(--section-divider);">
+    <p style="font-size:11px;color:var(--text-secondary);line-height:1.6;"><strong style="color:var(--charcoal);">Notice:</strong> This document is a field data collection record — not a contract, bid, or proposal. Data collected here is used to generate a bid scope and request for bid through the UtahBidScopes system. All scope items are subject to final contractor review and pricing. Rough opening conditions unknown until existing doors are removed — field conditions may affect final scope. © 2026 Utah Home and Garden Ltd Co.</p>
+  </div>
+
+  <div style="margin-top:16px;text-align:center;padding:12px;">
+    <p style="font-size:10px;color:var(--text-helper);font-family:'IBM Plex Mono',monospace;">🔗 utahbidscopes.com/field/exterior-doors | Scan QR at utahbidscopes.com for digital version</p>
+  </div>
+</div>
+
+</div><!-- end content-area -->
+
+<footer class="document-footer">
+  <span>Exterior Doors Field Data — I-02 v1.0</span>
+  <span><strong>UtahBidScopes.com</strong></span>
+  <span>© 2026 Utah Home and Garden Ltd Co. All rights reserved.</span>
+</footer>
+
+</div><!-- end document-container -->
+
+<!-- EXPORT OVERLAY -->
+<div class="export-overlay" id="exportOverlay">
+  <div class="export-panel">
+    <div class="export-title">Save &amp; Export</div>
+    <div class="export-subtitle" id="exportSummary">Checking form completeness...</div>
+    <div class="gap-list" id="gapList" style="display:none;"></div>
+    <div class="export-option" onclick="saveJSON()">
+      <div class="export-icon json">📋</div>
+      <div class="export-text">
+        <h3>Save Project Data (.ubsfield)</h3>
+        <p>Saves all field values, checkboxes, selections, and tables to a reloadable data file. GPS and timestamp captured automatically.</p>
+      </div>
+    </div>
+    <div class="export-option" onclick="exportPDF()">
+      <div class="export-icon pdf">📄</div>
+      <div class="export-text">
+        <h3>Export as PDF</h3>
+        <p>Opens print dialog. Helper text shown on print for reference. All interactive elements hidden.</p>
+      </div>
+    </div>
+    <button class="export-cancel" onclick="closeExport()">Cancel</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// AUTO-GROW TEXTAREAS
+function autoGrow(e){var t=e.target;t.style.height='auto';t.style.height=t.scrollHeight+'px';}
+document.querySelectorAll('textarea').forEach(function(ta){ta.addEventListener('input',autoGrow);});
+
+// HELPERS TOGGLE
+var helpersOn=false;
+function toggleHelpers(){
+  helpersOn=!helpersOn;
+  document.getElementById('docContainer').classList.toggle('helpers-visible',helpersOn);
+  document.getElementById('helperBtn').textContent=helpersOn?'Hide Helpers':'Show Helpers';
+  document.getElementById('helperBtn').classList.toggle('active',helpersOn);
+}
+
+// PROGRESS
+function updateProgress(){
+  var sections=document.querySelectorAll('.section-block');
+  var bar=document.getElementById('progressBar');
+  bar.innerHTML='';
+  var total=0,filled=0;
+  sections.forEach(function(sec){
+    var inputs=sec.querySelectorAll('input[data-field],select[data-field],textarea[data-field]');
+    var secFilled=false;
+    inputs.forEach(function(i){
+      if(i.type==='checkbox'||i.type==='radio'){
+        if(i.checked){secFilled=true;filled++;}
+        total++;
+      } else if(i.tagName==='SELECT'){
+        total++;
+        if(i.selectedIndex>0){secFilled=true;filled++;}
+      } else {
+        total++;
+        if(i.value&&i.value.trim()){secFilled=true;filled++;}
+      }
+    });
+    var pip=document.createElement('div');
+    pip.className='progress-pip'+(secFilled?' filled':'');
+    bar.appendChild(pip);
+  });
+  var pct=total?Math.round(filled/total*100):0;
+  document.getElementById('progressText').textContent=pct+'%';
+}
+document.addEventListener('input',updateProgress);
+document.addEventListener('change',updateProgress);
+setTimeout(updateProgress,500);
+
+// TOAST
+function showToast(msg,type){
+  var t=document.getElementById('toast');
+  t.textContent=msg;t.className='toast '+type;
+  setTimeout(function(){t.className='toast';},3500);
+}
+
+// FILENAME
+function getFilenameBase(){
+  var addr=document.querySelector('[data-field="property_address"]');
+  var d=document.querySelector('[data-field="doc_date"]');
+  var a=(addr&&addr.value?addr.value:'property').replace(/[^a-zA-Z0-9]/g,'_').substring(0,30);
+  var dt=d&&d.value?d.value:new Date().toISOString().slice(0,10);
+  return 'UBS_I02_ExtDoors_'+a+'_'+dt;
+}
+
+// GAPS
+function buildGaps(){
+  var gaps=[];
+  var chk=function(fid,msg){
+    var el=document.querySelector('[data-field="'+fid+'"]');
+    if(!el)return;
+    if(el.tagName==='SELECT'){if(el.selectedIndex<=0)gaps.push(msg);}
+    else if(!el.value||!el.value.trim())gaps.push(msg);
+  };
+  chk('property_address','Property address not captured — document cannot be linked to a specific property or permit application.');
+  chk('year_built','Year built not captured — lead paint and asbestos flags cannot be applied to scope. EPA RRP requirement is unknown.');
+  chk('total_doors','Total door count not captured — scope scale and material quantities cannot be determined.');
+  chk('budget_range','Budget range not captured — scope recommendations cannot be calibrated to entry-level vs. premium product lines.');
+  chk('entry_facing','Entry door facing direction not captured — material recommendations (wood viability, UV risk) cannot be generated.');
+  chk('water_intrusion','Water intrusion history not captured — sill pan and rough opening repair scope cannot be properly assessed.');
+  chk('primary_door_material','Door material preference not captured — material specification for bid scope cannot be determined.');
+  // Check door inventory
+  var anyDoorFilled=false;
+  document.querySelectorAll('[data-field^="door_"][data-field$="_location"]').forEach(function(el){if(el.value&&el.value.trim())anyDoorFilled=true;});
+  if(!anyDoorFilled) gaps.push('No doors entered in the Door Inventory table — individual door scope items cannot be generated. AI will produce generic scope only.');
+  // Check if any scope sections have zero checks
+  var scopeIds=['sA','sB','sC','sD','sE'];
+  var scopeNames=['Door Selection & Ordering','Entry Door Installation','Patio/French Door Installation','Storm Door Installation','Completion & Closeout'];
+  scopeIds.forEach(function(sid,idx){
+    var checks=document.querySelectorAll('[data-field^="s'+sid.replace('s','')+'_"][data-field$="_chk"]:checked, [data-field^="'+sid+'_"][data-field$="_chk"]:checked');
+    if(checks.length===0) gaps.push('No scope items checked in '+scopeNames[idx]+' — this section will be excluded from the bid scope.');
+  });
+  return gaps;
+}
+
+// EXPORT PANEL
+function openExport(){
+  var gaps=buildGaps();
+  var el=document.getElementById('exportSummary');
+  var gl=document.getElementById('gapList');
+  if(gaps.length===0){
+    el.textContent='All key fields have data. Ready to export.';
+    gl.style.display='none';
+  } else {
+    el.textContent=gaps.length+' gap(s) detected. The AI will mark these TBD in the bid scope.';
+    gl.innerHTML=gaps.map(function(g){return '<div>⚠ '+g+'</div>';}).join('');
+    gl.style.display='block';
+  }
+  document.getElementById('exportOverlay').classList.add('show');
+}
+function closeExport(){document.getElementById('exportOverlay').classList.remove('show');}
+
+// SAVE JSON
+function saveJSON(){
+  var data={version:'2.0',trade:'I-02 Exterior Doors',document:'UBS_I02',timestamp:new Date().toISOString(),fields:{},checkboxGroups:{},radioGroups:{},addedItems:{}};
+  if(navigator.geolocation){
+    try{navigator.geolocation.getCurrentPosition(function(pos){
+      data.gps={lat:pos.coords.latitude,lng:pos.coords.longitude,accuracy:pos.coords.accuracy};
+    });}catch(e){}
+  }
+  document.querySelectorAll('input[data-field],select[data-field],textarea[data-field]').forEach(function(el){
+    var f=el.getAttribute('data-field');
+    if(el.type==='checkbox') data.fields[f]=el.checked;
+    else if(el.type==='radio'){if(el.checked) data.fields[f]=el.value;}
+    else if(el.tagName==='SELECT') data.fields[f]={selectedIndex:el.selectedIndex,value:el.value};
+    else data.fields[f]=el.value;
+  });
+  document.querySelectorAll('input[type="radio"]:checked').forEach(function(el){
+    if(el.name) data.radioGroups[el.name]=el.value;
+  });
+  document.querySelectorAll('[id$="_extras"]').forEach(function(container){
+    if(container.children.length>0){
+      var items=[];
+      container.querySelectorAll('.added-item').forEach(function(item){
+        var inputs={};
+        item.querySelectorAll('input,textarea,select').forEach(function(inp){
+          var f=inp.getAttribute('data-field')||inp.name||'';
+          if(inp.type==='checkbox') inputs[f]=inp.checked;
+          else if(inp.type==='radio'){if(inp.checked) inputs[f]=inp.value;}
+          else inputs[f]=inp.value;
+        });
+        items.push(inputs);
+      });
+      if(items.length) data.addedItems[container.id]=items;
+    }
+  });
+  var fn=getFilenameBase()+'.ubsfield';
+  var jsonStr=JSON.stringify(data,null,2);
+  closeExport();
+  downloadFile(jsonStr,fn);
+}
+
+// DOWNLOAD FILE
+function downloadFile(jsonStr,fn){
+  var isMobile=/Android|iPhone|iPad|iPod|Samsung/i.test(navigator.userAgent)||window.innerWidth<768;
+  if(!isMobile){
+    try{
+      var blob=new Blob([jsonStr],{type:'application/json'});
+      var url=URL.createObjectURL(blob);
+      var a=document.createElement('a');a.href=url;a.download=fn;
+      document.body.appendChild(a);a.click();
+      setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url);},1000);
+      showToast('Saved: '+fn,'success');
+      return;
+    }catch(e){}
+  }
+  mobileSave(jsonStr,fn);
+}
+
+// MOBILE SAVE
+function mobileSave(jsonStr,fn){
+  var w=window.open('','_blank');
+  if(w){
+    w.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+fn+'</title>'+
+    '<style>*{margin:0;padding:0;box-sizing:border-box;}body{font-family:-apple-system,sans-serif;padding:20px;background:#f5f7f9;}'+
+    '.header{background:#3b82b6;color:#fff;padding:16px 20px;border-radius:8px 8px 0 0;font-weight:600;font-size:16px;}'+
+    '.actions{background:#fff;padding:16px 20px;border-bottom:1px solid #e0e0e0;display:flex;gap:10px;flex-wrap:wrap;}'+
+    '.btn{padding:12px 24px;border:none;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer;flex:1;min-width:140px;text-align:center;}'+
+    '.btn-copy{background:#3b82b6;color:#fff;}.btn-copy:active{background:#2a6a9a;}'+
+    '.btn-email{background:#4d5d6b;color:#fff;}.btn-email:active{background:#3a4a58;}'+
+    '.msg{padding:12px 20px;background:#e8f5e9;color:#2e7d32;font-size:14px;display:none;font-weight:500;}'+
+    '.instructions{background:#fff;padding:16px 20px;font-size:13px;color:#666;border-bottom:1px solid #e0e0e0;}'+
+    '.instructions b{color:#333;}'+
+    '.data{background:#fff;padding:16px 20px;border-radius:0 0 8px 8px;overflow:auto;max-height:50vh;}'+
+    'pre{font-size:11px;white-space:pre-wrap;word-break:break-all;color:#333;user-select:all;-webkit-user-select:all;}</style></head>'+
+    '<body><div class="header">\u2705 '+fn+'</div>'+
+    '<div class="actions">'+
+    '<button class="btn btn-copy" onclick="copyData()">\u{1F4CB} Copy to Clipboard</button>'+
+    '<button class="btn btn-email" onclick="emailData()">\u{1F4E7} Email to Myself</button>'+
+    '</div>'+
+    '<div class="msg" id="msg">Copied! Paste into a file and save as .ubsfield</div>'+
+    '<div class="instructions"><b>Samsung users:</b> Tap <b>Copy</b> above, then paste into Notes, Google Drive, or an email. Save with <b>.ubsfield</b> extension to reload later.</div>'+
+    '<div class="data"><pre id="jsonData">'+jsonStr.replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</pre></div>'+
+    '<script>'+
+    'function copyData(){var t=document.getElementById("jsonData").textContent;navigator.clipboard.writeText(t).then(function(){document.getElementById("msg").style.display="block";setTimeout(function(){document.getElementById("msg").style.display="none";},3000);}).catch(function(){var r=document.createRange();r.selectNode(document.getElementById("jsonData"));window.getSelection().removeAllRanges();window.getSelection().addRange(r);document.execCommand("copy");document.getElementById("msg").style.display="block";});}'+
+    'function emailData(){var t=document.getElementById("jsonData").textContent;var s="UtahBidScopes Field Data — I02 Exterior Doors";window.location.href="mailto:?subject="+encodeURIComponent(s)+"&body="+encodeURIComponent(t);}'+
+    '<\/script></body></html>');
+    w.document.close();
+    showToast('Save page opened — copy or email your data','success');
+  } else {
+    navigator.clipboard.writeText(jsonStr).then(function(){
+      showToast('Data copied to clipboard — paste into a .ubsfield file','success');
+    }).catch(function(){
+      showToast('Allow popups for this site and try again','error');
+    });
+  }
+}
+
+// EXPORT PDF
+function exportPDF(){
+  closeExport();
+  document.body.classList.add('helpers-visible');
+  setTimeout(function(){
+    try{window.print();}catch(e){showToast('Use your browser\'s Share or Print option to save as PDF','error');}
+  },500);
+}
+
+// LOAD FILE
+function loadFromFile(ev){
+  var f=ev.target.files[0];if(!f)return;
+  var r=new FileReader();r.onload=function(e){
+    try{
+      var d=JSON.parse(e.target.result);
+      if(d.fields){
+        Object.keys(d.fields).forEach(function(fid){
+          var el=document.querySelector('[data-field="'+fid+'"]');
+          if(!el)return;
+          var v=d.fields[fid];
+          if(el.type==='checkbox') el.checked=!!v;
+          else if(el.type==='radio') el.checked=(el.value===v);
+          else if(el.tagName==='SELECT'){
+            if(typeof v==='object'&&v.selectedIndex!==undefined) el.selectedIndex=v.selectedIndex;
+            else el.value=v;
+          } else el.value=v||'';
+        });
+      }
+      if(d.radioGroups){
+        Object.keys(d.radioGroups).forEach(function(name){
+          var radio=document.querySelector('input[type="radio"][name="'+name+'"][value="'+d.radioGroups[name]+'"]');
+          if(radio) radio.checked=true;
+        });
+      }
+      updateProgress();
+      showToast('Loaded: '+f.name,'success');
+    }catch(err){showToast('Error loading file: '+err.message,'error');}
+  };r.readAsText(f);
+  ev.target.value='';
+}
+
+// CLEAR ALL
+function clearAll(){
+  if(!confirm('Clear ALL data? This cannot be undone.'))return;
+  document.querySelectorAll('input[data-field],textarea[data-field]').forEach(function(el){
+    if(el.type==='checkbox'||el.type==='radio') el.checked=false;
+    else el.value='';
+  });
+  document.querySelectorAll('select[data-field]').forEach(function(el){el.selectedIndex=0;});
+  document.querySelectorAll('input[type="radio"]').forEach(function(el){el.checked=false;});
+  document.querySelectorAll('[id$="_extras"]').forEach(function(c){c.innerHTML='';});
+  updateProgress();
+  showToast('All data cleared','success');
+}
+
+// ADD ITEM (generic)
+var addedCount=0;
+function addItem(containerId,label){
+  addedCount++;
+  var c=document.getElementById(containerId);
+  var div=document.createElement('div');div.className='added-item';
+  var header=document.createElement('div');header.style.cssText='display:flex;justify-content:space-between;align-items:start;gap:8px;margin-bottom:6px;';
+  var lbl=document.createElement('div');lbl.className='field-label';lbl.textContent=label+' (Added)';
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.onclick=function(){div.remove();updateProgress();};
+  header.appendChild(lbl);header.appendChild(rm);
+  var field=document.createElement('textarea');
+  field.setAttribute('data-field','added_'+addedCount);
+  field.placeholder='Enter details';
+  field.rows=2;
+  field.style.cssText='resize:vertical;min-height:40px;width:100%;';
+  field.addEventListener('input',autoGrow);
+  div.appendChild(header);div.appendChild(field);
+  c.appendChild(div);
+  updateProgress();
+}
+
+// ADD SCOPE ROW
+function addScopeRow(sectionId,extrasId){
+  addedCount++;
+  var id=addedCount;
+  var c=document.getElementById(extrasId);
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;';
+  var chk=document.createElement('input');chk.type='checkbox';chk.setAttribute('data-field','added_scope_'+id+'_chk');chk.style.cssText='width:auto;margin-top:10px;accent-color:var(--copper);';
+  var mid=document.createElement('div');mid.style.flex='1';
+  var lbl=document.createElement('div');lbl.className='field-label';lbl.textContent='Custom Scope Item';
+  var ta1=document.createElement('textarea');ta1.setAttribute('data-field','added_scope_'+id+'_item');ta1.placeholder='Scope item description';ta1.rows=1;ta1.style.cssText='margin-bottom:6px;resize:vertical;min-height:30px;width:100%;overflow:hidden;';ta1.addEventListener('input',autoGrow);
+  var ta2=document.createElement('textarea');ta2.setAttribute('data-field','added_scope_'+id+'_note');ta2.placeholder='Notes / specifications';ta2.rows=2;ta2.style.cssText='resize:vertical;min-height:40px;width:100%;';ta2.addEventListener('input',autoGrow);
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};
+  mid.appendChild(lbl);mid.appendChild(ta1);mid.appendChild(ta2);
+  wrap.appendChild(chk);wrap.appendChild(mid);wrap.appendChild(rm);
+  div.appendChild(wrap);c.appendChild(div);
+  updateProgress();
+}
+
+// ADD RESPONSIBILITY ROW
+function addRespRow(){
+  addedCount++;
+  var name='added_resp_'+addedCount;
+  var c=document.getElementById('s05_resp_extras');
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;flex-wrap:wrap;';
+  var ta=document.createElement('textarea');ta.setAttribute('data-field',name+'_item');ta.placeholder='Responsibility item';ta.rows=1;ta.style.cssText='flex:1;min-width:200px;resize:vertical;min-height:30px;';ta.addEventListener('input',autoGrow);
+  var radios='<label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="contractor" style="width:auto;accent-color:var(--copper);"> Contractor</label><label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="owner" style="width:auto;accent-color:var(--copper);"> Owner</label><label style="font-size:12px;white-space:nowrap;"><input type="radio" name="'+name+'" value="shared" style="width:auto;accent-color:var(--copper);"> Shared</label>';
+  var radioWrap=document.createElement('div');radioWrap.style.cssText='display:flex;gap:8px;align-items:center;flex-wrap:wrap;';radioWrap.innerHTML=radios;
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(ta);wrap.appendChild(radioWrap);wrap.appendChild(rm);
+  div.appendChild(wrap);c.appendChild(div);
+  updateProgress();
+}
+
+// ADD CLARITY ROW
+function addClarityRow(){
+  addedCount++;
+  var id=addedCount;
+  var c=document.getElementById('s06_clarity_extras');
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:center;flex-wrap:wrap;';
+  var ta=document.createElement('textarea');ta.setAttribute('data-field','added_clarity_'+id+'_item');ta.placeholder='Scope item';ta.rows=1;ta.style.cssText='flex:2;min-width:180px;resize:vertical;min-height:30px;';ta.addEventListener('input',autoGrow);
+  var checks=['incl','excl','owner','co'];
+  var labels=['Incl.','Excl.','Owner','C.O.'];
+  checks.forEach(function(ch,i){
+    var lbl=document.createElement('label');lbl.style.cssText='font-size:12px;white-space:nowrap;display:flex;align-items:center;gap:4px;';
+    var inp=document.createElement('input');inp.type='checkbox';inp.setAttribute('data-field','added_clarity_'+id+'_'+ch);inp.style.cssText='width:auto;accent-color:var(--copper);';
+    lbl.appendChild(inp);lbl.appendChild(document.createTextNode(labels[i]));
+    wrap.appendChild(lbl);
+  });
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.onclick=function(){div.remove();updateProgress();};
+  wrap.insertBefore(ta,wrap.firstChild);wrap.appendChild(rm);
+  div.appendChild(wrap);c.appendChild(div);
+  updateProgress();
+}
+
+// ADD DOOR CARD
+var doorCardCount = 3;
+function addDoorRow(){
+  doorCardCount++;
+  var n = doorCardCount;
+  var id = 'door_'+addedCount+'_'+n;
+  addedCount++;
+  var container = document.getElementById('doorInventoryBody');
+  var card = document.createElement('div');
+  card.className = 'door-card';
+  var typeOpts='<option value="">-- Select --</option><option>Entry (Single)</option><option>Entry (Double/French)</option><option>Patio Slider</option><option>Hinged Patio/French</option><option>Storm Door</option><option>Dutch Door</option><option>Bi-fold</option><option>Pet Door Only</option><option>Side Entry</option><option>Other</option>';
+  var swingOpts='<option value="">-- Select --</option><option>Inswing Left</option><option>Inswing Right</option><option>Outswing Left</option><option>Outswing Right</option><option>Sliding Left</option><option>Sliding Right</option><option>N/A</option>';
+  var frameOpts='<option value="">-- Select --</option><option>Good — no repair needed</option><option>Fair — minor shimming</option><option>Out of Square</option><option>Rot Present</option><option>Significant Damage</option>';
+  var sillOpts='<option value="">-- Select --</option><option>Good</option><option>Minor Wear</option><option>Water Damage</option><option>Rot Present</option><option>Requires Full Replacement</option>';
+  var matOpts='<option value="">-- Select --</option><option>Steel</option><option>Fiberglass</option><option>Wood</option><option>Wood Clad Aluminum</option><option>Iron/Decorative</option><option>Match Existing</option><option>Owner to Select</option>';
+  var sizeOpts='<option value="">-- Select --</option><option>Standard (stock)</option><option>Non-standard (custom)</option><option>Unknown</option>';
+  card.innerHTML =
+    '<div class="door-card-num">DOOR '+n+'</div>'+
+    '<button class="door-card-remove" onclick="this.closest(\'.door-card\').remove();updateProgress();">&times;</button>'+
+    '<div class="door-card-row">'+
+      '<div class="door-card-field wide"><div class="field-label">Location / Name</div><textarea data-field="'+id+'_location" placeholder="e.g. Side Entry" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;overflow:hidden;"></textarea></div>'+
+      '<div class="door-card-field wide"><div class="field-label">Door Type</div><select data-field="'+id+'_type">'+typeOpts+'</select></div>'+
+      '<div class="door-card-field"><div class="field-label">RO Width (in)</div><textarea data-field="'+id+'_ro_width" placeholder=\'e.g. 36"\' rows="1" oninput="autoGrow({target:this})" style="min-height:34px;overflow:hidden;"></textarea></div>'+
+      '<div class="door-card-field"><div class="field-label">RO Height (in)</div><textarea data-field="'+id+'_ro_height" placeholder=\'e.g. 80"\' rows="1" oninput="autoGrow({target:this})" style="min-height:34px;overflow:hidden;"></textarea></div>'+
+      '<div class="door-card-field"><div class="field-label">Swing Direction</div><select data-field="'+id+'_swing">'+swingOpts+'</select></div>'+
+    '</div>'+
+    '<div class="door-card-row">'+
+      '<div class="door-card-field wide"><div class="field-label">Frame Condition</div><select data-field="'+id+'_frame_cond">'+frameOpts+'</select></div>'+
+      '<div class="door-card-field wide"><div class="field-label">Sill / Threshold Condition</div><select data-field="'+id+'_sill_cond">'+sillOpts+'</select></div>'+
+      '<div class="door-card-field wide"><div class="field-label">New Door Material</div><select data-field="'+id+'_new_mat">'+matOpts+'</select></div>'+
+      '<div class="door-card-field wide"><div class="field-label">Stock or Custom Size?</div><select data-field="'+id+'_size_type">'+sizeOpts+'</select></div>'+
+    '</div>';
+  container.insertBefore(card, document.getElementById('door_inv_extras'));
+  card.querySelectorAll('textarea').forEach(function(ta){ta.addEventListener('input',autoGrow);});
+  updateProgress();
+}
+
+// ADD PHOTO ITEM
+function addPhotoItem(){
+  addedCount++;
+  var id=addedCount;
+  var c=document.getElementById('s08_photo_extras');
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;';
+  var chk=document.createElement('input');chk.type='checkbox';chk.setAttribute('data-field','added_photo_'+id+'_chk');chk.style.cssText='width:auto;accent-color:var(--copper);margin-top:8px;';
+  var ta=document.createElement('textarea');ta.setAttribute('data-field','added_photo_'+id+'_desc');ta.placeholder='Photo description';ta.rows=1;ta.style.cssText='flex:1;resize:vertical;min-height:34px;overflow:hidden;';ta.addEventListener('input',autoGrow);
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(chk);wrap.appendChild(ta);wrap.appendChild(rm);
+  div.appendChild(wrap);c.appendChild(div);
+  updateProgress();
+}
+
+// SECTION NAV ACTIVE STATE
+window.addEventListener('scroll',function(){
+  var sections=document.querySelectorAll('.section-block');
+  var links=document.querySelectorAll('.section-nav a');
+  var current='';
+  sections.forEach(function(s){
+    if(window.scrollY>=s.offsetTop-120) current=s.id;
+  });
+  links.forEach(function(l){
+    l.classList.toggle('active',l.getAttribute('href')==='#'+current);
+  });
+});
+</script>
+</body></html>

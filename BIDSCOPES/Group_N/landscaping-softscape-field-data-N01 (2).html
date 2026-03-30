@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Utah Bid Scopes &mdash; Landscaping &amp; Softscape (N-01) Field Data Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--copper:#3b82b6;--copper-light:#5a9fd4;--copper-glow:rgba(59,130,182,0.08);--charcoal:#4d5d6b;--cream:#f5f7f9;--warm-white:#ffffff;--sand:#e8ecf0;--sand-light:#f0f3f6;--stone:#b8c4ce;--text-primary:#2c3338;--text-secondary:#5f6b73;--text-helper:#8b959e;--field-bg:#ffffff;--field-border:#d1d7dd;--section-divider:#e8ecf0;--alert-bg:#f0f6fc;--alert-border:#3b82b6;}
+@media print{.no-print{display:none!important;}.helper-text{display:block!important;font-size:8pt;color:#666;}.document-header,.field-group-header,.ai-note,.photo-item,.document-footer{-webkit-print-color-adjust:exact;print-color-adjust:exact;}.add-item-btn,.remove-row-btn,.remove-item-btn{display:none!important;}.toast,.export-overlay{display:none!important;}input::placeholder,textarea::placeholder{color:transparent!important;}}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'IBM Plex Sans',sans-serif;font-weight:400;font-size:14px;line-height:1.55;color:var(--text-primary);background:var(--sand-light);}
+.document-container{max-width:900px;margin:0 auto;background:var(--warm-white);box-shadow:0 2px 40px rgba(0,0,0,0.08);}
+.document-header{background:var(--warm-white);padding:40px 48px 36px;position:relative;overflow:hidden;border-bottom:3px solid var(--copper);}
+.document-header::before{content:'';position:absolute;top:0;right:0;width:260px;height:100%;background:linear-gradient(135deg,transparent 40%,rgba(59,130,182,0.04));pointer-events:none;}
+.brand-line{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--copper);margin-bottom:14px;}
+.document-title{font-family:'DM Serif Display',serif;font-size:32px;font-weight:400;line-height:1.2;color:var(--copper);margin-bottom:8px;}
+.document-subtitle{font-size:14px;font-weight:300;color:var(--text-secondary);max-width:520px;}
+.doc-id-strip{display:flex;gap:24px;margin-top:20px;padding-top:16px;border-top:1px solid var(--section-divider);flex-wrap:wrap;}
+.doc-id-item{font-family:'IBM Plex Mono',monospace;font-size:11px;flex-shrink:0;}.doc-id-item:last-child{flex:1;}
+.doc-id-item label{color:var(--text-secondary);display:block;margin-bottom:2px;}
+.doc-id-item input{color:var(--text-primary);background:transparent;border:none;border-bottom:1px solid var(--field-border);font-family:inherit;font-size:inherit;padding:2px 0;width:140px;outline:none;}
+.doc-id-item:last-child input{width:100%;}.doc-id-item input::placeholder{color:var(--text-helper);}.doc-id-item input:focus{border-bottom-color:var(--copper);}
+.toolbar{position:sticky;top:0;z-index:100;background:var(--warm-white);border-bottom:1px solid var(--section-divider);padding:8px 24px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.tb{font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;padding:6px 14px;border:1px solid var(--field-border);border-radius:4px;background:var(--warm-white);color:var(--text-secondary);cursor:pointer;transition:all 0.15s;white-space:nowrap;}
+.tb:hover{border-color:var(--copper);color:var(--copper);}.tb.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.tb-save{background:var(--copper);color:#fff;border-color:var(--copper);}.tb-save:hover{background:#2d6da0;}
+.progress-bar{display:flex;gap:3px;align-items:center;margin-left:auto;}
+.progress-pip{width:8px;height:8px;border-radius:50%;background:var(--sand);transition:background 0.3s;}.progress-pip.filled{background:var(--copper);}
+.progress-text{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--stone);margin-left:6px;}
+.section-nav{position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:4px;max-height:80vh;overflow-y:auto;}
+.section-nav a{display:block;width:28px;height:28px;border-radius:50%;background:var(--warm-white);border:1px solid var(--section-divider);color:var(--text-secondary);font-size:10px;font-weight:600;text-align:center;line-height:28px;text-decoration:none;transition:all 0.15s;}
+.section-nav a:hover,.section-nav a.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.content-area{padding:0 48px 48px;}
+.section-block{padding-top:32px;}
+.section-header{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--copper);margin-bottom:20px;}
+.section-number{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--copper);background:var(--copper-glow);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.section-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--charcoal);}
+.field-group{margin-bottom:24px;border:1px solid var(--section-divider);border-radius:6px;overflow:hidden;}
+.field-group-header{background:var(--copper);color:#fff;padding:10px 16px;font-weight:600;font-size:13px;letter-spacing:0.3px;}
+.field-group-body{padding:16px;}
+.field-row{display:flex;gap:16px;margin-bottom:12px;}
+.field-unit{flex:1;min-width:140px;}
+.field-label{font-size:12px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:4px;}
+.helper-text{display:none;font-size:11px;color:var(--text-helper);margin-top:2px;font-style:italic;margin-bottom:4px;}
+.helpers-visible .helper-text{display:block;}
+input,select,textarea{width:100%;padding:8px 10px;font-family:'IBM Plex Sans',sans-serif;font-size:13px;border:1px solid var(--field-border);border-radius:4px;background:var(--field-bg);color:var(--text-primary);transition:border-color 0.15s,box-shadow 0.15s;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--copper);box-shadow:0 0 0 3px rgba(59,130,182,0.1);}
+textarea{resize:vertical;min-height:60px;overflow:auto;}
+.photo-checklist{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.photo-item{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;background:var(--cream);border-radius:5px;border:1px solid var(--section-divider);}
+.photo-item input[type=checkbox]{accent-color:var(--copper);margin-top:3px;width:auto;}
+.ai-note{background:var(--alert-bg);border-left:3px solid var(--alert-border);padding:10px 14px;margin:12px 0;border-radius:0 5px 5px 0;font-size:12px;color:var(--text-secondary);}
+.ai-note strong{color:var(--copper);font-size:11px;text-transform:uppercase;letter-spacing:0.5px;}
+.warn-box{background:#fff8e1;border-left:3px solid #f59e0b;padding:12px 16px;border-radius:0 6px 6px 0;font-size:12px;color:#78350f;margin:12px 0;}
+.warn-box strong{display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;color:#d97706;}
+.scope-table{width:100%;border-collapse:collapse;font-size:13px;}
+.scope-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.scope-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.scope-table tr:hover{background:var(--copper-glow);}
+.scope-table input[type=checkbox]{accent-color:var(--copper);width:auto;}
+.scope-table textarea{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-height:60px;resize:vertical;overflow:auto;}
+.scope-table td:first-child{min-width:34px;width:34px;}.scope-table td:nth-child(2){min-width:240px;}.scope-table td:nth-child(3){min-width:220px;}
+.resp-table{width:100%;border-collapse:collapse;font-size:13px;}
+.resp-table th{text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.resp-table th:first-child{text-align:left;}.resp-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:middle;}
+.resp-table td:not(:first-child){text-align:center;}.resp-table input[type=radio]{accent-color:var(--copper);width:auto;}
+.clarity-card{border:1px solid var(--section-divider);border-radius:6px;margin-bottom:10px;overflow:hidden;}
+.clarity-card-title{background:var(--cream);padding:9px 14px;font-size:13px;font-weight:500;color:var(--charcoal);border-bottom:1px solid var(--section-divider);}
+.clarity-row{display:flex;flex-wrap:wrap;}
+.clarity-cell{flex:1;min-width:80px;padding:10px 14px;display:flex;flex-direction:column;align-items:center;gap:5px;border-right:1px solid var(--section-divider);}
+.clarity-cell:last-child{border-right:none;}
+.clarity-cell span{font-size:10px;color:var(--text-secondary);font-weight:600;text-transform:uppercase;letter-spacing:0.4px;}
+.clarity-cell input[type=checkbox]{accent-color:var(--copper);width:18px;height:18px;}
+.zone-table{width:100%;border-collapse:collapse;font-size:13px;}
+.zone-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.zone-table td{padding:6px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.zone-table td:first-child{min-width:110px;}.zone-table td:nth-child(2){min-width:80px;}.zone-table td:nth-child(3){min-width:90px;}.zone-table td:nth-child(4){min-width:110px;}.zone-table td:last-child{min-width:190px;}
+.zone-table input[type=text],.zone-table input[type=number]{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;}
+.zone-table select{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;}
+.zone-table textarea{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;min-height:60px;resize:vertical;overflow:auto;}
+.add-item-btn{display:flex;align-items:center;gap:6px;margin-top:12px;padding:8px 16px;font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;color:var(--copper);background:transparent;border:1px dashed var(--copper);border-radius:5px;cursor:pointer;transition:all 0.15s;width:100%;justify-content:center;}
+.add-item-btn:hover{background:var(--copper-glow);border-style:solid;}
+.add-item-btn svg{width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2;}
+.remove-row-btn,.remove-item-btn{background:none;border:none;color:#c0392b;cursor:pointer;font-size:16px;padding:2px 6px;opacity:0.4;transition:opacity 0.15s;line-height:1;}
+.remove-row-btn:hover,.remove-item-btn:hover{opacity:1;}
+.added-item{border:1px solid var(--section-divider);border-radius:5px;padding:14px 16px;margin-top:10px;background:var(--cream);animation:slideIn 0.2s ease;}
+@keyframes slideIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+.sig-line{border-bottom:1px solid var(--charcoal);min-height:36px;margin:8px 0 4px;width:100%;}
+.sig-label{font-size:10px;color:var(--text-helper);text-transform:uppercase;letter-spacing:0.5px;}
+.export-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;justify-content:center;align-items:center;}
+.export-overlay.show{display:flex;}
+.export-panel{background:#fff;border-radius:10px;padding:32px;max-width:480px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.3);max-height:90vh;overflow-y:auto;}
+.export-title{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:8px;}
+.export-subtitle{font-size:13px;color:var(--text-secondary);margin-bottom:20px;}
+.gap-list{max-height:200px;overflow-y:auto;font-size:12px;color:#c0392b;margin:8px 0 16px;padding:8px;background:#fef6f6;border-radius:5px;line-height:1.6;}
+.export-option{display:flex;gap:14px;padding:14px;border:1px solid var(--section-divider);border-radius:8px;cursor:pointer;transition:all 0.15s;margin-bottom:10px;}
+.export-option:hover{border-color:var(--copper);background:var(--copper-glow);}
+.export-icon{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0;}
+.export-icon.json{background:#e8f5e9;color:#2e7d32;}.export-icon.pdf{background:#fce4ec;color:#c62828;}
+.export-text h3{font-size:14px;margin-bottom:2px;}.export-text p{font-size:12px;color:var(--text-secondary);}
+.export-cancel{width:100%;padding:10px;border:1px solid var(--section-divider);border-radius:6px;background:transparent;color:var(--text-secondary);cursor:pointer;font-size:13px;margin-top:6px;}
+.toast{position:fixed;bottom:24px;right:24px;padding:12px 20px;border-radius:6px;color:#fff;font-size:13px;font-weight:500;z-index:300;animation:slideIn 0.3s ease;display:none;}
+.toast.success{background:#2e7d32;display:block;}.toast.error{background:#c62828;display:block;}
+.document-footer{padding:24px 48px;background:var(--cream);color:var(--text-secondary);font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:2px solid var(--copper);}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px;}
+select{min-width:0;max-width:100%;}td select,td input,td textarea{min-width:60px;}
+@media(max-width:768px){.document-header{padding:28px 24px 24px;}.document-title{font-size:24px;}.content-area{padding:0 16px 32px;}.field-row{flex-direction:column;}.photo-checklist{grid-template-columns:1fr;}.section-nav{display:none;}.document-footer{flex-direction:column;padding:20px 24px;}.doc-id-strip{gap:16px;}.doc-id-item input{width:120px;}.clarity-row{flex-direction:column;}.clarity-cell{flex-direction:row;justify-content:space-between;border-right:none;border-bottom:1px solid var(--section-divider);}}
+</style></head>
+<body><div class="document-container" id="docContainer">
+<header class="document-header">
+  <div class="brand-line">UtahBidScopes&trade; by UtahHomeandGarden.com</div>
+  <h1 class="document-title">Landscaping &amp; Softscape &mdash; Field Data Collection</h1>
+  <p class="document-subtitle">Category N-01 | Utah License: S330. Landscape design, planting, sod, trees, shrubs, mulch, xeriscaping, and water-wise landscaping.</p>
+  <div class="doc-id-strip">
+    <div class="doc-id-item"><label>DOC ID</label><div class="helper-text">Auto-assigned or enter your tracking ID.</div><input type="text" data-field="doc_id" placeholder="UBS-N01-XXXX"></div>
+    <div class="doc-id-item"><label>DATE</label><div class="helper-text">Date of on-site data collection.</div><input type="date" data-field="doc_date"></div>
+    <div class="doc-id-item"><label>COLLECTOR</label><div class="helper-text">Full name of person collecting data on-site.</div><input type="text" data-field="collector_name" placeholder="Full name"></div>
+  </div>
+</header>
+<div class="toolbar no-print">
+  <button class="tb" onclick="toggleHelpers()" id="helperBtn">Show Helpers</button>
+  <button class="tb" onclick="document.getElementById('loadInput').click()">Load File</button>
+  <input type="file" id="loadInput" accept=".ubsfield" style="display:none" onchange="loadFromFile(event)">
+  <button class="tb tb-save" onclick="openExport()">&#x1F4BE; Save &amp; Export</button>
+  <button class="tb" onclick="clearAll()">Clear All</button>
+  <div class="progress-bar" id="progressBar"></div>
+  <span class="progress-text" id="progressText">0%</span>
+</div>
+<nav class="section-nav no-print">
+  <a href="#s01" title="1: Property">1</a>
+  <a href="#s02" title="2: Contact">2</a>
+  <a href="#s03" title="3: Utah Conditions">3</a>
+  <a href="#sA" title="A: Design">A</a>
+  <a href="#sB" title="B: Site Prep">B</a>
+  <a href="#sC" title="C: Irrigation">C</a>
+  <a href="#sD" title="D: Planting">D</a>
+  <a href="#sE" title="E: Mulch &amp; Rock">E</a>
+  <a href="#sF" title="F: Completion">F</a>
+  <a href="#s04" title="4: Responsibility">4</a>
+  <a href="#s05" title="5: Scope Clarity">5</a>
+  <a href="#s06" title="6: Zone Map">6</a>
+  <a href="#s07" title="7: Photos">7</a>
+  <a href="#s08" title="8: Signatures">8</a>
+</nav>
+<div class="content-area">
+
+<!-- SECTION 1 -->
+<div class="section-block" id="s01" data-section="s01">
+<div class="section-header"><div class="section-number">1</div><h2 class="section-title">Property &amp; Project Overview</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Water direction (traditional turf vs. water-wise vs. full xeriscape), water source (culinary vs. secondary), and turf area are the three most important routing fields for this instrument. Water direction determines the entire plant palette, irrigation design, and long-term water cost profile. Missing water source = secondary water filter and flush requirements cannot be flagged. Missing turf area = water budget cannot be estimated.</div>
+
+<div class="field-group"><div class="field-group-header">Property Information</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Property Address</div><div class="helper-text">Full street address. Used to determine USDA hardiness zone, elevation, regional water district rebate programs, and secondary water availability. Foothill addresses flag deer pressure and potential for deer-resistant plant selection requirements.</div><textarea data-field="property_address" placeholder="Street address" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">City / Zip</div><div class="helper-text">City and ZIP. Critical for identifying the local water provider (Weber Basin, Jordan Valley Water, Central Utah Water, etc.) and their specific turf rebate programs. Also flags elevation and USDA zone for plant selection.</div><textarea data-field="property_city_zip" placeholder="City, UT  XXXXX" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Project Type</div><div class="helper-text">New home: bare dirt, full installation from scratch. Full renovation: remove existing landscape, start over. Partial update: adding to or refreshing existing. Turf conversion / xeriscape: specifically removing lawn and replacing with water-wise plants (qualifies for municipal rebates -- check BEFORE starting). Backyard only: limiting scope to back yard. Tree and shrub planting only: add plants to existing landscape.</div>
+<select data-field="project_type"><option value="">-- Select --</option><option>New home landscape (bare dirt, full installation)</option><option>Full landscape renovation (remove existing, start over)</option><option>Partial update / addition to existing landscape</option><option>Turf conversion / xeriscape (rebate eligible -- check first)</option><option>Backyard only</option><option>Front yard only</option><option>Planting additions (trees, shrubs, beds) to existing landscape</option></select></div>
+<div class="field-unit"><div class="field-label">Landscapable Area (sq ft)</div><div class="helper-text">Total square footage of all areas to be landscaped: front yard, back yard, side yards. Approximate is fine. This is the primary metric for material quantity estimation and bid comparison. Also needed for turf rebate applications (pre-measured area required for most programs).</div>
+<textarea data-field="total_area" placeholder="e.g. Front: 1,200 sq ft. Back: 3,500 sq ft. Side: 400 sq ft. Total: 5,100 sq ft." rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div id="s01_prop_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_prop_extras','Property Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Property Detail</button>
+</div></div>
+
+<div class="field-group"><div class="field-group-header">Water Direction &amp; Design Style</div><div class="field-group-body">
+<div class="warn-box"><strong>&#x26A0; Check Municipal Turf Rebates BEFORE Removing Any Lawn</strong>Many Utah water providers offer $1-3+ per square foot of turf converted to water-wise landscaping. Most programs require pre-approval and measurement BEFORE removal begins. Installing before approval forfeits the rebate. Programs to check: Weber Basin Water Conservancy District, Jordan Valley Water, Central Utah Water Conservancy District, Salt Lake City, Provo, and dozens of other city-specific programs. A 2,000 sq ft turf conversion could qualify for $2,000-$6,000+ in rebates. This step takes one phone call or website visit and must happen before digging starts.</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Water Direction</div><div class="helper-text">Traditional turf: Kentucky bluegrass or fescue lawn uses 60-70% of home's water. Beautiful and familiar but expensive to maintain in Utah's dry climate. Water-wise / localscape: mix of drought-adapted plants, limited turf in functional areas only, 40-60% less water than traditional. Full xeriscape: no turf, drought-tolerant natives and adapted plants, rock and mulch, 60-80% water reduction. Many Utah homeowners are transitioning from traditional to water-wise as water rates increase and drought persists.</div>
+<select data-field="water_direction"><option value="">-- Select Direction --</option><option>Traditional (bluegrass lawn + conventional planting)</option><option>Water-wise / localscape (reduced turf + drought-adapted plants)</option><option>Xeriscape (no turf -- rock, mulch, drought natives)</option><option>Mixed (turf in functional areas + xeriscape elsewhere)</option><option>TBD -- want recommendations</option></select></div>
+<div class="field-unit"><div class="field-label">Design Style</div><div class="helper-text">Traditional Utah: manicured lawn, symmetrical beds, classic plants (roses, junipers, petunias). Water-wise mountain style: ornamental grasses, native wildflowers, boulders, natural feel. Modern minimalist: geometric beds, limited plant palette, rock or gravel ground cover, architectural plants. Cottage garden: lush and informal mix of perennials and annuals, colorful, layered. Formal: structured, symmetrical, clipped hedges, defined edges. Rustic/natural: naturalistic planting, native species, blends with surrounding landscape.</div>
+<select data-field="design_style"><option value="">-- Select --</option><option>Traditional Utah (lawn + classic beds)</option><option>Water-wise mountain / localscape</option><option>Modern minimalist (structured, geometric)</option><option>Cottage / English garden (lush, informal)</option><option>Formal (symmetrical, clipped, structured)</option><option>Rustic / naturalistic (native, blends with surroundings)</option><option>TBD -- want to see options</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Turf Area Desired (sq ft)</div><div class="helper-text">How much lawn, if any, does the owner want? For context: a typical 2-car driveway and walkway takes 800-1,200 sq ft. A functional backyard play area for kids typically needs 1,000-2,000 sq ft minimum. Front yard lawns in Utah are increasingly being replaced with water-wise designs. Every 1,000 sq ft of turf removed saves roughly 18,000-25,000 gallons of water per year. Document desired turf area for rebate calculation and irrigation design.</div>
+<textarea data-field="turf_area" placeholder="e.g. Back yard play area: 1,500 sq ft. Front yard: none (full conversion). Or: Total ~3,000 sq ft of turf desired." rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Turf Type (if any)</div><div class="helper-text">Kentucky Bluegrass: the classic Utah lawn, beautiful green color, high water use (requires 2+ inches per week in summer), goes dormant in fall and winter. Tall Fescue: slightly more drought-tolerant than bluegrass, stays green longer into fall, better for light shade. Water-wise blend (bluegrass/fescue/ryegrass mix): reduced water use vs. pure bluegrass. Buffalo Grass: native, very drought-tolerant, minimal mowing, warm-season (goes tan in winter). No turf: document if owner wants zero turf.</div>
+<select data-field="turf_type"><option value="">-- Select --</option><option>Kentucky Bluegrass (traditional, high water use)</option><option>Tall Fescue (slightly more drought-tolerant)</option><option>Water-wise blend (bluegrass/fescue mix)</option><option>Buffalo Grass (native, drought-tolerant, warm-season)</option><option>Artificial turf</option><option>No turf (full water-wise conversion)</option><option>TBD based on recommendation</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Desired Trees (count and size)</div><div class="helper-text">Trees provide shade (critical in Utah summer heat), privacy, wildlife habitat, and property value. Document desired tree count, preferred species if known, and size (2-inch caliper = $150-400 tree, 3-inch = $400-800, 4-inch+ = $800-2,000+). Utah-appropriate shade trees: Quaking Aspen (fast, local native), Autumn Blaze Maple, Honey Locust, Bur Oak (slow but very hardy), Chanticleer Pear, American Sweetgum. Avoid Bradford Pear (invasive, weak branching).</div>
+<textarea data-field="trees_desired" placeholder="e.g. 2 shade trees (front), 1 ornamental tree (side yard). Species TBD. Or: 3 Quaking Aspen + 1 Honey Locust -- 2.5-inch caliper." rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Budget Range</div><div class="helper-text">Small yard water-wise conversion (1,500-2,500 sq ft): $8,000-18,000. Standard yard full landscape (3,000-5,000 sq ft with irrigation): $15,000-35,000. Large property full landscape: $30,000-80,000+. Irrigation alone: $3,000-8,000 for typical residential. Remember to factor in turf rebates which can offset $2,000-10,000+ of project cost for conversions.</div>
+<select data-field="budget_range"><option value="">-- Select --</option><option>Under $10,000</option><option>$10,000 - $20,000</option><option>$20,000 - $40,000</option><option>$40,000 - $70,000</option><option>$70,000+</option><option>TBD</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Desired Start Date (Season Matters)</div><div class="helper-text">Spring (April-May): ideal for trees, shrubs, and perennials -- longest establishment growing season ahead. Fall (September-October): second-best planting window -- cooler temperatures reduce transplant stress. Summer: possible but requires more vigilant watering and carries more plant stress risk -- not ideal for large projects. Avoid after mid-October: frost risk before root establishment. Sod: plant May-September only for establishment.</div>
+<input type="date" data-field="desired_start"></div>
+<div class="field-unit"><div class="field-label">Desired Completion</div><div class="helper-text">Some landscape projects are phased -- hardscape first, then planting, then lawn. If a completion deadline exists (move-in date, party, sale), document it. Note that fall-planted landscapes often look sparse initially but establish over winter and emerge fully the following spring.</div>
+<input type="date" data-field="desired_completion"></div>
+</div>
+<div id="s01_design_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_design_extras','Design Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Design Detail</button>
+</div></div>
+</div>
+
+<!-- SECTION 2 -->
+<div class="section-block" id="s02" data-section="s02">
+<div class="section-header"><div class="section-number">2</div><h2 class="section-title">Homeowner Contact &amp; Preferences</h2></div>
+<div class="field-group"><div class="field-group-header">Contact Information</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Homeowner Name</div><textarea data-field="ho_name" placeholder="Full name" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Phone</div><div class="helper-text">Best number for plant selection consultations and scheduling. Landscape design often involves in-person review of the plant palette and layout -- both homeowners should be present for plant selection decisions when possible.</div><textarea data-field="ho_phone" placeholder="(801) 555-0000" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Email</div><div class="helper-text">Email for sending landscape design plans and plant palette for review and approval before installation begins.</div><textarea data-field="ho_email" placeholder="email@example.com" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Preferred Contact</div>
+<select data-field="ho_contact_pref"><option value="">-- Select --</option><option>Phone call</option><option>Text message</option><option>Email</option><option>No preference</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Maintenance Commitment Level</div><div class="helper-text">High maintenance tolerance: formal gardens, annuals for seasonal color, traditional turf -- requires weekly attention, regular fertilization, pruning, and watering management. Moderate: perennial beds with some annuals, turf in functional areas, seasonal cleanup. Low maintenance goal: water-wise natives, mulch beds, drip irrigation -- once established requires minimal care. Xeriscape / no maintenance: full water-wise with smart irrigation -- designed for minimal human intervention. Be honest about time available -- overestimating leads to disappointment.</div>
+<select data-field="maintenance_commitment"><option value="">-- Select --</option><option>High (traditional garden, willing to maintain weekly)</option><option>Moderate (perennial beds, occasional attention)</option><option>Low (water-wise, primarily seasonal cleanup)</option><option>Minimal (xeriscape, smart irrigation, set-and-forget goal)</option></select></div>
+<div class="field-unit"><div class="field-label">Irrigation Preference</div><div class="helper-text">Fully automated: smart controller with weather-based adjustment, drip for beds, spray for turf -- most water-efficient option, higher upfront cost. Partially automated: some zones manual or timer-only. Drip-only (no turf): simplest and most efficient for water-wise landscapes. Owner-managed: no irrigation system, owner waters manually (only realistic for very small or established native landscapes). Existing system modification: adjust and expand existing infrastructure.</div>
+<select data-field="irrigation_pref"><option value="">-- Select --</option><option>Fully automated (smart controller + drip + spray)</option><option>Partially automated</option><option>Drip-only for beds, no turf irrigation</option><option>Existing system modification only</option><option>No irrigation system (manual watering)</option><option>TBD</option></select></div>
+</div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Contact / Project Notes</div>
+<textarea data-field="ho_contact_notes" placeholder="Need to submit to HOA before work starts. Rebate pre-approval submitted to Jordan Valley Water. Kids play area must stay. Dog run on north side." rows="2" oninput="autoGrow(this)"></textarea></div></div>
+<div id="s02_extras"></div>
+<button class="add-item-btn" onclick="addItem('s02_extras','Contact Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Contact Detail</button>
+</div></div>
+</div>
+
+<!-- SECTION 3: UTAH CONDITIONS -->
+<div class="section-block" id="s03" data-section="s03">
+<div class="section-header"><div class="section-number">3</div><h2 class="section-title">Utah-Specific Site Conditions</h2></div>
+<div class="warn-box"><strong>&#x26A0; Utah's Four Critical Landscaping Realities</strong>(1) Clay soil: most Wasatch Front soil is heavy clay, alkaline (pH 7.5-8.5), poorly draining. Without compost amendment tilled 4-6 inches deep, plants suffocate in waterlogged clay or can't penetrate dry clay. Soil amendment is not optional -- it's the difference between success and failure. (2) Water cost: culinary water costs $4-8 per thousand gallons. At 60-70% of home water use, a traditional lawn on a 6,000 sq ft lot uses $800-2,000+ in water annually. Secondary water at flat rate can reduce irrigation cost to near zero. (3) Freeze damage: irrigation systems not blown out with compressed air before first freeze sustain pipe and head damage. Annual blowout is mandatory. (4) Planting season: plants installed after mid-October rarely establish before freeze. Spring and fall are the correct windows.</div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> USDA zone, water source (culinary vs. secondary), soil type, secondary water meter type, HOA restrictions, deer pressure, and Blue Stakes status are the seven Utah-specific conditions that most affect landscape design, plant selection, and installation scope. Missing water source = water budget and irrigation design cannot be generated. Missing zone = plant hardiness cannot be confirmed.</div>
+
+<div class="field-group"><div class="field-group-header">Climate, Water &amp; Soil</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">USDA Plant Hardiness Zone</div><div class="helper-text">Zone determines which plants survive Utah winters. Salt Lake valley floor: 6b (minimum -5 to 0F). Wasatch foothills (4,500-5,500 ft): 6a (-10 to -5F). Higher elevations: 5b (-15 to -10F). Park City area: 5b. St. George area: 8a (10-15F). Logan / Cache Valley: 6a. Zone affects tree and shrub selection most significantly. Confirm with USDA zone map or contractor for the specific property elevation.</div>
+<select data-field="usda_zone"><option value="">-- Select Zone --</option><option>Zone 5b (high elevation, Park City area)</option><option>Zone 6a (Wasatch foothills, Logan, higher valley)</option><option>Zone 6b (Salt Lake valley floor, Provo)</option><option>Zone 7a (lower elevations, warmer microclimates)</option><option>Zone 8a (St. George, SW Utah)</option><option>Unknown -- confirm with contractor</option></select></div>
+<div class="field-unit"><div class="field-label">Water Source</div><div class="helper-text">Culinary water (treated, metered): same water used in the home for drinking. Expensive for irrigation ($4-8/thousand gallons, typical Utah rate). Secondary water (untreated canal water): separate irrigation system, often dramatically cheaper than culinary. Common across most of the Wasatch Front through canal companies (PCMC, SLVWCD, etc.). Secondary water contains minerals and sometimes algae/debris -- drip emitters need filters and periodic flushing. Not available on all properties. Well water: some rural properties.</div>
+<select data-field="water_source"><option value="">-- Select --</option><option>Culinary only (metered, expensive for large irrigation)</option><option>Secondary water available (flat rate -- low cost irrigation)</option><option>Secondary water available (metered)</option><option>Both culinary and secondary</option><option>Well water</option><option>Unknown -- check property records</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Secondary Water: Metered or Flat Rate?</div><div class="helper-text">Flat-rate secondary water: pay a fixed annual fee (typically $200-600/year) regardless of how much water you use. This dramatically changes the water efficiency economics -- with flat-rate secondary water, xeriscape provides less financial benefit but still reduces environmental impact. Metered secondary water: pay per unit used, typically $0.50-1.50/thousand gallons (vs. $4-8 for culinary). Metered secondary still provides significant savings over culinary.</div>
+<select data-field="secondary_water_type"><option value="">-- Select --</option><option>Flat rate (fixed annual fee regardless of usage)</option><option>Metered (pay per unit, significantly cheaper than culinary)</option><option>No secondary water</option><option>Unknown</option></select></div>
+<div class="field-unit"><div class="field-label">Soil Type</div><div class="helper-text">Heavy clay (most Wasatch Front): drains poorly, compacts easily, becomes like concrete when dry, waterlogged when wet. Requires significant compost amendment before any planting. Alkaline pH (7.5-8.5) also limits availability of iron and manganese, causing yellowing in acid-loving plants. Sandy: drains too fast, holds little moisture or nutrients. Rocky / caliche layer: hardpan layer prevents root penetration -- must be broken up. Imported topsoil: may already be amended. Test before amending further.</div>
+<select data-field="soil_type"><option value="">-- Select --</option><option>Heavy clay (typical Wasatch Front -- amendment required)</option><option>Sandy (drains fast, needs compost amendment)</option><option>Rocky with caliche layer (hardpan -- must break up)</option><option>Loam (good -- less amendment needed)</option><option>Imported / amended soil (check composition)</option><option>Unknown -- soil test recommended</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Slope / Drainage Issues</div><div class="helper-text">Utah properties on slopes face erosion and runoff challenges. Positive drainage away from the foundation (minimum 2% grade) is required. Slopes over 2:1 need erosion control (native groundcover, erosion blanket, or engineered solution). Low spots that collect water create ponding that kills plants and potentially damages foundation. Dry creek beds can serve as both drainage solutions and landscape features. Document any known drainage problems.</div>
+<select data-field="slope_drainage"><option value="">-- Select --</option><option>Flat -- no significant slope (drainage straightforward)</option><option>Gentle slope (positive drainage, no issues)</option><option>Moderate slope (erosion control and plant selection needed)</option><option>Steep slope (engineered solution may be needed)</option><option>Low spot / ponding issues (drainage solution required)</option><option>Multiple issues (describe in notes)</option></select></div>
+<div class="field-unit"><div class="field-label">Sun / Shade Analysis</div><div class="helper-text">Full sun (6+ hrs direct sun): most lawn and many perennials. Part shade (3-6 hrs): expanded plant options including many shrubs and perennials. Full shade (under 3 hrs): limited plant options, typically no turf. Utah's high-altitude sun is more intense than lower-elevation states -- plants that tolerate part shade elsewhere may need more shade in Utah. South and west exposures are significantly hotter. Note which areas are which.</div>
+<select data-field="sun_shade"><option value="">-- Select --</option><option>Mostly full sun (6+ hours direct sun)</option><option>Mixed sun and shade</option><option>Mostly shade (north side, tree-shaded)</option><option>Varies by area (detail in zone map, Section 6)</option></select></div>
+</div>
+<div id="s03_climate_extras"></div>
+<button class="add-item-btn" onclick="addItem('s03_climate_extras','Climate / Water Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Climate / Water Detail</button>
+</div></div>
+
+<div class="field-group"><div class="field-group-header">Constraints &amp; Special Conditions</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">HOA Landscape Requirements</div><div class="helper-text">Many Utah HOAs require: minimum turf percentage (common: 25-50% of front yard must be turf), approved plant lists, maximum rock coverage, required tree counts per lot, approved fence heights and materials, or pre-approval of landscape plans. Some HOAs have very specific requirements that limit water-wise conversion options. HOA approval must be obtained BEFORE any installation begins to avoid costly removal and reinstallation.</div>
+<select data-field="hoa_requirements"><option value="">-- Select --</option><option>Yes - HOA approval required before installation</option><option>Yes - Approved plant list and turf percentage requirements</option><option>HOA exists but no landscape restrictions</option><option>No HOA</option><option>Unknown -- check CC&amp;Rs before designing</option></select></div>
+<div class="field-unit"><div class="field-label">Turf Rebate Program Status</div><div class="helper-text">Has the owner checked with their water provider about turf rebate eligibility? Programs to investigate: Jordan Valley Water, Weber Basin, Central Utah Water Conservancy District, Salt Lake City, Provo City, and many others. Most programs require: pre-registration, before photos, measurement, then removal and replacement with approved materials. Rebates range from $1-3+ per sq ft. A 2,000 sq ft conversion could qualify for $2,000-$6,000+.</div>
+<select data-field="rebate_status"><option value="">-- Select --</option><option>Rebate pre-approval obtained (document program name)</option><option>Checking now (do not start conversion until approved)</option><option>Not pursuing rebate</option><option>Not eligible (not converting turf)</option><option>Unknown -- needs investigation before project starts</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Deer Pressure</div><div class="helper-text">Deer and elk pressure is significant in Utah foothills and canyon communities (Holladay, Cottonwood Heights, East Bench, foothill areas of most Wasatch Front cities, and all mountain communities). Deer will eat: roses, hostas, tulips, daylilies, yew, arborvitae, and most flowering annuals. Deer-resistant plants: ornamental grasses, lavender, Russian sage, catmint, salvia, yarrow, sagebrush, juniper, cotoneaster, most ornamental grasses. If deer are present, the plant palette changes significantly. Document for AI plant selection filtering.</div>
+<select data-field="deer_pressure"><option value="">-- Select --</option><option>Yes - Active deer in area (plant selection must be deer-resistant)</option><option>Yes - Occasional deer sightings</option><option>No deer pressure</option><option>Unknown</option></select></div>
+<div class="field-unit"><div class="field-label">Wind Exposure</div><div class="helper-text">Utah's Wasatch Front experiences strong canyon winds (Wasatch Canyons, Parleys, Little Cottonwood, American Fork) and valley-wide inversions with frontal winds. South-facing and exposed ridge properties experience significant wind that desiccates plants and topples young trees. Windbreaks (dense evergreen screen plantings) are highly valuable in exposed Utah properties. Staking of young trees is especially important in wind-exposed locations. Document for AI plant selection and staking recommendations.</div>
+<select data-field="wind_exposure"><option value="">-- Select --</option><option>Exposed (ridge, canyon mouth, or open field -- windbreak needed)</option><option>Moderate (open yard, some wind)</option><option>Protected (sheltered lot, neighboring structures block wind)</option><option>Unknown</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Existing Irrigation System?</div><div class="helper-text">Is there an existing irrigation system on the property? If yes: condition, age, controller type, number of zones, and whether secondary or culinary water. An existing system may be modified (heads, zones, controller upgrade) rather than replaced -- often significantly less expensive. If the existing system is over 15-20 years old, a full replacement may be more cost-effective than repairing it. Document for AI irrigation scope recommendation.</div>
+<select data-field="existing_irrigation"><option value="">-- Select --</option><option>Yes - System in good condition (modify / expand)</option><option>Yes - System needs work (assess before deciding to repair or replace)</option><option>Yes - System is old (15+ years, likely replace)</option><option>No irrigation system</option><option>Unknown</option></select></div>
+<div class="field-unit"><div class="field-label">Blue Stakes (811) Completed?</div><div class="helper-text">Utility locate (call 811 or online at bluestakes.org) is required by Utah law before any digging. Underground utilities -- gas, electric, fiber, cable, water, sewer -- are located and marked with flags or paint. Typically takes 2-3 business days after calling. Do NOT allow any digging until Blue Stakes clearance is confirmed for the entire work area. This is a legal requirement, not optional.</div>
+<select data-field="blue_stakes"><option value="">-- Select --</option><option>Yes - Blue Stakes called, clearance confirmed</option><option>No - Must call before any digging begins</option><option>Contractor will call</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Current Landscape Condition</div><div class="helper-text">Bare dirt / new construction: typically heavily compacted by construction equipment, may have construction debris in soil. Existing lawn: must be removed (sod cutter, herbicide, or smothering) before replanting. Overgrown / neglected: assess which plants are worth keeping before demo. Established landscape (good condition): partial renovation or additions only. New home: check for construction debris and soil compaction from builder equipment.</div>
+<select data-field="current_condition"><option value="">-- Select --</option><option>Bare dirt (new construction -- soil compacted, likely needs amendment)</option><option>Existing lawn (removal required before new installation)</option><option>Overgrown / neglected (assess what to keep first)</option><option>Established landscape in good condition (partial renovation)</option><option>Partially landscaped (additions to existing)</option></select></div>
+<div class="field-unit"><div class="field-label">Frost Zone (Last / First Frost)</div><div class="helper-text">Salt Lake valley: last frost April 15-May 1 (elevation-dependent), first frost October 15-November 1. Foothill areas: 1-2 weeks earlier first frost, 1-2 weeks later last frost vs. valley floor. Park City and higher elevations: last frost May 15-June 1, first frost September 15-October 1. This affects: planting timing, annuals season length, and irrigation blowout timing. Critical for new sod (needs active growing season for establishment).</div>
+<textarea data-field="frost_zone" placeholder="e.g. Salt Lake valley floor: last frost ~May 1, first frost ~Oct 15. Or: Park City area: last ~May 20, first ~Sept 20." rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div id="s03_constraint_extras"></div>
+<button class="add-item-btn" onclick="addItem('s03_constraint_extras','Constraint / Condition Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Constraint Detail</button>
+</div></div>
+</div>
+
+<!-- SECTION A: DESIGN -->
+<div class="section-block" id="sA" data-section="sA">
+<div class="section-header"><div class="section-number">A</div><h2 class="section-title">A. Design &amp; Planning</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Soil test completion, utility locate (Blue Stakes), hydrozoning plan, and drainage confirmation are the four design items most commonly skipped in low-bid landscape proposals. Missing soil test = amendment spec is a guess. Missing Blue Stakes = illegal to dig. Missing hydrozoning = water waste guaranteed. Missing drainage plan = potential foundation and plant damage.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; A. Design &amp; Planning</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_a">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sa_0_c"></td><td>Blue Stakes (811) utility locate completed for entire work area before any digging</td><td><textarea data-field="sa_0_n" placeholder="Call date: ___. Clearance date: ___. Flags/markings in place. No digging until clearance confirmed." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_1_c"></td><td>Site analysis: sun/shade mapping, prevailing wind direction, drainage patterns, microclimates documented</td><td><textarea data-field="sa_1_n" placeholder="South exposure: full sun. North side: part shade. Low corner: ponding risk. Wind: west exposure dominant." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_2_c"></td><td>Soil test: pH, salinity, organic matter, texture -- amendment recommendations from test results (not guesswork)</td><td><textarea data-field="sa_2_n" placeholder="Soil test kit or lab used. Results: pH X.X, organic matter X%, clay content X%. Recommended amendment: X cubic yards compost." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_3_c"></td><td>Landscape design plan: scaled drawing showing plant placement, turf areas, beds, hardscape, irrigation zones</td><td><textarea data-field="sa_3_n" placeholder="Design scale: 1 in = X ft. Plant placement, bed outlines, turf delineation, irrigation zone boundaries shown." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_4_c"></td><td>Plant palette specification: species, common name, size at installation, quantity per species -- all listed before bidding</td><td><textarea data-field="sa_4_n" placeholder="Plant list: species, common name, installation size (1-gal, 5-gal, 2-in caliper), quantity, zone placement." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_5_c"></td><td>Hydrozoning plan: plants grouped by water need -- high, moderate, and low water zones each on separate irrigation circuits</td><td><textarea data-field="sa_5_n" placeholder="Zone 1 (high water): turf areas. Zone 2 (moderate): perennial beds. Zone 3 (low water): xeric natives and adapted shrubs." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_6_c"></td><td>Drainage plan: positive grade away from foundation (2% min), catch basin locations if needed, dry creek bed if applicable</td><td><textarea data-field="sa_6_n" placeholder="Grade away from foundation confirmed: 6 inches drop in first 10 feet. Low spot drain: catch basin at NE corner." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_7_c"></td><td>Turf rebate documentation: pre-approval from local water provider BEFORE any turf removal (if rebate is being pursued)</td><td><textarea data-field="sa_7_n" placeholder="Water provider: ___. Rebate program: ___. Pre-approval date: ___. Pre-approval number: ___. Required documentation." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_8_c"></td><td>Tree placement review: mature size impact on shade, root spread, utility clearance, foundation clearance</td><td><textarea data-field="sa_8_n" placeholder="All tree locations reviewed for: mature canopy spread, underground utility clearance (10 ft min), foundation distance." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_9_c"></td><td>Water budget calculated: estimated gallons per zone, monthly usage estimate, annual cost comparison (culinary vs. secondary)</td><td><textarea data-field="sa_9_n" placeholder="Annual water estimate: turf zone X,XXX gal/yr. Bed zones X,XXX gal/yr. Total: XX,XXX gal/yr. Estimated cost: $XXX/yr." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_10_c"></td><td>HOA architectural review submission (if applicable -- submit before installation, not after)</td><td><textarea data-field="sa_10_n" placeholder="HOA submission date: ___. Approval received: ___. Conditions if any: ___." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_11_c"></td><td>Design approval signed by homeowner before any material ordering or installation begins</td><td><textarea data-field="sa_11_n" placeholder="Design approval document signed. Date: ___. Plant palette confirmed. Changes from this point are change orders." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sA_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sA_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION B: SITE PREPARATION -->
+<div class="section-block" id="sB" data-section="sB">
+<div class="section-header"><div class="section-number">B</div><h2 class="section-title">B. Site Preparation</h2></div>
+<div class="warn-box"><strong>&#x26A0; Soil Amendment Is the Most Commonly Skipped Step and the #1 Cause of Plant Failure</strong>Most Wasatch Front soil is heavy clay with pH 7.5-8.5. Without tilling in 3-4 inches of compost, plant roots cannot penetrate dry clay or survive in waterlogged wet clay. Low-bid landscape proposals often skip or minimize soil amendment to reduce cost -- this saves $500-2,000 upfront but causes $2,000-10,000+ in plant losses and replanting costs. Require the contractor to specify: amendment type (compost, not just topsoil), depth tilled in (3-4 inches minimum), and cubic yards per area. A soil test before amendment is strongly recommended.</div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Soil amendment depth and type, grading confirmation, and utility protection are the three site prep items most often inadequate in low-bid landscape work. Amendment that is not tilled in (just spread on surface) does not improve soil structure. Grade that doesn't achieve positive drainage causes plant mortality and foundation risk.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; B. Site Preparation</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_b">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sb_0_c"></td><td>Demolition: remove existing plants, lawn, debris -- grinding or chemical kill of existing turf if conversion</td><td><textarea data-field="sb_0_n" placeholder="Method: sod cutter / herbicide (glyphosate, 2-3 applications) / smothering (cardboard method). Disposal plan." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_1_c"></td><td>Rough grading: establish positive drainage away from structure (minimum 2% grade -- 6 inches in 10 feet)</td><td><textarea data-field="sb_1_n" placeholder="Grade direction confirmed away from foundation. Low points redirected. Slope: X% confirmed with grade stake." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_2_c"></td><td>Soil amendment: compost tilled 4-6 inches into existing soil (required for Utah clay -- not just topsoil on surface)</td><td><textarea data-field="sb_2_n" placeholder="Amendment type: compost (not topsoil alone). Depth tilled: 4-6 inches. Cubic yards: X yards per X sq ft. Brand/source." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_3_c"></td><td>Gypsum application to planting areas (breaks up clay structure, improves drainage in alkaline Utah soils)</td><td><textarea data-field="sb_3_n" placeholder="Gypsum rate: X lbs per 100 sq ft. Applied to planting beds. Tilled or rototilled in with compost." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_4_c"></td><td>Topsoil import: if existing soil is construction debris, gravel, or otherwise unusable -- import quality topsoil</td><td><textarea data-field="sb_4_n" placeholder="Topsoil depth: X inches. Source/supplier. Screened topsoil (no debris). Cubic yards: X." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_5_c"></td><td>Fine grading and raking: smooth final grade, remove rocks and debris, ready for planting or sod</td><td><textarea data-field="sb_5_n" placeholder="Final grade smooth and free of rocks over 1 inch. Turf areas raked and rolled. Beds ready for planting." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_6_c"></td><td>Bed edging installation: steel or aluminum edging between beds and turf / between rock and planting areas</td><td><textarea data-field="sb_6_n" placeholder="Edging type: steel (most durable) / aluminum / plastic. Color: black. Installed at depth to prevent grass migration." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_7_c"></td><td>Compaction relief for turf areas (rototill if heavily compacted -- common in new construction)</td><td><textarea data-field="sb_7_n" placeholder="Turf areas rototilled if compacted. Depth: 4-6 inches. Followed by amendment incorporation." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_8_c"></td><td>Existing tree root zone protection: no grade changes within dripline of trees to remain</td><td><textarea data-field="sb_8_n" placeholder="Existing trees identified and driplines marked. Grade change: none within dripline. Equipment exclusion zone established." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_9_c"></td><td>Drainage solution: catch basin, French drain, or dry creek bed if ponding or drainage issues identified</td><td><textarea data-field="sb_9_n" placeholder="Drainage solution type. Location: ___. Connects to: ___. Capacity: adequate for X-year storm event." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sB_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sB_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION C: IRRIGATION -->
+<div class="section-block" id="sC" data-section="sC">
+<div class="section-header"><div class="section-number">C</div><h2 class="section-title">C. Irrigation</h2></div>
+<div class="warn-box"><strong>&#x26A0; Annual Winterization Blowout Is Mandatory in Utah</strong>Utah ground freezes to 12-24 inches in hard winters. Any water remaining in irrigation pipes and heads freezes and expands, cracking PVC, bursting poly pipe, and destroying heads and backflow preventers. Annual blowout with compressed air (professional service, $60-120 per visit) is mandatory before first hard freeze (typically mid-October in Salt Lake valley, late September in higher elevations). An unprotected system sustains $500-3,000+ in freeze damage in a single winter. The first-year blowout should be included in the landscape installation contract.</div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Backflow preventer (required by Utah code), smart controller, drip for beds (not spray), hydrozoning, secondary water filter (if secondary water), and first-year blowout are the six irrigation scope items that most define a professionally installed water-efficient Utah landscape system. Missing any of these = wasted water, code violation, or freeze damage.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; C. Irrigation</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_c">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sc_0_c"></td><td>Backflow preventer: installed and tested (required by Utah code -- prevents irrigation water from contaminating drinking water supply)</td><td><textarea data-field="sc_0_n" placeholder="Backflow preventer type: RPZ or double check. Brand and model. Installed above grade. Annual testing required." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_1_c"></td><td>Irrigation design: zones based on hydrozoning (plant water needs) -- not just area coverage</td><td><textarea data-field="sc_1_n" placeholder="Zone map created. High water (turf): zones 1-X. Moderate (perennials): zones X-X. Low water (xeric): zones X-X." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_2_c"></td><td>Smart irrigation controller: weather-based ET adjustment (not basic timer) -- brand and model specified</td><td><textarea data-field="sc_2_n" placeholder="Controller: Rachio 3, Hunter Hydrawise, Rain Bird WiFi, or equivalent. Wi-Fi connected. ET-based scheduling confirmed." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_3_c"></td><td>Rain and freeze sensor installed: shuts off system when rain or freeze detected</td><td><textarea data-field="sc_3_n" placeholder="Sensor: Rain Bird WR2 or equivalent. Wireless or wired. Connected to controller. Tested functional." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_4_c"></td><td>Drip irrigation for all planting beds and trees (not spray heads in beds -- drip is 90% efficient vs. 65% for spray)</td><td><textarea data-field="sc_4_n" placeholder="Drip type: inline emitter, point-source emitter. Flow rate: X GPH per plant. All beds and trees on drip zones." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_5_c"></td><td>Spray heads for turf areas only (head-to-head coverage verified -- no dry spots between arcs)</td><td><textarea data-field="sc_5_n" placeholder="Head type: Hunter, Rain Bird rotor or fixed spray. Head-to-head coverage confirmed. No spray in planting beds." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_6_c"></td><td>Secondary water connection: filter installed at connection point (secondary water contains debris that clogs drip emitters)</td><td><textarea data-field="sc_6_n" placeholder="Secondary water: Y-strainer filter at connection. Mesh size: 120-200 mesh for drip. Filter flush schedule documented." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_7_c"></td><td>Zone map documented: each zone's heads, flow rate, plant type, and scheduled run time</td><td><textarea data-field="sc_7_n" placeholder="Zone map: laminated card at controller or digital. Each zone: zone number, head type, plant type, run time, flow rate." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_8_c"></td><td>System pressure test and coverage check: no dry spots, no overspray onto structures, all heads at correct arc</td><td><textarea data-field="sc_8_n" placeholder="Each zone run with contractor present. Dry spots confirmed none. Overspray onto structure: none. Head arcs confirmed." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_9_c"></td><td>Establishment watering schedule programmed: higher frequency for first 6-12 weeks while plants establish roots</td><td><textarea data-field="sc_9_n" placeholder="Establishment schedule: turf zones -- daily or every 2 days. Shrub zones -- 3x per week. Tree zones -- 2x per week. 6-week plan." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_10_c"></td><td>First-year winterization blowout included: scheduled for October (before first hard freeze)</td><td><textarea data-field="sc_10_n" placeholder="Blowout included in contract. Scheduled October. Contractor or designated service. Confirmed with homeowner." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sC_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sC_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION D: PLANTING -->
+<div class="section-block" id="sD" data-section="sD">
+<div class="section-header"><div class="section-number">D</div><h2 class="section-title">D. Planting</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Root flare at grade, plant spacing per mature size (not nursery pot size), water-wise plant grouping (hydrozoning), turf variety specification, and establishment watering schedule are the five planting scope items most commonly inadequate in low-bid landscape work. Plants installed too deep (root flare buried) fail within 1-3 years. Plants spaced for nursery pot size create overcrowding within 3-5 years that requires expensive removal.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; D. Planting</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_d">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sd_0_c"></td><td>Tree planting: hole 2-3x root ball width, depth = root ball height, root flare at or just above grade (not buried)</td><td><textarea data-field="sd_0_n" placeholder="Hole: 2-3x width of root ball. Depth: same as root ball height. Root flare: at grade. Backfill: native soil + amendment." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_1_c"></td><td>Tree staking: two stakes with flexible ties (not wire through hose), stakes outside root ball, removed after one year</td><td><textarea data-field="sd_1_n" placeholder="Stakes: 2 per tree. Type: wood or metal. Ties: flexible webbing (never wire). Stakes outside root ball. Remove at 1 year." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_2_c"></td><td>Shrub planting: amended backfill, root flare at grade, water ring created at drip line</td><td><textarea data-field="sd_2_n" placeholder="All shrubs planted at root flare grade. Backfill: 50% native + 50% compost. Water ring at dripline. Root stimulator applied." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_3_c"></td><td>Plant spacing per mature size (not nursery pot -- allows room to grow, prevents overcrowding in 3-5 years)</td><td><textarea data-field="sd_3_n" placeholder="Spacing per plant species mature spread. Design shows spacing at maturity. Plants may look sparse initially -- expected." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_4_c"></td><td>Perennial and groundcover planting: per design spacing, root stimulator applied, mulch immediately after</td><td><textarea data-field="sd_4_n" placeholder="Perennial spacing per species. Root stimulator: type and rate. Mulch applied same day." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_5_c"></td><td>Sod installation: fresh-cut sod, tight seams (no gaps), staggered joints, rolled, first watering within 30 minutes of installation</td><td><textarea data-field="sd_5_n" placeholder="Sod type: Kentucky bluegrass / fescue / water-wise blend. Fresh cut (delivered within 24 hrs of cutting). Rolled after installation." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_6_c"></td><td>Seed application (if seeding turf): approved seed mix, starter fertilizer, erosion blanket or hydromulch cover</td><td><textarea data-field="sd_6_n" placeholder="Seed mix: species and rate (lbs/1,000 sq ft). Starter fertilizer. Cover: straw blanket or hydromulch for erosion control." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_7_c"></td><td>Root stimulator at planting for all trees and shrubs (promotes root development in transplant stress period)</td><td><textarea data-field="sd_7_n" placeholder="Root stimulator product. Applied per label rate. All trees and shrubs treated at time of planting." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_8_c"></td><td>Deer-resistant plant selection: if deer pressure present, only deer-resistant species selected for open areas</td><td><textarea data-field="sd_8_n" placeholder="Deer-resistant species confirmed for all areas without physical protection. Any deer-susceptible plants protected with fencing." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_9_c"></td><td>Establishment watering schedule provided in writing (first 6-12 months critical -- higher frequency than long-term schedule)</td><td><textarea data-field="sd_9_n" placeholder="Written establishment schedule: Week 1-4: daily. Week 5-8: every 2 days. Week 9+: 3x/week. Adjust for weather and plant response." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sD_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sD_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION E: MULCH AND ROCK -->
+<div class="section-block" id="sE" data-section="sE">
+<div class="section-header"><div class="section-number">E</div><h2 class="section-title">E. Mulch &amp; Rock</h2></div>
+<div class="warn-box"><strong>&#x26A0; Do NOT Install Weed Barrier Fabric in Planting Beds</strong>Weed barrier fabric (landscape fabric) in planting beds is one of the most common Utah landscaping mistakes. It initially suppresses weeds but within 2-4 years breaks down, allows weed roots through, and prevents water and air from reaching plant roots -- causing the plants it was supposed to protect to fail. Weed barrier belongs ONLY under rock and gravel in non-planted areas. In planting beds, 3-4 inches of organic mulch (wood chips, bark) is the correct weed suppression method -- it suppresses weeds, retains moisture, regulates soil temperature, and breaks down to improve soil over time.</div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Mulch vs. rock decision, weed barrier location (rock only, not planting beds), mulch depth, and edging between rock and turf/beds are the four finishing scope items with the most quality variation across bids. Mulch too thin (under 2 inches) provides no weed suppression. Weed barrier in planting beds guarantees plant failure within 3-5 years.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; E. Mulch &amp; Rock</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_e">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="se_0_c"></td><td>Organic mulch in planting beds: bark or wood chip mulch, 3-4 inch depth (NO weed barrier fabric beneath in plant beds)</td><td><textarea data-field="se_0_n" placeholder="Mulch type: shredded bark / wood chips / cedar. Depth: 3-4 inches. NOT piled against plant stems. No weed fabric beneath." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_1_c"></td><td>Rock / gravel in non-planted areas: weed barrier fabric REQUIRED beneath, 2-3 inch rock depth</td><td><textarea data-field="se_1_n" placeholder="Rock type and size: Utah river rock / pea gravel / crushed granite (specify). Depth: 2-3 inches. Weed fabric: overlapped 6 inches, pinned." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_2_c"></td><td>Rock type and color: documented and approved before delivery (Utah availability: river rock, cobble, red decomposed granite, pea gravel)</td><td><textarea data-field="se_2_n" placeholder="Rock type: ___. Color: ___. Size: ___. Source / quarry: ___. Sample approved by homeowner before full delivery." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_3_c"></td><td>Decorative boulder placement: size, quantity, placement plan, delivery method (machine required for large boulders)</td><td><textarea data-field="se_3_n" placeholder="Boulder count: X. Size range: 24-36 inch. Placement: per design. Delivery: hydraulic equipment. Placement approved before set." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_4_c"></td><td>Steel or aluminum bed edging: installed at all transitions between rock and turf, and rock and planting beds</td><td><textarea data-field="se_4_n" placeholder="Edging type: 4-inch steel / aluminum black. Installed at all rock-to-turf and rock-to-bed transitions. Spiked every 18 inches." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_5_c"></td><td>Mulch kept 2-3 inches from plant stems and tree trunks (mulch volcanoes suffocate plants -- common mistake)</td><td><textarea data-field="se_5_n" placeholder="Mulch pulled back 2-3 inches from all plant bases and tree trunks. No mulch volcanoes. Documented at completion." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_6_c"></td><td>Dry creek bed or drainage swale: if applicable -- design matches site drainage patterns, sized for flow volume</td><td><textarea data-field="se_6_n" placeholder="Dry creek bed location and dimensions. Rock sizing for erosive flow. Connects from low area to appropriate outlet." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sE_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sE_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION F: COMPLETION -->
+<div class="section-block" id="sF" data-section="sF">
+<div class="section-header"><div class="section-number">F</div><h2 class="section-title">F. Completion &amp; Establishment</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Establishment watering schedule, irrigation controller walkthrough, plant warranty terms, and first-year blowout scheduling are the four completion items most often missing from landscape bids. The establishment period (first 6-12 months) is when most plant losses occur -- the owner must understand the watering schedule and have a written record to protect their plant warranty.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; F. Completion</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_f">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sf_0_c"></td><td>Final grading and cleanup: all construction debris, nursery containers, excess soil, and rock removed from site</td><td><textarea data-field="sf_0_n" placeholder="All containers removed. Excess soil: hauled off or stockpiled at owner's request. Site clean at final walkthrough." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sf_1_c"></td><td>Irrigation controller programming walkthrough: owner shown zones, schedule, how to adjust, how to turn off in emergency</td><td><textarea data-field="sf_1_n" placeholder="Walkthrough: each zone identified, run time shown, adjustment instructions, manual override, emergency shutoff location." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sf_2_c"></td><td>Establishment watering schedule: written document provided -- different from long-term schedule, higher frequency for 6-12 months</td><td><textarea data-field="sf_2_n" placeholder="Written schedule: tree and shrub zones, turf zones, perennial zones -- frequency and duration for establishment period." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sf_3_c"></td><td>Plant identification: ID tags left on plants or plant list with photos provided (owner needs to know what they have)</td><td><textarea data-field="sf_3_n" placeholder="Plant tags: left on all plants for 1 growing season. OR: plant list with photos provided. Species and common name both listed." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sf_4_c"></td><td>Plant warranty documentation: 1-year warranty for trees and shrubs, terms specified (what voids it)</td><td><textarea data-field="sf_4_n" placeholder="Warranty: 1 year trees and shrubs. Voids if: owner does not follow watering schedule, pest/disease, acts of God. Written document." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sf_5_c"></td><td>Sod establishment instructions: first mow timing, mowing height, watering schedule, fertilization schedule</td><td><textarea data-field="sf_5_n" placeholder="First mow: when sod is rooted and 3.5-4 inches tall (typically 2-3 weeks). Mow height: 2.5-3 inches for bluegrass." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sf_6_c"></td><td>Seasonal care calendar provided: spring cleanup, fertilization, aerating/overseeding turf, fall cleanup, winterization timing</td><td><textarea data-field="sf_6_n" placeholder="Calendar: March-April (cleanup, pre-emergent), May (fertilize), June-August (monitor, water), Sept-Oct (overseed, winterize)." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sf_7_c"></td><td>First-year irrigation blowout: scheduled for October (contractor included in contract or designated service provider)</td><td><textarea data-field="sf_7_n" placeholder="Blowout service: contractor included / owner schedules with ___. Date: October (before first hard freeze). Compressor size confirmed." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sf_8_c"></td><td>Warranty documentation: plant warranty + irrigation warranty + labor warranty -- all terms in writing</td><td><textarea data-field="sf_8_n" placeholder="Plant: 1 year replacement with proper care. Irrigation: X years parts and labor. Installation: X years workmanship." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sf_9_c"></td><td>Photo documentation: before, during, and after all areas (especially before/after for rebate documentation)</td><td><textarea data-field="sf_9_n" placeholder="Before: all areas including turf to be removed (required for rebate). During: major installations. After: all zones complete." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sF_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sF_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION 4: RESPONSIBILITY -->
+<div class="section-block" id="s04" data-section="s04">
+<div class="section-header"><div class="section-number">4</div><h2 class="section-title">Responsibility Allocation Matrix</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Landscape responsibility gaps most commonly arise around: establishment period watering (owner responsibility but must be explicitly documented -- plant warranty depends on it), HOA approval timing (must happen before installation, owner leads), ongoing irrigation maintenance (annual blowout, filter cleaning if secondary water), and deer deterrent strategy. All must be explicit before installation begins.</div>
+<div class="field-group"><div class="field-group-header">Who Is Responsible?</div><div class="field-group-body">
+<div class="table-scroll"><table class="resp-table" id="resp_table">
+<thead><tr><th style="min-width:260px;">Responsibility</th><th style="min-width:100px;">Contractor</th><th style="min-width:100px;">Owner</th><th style="min-width:100px;">Shared</th></tr></thead>
+<tbody>
+<tr><td>Design style and plant preferences</td><td><input type="radio" name="resp_0" value="contractor"></td><td><input type="radio" name="resp_0" value="owner"></td><td><input type="radio" name="resp_0" value="shared"></td></tr>
+<tr><td>Turf rebate pre-approval (must happen before removal)</td><td><input type="radio" name="resp_1" value="contractor"></td><td><input type="radio" name="resp_1" value="owner"></td><td><input type="radio" name="resp_1" value="shared"></td></tr>
+<tr><td>HOA plan submission and approval (before installation)</td><td><input type="radio" name="resp_2" value="contractor"></td><td><input type="radio" name="resp_2" value="owner"></td><td><input type="radio" name="resp_2" value="shared"></td></tr>
+<tr><td>Establishment period watering (first 6-12 months -- warranty depends on it)</td><td><input type="radio" name="resp_3" value="contractor"></td><td><input type="radio" name="resp_3" value="owner"></td><td><input type="radio" name="resp_3" value="shared"></td></tr>
+<tr><td>Ongoing irrigation maintenance (filter cleaning, head repair)</td><td><input type="radio" name="resp_4" value="contractor"></td><td><input type="radio" name="resp_4" value="owner"></td><td><input type="radio" name="resp_4" value="shared"></td></tr>
+<tr><td>Annual winterization blowout (after first year)</td><td><input type="radio" name="resp_5" value="contractor"></td><td><input type="radio" name="resp_5" value="owner"></td><td><input type="radio" name="resp_5" value="shared"></td></tr>
+<tr><td>Seasonal maintenance (spring cleanup, fall cleanup, fertilization)</td><td><input type="radio" name="resp_6" value="contractor"></td><td><input type="radio" name="resp_6" value="owner"></td><td><input type="radio" name="resp_6" value="shared"></td></tr>
+<tr><td>Deer deterrent strategy and ongoing management</td><td><input type="radio" name="resp_7" value="contractor"></td><td><input type="radio" name="resp_7" value="owner"></td><td><input type="radio" name="resp_7" value="shared"></td></tr>
+<tr><td>Tree staking removal after one year</td><td><input type="radio" name="resp_8" value="contractor"></td><td><input type="radio" name="resp_8" value="owner"></td><td><input type="radio" name="resp_8" value="shared"></td></tr>
+<tr><td>Ongoing irrigation water cost (culinary vs. secondary)</td><td><input type="radio" name="resp_9" value="contractor"></td><td><input type="radio" name="resp_9" value="owner"></td><td><input type="radio" name="resp_9" value="shared"></td></tr>
+<tr><td>Plant replacement within warranty period (if owner followed watering schedule)</td><td><input type="radio" name="resp_10" value="contractor"></td><td><input type="radio" name="resp_10" value="owner"></td><td><input type="radio" name="resp_10" value="shared"></td></tr>
+<tr><td>Soil amendment materials (included in bid vs. owner-purchased)</td><td><input type="radio" name="resp_11" value="contractor"></td><td><input type="radio" name="resp_11" value="owner"></td><td><input type="radio" name="resp_11" value="shared"></td></tr>
+</tbody></table></div>
+<div id="s04_resp_extras"></div>
+<button class="add-item-btn" onclick="addRespRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Responsibility Item</button>
+</div></div>
+</div>
+
+<!-- SECTION 5: SCOPE CLARITY -->
+<div class="section-block" id="s05" data-section="s05">
+<div class="section-header"><div class="section-number">5</div><h2 class="section-title">Scope Clarity Grid</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Landscape bids have more variability than almost any other trade. Items commonly excluded from low bids: (1) soil amendment -- the single most important step and often minimized, (2) smart controller -- often basic timer instead, (3) drip in beds -- sometimes spray heads everywhere, (4) plant warranty terms -- vague or absent, (5) first-year blowout. This grid forces explicit decisions on all 25 items for true bid comparison.</div>
+<div class="field-group"><div class="field-group-header">Item-by-Item Scope Clarification</div><div class="field-group-body">
+<div class="clarity-card"><div class="clarity-card-title">Landscape design fee (credited toward project or separate?)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_design_fee_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_design_fee_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_design_fee_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_design_fee_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Site prep: demolition of existing plants and lawn</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_demo_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_demo_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_demo_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_demo_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Rough grading and positive drainage (2% minimum away from structure)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_grading_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_grading_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_grading_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_grading_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Soil amendment: type (compost), depth, quantity tilled in (Utah clay -- essential)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_soil_amendment_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_soil_amendment_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_soil_amendment_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_soil_amendment_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Topsoil import (if native soil is unsuitable)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_topsoil_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_topsoil_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_topsoil_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_topsoil_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">All plants: species, size, count fully listed -- not allowance pricing</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_plants_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_plants_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_plants_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_plants_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Sod: type, square footage, installation (first watering within 30 min)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_sod_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_sod_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_sod_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_sod_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Seeding: seed type, starter fertilizer, mulch cover</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_seeding_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_seeding_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_seeding_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_seeding_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Irrigation system (new installation or modification of existing)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_irrigation_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_irrigation_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_irrigation_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_irrigation_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Smart controller (weather-based ET adjustment -- not basic timer)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_smart_ctrl_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_smart_ctrl_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_smart_ctrl_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_smart_ctrl_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Drip irrigation for all planting beds (not spray heads in beds)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_drip_beds_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_drip_beds_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_drip_beds_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_drip_beds_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Backflow preventer (required by Utah code -- installed and tested)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_backflow_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_backflow_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_backflow_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_backflow_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Rain and freeze sensor</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_rain_sensor_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_rain_sensor_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_rain_sensor_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_rain_sensor_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Secondary water connection (if available on property)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_secondary_water_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_secondary_water_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_secondary_water_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_secondary_water_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Mulch: type (bark vs. rock), depth, square footage</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_mulch_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_mulch_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_mulch_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_mulch_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Rock / gravel: type, size, depth, square footage, weed barrier beneath</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_rock_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_rock_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_rock_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_rock_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Decorative boulders (supply, delivery, and placement)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_boulders_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_boulders_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_boulders_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_boulders_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Steel or aluminum bed edging</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_edging_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_edging_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_edging_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_edging_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Blue Stakes utility locate before any digging (811)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_blue_stakes_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_blue_stakes_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_blue_stakes_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_blue_stakes_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Tree staking (2 stakes with flexible ties) and first-year removal</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_tree_staking_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_tree_staking_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_tree_staking_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_tree_staking_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Plant establishment watering schedule (first 6-12 months)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_establishment_water_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_establishment_water_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_establishment_water_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_establishment_water_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Plant warranty (1 year trees and shrubs -- terms specified)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_plant_warranty_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_plant_warranty_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_plant_warranty_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_plant_warranty_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">First-year irrigation winterization blowout</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_blowout_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_blowout_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_blowout_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_blowout_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Irrigation controller programming walkthrough with homeowner</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_ctrl_walkthrough_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_ctrl_walkthrough_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_ctrl_walkthrough_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_ctrl_walkthrough_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Seasonal care calendar and maintenance recommendations</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_seasonal_care_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_seasonal_care_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_seasonal_care_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_seasonal_care_co"></div></div></div>
+
+<div id="s05_clarity_extras"></div>
+<button class="add-item-btn" onclick="addClarityItem()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Clarity Item</button>
+</div></div>
+</div>
+
+<!-- SECTION 6: ZONE MAP TABLE -->
+<div class="section-block" id="s06" data-section="s06">
+<div class="section-header"><div class="section-number">6</div><h2 class="section-title">Landscape Zone Map</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> The zone map table allows the AI to generate separate scope language for each landscape area. Each row drives plant selection (sun/shade), irrigation design (water need zone), soil amendment requirements, and rebate eligibility documentation. Missing area dimensions = material quantities cannot be estimated and rebate documentation cannot be completed.</div>
+<div class="field-group"><div class="field-group-header">Area-by-Area Landscape Plan</div><div class="field-group-body">
+<div class="table-scroll"><table class="zone-table" id="zone_table">
+<thead><tr><th style="min-width:110px;">Area</th><th style="min-width:80px;">Sq Ft</th><th style="min-width:90px;">Sun / Shade</th><th style="min-width:110px;">Treatment</th><th style="min-width:190px;">Plants / Notes</th></tr></thead>
+<tbody id="zone_tbody">
+<tr><td><textarea data-field="zone_0_area" placeholder="Front yard" rows="1" oninput="autoGrow(this)"></textarea></td><td><input type="number" data-field="zone_0_sqft" placeholder="0"></td><td><select data-field="zone_0_sun"><option value="">--</option><option>Full sun</option><option>Part sun</option><option>Part shade</option><option>Full shade</option></select></td><td><select data-field="zone_0_treatment"><option value="">--</option><option>Turf (sod)</option><option>Turf (seed)</option><option>Water-wise planting bed</option><option>Xeriscape (rock + drought plants)</option><option>Mulch bed</option><option>Rock / gravel</option><option>Hardscape (coord. N-02)</option></select></td><td><textarea data-field="zone_0_notes" placeholder="Converting bluegrass to water-wise. Rebate pre-approved. 3 trees, mixed shrubs and perennials." rows="3" oninput="autoGrow(this)"></textarea></td></tr>
+<tr><td><textarea data-field="zone_1_area" placeholder="Backyard" rows="1" oninput="autoGrow(this)"></textarea></td><td><input type="number" data-field="zone_1_sqft" placeholder="0"></td><td><select data-field="zone_1_sun"><option value="">--</option><option>Full sun</option><option>Part sun</option><option>Part shade</option><option>Full shade</option></select></td><td><select data-field="zone_1_treatment"><option value="">--</option><option>Turf (sod)</option><option>Turf (seed)</option><option>Water-wise planting bed</option><option>Xeriscape (rock + drought plants)</option><option>Mulch bed</option><option>Rock / gravel</option><option>Hardscape (coord. N-02)</option></select></td><td><textarea data-field="zone_1_notes" placeholder="Turf for kids play area (1,500 sq ft). Perimeter planting beds. 1 shade tree." rows="3" oninput="autoGrow(this)"></textarea></td></tr>
+<tr><td><textarea data-field="zone_2_area" placeholder="Side yard - north" rows="1" oninput="autoGrow(this)"></textarea></td><td><input type="number" data-field="zone_2_sqft" placeholder="0"></td><td><select data-field="zone_2_sun"><option value="">--</option><option>Full sun</option><option>Part sun</option><option>Part shade</option><option>Full shade</option></select></td><td><select data-field="zone_2_treatment"><option value="">--</option><option>Turf (sod)</option><option>Turf (seed)</option><option>Water-wise planting bed</option><option>Xeriscape (rock + drought plants)</option><option>Mulch bed</option><option>Rock / gravel</option><option>Hardscape (coord. N-02)</option></select></td><td><textarea data-field="zone_2_notes" placeholder="Shaded, narrow strip. Shade-tolerant groundcover. No turf (too narrow to mow)." rows="3" oninput="autoGrow(this)"></textarea></td></tr>
+<tr><td><textarea data-field="zone_3_area" placeholder="Side yard - south" rows="1" oninput="autoGrow(this)"></textarea></td><td><input type="number" data-field="zone_3_sqft" placeholder="0"></td><td><select data-field="zone_3_sun"><option value="">--</option><option>Full sun</option><option>Part sun</option><option>Part shade</option><option>Full shade</option></select></td><td><select data-field="zone_3_treatment"><option value="">--</option><option>Turf (sod)</option><option>Turf (seed)</option><option>Water-wise planting bed</option><option>Xeriscape (rock + drought plants)</option><option>Mulch bed</option><option>Rock / gravel</option><option>Hardscape (coord. N-02)</option></select></td><td><textarea data-field="zone_3_notes" placeholder="Full sun, dog run -- gravel and stepping stones." rows="3" oninput="autoGrow(this)"></textarea></td></tr>
+</tbody></table></div>
+<div id="zone_extras"></div>
+<button class="add-item-btn" onclick="addZoneRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Area</button>
+<div class="field-row" style="margin-top:16px;">
+<div class="field-unit"><div class="field-label">Total Landscapable Area</div><div class="helper-text">Sum of all areas above. Cross-reference with Lot Size field in Section 1. Used for material quantity calculations, rebate documentation, and water budget estimation.</div><textarea data-field="total_landscapable" placeholder="e.g. 5,200 sq ft total. Turf: 1,500 sq ft. Water-wise beds: 2,200 sq ft. Rock / gravel: 800 sq ft. Hardscape: 700 sq ft." rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Turf Rebate Area</div><div class="helper-text">If pursuing turf rebate: total square footage of turf being removed and replaced with water-wise materials. This is the number submitted to the rebate program. Document the current turf area and the proposed conversion area separately for rebate documentation purposes.</div><textarea data-field="rebate_area" placeholder="e.g. 1,200 sq ft front yard turf converting to xeriscape. Pre-approved by Jordan Valley Water. Rebate: ~$2,400 at $2/sq ft." rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+</div></div>
+</div>
+
+<!-- SECTION 7: PHOTOS -->
+<div class="section-block" id="s07" data-section="s07">
+<div class="section-header"><div class="section-number">7</div><h2 class="section-title">Photo Documentation</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Before photos of existing turf are the most critical documentation for turf rebate applications -- most programs require before photos as part of the rebate claim. Soil amendment photos document that amendment was tilled in (not just spread on surface). Irrigation installation photos document backflow preventer, drip in beds, and smart controller. After photos document the completed landscape for both homeowner and rebate records.</div>
+<div class="field-group"><div class="field-group-header">Required Photos</div><div class="field-group-body">
+<div class="photo-checklist">
+<div class="photo-item"><input type="checkbox" data-field="photo_0"><span>Before: all landscape areas -- especially turf to be converted (required for rebate documentation)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_1"><span>Before: existing irrigation system condition (heads, controller, backflow)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_2"><span>Before: soil condition and drainage patterns</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_3"><span>Blue Stakes flags in place before any digging begins</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_4"><span>Site prep: demo of existing lawn and plants</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_5"><span>Soil amendment being tilled in (not just spread on surface)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_6"><span>Grading with grade stakes (drainage confirmation)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_7"><span>Irrigation: backflow preventer installed and above grade</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_8"><span>Irrigation: drip emitters in planting beds (NOT spray heads)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_9"><span>Irrigation: smart controller installed and programmed</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_10"><span>Tree planting: root flare at grade (not buried)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_11"><span>Tree staking: two stakes with flexible ties</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_12"><span>Sod installation: tight seams, no gaps, rolled</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_13"><span>Mulch in planting beds: depth and no volcano against stems</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_14"><span>Rock areas: weed fabric beneath, edging at transitions</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_15"><span>After: completed landscape -- all zones, multiple angles</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_16"><span>After: rebate-required completion photos (before and after set)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_17"><span>After: irrigation coverage test running (no dry spots visible)</span></div>
+</div>
+<div id="s07_photo_extras"></div>
+<button class="add-item-btn" onclick="addPhotoItem()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Photo Item</button>
+<div class="field-row" style="margin-top:16px;"><div class="field-unit"><div class="field-label">Photo Notes</div>
+<textarea data-field="photo_notes" placeholder="Before photos taken and submitted to Jordan Valley Water for rebate pre-approval. Soil test completed -- heavy clay at pH 8.1, amendment required." rows="2" oninput="autoGrow(this)"></textarea></div></div>
+</div></div>
+</div>
+
+<!-- SECTION 8: SIGNATURES -->
+<div class="section-block" id="s08" data-section="s08">
+<div class="section-header"><div class="section-number">8</div><h2 class="section-title">Signatures &amp; Verification</h2></div>
+<div class="field-group"><div class="field-group-header">Data Collector</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Collector Name</div><textarea data-field="sig_collector_name" placeholder="Full name" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Company</div><textarea data-field="sig_collector_company" placeholder="Company name" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Utah DOPL License # (S330)</div><div class="helper-text">Landscaping requires S330 license. Irrigation systems also require S350 (Irrigation Systems) license if the contractor is also installing the irrigation system. Ask every bidding contractor: do you hold both S330 and S350? Verify at dopl.utah.gov. Also ask: are you a certified Utah Localscaper or Smart Water Landscaper? These certifications indicate water-wise design expertise.</div><textarea data-field="sig_collector_dopl" placeholder="e.g. S330-XXXXXX (and S350-XXXXXX if irrigation included)" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Irrigation License (S350)?</div><div class="helper-text">If the landscaper is also installing the irrigation system, they must hold an S350 (Irrigation Systems) license or subcontract to a licensed S350 contractor. Many landscape contractors hold both S330 and S350. Confirm before signing a contract that includes irrigation installation.</div>
+<select data-field="sig_s350"><option value="">-- Select --</option><option>Yes - S350 irrigation license held by same contractor</option><option>Yes - S350 subcontractor (licensed, name and license on file)</option><option>No irrigation installation in scope (landscaping only)</option><option>Unknown -- must confirm</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Data Collector Signature</div></div>
+<div class="field-unit"><div class="field-label">Date</div><input type="date" data-field="sig_collector_date"></div>
+</div>
+<div id="s08_coll_extras"></div>
+<button class="add-item-btn" onclick="addItem('s08_coll_extras','Collector Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Collector Note</button>
+</div></div>
+<div class="field-group"><div class="field-group-header">Homeowner Acknowledgment</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit"><div class="field-label">Homeowner Name</div><textarea data-field="sig_ho_name" placeholder="Homeowner full name" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div></div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Homeowner Signature</div></div>
+<div class="field-unit"><div class="field-label">Date</div><input type="date" data-field="sig_ho_date"></div>
+</div>
+<div id="s08_ho_extras"></div>
+<button class="add-item-btn" onclick="addItem('s08_ho_extras','Acknowledgment Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Acknowledgment Note</button>
+</div></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> GPS and timestamp auto-captured on Save. Water direction (traditional vs. water-wise vs. xeriscape), water source (culinary vs. secondary), soil type (clay = amendment required), and rebate status are the four most critical fields for generating Utah-specific landscaping scope language. Missing water source = irrigation design and water budget cannot be generated. Missing rebate status = free money may be forfeited.</div>
+</div>
+
+</div><!-- /content-area -->
+<footer class="document-footer">
+  <span>Landscaping &amp; Softscape (N-01) Field Data Collection v1.0</span>
+  <span>UtahBidScopes.com</span>
+  <span>&copy; 2026 Utah Home and Garden Ltd Co. All rights reserved.</span>
+</footer>
+<div class="export-overlay" id="exportOverlay">
+  <div class="export-panel">
+    <div class="export-title">Save &amp; Export</div>
+    <div class="export-subtitle" id="exportSummary">Completeness summary loading...</div>
+    <div class="gap-list" id="gapList" style="display:none"></div>
+    <div class="export-option" onclick="saveJSON()"><div class="export-icon json">{ }</div><div class="export-text"><h3>Save Project Data (.ubsfield)</h3><p>Structured data file. Reload anytime to continue or send to AI processing.</p></div></div>
+    <div class="export-option" onclick="exportPDF()"><div class="export-icon pdf">PDF</div><div class="export-text"><h3>Export as PDF</h3><p>Clean, print-ready PDF with all fields and helper text visible.</p></div></div>
+    <button class="export-cancel" onclick="closeExport()">Cancel</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+function autoGrow(el){if(el&&el.style){el.style.height="auto";el.style.height=el.scrollHeight+"px";}}
+document.addEventListener("input",function(e){if(e.target.tagName==="TEXTAREA")autoGrow(e.target);});
+document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll("textarea").forEach(function(ta){if(ta.value){autoGrow(ta);}else if(ta.placeholder){ta.value=ta.placeholder;autoGrow(ta);ta.value="";}});});
+var helpersOn=false;
+function toggleHelpers(){helpersOn=!helpersOn;document.body.classList.toggle("helpers-visible",helpersOn);var b=document.getElementById("helperBtn");b.textContent=helpersOn?"Hide Helpers":"Show Helpers";b.classList.toggle("active",helpersOn);}
+function updateProgress(){
+  var sections=document.querySelectorAll(".section-block");var bar=document.getElementById("progressBar");bar.innerHTML="";
+  var total=0,filled=0;
+  sections.forEach(function(sec){
+    var inputs=sec.querySelectorAll("input[data-field],select[data-field],textarea[data-field]");var secFilled=false;
+    inputs.forEach(function(i){
+      if(i.type==="checkbox"||i.type==="radio"){if(i.checked){secFilled=true;filled++;}total++;}
+      else if(i.tagName==="SELECT"){total++;if(i.selectedIndex>0){secFilled=true;filled++;}}
+      else{total++;if(i.value&&i.value.trim()){secFilled=true;filled++;}}
+    });
+    var pip=document.createElement("div");pip.className="progress-pip"+(secFilled?" filled":"");bar.appendChild(pip);
+  });
+  var pct=total?Math.round(filled/total*100):0;document.getElementById("progressText").textContent=pct+"%";
+}
+document.addEventListener("input",updateProgress);document.addEventListener("change",updateProgress);setTimeout(updateProgress,500);
+function showToast(msg,type){var t=document.getElementById("toast");t.textContent=msg;t.className="toast "+type;setTimeout(function(){t.className="toast";},4000);}
+function openExport(){
+  var gaps=[];
+  function chk(f,msg){var el=document.querySelector("[data-field="+JSON.stringify(f)+"]");if(!el||!(el.tagName==="SELECT"?el.selectedIndex>0:el.value.trim()))gaps.push(msg);}
+  chk("water_direction","Water direction (traditional vs. water-wise vs. xeriscape) not captured -- plant palette and irrigation design cannot be generated. Marked TBD.");
+  chk("water_source","Water source (culinary vs. secondary) not captured -- irrigation design and water budget cannot be generated. Marked TBD.");
+  chk("soil_type","Soil type not captured -- amendment specification cannot be generated. Marked TBD.");
+  chk("usda_zone","USDA hardiness zone not captured -- plant hardiness cannot be confirmed. Marked TBD.");
+  chk("blue_stakes","Blue Stakes status not captured -- legal requirement before digging. Must be completed. Marked TBD.");
+  chk("rebate_status","Turf rebate status not captured -- free money may be forfeited if not checked before removal. Marked TBD.");
+  chk("deer_pressure","Deer pressure not captured -- plant selection cannot be filtered for deer resistance. Marked TBD.");
+  var allInputs=document.querySelectorAll("input[data-field],select[data-field],textarea[data-field]");
+  var total=allInputs.length,filled=0;
+  allInputs.forEach(function(el){if(el.type==="checkbox"||el.type==="radio"){if(el.checked)filled++;}else if(el.tagName==="SELECT"){if(el.selectedIndex>0)filled++;}else{if(el.value&&el.value.trim())filled++;}});
+  var pct=total?Math.round(filled/total*100):0;
+  var summary=pct+"% complete -- "+filled+" of "+total+" fields captured.";
+  if(gaps.length)summary+=" "+gaps.length+" critical gap"+(gaps.length>1?"s":"")+" identified.";
+  document.getElementById("exportSummary").textContent=summary;
+  var gl=document.getElementById("gapList");
+  if(gaps.length){gl.innerHTML=gaps.map(function(g){return "<div style='margin-bottom:5px;'>"+g+"</div>";}).join("");gl.style.display="block";}
+  else{gl.innerHTML="";gl.style.display="none";}
+  document.getElementById("exportOverlay").classList.add("show");
+}
+function closeExport(){document.getElementById("exportOverlay").classList.remove("show");}
+function collectData(){
+  var fields={},radioGroups={};
+  document.querySelectorAll("[data-field]").forEach(function(el){
+    var f=el.getAttribute("data-field");
+    if(el.type==="checkbox")fields[f]=el.checked;
+    else if(el.type==="radio"){if(el.checked)radioGroups[el.name]=el.value;}
+    else if(el.tagName==="SELECT")fields[f]={value:el.value,selectedIndex:el.selectedIndex};
+    else fields[f]=el.value;
+  });
+  return{meta:{doc:"UBS-N01 Landscaping Softscape Field Data",version:"1.0",timestamp:new Date().toISOString(),gps:{lat:null,lon:null}},fields:fields,radioGroups:radioGroups};
+}
+function saveJSON(){
+  closeExport();var data=collectData();
+  var addr=document.querySelector("[data-field=property_address]");
+  var slug=addr&&addr.value.trim()?addr.value.trim().replace(/[^a-zA-Z0-9]/g,"-").substring(0,30):"N01";
+  var fn="UBS-N01-"+slug+"-"+new Date().toISOString().slice(0,10)+".ubsfield";
+  var str=JSON.stringify(data,null,2);
+  if(navigator.geolocation){navigator.geolocation.getCurrentPosition(function(pos){data.meta.gps={lat:pos.coords.latitude,lon:pos.coords.longitude};str=JSON.stringify(data,null,2);doSave(str,fn);},function(){doSave(str,fn);},{timeout:5000});}
+  else{doSave(str,fn);}
+}
+function doSave(str,fn){
+  if(navigator.share&&navigator.canShare){try{var file=new File([str],fn,{type:"application/json"});if(navigator.canShare({files:[file]})){navigator.share({files:[file],title:fn});showToast("Share menu opened","success");return;}}catch(e){}}
+  if(!(/Android|iPhone|iPad/i.test(navigator.userAgent))||window.innerWidth>=768){
+    try{var blob=new Blob([str],{type:"application/json"});var url=URL.createObjectURL(blob);var a=document.createElement("a");a.href=url;a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url);},1000);showToast("Saved: "+fn,"success");return;}catch(e){}
+  }
+  mobileSave(str,fn);
+}
+function mobileSave(str,fn){
+  var escaped=str.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  var content="<!DOCTYPE html><html><head><meta charset=UTF-8><meta name=viewport content=width=device-width,initial-scale=1><title>"+fn+"</title>"
+    +"<style>*{margin:0;padding:0;box-sizing:border-box;}body{font-family:-apple-system,sans-serif;padding:20px;background:#f5f7f9;}"
+    +".hdr{background:#3b82b6;color:#fff;padding:16px 20px;border-radius:8px 8px 0 0;font-weight:600;}"
+    +".acts{background:#fff;padding:16px;display:flex;gap:10px;flex-wrap:wrap;border-bottom:1px solid #e0e0e0;}"
+    +".btn{padding:12px 20px;border:none;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer;flex:1;min-width:130px;}"
+    +".bc{background:#3b82b6;color:#fff;}.be{background:#4d5d6b;color:#fff;}"
+    +".msg{padding:12px 16px;background:#e8f5e9;color:#2e7d32;font-size:14px;display:none;}"
+    +".inst{background:#fff;padding:12px 16px;font-size:13px;color:#666;border-bottom:1px solid #e0e0e0;}"
+    +".data{background:#fff;padding:16px;border-radius:0 0 8px 8px;overflow:auto;max-height:50vh;}"
+    +"pre{font-size:11px;white-space:pre-wrap;word-break:break-all;user-select:all;-webkit-user-select:all;}"
+    +"</style></head><body>"
+    +"<div class=hdr>"+fn+"</div>"
+    +"<div class=acts><button class='btn bc' id=cbtn>Copy</button><button class='btn be' id=ebtn>Email</button></div>"
+    +"<div class=msg id=cmsg>Copied! Save as .ubsfield</div>"
+    +"<div class=inst><b>Samsung:</b> Tap Copy, paste into Drive or email. Save with .ubsfield extension.</div>"
+    +"<div class=data><pre id=dta>"+escaped+"</pre></div>"
+    +"</body></html>";
+  var w=window.open("","_blank");
+  if(w){
+    w.document.open();w.document.write(content);w.document.close();
+    setTimeout(function(){
+      try{
+        w.document.getElementById("cbtn").onclick=function(){
+          w.navigator.clipboard.writeText(w.document.getElementById("dta").textContent).then(function(){var m=w.document.getElementById("cmsg");m.style.display="block";setTimeout(function(){m.style.display="none";},3000);}).catch(function(){var r=w.document.createRange();r.selectNode(w.document.getElementById("dta"));w.getSelection().removeAllRanges();w.getSelection().addRange(r);w.document.execCommand("copy");});
+        };
+        w.document.getElementById("ebtn").onclick=function(){w.location.href="mailto:?subject="+encodeURIComponent("UBS-N01 Landscaping Field Data")+"&body="+encodeURIComponent(w.document.getElementById("dta").textContent);};
+      }catch(e){}
+    },300);
+    showToast("Save page opened","success");
+  }else{
+    navigator.clipboard.writeText(str).then(function(){showToast("Copied to clipboard","success");}).catch(function(){showToast("Allow popups and try again","error");});
+  }
+}
+function exportPDF(){closeExport();document.body.classList.add("helpers-visible");setTimeout(function(){try{window.print();}catch(e){showToast("Use browser Print to save as PDF","error");}},500);}
+function loadFromFile(ev){
+  var f=ev.target.files[0];if(!f)return;
+  var r=new FileReader();r.onload=function(e){
+    try{
+      var d=JSON.parse(e.target.result);
+      if(d.fields)Object.keys(d.fields).forEach(function(fid){var el=document.querySelector("[data-field="+JSON.stringify(fid)+"]");if(!el)return;var v=d.fields[fid];if(el.type==="checkbox")el.checked=!!v;else if(el.type==="radio")el.checked=(el.value===v);else if(el.tagName==="SELECT"){if(typeof v==="object"&&v.selectedIndex!==undefined)el.selectedIndex=v.selectedIndex;else el.value=v;}else el.value=v||"";});
+      if(d.radioGroups)Object.keys(d.radioGroups).forEach(function(name){var radio=document.querySelector("input[type=radio][name="+JSON.stringify(name)+"][value="+JSON.stringify(d.radioGroups[name])+"]");if(radio)radio.checked=true;});
+      document.querySelectorAll("textarea").forEach(function(ta){if(ta.value)autoGrow(ta);});
+      updateProgress();showToast("Loaded: "+f.name,"success");
+    }catch(err){showToast("Error: "+err.message,"error");}
+  };r.readAsText(f);ev.target.value="";
+}
+function clearAll(){
+  if(!confirm("Clear ALL data? This cannot be undone."))return;
+  document.querySelectorAll("input[data-field],textarea[data-field]").forEach(function(el){if(el.type==="checkbox"||el.type==="radio")el.checked=false;else el.value="";});
+  document.querySelectorAll("select[data-field]").forEach(function(el){el.selectedIndex=0;});
+  document.querySelectorAll("input[type=radio]").forEach(function(el){el.checked=false;});
+  document.querySelectorAll("[id$=_extras]").forEach(function(c){c.innerHTML="";});
+  updateProgress();showToast("All data cleared","success");
+}
+var addedCount=0;
+function addItem(cId,label){
+  addedCount++;var c=document.getElementById(cId);if(!c)return;
+  var div=document.createElement("div");div.className="added-item";
+  var hdr=document.createElement("div");hdr.style.cssText="display:flex;justify-content:space-between;align-items:start;gap:8px;margin-bottom:8px;";
+  var lbl=document.createElement("div");lbl.className="field-label";lbl.textContent=label+" (Added)";
+  var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.onclick=function(){div.remove();updateProgress();};
+  hdr.appendChild(lbl);hdr.appendChild(rm);
+  var ta=document.createElement("textarea");ta.setAttribute("data-field","added_item_"+addedCount);ta.placeholder="Enter details";ta.rows=2;ta.style.cssText="resize:vertical;min-height:40px;width:100%;";ta.addEventListener("input",function(){autoGrow(ta);});
+  div.appendChild(hdr);div.appendChild(ta);c.appendChild(div);updateProgress();
+}
+function addScopeRow(extrasId){
+  addedCount++;var id=addedCount;var c=document.getElementById(extrasId);if(!c)return;
+  var div=document.createElement("div");div.className="added-item";
+  var wrap=document.createElement("div");wrap.style.cssText="display:flex;gap:8px;align-items:start;";
+  var chk=document.createElement("input");chk.type="checkbox";chk.setAttribute("data-field","added_scope_"+id+"_chk");chk.style.cssText="width:auto;margin-top:10px;accent-color:var(--copper);flex-shrink:0;";
+  var mid=document.createElement("div");mid.style.flex="1";
+  var lbl=document.createElement("div");lbl.className="field-label";lbl.textContent="Custom Scope Item";
+  var ta1=document.createElement("textarea");ta1.setAttribute("data-field","added_scope_"+id+"_item");ta1.placeholder="Scope item description";ta1.rows=2;ta1.style.cssText="margin-bottom:6px;resize:vertical;min-height:40px;width:100%;";ta1.addEventListener("input",function(){autoGrow(ta1);});
+  var ta2=document.createElement("textarea");ta2.setAttribute("data-field","added_scope_"+id+"_note");ta2.placeholder="Notes / specifications";ta2.rows=3;ta2.style.cssText="resize:vertical;min-height:60px;width:100%;overflow:auto;";ta2.addEventListener("input",function(){autoGrow(ta2);});
+  var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.style.flexShrink="0";rm.onclick=function(){div.remove();updateProgress();};
+  mid.appendChild(lbl);mid.appendChild(ta1);mid.appendChild(ta2);wrap.appendChild(chk);wrap.appendChild(mid);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+function addRespRow(){
+  addedCount++;var name="added_resp_"+addedCount;var c=document.getElementById("s04_resp_extras");if(!c)return;
+  var div=document.createElement("div");div.className="added-item";
+  var wrap=document.createElement("div");wrap.style.cssText="display:flex;gap:8px;align-items:start;flex-wrap:wrap;";
+  var ta=document.createElement("textarea");ta.setAttribute("data-field",name+"_item");ta.placeholder="Responsibility item";ta.rows=1;ta.style.cssText="flex:1;min-width:200px;resize:vertical;min-height:34px;";ta.addEventListener("input",function(){autoGrow(ta);});
+  var rw=document.createElement("div");rw.style.cssText="display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-top:4px;";
+  ["contractor","owner","shared"].forEach(function(v){
+    var lbl=document.createElement("label");lbl.style.cssText="font-size:12px;white-space:nowrap;display:flex;align-items:center;gap:3px;";
+    var rb=document.createElement("input");rb.type="radio";rb.name=name;rb.value=v;rb.style.cssText="width:auto;accent-color:var(--copper);";
+    lbl.appendChild(rb);lbl.appendChild(document.createTextNode(v.charAt(0).toUpperCase()+v.slice(1)));rw.appendChild(lbl);
+  });
+  var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(ta);wrap.appendChild(rw);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+function addClarityItem(){
+  addedCount++;var id=addedCount;var c=document.getElementById("s05_clarity_extras");if(!c)return;
+  var div=document.createElement("div");div.className="clarity-card added-item";div.style.marginTop="10px";
+  var hdr=document.createElement("div");hdr.style.cssText="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 14px;background:var(--cream);border-bottom:1px solid var(--section-divider);";
+  var ta=document.createElement("textarea");ta.setAttribute("data-field","added_clar_"+id+"_title");ta.placeholder="Scope item to clarify";ta.rows=1;ta.style.cssText="flex:1;resize:vertical;min-height:30px;border:none;background:transparent;font-size:13px;";ta.addEventListener("input",function(){autoGrow(ta);});
+  var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.onclick=function(){div.remove();updateProgress();};
+  hdr.appendChild(ta);hdr.appendChild(rm);
+  var row=document.createElement("div");row.className="clarity-row";
+  ["Included","Excluded","Owner Furnished","Change Order"].forEach(function(lbl,i){
+    var cell=document.createElement("div");cell.className="clarity-cell";
+    var sp=document.createElement("span");sp.textContent=lbl;
+    var ck=document.createElement("input");ck.type="checkbox";ck.setAttribute("data-field","added_clar_"+id+"_"+i);ck.style.cssText="accent-color:var(--copper);width:18px;height:18px;";
+    cell.appendChild(sp);cell.appendChild(ck);row.appendChild(cell);
+  });
+  div.appendChild(hdr);div.appendChild(row);c.appendChild(div);updateProgress();
+}
+function addZoneRow(){
+  addedCount++;var id=addedCount;var tb=document.getElementById("zone_tbody");if(!tb)return;var tr=document.createElement("tr");
+  var sunOpts=[["","--"],["Full sun","Full sun"],["Part sun","Part sun"],["Part shade","Part shade"],["Full shade","Full shade"]];
+  var txOpts=[["","--"],["Turf (sod)","Turf (sod)"],["Turf (seed)","Turf (seed)"],["Water-wise planting bed","Water-wise planting bed"],["Xeriscape (rock + drought plants)","Xeriscape (rock + drought plants)"],["Mulch bed","Mulch bed"],["Rock / gravel","Rock / gravel"],["Hardscape (coord. N-02)","Hardscape (coord. N-02)"]];
+  var ta1=document.createElement("textarea");ta1.setAttribute("data-field","zone_"+id+"_area");ta1.placeholder="Area name";ta1.rows=1;ta1.oninput=function(){autoGrow(this);};
+  var i1=document.createElement("input");i1.type="number";i1.setAttribute("data-field","zone_"+id+"_sqft");i1.placeholder="0";
+  var s1=document.createElement("select");s1.setAttribute("data-field","zone_"+id+"_sun");sunOpts.forEach(function(o){var op=document.createElement("option");op.value=o[0];op.textContent=o[1];s1.appendChild(op);});
+  var s2=document.createElement("select");s2.setAttribute("data-field","zone_"+id+"_treatment");txOpts.forEach(function(o){var op=document.createElement("option");op.value=o[0];op.textContent=o[1];s2.appendChild(op);});
+  var ta2=document.createElement("textarea");ta2.setAttribute("data-field","zone_"+id+"_notes");ta2.placeholder="Plants, notes";ta2.rows=3;ta2.oninput=function(){autoGrow(this);};
+  [ta1,i1,s1,s2,ta2].forEach(function(el){var td=document.createElement("td");td.appendChild(el);tr.appendChild(td);});
+  var tdr=document.createElement("td");var rm=document.createElement("button");rm.className="remove-row-btn";rm.innerHTML="&times;";rm.onclick=function(){tr.remove();updateProgress();};tdr.appendChild(rm);tr.appendChild(tdr);
+  tb.appendChild(tr);updateProgress();
+}
+function addPhotoItem(){
+  addedCount++;var id=addedCount;var c=document.getElementById("s07_photo_extras");if(!c)return;
+  var div=document.createElement("div");div.className="added-item";
+  var wrap=document.createElement("div");wrap.style.cssText="display:flex;gap:8px;align-items:start;";
+  var chk=document.createElement("input");chk.type="checkbox";chk.setAttribute("data-field","added_photo_"+id+"_chk");chk.style.cssText="width:auto;accent-color:var(--copper);margin-top:8px;flex-shrink:0;";
+  var ta=document.createElement("textarea");ta.setAttribute("data-field","added_photo_"+id+"_desc");ta.placeholder="Photo description";ta.rows=1;ta.style.cssText="flex:1;resize:vertical;min-height:34px;";ta.addEventListener("input",function(){autoGrow(ta);});
+  var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.style.flexShrink="0";rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(chk);wrap.appendChild(ta);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+window.addEventListener("scroll",function(){
+  var sections=document.querySelectorAll(".section-block");var links=document.querySelectorAll(".section-nav a");var current="";
+  sections.forEach(function(s){if(window.scrollY>=s.offsetTop-120)current=s.id;});
+  links.forEach(function(l){l.classList.toggle("active",l.getAttribute("href")==="#"+current);});
+});
+</script>
+</body></html>

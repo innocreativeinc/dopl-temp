@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Utah Bid Scopes &mdash; Closet Systems (M-03) Field Data Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--copper:#3b82b6;--copper-light:#5a9fd4;--copper-glow:rgba(59,130,182,0.08);--charcoal:#4d5d6b;--cream:#f5f7f9;--warm-white:#ffffff;--sand:#e8ecf0;--sand-light:#f0f3f6;--stone:#b8c4ce;--text-primary:#2c3338;--text-secondary:#5f6b73;--text-helper:#8b959e;--field-bg:#ffffff;--field-border:#d1d7dd;--section-divider:#e8ecf0;--alert-bg:#f0f6fc;--alert-border:#3b82b6;}
+@media print{.no-print{display:none!important;}.helper-text{display:block!important;font-size:8pt;color:#666;}.document-header,.field-group-header,.ai-note,.photo-item,.document-footer{-webkit-print-color-adjust:exact;print-color-adjust:exact;}.add-item-btn,.remove-row-btn,.remove-item-btn{display:none!important;}.toast,.export-overlay{display:none!important;}input::placeholder,textarea::placeholder{color:transparent!important;}}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'IBM Plex Sans',sans-serif;font-weight:400;font-size:14px;line-height:1.55;color:var(--text-primary);background:var(--sand-light);}
+.document-container{max-width:900px;margin:0 auto;background:var(--warm-white);box-shadow:0 2px 40px rgba(0,0,0,0.08);}
+.document-header{background:var(--warm-white);padding:40px 48px 36px;position:relative;overflow:hidden;border-bottom:3px solid var(--copper);}
+.document-header::before{content:'';position:absolute;top:0;right:0;width:260px;height:100%;background:linear-gradient(135deg,transparent 40%,rgba(59,130,182,0.04));pointer-events:none;}
+.brand-line{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--copper);margin-bottom:14px;}
+.document-title{font-family:'DM Serif Display',serif;font-size:32px;font-weight:400;line-height:1.2;color:var(--copper);margin-bottom:8px;}
+.document-subtitle{font-size:14px;font-weight:300;color:var(--text-secondary);max-width:520px;}
+.doc-id-strip{display:flex;gap:24px;margin-top:20px;padding-top:16px;border-top:1px solid var(--section-divider);flex-wrap:wrap;}
+.doc-id-item{font-family:'IBM Plex Mono',monospace;font-size:11px;flex-shrink:0;}.doc-id-item:last-child{flex:1;}
+.doc-id-item label{color:var(--text-secondary);display:block;margin-bottom:2px;}
+.doc-id-item input{color:var(--text-primary);background:transparent;border:none;border-bottom:1px solid var(--field-border);font-family:inherit;font-size:inherit;padding:2px 0;width:140px;outline:none;}
+.doc-id-item:last-child input{width:100%;}.doc-id-item input::placeholder{color:var(--text-helper);}.doc-id-item input:focus{border-bottom-color:var(--copper);}
+.toolbar{position:sticky;top:0;z-index:100;background:var(--warm-white);border-bottom:1px solid var(--section-divider);padding:8px 24px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.tb{font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;padding:6px 14px;border:1px solid var(--field-border);border-radius:4px;background:var(--warm-white);color:var(--text-secondary);cursor:pointer;transition:all 0.15s;white-space:nowrap;}
+.tb:hover{border-color:var(--copper);color:var(--copper);}.tb.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.tb-save{background:var(--copper);color:#fff;border-color:var(--copper);}.tb-save:hover{background:#2d6da0;}
+.progress-bar{display:flex;gap:3px;align-items:center;margin-left:auto;}
+.progress-pip{width:8px;height:8px;border-radius:50%;background:var(--sand);transition:background 0.3s;}.progress-pip.filled{background:var(--copper);}
+.progress-text{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--stone);margin-left:6px;}
+.section-nav{position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:4px;max-height:80vh;overflow-y:auto;}
+.section-nav a{display:block;width:28px;height:28px;border-radius:50%;background:var(--warm-white);border:1px solid var(--section-divider);color:var(--text-secondary);font-size:10px;font-weight:600;text-align:center;line-height:28px;text-decoration:none;transition:all 0.15s;}
+.section-nav a:hover,.section-nav a.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.content-area{padding:0 48px 48px;}
+.section-block{padding-top:32px;}
+.section-header{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--copper);margin-bottom:20px;}
+.section-number{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--copper);background:var(--copper-glow);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.section-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--charcoal);}
+.field-group{margin-bottom:24px;border:1px solid var(--section-divider);border-radius:6px;overflow:hidden;}
+.field-group-header{background:var(--copper);color:#fff;padding:10px 16px;font-weight:600;font-size:13px;letter-spacing:0.3px;}
+.field-group-body{padding:16px;}
+.field-row{display:flex;gap:16px;margin-bottom:12px;}
+.field-unit{flex:1;min-width:140px;}
+.field-label{font-size:12px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:4px;}
+.helper-text{display:none;font-size:11px;color:var(--text-helper);margin-top:2px;font-style:italic;margin-bottom:4px;}
+.helpers-visible .helper-text{display:block;}
+input,select,textarea{width:100%;padding:8px 10px;font-family:'IBM Plex Sans',sans-serif;font-size:13px;border:1px solid var(--field-border);border-radius:4px;background:var(--field-bg);color:var(--text-primary);transition:border-color 0.15s,box-shadow 0.15s;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--copper);box-shadow:0 0 0 3px rgba(59,130,182,0.1);}
+textarea{resize:vertical;min-height:60px;overflow:auto;}
+.photo-checklist{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.photo-item{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;background:var(--cream);border-radius:5px;border:1px solid var(--section-divider);}
+.photo-item input[type=checkbox]{accent-color:var(--copper);margin-top:3px;width:auto;}
+.ai-note{background:var(--alert-bg);border-left:3px solid var(--alert-border);padding:10px 14px;margin:12px 0;border-radius:0 5px 5px 0;font-size:12px;color:var(--text-secondary);}
+.ai-note strong{color:var(--copper);font-size:11px;text-transform:uppercase;letter-spacing:0.5px;}
+.warn-box{background:#fff8e1;border-left:3px solid #f59e0b;padding:12px 16px;border-radius:0 6px 6px 0;font-size:12px;color:#78350f;margin:12px 0;}
+.warn-box strong{display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;color:#d97706;}
+.scope-table{width:100%;border-collapse:collapse;font-size:13px;}
+.scope-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.scope-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.scope-table tr:hover{background:var(--copper-glow);}
+.scope-table input[type=checkbox]{accent-color:var(--copper);width:auto;}
+.scope-table textarea{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-height:60px;resize:vertical;overflow:auto;}
+.scope-table td:first-child{min-width:34px;width:34px;}.scope-table td:nth-child(2){min-width:240px;}.scope-table td:nth-child(3){min-width:220px;}
+.resp-table{width:100%;border-collapse:collapse;font-size:13px;}
+.resp-table th{text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.resp-table th:first-child{text-align:left;}.resp-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:middle;}
+.resp-table td:not(:first-child){text-align:center;}.resp-table input[type=radio]{accent-color:var(--copper);width:auto;}
+.clarity-card{border:1px solid var(--section-divider);border-radius:6px;margin-bottom:10px;overflow:hidden;}
+.clarity-card-title{background:var(--cream);padding:9px 14px;font-size:13px;font-weight:500;color:var(--charcoal);border-bottom:1px solid var(--section-divider);}
+.clarity-row{display:flex;flex-wrap:wrap;}
+.clarity-cell{flex:1;min-width:80px;padding:10px 14px;display:flex;flex-direction:column;align-items:center;gap:5px;border-right:1px solid var(--section-divider);}
+.clarity-cell:last-child{border-right:none;}
+.clarity-cell span{font-size:10px;color:var(--text-secondary);font-weight:600;text-transform:uppercase;letter-spacing:0.4px;}
+.clarity-cell input[type=checkbox]{accent-color:var(--copper);width:18px;height:18px;}
+.closet-table{width:100%;border-collapse:collapse;font-size:13px;}
+.closet-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.closet-table td{padding:6px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.closet-table td:first-child{min-width:130px;}.closet-table td:nth-child(2){min-width:110px;}.closet-table td:nth-child(3){min-width:80px;}.closet-table td:nth-child(4){min-width:120px;}.closet-table td:last-child{min-width:190px;}
+.closet-table input[type=text],.closet-table input[type=number]{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;}
+.closet-table select{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;}
+.closet-table textarea{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;min-height:60px;resize:vertical;overflow:auto;}
+.add-item-btn{display:flex;align-items:center;gap:6px;margin-top:12px;padding:8px 16px;font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;color:var(--copper);background:transparent;border:1px dashed var(--copper);border-radius:5px;cursor:pointer;transition:all 0.15s;width:100%;justify-content:center;}
+.add-item-btn:hover{background:var(--copper-glow);border-style:solid;}
+.add-item-btn svg{width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2;}
+.remove-row-btn,.remove-item-btn{background:none;border:none;color:#c0392b;cursor:pointer;font-size:16px;padding:2px 6px;opacity:0.4;transition:opacity 0.15s;line-height:1;}
+.remove-row-btn:hover,.remove-item-btn:hover{opacity:1;}
+.added-item{border:1px solid var(--section-divider);border-radius:5px;padding:14px 16px;margin-top:10px;background:var(--cream);animation:slideIn 0.2s ease;}
+@keyframes slideIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+.sig-line{border-bottom:1px solid var(--charcoal);min-height:36px;margin:8px 0 4px;width:100%;}
+.sig-label{font-size:10px;color:var(--text-helper);text-transform:uppercase;letter-spacing:0.5px;}
+.export-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;justify-content:center;align-items:center;}
+.export-overlay.show{display:flex;}
+.export-panel{background:#fff;border-radius:10px;padding:32px;max-width:480px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.3);max-height:90vh;overflow-y:auto;}
+.export-title{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:8px;}
+.export-subtitle{font-size:13px;color:var(--text-secondary);margin-bottom:20px;}
+.gap-list{max-height:200px;overflow-y:auto;font-size:12px;color:#c0392b;margin:8px 0 16px;padding:8px;background:#fef6f6;border-radius:5px;line-height:1.6;}
+.export-option{display:flex;gap:14px;padding:14px;border:1px solid var(--section-divider);border-radius:8px;cursor:pointer;transition:all 0.15s;margin-bottom:10px;}
+.export-option:hover{border-color:var(--copper);background:var(--copper-glow);}
+.export-icon{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0;}
+.export-icon.json{background:#e8f5e9;color:#2e7d32;}.export-icon.pdf{background:#fce4ec;color:#c62828;}
+.export-text h3{font-size:14px;margin-bottom:2px;}.export-text p{font-size:12px;color:var(--text-secondary);}
+.export-cancel{width:100%;padding:10px;border:1px solid var(--section-divider);border-radius:6px;background:transparent;color:var(--text-secondary);cursor:pointer;font-size:13px;margin-top:6px;}
+.toast{position:fixed;bottom:24px;right:24px;padding:12px 20px;border-radius:6px;color:#fff;font-size:13px;font-weight:500;z-index:300;animation:slideIn 0.3s ease;display:none;}
+.toast.success{background:#2e7d32;display:block;}.toast.error{background:#c62828;display:block;}
+.document-footer{padding:24px 48px;background:var(--cream);color:var(--text-secondary);font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:2px solid var(--copper);}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px;}
+select{min-width:0;max-width:100%;}td select,td input,td textarea{min-width:60px;}
+@media(max-width:768px){.document-header{padding:28px 24px 24px;}.document-title{font-size:24px;}.content-area{padding:0 16px 32px;}.field-row{flex-direction:column;}.photo-checklist{grid-template-columns:1fr;}.section-nav{display:none;}.document-footer{flex-direction:column;padding:20px 24px;}.doc-id-strip{gap:16px;}.doc-id-item input{width:120px;}.clarity-row{flex-direction:column;}.clarity-cell{flex-direction:row;justify-content:space-between;border-right:none;border-bottom:1px solid var(--section-divider);}}
+</style></head>
+<body><div class="document-container" id="docContainer">
+<header class="document-header">
+  <div class="brand-line">UtahBidScopes&trade; by UtahHomeandGarden.com</div>
+  <h1 class="document-title">Closet Systems &mdash; Field Data Collection</h1>
+  <p class="document-subtitle">Category M-03 | Utah License: R100 / S220. Custom closets, walk-in closets, reach-in closets, pantry organization, mudroom, and garage storage systems.</p>
+  <div class="doc-id-strip">
+    <div class="doc-id-item"><label>DOC ID</label><div class="helper-text">Auto-assigned or enter your tracking ID.</div><input type="text" data-field="doc_id" placeholder="UBS-M03-XXXX"></div>
+    <div class="doc-id-item"><label>DATE</label><div class="helper-text">Date of on-site data collection.</div><input type="date" data-field="doc_date"></div>
+    <div class="doc-id-item"><label>COLLECTOR</label><div class="helper-text">Full name of person collecting data on-site.</div><input type="text" data-field="collector_name" placeholder="Full name"></div>
+  </div>
+</header>
+<div class="toolbar no-print">
+  <button class="tb" onclick="toggleHelpers()" id="helperBtn">Show Helpers</button>
+  <button class="tb" onclick="document.getElementById('loadInput').click()">Load File</button>
+  <input type="file" id="loadInput" accept=".ubsfield" style="display:none" onchange="loadFromFile(event)">
+  <button class="tb tb-save" onclick="openExport()">&#x1F4BE; Save &amp; Export</button>
+  <button class="tb" onclick="clearAll()">Clear All</button>
+  <div class="progress-bar" id="progressBar"></div>
+  <span class="progress-text" id="progressText">0%</span>
+</div>
+<nav class="section-nav no-print">
+  <a href="#s01" title="1: Property">1</a>
+  <a href="#s02" title="2: Contact">2</a>
+  <a href="#s03" title="3: Utah Conditions">3</a>
+  <a href="#sA" title="A: Design">A</a>
+  <a href="#sB" title="B: Installation">B</a>
+  <a href="#sC" title="C: Completion">C</a>
+  <a href="#s04" title="4: Responsibility">4</a>
+  <a href="#s05" title="5: Scope Clarity">5</a>
+  <a href="#s06" title="6: Closet Inventory">6</a>
+  <a href="#s07" title="7: Photos">7</a>
+  <a href="#s08" title="8: Signatures">8</a>
+</nav>
+<div class="content-area">
+
+<!-- SECTION 1 -->
+<div class="section-block" id="s01" data-section="s01">
+<div class="section-header"><div class="section-number">1</div><h2 class="section-title">Property &amp; Project Overview</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Closet type(s), system material, and the complete list of closets included are the three foundational data points. Different closet types have completely different design priorities -- a master walk-in needs hanging ratios and drawer configuration, a mudroom needs per-person hooks and boot storage, a pantry needs weight-rated shelving and pull-out baskets, a garage needs temperature-rated materials and heavy-load capacity. Missing closet type = AI cannot generate type-specific scope language.</div>
+
+<div class="field-group"><div class="field-group-header">Property Information</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Property Address</div><div class="helper-text">Full street address. Elevation and climate zone relevant for exterior wall closet moisture concerns and garage temperature extremes.</div><textarea data-field="property_address" placeholder="Street address" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">City / Zip</div><div class="helper-text">City and ZIP. Helps flag regional context -- mountain community properties typically have far more seasonal gear storage demand (ski, outdoor equipment) than valley properties.</div><textarea data-field="property_city_zip" placeholder="City, UT  XXXXX" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Number of Closets / Areas in Scope</div><div class="helper-text">List every closet, pantry, mudroom, and garage area included in this project. Each is a separate scope and separate line item. Some designers bid per closet; others bid the entire project. Document count clearly so bids can be compared on a per-closet basis.</div>
+<select data-field="closet_count"><option value="">-- Select --</option><option>1 closet</option><option>2 closets</option><option>3 closets</option><option>4 closets</option><option>5 closets</option><option>6+ closets (detail in Section 6)</option></select></div>
+<div class="field-unit"><div class="field-label">Desired Start Date</div><div class="helper-text">Closet system lead times: wire shelving is typically in stock. Melamine and laminate systems: 1-3 weeks. Semi-custom: 2-4 weeks. Custom built-in cabinetry: 4-8 weeks. Installation typically takes 2-8 hours per closet depending on complexity.</div>
+<input type="date" data-field="desired_start"></div>
+</div>
+<div id="s01_prop_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_prop_extras','Property Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Property Detail</button>
+</div></div>
+
+<div class="field-group"><div class="field-group-header">System Material &amp; Quality Tier</div><div class="field-group-body">
+<div class="warn-box"><strong>&#x26A0; Utah Material Selection by Location</strong>Wire shelving: most affordable ($200-500/closet), ventilated (excellent for Utah dry climate -- no moisture trapping), contents visible, utilitarian look. Best for linen closets, utility, and secondary storage. Melamine / laminate on particleboard: attractive, smooth, good mid-range option ($800-2,500/walk-in), NOT suitable for garages (temperature extremes cause delamination) or any space with moisture risk. Plywood with laminate or paint: premium strength, best for heavy loads in pantries and garages, stronger shelf spans. Custom built-in cabinetry: most expensive ($3,000-10,000+/walk-in), looks like furniture, maximum durability. Solid wood components: beautiful but subject to Utah humidity cycling (30-50% RH swings cause wood movement).</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">System Material (Primary)</div><div class="helper-text">If multiple closets have different materials, document the primary material here and note exceptions per closet in Section 6. Garage storage should always be wire or powder-coated steel -- melamine delaminates in temperature-extreme unheated garages. Pantry shelving for heavy canned goods needs plywood or steel at max 30-36 inch spans.</div>
+<select data-field="system_material"><option value="">-- Select Material --</option><option>Wire / vinyl-coated wire (ventilated, affordable, utilitarian)</option><option>Melamine on particleboard (mid-range, NOT for garage)</option><option>Melamine on plywood (premium mid-range, heavier loads)</option><option>Laminate / thermofoil on MDF (smooth, custom look)</option><option>Custom built-in cabinetry (highest quality)</option><option>Powder-coated steel (garage and heavy-duty)</option><option>Mixed materials (specify per closet in Section 6)</option></select></div>
+<div class="field-unit"><div class="field-label">Finish / Color</div><div class="helper-text">White is the most popular closet finish -- reflects light in a typically windowless space. Natural wood tones (almond, walnut, natural maple) add warmth. Gray and anthracite for modern look. Two-tone options available from most manufacturers. For custom built-ins, any paint or stain color is available. Document color preference -- most manufacturers offer a limited palette within their system.</div>
+<textarea data-field="system_color" placeholder="e.g. White throughout. Or: White panels with walnut accents. Or: Custom paint BM Simply White." rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">System Type</div><div class="helper-text">Franchise closet system (California Closets, Closets by Design, Container Store Avera): standardized components, consistent quality, warranty-backed, typically more expensive. Independent custom manufacturer: more flexibility, often better value, quality varies. Big-box DIY system (ClosetMaid, Rubbermaid): most affordable, owner-assembled or contractor-installed. Custom built-in cabinetry: local cabinetmaker, fully custom. Ask every bidding contractor: what system do you use and who manufactures it?</div>
+<select data-field="system_type"><option value="">-- Select --</option><option>Franchise system (California Closets, Closets by Design, etc.)</option><option>Independent custom manufacturer</option><option>Big-box system (ClosetMaid, Rubbermaid, Container Store)</option><option>Custom built-in cabinetry (local cabinetmaker)</option><option>TBD / comparing options</option></select></div>
+<div class="field-unit"><div class="field-label">Budget Range (Total Project)</div><div class="helper-text">Wire shelving per closet: $200-500. Basic melamine reach-in: $400-1,000. Mid-range walk-in: $1,000-3,000. Premium walk-in with drawers: $2,500-6,000. Custom built-in walk-in: $4,000-12,000+. Mudroom: $1,500-5,000. Pantry: $800-3,000. Garage storage: $1,000-5,000. Installation is typically included in the closet system quote.</div>
+<select data-field="budget_range"><option value="">-- Select --</option><option>Under $2,000</option><option>$2,000 - $5,000</option><option>$5,000 - $10,000</option><option>$10,000 - $20,000</option><option>$20,000+</option><option>TBD</option></select></div>
+</div>
+<div id="s01_system_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_system_extras','System Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add System Detail</button>
+</div></div>
+</div>
+
+<!-- SECTION 2 -->
+<div class="section-block" id="s02" data-section="s02">
+<div class="section-header"><div class="section-number">2</div><h2 class="section-title">Homeowner Contact &amp; Preferences</h2></div>
+<div class="field-group"><div class="field-group-header">Contact Information</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Homeowner Name</div><textarea data-field="ho_name" placeholder="Full name" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Phone</div><div class="helper-text">Best number for design consultations and installation day coordination. Closet design consultations often require both homeowners present -- wardrobe and storage priorities differ.</div><textarea data-field="ho_phone" placeholder="(801) 555-0000" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Email</div><div class="helper-text">Email for sending 3D design renderings for approval before fabrication begins.</div><textarea data-field="ho_email" placeholder="email@example.com" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Preferred Contact</div>
+<select data-field="ho_contact_pref"><option value="">-- Select --</option><option>Phone call</option><option>Text message</option><option>Email</option><option>No preference</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Family Size &amp; Composition</div><div class="helper-text">Critical for mudroom design (hooks and cubbies per person), kids' closets (height-accessible storage, growth room for adjustable shelving), and master closet (his/her storage ratio, shared vs. separate). Number of children and their ages matters for reach-in closet design. Pets affect mudroom storage (leash hooks, coat hooks, boot brush station).</div>
+<textarea data-field="family_size" placeholder="e.g. 2 adults, 3 kids (ages 4, 7, 12). 2 dogs. Ski family -- significant gear storage needed." rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Storage Priorities</div><div class="helper-text">What does the owner most want to solve? Too many clothes and nowhere to put them = maximize hanging and drawer space. Shoes everywhere = dedicated shoe storage. Mudroom chaos = per-person organization. Garage buried in gear = wall storage and overhead storage. Document the primary pain point -- the design should solve the biggest problem first.</div>
+<select data-field="storage_priorities"><option value="">-- Select --</option><option>Maximize clothing and hanging storage (master closet)</option><option>Shoe and accessory organization</option><option>Seasonal gear storage (ski, camping, sports)</option><option>Mudroom and entry organization</option><option>Pantry and kitchen organization</option><option>Garage and utility storage</option><option>Full-home organization (multiple closets)</option></select></div>
+</div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Contact / Project Notes</div>
+<textarea data-field="ho_contact_notes" placeholder="Both homeowners need to be present for design consultation. Currently live in home. Painting before closet install. Need bike storage in garage." rows="2" oninput="autoGrow(this)"></textarea></div></div>
+<div id="s02_extras"></div>
+<button class="add-item-btn" onclick="addItem('s02_extras','Contact Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Contact Detail</button>
+</div></div>
+</div>
+
+<!-- SECTION 3: UTAH CONDITIONS -->
+<div class="section-block" id="s03" data-section="s03">
+<div class="section-header"><div class="section-number">3</div><h2 class="section-title">Utah-Specific Site Conditions</h2></div>
+<div class="warn-box"><strong>&#x26A0; Utah's Two Closet-Specific Challenges</strong>(1) Seasonal gear volume: Utah lifestyles generate more seasonal storage demand than almost any other state. A typical Utah family of four has: 4 sets of ski equipment (skis or boards, boots, helmets, goggles, poles), 4+ sets of winter boots, camping gear for 4, mountain bikes, hunting gear, fishing equipment, golf clubs. This gear is bulky, heavy, and needs purpose-built storage. Garage storage systems, mudroom organization, and dedicated gear closets should be designed around these real Utah storage loads -- not just clothing. (2) Garage material warning: standard melamine and particleboard closet systems are NOT suitable for unheated garages. Utah garage temperatures cycle from below 0F in winter to over 100F in summer. This extreme cycling causes delamination, warping, and joint failure in melamine systems. Use powder-coated steel, treated plywood, or wire systems in garages.</div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Seasonal gear inventory, garage location (temperature extremes = material restriction), exterior wall closet (moisture), and Utah outdoor lifestyle storage needs are the four conditions that most differentiate Utah closet design from other markets. Missing seasonal gear inventory = AI cannot generate purpose-built Utah storage recommendations.</div>
+
+<div class="field-group"><div class="field-group-header">Utah Seasonal Gear &amp; Outdoor Lifestyle Storage</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Ski / Snowboard Equipment</div><div class="helper-text">A typical Utah ski family of 4 has 8-16 pieces of ski/board equipment (skis or boards + poles each) plus 4 pairs of ski boots, 4 helmets, goggles, gloves, and jackets. Ski boot storage requires ventilated space for drying -- ski boots cannot be stored wet. Wall-mounted ski/board racks, freestanding racks, or ceiling hoist systems are the options. Document equipment count for proper rack sizing.</div>
+<select data-field="ski_equipment"><option value="">-- Select --</option><option>Yes - Active ski family (size: detail below)</option><option>Yes - Occasional / rental skiers</option><option>Yes - Snowboarders (document board count)</option><option>No ski equipment to store</option></select></div>
+<div class="field-unit"><div class="field-label">Ski / Snowboard Count</div><div class="helper-text">Total count of skis, snowboards, and poles. Determines rack size and mounting requirements. Wall-mounted ski racks typically hold 4-8 pairs. Ceiling hoist systems handle boards well in garages with high clearance. Document so the designer can spec the correct rack product.</div>
+<textarea data-field="ski_count" placeholder="e.g. 4 pairs skis + poles, 1 snowboard. Total 9 pieces. Or: 0 -- no ski gear." rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Boot Storage Needs</div><div class="helper-text">Winter boot storage is significant in Utah households: ski boots (very bulky, need ventilation for drying), snow boots (per family member), and mud boots at entry. Ski boots should never be stored in cold garages -- the liner degrades. A heated boot dryer rack (wall-mounted or freestanding) is one of the most useful Utah-specific mudroom accessories and is often forgotten in closet designs. Document total pairs requiring storage.</div>
+<select data-field="boot_storage"><option value="">-- Select --</option><option>Heavy boot storage needed (ski boots, snow boots per family member)</option><option>Moderate (standard winter boots, some mud boots)</option><option>Light (minimal boot storage need)</option></select></div>
+<div class="field-unit"><div class="field-label">Boot Drying Station Needed?</div><div class="helper-text">A heated boot dryer rack ($50-300 for a plug-in unit, or $400-800 for a hardwired wall-mounted rack) prevents ski boot liner damage, eliminates foot odor, and extends boot life dramatically. In Utah, this is one of the highest-value mudroom additions and is essentially unheard of in non-ski-state closet design guides. If the mudroom has an outlet (or one is being added), a heated boot dryer station should be in the design.</div>
+<select data-field="boot_dryer"><option value="">-- Select --</option><option>Yes - Heated boot dryer station (wall-mounted or freestanding)</option><option>Yes - Basic boot tray only</option><option>No specific boot drying needed</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Other Outdoor / Seasonal Gear</div><div class="helper-text">Document the full seasonal gear inventory -- this is the primary driver of garage storage and gear closet design in Utah. Mountain bikes (typically wall-mounted or ceiling-hoisted in garage), camping and backpacking gear (tent, sleeping bags, packs -- needs large bin or shelf storage), fishing equipment, hunting gear (requires secure lockable storage if firearms involved), golf clubs.</div>
+<textarea data-field="outdoor_gear" placeholder="e.g. 3 mountain bikes, camping gear (4-person tent, 4 sleeping bags, 4 packs), fishing rods (8), golf clubs (2 sets)" rows="2" oninput="autoGrow(this)"></textarea></div>
+<div class="field-unit"><div class="field-label">Sports Equipment</div><div class="helper-text">Non-ski sports gear: hockey bags and sticks, lacrosse gear, baseball/softball equipment, soccer bags, tennis rackets. Documents for sports equipment racks, hooks, and dedicated storage zones. Kids' sports equipment is often the most chaotic storage problem in Utah mudrooms and garages.</div>
+<textarea data-field="sports_equipment" placeholder="e.g. Hockey gear (3 bags + sticks), soccer x2, baseball x1. Or: Standard balls and rackets only." rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div id="s03_gear_extras"></div>
+<button class="add-item-btn" onclick="addItem('s03_gear_extras','Gear / Equipment Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Gear / Equipment Detail</button>
+</div></div>
+
+<div class="field-group"><div class="field-group-header">Site Conditions &amp; Constraints</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Garage Installation?</div><div class="helper-text">CRITICAL material restriction: standard melamine and particleboard closet systems are NOT suitable for unheated Utah garages. Temperature cycling from sub-zero to 100F+ causes delamination and joint failure within 1-3 years. For garage storage, specify: powder-coated steel shelving and wall panels (best), treated plywood on a framed structure, or heavy-gauge wire shelving. Heated garages can use any material. Document whether garage is heated or unheated.</div>
+<select data-field="garage_install"><option value="">-- Select --</option><option>Yes - Heated garage (any material suitable)</option><option>Yes - Unheated garage (steel, wire, or plywood ONLY -- no melamine)</option><option>No garage storage in scope</option></select></div>
+<div class="field-unit"><div class="field-label">Exterior Wall Closets?</div><div class="helper-text">Closets on exterior walls (especially north-facing in Utah) can develop condensation on the wall surface in winter when warm interior air meets the cold wall. If moisture is observed, a vapor barrier and/or improved insulation may be needed before system installation. Wire systems are best for exterior wall closets -- they allow air circulation. Melamine on an exterior wall with moisture issues will develop mold behind the system.</div>
+<select data-field="exterior_wall"><option value="">-- Select --</option><option>Yes - Exterior wall closets included (check for moisture)</option><option>No - All interior walls</option><option>Unknown / mixed</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Lighting Required?</div><div class="helper-text">LED lighting dramatically improves closet usability. Options: battery-operated puck lights ($20-50 each, zero installation complexity, replace batteries). Plug-in LED strip ($30-80, requires outlet in or near closet). Hardwired LED strip or fixture ($200-500+, requires licensed electrician). Motion-activated LED strips are the most popular upgrade for walk-in closets. Document power outlet presence in each closet and lighting preference.</div>
+<select data-field="lighting_needed"><option value="">-- Select --</option><option>Yes - Battery-operated (no electrician needed)</option><option>Yes - Plug-in LED (outlet present or being added)</option><option>Yes - Hardwired (licensed electrician required)</option><option>No lighting needed</option><option>TBD</option></select></div>
+<div class="field-unit"><div class="field-label">Outlet in Closet?</div><div class="helper-text">An outlet in the master walk-in closet enables: plug-in LED lighting, phone charging station, iron or steamer, boot dryer. An outlet in the mudroom enables: heated boot dryer, phone charging, occasional appliance use. Document existing outlet presence. If adding an outlet, that requires a separate licensed electrician and building permit.</div>
+<select data-field="outlet_present"><option value="">-- Select --</option><option>Yes - Outlet present in closet</option><option>No outlet (adding is a separate electrical scope)</option><option>Mixed (some closets have outlets)</option><option>Unknown</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Painting Before Installation?</div><div class="helper-text">Painting closet walls and ceiling BEFORE the system is installed is dramatically easier -- no masking around shelving, no roller workaround. If the owner wants painted closet walls, it should happen before the installation day. Document whether painting is planned and the status -- this affects installation scheduling.</div>
+<select data-field="painting_before"><option value="">-- Select --</option><option>Yes - Closets will be painted before installation</option><option>No - Painting after or not at all</option><option>Already painted -- no change needed</option></select></div>
+<div class="field-unit"><div class="field-label">Mirror Installation?</div><div class="helper-text">Full-length mirrors are popular in master walk-in closets: end wall, back of door, or standalone freestanding. Mirrored sliding closet doors may replace existing bi-fold doors. Document mirror preference -- supply and installation may be separate from the closet system scope, or may be included.</div>
+<select data-field="mirror_install"><option value="">-- Select --</option><option>Yes - End wall mirror (supply and install)</option><option>Yes - Back-of-door mirror</option><option>Yes - Freestanding full-length mirror</option><option>Yes - Mirrored sliding doors (replace existing)</option><option>No mirror</option></select></div>
+</div>
+<div id="s03_site_extras"></div>
+<button class="add-item-btn" onclick="addItem('s03_site_extras','Site Condition Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Site Condition Detail</button>
+</div></div>
+</div>
+
+<!-- SECTION A: DESIGN -->
+<div class="section-block" id="sA" data-section="sA">
+<div class="section-header"><div class="section-number">A</div><h2 class="section-title">A. Design &amp; Configuration</h2></div>
+<div class="warn-box"><strong>&#x26A0; Inventory First, Then Design</strong>The most common closet design mistake is starting with the aesthetic and ignoring the storage reality. A proper closet design starts with a wardrobe inventory: count long-hang items (dresses, coats), double-hang items (shirts, folded pants), folded items (sweaters, t-shirts), shoes (by pair count), accessories (bags, belts, jewelry). The hanging rod ratios, shelf counts, and drawer configuration flow from the inventory -- not from a showroom photo. A beautiful closet design that doesn't fit the actual wardrobe is an expensive failure. Require the designer to conduct an inventory assessment before finalizing the design.</div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Wardrobe inventory ratios (long-hang vs. double-hang), specialty storage needs (Utah seasonal gear), and design approval before fabrication are the three design items most critical for functional closet outcomes. Hanging rod height standards: long-hang = 66-72 inches. Double-hang upper = 80-84 inches, lower = 40-44 inches. Shoe shelf depth = 12-14 inches. Standard shelf depth = 16-20 inches.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; A. Design &amp; Configuration</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_a">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sa_0_c"></td><td>On-site measurement of all closets (dimensions: width, depth, ceiling height, door swing, obstructions)</td><td><textarea data-field="sa_0_n" placeholder="Date measured. Who measured. Ceiling height variations, angled ceilings, obstructions (vents, pipes, outlets) documented." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_1_c"></td><td>Wardrobe and storage inventory assessment (what needs to be stored determines the design)</td><td><textarea data-field="sa_1_n" placeholder="Long-hang count, double-hang count, folded item count, shoe count, accessory count per person. Seasonal gear." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_2_c"></td><td>3D design rendering provided for each closet before fabrication (to scale, all components labeled)</td><td><textarea data-field="sa_2_n" placeholder="Software used. Scale accuracy. All components labeled with dimensions. Homeowner can request revisions before approval." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_3_c"></td><td>Hanging sections designed: long-hang (dresses, coats), double-hang (shirts, pants), medium-hang -- ratios from inventory</td><td><textarea data-field="sa_3_n" placeholder="Long-hang: XX inches wide. Double-hang: XX inches wide. Single-hang: XX inches wide. Ratios confirmed from inventory." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_4_c"></td><td>Shelving designed: adjustable shelves (pin-and-hole system), fixed shelves, linen depth vs. shoe depth</td><td><textarea data-field="sa_4_n" placeholder="Adjustable shelves: count, depth. Fixed shelves: count, depth. Shoe shelves: slanted or flat, depth 12-14 inches." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_5_c"></td><td>Drawer configuration designed: count, size, soft-close, interior organizers (jewelry tray, dividers)</td><td><textarea data-field="sa_5_n" placeholder="Drawer count, sizes (small/medium/large), soft-close on all, jewelry tray in top drawer, dividers specified" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_6_c"></td><td>Shoe storage designed: slanted display shelves, flat shelves, cubbies, pull-out shoe rack -- based on shoe count</td><td><textarea data-field="sa_6_n" placeholder="Total shoe pairs. Slanted shelves at 15-degree angle (display-style) vs. flat vs. cubbies. High heels, boots, sneakers." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_7_c"></td><td>Specialty accessories designed: valet rod, belt/tie rack, pull-out hamper, ironing board, jewelry tray, hooks</td><td><textarea data-field="sa_7_n" placeholder="Valet rod location. Belt/tie rack type. Pull-out hamper bag or basket. Ironing board pull-out. Hooks for robes." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_8_c"></td><td>Mudroom design: per-person cubbies, hooks at right heights, bench with shoe storage, boot tray, boot dryer station</td><td><textarea data-field="sa_8_n" placeholder="Family members in mudroom: X people. Hooks per person at adult/child height. Bench: width and depth. Boot tray size." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_9_c"></td><td>Pantry design: pull-out baskets, spice rack, tray dividers, can storage, heavy-load shelf spacing (max 30-36 inch span)</td><td><textarea data-field="sa_9_n" placeholder="Pull-out baskets: count and tier. Spice rack location. Shelf span max 30-36 inches for heavy canned goods." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_10_c"></td><td>Garage storage design: wall panel system, overhead storage, ski/board racks, bike hoists, workbench, sports equipment zones</td><td><textarea data-field="sa_10_n" placeholder="Wall panel type (slatwall, pegboard, grid). Overhead storage capacity (lb rating). Ski rack size. Bike count." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_11_c"></td><td>Lighting plan: LED puck, plug-in strip, or hardwired -- motion-activated option designed per closet</td><td><textarea data-field="sa_11_n" placeholder="Each closet lighting type. Motion-activated: yes/no. Power source: battery, outlet, or hardwired (electrician required)." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_12_c"></td><td>Mirror plan: end wall, door, or freestanding -- size and mounting method confirmed</td><td><textarea data-field="sa_12_n" placeholder="Mirror type, size, location, mounting method (anchored to studs or door-hung)" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_13_c"></td><td>Design approval signed by homeowner before any fabrication or material ordering begins</td><td><textarea data-field="sa_13_n" placeholder="Design approval document signed. Date: ___. All changes from this point are change orders." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sA_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sA_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION B: INSTALLATION -->
+<div class="section-block" id="sB" data-section="sB">
+<div class="section-header"><div class="section-number">B</div><h2 class="section-title">B. Installation</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Stud anchoring (SDC-D seismic zone -- all rail systems must be anchored to studs, not just drywall), weight capacity verification for pantry and garage shelving, and drawer slide quality are the three installation quality indicators most commonly inadequate in low-cost systems. A shelf system anchored to drywall only will fail under Utah earthquake conditions and under full storage load.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; B. Installation</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_b">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sb_0_c"></td><td>Remove existing shelving and rods (if applicable) and dispose of old materials</td><td><textarea data-field="sb_0_n" placeholder="Existing system: wire shelving, melamine, built-in. Disposal: included or owner hauls. Wall condition after removal." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_1_c"></td><td>Wall repair and painting before system installation (patch holes, touch up -- closet should be finished before install)</td><td><textarea data-field="sb_1_n" placeholder="Wall condition after demo. Patch holes. Paint: closet walls painted before install or after system (easier before)." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_2_c"></td><td>Locate and mark all studs: all rail cleats and mounting points anchored to studs (not just drywall)</td><td><textarea data-field="sb_2_n" placeholder="Stud finder used. All stud locations marked. Rail system anchored to studs. Drywall-only anchors not acceptable for load." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_3_c"></td><td>Install wall cleats or rail system: level, plumb, and anchored to studs at every mounting point (seismic SDC-D)</td><td><textarea data-field="sb_3_n" placeholder="Rail system type. Level confirmed with laser level. Screws into studs minimum 1.5 inches. All anchors verified." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_4_c"></td><td>Install vertical panels and uprights: plumb and square, aligned with rail system</td><td><textarea data-field="sb_4_n" placeholder="Panels plumb (laser checked). All uprights aligned. No racking or twist in system." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_5_c"></td><td>Install shelving sections: level, all shelf pins engaged, no sag</td><td><textarea data-field="sb_5_n" placeholder="Shelves level. All four pins engaged. Shelf span within weight capacity limits. Pantry max span 30-36 inches." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_6_c"></td><td>Install hanging rods: correct heights (long-hang 66-72 in, double-hang upper 80-84 in / lower 40-44 in)</td><td><textarea data-field="sb_6_n" placeholder="Rod heights confirmed per design. Chrome, oil-rubbed bronze, or integrated finish as specified." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_7_c"></td><td>Install drawers: soft-close slides, full-extension, aligned and smooth -- all drawers tested</td><td><textarea data-field="sb_7_n" placeholder="Drawer slides: brand, full-extension, soft-close. All drawers pull and push smoothly. No binding. Soft-close catches." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_8_c"></td><td>Install specialty accessories: valet rods, belt/tie racks, pull-out hampers, hooks -- all functional</td><td><textarea data-field="sb_8_n" placeholder="Each accessory installed per design location. Valet rod extends and retracts. Hamper rolls smoothly. Hooks secure." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_9_c"></td><td>Install mudroom bench, hooks, and boot tray: hooks at correct heights (adult 60-66 in, child 36-48 in)</td><td><textarea data-field="sb_9_n" placeholder="Bench: height 18 inches, anchored to wall or floor. Hooks: height confirmed per family member heights." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_10_c"></td><td>Install garage storage: wall panels anchored to studs, overhead storage bolted to ceiling framing, ski and bike mounts secured</td><td><textarea data-field="sb_10_n" placeholder="Wall panels: type, stud anchoring. Overhead storage: ceiling joist anchoring, load rating confirmed. Ski rack: wall stud anchored." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_11_c"></td><td>LED lighting installation: battery, plug-in, or hardwired -- motion sensor if specified</td><td><textarea data-field="sb_11_n" placeholder="Lighting type per closet. Motion sensor: yes/no. Battery: which unit, where mounted. Plug-in: outlet confirmed available." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_12_c"></td><td>Mirror installation: anchored to studs or door-mounted -- level and plumb</td><td><textarea data-field="sb_12_n" placeholder="Mirror size and location. Anchoring method: studs or toggle bolts. Level confirmed. Safety backing on back of mirror." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_13_c"></td><td>Weight capacity verified for pantry and garage shelves (heavy-load shelving rated and documented)</td><td><textarea data-field="sb_13_n" placeholder="Pantry shelves: load rating per shelf. Garage shelves: load rating per shelf. Max span without additional support." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_14_c"></td><td>All components aligned and adjusted: shelves level, drawers smooth, rods centered</td><td><textarea data-field="sb_14_n" placeholder="Final alignment pass on all components. Shelves leveled with torpedo level. Rods centered between uprights." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sB_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sB_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION C: COMPLETION -->
+<div class="section-block" id="sC" data-section="sC">
+<div class="section-header"><div class="section-number">C</div><h2 class="section-title">C. Completion &amp; Handoff</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Adjustability demonstration, weight capacity documentation, and organization tips handoff are the three completion items unique to closet systems. The owner needs to know how to reposition adjustable shelves as their wardrobe changes over time. Care instructions differ by material -- melamine cleans with mild soap, wire cleans with a brush, wood requires occasional polish.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; C. Completion</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_c">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sc_0_c"></td><td>Final walkthrough: every shelf, rod, drawer, and accessory operated by homeowner -- all confirmed functional</td><td><textarea data-field="sc_0_n" placeholder="Walkthrough date. Owner pulled every drawer, hung item on every rod, repositioned a shelf. Punch list documented." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_1_c"></td><td>Adjustability demonstration: show owner how to reposition shelf pins, adjust rod heights, add or remove components</td><td><textarea data-field="sc_1_n" placeholder="Owner shown how to: move shelf pins, adjust shelf height, add shelves from same system later" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_2_c"></td><td>All adjustable shelves repositioned at least once to demonstrate flexibility of the system</td><td><textarea data-field="sc_2_n" placeholder="Demonstration performed. Owner confirmed they understand how to reposition shelves independently." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_3_c"></td><td>Job site cleanup: all packaging, cutoffs, tools, and debris removed from all closets</td><td><textarea data-field="sc_3_n" placeholder="All closet spaces swept and vacuumed. Packaging removed. No installation debris left in any closet." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_4_c"></td><td>Touch-up materials left with homeowner: matching touch-up paint, putty, extra shelf pins, spare hardware</td><td><textarea data-field="sc_4_n" placeholder="Touch-up paint (exact color match). Putty for minor nicks. Extra shelf pins (10-20 per closet). Spare hooks." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_5_c"></td><td>Care instructions provided: cleaning products per material (melamine, wire, wood), what to avoid</td><td><textarea data-field="sc_5_n" placeholder="Melamine: mild soap, no abrasives. Wire: brush clean. Wood: furniture polish. Avoid: bleach, abrasive pads." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_6_c"></td><td>Organization tips provided for maintaining the system (seasonal rotation, one-in-one-out principle)</td><td><textarea data-field="sc_6_n" placeholder="Seasonal gear rotation tips. Shoe storage protocol. Seasonal wardrobe swap strategy for Utah climate." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_7_c"></td><td>Warranty documentation: materials warranty and installation warranty provided in writing</td><td><textarea data-field="sc_7_n" placeholder="Materials: brand, warranty term. Installation: contractor, term, coverage, what voids warranty." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_8_c"></td><td>Weight capacity documentation provided (pantry and garage shelves) -- homeowner knows the load limits</td><td><textarea data-field="sc_8_n" placeholder="Written: pantry shelf max weight. Garage shelf max weight. Overhead storage max weight. Anchor load limits." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_9_c"></td><td>Photo documentation of completed installation (before and after every closet)</td><td><textarea data-field="sc_9_n" placeholder="Photos: before (existing system), after (installed system), detail shots of drawers, specialty accessories, lighting" rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sC_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sC_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION 4: RESPONSIBILITY -->
+<div class="section-block" id="s04" data-section="s04">
+<div class="section-header"><div class="section-number">4</div><h2 class="section-title">Responsibility Allocation Matrix</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Closet responsibility gaps most often arise around: who clears the closet before installation (owner is standard but must be confirmed), whether painting happens before or after, who coordinates the electrician for hardwired lighting, and who handles wall patching after old system removal. All must be explicit.</div>
+<div class="field-group"><div class="field-group-header">Who Is Responsible?</div><div class="field-group-body">
+<div class="table-scroll"><table class="resp-table" id="resp_table">
+<thead><tr><th style="min-width:260px;">Responsibility</th><th style="min-width:100px;">Contractor</th><th style="min-width:100px;">Owner</th><th style="min-width:100px;">Shared</th></tr></thead>
+<tbody>
+<tr><td>Wardrobe and storage inventory (how much of what needs to be stored)</td><td><input type="radio" name="resp_0" value="contractor"></td><td><input type="radio" name="resp_0" value="owner"></td><td><input type="radio" name="resp_0" value="shared"></td></tr>
+<tr><td>Design selection and approval (3D rendering sign-off)</td><td><input type="radio" name="resp_1" value="contractor"></td><td><input type="radio" name="resp_1" value="owner"></td><td><input type="radio" name="resp_1" value="shared"></td></tr>
+<tr><td>Closet contents removal before installation day</td><td><input type="radio" name="resp_2" value="contractor"></td><td><input type="radio" name="resp_2" value="owner"></td><td><input type="radio" name="resp_2" value="shared"></td></tr>
+<tr><td>Existing shelving and rod removal (or included in scope)</td><td><input type="radio" name="resp_3" value="contractor"></td><td><input type="radio" name="resp_3" value="owner"></td><td><input type="radio" name="resp_3" value="shared"></td></tr>
+<tr><td>Wall painting before system installation</td><td><input type="radio" name="resp_4" value="contractor"></td><td><input type="radio" name="resp_4" value="owner"></td><td><input type="radio" name="resp_4" value="shared"></td></tr>
+<tr><td>Electrician for hardwired lighting or outlet (separate licensed trade)</td><td><input type="radio" name="resp_5" value="contractor"></td><td><input type="radio" name="resp_5" value="owner"></td><td><input type="radio" name="resp_5" value="shared"></td></tr>
+<tr><td>Lighting selection (battery, plug-in, or hardwired)</td><td><input type="radio" name="resp_6" value="contractor"></td><td><input type="radio" name="resp_6" value="owner"></td><td><input type="radio" name="resp_6" value="shared"></td></tr>
+<tr><td>Floor covering decision (if closet floor needs separate treatment)</td><td><input type="radio" name="resp_7" value="contractor"></td><td><input type="radio" name="resp_7" value="owner"></td><td><input type="radio" name="resp_7" value="shared"></td></tr>
+<tr><td>Seasonal gear organization and seasonal rotation (ongoing)</td><td><input type="radio" name="resp_8" value="contractor"></td><td><input type="radio" name="resp_8" value="owner"></td><td><input type="radio" name="resp_8" value="shared"></td></tr>
+<tr><td>Boot dryer selection and purchase (if plug-in unit)</td><td><input type="radio" name="resp_9" value="contractor"></td><td><input type="radio" name="resp_9" value="owner"></td><td><input type="radio" name="resp_9" value="shared"></td></tr>
+</tbody></table></div>
+<div id="s04_resp_extras"></div>
+<button class="add-item-btn" onclick="addRespRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Responsibility Item</button>
+</div></div>
+</div>
+
+<!-- SECTION 5: SCOPE CLARITY -->
+<div class="section-block" id="s05" data-section="s05">
+<div class="section-header"><div class="section-number">5</div><h2 class="section-title">Scope Clarity Grid</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Closet system bids have five commonly excluded items in low bids: (1) existing system removal, (2) wall repair after removal, (3) lighting (often quoted as an add-on), (4) specialty accessories (jewelry trays, valet rods -- often not in the base bid), and (5) design fee (sometimes refundable against purchase, sometimes not). This grid forces explicit decisions on all 25 items.</div>
+<div class="field-group"><div class="field-group-header">Item-by-Item Scope Clarification</div><div class="field-group-body">
+<div class="clarity-card"><div class="clarity-card-title">Design fee (credited toward purchase or charged separately?)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_design_fee_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_design_fee_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_design_fee_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_design_fee_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">All system components (panels, shelves, rods, drawers, accessories -- fully itemized)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_components_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_components_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_components_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_components_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Material and finish (wire / melamine / plywood / solid wood -- specified per closet)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_material_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_material_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_material_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_material_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Hardware (pulls, knobs, hooks, valet rods -- brand and finish)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_hardware_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_hardware_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_hardware_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_hardware_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Existing shelving and rod removal</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_existing_removal_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_existing_removal_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_existing_removal_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_existing_removal_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Wall repair and paint before installation (easier with empty walls)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_wall_repair_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_wall_repair_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_wall_repair_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_wall_repair_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Installation labor</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_install_labor_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_install_labor_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_install_labor_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_install_labor_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">LED lighting (type: battery / plug-in / hardwired -- specify per closet)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_lighting_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_lighting_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_lighting_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_lighting_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Electrician for hardwired lighting or outlet installation (separate trade)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_electrician_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_electrician_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_electrician_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_electrician_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Delivery and staging</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_delivery_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_delivery_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_delivery_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_delivery_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Existing system disposal</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_disposal_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_disposal_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_disposal_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_disposal_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Drawers (count, type, soft-close, dividers, jewelry tray)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_drawers_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_drawers_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_drawers_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_drawers_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Specialty accessories (jewelry tray, belt rack, valet rod, hamper pull-out, ironing board)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_accessories_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_accessories_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_accessories_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_accessories_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Shoe storage solution (slanted shelves, cubbies, pull-out racks)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_shoe_storage_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_shoe_storage_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_shoe_storage_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_shoe_storage_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Mirror (supply and installation -- inside door, end wall, standalone)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_mirror_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_mirror_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_mirror_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_mirror_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Mudroom-specific items (bench, hooks per person, boot tray, mail slot)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_mudroom_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_mudroom_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_mudroom_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_mudroom_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Seasonal gear storage (ski racks, bike hooks, ceiling hoists, sports equipment)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_seasonal_gear_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_seasonal_gear_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_seasonal_gear_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_seasonal_gear_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Pantry-specific (pull-out baskets, spice rack, tray dividers, can storage)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_pantry_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_pantry_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_pantry_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_pantry_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Garage storage system (wall panels, overhead storage, workbench)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_garage_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_garage_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_garage_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_garage_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Boot drying station (heated rack -- Utah winter essential)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_boot_dryer_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_boot_dryer_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_boot_dryer_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_boot_dryer_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">3D design rendering provided and approved before fabrication</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_3d_design_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_3d_design_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_3d_design_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_3d_design_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Closet contents removal by owner before installation day</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_contents_removal_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_contents_removal_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_contents_removal_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_contents_removal_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Post-install adjustment visit included (shelf repositioning, alignment)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_adjustment_visit_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_adjustment_visit_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_adjustment_visit_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_adjustment_visit_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Touch-up materials left with homeowner (matching paint, putty, extra shelf pins)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_touchup_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_touchup_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_touchup_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_touchup_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Weight capacity documentation for pantry and garage shelving</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_weight_capacity_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_weight_capacity_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_weight_capacity_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_weight_capacity_co"></div></div></div>
+
+<div id="s05_clarity_extras"></div>
+<button class="add-item-btn" onclick="addClarityItem()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Clarity Item</button>
+</div></div>
+</div>
+
+<!-- SECTION 6: CLOSET INVENTORY TABLE -->
+<div class="section-block" id="s06" data-section="s06">
+<div class="section-header"><div class="section-number">6</div><h2 class="section-title">Closet-by-Closet Inventory</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> The closet inventory table allows the AI to generate a separate scope section for each closet in the project. Each row drives the design complexity, material selection, specialty component list, and lighting recommendation for that specific space. Missing dimensions = AI cannot estimate component count or cost.</div>
+<div class="field-group"><div class="field-group-header">Individual Closet Details</div><div class="field-group-body">
+<div class="table-scroll"><table class="closet-table" id="closet_table">
+<thead><tr><th style="min-width:130px;">Closet / Area</th><th style="min-width:110px;">Dimensions (WxDxH)</th><th style="min-width:80px;">Material</th><th style="min-width:120px;">Key Features</th><th style="min-width:190px;">Notes / Priorities</th></tr></thead>
+<tbody id="closet_tbody">
+<tr><td><select data-field="cl_0_type"><option value="">-- Type --</option><option>Master Walk-In</option><option>Reach-In Bedroom</option><option>Kids Bedroom</option><option>Linen Closet</option><option>Pantry</option><option>Mudroom</option><option>Garage Storage</option><option>Office / Other</option></select></td><td><input type="text" data-field="cl_0_dims" placeholder="e.g. 10x8x9"></td><td><select data-field="cl_0_mat"><option value="">--</option><option>Wire</option><option>Melamine</option><option>Plywood</option><option>Custom</option><option>Steel</option></select></td><td><textarea data-field="cl_0_feat" placeholder="Drawers, long-hang, shoe shelves, LED" rows="3" oninput="autoGrow(this)"></textarea></td><td><textarea data-field="cl_0_notes" placeholder="His/hers split. 2 drawers each side. Shoe wall. UV window." rows="3" oninput="autoGrow(this)"></textarea></td></tr>
+<tr><td><select data-field="cl_1_type"><option value="">-- Type --</option><option>Master Walk-In</option><option>Reach-In Bedroom</option><option>Kids Bedroom</option><option>Linen Closet</option><option>Pantry</option><option>Mudroom</option><option>Garage Storage</option><option>Office / Other</option></select></td><td><input type="text" data-field="cl_1_dims" placeholder="e.g. 6x2x8"></td><td><select data-field="cl_1_mat"><option value="">--</option><option>Wire</option><option>Melamine</option><option>Plywood</option><option>Custom</option><option>Steel</option></select></td><td><textarea data-field="cl_1_feat" placeholder="Hooks, bench, boot tray" rows="3" oninput="autoGrow(this)"></textarea></td><td><textarea data-field="cl_1_notes" placeholder="4-person mudroom, ski boot storage, boot dryer station" rows="3" oninput="autoGrow(this)"></textarea></td></tr>
+<tr><td><select data-field="cl_2_type"><option value="">-- Type --</option><option>Master Walk-In</option><option>Reach-In Bedroom</option><option>Kids Bedroom</option><option>Linen Closet</option><option>Pantry</option><option>Mudroom</option><option>Garage Storage</option><option>Office / Other</option></select></td><td><input type="text" data-field="cl_2_dims" placeholder="e.g. 8x2x8"></td><td><select data-field="cl_2_mat"><option value="">--</option><option>Wire</option><option>Melamine</option><option>Plywood</option><option>Custom</option><option>Steel</option></select></td><td><textarea data-field="cl_2_feat" placeholder="Adjustable shelves, pull-out baskets" rows="3" oninput="autoGrow(this)"></textarea></td><td><textarea data-field="cl_2_notes" placeholder="Heavy canned goods -- max 30-inch shelf spans, plywood shelves" rows="3" oninput="autoGrow(this)"></textarea></td></tr>
+</tbody></table></div>
+<div id="closet_extras"></div>
+<button class="add-item-btn" onclick="addClosetRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Closet / Area</button>
+<div class="field-row" style="margin-top:16px;">
+<div class="field-unit"><div class="field-label">Project Notes</div><div class="helper-text">Any closets with unusual dimensions (angled ceiling, sloped soffit, pipe chase, low header), specific sequencing requirements (paint before install), or trades that need to coordinate (electrician for lighting).</div>
+<textarea data-field="project_notes" placeholder="Master closet has angled ceiling on south wall (slope starts at 7 ft). Garage is unheated -- steel only. Electrician adding outlet in master closet week before install." rows="3" oninput="autoGrow(this)"></textarea></div>
+</div>
+</div></div>
+</div>
+
+<!-- SECTION 7: PHOTOS -->
+<div class="section-block" id="s07" data-section="s07">
+<div class="section-header"><div class="section-number">7</div><h2 class="section-title">Photo Documentation</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Before photos of existing closets establish the baseline chaos and the specific storage problems the system must solve. Design rendering approval photos prove the homeowner approved the configuration before fabrication. Stud anchor photos document seismic compliance. After photos from multiple angles document the quality of the finished installation.</div>
+<div class="field-group"><div class="field-group-header">Required Photos</div><div class="field-group-body">
+<div class="photo-checklist">
+<div class="photo-item"><input type="checkbox" data-field="photo_0"><span>Before: each closet / area in current state (full view)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_1"><span>Before: existing shelving system condition</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_2"><span>Before: existing seasonal gear storage situation</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_3"><span>Design rendering approval (signed by homeowner)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_4"><span>Stud locations marked before installation</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_5"><span>Wall cleats / rail system anchored to studs</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_6"><span>Garage: overhead storage anchored to ceiling joists</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_7"><span>After: master walk-in closet (multiple angles)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_8"><span>After: drawer details (open drawers showing interior)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_9"><span>After: shoe storage configuration</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_10"><span>After: specialty accessories (valet rod, jewelry tray, belt rack)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_11"><span>After: mudroom hooks, bench, boot storage</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_12"><span>After: pantry pull-outs and shelf configuration</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_13"><span>After: garage storage with ski racks and bike hoists</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_14"><span>After: LED lighting installed and illuminated</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_15"><span>After: mirror installed (level and secure)</span></div>
+</div>
+<div id="s07_photo_extras"></div>
+<button class="add-item-btn" onclick="addPhotoItem()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Photo Item</button>
+<div class="field-row" style="margin-top:16px;"><div class="field-unit"><div class="field-label">Photo Notes</div>
+<textarea data-field="photo_notes" placeholder="Before: master closet overflowing with ski gear with no dedicated storage. After: ski rack in garage, boot dryer station in mudroom." rows="2" oninput="autoGrow(this)"></textarea></div></div>
+</div></div>
+</div>
+
+<!-- SECTION 8: SIGNATURES -->
+<div class="section-block" id="s08" data-section="s08">
+<div class="section-header"><div class="section-number">8</div><h2 class="section-title">Signatures &amp; Verification</h2></div>
+<div class="field-group"><div class="field-group-header">Data Collector</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Collector Name</div><textarea data-field="sig_collector_name" placeholder="Full name" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Company</div><textarea data-field="sig_collector_company" placeholder="Company name" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Utah DOPL License # (R100 / S220)</div><div class="helper-text">Closet installation falls under R100 (Residential) or S220 (Carpentry). Wire shelving installation may not require a license in all Utah jurisdictions. Custom built-in cabinetry always requires R100 or S220. Verify at dopl.utah.gov. Ask whether the installer uses franchise components or a proprietary system -- franchise systems typically have longer warranties but may cost more.</div><textarea data-field="sig_collector_dopl" placeholder="e.g. R100-XXXXXX or S220-XXXXXX" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">3D Design Rendering Included?</div><div class="helper-text">A 3D design rendering of each closet before fabrication is the professional standard for all systems above wire shelving. It allows the owner to see the finished layout, identify problems, and make changes before a single component is cut. Ask every bidding contractor: do you provide a 3D rendering for approval? Without it, the risk of dissatisfaction with the final design is high.</div>
+<select data-field="sig_3d_rendering"><option value="">-- Select --</option><option>Yes - 3D rendering per closet, approval before fabrication</option><option>No - 2D plan only</option><option>No rendering provided</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Data Collector Signature</div></div>
+<div class="field-unit"><div class="field-label">Date</div><input type="date" data-field="sig_collector_date"></div>
+</div>
+<div id="s08_coll_extras"></div>
+<button class="add-item-btn" onclick="addItem('s08_coll_extras','Collector Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Collector Note</button>
+</div></div>
+<div class="field-group"><div class="field-group-header">Homeowner Acknowledgment</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit"><div class="field-label">Homeowner Name</div><textarea data-field="sig_ho_name" placeholder="Homeowner full name" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div></div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Homeowner Signature</div></div>
+<div class="field-unit"><div class="field-label">Date</div><input type="date" data-field="sig_ho_date"></div>
+</div>
+<div id="s08_ho_extras"></div>
+<button class="add-item-btn" onclick="addItem('s08_ho_extras','Acknowledgment Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Acknowledgment Note</button>
+</div></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> GPS and timestamp auto-captured on Save. System material, closet type list, and seasonal gear inventory are the three most critical data points for generating Utah-specific closet scope language. Missing seasonal gear inventory = the most Utah-distinctive scope elements (ski racks, boot dryer, mountain bike storage) cannot be generated.</div>
+</div>
+
+</div><!-- /content-area -->
+<footer class="document-footer">
+  <span>Closet Systems (M-03) Field Data Collection v1.0</span>
+  <span>UtahBidScopes.com</span>
+  <span>&copy; 2026 Utah Home and Garden Ltd Co. All rights reserved.</span>
+</footer>
+<div class="export-overlay" id="exportOverlay">
+  <div class="export-panel">
+    <div class="export-title">Save &amp; Export</div>
+    <div class="export-subtitle" id="exportSummary">Completeness summary loading...</div>
+    <div class="gap-list" id="gapList" style="display:none"></div>
+    <div class="export-option" onclick="saveJSON()"><div class="export-icon json">{ }</div><div class="export-text"><h3>Save Project Data (.ubsfield)</h3><p>Structured data file. Reload anytime to continue or send to AI processing.</p></div></div>
+    <div class="export-option" onclick="exportPDF()"><div class="export-icon pdf">PDF</div><div class="export-text"><h3>Export as PDF</h3><p>Clean, print-ready PDF with all fields and helper text visible.</p></div></div>
+    <button class="export-cancel" onclick="closeExport()">Cancel</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+function autoGrow(el){if(el&&el.style){el.style.height="auto";el.style.height=el.scrollHeight+"px";}}
+document.addEventListener("input",function(e){if(e.target.tagName==="TEXTAREA")autoGrow(e.target);});
+document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll("textarea").forEach(function(ta){if(ta.value){autoGrow(ta);}else if(ta.placeholder){ta.value=ta.placeholder;autoGrow(ta);ta.value="";}});});
+var helpersOn=false;
+function toggleHelpers(){helpersOn=!helpersOn;document.body.classList.toggle("helpers-visible",helpersOn);var b=document.getElementById("helperBtn");b.textContent=helpersOn?"Hide Helpers":"Show Helpers";b.classList.toggle("active",helpersOn);}
+function updateProgress(){
+  var sections=document.querySelectorAll(".section-block");var bar=document.getElementById("progressBar");bar.innerHTML="";
+  var total=0,filled=0;
+  sections.forEach(function(sec){
+    var inputs=sec.querySelectorAll("input[data-field],select[data-field],textarea[data-field]");var secFilled=false;
+    inputs.forEach(function(i){
+      if(i.type==="checkbox"||i.type==="radio"){if(i.checked){secFilled=true;filled++;}total++;}
+      else if(i.tagName==="SELECT"){total++;if(i.selectedIndex>0){secFilled=true;filled++;}}
+      else{total++;if(i.value&&i.value.trim()){secFilled=true;filled++;}}
+    });
+    var pip=document.createElement("div");pip.className="progress-pip"+(secFilled?" filled":"");bar.appendChild(pip);
+  });
+  var pct=total?Math.round(filled/total*100):0;document.getElementById("progressText").textContent=pct+"%";
+}
+document.addEventListener("input",updateProgress);document.addEventListener("change",updateProgress);setTimeout(updateProgress,500);
+function showToast(msg,type){var t=document.getElementById("toast");t.textContent=msg;t.className="toast "+type;setTimeout(function(){t.className="toast";},4000);}
+function openExport(){
+  var gaps=[];
+  function chk(f,msg){var el=document.querySelector("[data-field="+JSON.stringify(f)+"]");if(!el||!(el.tagName==="SELECT"?el.selectedIndex>0:el.value.trim()))gaps.push(msg);}
+  chk("system_material","System material not captured -- Utah garage material restriction cannot be triggered. Marked TBD.");
+  chk("closet_count","Closet count not captured -- per-closet scope cannot be generated. Marked TBD.");
+  chk("garage_install","Garage installation status not captured -- temperature material restriction cannot be flagged. Marked TBD.");
+  chk("ski_equipment","Ski equipment status not captured -- Utah seasonal gear storage recommendations cannot be generated. Marked TBD.");
+  chk("lighting_needed","Lighting decision not captured -- electrician scope cannot be determined. Marked TBD.");
+  chk("storage_priorities","Storage priorities not captured -- design focus cannot be determined. Marked TBD.");
+  var allInputs=document.querySelectorAll("input[data-field],select[data-field],textarea[data-field]");
+  var total=allInputs.length,filled=0;
+  allInputs.forEach(function(el){if(el.type==="checkbox"||el.type==="radio"){if(el.checked)filled++;}else if(el.tagName==="SELECT"){if(el.selectedIndex>0)filled++;}else{if(el.value&&el.value.trim())filled++;}});
+  var pct=total?Math.round(filled/total*100):0;
+  var summary=pct+"% complete -- "+filled+" of "+total+" fields captured.";
+  if(gaps.length)summary+=" "+gaps.length+" critical gap"+(gaps.length>1?"s":"")+" identified.";
+  document.getElementById("exportSummary").textContent=summary;
+  var gl=document.getElementById("gapList");
+  if(gaps.length){gl.innerHTML=gaps.map(function(g){return "<div style='margin-bottom:5px;'>"+g+"</div>";}).join("");gl.style.display="block";}
+  else{gl.innerHTML="";gl.style.display="none";}
+  document.getElementById("exportOverlay").classList.add("show");
+}
+function closeExport(){document.getElementById("exportOverlay").classList.remove("show");}
+function collectData(){
+  var fields={},radioGroups={};
+  document.querySelectorAll("[data-field]").forEach(function(el){
+    var f=el.getAttribute("data-field");
+    if(el.type==="checkbox")fields[f]=el.checked;
+    else if(el.type==="radio"){if(el.checked)radioGroups[el.name]=el.value;}
+    else if(el.tagName==="SELECT")fields[f]={value:el.value,selectedIndex:el.selectedIndex};
+    else fields[f]=el.value;
+  });
+  return{meta:{doc:"UBS-M03 Closet Systems Field Data",version:"1.0",timestamp:new Date().toISOString(),gps:{lat:null,lon:null}},fields:fields,radioGroups:radioGroups};
+}
+function saveJSON(){
+  closeExport();var data=collectData();
+  var addr=document.querySelector("[data-field=property_address]");
+  var slug=addr&&addr.value.trim()?addr.value.trim().replace(/[^a-zA-Z0-9]/g,"-").substring(0,30):"M03";
+  var fn="UBS-M03-"+slug+"-"+new Date().toISOString().slice(0,10)+".ubsfield";
+  var str=JSON.stringify(data,null,2);
+  if(navigator.geolocation){navigator.geolocation.getCurrentPosition(function(pos){data.meta.gps={lat:pos.coords.latitude,lon:pos.coords.longitude};str=JSON.stringify(data,null,2);doSave(str,fn);},function(){doSave(str,fn);},{timeout:5000});}
+  else{doSave(str,fn);}
+}
+function doSave(str,fn){
+  if(navigator.share&&navigator.canShare){try{var file=new File([str],fn,{type:"application/json"});if(navigator.canShare({files:[file]})){navigator.share({files:[file],title:fn});showToast("Share menu opened","success");return;}}catch(e){}}
+  if(!(/Android|iPhone|iPad/i.test(navigator.userAgent))||window.innerWidth>=768){
+    try{var blob=new Blob([str],{type:"application/json"});var url=URL.createObjectURL(blob);var a=document.createElement("a");a.href=url;a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url);},1000);showToast("Saved: "+fn,"success");return;}catch(e){}
+  }
+  mobileSave(str,fn);
+}
+function mobileSave(str,fn){
+  var escaped=str.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  var content="<!DOCTYPE html><html><head><meta charset=UTF-8><meta name=viewport content=width=device-width,initial-scale=1><title>"+fn+"</title>"
+    +"<style>*{margin:0;padding:0;box-sizing:border-box;}body{font-family:-apple-system,sans-serif;padding:20px;background:#f5f7f9;}"
+    +".hdr{background:#3b82b6;color:#fff;padding:16px 20px;border-radius:8px 8px 0 0;font-weight:600;}"
+    +".acts{background:#fff;padding:16px;display:flex;gap:10px;flex-wrap:wrap;border-bottom:1px solid #e0e0e0;}"
+    +".btn{padding:12px 20px;border:none;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer;flex:1;min-width:130px;}"
+    +".bc{background:#3b82b6;color:#fff;}.be{background:#4d5d6b;color:#fff;}"
+    +".msg{padding:12px 16px;background:#e8f5e9;color:#2e7d32;font-size:14px;display:none;}"
+    +".inst{background:#fff;padding:12px 16px;font-size:13px;color:#666;border-bottom:1px solid #e0e0e0;}"
+    +".data{background:#fff;padding:16px;border-radius:0 0 8px 8px;overflow:auto;max-height:50vh;}"
+    +"pre{font-size:11px;white-space:pre-wrap;word-break:break-all;user-select:all;-webkit-user-select:all;}"
+    +"</style></head><body>"
+    +"<div class=hdr>"+fn+"</div>"
+    +"<div class=acts><button class='btn bc' id=cbtn>Copy</button><button class='btn be' id=ebtn>Email</button></div>"
+    +"<div class=msg id=cmsg>Copied! Save as .ubsfield</div>"
+    +"<div class=inst><b>Samsung:</b> Tap Copy, paste into Drive or email. Save with .ubsfield extension.</div>"
+    +"<div class=data><pre id=dta>"+escaped+"</pre></div>"
+    +"</body></html>";
+  var w=window.open("","_blank");
+  if(w){
+    w.document.open();w.document.write(content);w.document.close();
+    setTimeout(function(){
+      try{
+        w.document.getElementById("cbtn").onclick=function(){
+          w.navigator.clipboard.writeText(w.document.getElementById("dta").textContent).then(function(){var m=w.document.getElementById("cmsg");m.style.display="block";setTimeout(function(){m.style.display="none";},3000);}).catch(function(){var r=w.document.createRange();r.selectNode(w.document.getElementById("dta"));w.getSelection().removeAllRanges();w.getSelection().addRange(r);w.document.execCommand("copy");});
+        };
+        w.document.getElementById("ebtn").onclick=function(){w.location.href="mailto:?subject="+encodeURIComponent("UBS-M03 Closet Systems Field Data")+"&body="+encodeURIComponent(w.document.getElementById("dta").textContent);};
+      }catch(e){}
+    },300);
+    showToast("Save page opened","success");
+  }else{
+    navigator.clipboard.writeText(str).then(function(){showToast("Copied to clipboard","success");}).catch(function(){showToast("Allow popups and try again","error");});
+  }
+}
+function exportPDF(){closeExport();document.body.classList.add("helpers-visible");setTimeout(function(){try{window.print();}catch(e){showToast("Use browser Print to save as PDF","error");}},500);}
+function loadFromFile(ev){
+  var f=ev.target.files[0];if(!f)return;
+  var r=new FileReader();r.onload=function(e){
+    try{
+      var d=JSON.parse(e.target.result);
+      if(d.fields)Object.keys(d.fields).forEach(function(fid){var el=document.querySelector("[data-field="+JSON.stringify(fid)+"]");if(!el)return;var v=d.fields[fid];if(el.type==="checkbox")el.checked=!!v;else if(el.type==="radio")el.checked=(el.value===v);else if(el.tagName==="SELECT"){if(typeof v==="object"&&v.selectedIndex!==undefined)el.selectedIndex=v.selectedIndex;else el.value=v;}else el.value=v||"";});
+      if(d.radioGroups)Object.keys(d.radioGroups).forEach(function(name){var radio=document.querySelector("input[type=radio][name="+JSON.stringify(name)+"][value="+JSON.stringify(d.radioGroups[name])+"]");if(radio)radio.checked=true;});
+      document.querySelectorAll("textarea").forEach(function(ta){if(ta.value)autoGrow(ta);});
+      updateProgress();showToast("Loaded: "+f.name,"success");
+    }catch(err){showToast("Error: "+err.message,"error");}
+  };r.readAsText(f);ev.target.value="";
+}
+function clearAll(){
+  if(!confirm("Clear ALL data? This cannot be undone."))return;
+  document.querySelectorAll("input[data-field],textarea[data-field]").forEach(function(el){if(el.type==="checkbox"||el.type==="radio")el.checked=false;else el.value="";});
+  document.querySelectorAll("select[data-field]").forEach(function(el){el.selectedIndex=0;});
+  document.querySelectorAll("input[type=radio]").forEach(function(el){el.checked=false;});
+  document.querySelectorAll("[id$=_extras]").forEach(function(c){c.innerHTML="";});
+  updateProgress();showToast("All data cleared","success");
+}
+var addedCount=0;
+function addItem(cId,label){
+  addedCount++;var c=document.getElementById(cId);if(!c)return;
+  var div=document.createElement("div");div.className="added-item";
+  var hdr=document.createElement("div");hdr.style.cssText="display:flex;justify-content:space-between;align-items:start;gap:8px;margin-bottom:8px;";
+  var lbl=document.createElement("div");lbl.className="field-label";lbl.textContent=label+" (Added)";
+  var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.onclick=function(){div.remove();updateProgress();};
+  hdr.appendChild(lbl);hdr.appendChild(rm);
+  var ta=document.createElement("textarea");ta.setAttribute("data-field","added_item_"+addedCount);ta.placeholder="Enter details";ta.rows=2;ta.style.cssText="resize:vertical;min-height:40px;width:100%;";ta.addEventListener("input",function(){autoGrow(ta);});
+  div.appendChild(hdr);div.appendChild(ta);c.appendChild(div);updateProgress();
+}
+function addScopeRow(extrasId){
+  addedCount++;var id=addedCount;var c=document.getElementById(extrasId);if(!c)return;
+  var div=document.createElement("div");div.className="added-item";
+  var wrap=document.createElement("div");wrap.style.cssText="display:flex;gap:8px;align-items:start;";
+  var chk=document.createElement("input");chk.type="checkbox";chk.setAttribute("data-field","added_scope_"+id+"_chk");chk.style.cssText="width:auto;margin-top:10px;accent-color:var(--copper);flex-shrink:0;";
+  var mid=document.createElement("div");mid.style.flex="1";
+  var lbl=document.createElement("div");lbl.className="field-label";lbl.textContent="Custom Scope Item";
+  var ta1=document.createElement("textarea");ta1.setAttribute("data-field","added_scope_"+id+"_item");ta1.placeholder="Scope item description";ta1.rows=2;ta1.style.cssText="margin-bottom:6px;resize:vertical;min-height:40px;width:100%;";ta1.addEventListener("input",function(){autoGrow(ta1);});
+  var ta2=document.createElement("textarea");ta2.setAttribute("data-field","added_scope_"+id+"_note");ta2.placeholder="Notes / specifications";ta2.rows=3;ta2.style.cssText="resize:vertical;min-height:60px;width:100%;overflow:auto;";ta2.addEventListener("input",function(){autoGrow(ta2);});
+  var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.style.flexShrink="0";rm.onclick=function(){div.remove();updateProgress();};
+  mid.appendChild(lbl);mid.appendChild(ta1);mid.appendChild(ta2);wrap.appendChild(chk);wrap.appendChild(mid);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+function addRespRow(){
+  addedCount++;var name="added_resp_"+addedCount;var c=document.getElementById("s04_resp_extras");if(!c)return;
+  var div=document.createElement("div");div.className="added-item";
+  var wrap=document.createElement("div");wrap.style.cssText="display:flex;gap:8px;align-items:start;flex-wrap:wrap;";
+  var ta=document.createElement("textarea");ta.setAttribute("data-field",name+"_item");ta.placeholder="Responsibility item";ta.rows=1;ta.style.cssText="flex:1;min-width:200px;resize:vertical;min-height:34px;";ta.addEventListener("input",function(){autoGrow(ta);});
+  var rw=document.createElement("div");rw.style.cssText="display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-top:4px;";
+  ["contractor","owner","shared"].forEach(function(v){
+    var lbl=document.createElement("label");lbl.style.cssText="font-size:12px;white-space:nowrap;display:flex;align-items:center;gap:3px;";
+    var rb=document.createElement("input");rb.type="radio";rb.name=name;rb.value=v;rb.style.cssText="width:auto;accent-color:var(--copper);";
+    lbl.appendChild(rb);lbl.appendChild(document.createTextNode(v.charAt(0).toUpperCase()+v.slice(1)));rw.appendChild(lbl);
+  });
+  var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(ta);wrap.appendChild(rw);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+function addClarityItem(){
+  addedCount++;var id=addedCount;var c=document.getElementById("s05_clarity_extras");if(!c)return;
+  var div=document.createElement("div");div.className="clarity-card added-item";div.style.marginTop="10px";
+  var hdr=document.createElement("div");hdr.style.cssText="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 14px;background:var(--cream);border-bottom:1px solid var(--section-divider);";
+  var ta=document.createElement("textarea");ta.setAttribute("data-field","added_clar_"+id+"_title");ta.placeholder="Scope item to clarify";ta.rows=1;ta.style.cssText="flex:1;resize:vertical;min-height:30px;border:none;background:transparent;font-size:13px;";ta.addEventListener("input",function(){autoGrow(ta);});
+  var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.onclick=function(){div.remove();updateProgress();};
+  hdr.appendChild(ta);hdr.appendChild(rm);
+  var row=document.createElement("div");row.className="clarity-row";
+  ["Included","Excluded","Owner Furnished","Change Order"].forEach(function(lbl,i){
+    var cell=document.createElement("div");cell.className="clarity-cell";
+    var sp=document.createElement("span");sp.textContent=lbl;
+    var ck=document.createElement("input");ck.type="checkbox";ck.setAttribute("data-field","added_clar_"+id+"_"+i);ck.style.cssText="accent-color:var(--copper);width:18px;height:18px;";
+    cell.appendChild(sp);cell.appendChild(ck);row.appendChild(cell);
+  });
+  div.appendChild(hdr);div.appendChild(row);c.appendChild(div);updateProgress();
+}
+function addClosetRow(){
+  addedCount++;var id=addedCount;var tb=document.getElementById("closet_tbody");if(!tb)return;var tr=document.createElement("tr");
+  var typeOpts=[["","-- Type --"],["Master Walk-In","Master Walk-In"],["Reach-In Bedroom","Reach-In Bedroom"],["Kids Bedroom","Kids Bedroom"],["Linen Closet","Linen Closet"],["Pantry","Pantry"],["Mudroom","Mudroom"],["Garage Storage","Garage Storage"],["Office / Other","Office / Other"]];
+  var matOpts=[["","--"],["Wire","Wire"],["Melamine","Melamine"],["Plywood","Plywood"],["Custom","Custom"],["Steel","Steel"]];
+  var s1=document.createElement("select");s1.setAttribute("data-field","cl_"+id+"_type");typeOpts.forEach(function(o){var op=document.createElement("option");op.value=o[0];op.textContent=o[1];s1.appendChild(op);});
+  var i1=document.createElement("input");i1.type="text";i1.setAttribute("data-field","cl_"+id+"_dims");i1.placeholder="WxDxH";
+  var s2=document.createElement("select");s2.setAttribute("data-field","cl_"+id+"_mat");matOpts.forEach(function(o){var op=document.createElement("option");op.value=o[0];op.textContent=o[1];s2.appendChild(op);});
+  var ta1=document.createElement("textarea");ta1.setAttribute("data-field","cl_"+id+"_feat");ta1.placeholder="Key features";ta1.rows=3;ta1.oninput=function(){autoGrow(this);};
+  var ta2=document.createElement("textarea");ta2.setAttribute("data-field","cl_"+id+"_notes");ta2.placeholder="Notes, priorities";ta2.rows=3;ta2.oninput=function(){autoGrow(this);};
+  [s1,i1,s2,ta1,ta2].forEach(function(el){var td=document.createElement("td");td.appendChild(el);tr.appendChild(td);});
+  var tdr=document.createElement("td");var rm=document.createElement("button");rm.className="remove-row-btn";rm.innerHTML="&times;";rm.onclick=function(){tr.remove();updateProgress();};tdr.appendChild(rm);tr.appendChild(tdr);
+  tb.appendChild(tr);updateProgress();
+}
+function addPhotoItem(){
+  addedCount++;var id=addedCount;var c=document.getElementById("s07_photo_extras");if(!c)return;
+  var div=document.createElement("div");div.className="added-item";
+  var wrap=document.createElement("div");wrap.style.cssText="display:flex;gap:8px;align-items:start;";
+  var chk=document.createElement("input");chk.type="checkbox";chk.setAttribute("data-field","added_photo_"+id+"_chk");chk.style.cssText="width:auto;accent-color:var(--copper);margin-top:8px;flex-shrink:0;";
+  var ta=document.createElement("textarea");ta.setAttribute("data-field","added_photo_"+id+"_desc");ta.placeholder="Photo description";ta.rows=1;ta.style.cssText="flex:1;resize:vertical;min-height:34px;";ta.addEventListener("input",function(){autoGrow(ta);});
+  var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.style.flexShrink="0";rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(chk);wrap.appendChild(ta);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+window.addEventListener("scroll",function(){
+  var sections=document.querySelectorAll(".section-block");var links=document.querySelectorAll(".section-nav a");var current="";
+  sections.forEach(function(s){if(window.scrollY>=s.offsetTop-120)current=s.id;});
+  links.forEach(function(l){l.classList.toggle("active",l.getAttribute("href")==="#"+current);});
+});
+</script>
+</body></html>

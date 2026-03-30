@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Utah Bid Scopes &mdash; Hardscape &amp; Outdoor Living (N-02) Field Data Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--copper:#3b82b6;--copper-light:#5a9fd4;--copper-glow:rgba(59,130,182,0.08);--charcoal:#4d5d6b;--cream:#f5f7f9;--warm-white:#ffffff;--sand:#e8ecf0;--sand-light:#f0f3f6;--stone:#b8c4ce;--text-primary:#2c3338;--text-secondary:#5f6b73;--text-helper:#8b959e;--field-bg:#ffffff;--field-border:#d1d7dd;--section-divider:#e8ecf0;--alert-bg:#f0f6fc;--alert-border:#3b82b6;}
+@media print{.no-print{display:none!important;}.helper-text{display:block!important;font-size:8pt;color:#666;}.document-header,.field-group-header,.ai-note,.photo-item,.document-footer{-webkit-print-color-adjust:exact;print-color-adjust:exact;}.add-item-btn,.remove-row-btn,.remove-item-btn{display:none!important;}.toast,.export-overlay{display:none!important;}input::placeholder,textarea::placeholder{color:transparent!important;}}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'IBM Plex Sans',sans-serif;font-weight:400;font-size:14px;line-height:1.55;color:var(--text-primary);background:var(--sand-light);}
+.document-container{max-width:900px;margin:0 auto;background:var(--warm-white);box-shadow:0 2px 40px rgba(0,0,0,0.08);}
+.document-header{background:var(--warm-white);padding:40px 48px 36px;position:relative;overflow:hidden;border-bottom:3px solid var(--copper);}
+.document-header::before{content:'';position:absolute;top:0;right:0;width:260px;height:100%;background:linear-gradient(135deg,transparent 40%,rgba(59,130,182,0.04));pointer-events:none;}
+.brand-line{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--copper);margin-bottom:14px;}
+.document-title{font-family:'DM Serif Display',serif;font-size:32px;font-weight:400;line-height:1.2;color:var(--copper);margin-bottom:8px;}
+.document-subtitle{font-size:14px;font-weight:300;color:var(--text-secondary);max-width:520px;}
+.doc-id-strip{display:flex;gap:24px;margin-top:20px;padding-top:16px;border-top:1px solid var(--section-divider);flex-wrap:wrap;}
+.doc-id-item{font-family:'IBM Plex Mono',monospace;font-size:11px;flex-shrink:0;}.doc-id-item:last-child{flex:1;}
+.doc-id-item label{color:var(--text-secondary);display:block;margin-bottom:2px;}
+.doc-id-item input{color:var(--text-primary);background:transparent;border:none;border-bottom:1px solid var(--field-border);font-family:inherit;font-size:inherit;padding:2px 0;width:140px;outline:none;}
+.doc-id-item:last-child input{width:100%;}.doc-id-item input::placeholder{color:var(--text-helper);}.doc-id-item input:focus{border-bottom-color:var(--copper);}
+.toolbar{position:sticky;top:0;z-index:100;background:var(--warm-white);border-bottom:1px solid var(--section-divider);padding:8px 24px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.tb{font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;padding:6px 14px;border:1px solid var(--field-border);border-radius:4px;background:var(--warm-white);color:var(--text-secondary);cursor:pointer;transition:all 0.15s;white-space:nowrap;}
+.tb:hover{border-color:var(--copper);color:var(--copper);}.tb.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.tb-save{background:var(--copper);color:#fff;border-color:var(--copper);}.tb-save:hover{background:#2d6da0;}
+.progress-bar{display:flex;gap:3px;align-items:center;margin-left:auto;}
+.progress-pip{width:8px;height:8px;border-radius:50%;background:var(--sand);transition:background 0.3s;}.progress-pip.filled{background:var(--copper);}
+.progress-text{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--stone);margin-left:6px;}
+.section-nav{position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:4px;max-height:80vh;overflow-y:auto;}
+.section-nav a{display:block;width:28px;height:28px;border-radius:50%;background:var(--warm-white);border:1px solid var(--section-divider);color:var(--text-secondary);font-size:10px;font-weight:600;text-align:center;line-height:28px;text-decoration:none;transition:all 0.15s;}
+.section-nav a:hover,.section-nav a.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.content-area{padding:0 48px 48px;}
+.section-block{padding-top:32px;}
+.section-header{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--copper);margin-bottom:20px;}
+.section-number{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--copper);background:var(--copper-glow);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.section-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--charcoal);}
+.field-group{margin-bottom:24px;border:1px solid var(--section-divider);border-radius:6px;overflow:hidden;}
+.field-group-header{background:var(--copper);color:#fff;padding:10px 16px;font-weight:600;font-size:13px;letter-spacing:0.3px;}
+.field-group-body{padding:16px;}
+.field-row{display:flex;gap:16px;margin-bottom:12px;}
+.field-unit{flex:1;min-width:140px;}
+.field-label{font-size:12px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:4px;}
+.helper-text{display:none;font-size:11px;color:var(--text-helper);margin-top:2px;font-style:italic;margin-bottom:4px;}
+.helpers-visible .helper-text{display:block;}
+input,select,textarea{width:100%;padding:8px 10px;font-family:'IBM Plex Sans',sans-serif;font-size:13px;border:1px solid var(--field-border);border-radius:4px;background:var(--field-bg);color:var(--text-primary);transition:border-color 0.15s,box-shadow 0.15s;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--copper);box-shadow:0 0 0 3px rgba(59,130,182,0.1);}
+textarea{resize:vertical;min-height:60px;overflow:auto;}
+.photo-checklist{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.photo-item{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;background:var(--cream);border-radius:5px;border:1px solid var(--section-divider);}
+.photo-item input[type=checkbox]{accent-color:var(--copper);margin-top:3px;width:auto;}
+.ai-note{background:var(--alert-bg);border-left:3px solid var(--alert-border);padding:10px 14px;margin:12px 0;border-radius:0 5px 5px 0;font-size:12px;color:var(--text-secondary);}
+.ai-note strong{color:var(--copper);font-size:11px;text-transform:uppercase;letter-spacing:0.5px;}
+.warn-box{background:#fff8e1;border-left:3px solid #f59e0b;padding:12px 16px;border-radius:0 6px 6px 0;font-size:12px;color:#78350f;margin:12px 0;}
+.warn-box strong{display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;color:#d97706;}
+.scope-table{width:100%;border-collapse:collapse;font-size:13px;}
+.scope-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.scope-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.scope-table tr:hover{background:var(--copper-glow);}
+.scope-table input[type=checkbox]{accent-color:var(--copper);width:auto;}
+.scope-table textarea{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-height:60px;resize:vertical;overflow:auto;}
+.scope-table td:first-child{min-width:34px;width:34px;}.scope-table td:nth-child(2){min-width:240px;}.scope-table td:nth-child(3){min-width:220px;}
+.resp-table{width:100%;border-collapse:collapse;font-size:13px;}
+.resp-table th{text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.resp-table th:first-child{text-align:left;}.resp-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:middle;}
+.resp-table td:not(:first-child){text-align:center;}.resp-table input[type=radio]{accent-color:var(--copper);width:auto;}
+.clarity-card{border:1px solid var(--section-divider);border-radius:6px;margin-bottom:10px;overflow:hidden;}
+.clarity-card-title{background:var(--cream);padding:9px 14px;font-size:13px;font-weight:500;color:var(--charcoal);border-bottom:1px solid var(--section-divider);}
+.clarity-row{display:flex;flex-wrap:wrap;}
+.clarity-cell{flex:1;min-width:80px;padding:10px 14px;display:flex;flex-direction:column;align-items:center;gap:5px;border-right:1px solid var(--section-divider);}
+.clarity-cell:last-child{border-right:none;}
+.clarity-cell span{font-size:10px;color:var(--text-secondary);font-weight:600;text-transform:uppercase;letter-spacing:0.4px;}
+.clarity-cell input[type=checkbox]{accent-color:var(--copper);width:18px;height:18px;}
+.elem-table{width:100%;border-collapse:collapse;font-size:13px;}
+.elem-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.elem-table td{padding:6px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.elem-table td:first-child{min-width:120px;}.elem-table td:nth-child(2){min-width:100px;}.elem-table td:nth-child(3){min-width:100px;}.elem-table td:nth-child(4){min-width:120px;}.elem-table td:last-child{min-width:180px;}
+.elem-table input[type=text]{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;}
+.elem-table select{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;}
+.elem-table textarea{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;min-height:60px;resize:vertical;overflow:auto;}
+.add-item-btn{display:flex;align-items:center;gap:6px;margin-top:12px;padding:8px 16px;font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;color:var(--copper);background:transparent;border:1px dashed var(--copper);border-radius:5px;cursor:pointer;transition:all 0.15s;width:100%;justify-content:center;}
+.add-item-btn:hover{background:var(--copper-glow);border-style:solid;}
+.add-item-btn svg{width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2;}
+.remove-row-btn,.remove-item-btn{background:none;border:none;color:#c0392b;cursor:pointer;font-size:16px;padding:2px 6px;opacity:0.4;transition:opacity 0.15s;line-height:1;}
+.remove-row-btn:hover,.remove-item-btn:hover{opacity:1;}
+.added-item{border:1px solid var(--section-divider);border-radius:5px;padding:14px 16px;margin-top:10px;background:var(--cream);animation:slideIn 0.2s ease;}
+@keyframes slideIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+.sig-line{border-bottom:1px solid var(--charcoal);min-height:36px;margin:8px 0 4px;width:100%;}
+.sig-label{font-size:10px;color:var(--text-helper);text-transform:uppercase;letter-spacing:0.5px;}
+.export-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;justify-content:center;align-items:center;}
+.export-overlay.show{display:flex;}
+.export-panel{background:#fff;border-radius:10px;padding:32px;max-width:480px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.3);max-height:90vh;overflow-y:auto;}
+.export-title{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:8px;}
+.export-subtitle{font-size:13px;color:var(--text-secondary);margin-bottom:20px;}
+.gap-list{max-height:200px;overflow-y:auto;font-size:12px;color:#c0392b;margin:8px 0 16px;padding:8px;background:#fef6f6;border-radius:5px;line-height:1.6;}
+.export-option{display:flex;gap:14px;padding:14px;border:1px solid var(--section-divider);border-radius:8px;cursor:pointer;transition:all 0.15s;margin-bottom:10px;}
+.export-option:hover{border-color:var(--copper);background:var(--copper-glow);}
+.export-icon{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0;}
+.export-icon.json{background:#e8f5e9;color:#2e7d32;}.export-icon.pdf{background:#fce4ec;color:#c62828;}
+.export-text h3{font-size:14px;margin-bottom:2px;}.export-text p{font-size:12px;color:var(--text-secondary);}
+.export-cancel{width:100%;padding:10px;border:1px solid var(--section-divider);border-radius:6px;background:transparent;color:var(--text-secondary);cursor:pointer;font-size:13px;margin-top:6px;}
+.toast{position:fixed;bottom:24px;right:24px;padding:12px 20px;border-radius:6px;color:#fff;font-size:13px;font-weight:500;z-index:300;animation:slideIn 0.3s ease;display:none;}
+.toast.success{background:#2e7d32;display:block;}.toast.error{background:#c62828;display:block;}
+.document-footer{padding:24px 48px;background:var(--cream);color:var(--text-secondary);font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:2px solid var(--copper);}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px;}
+select{min-width:0;max-width:100%;}td select,td input,td textarea{min-width:60px;}
+@media(max-width:768px){.document-header{padding:28px 24px 24px;}.document-title{font-size:24px;}.content-area{padding:0 16px 32px;}.field-row{flex-direction:column;}.photo-checklist{grid-template-columns:1fr;}.section-nav{display:none;}.document-footer{flex-direction:column;padding:20px 24px;}.doc-id-strip{gap:16px;}.doc-id-item input{width:120px;}.clarity-row{flex-direction:column;}.clarity-cell{flex-direction:row;justify-content:space-between;border-right:none;border-bottom:1px solid var(--section-divider);}}
+</style></head>
+<body><div class="document-container" id="docContainer">
+<header class="document-header">
+  <div class="brand-line">UtahBidScopes&trade; by UtahHomeandGarden.com</div>
+  <h1 class="document-title">Hardscape &amp; Outdoor Living &mdash; Field Data Collection</h1>
+  <p class="document-subtitle">Category N-02 | Utah License: S330 / S260. Patios, outdoor kitchens, fire pits, pergolas, water features, and outdoor living spaces.</p>
+  <div class="doc-id-strip">
+    <div class="doc-id-item"><label>DOC ID</label><input type="text" data-field="doc_id" placeholder="UBS-N02-XXXX"></div>
+    <div class="doc-id-item"><label>DATE</label><input type="date" data-field="doc_date"></div>
+    <div class="doc-id-item"><label>COLLECTOR</label><input type="text" data-field="collector_name" placeholder="Full name"></div>
+  </div>
+</header>
+<div class="toolbar no-print">
+  <button class="tb" onclick="toggleHelpers()" id="helperBtn">Show Helpers</button>
+  <button class="tb" onclick="document.getElementById('loadInput').click()">Load File</button>
+  <input type="file" id="loadInput" accept=".ubsfield" style="display:none" onchange="loadFromFile(event)">
+  <button class="tb tb-save" onclick="openExport()">&#x1F4BE; Save &amp; Export</button>
+  <button class="tb" onclick="clearAll()">Clear All</button>
+  <div class="progress-bar" id="progressBar"></div>
+  <span class="progress-text" id="progressText">0%</span>
+</div>
+<nav class="section-nav no-print">
+  <a href="#s01" title="1: Property">1</a>
+  <a href="#s02" title="2: Contact">2</a>
+  <a href="#s03" title="3: Utah Conditions">3</a>
+  <a href="#sA" title="A: Design">A</a>
+  <a href="#sB" title="B: Base Prep">B</a>
+  <a href="#sC" title="C: Patio">C</a>
+  <a href="#sD" title="D: Fire">D</a>
+  <a href="#sE" title="E: Kitchen">E</a>
+  <a href="#sF" title="F: Shade">F</a>
+  <a href="#sG" title="G: Completion">G</a>
+  <a href="#s04" title="4: Responsibility">4</a>
+  <a href="#s05" title="5: Scope Clarity">5</a>
+  <a href="#s06" title="6: Elements">6</a>
+  <a href="#s07" title="7: Photos">7</a>
+  <a href="#s08" title="8: Signatures">8</a>
+</nav>
+<div class="content-area">
+
+<!-- SECTION 1 -->
+<div class="section-block" id="s01" data-section="s01">
+<div class="section-header"><div class="section-number">1</div><h2 class="section-title">Property &amp; Project Overview</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Project elements, patio material, and gas/electrical availability are the three foundational routing fields. Each element (patio, fire feature, outdoor kitchen, pergola) triggers a separate scope section and separate trade coordination requirements. Gas availability determines fire feature options. Electrical determines outdoor kitchen viability. Missing these fields = AI cannot generate utility coordination scope or permit requirements.</div>
+
+<div class="field-group"><div class="field-group-header">Property Information</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Property Address</div><div class="helper-text">Full street address. WUI (Wildland-Urban Interface) designation may restrict wood-burning fire features. HOA may restrict structure height or type. Elevation determines frost depth for footing requirements.</div><textarea data-field="property_address" placeholder="Street address" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">City / Zip</div><div class="helper-text">City and ZIP. Flags local jurisdiction for permit requirements, WUI fire zone designation, HOA likely existence, and elevation-based frost depth and snow load for structure engineering.</div><textarea data-field="property_city_zip" placeholder="City, UT  XXXXX" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Project Elements (select all that apply)</div><div class="helper-text">Each element triggers different scope sections, trade requirements, and permit needs. Patio alone: Section C scope, S330 license. Fire feature: Section D scope, gas line requires S210 licensed plumber. Outdoor kitchen: Sections C + E, requires gas (S210), electrical (S200), plumbing (S210). Pergola/pavilion: Section F scope, building permit, frost footings, possibly snow load engineering. All together: full project scope, multiple permits, multiple licensed trades.</div>
+<select data-field="project_elements"><option value="">-- Select Primary Element --</option><option>Patio only (pavers, concrete, or flagstone)</option><option>Patio + fire feature</option><option>Patio + outdoor kitchen</option><option>Patio + fire feature + outdoor kitchen</option><option>Patio + pergola / shade structure</option><option>Complete outdoor room (patio + fire + kitchen + pergola)</option><option>Fire feature only (adding to existing patio)</option><option>Pergola / shade structure only</option><option>Water feature only or addition</option><option>Retaining wall only or addition</option><option>Multiple elements (detail in Section 6)</option></select></div>
+<div class="field-unit"><div class="field-label">Total Hardscape Area (sq ft)</div><div class="helper-text">Total square footage of all paved / hardscape surfaces: patio, walkways, steps. Drives are typically bid separately. This is the primary metric for base prep quantity, paver material quantity, and bid comparison. Approximate is adequate for initial scope -- contractor will verify at design.</div>
+<textarea data-field="total_hardscape_sqft" placeholder="e.g. Main patio: 600 sq ft. Side walkway: 120 sq ft. Steps: 3 risers. Total: ~720 sq ft." rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div id="s01_prop_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_prop_extras','Property Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Property Detail</button>
+</div></div>
+
+<div class="field-group"><div class="field-group-header">Materials &amp; Design Direction</div><div class="field-group-body">
+<div class="warn-box"><strong>&#x26A0; The Base Is Everything -- And It's the Most Commonly Skimped Step</strong>Utah's expansive clay soil heaves with moisture changes. Freeze-thaw cycling (50-100+ cycles per year) forces inadequately based hardscape to settle, shift, and fail. The minimum compacted base for patios in Utah is 6-8 inches of road base or crushed limestone compacted in 2-3 inch lifts -- with geotextile fabric below to prevent clay migration into the base material. Driveways require 10-12 inches. Low-bid proposals often specify 4 inches or skip geotextile -- this saves $500-1,500 upfront and creates a $3,000-8,000 repair or replacement within 5-10 years. Base depth and geotextile fabric are the two most important quality indicators in any hardscape bid.</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Primary Patio Material</div><div class="helper-text">Concrete pavers: most popular in Utah, huge color/pattern variety, individual units can be replaced, frost-resistant if properly based, 20-40+ year lifespan. Stamped concrete: single poured slab, pattern stamped before cure, less expensive than pavers, cracks are permanent, requires air-entrained mix for freeze-thaw, control joints must be planned. Natural flagstone: irregular shapes, high visual interest, dry-set on sand or wet-set on mortar, beautiful and durable, more expensive and labor-intensive. Travertine: popular, beautiful, must be SEALED before installation outdoors in Utah (alkaline water stains unsealed travertine permanently). Porcelain tile: extremely durable, frost-rated tiles only, UV stable, slippery when wet unless textured.</div>
+<select data-field="patio_material"><option value="">-- Select --</option><option>Concrete pavers (most popular -- individual units replaceable)</option><option>Stamped / decorative concrete (single slab -- crack risk without control joints)</option><option>Natural flagstone (dry-set on sand or wet-set on mortar)</option><option>Travertine (must seal before install -- alkaline water stains)</option><option>Porcelain tile (frost-rated only -- verify slip resistance)</option><option>Exposed aggregate concrete</option><option>Brick (reclaimed or new)</option><option>Combination / mixed materials</option><option>TBD -- want recommendations</option></select></div>
+<div class="field-unit"><div class="field-label">Fire Feature Type</div><div class="helper-text">Gas fire pit (built-in): most popular, low maintenance, clean, requires gas line extension (licensed plumber S210), BTU rating must be altitude-derated for Utah elevation. Gas fire pit (portable/inserts): simpler, no permanent gas line, quick connect. Wood-burning fire pit: lower cost, more restrictions (HOA, municipal burn bans during inversions, WUI zones, clearance from structures). Outdoor fireplace: largest investment ($5,000-25,000+), structural footing required, permits, most dramatic focal point. No fire feature: document.</div>
+<select data-field="fire_feature_type"><option value="">-- Select --</option><option>Gas fire pit (built-in with permanent gas line)</option><option>Gas fire pit (portable / quick-connect)</option><option>Wood-burning fire pit (check local restrictions first)</option><option>Outdoor fireplace (structural -- permit required)</option><option>No fire feature</option><option>TBD</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Shade Structure Type</div><div class="helper-text">Pergola (open roof): most popular, cedar or composite structure, allows sun through while defining the space and supporting climbing plants, vines, and hanging lights. Pavilion (solid roof): full weather protection, requires building permit, snow load engineering, footings at 36-inch frost line, most expensive but most functional. Shade sail: inexpensive, decorative, requires UV-rated fabric (Sunbrella), requires strong anchor points. Retractable awning: motorized or manual, attaches to house, good for smaller spaces. None: no shade structure.</div>
+<select data-field="shade_structure_type"><option value="">-- Select --</option><option>Pergola (open slat roof -- cedar, composite, or aluminum)</option><option>Pavilion (solid roof -- requires permit and engineering)</option><option>Shade sail (UV-rated fabric required)</option><option>Retractable awning (motorized or manual)</option><option>No shade structure</option><option>TBD</option></select></div>
+<div class="field-unit"><div class="field-label">Outdoor Kitchen Components</div><div class="helper-text">Built-in grill: most common, requires dedicated gas line (sized for BTU at altitude). Side burner: add-on. Sink: requires water line, drain, and winterization plan. Under-counter refrigerator: requires dedicated electrical circuit (GFCI). Storage: stainless doors and drawers. Bar seating overhang: countertop extends 12-15 inches for seating. Kegerator, pizza oven, smoker: specialty items. No outdoor kitchen: document.</div>
+<textarea data-field="ok_components" placeholder="e.g. 36-in built-in grill, side burner, sink (no hot water), under-counter fridge, storage doors, bar seating for 4. Or: None." rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Water Feature</div><div class="helper-text">Fountain: simplest, recirculating pump, decorative only, requires GFCI outlet nearby. Pond: natural look, fish possible, liner and pump, requires more maintenance. Pondless waterfall: water disappears into gravel basin, low maintenance, no open water (safer for children). Bubbling rock: simple decorative, very low maintenance. None: document.</div>
+<select data-field="water_feature_type"><option value="">-- Select --</option><option>Fountain (decorative, recirculating pump)</option><option>Pond with waterfall</option><option>Pondless waterfall (water disappears into gravel basin)</option><option>Bubbling rock or urn feature</option><option>No water feature</option><option>TBD</option></select></div>
+<div class="field-unit"><div class="field-label">Budget Range</div><div class="helper-text">Patio only (600 sq ft pavers): $8,000-18,000. Fire feature add-on: $3,000-8,000. Outdoor kitchen (basic): $15,000-30,000. Outdoor kitchen (premium): $30,000-70,000+. Pergola: $5,000-15,000. Pavilion: $15,000-40,000+. Complete outdoor room: $40,000-120,000+. Utah pricing 2024-2025. Base preparation is 25-35% of typical patio project cost -- don't let it be cut.</div>
+<select data-field="budget_range"><option value="">-- Select --</option><option>Under $15,000</option><option>$15,000 - $30,000</option><option>$30,000 - $60,000</option><option>$60,000 - $100,000</option><option>$100,000+</option><option>TBD</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Retaining Wall Needed?</div><div class="helper-text">Retaining walls hold back soil on sloped properties to create level outdoor living areas. In Utah's clay soil, retaining walls must have proper drainage (gravel + perforated pipe) behind them to prevent hydrostatic pressure buildup. Walls over 4 feet of retained height require a licensed engineer in Utah (SDC-D seismic zone). Over 6 feet often triggers a building permit. Document approximate height and length.</div>
+<select data-field="retaining_wall"><option value="">-- Select --</option><option>Yes - Under 4 ft retained height (no engineer required)</option><option>Yes - Over 4 ft retained height (licensed engineer required)</option><option>No retaining wall needed</option><option>Unknown -- assess on site</option></select></div>
+<div class="field-unit"><div class="field-label">Desired Start Date</div><div class="helper-text">Optimal paving season in Utah: April-October (avoiding frost for concrete work). Large excavation in frozen ground is costly. Concrete should not be poured in temperatures below 40F without cold-weather procedures. Paver installation can proceed in any non-frozen conditions. Permits can take 2-6 weeks -- apply early. Gas line work requires inspection scheduling.</div>
+<input type="date" data-field="desired_start"></div>
+</div>
+<div id="s01_design_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_design_extras','Design Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Design Detail</button>
+</div></div>
+</div>
+
+<!-- SECTION 2 -->
+<div class="section-block" id="s02" data-section="s02">
+<div class="section-header"><div class="section-number">2</div><h2 class="section-title">Homeowner Contact &amp; Preferences</h2></div>
+<div class="field-group"><div class="field-group-header">Contact Information</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Homeowner Name</div><textarea data-field="ho_name" placeholder="Full name" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Phone</div><div class="helper-text">Best number for design consultations, permit coordination, and material selection approvals. Outdoor kitchen projects often require multiple in-person consultations for appliance sizing and utility routing decisions.</div><textarea data-field="ho_phone" placeholder="(801) 555-0000" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Email</div><textarea data-field="ho_email" placeholder="email@example.com" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Preferred Contact</div>
+<select data-field="ho_contact_pref"><option value="">-- Select --</option><option>Phone call</option><option>Text message</option><option>Email</option><option>No preference</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Primary Use of Space</div><div class="helper-text">Dining: needs flat, level surface, adequate table clearance, proximity to kitchen if outdoor kitchen is included. Entertaining: seating for multiple guests, fire feature as focal point, lighting plan important. Kids' play: consider material slip resistance, avoid sharp edges. Adult retreat: privacy screening, shade, quieter water feature. Year-round use: fire feature extends season, covered structure for rain/snow protection.</div>
+<select data-field="primary_use"><option value="">-- Select --</option><option>Dining and entertaining (seating-focused)</option><option>Family gathering with kids (safety and durability priority)</option><option>Adult retreat (privacy, ambiance)</option><option>Grilling and outdoor cooking (kitchen-focused)</option><option>Year-round use (fire feature and covered structure priority)</option><option>Multiple uses (full outdoor room)</option></select></div>
+<div class="field-unit"><div class="field-label">Contact / Project Notes</div>
+<textarea data-field="ho_contact_notes" placeholder="HOA approval needed first. Gas line exists at back of house (6 ft from proposed fire pit location). Electrician already scheduled. Dog-proof design needed." rows="2" oninput="autoGrow(this)"></textarea></div>
+</div>
+<div id="s02_extras"></div>
+<button class="add-item-btn" onclick="addItem('s02_extras','Contact Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Contact Detail</button>
+</div></div>
+</div>
+
+<!-- SECTION 3: UTAH CONDITIONS -->
+<div class="section-block" id="s03" data-section="s03">
+<div class="section-header"><div class="section-number">3</div><h2 class="section-title">Utah-Specific Site Conditions</h2></div>
+<div class="warn-box"><strong>&#x26A0; Utah's Four Hardscape-Specific Challenges</strong>(1) Freeze-thaw: 50-100+ cycles per year drive frost heave and destroy inadequately based hardscape. Compacted base depth and geotextile fabric are non-negotiable. (2) Expansive clay soil: expands when wet and shrinks when dry, constantly moving beneath hardscape. Clay must be replaced with compactable base material -- not just covered over. (3) Frost line 36 inches: permanent structures (pergolas, pavilions, outdoor fireplaces) require footings 36 inches deep or they heave and shift. (4) Altitude: gas BTU output is reduced at Utah elevations (approximately 3% per 1,000 ft above sea level). A 60,000 BTU grill at 4,500 ft produces about 75% of its rated BTU. Gas line sizing must be confirmed with altitude deration applied.</div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Soil type, frost depth, gas and electrical availability, WUI designation, snow load, HOA restrictions, and Blue Stakes status are the seven Utah-specific conditions that most affect hardscape design, engineering requirements, and permit scope. Missing gas availability = fire feature and outdoor kitchen options cannot be specified. Missing WUI = fire feature may be prohibited or restricted.</div>
+
+<div class="field-group"><div class="field-group-header">Structural &amp; Environmental Conditions</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Soil Type</div><div class="helper-text">Heavy clay (most Wasatch Front): expansive, must be excavated and replaced with compactable base material -- not just overbuilt on top of. Sandy: compacts better, lower heave risk. Rocky: difficult excavation, but typically less heave. Caliche hardpan: very difficult excavation, but once through provides stable sub-base. Imported / fill: variable -- must be assessed. Soil type directly affects base depth specification and whether geotextile fabric is required.</div>
+<select data-field="soil_type"><option value="">-- Select --</option><option>Heavy clay (typical Wasatch Front -- excavate and replace)</option><option>Sandy or gravelly (compacts well, lower heave risk)</option><option>Rocky (difficult excavation but stable)</option><option>Caliche hardpan layer (difficult but stable once through)</option><option>Fill / imported soil (variable -- assess before designing)</option><option>Unknown -- assess on site</option></select></div>
+<div class="field-unit"><div class="field-label">Frost Depth at This Location</div><div class="helper-text">Frost depth determines footing depth for all permanent structures. Salt Lake valley: 36 inches standard. Higher elevations (4,500-6,000 ft): 36-42 inches. Park City and mountain communities (6,000+ ft): 42-48 inches. Footings that don't extend below frost depth will heave seasonally, cracking attached structures, shifting posts, and damaging patios. Confirm with local building department for the specific address.</div>
+<select data-field="frost_depth"><option value="">-- Select --</option><option>36 inches (Salt Lake valley, most Wasatch Front)</option><option>36-42 inches (higher elevation foothills)</option><option>42-48 inches (mountain communities, 6,000+ ft)</option><option>Unknown -- confirm with local building department</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Gas Line Available?</div><div class="helper-text">Existing gas service on the property: most Utah homes have natural gas. The question is whether the existing service has capacity for the added BTU load (grill + fire pit + side burner + patio heaters) and whether a line can be extended to the outdoor kitchen and fire pit location. A licensed S210 plumber must size and install the gas line extension. A pressure test is required. Document existing gas meter location and approximate distance to proposed fire feature and outdoor kitchen.</div>
+<select data-field="gas_available"><option value="">-- Select --</option><option>Yes - Gas available, close to project area (under 25 ft extension)</option><option>Yes - Gas available, longer extension required</option><option>Yes - But capacity must be verified for combined BTU load</option><option>No gas (propane conversion possible for fire features)</option><option>Unknown -- check with gas utility</option></select></div>
+<div class="field-unit"><div class="field-label">Electrical Service Available?</div><div class="helper-text">Outdoor kitchens require: dedicated GFCI circuit for refrigerator, GFCI outlets for countertop use, separate circuit for lighting, possibly a circuit for a vent hood if under a covered structure. Pergola/pavilion lighting and fans require electrical service to the structure. All outdoor electrical requires GFCI protection and conduit (buried or in posts). A licensed S200 electrician must do this work. Document existing panel capacity and approximate distance from panel to project area.</div>
+<select data-field="electrical_available"><option value="">-- Select --</option><option>Yes - Panel capacity available, outlet nearby</option><option>Yes - Sub-panel or circuit extension needed</option><option>No outdoor electrical currently (full new run required)</option><option>Unknown -- electrician to assess</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">WUI (Wildland-Urban Interface) Zone?</div><div class="helper-text">WUI designation significantly affects outdoor fire feature options. Wood-burning fire pits are often restricted or prohibited in WUI zones. Gas fire features are generally allowed. Check with local fire authority. Utah foothill communities (east bench, Holladay, Cottonwood Heights, Sandy, Draper, Lehi east, American Fork east, Orem east) often have WUI designations. Some areas have seasonal burn bans during high-fire-danger periods and winter inversions. Confirm before designing fire features.</div>
+<select data-field="wui_zone"><option value="">-- Select --</option><option>Yes - WUI zone (wood burning may be restricted -- gas fire recommended)</option><option>Yes - WUI zone with seasonal burn bans</option><option>No WUI designation</option><option>Unknown -- check with local fire authority</option></select></div>
+<div class="field-unit"><div class="field-label">Slope / Drainage Direction</div><div class="helper-text">Hardscape must slope away from the house and structures at 1-2% minimum (about 1 inch per 8 feet). Water ponding on hardscape creates freeze-thaw damage, slip hazards, and foundation risk. Significant slope may require steps, retaining walls, or site grading to create a level usable area. Drainage away from the foundation is a code requirement.</div>
+<select data-field="slope_drainage"><option value="">-- Select --</option><option>Relatively flat (drainage achievable with minor grading)</option><option>Gentle slope toward house (must regrade before paving)</option><option>Significant slope (steps and/or retaining wall required)</option><option>Positive slope away from house (favorable)</option><option>Low spot / ponding (catch basin or French drain needed)</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">HOA Restrictions on Structures</div><div class="helper-text">Many Utah HOAs restrict: maximum structure height, structure setback from property line, covered structure size (may require approval), material and color approval, fence height adjacent to structures. Some HOAs require pre-approval of all hardscape projects. Approval must be obtained BEFORE installation begins. Document HOA status for permit and approval timeline.</div>
+<select data-field="hoa_restrictions"><option value="">-- Select --</option><option>Yes - HOA approval required before any installation</option><option>Yes - Some restrictions (check CC&amp;Rs for specifics)</option><option>HOA exists but no hardscape restrictions</option><option>No HOA</option><option>Unknown -- check CC&amp;Rs</option></select></div>
+<div class="field-unit"><div class="field-label">Blue Stakes (811) Completed?</div><div class="helper-text">Utility locate is required by law before any excavation. Gas lines, water mains, electrical conduit, fiber optic, and irrigation lines are all underground in most backyards. Call 811 or go to bluestakes.org 2-3 business days before any digging. Do NOT allow excavation to begin without Blue Stakes clearance. Striking a gas line or electrical conduit during excavation is a safety emergency and legal liability.</div>
+<select data-field="blue_stakes"><option value="">-- Select --</option><option>Yes - Blue Stakes called, clearance confirmed</option><option>No - Must call before any excavation</option><option>Contractor will call</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Snow Load Concern (Covered Structures)</div><div class="helper-text">Utah snow loads vary dramatically by elevation. Salt Lake valley: 30-50 psf ground snow load. Foothill areas: 40-70 psf. Mountain communities: 80-200+ psf. Any covered structure (pavilion, attached pergola with solid roof sections) must be engineered for the local ground snow load by a licensed structural engineer. Under-engineered structures collapse under heavy snow -- a serious safety hazard. The building department will require snow load documentation for permit approval.</div>
+<select data-field="snow_load"><option value="">-- Select --</option><option>Valley location (lower snow load -- still requires engineering)</option><option>Foothill location (moderate-high snow load)</option><option>Mountain community (high to very high snow load)</option><option>No covered structure planned (open pergola only)</option><option>Unknown -- verify with structural engineer</option></select></div>
+<div class="field-unit"><div class="field-label">Sun / Wind Exposure</div><div class="helper-text">Sun exposure determines shade structure need and orientation. Wind: Utah canyon winds (Wasatch canyons, canyon mouths) significantly affect outdoor comfort and fire feature performance. Gas fire pits need wind guards in exposed Utah locations. Wind also affects pergola engineering (lateral load). Shade sail anchor points must resist wind loads. Document prevailing wind direction and typical intensity.</div>
+<textarea data-field="sun_wind" placeholder="e.g. Full sun west-facing patio -- shade structure priority. Canyon wind from east -- fire pit needs wind guard. Or: Sheltered south-facing." rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div id="s03_extras"></div>
+<button class="add-item-btn" onclick="addItem('s03_extras','Site Condition Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Site Condition Detail</button>
+</div></div>
+</div>
+
+<!-- SECTION A: DESIGN -->
+<div class="section-block" id="sA" data-section="sA">
+<div class="section-header"><div class="section-number">A</div><h2 class="section-title">A. Design &amp; Engineering</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Blue Stakes, permit application, utility sleeves under hardscape, and gas line sizing with altitude deration are the four design-phase items most commonly missed in low-bid hardscape proposals. Permits for covered structures and gas lines require inspection scheduling that affects project timeline significantly. Utility sleeves must go in BEFORE pavers -- impossible to add after without demolition.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; A. Design &amp; Engineering</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_a">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sa_0_c"></td><td>Blue Stakes (811) utility locate completed for entire excavation area before any digging</td><td><textarea data-field="sa_0_n" placeholder="Call date: ___. Clearance date: ___. All markings in place before excavation begins." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_1_c"></td><td>Site survey and design plan: scaled drawing, material layout, drainage slope, utility routing, structure placement</td><td><textarea data-field="sa_1_n" placeholder="Scale: 1 in = X ft. Patio layout, fire feature location, kitchen footprint, pergola post positions, drainage slope arrows." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_2_c"></td><td>Drainage plan: surface slope (1-2% minimum away from structure), catch basin or channel drain if needed</td><td><textarea data-field="sa_2_n" placeholder="Slope direction: away from house. Slope: X%. Low point: catch basin or drain at ___. Connected to: ___." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_3_c"></td><td>Building permit application: covered structures, gas line installations, retaining walls over 4 ft</td><td><textarea data-field="sa_3_n" placeholder="Permit type: ___. Jurisdiction: ___. Applied: ___. Approval date: ___. Inspections required: foundation, gas, final." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_4_c"></td><td>HOA approval submitted and received before any installation begins</td><td><textarea data-field="sa_4_n" placeholder="HOA submission date: ___. Approval received: ___. Conditions if any: ___." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_5_c"></td><td>Gas line sizing: BTU load calculated with altitude deration (~3% per 1,000 ft above sea level)</td><td><textarea data-field="sa_5_n" placeholder="Elevation: X,XXX ft. Total BTU load: grill (X) + fire pit (X) + side burner (X) = X BTU. Altitude-derated. Line size: X-inch." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_6_c"></td><td>Electrical plan: outdoor kitchen circuits (GFCI), pergola fan and lighting circuits, panel capacity confirmed</td><td><textarea data-field="sa_6_n" placeholder="Circuits: fridge (20A GFCI), outlets (20A GFCI), lights (15A). Sub-panel or home panel: capacity confirmed." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_7_c"></td><td>Pergola / pavilion engineering: footing depth (36+ inches), post sizing, beam sizing, snow load documentation</td><td><textarea data-field="sa_7_n" placeholder="Footing depth: 36-42 inches. Post: 6x6 or X. Beam: X. Engineer: name and license. Snow load: X psf. Stamped drawings." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_8_c"></td><td>Retaining wall engineering (if over 4 ft retained height): licensed structural engineer, stamped drawings</td><td><textarea data-field="sa_8_n" placeholder="Wall height: X ft retained. Engineer required. Stamped drawings: yes. Drainage behind wall: gravel + perforated pipe." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_9_c"></td><td>Utility sleeves installed under hardscape BEFORE pavers (conduit for future irrigation, lighting, gas, electrical)</td><td><textarea data-field="sa_9_n" placeholder="Sleeves installed before any base prep. Locations: irrigation zone crossing at X, lighting conduit at Y, gas sleeve at Z." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_10_c"></td><td>Fire pit clearance verified: minimum distance from structures per code and manufacturer specification</td><td><textarea data-field="sa_10_n" placeholder="Fire feature type: ___. Required clearance: X ft from combustibles. Measured clearance: X ft. Code/manufacturer: compliant." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_11_c"></td><td>Design approval signed by homeowner before material ordering or any excavation begins</td><td><textarea data-field="sa_11_n" placeholder="Design approval document signed. Date: ___. Material selections confirmed. Changes from this point are change orders." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sA_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sA_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION B: BASE PREPARATION -->
+<div class="section-block" id="sB" data-section="sB">
+<div class="section-header"><div class="section-number">B</div><h2 class="section-title">B. Base Preparation</h2></div>
+<div class="warn-box"><strong>&#x26A0; The Base Is the Most Important and Most Commonly Skimped Step</strong>Skimping on base depth is the #1 cause of heaving, settled, and failed patios in Utah. The correct spec: excavate 8-12 inches deep (deeper for clay), install geotextile fabric to prevent clay migration into base material, compact 6-8 inches of road base or crushed limestone in 2-3 inch lifts with a plate compactor. Low bids often specify 4 inches without geotextile -- this fails within 5-10 years in Utah clay. Ask every bidding contractor to specify exactly: base material type, total depth, lift thickness, geotextile yes/no. Compare this number across all bids -- it's the quality tell.</strong></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Base depth, compaction method, geotextile fabric, and utility sleeve placement are the four base prep items that most directly predict hardscape longevity in Utah. Missing geotextile in clay soil = clay migrates into base within 3-5 years, collapsing the base support. Missing compaction testing = cannot verify adequate density was achieved.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; B. Base Preparation</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_b">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sb_0_c"></td><td>Excavation to specified depth: 8-12 inches for patio (base + setting bed), 12-16 inches for vehicular</td><td><textarea data-field="sb_0_n" placeholder="Excavation depth: X inches. Total removed: patio area X sq ft x X inches deep = X cubic yards. Disposal plan." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_1_c"></td><td>Remove expansive clay and replace with compactable material (do not build base on top of clay)</td><td><textarea data-field="sb_1_n" placeholder="Clay depth: X inches removed. Replaced with: road base / crushed limestone. Clay disposed off-site." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_2_c"></td><td>Geotextile fabric installed below base material: prevents clay migration up into base aggregate</td><td><textarea data-field="sb_2_n" placeholder="Geotextile: non-woven 4-oz or heavier. Lapped 12 inches at seams. Installed before any base material placed." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_3_c"></td><td>Compacted granular base: 6-8 inch minimum for patio, 10-12 inch for driveway -- road base or crushed limestone</td><td><textarea data-field="sb_3_n" placeholder="Base material: road base / crushed limestone. Total depth: X inches. Delivered in X tons. Spread before compaction." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_4_c"></td><td>Compact in 2-3 inch lifts with plate compactor (not just one deep pass -- compaction is lift-by-lift)</td><td><textarea data-field="sb_4_n" placeholder="Lift thickness: 2-3 inches per lift. Passes per lift: X. Plate compactor: X-ton. Compaction verified at each lift." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_5_c"></td><td>Compaction testing: plate compactor passes plus visual verification (no tire ruts, firm surface)</td><td><textarea data-field="sb_5_n" placeholder="Compaction method: plate compactor. Passes: X. Target: 95% Proctor density. Verified by: contractor eye test / nuclear densometer." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_6_c"></td><td>Base leveled to proper drainage slope (1-2% minimum away from all structures)</td><td><textarea data-field="sb_6_n" placeholder="Base slope: X% confirmed with grade rod. Direction: away from house toward yard. No low spots that pool water." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_7_c"></td><td>Edge restraint installation: spiked polymer or concrete edging to contain pavers and prevent lateral movement</td><td><textarea data-field="sb_7_n" placeholder="Edge restraint type: spiked polymer / concrete. Installed at all perimeter edges before setting bed. Spiked every 12 inches." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_8_c"></td><td>Utility sleeves under base (if not done in design phase): irrigation, lighting, gas, electrical conduit</td><td><textarea data-field="sb_8_n" placeholder="All sleeves installed before base compaction begins. Ends capped and marked at perimeter for future use." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sB_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sB_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION C: PATIO INSTALLATION -->
+<div class="section-block" id="sC" data-section="sC">
+<div class="section-header"><div class="section-number">C</div><h2 class="section-title">C. Patio &amp; Hardscape Installation</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Polymeric sand (not regular sand), air-entrained mix for concrete, paver pattern and color approval before full installation, and expansion joint placement are the four installation quality items that most differentiate professional hardscape work from lower-quality installations. Polymeric sand hardens to resist weed growth and insect intrusion -- regular sand washes out within 1-2 seasons. Non-air-entrained concrete spalls in Utah's freeze-thaw climate within 1-3 winters.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; C. Patio &amp; Hardscape Installation</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_c">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sc_0_c"></td><td>Setting bed: 1-inch screeded bedding sand or aggregate over compacted base (pavers only -- not concrete)</td><td><textarea data-field="sc_0_n" placeholder="Setting bed: 1-inch coarse sand (ASTM C33) or limestone screenings. Screeded level before paver placement." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_1_c"></td><td>Paver installation: pattern confirmed before full installation, uniform joint width, cuts tight at edges</td><td><textarea data-field="sc_1_n" placeholder="Pattern: running bond / herringbone / basket weave / other. Joint width: X inch. Cut method: wet saw at perimeter." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_2_c"></td><td>Paver pattern and color sample area approved by homeowner before full installation proceeds</td><td><textarea data-field="sc_2_n" placeholder="Sample area: X sq ft installed. Homeowner approved pattern, color, and joint width before full installation." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_3_c"></td><td>Polymeric sand: swept into joints, excess removed, activated with water per manufacturer (NOT regular sand)</td><td><textarea data-field="sc_3_n" placeholder="Polymeric sand: brand and product. Applied per manufacturer. Excess blown off. Activated with water at correct coverage rate." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_4_c"></td><td>Concrete patio (if applicable): air-entrained mix (5-7% air), minimum 4-inch thickness, rebar or fiber reinforcement</td><td><textarea data-field="sc_4_n" placeholder="Mix design: X PSI with 5-7% air entrainment. Thickness: 4-6 inches. Reinforcement: rebar / fiber. Control joints: per ACI spacing." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_5_c"></td><td>Control joints in concrete: saw-cut or tooled at 8-10 ft intervals to direct cracking to joint locations</td><td><textarea data-field="sc_5_n" placeholder="Control joint spacing: X ft. Method: saw-cut (within 24 hrs) or tooled. Depth: 1/4 of slab thickness minimum." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_6_c"></td><td>Expansion joints at all structure connections: house foundation, walls, columns, steps (prevent cracking at rigid transitions)</td><td><textarea data-field="sc_6_n" placeholder="Expansion joint at: house foundation, each column base, top and bottom of each step. Material: closed-cell foam backer + caulk." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_7_c"></td><td>Flagstone installation: dry-set on compacted sand or wet-set on mortar bed (specify for Utah freeze-thaw)</td><td><textarea data-field="sc_7_n" placeholder="Method: dry-set (more flexible, better for freeze-thaw) vs. wet-set (more rigid). Joint treatment: sand / mortar / polymeric." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_8_c"></td><td>Natural stone sealed before grouting or jointing (prevents staining from alkaline Utah water and mortar)</td><td><textarea data-field="sc_8_n" placeholder="Sealer applied to all natural stone before joints filled. Product: ___. Purpose: prevent mortar staining and water absorption." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_9_c"></td><td>Steps: code-compliant riser (max 7-3/4 inch) and tread (min 10 inch) dimensions</td><td><textarea data-field="sc_9_n" placeholder="Riser height: X inches. Tread depth: X inches. Nosing: X inch. Number of risers: X. Material matches patio." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_10_c"></td><td>Sealer application: appropriate sealer for material type applied after installation and polymeric sand cure</td><td><textarea data-field="sc_10_n" placeholder="Sealer type: wet look / matte / natural look. Product: ___. Applied after poly sand cure (minimum 30 days). Reapply every 2-3 years." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sC_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sC_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION D: FIRE FEATURES -->
+<div class="section-block" id="sD" data-section="sD">
+<div class="section-header"><div class="section-number">D</div><h2 class="section-title">D. Fire Features</h2></div>
+<div class="warn-box"><strong>&#x26A0; Gas Fire Features Require a Licensed S210 Plumber for Gas Line Work</strong>Gas line installation and extension is not landscape contractor work -- it requires an S210 licensed plumber. The gas line must be pressure-tested and inspected before the fire feature is used. In Utah, gas line work requires a permit and inspection. The fire pit kit or burner must be rated for the gas type (natural gas or propane) and the BTU output must be altitude-derated. A fire pit rated at 150,000 BTU at sea level produces approximately 120,000 BTU at 4,500 ft. Verify that the grill, fire pit, and any side burners combined don't exceed the gas line capacity.</div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Gas line by licensed S210 plumber, altitude BTU deration, clearance from combustibles, shutoff valve accessibility, and wind guard are the five fire feature items that most affect safety and code compliance. If project_type has no fire feature, this section is N/A. Gas fire pit vs. wood-burning triggers different permit and clearance requirements.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; D. Fire Features</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_d">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sd_0_c"></td><td>Fire feature foundation / structural base: footing for outdoor fireplace, or paver platform for fire pit</td><td><textarea data-field="sd_0_n" placeholder="Fire feature type: ___. Foundation: reinforced concrete footing (fireplace) / paver platform (fire pit). Dimensions." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_1_c"></td><td>Gas line extension: licensed S210 plumber extends line from house to fire feature location</td><td><textarea data-field="sd_1_n" placeholder="Gas line: S210 licensed plumber. Line size: X-inch. From: house stub. To: fire pit location. Material: black iron / corrugated SS." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_2_c"></td><td>Gas line pressure test and inspection: required before use (permit inspection or licensed plumber certification)</td><td><textarea data-field="sd_2_n" placeholder="Pressure test: passed. Inspector: ___. Date: ___. Permit closed: yes / no. Documentation on file." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_3_c"></td><td>Gas shutoff valve accessible within 6 feet of fire feature (code requirement -- key valve or ball valve)</td><td><textarea data-field="sd_3_n" placeholder="Shutoff location: X ft from fire feature. Type: key valve / ball valve. Accessible without tools. Labeled." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_4_c"></td><td>Fire pit kit or custom burner: BTU rating confirmed with altitude deration, rated for natural gas or propane</td><td><textarea data-field="sd_4_n" placeholder="Fire pit kit: brand and model. Rated BTU: X,XXX (sea level). Altitude-derated output at X,XXX ft: X,XXX BTU. Gas type: NG/LP." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_5_c"></td><td>Fire media: fire glass, lava rock, or log set specified and approved by homeowner</td><td><textarea data-field="sd_5_n" placeholder="Media type: tempered fire glass / lava rock / log set. Color / style: ___. Quantity: X lbs / X pieces." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_6_c"></td><td>Ignition system: electronic push-button, match-lit, or remote (specify type)</td><td><textarea data-field="sd_6_n" placeholder="Ignition: electronic push-button (battery or hardwired) / match-lit / remote control. Brand: ___." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_7_c"></td><td>Clearance from combustibles verified per code and manufacturer spec (typically 10-25 ft from structures)</td><td><textarea data-field="sd_7_n" placeholder="Required clearance: X ft (per code / manufacturer). Actual clearance: X ft from house / X ft from pergola. Compliant." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_8_c"></td><td>Wind guard: glass panel shield for gas fire features in Utah wind-exposed locations</td><td><textarea data-field="sd_8_n" placeholder="Wind guard: tempered glass panels. Size: X x X. Installed: yes / no. Recommended for exposed locations." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_9_c"></td><td>Outdoor fireplace: footing, firebox, veneer stone or masonry finish, chimney height per code</td><td><textarea data-field="sd_9_n" placeholder="Fireplace foundation: X ft below frost line. Firebox: prefab / custom masonry. Veneer: ___. Chimney height: X ft above roofline." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sD_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sD_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION E: OUTDOOR KITCHEN -->
+<div class="section-block" id="sE" data-section="sE">
+<div class="section-header"><div class="section-number">E</div><h2 class="section-title">E. Outdoor Kitchen</h2></div>
+<div class="warn-box"><strong>&#x26A0; Outdoor Kitchen Appliances Must Be Outdoor-Rated &mdash; And Quartz Countertops Are Not Suitable Outdoors</strong>Two common and expensive mistakes: (1) Installing indoor-grade appliances outdoors. Indoor refrigerators, grills, and ice makers are not rated for outdoor temperature extremes, UV exposure, or precipitation. They void their warranties when used outdoors and typically fail within 1-3 years. Specify outdoor-rated appliances (look for NSF or UL outdoor rating). (2) Quartz countertops outdoors. Quartz resin yellows and degrades under prolonged UV exposure and freeze-thaw stress cycles. For outdoor countertops in Utah: granite (heat resistant, seal every 1-2 years), concrete (custom, durable, seal regularly), or outdoor-rated tile. Never quartz outdoors.</div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Outdoor-rated appliances, granite/concrete/tile (not quartz) countertops, GFCI electrical, winterization plan for plumbing, and gas line altitude sizing are the five outdoor kitchen items that most affect safety, durability, and code compliance. All five must be explicit in the scope.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; E. Outdoor Kitchen</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_e">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="se_0_c"></td><td>Outdoor kitchen structural base: concrete masonry block (CMU) or steel stud frame -- not wood framing</td><td><textarea data-field="se_0_n" placeholder="Frame type: CMU block / steel stud (galvanized). Footing: X inches deep. Width and depth per design." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_1_c"></td><td>Countertop: granite, concrete, or outdoor-rated tile ONLY (NOT quartz -- quartz degrades outdoors in Utah UV and freeze-thaw)</td><td><textarea data-field="se_1_n" placeholder="Countertop material: granite / concrete / outdoor tile. NOT quartz. Sealed at installation. Thickness: X inches." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_2_c"></td><td>Built-in grill: outdoor-rated, BTU rating altitude-derated, specified brand and model</td><td><textarea data-field="se_2_n" placeholder="Grill: brand, model, BTU (sea level). Altitude-derated output at X,XXX ft: X,XXX BTU. Gas type: NG/LP. Outdoor rated: confirmed." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_3_c"></td><td>Side burner installation: outdoor-rated, dedicated gas connection, BTU included in gas line sizing</td><td><textarea data-field="se_3_n" placeholder="Side burner: brand, model, BTU. Included in gas line BTU calculation. Lid/cover included." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_4_c"></td><td>Sink: outdoor-rated stainless, water line (cold or hot+cold), drain to daylight or dry well</td><td><textarea data-field="se_4_n" placeholder="Sink: stainless outdoor rated. Water: cold only / hot+cold. Drain: connects to: ___. Winterization shutoff at house." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_5_c"></td><td>Under-counter refrigerator: outdoor-rated, dedicated GFCI circuit (20A), insulated door</td><td><textarea data-field="se_5_n" placeholder="Fridge: brand, model, outdoor rated (rated for X degree outdoor temps). Circuit: 20A GFCI dedicated. Location in cabinet." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_6_c"></td><td>Storage doors and drawers: stainless steel, outdoor-rated, weatherproof, soft-close</td><td><textarea data-field="se_6_n" placeholder="Doors: stainless / powder-coated. Brand: ___. Weatherproof gasket. Soft-close hinges. Count: X doors, X drawers." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_7_c"></td><td>Electrical: GFCI outlets, refrigerator circuit, lighting circuit -- all by licensed S200 electrician</td><td><textarea data-field="se_7_n" placeholder="Electrician: S200 licensed. Circuits: outlets (20A GFCI), fridge (20A GFCI dedicated), lights (15A). All outdoor GFCI." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_8_c"></td><td>Gas line: to grill and all burners, sized for combined BTU at altitude, by licensed S210 plumber</td><td><textarea data-field="se_8_n" placeholder="Gas line: S210 licensed plumber. Combined BTU: X,XXX. Altitude-derated. Line size: X-inch. Pressure tested and inspected." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_9_c"></td><td>Water line and plumbing: by licensed S210 plumber, winterization shutoff at house (Utah freeze requirement)</td><td><textarea data-field="se_9_n" placeholder="Plumber: S210 licensed. Water supply: X ft from house. Shutoff: at house stub. Winterization: drain valve + blow-out." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_10_c"></td><td>Winterization plan: documented procedure to protect plumbing, gas shutoff, and cover appliances before freeze</td><td><textarea data-field="se_10_n" placeholder="Winterization: drain sink supply and drain. Close gas shutoff at house. Cover appliances. Drain fridge if leaving empty." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sE_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sE_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION F: SHADE STRUCTURES -->
+<div class="section-block" id="sF" data-section="sF">
+<div class="section-header"><div class="section-number">F</div><h2 class="section-title">F. Shade Structures</h2></div>
+<div class="warn-box"><strong>&#x26A0; Pergola and Pavilion Footings Must Go Below the 36-Inch Frost Line</strong>A pergola or pavilion installed with shallow concrete footings will heave seasonally in Utah's freeze-thaw climate, cracking attached structure joints, shifting posts out of plumb, and damaging the adjacent patio. Footings must extend to at least 36 inches depth in Salt Lake valley (deeper at higher elevations). The building department will require footing inspection before concrete is poured. Permitted structures also require snow load engineering documentation. Any structure attached to the house requires a ledger connection with proper flashing to prevent water intrusion -- this is the most common moisture damage entry point for deck and pergola attachments.</div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Footing depth (below frost line), snow load engineering, building permit, ledger flashing (if attached to house), and electrical conduit in posts before concrete are the five shade structure items most commonly missing in low-bid proposals. Post-concrete electrical is impossible to add without demolishing and rebuilding. Shallow footings always fail.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; F. Shade Structures</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_f">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sf_0_c"></td><td>Footings: excavated to 36+ inches (below frost line for Utah) and filled with reinforced concrete</td><td><textarea data-field="sf_0_n" placeholder="Footing depth: X inches (below local frost depth of X inches). Diameter: X inches. Rebar: X. Concrete: X PSI. Count: X footings." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sf_1_c"></td><td>Footing inspection before concrete placement (permit required for attached and covered structures)</td><td><textarea data-field="sf_1_n" placeholder="Permit: applied / approved. Inspector: notified. Inspection: passed on date ___. Concrete poured after inspection sign-off." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sf_2_c"></td><td>Post bases elevated above grade (prevent moisture wicking into wood posts -- post rot in Utah clay soil)</td><td><textarea data-field="sf_2_n" placeholder="Post base hardware: Simpson Strongtie or equivalent. Posts elevated X inches above patio/grade. No direct wood-to-concrete contact." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sf_3_c"></td><td>Electrical conduit through posts before concrete is poured (impossible to add after)</td><td><textarea data-field="sf_3_n" placeholder="Conduit: 3/4-inch PVC or metal in each post with electrical planned. Pulled through before post is set in footing concrete." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sf_4_c"></td><td>Structure material: cedar, pressure-treated, composite, aluminum, or steel -- specify and UV treatment plan</td><td><textarea data-field="sf_4_n" placeholder="Material: cedar / PT lumber / composite / aluminum / steel. Finish: stain / paint / clear. Utah UV: reapply every 2-3 years for wood." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sf_5_c"></td><td>Snow load engineering documentation: structural engineer stamped drawings for local snow load</td><td><textarea data-field="sf_5_n" placeholder="Engineer: name and license. Snow load: X psf (local design value). Stamped drawings submitted with permit application." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sf_6_c"></td><td>House attachment (if attached pergola / pavilion): ledger board with proper flashing and structural connection</td><td><textarea data-field="sf_6_n" placeholder="Ledger: 2x10 or X. Flashing: aluminum or copper, lapped under siding. Structural fasteners: LedgerLOK or lag bolts into rim joist." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sf_7_c"></td><td>Fan and lighting installation in structure (hardwired via conduit in posts, not extension cords)</td><td><textarea data-field="sf_7_n" placeholder="Lighting: X fixtures, wired through posts. Fan: outdoor-rated (UL damp or wet listed). Switch location: ___. Dimmer: yes/no." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sf_8_c"></td><td>Gutter and downspout on pavilion / solid roof (water management for covered structures)</td><td><textarea data-field="sf_8_n" placeholder="Gutter: aluminum, X inch, color matches house. Downspout: connects to: drip edge / splash block / underground drain." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sF_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sF_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION G: COMPLETION -->
+<div class="section-block" id="sG" data-section="sG">
+<div class="section-header"><div class="section-number">G</div><h2 class="section-title">G. Completion &amp; Handoff</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Permit final inspection, paver sealing schedule, fire feature operational training, outdoor kitchen winterization instructions, and drainage verification (water test) are the five completion items most often missing from hardscape close-outs. Permits must be formally closed -- open permits appear on title searches and can affect home sales. Paver sealing every 2-3 years is required to maintain polymeric sand and surface protection in Utah's UV environment.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &mdash; G. Completion</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_g">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sg_0_c"></td><td>Drainage verification: water test with hose, confirm all drainage flows away from structures (no pooling)</td><td><textarea data-field="sg_0_n" placeholder="Water test performed. All water flows away from house and structures. No pooling areas. Catch basin draining." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sg_1_c"></td><td>All permits formally closed and final inspections passed (open permits appear on title search)</td><td><textarea data-field="sg_1_n" placeholder="Permits closed: structural / gas / electrical. Final inspection dates: ___. Inspection cards / certificates on file." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sg_2_c"></td><td>Final inspection and walkthrough with homeowner: every paver, seam, joint, fire feature, kitchen component, and light checked</td><td><textarea data-field="sg_2_n" placeholder="Walkthrough date. Owner operated: fire feature, all kitchen appliances, all lights, fan, outlets. Punch list documented." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sg_3_c"></td><td>Fire feature operational training: gas shutoff location, ignition sequence, wind guard use, winter shutdown procedure</td><td><textarea data-field="sg_3_n" placeholder="Training: gas shutoff location shown. Ignition: step-by-step shown. Wind guard: installed / removed demonstrated. Winter: shutdown shown." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sg_4_c"></td><td>Outdoor kitchen winterization instructions provided: drain water lines, close gas shutoff, cover appliances</td><td><textarea data-field="sg_4_n" placeholder="Written winterization checklist: (1) drain sink. (2) close gas shutoff at house. (3) cover grill and fridge. (4) drain fridge if storing." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sg_5_c"></td><td>Paver sealing schedule documented: seal within 30-60 days of installation, reapply every 2-3 years in Utah UV</td><td><textarea data-field="sg_5_n" placeholder="Initial seal: X weeks after poly sand cure. Reapplication: every 2-3 years. Product: ___. DIY or contractor: ___." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sg_6_c"></td><td>Polymeric sand maintenance: reapplication schedule (every 3-5 years as joints erode)</td><td><textarea data-field="sg_6_n" placeholder="Poly sand reapplication: every 3-5 years or when joints show erosion / weed growth. Product: same brand or compatible." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sg_7_c"></td><td>Cleanup and debris removal: all excavated soil, packaging, tools, and construction material removed from site</td><td><textarea data-field="sg_7_n" placeholder="All debris removed. Excavated soil: hauled off. Adjacent landscape: restored. Driveway and street: cleaned." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sg_8_c"></td><td>Warranty documentation: materials (paver/stone), workmanship, appliances -- all terms in writing</td><td><textarea data-field="sg_8_n" placeholder="Paver warranty: brand, term. Workmanship: X years. Appliances: each brand and term. Written document provided." rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sg_9_c"></td><td>Photo documentation: before, base prep, during installation, and completed project (all elements)</td><td><textarea data-field="sg_9_n" placeholder="Photos: before, excavation depth, base compaction, paver installation, fire feature, kitchen, pergola, completed overview." rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sG_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sG_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION 4: RESPONSIBILITY -->
+<div class="section-block" id="s04" data-section="s04">
+<div class="section-header"><div class="section-number">4</div><h2 class="section-title">Responsibility Allocation Matrix</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Hardscape responsibility gaps most commonly arise around: who coordinates and pays for gas and electrical sub-contractors, who supplies outdoor kitchen appliances, who is responsible for permit fees and engineering fees, who handles annual maintenance (paver sealing, poly sand refresh), and who manages the outdoor kitchen winter shutdown each year.</div>
+<div class="field-group"><div class="field-group-header">Who Is Responsible?</div><div class="field-group-body">
+<div class="table-scroll"><table class="resp-table" id="resp_table">
+<thead><tr><th style="min-width:260px;">Responsibility</th><th style="min-width:100px;">Contractor</th><th style="min-width:100px;">Owner</th><th style="min-width:100px;">Shared</th></tr></thead>
+<tbody>
+<tr><td>Design style and material selections (pavers, stone, fire media)</td><td><input type="radio" name="resp_0" value="contractor"></td><td><input type="radio" name="resp_0" value="owner"></td><td><input type="radio" name="resp_0" value="shared"></td></tr>
+<tr><td>Gas line installation (licensed S210 plumber -- included or separate)</td><td><input type="radio" name="resp_1" value="contractor"></td><td><input type="radio" name="resp_1" value="owner"></td><td><input type="radio" name="resp_1" value="shared"></td></tr>
+<tr><td>Electrical installation (licensed S200 electrician -- included or separate)</td><td><input type="radio" name="resp_2" value="contractor"></td><td><input type="radio" name="resp_2" value="owner"></td><td><input type="radio" name="resp_2" value="shared"></td></tr>
+<tr><td>Plumbing for outdoor kitchen sink (licensed S210 -- included or separate)</td><td><input type="radio" name="resp_3" value="contractor"></td><td><input type="radio" name="resp_3" value="owner"></td><td><input type="radio" name="resp_3" value="shared"></td></tr>
+<tr><td>Outdoor kitchen appliance selection and purchase</td><td><input type="radio" name="resp_4" value="contractor"></td><td><input type="radio" name="resp_4" value="owner"></td><td><input type="radio" name="resp_4" value="shared"></td></tr>
+<tr><td>Structural engineering fees (retaining wall, snow load)</td><td><input type="radio" name="resp_5" value="contractor"></td><td><input type="radio" name="resp_5" value="owner"></td><td><input type="radio" name="resp_5" value="shared"></td></tr>
+<tr><td>Building permit fees and permit applications</td><td><input type="radio" name="resp_6" value="contractor"></td><td><input type="radio" name="resp_6" value="owner"></td><td><input type="radio" name="resp_6" value="shared"></td></tr>
+<tr><td>HOA plan submission and approval timing</td><td><input type="radio" name="resp_7" value="contractor"></td><td><input type="radio" name="resp_7" value="owner"></td><td><input type="radio" name="resp_7" value="shared"></td></tr>
+<tr><td>Annual paver maintenance (sealing, polymeric sand refresh)</td><td><input type="radio" name="resp_8" value="contractor"></td><td><input type="radio" name="resp_8" value="owner"></td><td><input type="radio" name="resp_8" value="shared"></td></tr>
+<tr><td>Annual outdoor kitchen winterization (plumbing, gas, covers)</td><td><input type="radio" name="resp_9" value="contractor"></td><td><input type="radio" name="resp_9" value="owner"></td><td><input type="radio" name="resp_9" value="shared"></td></tr>
+<tr><td>Outdoor furniture selection (not in scope -- owner's responsibility)</td><td><input type="radio" name="resp_10" value="contractor"></td><td><input type="radio" name="resp_10" value="owner"></td><td><input type="radio" name="resp_10" value="shared"></td></tr>
+<tr><td>Snow removal around outdoor kitchen and fire feature</td><td><input type="radio" name="resp_11" value="contractor"></td><td><input type="radio" name="resp_11" value="owner"></td><td><input type="radio" name="resp_11" value="shared"></td></tr>
+</tbody></table></div>
+<div id="s04_resp_extras"></div>
+<button class="add-item-btn" onclick="addRespRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Responsibility Item</button>
+</div></div>
+</div>
+
+<!-- SECTION 5 -->
+<div class="section-block" id="s05" data-section="s05">
+<div class="section-header"><div class="section-number">5</div><h2 class="section-title">Scope Clarity Grid</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Hardscape bids have the highest variability of any trade in the N series. Items consistently excluded from low bids: (1) geotextile fabric -- saves $300-600 and causes the base to fail in 5-10 years, (2) polymeric sand -- replaced with regular sand, (3) gas and electrical -- excluded as separate trades but not communicated clearly, (4) engineering and permit fees, (5) appliances for outdoor kitchen. This grid forces explicit decisions on all 25 items.</div>
+<div class="field-group"><div class="field-group-header">Item-by-Item Scope Clarification</div><div class="field-group-body">
+<div class="clarity-card"><div class="clarity-card-title">Design fee and plan (credited toward project or separate?)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_design_fee_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_design_fee_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_design_fee_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_design_fee_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Excavation and base prep (depth, material type, compaction -- specify for Utah frost)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_base_prep_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_base_prep_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_base_prep_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_base_prep_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Geotextile fabric below base (prevents clay migration)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_geotextile_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_geotextile_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_geotextile_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_geotextile_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Pavers or patio material (type, pattern, square footage)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_pavers_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_pavers_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_pavers_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_pavers_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Edge restraint (spiked polymer or concrete -- required to hold pavers)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_edge_restraint_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_edge_restraint_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_edge_restraint_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_edge_restraint_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Polymeric sand (hardens in joints -- NOT regular sand)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_poly_sand_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_poly_sand_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_poly_sand_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_poly_sand_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Sealer application (at installation and schedule)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_sealer_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_sealer_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_sealer_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_sealer_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Utility sleeves under hardscape (conduit and pipe before pavers)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_utility_sleeves_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_utility_sleeves_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_utility_sleeves_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_utility_sleeves_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Fire pit or fireplace (type, fuel, materials, media)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_fire_feature_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_fire_feature_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_fire_feature_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_fire_feature_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Gas line extension (licensed S210 plumber -- included or separate)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_gas_line_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_gas_line_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_gas_line_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_gas_line_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Outdoor kitchen: frame, countertop, all components listed</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_ok_components_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_ok_components_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_ok_components_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_ok_components_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Outdoor kitchen: plumbing (water and drain -- licensed S210)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_ok_plumbing_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_ok_plumbing_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_ok_plumbing_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_ok_plumbing_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Outdoor kitchen: electrical (GFCI outlets, circuits -- licensed S200)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_ok_electrical_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_ok_electrical_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_ok_electrical_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_ok_electrical_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Outdoor kitchen appliances (who purchases -- contractor or owner allowance)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_ok_appliances_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_ok_appliances_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_ok_appliances_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_ok_appliances_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Outdoor kitchen winterization plan (plumbing, gas, cover)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_ok_winterize_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_ok_winterize_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_ok_winterize_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_ok_winterize_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Pergola or shade structure (type, material, footings at 36-inch frost line)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_pergola_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_pergola_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_pergola_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_pergola_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Snow load engineering documentation for covered structures</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_snow_load_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_snow_load_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_snow_load_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_snow_load_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Building permit (required for covered structures, retaining walls, gas)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_permit_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_permit_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_permit_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_permit_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Retaining walls (engineering required if over 4 feet)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_retaining_wall_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_retaining_wall_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_retaining_wall_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_retaining_wall_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Retaining wall drainage (gravel and perforated pipe behind wall)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_retwall_drain_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_retwall_drain_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_retwall_drain_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_retwall_drain_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Drainage improvements (catch basins, channel drains, dry creek)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_drainage_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_drainage_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_drainage_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_drainage_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Steps and risers (code-compliant dimensions -- max 7-3/4 rise, min 10 tread)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_steps_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_steps_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_steps_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_steps_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Water feature (if applicable -- type, pump, liner)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_water_feature_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_water_feature_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_water_feature_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_water_feature_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Cleanup and debris removal</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_cleanup_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_cleanup_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_cleanup_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_cleanup_co"></div></div></div>
+<div class="clarity-card"><div class="clarity-card-title">Annual maintenance documentation (paver sealing, poly sand refresh schedule)</div><div class="clarity-row"><div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_maintenance_docs_incl"></div><div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_maintenance_docs_excl"></div><div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_maintenance_docs_owner"></div><div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_maintenance_docs_co"></div></div></div>
+
+<div id="s05_clarity_extras"></div>
+<button class="add-item-btn" onclick="addClarityItem()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Clarity Item</button>
+</div></div>
+</div>
+
+<!-- SECTION 6: PROJECT ELEMENT TABLE -->
+<div class="section-block" id="s06" data-section="s06">
+<div class="section-header"><div class="section-number">6</div><h2 class="section-title">Project Element Log</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> The element log gives the AI dimensions, materials, utility requirements, and permit status for each component. Each element generates separate scope language, trade coordination requirements, and permit triggers. Missing area dimensions = base material quantities cannot be calculated and bid comparison unit cannot be established.</div>
+<div class="field-group"><div class="field-group-header">Individual Element Details</div><div class="field-group-body">
+<div class="table-scroll"><table class="elem-table" id="elem_table">
+<thead><tr><th style="min-width:120px;">Element</th><th style="min-width:100px;">Size / Dims</th><th style="min-width:100px;">Material</th><th style="min-width:120px;">Utilities</th><th style="min-width:180px;">Notes / Permit</th></tr></thead>
+<tbody id="elem_tbody">
+<tr><td><select data-field="el_0_type"><option value="">-- Type --</option><option>Patio</option><option>Walkway</option><option>Steps</option><option>Fire pit</option><option>Outdoor fireplace</option><option>Outdoor kitchen</option><option>Pergola</option><option>Pavilion</option><option>Shade sail</option><option>Retaining wall</option><option>Water feature</option><option>Other</option></select></td><td><input type="text" data-field="el_0_dims" placeholder="e.g. 600 sq ft"></td><td><select data-field="el_0_mat"><option value="">--</option><option>Concrete pavers</option><option>Stamped concrete</option><option>Flagstone</option><option>Travertine</option><option>Porcelain</option><option>Natural stone</option><option>Cedar</option><option>Composite</option><option>CMU/masonry</option><option>Other</option></select></td><td><textarea data-field="el_0_util" placeholder="Gas, electric, water" rows="3" oninput="autoGrow(this)"></textarea></td><td><textarea data-field="el_0_notes" placeholder="Permit required. S210 for gas. Air-entrained concrete if stamped." rows="3" oninput="autoGrow(this)"></textarea></td></tr>
+<tr><td><select data-field="el_1_type"><option value="">-- Type --</option><option>Patio</option><option>Walkway</option><option>Steps</option><option>Fire pit</option><option>Outdoor fireplace</option><option>Outdoor kitchen</option><option>Pergola</option><option>Pavilion</option><option>Shade sail</option><option>Retaining wall</option><option>Water feature</option><option>Other</option></select></td><td><input type="text" data-field="el_1_dims" placeholder="e.g. 48x24 in, 150K BTU gas"></td><td><select data-field="el_1_mat"><option value="">--</option><option>Concrete pavers</option><option>Stamped concrete</option><option>Flagstone</option><option>Travertine</option><option>Porcelain</option><option>Natural stone</option><option>Cedar</option><option>Composite</option><option>CMU/masonry</option><option>Other</option></select></td><td><textarea data-field="el_1_util" placeholder="Gas line required" rows="3" oninput="autoGrow(this)"></textarea></td><td><textarea data-field="el_1_notes" placeholder="Wind guard. Tempered glass fire media. Electronic ignition." rows="3" oninput="autoGrow(this)"></textarea></td></tr>
+<tr><td><select data-field="el_2_type"><option value="">-- Type --</option><option>Patio</option><option>Walkway</option><option>Steps</option><option>Fire pit</option><option>Outdoor fireplace</option><option>Outdoor kitchen</option><option>Pergola</option><option>Pavilion</option><option>Shade sail</option><option>Retaining wall</option><option>Water feature</option><option>Other</option></select></td><td><input type="text" data-field="el_2_dims" placeholder="e.g. 12x16 ft, 36-in grill"></td><td><select data-field="el_2_mat"><option value="">--</option><option>Concrete pavers</option><option>Stamped concrete</option><option>Flagstone</option><option>Travertine</option><option>Porcelain</option><option>Natural stone</option><option>Cedar</option><option>Composite</option><option>CMU/masonry</option><option>Other</option></select></td><td><textarea data-field="el_2_util" placeholder="Gas, electric (GFCI), water" rows="3" oninput="autoGrow(this)"></textarea></td><td><textarea data-field="el_2_notes" placeholder="Granite countertop. Outdoor-rated appliances. Winterization plan required." rows="3" oninput="autoGrow(this)"></textarea></td></tr>
+<tr><td><select data-field="el_3_type"><option value="">-- Type --</option><option>Patio</option><option>Walkway</option><option>Steps</option><option>Fire pit</option><option>Outdoor fireplace</option><option>Outdoor kitchen</option><option>Pergola</option><option>Pavilion</option><option>Shade sail</option><option>Retaining wall</option><option>Water feature</option><option>Other</option></select></td><td><input type="text" data-field="el_3_dims" placeholder="e.g. 16x20 ft attached"></td><td><select data-field="el_3_mat"><option value="">--</option><option>Concrete pavers</option><option>Stamped concrete</option><option>Flagstone</option><option>Travertine</option><option>Porcelain</option><option>Natural stone</option><option>Cedar</option><option>Composite</option><option>CMU/masonry</option><option>Other</option></select></td><td><textarea data-field="el_3_util" placeholder="Electrical (fan + lighting)" rows="3" oninput="autoGrow(this)"></textarea></td><td><textarea data-field="el_3_notes" placeholder="Building permit. Frost footings 36 in. Snow load engineer. Ledger flashing." rows="3" oninput="autoGrow(this)"></textarea></td></tr>
+</tbody></table></div>
+<div id="elem_extras"></div>
+<button class="add-item-btn" onclick="addElemRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Element</button>
+<div class="field-row" style="margin-top:16px;">
+<div class="field-unit"><div class="field-label">Total Paved Area</div><div class="helper-text">Sum of all patio, walkway, and step sq ft. Used for base material and paver quantity calculations.</div><textarea data-field="total_paved_sqft" placeholder="e.g. 720 sq ft total (600 patio + 120 walkway). Excludes steps (per LF)." rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Permit Status</div><div class="helper-text">Document which elements require permits and current status. Open permits at close of project appear on title searches and can affect sale of home.</div><textarea data-field="permit_status" placeholder="e.g. Pergola permit: applied Mar 15, pending. Gas permit: to be applied by plumber. No permit needed for patio." rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+</div></div>
+</div>
+
+<!-- SECTION 7: PHOTOS -->
+<div class="section-block" id="s07" data-section="s07">
+<div class="section-header"><div class="section-number">7</div><h2 class="section-title">Photo Documentation</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Excavation depth photos and base compaction documentation are the most important quality verification photos for hardscape -- they document that the invisible foundation work was done correctly. Gas line installation photos document compliance before it's buried. Footing inspection photos document the permit inspection was passed before concrete was poured.</div>
+<div class="field-group"><div class="field-group-header">Required Photos</div><div class="field-group-body">
+<div class="photo-checklist">
+<div class="photo-item"><input type="checkbox" data-field="photo_0"><span>Before: existing yard condition, all areas of hardscape</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_1"><span>Before: existing drainage patterns (where water flows)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_2"><span>Blue Stakes flags in place before any excavation</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_3"><span>Excavation: depth measurement (tape measure in excavation)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_4"><span>Geotextile fabric installed before base material</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_5"><span>Base material compaction in progress (plate compactor)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_6"><span>Utility sleeves installed under base before pavers</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_7"><span>Footing excavation depth before concrete pour (permit inspection)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_8"><span>Footing inspection passed (inspection card/photo)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_9"><span>Gas line installation before burial (pressure test documentation)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_10"><span>Paver installation: pattern layout and cuts at edges</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_11"><span>Polymeric sand activation (not regular sand)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_12"><span>Fire feature: gas shutoff valve location and clearance</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_13"><span>Outdoor kitchen: all appliance labels (outdoor rated)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_14"><span>Pergola: post in footing before concrete (conduit visible)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_15"><span>After: completed project -- all elements, multiple angles</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_16"><span>After: drainage water test (hose running, confirming flow direction)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_17"><span>Final permit inspections passed (all cards/certificates)</span></div>
+</div>
+<div id="s07_photo_extras"></div>
+<button class="add-item-btn" onclick="addPhotoItem()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Photo Item</button>
+<div class="field-row" style="margin-top:16px;"><div class="field-unit"><div class="field-label">Photo Notes</div>
+<textarea data-field="photo_notes" placeholder="Excavation depth: 10 inches documented. Geotextile installed and photographed. Footing inspection passed before concrete." rows="2" oninput="autoGrow(this)"></textarea></div></div>
+</div></div>
+</div>
+
+<!-- SECTION 8: SIGNATURES -->
+<div class="section-block" id="s08" data-section="s08">
+<div class="section-header"><div class="section-number">8</div><h2 class="section-title">Signatures &amp; Verification</h2></div>
+<div class="field-group"><div class="field-group-header">Data Collector</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Collector Name</div><textarea data-field="sig_collector_name" placeholder="Full name" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Company</div><textarea data-field="sig_collector_company" placeholder="Company name" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Utah DOPL License # (S330 / S260)</div><div class="helper-text">Hardscape: S330 (landscape) or S260 (concrete and masonry). Gas line requires S210. Electrical requires S200. Ask every bidding contractor: are gas and electrical included in your bid with licensed sub-trades, or excluded? And: what is your base depth specification for Utah clay? These two questions reveal bid quality instantly.</div><textarea data-field="sig_collector_dopl" placeholder="e.g. S330-XXXXXX or S260-XXXXXX" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Base Depth Specification</div><div class="helper-text">Ask this question of every hardscape bidder: what is your compacted base depth for a Utah clay soil patio? The answer should be 6-8 inches of compacted road base over geotextile fabric. An answer of 4 inches without geotextile is a quality red flag. Document the bidding contractor's answer here -- this field directly enables quality comparison between bids.</div>
+<select data-field="sig_base_depth"><option value="">-- Contractor's Stated Spec --</option><option>8 inches compacted with geotextile (correct spec)</option><option>6 inches compacted with geotextile (acceptable)</option><option>6 inches compacted without geotextile (concern)</option><option>4 inches (insufficient for Utah clay)</option><option>Not specified -- must ask</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Data Collector Signature</div></div>
+<div class="field-unit"><div class="field-label">Date</div><input type="date" data-field="sig_collector_date"></div>
+</div>
+<div id="s08_coll_extras"></div>
+<button class="add-item-btn" onclick="addItem('s08_coll_extras','Collector Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Collector Note</button>
+</div></div>
+<div class="field-group"><div class="field-group-header">Homeowner Acknowledgment</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit"><div class="field-label">Homeowner Name</div><textarea data-field="sig_ho_name" placeholder="Homeowner full name" rows="1" oninput="autoGrow(this)" style="min-height:34px;"></textarea></div></div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Homeowner Signature</div></div>
+<div class="field-unit"><div class="field-label">Date</div><input type="date" data-field="sig_ho_date"></div>
+</div>
+<div id="s08_ho_extras"></div>
+<button class="add-item-btn" onclick="addItem('s08_ho_extras','Acknowledgment Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Acknowledgment Note</button>
+</div></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> GPS and timestamp auto-captured on Save. Project elements, patio material, base depth spec, gas and electrical availability, and WUI zone are the five most critical fields for generating Utah-specific hardscape bid scope language. The base depth spec field (Section 8) is the single most diagnostic quality indicator captured across all bids -- it directly enables quality comparison.</div>
+</div>
+
+</div><!-- /content-area -->
+<footer class="document-footer">
+  <span>Hardscape &amp; Outdoor Living (N-02) Field Data Collection v1.0</span>
+  <span>UtahBidScopes.com</span>
+  <span>&copy; 2026 Utah Home and Garden Ltd Co. All rights reserved.</span>
+</footer>
+<div class="export-overlay" id="exportOverlay">
+  <div class="export-panel">
+    <div class="export-title">Save &amp; Export</div>
+    <div class="export-subtitle" id="exportSummary">Completeness summary loading...</div>
+    <div class="gap-list" id="gapList" style="display:none"></div>
+    <div class="export-option" onclick="saveJSON()"><div class="export-icon json">{ }</div><div class="export-text"><h3>Save Project Data (.ubsfield)</h3><p>Structured data file. Reload anytime to continue or send to AI processing.</p></div></div>
+    <div class="export-option" onclick="exportPDF()"><div class="export-icon pdf">PDF</div><div class="export-text"><h3>Export as PDF</h3><p>Clean, print-ready PDF with all fields and helper text visible.</p></div></div>
+    <button class="export-cancel" onclick="closeExport()">Cancel</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+function autoGrow(el){if(el&&el.style){el.style.height="auto";el.style.height=el.scrollHeight+"px";}}
+document.addEventListener("input",function(e){if(e.target.tagName==="TEXTAREA")autoGrow(e.target);});
+document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll("textarea").forEach(function(ta){if(ta.value){autoGrow(ta);}else if(ta.placeholder){ta.value=ta.placeholder;autoGrow(ta);ta.value="";}});});
+var helpersOn=false;
+function toggleHelpers(){helpersOn=!helpersOn;document.body.classList.toggle("helpers-visible",helpersOn);var b=document.getElementById("helperBtn");b.textContent=helpersOn?"Hide Helpers":"Show Helpers";b.classList.toggle("active",helpersOn);}
+function updateProgress(){
+  var sections=document.querySelectorAll(".section-block");var bar=document.getElementById("progressBar");bar.innerHTML="";
+  var total=0,filled=0;
+  sections.forEach(function(sec){
+    var inputs=sec.querySelectorAll("input[data-field],select[data-field],textarea[data-field]");var secFilled=false;
+    inputs.forEach(function(i){
+      if(i.type==="checkbox"||i.type==="radio"){if(i.checked){secFilled=true;filled++;}total++;}
+      else if(i.tagName==="SELECT"){total++;if(i.selectedIndex>0){secFilled=true;filled++;}}
+      else{total++;if(i.value&&i.value.trim()){secFilled=true;filled++;}}
+    });
+    var pip=document.createElement("div");pip.className="progress-pip"+(secFilled?" filled":"");bar.appendChild(pip);
+  });
+  var pct=total?Math.round(filled/total*100):0;document.getElementById("progressText").textContent=pct+"%";
+}
+document.addEventListener("input",updateProgress);document.addEventListener("change",updateProgress);setTimeout(updateProgress,500);
+function showToast(msg,type){var t=document.getElementById("toast");t.textContent=msg;t.className="toast "+type;setTimeout(function(){t.className="toast";},4000);}
+function openExport(){
+  var gaps=[];
+  function chk(f,msg){var el=document.querySelector("[data-field="+JSON.stringify(f)+"]");if(!el||!(el.tagName==="SELECT"?el.selectedIndex>0:el.value.trim()))gaps.push(msg);}
+  chk("project_elements","Project elements not captured -- scope sections and trade requirements cannot be determined. Marked TBD.");
+  chk("patio_material","Patio material not captured -- base spec and installation scope cannot be generated. Marked TBD.");
+  chk("soil_type","Soil type not captured -- base depth and geotextile requirement cannot be specified. Marked TBD.");
+  chk("gas_available","Gas availability not captured -- fire feature and outdoor kitchen options cannot be specified. Marked TBD.");
+  chk("wui_zone","WUI zone status not captured -- fire feature restrictions cannot be flagged. Marked TBD.");
+  chk("blue_stakes","Blue Stakes status not captured -- legal requirement before excavation. Marked TBD.");
+  chk("sig_base_depth","Base depth specification not captured -- primary quality comparison field missing. Marked TBD.");
+  var allInputs=document.querySelectorAll("input[data-field],select[data-field],textarea[data-field]");
+  var total=allInputs.length,filled=0;
+  allInputs.forEach(function(el){if(el.type==="checkbox"||el.type==="radio"){if(el.checked)filled++;}else if(el.tagName==="SELECT"){if(el.selectedIndex>0)filled++;}else{if(el.value&&el.value.trim())filled++;}});
+  var pct=total?Math.round(filled/total*100):0;
+  var summary=pct+"% complete -- "+filled+" of "+total+" fields captured.";
+  if(gaps.length)summary+=" "+gaps.length+" critical gap"+(gaps.length>1?"s":"")+" identified.";
+  document.getElementById("exportSummary").textContent=summary;
+  var gl=document.getElementById("gapList");
+  if(gaps.length){gl.innerHTML=gaps.map(function(g){return "<div style='margin-bottom:5px;'>"+g+"</div>";}).join("");gl.style.display="block";}
+  else{gl.innerHTML="";gl.style.display="none";}
+  document.getElementById("exportOverlay").classList.add("show");
+}
+function closeExport(){document.getElementById("exportOverlay").classList.remove("show");}
+function collectData(){
+  var fields={},radioGroups={};
+  document.querySelectorAll("[data-field]").forEach(function(el){
+    var f=el.getAttribute("data-field");
+    if(el.type==="checkbox")fields[f]=el.checked;
+    else if(el.type==="radio"){if(el.checked)radioGroups[el.name]=el.value;}
+    else if(el.tagName==="SELECT")fields[f]={value:el.value,selectedIndex:el.selectedIndex};
+    else fields[f]=el.value;
+  });
+  return{meta:{doc:"UBS-N02 Hardscape Outdoor Living Field Data",version:"1.0",timestamp:new Date().toISOString(),gps:{lat:null,lon:null}},fields:fields,radioGroups:radioGroups};
+}
+function saveJSON(){
+  closeExport();var data=collectData();
+  var addr=document.querySelector("[data-field=property_address]");
+  var slug=addr&&addr.value.trim()?addr.value.trim().replace(/[^a-zA-Z0-9]/g,"-").substring(0,30):"N02";
+  var fn="UBS-N02-"+slug+"-"+new Date().toISOString().slice(0,10)+".ubsfield";
+  var str=JSON.stringify(data,null,2);
+  if(navigator.geolocation){navigator.geolocation.getCurrentPosition(function(pos){data.meta.gps={lat:pos.coords.latitude,lon:pos.coords.longitude};str=JSON.stringify(data,null,2);doSave(str,fn);},function(){doSave(str,fn);},{timeout:5000});}
+  else{doSave(str,fn);}
+}
+function doSave(str,fn){
+  if(navigator.share&&navigator.canShare){try{var file=new File([str],fn,{type:"application/json"});if(navigator.canShare({files:[file]})){navigator.share({files:[file],title:fn});showToast("Share menu opened","success");return;}}catch(e){}}
+  if(!(/Android|iPhone|iPad/i.test(navigator.userAgent))||window.innerWidth>=768){
+    try{var blob=new Blob([str],{type:"application/json"});var url=URL.createObjectURL(blob);var a=document.createElement("a");a.href=url;a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url);},1000);showToast("Saved: "+fn,"success");return;}catch(e){}
+  }
+  mobileSave(str,fn);
+}
+function mobileSave(str,fn){
+  var escaped=str.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  var content="<!DOCTYPE html><html><head><meta charset=UTF-8><meta name=viewport content=width=device-width,initial-scale=1><title>"+fn+"</title>"
+    +"<style>*{margin:0;padding:0;box-sizing:border-box;}body{font-family:-apple-system,sans-serif;padding:20px;background:#f5f7f9;}"
+    +".hdr{background:#3b82b6;color:#fff;padding:16px 20px;border-radius:8px 8px 0 0;font-weight:600;}"
+    +".acts{background:#fff;padding:16px;display:flex;gap:10px;flex-wrap:wrap;border-bottom:1px solid #e0e0e0;}"
+    +".btn{padding:12px 20px;border:none;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer;flex:1;min-width:130px;}"
+    +".bc{background:#3b82b6;color:#fff;}.be{background:#4d5d6b;color:#fff;}"
+    +".msg{padding:12px 16px;background:#e8f5e9;color:#2e7d32;font-size:14px;display:none;}"
+    +".inst{background:#fff;padding:12px 16px;font-size:13px;color:#666;border-bottom:1px solid #e0e0e0;}"
+    +".data{background:#fff;padding:16px;border-radius:0 0 8px 8px;overflow:auto;max-height:50vh;}"
+    +"pre{font-size:11px;white-space:pre-wrap;word-break:break-all;user-select:all;-webkit-user-select:all;}"
+    +"</style></head><body>"
+    +"<div class=hdr>"+fn+"</div>"
+    +"<div class=acts><button class='btn bc' id=cbtn>Copy</button><button class='btn be' id=ebtn>Email</button></div>"
+    +"<div class=msg id=cmsg>Copied! Save as .ubsfield</div>"
+    +"<div class=inst><b>Samsung:</b> Tap Copy, paste into Drive or email. Save with .ubsfield extension.</div>"
+    +"<div class=data><pre id=dta>"+escaped+"</pre></div>"
+    +"</body></html>";
+  var w=window.open("","_blank");
+  if(w){
+    w.document.open();w.document.write(content);w.document.close();
+    setTimeout(function(){
+      try{
+        w.document.getElementById("cbtn").onclick=function(){
+          w.navigator.clipboard.writeText(w.document.getElementById("dta").textContent).then(function(){var m=w.document.getElementById("cmsg");m.style.display="block";setTimeout(function(){m.style.display="none";},3000);}).catch(function(){var r=w.document.createRange();r.selectNode(w.document.getElementById("dta"));w.getSelection().removeAllRanges();w.getSelection().addRange(r);w.document.execCommand("copy");});
+        };
+        w.document.getElementById("ebtn").onclick=function(){w.location.href="mailto:?subject="+encodeURIComponent("UBS-N02 Hardscape Outdoor Living Field Data")+"&body="+encodeURIComponent(w.document.getElementById("dta").textContent);};
+      }catch(e){}
+    },300);
+    showToast("Save page opened","success");
+  }else{
+    navigator.clipboard.writeText(str).then(function(){showToast("Copied to clipboard","success");}).catch(function(){showToast("Allow popups and try again","error");});
+  }
+}
+function exportPDF(){closeExport();document.body.classList.add("helpers-visible");setTimeout(function(){try{window.print();}catch(e){showToast("Use browser Print to save as PDF","error");}},500);}
+function loadFromFile(ev){
+  var f=ev.target.files[0];if(!f)return;
+  var r=new FileReader();r.onload=function(e){
+    try{
+      var d=JSON.parse(e.target.result);
+      if(d.fields)Object.keys(d.fields).forEach(function(fid){var el=document.querySelector("[data-field="+JSON.stringify(fid)+"]");if(!el)return;var v=d.fields[fid];if(el.type==="checkbox")el.checked=!!v;else if(el.type==="radio")el.checked=(el.value===v);else if(el.tagName==="SELECT"){if(typeof v==="object"&&v.selectedIndex!==undefined)el.selectedIndex=v.selectedIndex;else el.value=v;}else el.value=v||"";});
+      if(d.radioGroups)Object.keys(d.radioGroups).forEach(function(name){var radio=document.querySelector("input[type=radio][name="+JSON.stringify(name)+"][value="+JSON.stringify(d.radioGroups[name])+"]");if(radio)radio.checked=true;});
+      document.querySelectorAll("textarea").forEach(function(ta){if(ta.value)autoGrow(ta);});
+      updateProgress();showToast("Loaded: "+f.name,"success");
+    }catch(err){showToast("Error: "+err.message,"error");}
+  };r.readAsText(f);ev.target.value="";
+}
+function clearAll(){
+  if(!confirm("Clear ALL data? This cannot be undone."))return;
+  document.querySelectorAll("input[data-field],textarea[data-field]").forEach(function(el){if(el.type==="checkbox"||el.type==="radio")el.checked=false;else el.value="";});
+  document.querySelectorAll("select[data-field]").forEach(function(el){el.selectedIndex=0;});
+  document.querySelectorAll("input[type=radio]").forEach(function(el){el.checked=false;});
+  document.querySelectorAll("[id$=_extras]").forEach(function(c){c.innerHTML="";});
+  updateProgress();showToast("All data cleared","success");
+}
+var addedCount=0;
+function addItem(cId,label){
+  addedCount++;var c=document.getElementById(cId);if(!c)return;
+  var div=document.createElement("div");div.className="added-item";
+  var hdr=document.createElement("div");hdr.style.cssText="display:flex;justify-content:space-between;align-items:start;gap:8px;margin-bottom:8px;";
+  var lbl=document.createElement("div");lbl.className="field-label";lbl.textContent=label+" (Added)";
+  var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.onclick=function(){div.remove();updateProgress();};
+  hdr.appendChild(lbl);hdr.appendChild(rm);
+  var ta=document.createElement("textarea");ta.setAttribute("data-field","added_item_"+addedCount);ta.placeholder="Enter details";ta.rows=2;ta.style.cssText="resize:vertical;min-height:40px;width:100%;";ta.addEventListener("input",function(){autoGrow(ta);});
+  div.appendChild(hdr);div.appendChild(ta);c.appendChild(div);updateProgress();
+}
+function addScopeRow(extrasId){
+  addedCount++;var id=addedCount;var c=document.getElementById(extrasId);if(!c)return;
+  var div=document.createElement("div");div.className="added-item";
+  var wrap=document.createElement("div");wrap.style.cssText="display:flex;gap:8px;align-items:start;";
+  var chk=document.createElement("input");chk.type="checkbox";chk.setAttribute("data-field","added_scope_"+id+"_chk");chk.style.cssText="width:auto;margin-top:10px;accent-color:var(--copper);flex-shrink:0;";
+  var mid=document.createElement("div");mid.style.flex="1";
+  var lbl=document.createElement("div");lbl.className="field-label";lbl.textContent="Custom Scope Item";
+  var ta1=document.createElement("textarea");ta1.setAttribute("data-field","added_scope_"+id+"_item");ta1.placeholder="Scope item description";ta1.rows=2;ta1.style.cssText="margin-bottom:6px;resize:vertical;min-height:40px;width:100%;";ta1.addEventListener("input",function(){autoGrow(ta1);});
+  var ta2=document.createElement("textarea");ta2.setAttribute("data-field","added_scope_"+id+"_note");ta2.placeholder="Notes / specifications";ta2.rows=3;ta2.style.cssText="resize:vertical;min-height:60px;width:100%;overflow:auto;";ta2.addEventListener("input",function(){autoGrow(ta2);});
+  var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.style.flexShrink="0";rm.onclick=function(){div.remove();updateProgress();};
+  mid.appendChild(lbl);mid.appendChild(ta1);mid.appendChild(ta2);wrap.appendChild(chk);wrap.appendChild(mid);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+function addRespRow(){
+  addedCount++;var name="added_resp_"+addedCount;var c=document.getElementById("s04_resp_extras");if(!c)return;
+  var div=document.createElement("div");div.className="added-item";
+  var wrap=document.createElement("div");wrap.style.cssText="display:flex;gap:8px;align-items:start;flex-wrap:wrap;";
+  var ta=document.createElement("textarea");ta.setAttribute("data-field",name+"_item");ta.placeholder="Responsibility item";ta.rows=1;ta.style.cssText="flex:1;min-width:200px;resize:vertical;min-height:34px;";ta.addEventListener("input",function(){autoGrow(ta);});
+  var rw=document.createElement("div");rw.style.cssText="display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-top:4px;";
+  ["contractor","owner","shared"].forEach(function(v){
+    var lbl=document.createElement("label");lbl.style.cssText="font-size:12px;white-space:nowrap;display:flex;align-items:center;gap:3px;";
+    var rb=document.createElement("input");rb.type="radio";rb.name=name;rb.value=v;rb.style.cssText="width:auto;accent-color:var(--copper);";
+    lbl.appendChild(rb);lbl.appendChild(document.createTextNode(v.charAt(0).toUpperCase()+v.slice(1)));rw.appendChild(lbl);
+  });
+  var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(ta);wrap.appendChild(rw);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+function addClarityItem(){
+  addedCount++;var id=addedCount;var c=document.getElementById("s05_clarity_extras");if(!c)return;
+  var div=document.createElement("div");div.className="clarity-card added-item";div.style.marginTop="10px";
+  var hdr=document.createElement("div");hdr.style.cssText="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 14px;background:var(--cream);border-bottom:1px solid var(--section-divider);";
+  var ta=document.createElement("textarea");ta.setAttribute("data-field","added_clar_"+id+"_title");ta.placeholder="Scope item to clarify";ta.rows=1;ta.style.cssText="flex:1;resize:vertical;min-height:30px;border:none;background:transparent;font-size:13px;";ta.addEventListener("input",function(){autoGrow(ta);});
+  var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.onclick=function(){div.remove();updateProgress();};
+  hdr.appendChild(ta);hdr.appendChild(rm);
+  var row=document.createElement("div");row.className="clarity-row";
+  ["Included","Excluded","Owner Furnished","Change Order"].forEach(function(lbl,i){
+    var cell=document.createElement("div");cell.className="clarity-cell";
+    var sp=document.createElement("span");sp.textContent=lbl;
+    var ck=document.createElement("input");ck.type="checkbox";ck.setAttribute("data-field","added_clar_"+id+"_"+i);ck.style.cssText="accent-color:var(--copper);width:18px;height:18px;";
+    cell.appendChild(sp);cell.appendChild(ck);row.appendChild(cell);
+  });
+  div.appendChild(hdr);div.appendChild(row);c.appendChild(div);updateProgress();
+}
+function addElemRow(){
+  addedCount++;var id=addedCount;var tb=document.getElementById("elem_tbody");if(!tb)return;var tr=document.createElement("tr");
+  var typeOpts=[["","-- Type --"],["Patio","Patio"],["Walkway","Walkway"],["Steps","Steps"],["Fire pit","Fire pit"],["Outdoor fireplace","Outdoor fireplace"],["Outdoor kitchen","Outdoor kitchen"],["Pergola","Pergola"],["Pavilion","Pavilion"],["Shade sail","Shade sail"],["Retaining wall","Retaining wall"],["Water feature","Water feature"],["Other","Other"]];
+  var matOpts=[["","--"],["Concrete pavers","Concrete pavers"],["Stamped concrete","Stamped concrete"],["Flagstone","Flagstone"],["Travertine","Travertine"],["Porcelain","Porcelain"],["Natural stone","Natural stone"],["Cedar","Cedar"],["Composite","Composite"],["CMU/masonry","CMU/masonry"],["Other","Other"]];
+  var s1=document.createElement("select");s1.setAttribute("data-field","el_"+id+"_type");typeOpts.forEach(function(o){var op=document.createElement("option");op.value=o[0];op.textContent=o[1];s1.appendChild(op);});
+  var i1=document.createElement("input");i1.type="text";i1.setAttribute("data-field","el_"+id+"_dims");i1.placeholder="Size / dims";
+  var s2=document.createElement("select");s2.setAttribute("data-field","el_"+id+"_mat");matOpts.forEach(function(o){var op=document.createElement("option");op.value=o[0];op.textContent=o[1];s2.appendChild(op);});
+  var ta1=document.createElement("textarea");ta1.setAttribute("data-field","el_"+id+"_util");ta1.placeholder="Utilities";ta1.rows=3;ta1.oninput=function(){autoGrow(this);};
+  var ta2=document.createElement("textarea");ta2.setAttribute("data-field","el_"+id+"_notes");ta2.placeholder="Notes, permit";ta2.rows=3;ta2.oninput=function(){autoGrow(this);};
+  [s1,i1,s2,ta1,ta2].forEach(function(el){var td=document.createElement("td");td.appendChild(el);tr.appendChild(td);});
+  var tdr=document.createElement("td");var rm=document.createElement("button");rm.className="remove-row-btn";rm.innerHTML="&times;";rm.onclick=function(){tr.remove();updateProgress();};tdr.appendChild(rm);tr.appendChild(tdr);
+  tb.appendChild(tr);updateProgress();
+}
+function addPhotoItem(){
+  addedCount++;var id=addedCount;var c=document.getElementById("s07_photo_extras");if(!c)return;
+  var div=document.createElement("div");div.className="added-item";
+  var wrap=document.createElement("div");wrap.style.cssText="display:flex;gap:8px;align-items:start;";
+  var chk=document.createElement("input");chk.type="checkbox";chk.setAttribute("data-field","added_photo_"+id+"_chk");chk.style.cssText="width:auto;accent-color:var(--copper);margin-top:8px;flex-shrink:0;";
+  var ta=document.createElement("textarea");ta.setAttribute("data-field","added_photo_"+id+"_desc");ta.placeholder="Photo description";ta.rows=1;ta.style.cssText="flex:1;resize:vertical;min-height:34px;";ta.addEventListener("input",function(){autoGrow(ta);});
+  var rm=document.createElement("button");rm.className="remove-item-btn";rm.innerHTML="&times;";rm.style.flexShrink="0";rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(chk);wrap.appendChild(ta);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+window.addEventListener("scroll",function(){
+  var sections=document.querySelectorAll(".section-block");var links=document.querySelectorAll(".section-nav a");var current="";
+  sections.forEach(function(s){if(window.scrollY>=s.offsetTop-120)current=s.id;});
+  links.forEach(function(l){l.classList.toggle("active",l.getAttribute("href")==="#"+current);});
+});
+</script>
+</body></html>

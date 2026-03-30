@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>UtahBidScopes -- Interior Painting (K-02) Field Data Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --copper:#3b82b6;--copper-glow:rgba(59,130,182,0.08);
+  --charcoal:#4d5d6b;--cream:#f5f7f9;--warm-white:#ffffff;--sand:#e8ecf0;
+  --sand-light:#f0f3f6;--stone:#b8c4ce;--text-primary:#2c3338;
+  --text-secondary:#5f6b73;--text-helper:#8b959e;--field-bg:#ffffff;
+  --field-border:#d1d7dd;--section-divider:#e8ecf0;
+  --alert-bg:#f0f6fc;--alert-border:#3b82b6;
+  --warn-bg:#fffbeb;--warn-border:#f59e0b;
+}
+@media print{
+  .no-print{display:none!important;}
+  .helper-text{display:block!important;font-size:8pt;color:#666;}
+  .document-header,.field-group-header,.ai-note,.warn-note,.photo-item,.document-footer{
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .add-item-btn,.remove-item-btn{display:none!important;}
+  .toast,.export-overlay{display:none!important;}
+  input::placeholder,textarea::placeholder{color:transparent!important;}
+  ::-webkit-input-placeholder{color:transparent!important;}
+  :-ms-input-placeholder{color:transparent!important;}
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'IBM Plex Sans',sans-serif;font-size:14px;line-height:1.55;
+  color:var(--text-primary);background:var(--sand-light);}
+.document-container{max-width:900px;margin:0 auto;background:var(--warm-white);
+  box-shadow:0 2px 40px rgba(0,0,0,0.08);}
+.document-header{background:var(--warm-white);padding:40px 48px 36px;
+  position:relative;overflow:hidden;border-bottom:3px solid var(--copper);}
+.document-header::before{content:'';position:absolute;top:0;right:0;width:260px;
+  height:100%;background:linear-gradient(135deg,transparent 40%,rgba(59,130,182,0.04));
+  pointer-events:none;}
+.brand-line{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;
+  letter-spacing:3px;text-transform:uppercase;color:var(--copper);margin-bottom:14px;}
+.document-title{font-family:'DM Serif Display',serif;font-size:32px;
+  color:var(--copper);margin-bottom:8px;line-height:1.2;}
+.document-subtitle{font-size:14px;font-weight:300;color:var(--text-secondary);max-width:560px;}
+.doc-id-strip{display:flex;gap:24px;margin-top:20px;padding-top:16px;
+  border-top:1px solid var(--section-divider);flex-wrap:wrap;}
+.doc-id-item{font-family:'IBM Plex Mono',monospace;font-size:11px;flex-shrink:0;}
+.doc-id-item:last-child{flex:1;}
+.doc-id-item label{color:var(--text-secondary);display:block;margin-bottom:2px;}
+.doc-id-item input{color:var(--text-primary);background:transparent;border:none;
+  border-bottom:1px solid var(--field-border);font-family:inherit;font-size:inherit;
+  padding:2px 0;width:140px;outline:none;}
+.doc-id-item:last-child input{width:100%;}
+.doc-id-item input::placeholder{color:var(--text-helper);}
+.doc-id-item input:focus{border-bottom-color:var(--copper);}
+.toolbar{position:sticky;top:0;z-index:100;background:var(--warm-white);
+  border-bottom:1px solid var(--section-divider);padding:8px 24px;
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.tb{font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;
+  padding:6px 14px;border:1px solid var(--field-border);border-radius:4px;
+  background:var(--warm-white);color:var(--text-secondary);cursor:pointer;
+  transition:all .15s;white-space:nowrap;}
+.tb:hover{border-color:var(--copper);color:var(--copper);}
+.tb.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.tb-save{background:var(--copper);color:#fff;border-color:var(--copper);}
+.tb-save:hover{background:#2d6da0;}
+.progress-bar{display:flex;gap:3px;align-items:center;margin-left:auto;}
+.progress-pip{width:8px;height:8px;border-radius:50%;background:var(--sand);transition:background .3s;}
+.progress-pip.filled{background:var(--copper);}
+.progress-text{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--stone);margin-left:6px;}
+.section-nav{position:fixed;left:8px;top:50%;transform:translateY(-50%);
+  z-index:90;display:flex;flex-direction:column;gap:4px;max-height:80vh;overflow-y:auto;}
+.section-nav a{display:block;width:28px;height:28px;border-radius:50%;
+  background:var(--warm-white);border:1px solid var(--section-divider);
+  color:var(--text-secondary);font-size:10px;font-weight:600;
+  text-align:center;line-height:28px;text-decoration:none;transition:all .15s;}
+.section-nav a:hover,.section-nav a.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.content-area{padding:0 48px 48px;}
+.section-block{padding-top:32px;}
+.section-header{display:flex;align-items:center;gap:12px;padding-bottom:12px;
+  border-bottom:2px solid var(--copper);margin-bottom:20px;}
+.section-number{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;
+  color:var(--copper);background:var(--copper-glow);width:32px;height:32px;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.section-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--charcoal);}
+.field-group{margin-bottom:24px;border:1px solid var(--section-divider);border-radius:6px;overflow:hidden;}
+.field-group-header{background:var(--copper);color:#fff;padding:10px 16px;font-weight:600;font-size:13px;}
+.field-group-body{padding:16px;}
+.field-row{display:flex;gap:16px;margin-bottom:12px;}
+.field-unit{flex:1;min-width:0;}
+.field-label{font-size:12px;font-weight:600;color:var(--text-secondary);
+  text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px;}
+.helper-text{display:none;font-size:11px;color:var(--text-helper);margin-top:2px;font-style:italic;}
+.helpers-visible .helper-text{display:block;}
+input,select,textarea{width:100%;padding:8px 10px;font-family:'IBM Plex Sans',sans-serif;
+  font-size:13px;border:1px solid var(--field-border);border-radius:4px;
+  background:var(--field-bg);color:var(--text-primary);transition:border-color .15s,box-shadow .15s;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--copper);
+  box-shadow:0 0 0 3px rgba(59,130,182,.1);}
+textarea{resize:vertical;min-height:60px;}
+/* ── ROOM CARD GRID (replaces wide table rows) ── */
+.room-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:4px;}
+.room-card{border:1px solid var(--section-divider);border-radius:6px;overflow:hidden;}
+.room-card-head{background:var(--sand);padding:8px 12px;font-size:12px;font-weight:600;
+  color:var(--charcoal);text-transform:uppercase;letter-spacing:.4px;}
+.room-card-body{padding:12px;display:flex;flex-direction:column;gap:8px;}
+.room-field{display:flex;flex-direction:column;gap:3px;}
+.room-field .field-label{font-size:11px;}
+.room-field input,.room-field select,.room-field textarea{font-size:12px;padding:5px 8px;}
+/* ── SCOPE TABLE ── */
+.scope-table{width:100%;border-collapse:collapse;font-size:13px;}
+.scope-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;
+  letter-spacing:.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.scope-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.scope-table tr:hover{background:var(--copper-glow);}
+.scope-table input[type="checkbox"]{accent-color:var(--copper);width:auto;}
+.scope-table td:first-child{width:34px;}
+.scope-table td:nth-child(2){min-width:220px;}
+.scope-table td:nth-child(3){min-width:240px;width:38%;}
+.scope-table td textarea{border:none;border-bottom:1px solid var(--field-border);
+  border-radius:0;font-size:12px;background:transparent;width:100%;}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+/* ── RESPONSIBILITY TABLE ── */
+.resp-table{width:100%;border-collapse:collapse;font-size:13px;}
+.resp-table th{text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;
+  letter-spacing:.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.resp-table th:first-child{text-align:left;}
+.resp-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.resp-table td:not(:first-child){text-align:center;}
+.resp-table input[type="radio"]{accent-color:var(--copper);width:auto;}
+/* ── CLARITY TABLE ── */
+.clarity-table{width:100%;border-collapse:collapse;font-size:13px;}
+.clarity-table th{text-align:center;font-size:10px;font-weight:600;text-transform:uppercase;
+  letter-spacing:.5px;color:#fff;padding:8px 6px;background:var(--copper);}
+.clarity-table th:first-child{text-align:left;min-width:220px;}
+.clarity-table td{padding:8px 6px;border-bottom:1px solid var(--section-divider);vertical-align:middle;}
+.clarity-table td:first-child{min-width:220px;font-size:13px;}
+.clarity-table td:not(:first-child){text-align:center;width:75px;}
+.clarity-table input[type="checkbox"]{accent-color:var(--copper);width:auto;}
+.clarity-table tr:hover{background:var(--copper-glow);}
+/* ── COMPLIANCE TABLE ── */
+.compliance-table{width:100%;border-collapse:collapse;font-size:12px;}
+.compliance-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;
+  letter-spacing:.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.compliance-table td{padding:10px;border-bottom:1px solid var(--section-divider);vertical-align:top;line-height:1.5;}
+.compliance-table td:first-child{font-weight:600;width:22%;color:var(--charcoal);}
+.compliance-notes{border:none;border-bottom:1px solid var(--field-border);border-radius:0;
+  padding:4px 6px;font-size:12px;background:transparent;width:100%;
+  min-height:72px;resize:vertical;overflow:auto;}
+/* ── BID TABLE ── */
+.bid-table{width:100%;border-collapse:collapse;font-size:12px;}
+.bid-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;
+  letter-spacing:.5px;color:#fff;padding:8px 8px;background:var(--copper);}
+.bid-table th:not(:first-child){text-align:center;width:18%;}
+.bid-table td{padding:7px 8px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.bid-table td:first-child{font-weight:600;color:var(--charcoal);}
+.bid-table input[type="text"]{border:none;border-bottom:1px solid var(--field-border);
+  border-radius:0;padding:3px 4px;font-size:12px;background:transparent;width:100%;}
+/* ── AI / WARN NOTES ── */
+.ai-note{background:var(--alert-bg);border-left:3px solid var(--alert-border);
+  padding:10px 14px;margin:12px 0;border-radius:0 5px 5px 0;font-size:12px;color:var(--text-secondary);}
+.ai-note strong{color:var(--copper);font-size:11px;text-transform:uppercase;letter-spacing:.5px;}
+.warn-note{background:var(--warn-bg);border-left:3px solid var(--warn-border);
+  padding:10px 14px;margin:12px 0;border-radius:0 5px 5px 0;font-size:12px;color:#78350f;}
+.warn-note strong{color:#b45309;font-size:11px;text-transform:uppercase;letter-spacing:.5px;}
+/* ── PHOTO GRID ── */
+.photo-checklist{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.photo-item{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;
+  background:var(--cream);border-radius:5px;border:1px solid var(--section-divider);}
+.photo-item input[type="checkbox"]{accent-color:var(--copper);margin-top:3px;width:auto;}
+/* ── ADD ITEM ── */
+.add-item-btn{display:flex;align-items:center;gap:6px;margin-top:12px;padding:8px 16px;
+  font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;color:var(--copper);
+  background:transparent;border:1px dashed var(--copper);border-radius:5px;cursor:pointer;
+  transition:all .15s;width:100%;justify-content:center;}
+.add-item-btn:hover{background:var(--copper-glow);border-style:solid;}
+.remove-item-btn{background:none;border:none;color:#c0392b;cursor:pointer;
+  font-size:16px;padding:2px 6px;opacity:.4;transition:opacity .15s;line-height:1;}
+.remove-item-btn:hover{opacity:1;}
+.added-item{border:1px solid var(--section-divider);border-radius:5px;padding:14px 16px;
+  margin-top:10px;background:var(--cream);animation:slideIn .2s ease;}
+@keyframes slideIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+/* ── SIG ── */
+.sig-line{border-bottom:1px solid var(--charcoal);min-height:36px;margin:8px 0 4px;width:100%;}
+.sig-label{font-size:10px;color:var(--text-helper);text-transform:uppercase;letter-spacing:.5px;}
+/* ── EXPORT/TOAST ── */
+.export-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);
+  z-index:200;justify-content:center;align-items:center;}
+.export-overlay.show{display:flex;}
+.export-panel{background:#fff;border-radius:10px;padding:32px;max-width:480px;
+  width:90%;box-shadow:0 20px 60px rgba(0,0,0,.3);max-height:90vh;overflow-y:auto;}
+.export-title{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:8px;}
+.export-subtitle{font-size:13px;color:var(--text-secondary);margin-bottom:20px;}
+.gap-list{max-height:180px;overflow-y:auto;font-size:12px;color:#c0392b;
+  margin:8px 0 16px;padding:8px;background:#fef6f6;border-radius:5px;}
+.export-option{display:flex;gap:14px;padding:14px;border:1px solid var(--section-divider);
+  border-radius:8px;cursor:pointer;transition:all .15s;margin-bottom:10px;}
+.export-option:hover{border-color:var(--copper);background:var(--copper-glow);}
+.export-icon{width:44px;height:44px;border-radius:8px;display:flex;
+  align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0;}
+.export-icon.json{background:#e8f5e9;color:#2e7d32;}
+.export-icon.pdf{background:#fce4ec;color:#c62828;}
+.export-text h3{font-size:14px;margin-bottom:2px;}
+.export-text p{font-size:12px;color:var(--text-secondary);}
+.export-cancel{width:100%;padding:10px;border:1px solid var(--section-divider);
+  border-radius:6px;background:transparent;color:var(--text-secondary);cursor:pointer;font-size:13px;margin-top:6px;}
+.toast{position:fixed;bottom:24px;right:24px;padding:12px 20px;border-radius:6px;
+  color:#fff;font-size:13px;font-weight:500;z-index:300;display:none;}
+.toast.success{background:#2e7d32;display:block;}
+.toast.error{background:#c62828;display:block;}
+/* ── FOOTER ── */
+.document-footer{padding:24px 48px;background:var(--cream);color:var(--text-secondary);
+  font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
+  border-top:2px solid var(--copper);}
+@media(max-width:768px){
+  .document-header{padding:28px 24px 24px;}
+  .document-title{font-size:24px;}
+  .content-area{padding:0 16px 32px;}
+  .field-row{flex-direction:column;}
+  .photo-checklist{grid-template-columns:1fr;}
+  .section-nav{display:none;}
+  .document-footer{flex-direction:column;padding:20px 24px;}
+  .room-grid{grid-template-columns:1fr;}
+}
+
+</style>
+</head>
+<body>
+<div class="document-container" id="docContainer">
+
+<header class="document-header">
+  <div class="brand-line">UtahBidScopes&#8482; by UtahHomeAndGarden.com</div>
+  <h1 class="document-title">Interior Painting &#8212; Field Data Collection</h1>
+  <p class="document-subtitle">Category K-02 | Utah License: S300 | Interior walls, ceilings, trim, doors, cabinets, and specialty finishes.</p>
+  <div class="doc-id-strip">
+    <div class="doc-id-item"><label>DOC ID</label>
+      <div class="helper-text">Your tracking number.</div>
+      <input type="text" data-field="doc_id" placeholder="UBS-K02-XXXX">
+    </div>
+    <div class="doc-id-item"><label>DATE</label>
+      <div class="helper-text">Date of on-site collection.</div>
+      <input type="date" data-field="doc_date">
+    </div>
+    <div class="doc-id-item"><label>COLLECTOR</label>
+      <div class="helper-text">Person collecting data on-site.</div>
+      <input type="text" data-field="collector_name" placeholder="Full name">
+    </div>
+  </div>
+</header>
+
+<div class="toolbar no-print">
+  <button class="tb" onclick="toggleHelpers()" id="helperBtn">Show Helpers</button>
+  <button class="tb" onclick="document.getElementById('loadInput').click()">Load File</button>
+  <input type="file" id="loadInput" accept=".ubsfield" style="display:none" onchange="loadFromFile(event)">
+  <button class="tb tb-save" onclick="openExport()">Save &amp; Export</button>
+  <button class="tb" onclick="clearAll()">Clear All</button>
+  <div class="progress-bar" id="progressBar"></div>
+  <span class="progress-text" id="progressText">0%</span>
+</div>
+
+<nav class="section-nav no-print">
+  <a href="#s01" title="Homeowner">1</a>
+  <a href="#s02" title="Property">2</a>
+  <a href="#s03" title="Utah Conditions">3</a>
+  <a href="#sA" title="Scope A: Prep">A</a>
+  <a href="#sB" title="Scope B: Walls">B</a>
+  <a href="#sC" title="Scope C: Trim">C</a>
+  <a href="#sD" title="Scope D: Specialty">D</a>
+  <a href="#sE" title="Scope E: Completion">E</a>
+  <a href="#s04" title="Responsibility">4</a>
+  <a href="#s05" title="Scope Clarity">5</a>
+  <a href="#s06" title="Compliance">6</a>
+  <a href="#s07" title="Bid Comparison">7</a>
+  <a href="#s08" title="Photos">8</a>
+  <a href="#s09" title="Notes">9</a>
+  <a href="#s10" title="Signatures">10</a>
+</nav>
+
+<div class="content-area">
+<div class="section-block" id="s01"><div class="section-header"><div class="section-number">1</div><h2 class="section-title">Homeowner &amp; Project Overview</h2></div>
+<div class="field-group"><div class="field-group-header">Homeowner Contact</div><div class="field-group-body"><div class="field-row"><div class="field-unit"><div class="field-label">Homeowner Name(s)</div><div class="helper-text">All owners or decision-makers for color and scope approvals.</div><textarea data-field="ho_name" placeholder="Full name(s)" rows="1" style="min-height:34px;overflow:hidden;"></textarea></div></div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Phone</div><div class="helper-text">Best number for access coordination and questions.</div><textarea data-field="ho_phone" placeholder="(801) 555-0000" rows="1" style="min-height:34px;overflow:hidden;"></textarea></div><div class="field-unit"><div class="field-label">Email</div><div class="helper-text">For sending color documentation and bid scope.</div><textarea data-field="ho_email" placeholder="email@example.com" rows="1" style="min-height:34px;overflow:hidden;"></textarea></div></div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Preferred Contact Method</div><div class="helper-text">How does the homeowner prefer to be reached?</div><select data-field="ho_contact"><option value="">-- Select --</option><option>Phone</option><option>Text</option><option>Email</option><option>No Preference</option></select></div></div>
+<div id="s01_contact_extras"></div><button class="add-item-btn" onclick="addItem('s01_contact_extras','Add Contact')"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add Contact</button>
+</div></div>
+<div class="field-group"><div class="field-group-header">Collector Credentials</div><div class="field-group-body"><div class="field-row"><div class="field-unit"><div class="field-label">Company Name</div><div class="helper-text">Company performing the field data collection.</div><textarea data-field="coll_company" placeholder="Company name" rows="1" style="min-height:34px;overflow:hidden;"></textarea></div></div>
+<div class="field-row"><div class="field-unit"><div class="field-label">DOPL License # (S300)</div><div class="helper-text">S300 Painting license required. Verify active status at dopl.utah.gov.</div><textarea data-field="coll_dopl" placeholder="S300-XXXXX" rows="1" style="min-height:34px;overflow:hidden;"></textarea></div><div class="field-unit"><div class="field-label">Role / Title</div><div class="helper-text">Estimator, project manager, field rep, etc.</div><textarea data-field="coll_role" placeholder="e.g. Estimator, Project Manager" rows="1" style="min-height:34px;overflow:hidden;"></textarea></div></div>
+<div id="s01_cred_extras"></div><button class="add-item-btn" onclick="addItem('s01_cred_extras','Add Credential')"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add Credential</button>
+</div></div>
+<div class="ai-note"><strong>&#129302; AI Processing Note:</strong> S300 license establishes contractor qualification. GPS and timestamp on save prove on-site data collection. Missing license flagged in bid scope header.</div>
+</div>
+<div class="section-block" id="s02"><div class="section-header"><div class="section-number">2</div><h2 class="section-title">Property &amp; Project Details</h2></div>
+<div class="field-group"><div class="field-group-header">Property Information</div><div class="field-group-body"><div class="field-row"><div class="field-unit"><div class="field-label">Property Address</div><div class="helper-text">Full street address for project identification.</div><textarea data-field="property_address" placeholder="Street address" rows="1" style="min-height:34px;overflow:hidden;"></textarea></div></div>
+<div class="field-row"><div class="field-unit"><div class="field-label">City / Zip</div><div class="helper-text">For jurisdiction, permit, and VOC regulation lookup.</div><textarea data-field="city_zip" placeholder="City, UT ZIP" rows="1" style="min-height:34px;overflow:hidden;"></textarea></div><div class="field-unit"><div class="field-label">County</div><div class="helper-text">Building department and local regulation reference.</div><select data-field="county"><option value="">-- Select --</option><option>Salt Lake</option><option>Utah</option><option>Davis</option><option>Weber</option><option>Cache</option><option>Washington</option><option>Iron</option><option>Summit</option><option>Wasatch</option><option>Tooele</option><option>Box Elder</option><option>Other</option></select></div></div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Year Built</div><div class="helper-text">Pre-1978: lead paint flag activates -- EPA RRP required before disturbing existing paint in living spaces. Interior lead paint is higher health risk than exterior due to dust in occupied space.</div><textarea data-field="year_built" placeholder="e.g. 1965" rows="1" style="min-height:34px;overflow:hidden;"></textarea></div><div class="field-unit"><div class="field-label">Home Occupied During Painting?</div><div class="helper-text">Occupied homes require more masking, daily cleanup, VOC management, and room sequencing to minimize disruption.</div><select data-field="occupied"><option value="">-- Select --</option><option>Yes -- fully occupied</option><option>Partially occupied (some rooms empty)</option><option>No -- vacant</option></select></div></div>
+<div id="s02_prop_extras"></div><button class="add-item-btn" onclick="addItem('s02_prop_extras','Add Property Detail')"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add Property Detail</button>
+</div></div>
+<div class="field-group"><div class="field-group-header">Painting Project Details</div><div class="field-group-body"><div class="field-row"><div class="field-unit"><div class="field-label">Project Type</div><div class="helper-text">Determines scope complexity, prep requirements, and number of colors.</div><select data-field="project_type"><option value="">-- Select --</option><option>Full Interior Repaint (all rooms)</option><option>Select Rooms (specify below)</option><option>New Construction (new drywall)</option><option>Cabinet Painting Only</option><option>Accent Walls and Specialty Only</option><option>Partial Repaint / Touch-Up</option></select></div><div class="field-unit"><div class="field-label">Number of Rooms</div><div class="helper-text">List each room or count. New construction and full repaints price differently than selective room work.</div><textarea data-field="num_rooms" placeholder="e.g. 6 rooms: kitchen, living, 3 bed, 2 bath" rows="1" style="min-height:34px;overflow:hidden;"></textarea></div></div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Ceiling Heights</div><div class="helper-text">Standard (8 ft) is priced differently than vaulted, cathedral, or two-story open areas. High ceilings require extension equipment.</div><select data-field="ceiling_heights"><option value="">-- Select --</option><option>Standard (8 ft throughout)</option><option>Mix of standard and vaulted</option><option>Vaulted / Cathedral (9-12 ft)</option><option>Two-story entry or great room (12+ ft)</option><option>All high ceilings</option></select></div><div class="field-unit"><div class="field-label">Number of Interior Doors</div><div class="helper-text">Each door adds significant labor especially if removed from hinges for best finish quality.</div><textarea data-field="num_doors" placeholder="e.g. 14 doors total" rows="1" style="min-height:34px;overflow:hidden;"></textarea></div></div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Paint Quality Level Requested</div><div class="helper-text">Premium paint (Sherwin-Williams Emerald, Benjamin Moore Aura, PPG Diamond) provides better coverage, durability, and touch-up ability. The cost difference per gallon is $20-40 but adds only $300-600 to a whole-house project while producing a noticeably better result that lasts years longer.</div><select data-field="paint_quality"><option value="">-- Select --</option><option>Premium (SW Emerald, BM Aura, PPG Diamond)</option><option>Professional Grade (SW Duration, BM Regal)</option><option>Contractor Grade (SW ProMar, standard lines)</option><option>Builder Grade (lowest cost)</option><option>Owner Selects / TBD</option></select></div><div class="field-unit"><div class="field-label">Number of Colors (approx.)</div><div class="helper-text">Multiple colors require more masking, more cut-in time, and more careful sequencing.</div><textarea data-field="num_colors" placeholder="e.g. 3 wall colors + white ceilings + white trim" rows="1" style="min-height:34px;overflow:hidden;"></textarea></div></div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Cabinet Painting Included?</div><div class="helper-text">Cabinet painting is a specialty within painting -- requires full degreasing, sanding, quality bonding primer, 2 coats cabinet-grade paint, and 2-4 weeks cure time. Price separately from wall painting.</div><select data-field="cabinets_included"><option value="">-- Select --</option><option>Yes -- full kitchen cabinet painting</option><option>Yes -- other cabinets (specify)</option><option>No</option><option>TBD</option></select></div><div class="field-unit"><div class="field-label">Budget Range</div><div class="helper-text">Calibrates paint quality recommendation and scope tier.</div><select data-field="budget_range"><option value="">-- Select --</option><option>Under $2K (1-2 rooms or accent)</option><option>$2K-$5K</option><option>$5K-$10K</option><option>$10K-$20K</option><option>$20K+</option></select></div></div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Surfaces to Be Painted</div><div class="helper-text">Check all that apply to this project -- each surface type has different prep and coating requirements.</div><textarea data-field="surfaces_list" placeholder="Walls, ceilings, trim/baseboards, doors, cabinet boxes, cabinet doors, crown molding, stairs/balusters, garage, specialty (list)" rows="2" style="min-height:60px;"></textarea></div></div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Current Wall Condition</div><div class="helper-text">Affects prep scope significantly. New drywall needs full prime. Existing in good condition may need only spot prime. Stains, smoke, or wallpaper dramatically change prep scope.</div><select data-field="wall_condition"><option value="">-- Select --</option><option>New drywall (never painted -- needs full prime)</option><option>Existing paint in good condition</option><option>Existing paint with minor damage/stains</option><option>Significant damage, stains, or smoke</option><option>Wallpaper present (removal may be separate scope)</option></select></div><div class="field-unit"><div class="field-label">Desired Start Window</div><div class="helper-text">Interior painting requires adequate ventilation and temperature control.</div><textarea data-field="start_window" placeholder="e.g. March 2026, ASAP, flexible" rows="1" style="min-height:34px;overflow:hidden;"></textarea></div></div>
+<div id="s02_proj_extras"></div><button class="add-item-btn" onclick="addItem('s02_proj_extras','Add Project Detail')"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add Project Detail</button>
+</div></div>
+<div class="ai-note"><strong>&#129302; AI Processing Note:</strong> Year built triggers lead paint flag (pre-1978). Project type and surface list drive scope tier. Cabinet painting flagged as specialty requiring separate scope. New drywall triggers mandatory prime coat language. Paint quality level drives product spec in bid scope output.</div>
+</div>
+<div class="section-block" id="s03"><div class="section-header"><div class="section-number">3</div><h2 class="section-title">Utah-Specific Site Conditions</h2></div>
+<div class="warn-note"><strong>&#9888; Utah Condition Note:</strong> Utah's dry climate causes paint to dry significantly faster than manufacturer open times suggest at sea level. This reduces the time a painter has to maintain a wet edge before the leading edge sets -- causing visible lap marks and brush marks. Experienced Utah painters adjust their technique, use Floetrol or similar additives when appropriate, and time room sections to maintain wet edges. This is a skill issue, not a paint issue. Always ask about a contractor's experience with Utah dry-climate painting.</div>
+<div class="field-group"><div class="field-group-header">Interior Climate and Application Conditions</div><div class="field-group-body"><div class="field-row"><div class="field-unit"><div class="field-label">Indoor Humidity Level (estimated)</div><div class="helper-text">Low humidity = faster dry time = higher lap mark risk. Winter heating drops indoor relative humidity in Utah homes to 10-20% -- significantly below the 40-50% where most paints are formulated to perform.</div><select data-field="indoor_humidity"><option value="">-- Select --</option><option>Very low (winter heating -- 10-20% RH)</option><option>Low (typical Utah interior -- 20-35% RH)</option><option>Normal (humidified space -- 35-50% RH)</option><option>High (bathroom, basement, near water feature)</option><option>Unknown</option></select></div><div class="field-unit"><div class="field-label">Season / Expected Conditions During Painting</div><div class="helper-text">Paint behavior changes significantly in Utah winter vs. summer interior conditions.</div><select data-field="season_painting"><option value="">-- Select --</option><option>Winter (heated space, very low humidity)</option><option>Spring / Fall (moderate conditions)</option><option>Summer (AC, moderate)</option><option>Unknown / flexible timeline</option></select></div></div>
+<div class="field-row"><div class="field-unit"><div class="field-label">New Drywall Present?</div><div class="helper-text">New drywall MUST be primed before paint. Drywall joint compound absorbs paint differently than the paper face, creating visible flashing (shiny patches at joints). Skipping primer is the most common shortcut in new construction painting.</div><select data-field="new_drywall"><option value="">-- Select --</option><option>Yes -- all new drywall (full prime required)</option><option>Partial -- some new drywall or patches</option><option>No -- all existing painted surfaces</option></select></div><div class="field-unit"><div class="field-label">Existing Paint Condition</div><div class="helper-text">Drives prep scope. Peeling paint requires scraping and priming before any new paint. Smoke and stain damage requires shellac or oil-based stain blocker -- latex paint will not cover heavy stains.</div><select data-field="existing_paint_condition"><option value="">-- Select --</option><option>Good -- clean, sound, minimal damage</option><option>Minor issues -- small stains, dents, nail holes</option><option>Moderate -- multiple stains, peeling areas</option><option>Significant -- smoke, water damage, heavy staining</option><option>Unknown</option></select></div></div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Smoke Odor or Pet Odor Requiring Sealer?</div><div class="helper-text">Heavy smoke odor requires full-coverage shellac-based sealer (Zinsser BIN or equivalent) on all affected surfaces before any paint. Latex paint will not seal smoke odor -- it will bleed through. This is a significant additional cost and scope item.</div><select data-field="odor_sealer"><option value="">-- Select --</option><option>Yes -- heavy smoke odor present</option><option>Yes -- pet odor present</option><option>Possibly -- needs assessment</option><option>No</option><option>Unknown</option></select></div><div class="field-unit"><div class="field-label">Water Stain History (roof leak, pipe burst, ceiling stain)?</div><div class="helper-text">Water stains must be sealed with oil-based or shellac-based stain blocker before painting -- they will bleed through any number of coats of latex paint without proper blocking.</div><select data-field="water_stains"><option value="">-- Select --</option><option>Yes -- visible water stains (location noted below)</option><option>Possible -- needs assessment</option><option>No</option><option>Unknown</option></select></div></div>
+<div id="s03_climate_extras"></div><button class="add-item-btn" onclick="addItem('s03_climate_extras','Add Climate Note')"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add Climate Note</button>
+</div></div>
+<div class="field-group"><div class="field-group-header">Specific Surface Conditions</div><div class="field-group-body"><div class="field-row"><div class="field-unit"><div class="field-label">Lead Paint Suspected? (Pre-1978 Home)</div><div class="helper-text">Interior lead paint is a higher health risk than exterior due to dust in living spaces. EPA RRP certification required for disturbing paint in pre-1978 homes. Violation fines exceed $37,500 per occurrence.</div><select data-field="lead_paint"><option value="">-- Select --</option><option>Yes -- pre-1978 home, lead suspected</option><option>Pre-1978 but tested negative</option><option>Post-1978, no lead concern</option><option>Unknown</option></select></div><div class="field-unit"><div class="field-label">Nail Pop and Screw Pop Issues?</div><div class="helper-text">Nail and screw pops are common in Utah new construction and older homes due to truss uplift and lumber drying. Each pop must be set, filled with two coats of compound, and primed before painting.</div><select data-field="nail_pops"><option value="">-- Select --</option><option>Yes -- significant nail/screw pops present</option><option>Minor -- a few pops</option><option>No</option><option>Unknown</option></select></div></div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Ceiling Crack History (truss uplift)?</div><div class="helper-text">Truss uplift is common in Utah homes -- dry lumber shrinks in winter heating causing ceiling-to-wall cracks at interior walls. These cracks return after painting unless the truss uplift issue is addressed. Disclosure is important -- repainting will not permanently fix truss uplift cracks.</div><select data-field="ceiling_cracks"><option value="">-- Select --</option><option>Yes -- visible truss uplift cracks at ceiling-wall junction</option><option>Minor hairline cracks</option><option>No</option><option>Unknown</option></select></div><div class="field-unit"><div class="field-label">Popcorn / Textured Ceiling?</div><div class="helper-text">Popcorn ceilings paint differently -- heavy nap roller, flat paint, no spray (dislodges texture). Pre-1978 popcorn ceilings may contain asbestos -- painting without disturbing is generally safe, but any scraping or removal requires testing first.</div><select data-field="popcorn_ceiling"><option value="">-- Select --</option><option>Yes -- popcorn ceiling (painting only, no removal)</option><option>Textured (knockdown, orange peel, skip trowel)</option><option>Smooth flat ceiling</option><option>Mix of ceiling types</option></select></div></div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Radon Mitigation System Present?</div><div class="helper-text">Radon mitigation systems in Utah are common. Painting around PVC pipes in mechanical areas -- typically fine. Note any special routing requirements.</div><select data-field="radon_system"><option value="">-- Select --</option><option>Yes -- radon mitigation pipes present</option><option>No</option><option>Unknown</option></select></div><div class="field-unit"><div class="field-label">HOA Interior Restrictions?</div><div class="helper-text">Rare, but some Utah condos and HOA-governed units have restrictions on paint colors or finishes in shared-wall areas.</div><textarea data-field="hoa_notes" placeholder="HOA name, any color or finish restrictions, notes" rows="1" style="min-height:34px;overflow:hidden;"></textarea></div></div>
+<div id="s03_surface_extras"></div><button class="add-item-btn" onclick="addItem('s03_surface_extras','Add Surface Condition Note')"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add Surface Condition Note</button>
+</div></div>
+<div class="ai-note"><strong>&#129302; AI Processing Note:</strong> Lead paint flag activates EPA RRP language. Smoke odor sealer is a mandatory scope item when present. New drywall triggers full prime coat language. Truss uplift cracks trigger disclosure language. Water stains trigger stain-block requirement.</div>
+</div>
+<div class="section-block" id="sA"><div class="section-header"><div class="section-number">A</div><h2 class="section-title">Scope A &mdash; Preparation</h2></div>
+<div class="warn-note"><strong>&#9888; Utah Condition Note:</strong> Proper prep prevents 90% of interior paint failures. The quality of a paint job is determined by the quality of the prep, not the quality of the paint. Every unchecked item is explicitly excluded from the bid scope. Cutting corners on prep produces a paint job that shows brush marks, roller stipple, lap marks, and stains bleeding through within months.</div>
+<div class="ai-note"><strong>&#129302; AI Processing Note:</strong> Prep scope items drive the majority of labor cost and quality outcome. Items not checked here are explicitly excluded. Furniture and floor protection responsibility must be clearly assigned. If lead paint flag is active (pre-1978), stain-block priming and surface disturbance items require EPA RRP certified renovator on crew.</div>
+<div class="field-group"><div class="field-group-header">A. Preparation &mdash; Scope Items</div><div class="field-group-body"><div class="table-scroll"><table class="scope-table"><thead><tr><th style="width:34px;">&#10003;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead><tbody><tr><td><input type="checkbox" data-field="sa_0_chk"></td><td>Move and cover furniture (who is responsible -- contractor or owner?)</td><td><textarea data-field="sa_0_note" placeholder="Furniture protection responsibility clearly assigned. Heavy items such as pianos, large sofas, beds: owner typically responsible. Drop cloths or plastic on all covered pieces. Note any items to be moved completely out of room." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_1_chk"></td><td>Cover all floors with drop cloths (canvas preferred -- plastic is slippery hazard)</td><td><textarea data-field="sa_1_note" placeholder="Canvas drop cloths on all hard floors and carpet. Plastic is a slip-and-fall hazard and should not be used as the walking surface. Plastic may be used under canvas as additional protection on light carpet." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_2_chk"></td><td>Remove switch plates and outlet covers (or mask -- specify method)</td><td><textarea data-field="sa_2_note" placeholder="Removal is preferred for cleanest result. Masking is faster but prone to paint bleed. If removing: organize hardware by room for reinstallation. Check for GFCI and USB outlets that may need extra care." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_3_chk"></td><td>Remove or mask door hardware (knobs, hinges, strike plates, locks)</td><td><textarea data-field="sa_3_note" placeholder="Hardware removal produces the cleanest finish on doors and frames. Masking hardware is acceptable for standard work but will show some bleed on close inspection. Specify which method is included." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_4_chk"></td><td>Fill nail holes, picture hooks, and small dents (spackle or lightweight compound)</td><td><textarea data-field="sa_4_note" placeholder="All nail holes and small dents filled and sanded smooth. Touch-up prime over all filled areas before painting. Count of fill points affects labor estimate on textured or dark-over-light scenarios." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_5_chk"></td><td>Patch larger wall damage (drywall repair: tape, mud, sand, feather)</td><td><textarea data-field="sa_5_note" placeholder="Larger holes (over 1/2 inch diameter), damaged corners, and cracked joints require proper drywall tape-and-mud repair, not just spackle. Number and size of repair areas must be noted for accurate pricing." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_6_chk"></td><td>Caulk gaps between trim and walls, at inside corners, and around door frames</td><td><textarea data-field="sa_6_note" placeholder="Paintable caulk (Alex Plus or similar) at all trim-to-wall transitions and inside wall corners. Caulking before painting produces a clean, seamless appearance. Verify caulk is fully cured before painting." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_7_chk"></td><td>Sand glossy surfaces for adhesion (degloss before painting semi-gloss or enamel)</td><td><textarea data-field="sa_7_note" placeholder="Any existing semi-gloss or gloss paint surfaces must be sanded or chemically deglossed before new paint for adhesion. Skipping this step causes peeling within months on trim and cabinets." rows="6" style="min-height:132px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_8_chk"></td><td>Clean walls, ceilings, and trim (dust, grease, smoke residue, soap scum)</td><td><textarea data-field="sa_8_note" placeholder="Grease in kitchen and smoke in any room must be cleaned with TSP or equivalent degreaser before painting. Paint will not adhere to grease or soap film. Bathroom and kitchen surfaces particularly important." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_9_chk"></td><td>Spot-prime all stains (water stains, smoke, tannin bleed, marker, pet urine)</td><td><textarea data-field="sa_9_note" placeholder="Water stains and smoke require oil-based or shellac-based spot primer (Zinsser BIN, Zinsser Bulls Eye 1-2-3, or Kilz Original). Latex paint over unprimed stains will bleed through regardless of number of coats." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_10_chk"></td><td>Full prime coat (new drywall, dramatic color change, stain or smoke coverage)</td><td><textarea data-field="sa_10_note" placeholder="New drywall requires PVA drywall primer (not standard paint). Dramatic color changes (dark to light or vice versa) benefit from full prime in a color closer to the finish coat. Smoke-affected rooms need shellac-based full prime." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_11_chk"></td><td>Tape and mask all ceiling lines, trim edges, and adjacent surfaces (or specify cut-freehand)</td><td><textarea data-field="sa_11_note" placeholder="Taping and masking adds time but produces crisp lines for most painters. Some experienced painters cut freehand (faster, can be just as clean). Specify which method is included and quality standard expected." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_12_chk"></td><td>Lead paint testing and EPA RRP compliance (pre-1978 homes only)</td><td><textarea data-field="sa_12_note" placeholder="Year built, test method (XRF or wet wipe), EPA RRP certified renovator on crew, waste disposal procedures, documentation requirements. Required by federal law before disturbing lead paint." rows="6" style="min-height:132px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+</tbody></table></div><div id="scope_a_extras"></div><button class="add-item-btn" onclick="addScopeRow('scope_a_extras')"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add Scope Item</button>
+</div></div>
+</div>
+<div class="section-block" id="sB"><div class="section-header"><div class="section-number">B</div><h2 class="section-title">Scope B &mdash; Painting: Walls &amp; Ceilings</h2></div>
+<div class="ai-note"><strong>&#129302; AI Processing Note:</strong> Wall and ceiling scope must specify brand, product line, sheen, and coat count per room. "Two coats of good paint" is not a specification -- it is an invitation for disputes. Closets and garages are frequently excluded by painters as a cost-saving measure -- they must be explicitly called out as included or excluded. New construction painting requires primer plus two coats minimum on new drywall.</div>
+<div class="field-group"><div class="field-group-header">B. Walls &amp; Ceilings &mdash; Scope Items</div><div class="field-group-body"><div class="table-scroll"><table class="scope-table"><thead><tr><th style="width:34px;">&#10003;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead><tbody><tr><td><input type="checkbox" data-field="sb_0_chk"></td><td>Ceiling paint: flat or ultra-flat, brand and product specified, coat count per room</td><td><textarea data-field="sb_0_note" placeholder="Ultra-flat ceiling paint hides texture and imperfections best. Specify brand (SW Cashmere Flat, BM Waterborne Ceiling, PPG). Typically 1-2 coats. Vaulted and two-story ceilings add significant labor." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_1_chk"></td><td>Wall paint: brand, product line, sheen level, and color specified per room</td><td><textarea data-field="sb_1_note" placeholder="Brand and product line must be specified -- not just color. Examples: SW Emerald Eggshell, BM Regal Select Satin, PPG Diamond Eggshell. Each product has different coverage, washability, and application characteristics." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_2_chk"></td><td>Minimum 2 coats of wall paint (new drywall requires primer plus 2 coats minimum)</td><td><textarea data-field="sb_2_note" placeholder="Two coats minimum is industry standard for acceptable coverage and durability. New drywall primed with PVA primer still needs 2 finish coats. One coat is never acceptable as a final specification." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_3_chk"></td><td>Cut-in at ceiling line, trim, and all corners (brush work before rolling)</td><td><textarea data-field="sb_3_note" placeholder="Cut-in quality determines the visual quality of the job. Crisp, straight cut lines at ceiling and trim are the signature of a skilled painter. Specify freehand cut or tape-and-paint." rows="6" style="min-height:132px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_4_chk"></td><td>Roll walls with appropriate nap roller (3/8 in smooth, 1/2 in light texture, 3/4 in heavy texture)</td><td><textarea data-field="sb_4_note" placeholder="Roller nap selection must match wall texture. Wrong nap leaves stipple pattern or misses valleys. Specify nap thickness for each surface type in this project." rows="6" style="min-height:132px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_5_chk"></td><td>Accent wall(s): color, location, and extra cut-in work specified</td><td><textarea data-field="sb_5_note" placeholder="Each accent wall adds cut-in labor at all four edges and ceiling line. Specify room, wall location (north, south, east, west wall), accent color, and whether it butts a different-colored adjacent wall." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_6_chk"></td><td>Second coat after proper dry time (do not recoat before manufacturer-specified minimum dry time)</td><td><textarea data-field="sb_6_note" placeholder="Recoating before proper dry time causes peeling, wrinkling, and poor adhesion. In Utah dry climate, paint surfaces faster than it cures -- surface dry does not mean recoat-ready. Manufacturer minimum recoat time must be followed." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_7_chk"></td><td>Closet interiors (frequently excluded by painters -- specify explicitly if included)</td><td><textarea data-field="sb_7_note" placeholder="Closet interiors are labor-intensive relative to area due to low light, small space, and shelving obstacles. Many painters exclude them. Specify included, excluded, or excluded except rod-and-shelf painting." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_8_chk"></td><td>Garage interior (if included -- moisture-resistant paint or masonry sealer on concrete block)</td><td><textarea data-field="sb_8_note" placeholder="Garage walls are often drywall or concrete block. Specify if included, and note any masonry sealing or moisture-resistant paint requirement for concrete walls. Garage ceiling height and finish requirement." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_9_chk"></td><td>Nail pop and screw pop filling throughout (common in Utah new construction and older homes)</td><td><textarea data-field="sb_9_note" placeholder="Drive pops slightly below surface, apply two coats of lightweight compound, sand smooth, spot prime, paint. Common throughout Utah homes due to truss uplift and wood drying. Count affects labor significantly." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_10_chk"></td><td>Drywall seam and imperfection touch-up (visible after primer -- address before finish coat)</td><td><textarea data-field="sb_10_note" placeholder="Primer reveals seams, tool marks, and skimming imperfections that were invisible on raw drywall. Contractor must address these before final coats. Common in new construction -- should be included in scope." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_11_chk"></td><td>Textured wall repair to match existing (match texture type and application method before painting)</td><td><textarea data-field="sb_11_note" placeholder="Matching existing texture (knockdown, orange peel, skip trowel, hand texture) requires skill and the right tools. Non-matched texture is visible from across the room. Specify texture match requirement." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_12_chk"></td><td>Ceiling crack repair (truss uplift cracks at interior wall-to-ceiling junction)</td><td><textarea data-field="sb_12_note" placeholder="Truss uplift cracks are seasonal and will likely return. Fill with flexible paintable caulk rather than joint compound for better long-term performance. Disclose crack return risk to homeowner." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_13_chk"></td><td>Wallpaper removal and wall prep before painting (if applicable -- separate scope often)</td><td><textarea data-field="sb_13_note" placeholder="Wallpaper removal is labor-intensive and unpredictable -- can damage drywall face paper. Typically priced separately. After removal, walls almost always need skim coat or heavy-nap primer-sealer before painting." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_14_chk"></td><td>Lead paint testing and disturbance documentation (pre-1978 -- if any sanding or scraping)</td><td><textarea data-field="sb_14_note" placeholder="Any sanding, scraping, or disturbance of existing paint in pre-1978 homes requires lead testing first. EPA RRP documentation required if lead positive. Specify test results if known." rows="6" style="min-height:132px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+</tbody></table></div><div id="scope_b_extras"></div><button class="add-item-btn" onclick="addScopeRow('scope_b_extras')"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add Scope Item</button>
+</div></div>
+</div>
+<div class="section-block" id="sC"><div class="section-header"><div class="section-number">C</div><h2 class="section-title">Scope C &mdash; Painting: Trim, Doors &amp; Cabinets</h2></div>
+<div class="ai-note"><strong>&#129302; AI Processing Note:</strong> Trim and door painting is the most labor-intensive part of interior painting relative to coverage area. Cabinet painting is a full specialty requiring degreasing, deglazing, quality bonding primer, cabinet-grade paint, and 2-4 week cure time before heavy use. Shortcuts at any step in cabinet painting produce chipping, peeling, and sticky doors within months.</div>
+<div class="field-group"><div class="field-group-header">C. Trim, Doors &amp; Cabinets &mdash; Scope Items</div><div class="field-group-body"><div class="table-scroll"><table class="scope-table"><thead><tr><th style="width:34px;">&#10003;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead><tbody><tr><td><input type="checkbox" data-field="sc_0_chk"></td><td>Trim and baseboard painting (prep: clean, lightly sand, prime if bare wood, 2 coats semi-gloss)</td><td><textarea data-field="sc_0_note" placeholder="Semi-gloss or gloss on all trim is standard for washability. Clean all trim surfaces first -- hand oils and dust prevent adhesion. Prime any bare wood before semi-gloss -- semi-gloss shows every imperfection, so prep quality matters most here." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_1_chk"></td><td>Door painting: specify remove-from-hinges (best finish) or paint in place (faster)</td><td><textarea data-field="sc_1_note" placeholder="Removing doors for horizontal painting produces the best finish -- gravity prevents sags and brush marks. Painting in place is faster but requires more skill to avoid sags. Specify which method. Hollow-core doors are lighter; solid-core doors are heavy." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_2_chk"></td><td>Door frames and jambs: all sides including the door stop profile</td><td><textarea data-field="sc_2_note" placeholder="Door frames include the jamb (vertical), head jamb (horizontal top), door stop molding (the profile the door closes against), and the cased opening trim. Each surface needs separate cut-in work. Count total door frames." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_3_chk"></td><td>Window frames and sills: prime any bare wood, 2 coats semi-gloss or satin</td><td><textarea data-field="sc_3_note" placeholder="Window sills are high-wear and need semi-gloss minimum for durability. UV exposure on south-facing windows accelerates finish wear. Note aluminum or vinyl windows that should not be painted." rows="6" style="min-height:132px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_4_chk"></td><td>Crown molding: cut-in on both edges (ceiling and wall), brush only</td><td><textarea data-field="sc_4_note" placeholder="Crown molding requires two cut-in lines per run (ceiling edge and wall edge) plus coverage of the face. Complex crown profiles require brush work only -- no rolling. Count linear feet of crown." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_5_chk"></td><td>Stair railings and balusters (labor-intensive -- price separately)</td><td><textarea data-field="sc_5_note" placeholder="Stair railings and balusters are among the most labor-intensive painting items per coverage area due to complex shapes, multiple surfaces, and brush-only application. Count balusters. Specify stain versus paint." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_6_chk"></td><td>Cabinet painting: full scope (clean/degrease, sand/degloss, prime, 2 coats, topcoat)</td><td><textarea data-field="sc_6_note" placeholder="Full cabinet scope: TSP degreasing of all surfaces, scuff sand or liquid deglosser, quality bonding primer (shellac-based or waterborne bonding), 2 coats cabinet-grade enamel (BM Advance, SW ProClassic), and optional clear topcoat for durability. Cure time 2-4 weeks before hard use." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_7_chk"></td><td>Cabinet doors removed and spray-painted (best finish quality)</td><td><textarea data-field="sc_7_note" placeholder="Spray finishing on removed doors produces a factory-smooth result free of brush marks. Requires spray setup, spray booth or protected spray area, and hanging space for doors during cure. Specify if spray vs. brush-and-roll." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_8_chk"></td><td>Cabinet boxes painted in place (brush and small foam roller)</td><td><textarea data-field="sc_8_note" placeholder="Cabinet boxes (frames, interiors, and sides) painted in place with brush and small foam roller. Interior faces of cabinet boxes are visible when doors are open -- finish quality matters. Specify if box interiors are included." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_9_chk"></td><td>Specialty items: built-in shelving, fireplace mantle, beams, coffered ceiling details</td><td><textarea data-field="sc_9_note" placeholder="Built-ins and mantles are high-visibility, labor-intensive items. Beams require rolling all four faces. Coffered ceiling details require careful cut-in on every reveal. Specify each item and finish quality expected." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_10_chk"></td><td>Two-story entry or stairwell painting (scaffolding, extension equipment, or pump jack required)</td><td><textarea data-field="sc_10_note" placeholder="Two-story entries and stairwells require scaffolding, a multi-position ladder (Little Giant type), or pump jack for safe access. Ceiling height, stair angle, and access constraints affect both safety and labor significantly." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_11_chk"></td><td>Laundry room (moisture-resistant paint recommended on walls and ceiling)</td><td><textarea data-field="sc_11_note" placeholder="Laundry rooms have elevated humidity. Specify moisture-resistant paint (not necessarily mildew-resistant -- those are for wet areas). Ceiling should be flat moisture-resistant. Walls satin or semi-gloss for cleaning." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_12_chk"></td><td>Bathroom ceilings (mildew-resistant paint required -- flat or low-sheen)</td><td><textarea data-field="sc_12_note" placeholder="Bathroom ceilings need mildew-resistant flat paint or low-sheen ceiling paint. Standard flat ceiling paint in a bathroom will mildew. Specify brand (SW Emerald Interior with mildew resistance, BM Aura Bath and Spa, or equivalent)." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_13_chk"></td><td>Pantry and storage room interiors (often excluded -- specify)</td><td><textarea data-field="sc_13_note" placeholder="Pantries and storage rooms are frequently excluded from painting scope. Specify explicitly if included or excluded. Pantry shelving may need to be emptied or removed for painting -- owner responsibility." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_14_chk"></td><td>Unfinished basement (sealing or painting concrete walls or floor)</td><td><textarea data-field="sc_14_note" placeholder="Concrete masonry requires masonry-specific primer and paint. Specify Drylok or equivalent masonry waterproofing paint if moisture is an issue. Standard interior paint on bare concrete will peel." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_15_chk"></td><td>Utility and mechanical room (if included -- note any asbestos pipe insulation present)</td><td><textarea data-field="sc_15_note" placeholder="Mechanical rooms may have asbestos insulation on older pipes. Do not disturb. Note any suspected asbestos materials for homeowner awareness. Specify if painting mechanical room walls and ceiling is included." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+</tbody></table></div><div id="scope_c_extras"></div><button class="add-item-btn" onclick="addScopeRow('scope_c_extras')"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add Scope Item</button>
+</div></div>
+</div>
+<div class="section-block" id="sD"><div class="section-header"><div class="section-number">D</div><h2 class="section-title">Scope D &mdash; Specialty Finishes (if applicable)</h2></div>
+<div class="ai-note"><strong>&#129302; AI Processing Note:</strong> Specialty finishes require separate pricing from standard painting. Each technique requires specific materials, tools, and skills. Not all specialty finishes can be exactly matched or repaired later -- disclose this to homeowners.</div>
+<div class="field-group"><div class="field-group-header">D. Specialty Finishes &mdash; Scope Items</div><div class="field-group-body"><div class="table-scroll"><table class="scope-table"><thead><tr><th style="width:34px;">&#10003;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead><tbody><tr><td><input type="checkbox" data-field="sd_0_chk"></td><td>Limewash finish (European Lime, Portola, or similar -- one-of-a-kind look)</td><td><textarea data-field="sd_0_note" placeholder="Limewash produces a layered, textured, organic appearance. European Lime, Portola Paints Roman Clay, and similar products each have different application techniques. Cannot be precisely color-matched or spot-repaired -- the variation is the aesthetic." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_1_chk"></td><td>Venetian plaster (multi-layer trowel application -- skilled applicator required)</td><td><textarea data-field="sd_1_note" placeholder="True Venetian plaster (polished lime plaster) or faux Venetian (acrylic) requires a highly skilled applicator. Layer count, burnishing technique, and finishing method all affect appearance. Price and time significantly higher than standard painting." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_2_chk"></td><td>Color wash or faux glaze technique (semi-transparent layered effect)</td><td><textarea data-field="sd_2_note" placeholder="Color wash and faux glazing techniques vary widely. Specify technique, base color, and glaze color. Requires skilled applicator. Not repairable with a straight touch-up -- blending required." rows="6" style="min-height:132px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_3_chk"></td><td>Chalkboard paint wall (flat matte black or custom color)</td><td><textarea data-field="sd_3_note" placeholder="Chalkboard paint requires proper prep (smooth surface), 2+ coats, and proper seasoning before first use (rub entire surface with chalk side, erase). Specify wall location and color." rows="6" style="min-height:132px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_4_chk"></td><td>Magnetic paint (under regular finish paint for functionality)</td><td><textarea data-field="sd_4_note" placeholder="Magnetic paint requires multiple coats for adequate magnetic pull (typically 3-5 coats). Applied as a base coat under regular finish paint. Reduce-to-minimum sheen for best magnetic performance. Specify wall location and finish coat." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_5_chk"></td><td>Accent wall wallpaper installation (may be separate trade scope)</td><td><textarea data-field="sd_5_note" placeholder="Wallpaper installation is typically a separate trade from painting. Specify if included or if separate contractor. Note wall prep required: smooth, primed surface required for most wallpaper types." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_6_chk"></td><td>Epoxy garage floor coating (if included in painting scope)</td><td><textarea data-field="sd_6_note" placeholder="Epoxy floor coating requires thorough concrete prep (acid etch or diamond grind), moisture testing, and specific product application in two-stage system. Temperature and humidity requirements are strict. Specify product (Rust-Oleum EpoxyShield, Sherwin-Williams ArmorSeal, or similar)." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_7_chk"></td><td>Basement floor paint or masonry sealer</td><td><textarea data-field="sd_7_note" placeholder="Concrete floor paint requires clean, dry, etched concrete. Drylok or masonry paint for moisture control. Specify square footage, condition of existing concrete, and moisture history." rows="6" style="min-height:132px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_8_chk"></td><td>Textured ceiling painting (stipple roller, spray-skip, or knockdown technique)</td><td><textarea data-field="sd_8_note" placeholder="Textured ceiling application (adding new texture) requires spray equipment or specific rollers. Specify texture type, application area, and whether texture is new or refreshing existing." rows="6" style="min-height:132px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_9_chk"></td><td>Popcorn ceiling painting without removal (flat paint, very heavy nap roller, no spraying)</td><td><textarea data-field="sd_9_note" placeholder="Popcorn ceiling painting requires flat paint and a thick nap roller -- spray or brush will dislodge the texture. Note: pre-1978 popcorn ceilings may contain asbestos -- painting without disturbing is generally safe; removal requires testing." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_10_chk"></td><td>Metal railing painting (primer for metal required, then finish coat)</td><td><textarea data-field="sd_10_note" placeholder="Metal railings require specific metal primer (Rust-Oleum Clean Metal Primer or equivalent) before finish coat. Wire brush any rust first. Specify interior railing type and finish color." rows="6" style="min-height:132px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_11_chk"></td><td>Brick or stone fireplace painting (masonry primer required, all mortar joints and faces)</td><td><textarea data-field="sd_11_note" placeholder="Painted brick requires masonry primer and 2 coats masonry-compatible finish. Once painted, brick cannot easily be returned to natural appearance. Confirm homeowner decision is final. Specify product and color." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+</tbody></table></div><div id="scope_d_extras"></div><button class="add-item-btn" onclick="addScopeRow('scope_d_extras')"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add Scope Item</button>
+</div></div>
+</div>
+<div class="section-block" id="sE"><div class="section-header"><div class="section-number">E</div><h2 class="section-title">Scope E &mdash; Completion</h2></div>
+<div class="ai-note"><strong>&#129302; AI Processing Note:</strong> Completion items define the handoff quality standard. Raking light inspection catches every drip, roller mark, and thin spot -- it is the standard a homeowner will use when they first move furniture back. Color documentation is essential for future touch-ups. Touch-up paint labeled by room prevents mismatched touch-up years later.</div>
+<div class="field-group"><div class="field-group-header">E. Completion &mdash; Scope Items</div><div class="field-group-body"><div class="table-scroll"><table class="scope-table"><thead><tr><th style="width:34px;">&#10003;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead><tbody><tr><td><input type="checkbox" data-field="se_0_chk"></td><td>Touch-up inspection: cut lines, drips, thin spots, roller marks (in raking light)</td><td><textarea data-field="se_0_note" placeholder="Raking light inspection in every room -- position a lamp at a low angle to the wall and inspect for roller stipple, brush marks, drips, and thin areas. All deficiencies corrected before final walkthrough." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_1_chk"></td><td>Remove tape carefully while paint is still slightly tacky (prevents paint peeling off with tape)</td><td><textarea data-field="se_1_note" placeholder="Tape removed at 45-degree angle toward painted surface while paint is still slightly tacky (not fully cured). Fully cured paint peels away from the wall with the tape, leaving a ragged edge." rows="6" style="min-height:132px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_2_chk"></td><td>Reinstall all switch plates, outlet covers, and light fixture hardware</td><td><textarea data-field="se_2_note" placeholder="All hardware reinstalled and function verified. GFCI outlets tested. Light fixtures reconnected. Any hardware not reinstalled clearly communicated to homeowner with reason." rows="6" style="min-height:132px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_3_chk"></td><td>Move furniture back to original position (if contractor moved it)</td><td><textarea data-field="se_3_note" placeholder="Furniture returned to pre-painting position. Any items the contractor declined to move due to weight or fragility clearly communicated before project start." rows="6" style="min-height:132px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_4_chk"></td><td>Floor cleanup: inspect for paint drips and any canvas bleed-through</td><td><textarea data-field="se_4_note" placeholder="Remove all drop cloths and inspect floors for drips. Canvas drop cloths can absorb and transfer wet paint if walked through -- inspect for footprint patterns. Any floor paint addressed immediately." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_5_chk"></td><td>Leftover paint labeled by room and left with homeowner (for future touch-ups)</td><td><textarea data-field="se_5_note" placeholder="Label each can: room name, wall/trim/ceiling, brand, product, color code, sheen, date applied. Small cans or sample pots organized for easy identification. This prevents using wrong-sheen or wrong-color paint for touch-ups." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_6_chk"></td><td>Full color documentation provided: brand, product line, color code, sheen, coats per room</td><td><textarea data-field="se_6_note" placeholder="Written color sheet documenting every surface painted: room, surface type (wall/ceiling/trim), paint brand, product line, color name and code, sheen level, number of coats. Homeowner receives paper and digital copy." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_7_chk"></td><td>Final walkthrough with homeowner (all rooms, all surfaces reviewed together)</td><td><textarea data-field="se_7_note" placeholder="Homeowner present for walkthrough. All rooms reviewed together. Punch list documented in writing. All items resolved before final payment. Touch-up work scheduled if needed." rows="6" style="min-height:132px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_8_chk"></td><td>Warranty documentation provided (workmanship duration and terms)</td><td><textarea data-field="se_8_note" placeholder="Written warranty specifying coverage period, what is covered (application defects such as peeling, cracking, loss of adhesion), and what is excluded (normal wear, impact damage, moisture intrusion from other sources)." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_9_chk"></td><td>Final raking light inspection in every painted room</td><td><textarea data-field="se_9_note" placeholder="Systematic raking light inspection before walkthrough -- not just eyeballing. Set up a bright lamp at low angle in each room and walk the perimeter. Document any deficiencies found and corrected." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_10_chk"></td><td>Touch-up paint organized by room and clearly labeled</td><td><textarea data-field="se_10_note" placeholder="Touch-up paint organized in a single location (bag, box, or labeled shelf area). Each container labeled with room, surface, color, sheen, and brand. Includes instructions on how to spot-touch-up without creating sheen mismatch." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_11_chk"></td><td>Switch plate and outlet cover reinstallation verified (all locations confirmed)</td><td><textarea data-field="se_11_note" placeholder="Confirm all switch plates and outlet covers reinstalled. Check each room against pre-painting photo or count. Note any damaged or missing covers that homeowner needs to replace." rows="6" style="min-height:132px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_12_chk"></td><td>Door hardware reinstallation and door function verified (swing, latch, lock)</td><td><textarea data-field="se_12_note" placeholder="All door hardware reinstalled. Doors hung correctly (not dragging). Latches engaging. Locks functioning. Any doors removed for painting rehung and aligned. Note any pre-existing door issues that are not painting-related." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_13_chk"></td><td>Floor protection removed and floors inspected for any paint contamination</td><td><textarea data-field="se_13_note" placeholder="All drop cloths removed. Floors inspected systematically. Any dried paint drips on hard floor gently removed with appropriate solvent or scraper. Carpet inspected for any latex transfer." rows="6" style="min-height:132px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="se_14_chk"></td><td>Cabinet door rehang and alignment check (if cabinet painting scope)</td><td><textarea data-field="se_14_note" placeholder="Cabinet doors rehung after full paint cure (minimum 24-48 hours before hanging, 2-4 weeks before heavy use). Hinge alignment verified. Doors not sticking, dragging, or misaligned. Soft-close hardware reinstalled and adjusted." rows="7" style="min-height:154px;resize:vertical;overflow:auto;border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:5px 6px;font-size:12px;background:transparent;width:100%;"></textarea></td></tr>
+</tbody></table></div><div id="scope_e_extras"></div><button class="add-item-btn" onclick="addScopeRow('scope_e_extras')"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add Scope Item</button>
+</div></div>
+</div>
+<div class="section-block" id="s04"><div class="section-header"><div class="section-number">4</div><h2 class="section-title">Responsibility Allocation Matrix</h2></div>
+<div class="field-group"><div class="field-group-header">Who Is Responsible?</div><div class="field-group-body"><div class="table-scroll"><table class="resp-table"><thead><tr><th>Responsibility Item</th><th>Contractor</th><th>Owner</th><th>Shared</th></tr></thead><tbody><tr><td>Color selection (paint samples, large sample patches on walls recommended before committing)</td><td><input type="radio" name="resp_0" value="contractor"></td><td><input type="radio" name="resp_0" value="owner"></td><td><input type="radio" name="resp_0" value="shared"></td></tr>
+<tr><td>Sheen selection per room (flat vs. eggshell vs. satin vs. semi-gloss decisions)</td><td><input type="radio" name="resp_1" value="contractor"></td><td><input type="radio" name="resp_1" value="owner"></td><td><input type="radio" name="resp_1" value="shared"></td></tr>
+<tr><td>Paint brand and quality level preference (premium vs. contractor vs. builder grade)</td><td><input type="radio" name="resp_2" value="contractor"></td><td><input type="radio" name="resp_2" value="owner"></td><td><input type="radio" name="resp_2" value="shared"></td></tr>
+<tr><td>Furniture relocation (who moves what, and who is responsible for damage if moved)</td><td><input type="radio" name="resp_3" value="contractor"></td><td><input type="radio" name="resp_3" value="owner"></td><td><input type="radio" name="resp_3" value="shared"></td></tr>
+<tr><td>Clearing rooms of fragile, valuable, or irreplaceable items before painting begins</td><td><input type="radio" name="resp_4" value="contractor"></td><td><input type="radio" name="resp_4" value="owner"></td><td><input type="radio" name="resp_4" value="shared"></td></tr>
+<tr><td>Hardware and fixture decisions (replace hardware after painting or reuse existing)</td><td><input type="radio" name="resp_5" value="contractor"></td><td><input type="radio" name="resp_5" value="owner"></td><td><input type="radio" name="resp_5" value="shared"></td></tr>
+<tr><td>Wallpaper removal (if present -- typically separate scope or owner responsibility)</td><td><input type="radio" name="resp_6" value="contractor"></td><td><input type="radio" name="resp_6" value="owner"></td><td><input type="radio" name="resp_6" value="shared"></td></tr>
+<tr><td>Lead paint testing cost (pre-1978 homes)</td><td><input type="radio" name="resp_7" value="contractor"></td><td><input type="radio" name="resp_7" value="owner"></td><td><input type="radio" name="resp_7" value="shared"></td></tr>
+<tr><td>Drywall repair beyond minor patching (large holes, skim coat, structural damage)</td><td><input type="radio" name="resp_8" value="contractor"></td><td><input type="radio" name="resp_8" value="owner"></td><td><input type="radio" name="resp_8" value="shared"></td></tr>
+<tr><td>Trim replacement if damaged beyond painting (rotted, warped, or broken trim)</td><td><input type="radio" name="resp_9" value="contractor"></td><td><input type="radio" name="resp_9" value="owner"></td><td><input type="radio" name="resp_9" value="shared"></td></tr>
+<tr><td>Ceiling texture repair or removal decision</td><td><input type="radio" name="resp_10" value="contractor"></td><td><input type="radio" name="resp_10" value="owner"></td><td><input type="radio" name="resp_10" value="shared"></td></tr>
+<tr><td>Pet and child safety during painting (VOC exposure -- vacate during application and initial cure)</td><td><input type="radio" name="resp_11" value="contractor"></td><td><input type="radio" name="resp_11" value="owner"></td><td><input type="radio" name="resp_11" value="shared"></td></tr>
+<tr><td>HVAC filter replacement after painting (paint dust and overspray in HVAC system)</td><td><input type="radio" name="resp_12" value="contractor"></td><td><input type="radio" name="resp_12" value="owner"></td><td><input type="radio" name="resp_12" value="shared"></td></tr>
+</tbody></table></div><div id="s04_resp_extras"></div><button class="add-item-btn" onclick="addRespRow()"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add Responsibility Item</button>
+</div></div>
+<div class="ai-note"><strong>&#129302; AI Processing Note:</strong> Furniture responsibility is one of the most common disputes in interior painting. Heavy items and fragile items should be explicitly discussed and assigned. Color selection is always owner responsibility -- no contractor should select final colors without explicit owner approval.</div>
+</div>
+<div class="section-block" id="s05"><div class="section-header"><div class="section-number">5</div><h2 class="section-title">Scope Clarity Grid</h2></div>
+<div class="field-group"><div class="field-group-header">What Is and Is Not Included?</div><div class="field-group-body"><p style="font-size:12px;color:var(--text-helper);font-style:italic;margin-bottom:10px;">Mark every item. Excluded items appear as explicit exclusions in the bid scope. C.O. = Change Order (additional cost when scope or condition is confirmed).</p><div class="table-scroll"><table class="clarity-table"><thead><tr><th>Scope Item</th><th>Incl.</th><th>Excl.</th><th>Owner</th><th>C.O.</th></tr></thead><tbody><tr><td>Furniture moving (contractor moves or owner moves before start)</td><td><input type="checkbox" data-field="cl_0_incl"></td><td><input type="checkbox" data-field="cl_0_excl"></td><td><input type="checkbox" data-field="cl_0_own"></td><td><input type="checkbox" data-field="cl_0_co"></td></tr>
+<tr><td>Floor protection (canvas drop cloths throughout)</td><td><input type="checkbox" data-field="cl_1_incl"></td><td><input type="checkbox" data-field="cl_1_excl"></td><td><input type="checkbox" data-field="cl_1_own"></td><td><input type="checkbox" data-field="cl_1_co"></td></tr>
+<tr><td>All prep: fill nail holes, patch, caulk gaps, sand gloss</td><td><input type="checkbox" data-field="cl_2_incl"></td><td><input type="checkbox" data-field="cl_2_excl"></td><td><input type="checkbox" data-field="cl_2_own"></td><td><input type="checkbox" data-field="cl_2_co"></td></tr>
+<tr><td>Spot prime stains (water, smoke, tannin, marker)</td><td><input type="checkbox" data-field="cl_3_incl"></td><td><input type="checkbox" data-field="cl_3_excl"></td><td><input type="checkbox" data-field="cl_3_own"></td><td><input type="checkbox" data-field="cl_3_co"></td></tr>
+<tr><td>Full prime coat (new drywall, dramatic color change, smoke rooms)</td><td><input type="checkbox" data-field="cl_4_incl"></td><td><input type="checkbox" data-field="cl_4_excl"></td><td><input type="checkbox" data-field="cl_4_own"></td><td><input type="checkbox" data-field="cl_4_co"></td></tr>
+<tr><td>Ceiling paint (all rooms, brand/color/coats specified)</td><td><input type="checkbox" data-field="cl_5_incl"></td><td><input type="checkbox" data-field="cl_5_excl"></td><td><input type="checkbox" data-field="cl_5_own"></td><td><input type="checkbox" data-field="cl_5_co"></td></tr>
+<tr><td>Wall paint per room (brand, color, sheen, coat count)</td><td><input type="checkbox" data-field="cl_6_incl"></td><td><input type="checkbox" data-field="cl_6_excl"></td><td><input type="checkbox" data-field="cl_6_own"></td><td><input type="checkbox" data-field="cl_6_co"></td></tr>
+<tr><td>Trim and baseboard paint (brand, color, sheen, coat count)</td><td><input type="checkbox" data-field="cl_7_incl"></td><td><input type="checkbox" data-field="cl_7_excl"></td><td><input type="checkbox" data-field="cl_7_own"></td><td><input type="checkbox" data-field="cl_7_co"></td></tr>
+<tr><td>Door painting (count specified, remove or in-place method)</td><td><input type="checkbox" data-field="cl_8_incl"></td><td><input type="checkbox" data-field="cl_8_excl"></td><td><input type="checkbox" data-field="cl_8_own"></td><td><input type="checkbox" data-field="cl_8_co"></td></tr>
+<tr><td>Window frame and sill painting</td><td><input type="checkbox" data-field="cl_9_incl"></td><td><input type="checkbox" data-field="cl_9_excl"></td><td><input type="checkbox" data-field="cl_9_own"></td><td><input type="checkbox" data-field="cl_9_co"></td></tr>
+<tr><td>Crown molding painting</td><td><input type="checkbox" data-field="cl_10_incl"></td><td><input type="checkbox" data-field="cl_10_excl"></td><td><input type="checkbox" data-field="cl_10_own"></td><td><input type="checkbox" data-field="cl_10_co"></td></tr>
+<tr><td>Cabinet painting (full scope: degrease, prime, paint, topcoat)</td><td><input type="checkbox" data-field="cl_11_incl"></td><td><input type="checkbox" data-field="cl_11_excl"></td><td><input type="checkbox" data-field="cl_11_own"></td><td><input type="checkbox" data-field="cl_11_co"></td></tr>
+<tr><td>Closet interiors (each closet specified)</td><td><input type="checkbox" data-field="cl_12_incl"></td><td><input type="checkbox" data-field="cl_12_excl"></td><td><input type="checkbox" data-field="cl_12_own"></td><td><input type="checkbox" data-field="cl_12_co"></td></tr>
+<tr><td>Garage interior painting</td><td><input type="checkbox" data-field="cl_13_incl"></td><td><input type="checkbox" data-field="cl_13_excl"></td><td><input type="checkbox" data-field="cl_13_own"></td><td><input type="checkbox" data-field="cl_13_co"></td></tr>
+<tr><td>Accent walls or specialty finishes (location and technique specified)</td><td><input type="checkbox" data-field="cl_14_incl"></td><td><input type="checkbox" data-field="cl_14_excl"></td><td><input type="checkbox" data-field="cl_14_own"></td><td><input type="checkbox" data-field="cl_14_co"></td></tr>
+<tr><td>Switch plate and outlet cover removal and reinstallation</td><td><input type="checkbox" data-field="cl_15_incl"></td><td><input type="checkbox" data-field="cl_15_excl"></td><td><input type="checkbox" data-field="cl_15_own"></td><td><input type="checkbox" data-field="cl_15_co"></td></tr>
+<tr><td>Light fixture masking or removal and reinstallation</td><td><input type="checkbox" data-field="cl_16_incl"></td><td><input type="checkbox" data-field="cl_16_excl"></td><td><input type="checkbox" data-field="cl_16_own"></td><td><input type="checkbox" data-field="cl_16_co"></td></tr>
+<tr><td>Stair railing and baluster painting</td><td><input type="checkbox" data-field="cl_17_incl"></td><td><input type="checkbox" data-field="cl_17_excl"></td><td><input type="checkbox" data-field="cl_17_own"></td><td><input type="checkbox" data-field="cl_17_co"></td></tr>
+<tr><td>Two-story or high-ceiling areas (scaffolding or lift)</td><td><input type="checkbox" data-field="cl_18_incl"></td><td><input type="checkbox" data-field="cl_18_excl"></td><td><input type="checkbox" data-field="cl_18_own"></td><td><input type="checkbox" data-field="cl_18_co"></td></tr>
+<tr><td>Cleanup and floor inspection after completion</td><td><input type="checkbox" data-field="cl_19_incl"></td><td><input type="checkbox" data-field="cl_19_excl"></td><td><input type="checkbox" data-field="cl_19_own"></td><td><input type="checkbox" data-field="cl_19_co"></td></tr>
+<tr><td>Color documentation provided (brand, code, sheen per room)</td><td><input type="checkbox" data-field="cl_20_incl"></td><td><input type="checkbox" data-field="cl_20_excl"></td><td><input type="checkbox" data-field="cl_20_own"></td><td><input type="checkbox" data-field="cl_20_co"></td></tr>
+<tr><td>Touch-up paint left with homeowner (labeled by room)</td><td><input type="checkbox" data-field="cl_21_incl"></td><td><input type="checkbox" data-field="cl_21_excl"></td><td><input type="checkbox" data-field="cl_21_own"></td><td><input type="checkbox" data-field="cl_21_co"></td></tr>
+<tr><td>Lead paint testing (pre-1978 homes)</td><td><input type="checkbox" data-field="cl_22_incl"></td><td><input type="checkbox" data-field="cl_22_excl"></td><td><input type="checkbox" data-field="cl_22_own"></td><td><input type="checkbox" data-field="cl_22_co"></td></tr>
+<tr><td>Drywall repair (minor patching vs. skim coat -- specify scope)</td><td><input type="checkbox" data-field="cl_23_incl"></td><td><input type="checkbox" data-field="cl_23_excl"></td><td><input type="checkbox" data-field="cl_23_own"></td><td><input type="checkbox" data-field="cl_23_co"></td></tr>
+<tr><td>Ceiling texture repair or application (match existing or new)</td><td><input type="checkbox" data-field="cl_24_incl"></td><td><input type="checkbox" data-field="cl_24_excl"></td><td><input type="checkbox" data-field="cl_24_own"></td><td><input type="checkbox" data-field="cl_24_co"></td></tr>
+<tr><td>Wallpaper removal (or is wall prep after removal included)</td><td><input type="checkbox" data-field="cl_25_incl"></td><td><input type="checkbox" data-field="cl_25_excl"></td><td><input type="checkbox" data-field="cl_25_own"></td><td><input type="checkbox" data-field="cl_25_co"></td></tr>
+<tr><td>Scaffold or lift rental for high areas</td><td><input type="checkbox" data-field="cl_26_incl"></td><td><input type="checkbox" data-field="cl_26_excl"></td><td><input type="checkbox" data-field="cl_26_own"></td><td><input type="checkbox" data-field="cl_26_co"></td></tr>
+<tr><td>Permit (required only for lead abatement scope)</td><td><input type="checkbox" data-field="cl_27_incl"></td><td><input type="checkbox" data-field="cl_27_excl"></td><td><input type="checkbox" data-field="cl_27_own"></td><td><input type="checkbox" data-field="cl_27_co"></td></tr>
+<tr><td>Final walkthrough and punch list process</td><td><input type="checkbox" data-field="cl_28_incl"></td><td><input type="checkbox" data-field="cl_28_excl"></td><td><input type="checkbox" data-field="cl_28_own"></td><td><input type="checkbox" data-field="cl_28_co"></td></tr>
+</tbody></table></div><div id="s05_clarity_extras"></div><button class="add-item-btn" onclick="addClarityRow()"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add Clarity Item</button>
+</div></div>
+<div class="ai-note"><strong>&#129302; AI Processing Note:</strong> Closet interiors, garages, and specialty items excluded here generate explicit exclusion language. If cabinet painting is C.O. (pending scope assessment), AI flags as TBD with required follow-up. If lead testing is excluded on pre-1978 home, AI inserts EPA RRP legal notice requiring signed acknowledgment.</div>
+</div>
+<div class="section-block" id="s06"><div class="section-header"><div class="section-number">6</div><h2 class="section-title">Utah Compliance Awareness</h2></div>
+<div class="field-group"><div class="field-group-header">Compliance Reference &mdash; Educational, Not Legal Advice</div><div class="field-group-body"><table class="compliance-table"><thead><tr><th style="width:20%;">Item</th><th>What You Need to Know</th><th style="width:200px;">Project Notes</th></tr></thead><tbody><tr><td>S300 License</td><td>Interior painting requires an active S300 (Painting) license through Utah DOPL (dopl.utah.gov). Verify license is current. An S300 license covers interior and exterior painting. Specialty finishes such as faux and decorative work are typically covered under S300 but verify for epoxy floor coatings.</td><td><textarea class="compliance-notes" data-field="comp_0_note" placeholder="Project-specific notes"></textarea></td></tr>
+<tr><td>Paint Quality -- The Hidden Variable</td><td>Premium paint (Sherwin-Williams Emerald, Benjamin Moore Aura, PPG Diamond) is meaningfully better than builder grade in coverage, durability, and touch-up ability. The cost difference across a whole house is typically $300-600 in materials -- a small fraction of total project cost. A low bid using builder-grade paint is not comparable to a higher bid using premium paint. Specify brand and product line in every bid for valid comparison.</td><td><textarea class="compliance-notes" data-field="comp_1_note" placeholder="Project-specific notes"></textarea></td></tr>
+<tr><td>Sheen Selection Guide</td><td>Flat / Matte: ceilings and low-traffic areas -- hides imperfections, not washable. Eggshell: most living spaces -- slight sheen, washable, good balance. Satin: kitchens, bathrooms, kids rooms, hallways -- more washable, shows surface imperfections more. Semi-gloss: all trim, doors, cabinets -- most washable, highlights every imperfection, requires best prep. Choosing the right sheen for each application is as important as color selection.</td><td><textarea class="compliance-notes" data-field="comp_2_note" placeholder="Project-specific notes"></textarea></td></tr>
+<tr><td>Utah Dry Climate -- Lap Mark Risk</td><td>Utah interior humidity during winter heating drops to 10-20% relative humidity. Most latex paints are formulated for 40-50% RH. In very low humidity, paint skins over on the leading edge before the adjacent wet section is applied, causing a visible lap line (darker overlapping band). Experienced Utah painters add Floetrol or comparable extender to slow dry time and maintain wet edge in low-humidity conditions. If a painter does not mention this risk, ask them directly how they handle it.</td><td><textarea class="compliance-notes" data-field="comp_3_note" placeholder="Project-specific notes"></textarea></td></tr>
+<tr><td>New Drywall -- Priming is Mandatory</td><td>New drywall must be primed with PVA drywall primer before finish paint. Drywall joint compound absorbs paint at a different rate than the paper face, creating visible flashing (glossy patches at joints when light hits at an angle). PVA drywall primer equalizes the absorption rate. Skipping primer and painting directly onto new drywall is the single most common shortcut in new construction painting -- and the most visible failure.</td><td><textarea class="compliance-notes" data-field="comp_4_note" placeholder="Project-specific notes"></textarea></td></tr>
+<tr><td>Cabinet Painting -- Cure Time is Critical</td><td>Cabinet paint takes 2-4 weeks to fully cure and reach full hardness. During cure time, doors and drawers should be opened carefully and gently -- premature hard use causes paint to stick and peel at contact points. A painter who claims cabinets can be used immediately after painting is either using a quick-cure product (some exist but are limited in color selection) or has not fully explained the cure process. Full cure time must be disclosed to homeowners.</td><td><textarea class="compliance-notes" data-field="comp_5_note" placeholder="Project-specific notes"></textarea></td></tr>
+<tr><td>Lead Paint (Pre-1978)</td><td>Interior lead paint is a higher health risk than exterior because disturbing it creates dust in living spaces. EPA RRP regulations require a certified renovator on any project that disturbs paint in pre-1978 homes. This includes sanding, scraping, and significant patching. Test before disturbing. Document results. Disposal of lead-contaminated waste follows special requirements. Violation fines exceed $37,500 per occurrence.</td><td><textarea class="compliance-notes" data-field="comp_6_note" placeholder="Project-specific notes"></textarea></td></tr>
+</tbody></table><div id="s06_comp_extras"></div><button class="add-item-btn" onclick="addItem('s06_comp_extras','Add Compliance Note')"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add Compliance Note</button>
+</div></div>
+</div>
+<div class="section-block" id="s07"><div class="section-header"><div class="section-number">7</div><h2 class="section-title">Bid Comparison Worksheet</h2></div>
+<div class="ai-note"><strong>&#129302; AI Processing Note:</strong> Interior painting bids are among the hardest to compare because they rarely specify the same scope. A low bid often omits closets, skips primer, uses one coat, uses builder-grade paint, and excludes cabinet painting. This worksheet forces all three bids to disclose what is and is not included. Bids that refuse to specify brand, product, and coat count should be treated as incomplete.</div>
+<div class="field-group"><div class="field-group-header">Compare Up to Three Interior Painting Bids</div><div class="field-group-body"><div class="table-scroll"><table class="bid-table"><thead><tr><th>Item</th><th>Bid 1</th><th>Bid 2</th><th>Bid 3</th></tr></thead><tbody><tr><td>Company Name</td><td><input type="text" data-field="bid_company_1" placeholder="Bid 1"></td><td><input type="text" data-field="bid_company_2" placeholder="Bid 2"></td><td><input type="text" data-field="bid_company_3" placeholder="Bid 3"></td></tr>
+<tr><td>License # (S300)</td><td><input type="text" data-field="bid_license_1" placeholder="Bid 1"></td><td><input type="text" data-field="bid_license_2" placeholder="Bid 2"></td><td><input type="text" data-field="bid_license_3" placeholder="Bid 3"></td></tr>
+<tr><td>Years in Utah (interior painting)</td><td><input type="text" data-field="bid_years_1" placeholder="Bid 1"></td><td><input type="text" data-field="bid_years_2" placeholder="Bid 2"></td><td><input type="text" data-field="bid_years_3" placeholder="Bid 3"></td></tr>
+<tr><td>Total Bid Amount</td><td><input type="text" data-field="bid_total_1" placeholder="Bid 1"></td><td><input type="text" data-field="bid_total_2" placeholder="Bid 2"></td><td><input type="text" data-field="bid_total_3" placeholder="Bid 3"></td></tr>
+<tr><td>Prep Work Described in Detail?</td><td><input type="text" data-field="bid_prep_1" placeholder="Bid 1"></td><td><input type="text" data-field="bid_prep_2" placeholder="Bid 2"></td><td><input type="text" data-field="bid_prep_3" placeholder="Bid 3"></td></tr>
+<tr><td>Priming: Spot Only or Full Coat?</td><td><input type="text" data-field="bid_prime_1" placeholder="Bid 1"></td><td><input type="text" data-field="bid_prime_2" placeholder="Bid 2"></td><td><input type="text" data-field="bid_prime_3" placeholder="Bid 3"></td></tr>
+<tr><td>Ceiling Paint: Brand, Product, Sheen, Coats?</td><td><input type="text" data-field="bid_ceil_1" placeholder="Bid 1"></td><td><input type="text" data-field="bid_ceil_2" placeholder="Bid 2"></td><td><input type="text" data-field="bid_ceil_3" placeholder="Bid 3"></td></tr>
+<tr><td>Wall Paint: Brand, Product, Sheen, Coats?</td><td><input type="text" data-field="bid_wall_1" placeholder="Bid 1"></td><td><input type="text" data-field="bid_wall_2" placeholder="Bid 2"></td><td><input type="text" data-field="bid_wall_3" placeholder="Bid 3"></td></tr>
+<tr><td>Trim Paint: Brand, Product, Sheen, Coats?</td><td><input type="text" data-field="bid_trim_1" placeholder="Bid 1"></td><td><input type="text" data-field="bid_trim_2" placeholder="Bid 2"></td><td><input type="text" data-field="bid_trim_3" placeholder="Bid 3"></td></tr>
+<tr><td>Door Painting: Count, Remove or In-Place?</td><td><input type="text" data-field="bid_doors_1" placeholder="Bid 1"></td><td><input type="text" data-field="bid_doors_2" placeholder="Bid 2"></td><td><input type="text" data-field="bid_doors_3" placeholder="Bid 3"></td></tr>
+<tr><td>Cabinet Painting: Full Scope Described?</td><td><input type="text" data-field="bid_cab_1" placeholder="Bid 1"></td><td><input type="text" data-field="bid_cab_2" placeholder="Bid 2"></td><td><input type="text" data-field="bid_cab_3" placeholder="Bid 3"></td></tr>
+<tr><td>Closet Interiors Included?</td><td><input type="text" data-field="bid_closets_1" placeholder="Bid 1"></td><td><input type="text" data-field="bid_closets_2" placeholder="Bid 2"></td><td><input type="text" data-field="bid_closets_3" placeholder="Bid 3"></td></tr>
+<tr><td>Garage Interior Included?</td><td><input type="text" data-field="bid_garage_1" placeholder="Bid 1"></td><td><input type="text" data-field="bid_garage_2" placeholder="Bid 2"></td><td><input type="text" data-field="bid_garage_3" placeholder="Bid 3"></td></tr>
+<tr><td>Furniture Moving: Who?</td><td><input type="text" data-field="bid_furn_1" placeholder="Bid 1"></td><td><input type="text" data-field="bid_furn_2" placeholder="Bid 2"></td><td><input type="text" data-field="bid_furn_3" placeholder="Bid 3"></td></tr>
+<tr><td>Floor Protection Included?</td><td><input type="text" data-field="bid_floor_1" placeholder="Bid 1"></td><td><input type="text" data-field="bid_floor_2" placeholder="Bid 2"></td><td><input type="text" data-field="bid_floor_3" placeholder="Bid 3"></td></tr>
+<tr><td>Number of Colors Included?</td><td><input type="text" data-field="bid_colors_1" placeholder="Bid 1"></td><td><input type="text" data-field="bid_colors_2" placeholder="Bid 2"></td><td><input type="text" data-field="bid_colors_3" placeholder="Bid 3"></td></tr>
+<tr><td>Accent Walls / Specialty Finishes?</td><td><input type="text" data-field="bid_spec_1" placeholder="Bid 1"></td><td><input type="text" data-field="bid_spec_2" placeholder="Bid 2"></td><td><input type="text" data-field="bid_spec_3" placeholder="Bid 3"></td></tr>
+<tr><td>Lead Testing (pre-1978)?</td><td><input type="text" data-field="bid_lead_1" placeholder="Bid 1"></td><td><input type="text" data-field="bid_lead_2" placeholder="Bid 2"></td><td><input type="text" data-field="bid_lead_3" placeholder="Bid 3"></td></tr>
+<tr><td>Stain Blocking / Odor Sealer?</td><td><input type="text" data-field="bid_stain_1" placeholder="Bid 1"></td><td><input type="text" data-field="bid_stain_2" placeholder="Bid 2"></td><td><input type="text" data-field="bid_stain_3" placeholder="Bid 3"></td></tr>
+<tr><td>Cleanup Included?</td><td><input type="text" data-field="bid_clean_1" placeholder="Bid 1"></td><td><input type="text" data-field="bid_clean_2" placeholder="Bid 2"></td><td><input type="text" data-field="bid_clean_3" placeholder="Bid 3"></td></tr>
+<tr><td>Color Documentation Provided?</td><td><input type="text" data-field="bid_colordoc_1" placeholder="Bid 1"></td><td><input type="text" data-field="bid_colordoc_2" placeholder="Bid 2"></td><td><input type="text" data-field="bid_colordoc_3" placeholder="Bid 3"></td></tr>
+<tr><td>Touch-Up Paint Left with Owner?</td><td><input type="text" data-field="bid_touchup_1" placeholder="Bid 1"></td><td><input type="text" data-field="bid_touchup_2" placeholder="Bid 2"></td><td><input type="text" data-field="bid_touchup_3" placeholder="Bid 3"></td></tr>
+<tr><td>Project Timeline</td><td><input type="text" data-field="bid_timeline_1" placeholder="Bid 1"></td><td><input type="text" data-field="bid_timeline_2" placeholder="Bid 2"></td><td><input type="text" data-field="bid_timeline_3" placeholder="Bid 3"></td></tr>
+<tr><td>Workmanship Warranty</td><td><input type="text" data-field="bid_warr_1" placeholder="Bid 1"></td><td><input type="text" data-field="bid_warr_2" placeholder="Bid 2"></td><td><input type="text" data-field="bid_warr_3" placeholder="Bid 3"></td></tr>
+<tr><td>References Provided?</td><td><input type="text" data-field="bid_refs_1" placeholder="Bid 1"></td><td><input type="text" data-field="bid_refs_2" placeholder="Bid 2"></td><td><input type="text" data-field="bid_refs_3" placeholder="Bid 3"></td></tr>
+<tr><td>Years Painting Interiors in Utah</td><td><input type="text" data-field="bid_exp_1" placeholder="Bid 1"></td><td><input type="text" data-field="bid_exp_2" placeholder="Bid 2"></td><td><input type="text" data-field="bid_exp_3" placeholder="Bid 3"></td></tr>
+<tr><td>Cabinet Painting Experience?</td><td><input type="text" data-field="bid_cabexp_1" placeholder="Bid 1"></td><td><input type="text" data-field="bid_cabexp_2" placeholder="Bid 2"></td><td><input type="text" data-field="bid_cabexp_3" placeholder="Bid 3"></td></tr>
+<tr><td>Occupied Home Experience?</td><td><input type="text" data-field="bid_occ_1" placeholder="Bid 1"></td><td><input type="text" data-field="bid_occ_2" placeholder="Bid 2"></td><td><input type="text" data-field="bid_occ_3" placeholder="Bid 3"></td></tr>
+<tr><td>Crew Size and Estimated Duration</td><td><input type="text" data-field="bid_crew_1" placeholder="Bid 1"></td><td><input type="text" data-field="bid_crew_2" placeholder="Bid 2"></td><td><input type="text" data-field="bid_crew_3" placeholder="Bid 3"></td></tr>
+<tr><td>Payment Schedule</td><td><input type="text" data-field="bid_payment_1" placeholder="Bid 1"></td><td><input type="text" data-field="bid_payment_2" placeholder="Bid 2"></td><td><input type="text" data-field="bid_payment_3" placeholder="Bid 3"></td></tr>
+<tr><td>Insurance Certificate?</td><td><input type="text" data-field="bid_insur_1" placeholder="Bid 1"></td><td><input type="text" data-field="bid_insur_2" placeholder="Bid 2"></td><td><input type="text" data-field="bid_insur_3" placeholder="Bid 3"></td></tr>
+</tbody></table></div><div id="s07_bid_extras"></div><button class="add-item-btn" onclick="addItem('s07_bid_extras','Add Comparison Row')"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add Comparison Row</button>
+</div></div>
+</div>
+<div class="section-block" id="s08"><div class="section-header"><div class="section-number">8</div><h2 class="section-title">Photo Documentation Checklist</h2></div>
+<div class="ai-note"><strong>&#129302; AI Processing Note:</strong> Interior painting photos document pre-existing conditions, surface defects, stain locations, and existing colors before work begins. Photos before moving furniture prove pre-existing damage. Color chip photos document the approved color selection. Before-and-after photos are valuable for insurance claims and homeowner records.</div>
+<div class="field-group"><div class="field-group-header">Required Photo Documentation</div><div class="field-group-body"><div class="photo-checklist"><div class="photo-item"><input type="checkbox" data-field="photo_0"><span>Each room -- wide shot of all four walls before painting begins</span></div><div class="photo-item"><input type="checkbox" data-field="photo_1"><span>Existing paint condition close-up: any stains, damage, peeling, or cracks</span></div><div class="photo-item"><input type="checkbox" data-field="photo_2"><span>Water stains on ceiling or walls (close-up with location reference)</span></div><div class="photo-item"><input type="checkbox" data-field="photo_3"><span>Nail pops and screw pops before repair</span></div><div class="photo-item"><input type="checkbox" data-field="photo_4"><span>Ceiling cracks and truss uplift locations before repair</span></div><div class="photo-item"><input type="checkbox" data-field="photo_5"><span>Cabinet condition before painting (all door fronts, drawer fronts, and boxes)</span></div><div class="photo-item"><input type="checkbox" data-field="photo_6"><span>Color chip or paint sample against wall (approved color confirmation)</span></div><div class="photo-item"><input type="checkbox" data-field="photo_7"><span>Pre-existing furniture or floor damage (documents contractor is not responsible)</span></div><div class="photo-item"><input type="checkbox" data-field="photo_8"><span>Switch plates and hardware before removal (for reinstallation reference)</span></div><div class="photo-item"><input type="checkbox" data-field="photo_9"><span>Smoke or water stain areas before sealing (proves stain-block requirement)</span></div><div class="photo-item"><input type="checkbox" data-field="photo_10"><span>Lead paint test results (if pre-1978 home, photograph test results)</span></div><div class="photo-item"><input type="checkbox" data-field="photo_11"><span>New drywall areas before prime coat (documents prime coat requirement)</span></div><div class="photo-item"><input type="checkbox" data-field="photo_12"><span>Two-story or high areas requiring scaffolding or special equipment</span></div><div class="photo-item"><input type="checkbox" data-field="photo_13"><span>Completed work: final cut lines, ceiling, trim quality in raking light</span></div><div class="photo-item"><input type="checkbox" data-field="photo_14"><span>Cabinet doors completed (front and back, after cure)</span></div><div class="photo-item"><input type="checkbox" data-field="photo_15"><span>Color documentation sheet (labeled paint cans with room names)</span></div><div class="photo-item"><input type="checkbox" data-field="photo_16"><span>Owner-identified concerns or problem areas before work begins</span></div></div><div id="s08_photo_extras"></div><button class="add-item-btn" onclick="addPhotoItem()"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add Photo Item</button>
+</div></div>
+</div>
+<div class="section-block" id="s09"><div class="section-header"><div class="section-number">9</div><h2 class="section-title">Room-by-Room Detail</h2></div>
+<div class="ai-note"><strong>&#129302; AI Processing Note:</strong> Room-by-room documentation ensures the bid scope specifies each room individually -- preventing disputes about what was and was not included. Record the actual color selection, sheen, brand, and any special conditions for each room. This section drives the room-level line items in the AI-generated bid scope.</div>
+<div class="warn-note"><strong>&#9888; Utah Condition Note:</strong> Color selection is the homeowner's responsibility. Large sample patches (12 x 12 inches or larger) on the actual wall are strongly recommended before final color commitment -- paint chips look very different at full scale in the actual room lighting conditions.</div>
+<div class="field-group"><div class="field-group-header">Room-by-Room Color and Scope Detail</div><div class="field-group-body"><div class="room-grid"><div class="room-card">
+  <div class="room-card-head">Living Room / Great Room</div>
+  <div class="room-card-body">
+    <div class="room-field">
+      <div class="field-label">Included?</div>
+      <select data-field="r01_included">
+        <option value="">-- Select --</option>
+        <option>Yes -- walls and ceiling</option>
+        <option>Yes -- walls only</option>
+        <option>Yes -- ceiling only</option>
+        <option>Yes -- full scope (walls, ceiling, trim)</option>
+        <option>No -- excluded</option>
+        <option>TBD</option>
+      </select>
+    </div>
+    <div class="room-field">
+      <div class="field-label">Wall Color (name / code)</div>
+      <input type="text" data-field="r01_wall_color" placeholder="e.g. SW Agreeable Gray SW 7029">
+    </div>
+    <div class="room-field">
+      <div class="field-label">Wall Sheen</div>
+      <select data-field="r01_wall_sheen">
+        <option value="">-- Select --</option>
+        <option>Flat</option>
+        <option>Eggshell</option>
+        <option>Satin</option>
+        <option>Semi-Gloss</option>
+      </select>
+    </div>
+    <div class="room-field">
+      <div class="field-label">Ceiling Color / Treatment</div>
+      <input type="text" data-field="r01_ceil_color" placeholder="e.g. SW Extra White flat ceiling">
+    </div>
+    <div class="room-field">
+      <div class="field-label">Trim / Door Color</div>
+      <input type="text" data-field="r01_trim_color" placeholder="e.g. SW Extra White semi-gloss">
+    </div>
+    <div class="room-field">
+      <div class="field-label">Special Conditions / Notes</div>
+      <textarea data-field="r01_notes" placeholder="Accent wall, stain, damage, cabinet painting, specialty finish, ceiling height" rows="2" style="min-height:44px;font-size:12px;"></textarea>
+    </div>
+  </div>
+</div><div class="room-card">
+  <div class="room-card-head">Dining Room</div>
+  <div class="room-card-body">
+    <div class="room-field">
+      <div class="field-label">Included?</div>
+      <select data-field="r02_included">
+        <option value="">-- Select --</option>
+        <option>Yes -- walls and ceiling</option>
+        <option>Yes -- walls only</option>
+        <option>Yes -- ceiling only</option>
+        <option>Yes -- full scope (walls, ceiling, trim)</option>
+        <option>No -- excluded</option>
+        <option>TBD</option>
+      </select>
+    </div>
+    <div class="room-field">
+      <div class="field-label">Wall Color (name / code)</div>
+      <input type="text" data-field="r02_wall_color" placeholder="e.g. SW Agreeable Gray SW 7029">
+    </div>
+    <div class="room-field">
+      <div class="field-label">Wall Sheen</div>
+      <select data-field="r02_wall_sheen">
+        <option value="">-- Select --</option>
+        <option>Flat</option>
+        <option>Eggshell</option>
+        <option>Satin</option>
+        <option>Semi-Gloss</option>
+      </select>
+    </div>
+    <div class="room-field">
+      <div class="field-label">Ceiling Color / Treatment</div>
+      <input type="text" data-field="r02_ceil_color" placeholder="e.g. SW Extra White flat ceiling">
+    </div>
+    <div class="room-field">
+      <div class="field-label">Trim / Door Color</div>
+      <input type="text" data-field="r02_trim_color" placeholder="e.g. SW Extra White semi-gloss">
+    </div>
+    <div class="room-field">
+      <div class="field-label">Special Conditions / Notes</div>
+      <textarea data-field="r02_notes" placeholder="Accent wall, stain, damage, cabinet painting, specialty finish, ceiling height" rows="2" style="min-height:44px;font-size:12px;"></textarea>
+    </div>
+  </div>
+</div><div class="room-card">
+  <div class="room-card-head">Kitchen</div>
+  <div class="room-card-body">
+    <div class="room-field">
+      <div class="field-label">Included?</div>
+      <select data-field="r03_included">
+        <option value="">-- Select --</option>
+        <option>Yes -- walls and ceiling</option>
+        <option>Yes -- walls only</option>
+        <option>Yes -- ceiling only</option>
+        <option>Yes -- full scope (walls, ceiling, trim)</option>
+        <option>No -- excluded</option>
+        <option>TBD</option>
+      </select>
+    </div>
+    <div class="room-field">
+      <div class="field-label">Wall Color (name / code)</div>
+      <input type="text" data-field="r03_wall_color" placeholder="e.g. SW Agreeable Gray SW 7029">
+    </div>
+    <div class="room-field">
+      <div class="field-label">Wall Sheen</div>
+      <select data-field="r03_wall_sheen">
+        <option value="">-- Select --</option>
+        <option>Flat</option>
+        <option>Eggshell</option>
+        <option>Satin</option>
+        <option>Semi-Gloss</option>
+      </select>
+    </div>
+    <div class="room-field">
+      <div class="field-label">Ceiling Color / Treatment</div>
+      <input type="text" data-field="r03_ceil_color" placeholder="e.g. SW Extra White flat ceiling">
+    </div>
+    <div class="room-field">
+      <div class="field-label">Trim / Door Color</div>
+      <input type="text" data-field="r03_trim_color" placeholder="e.g. SW Extra White semi-gloss">
+    </div>
+    <div class="room-field">
+      <div class="field-label">Special Conditions / Notes</div>
+      <textarea data-field="r03_notes" placeholder="Accent wall, stain, damage, cabinet painting, specialty finish, ceiling height" rows="2" style="min-height:44px;font-size:12px;"></textarea>
+    </div>
+  </div>
+</div><div class="room-card">
+  <div class="room-card-head">Primary Bedroom</div>
+  <div class="room-card-body">
+    <div class="room-field">
+      <div class="field-label">Included?</div>
+      <select data-field="r04_included">
+        <option value="">-- Select --</option>
+        <option>Yes -- walls and ceiling</option>
+        <option>Yes -- walls only</option>
+        <option>Yes -- ceiling only</option>
+        <option>Yes -- full scope (walls, ceiling, trim)</option>
+        <option>No -- excluded</option>
+        <option>TBD</option>
+      </select>
+    </div>
+    <div class="room-field">
+      <div class="field-label">Wall Color (name / code)</div>
+      <input type="text" data-field="r04_wall_color" placeholder="e.g. SW Agreeable Gray SW 7029">
+    </div>
+    <div class="room-field">
+      <div class="field-label">Wall Sheen</div>
+      <select data-field="r04_wall_sheen">
+        <option value="">-- Select --</option>
+        <option>Flat</option>
+        <option>Eggshell</option>
+        <option>Satin</option>
+        <option>Semi-Gloss</option>
+      </select>
+    </div>
+    <div class="room-field">
+      <div class="field-label">Ceiling Color / Treatment</div>
+      <input type="text" data-field="r04_ceil_color" placeholder="e.g. SW Extra White flat ceiling">
+    </div>
+    <div class="room-field">
+      <div class="field-label">Trim / Door Color</div>
+      <input type="text" data-field="r04_trim_color" placeholder="e.g. SW Extra White semi-gloss">
+    </div>
+    <div class="room-field">
+      <div class="field-label">Special Conditions / Notes</div>
+      <textarea data-field="r04_notes" placeholder="Accent wall, stain, damage, cabinet painting, specialty finish, ceiling height" rows="2" style="min-height:44px;font-size:12px;"></textarea>
+    </div>
+  </div>
+</div><div class="room-card">
+  <div class="room-card-head">Bedroom 2</div>
+  <div class="room-card-body">
+    <div class="room-field">
+      <div class="field-label">Included?</div>
+      <select data-field="r05_included">
+        <option value="">-- Select --</option>
+        <option>Yes -- walls and ceiling</option>
+        <option>Yes -- walls only</option>
+        <option>Yes -- ceiling only</option>
+        <option>Yes -- full scope (walls, ceiling, trim)</option>
+        <option>No -- excluded</option>
+        <option>TBD</option>
+      </select>
+    </div>
+    <div class="room-field">
+      <div class="field-label">Wall Color (name / code)</div>
+      <input type="text" data-field="r05_wall_color" placeholder="e.g. SW Agreeable Gray SW 7029">
+    </div>
+    <div class="room-field">
+      <div class="field-label">Wall Sheen</div>
+      <select data-field="r05_wall_sheen">
+        <option value="">-- Select --</option>
+        <option>Flat</option>
+        <option>Eggshell</option>
+        <option>Satin</option>
+        <option>Semi-Gloss</option>
+      </select>
+    </div>
+    <div class="room-field">
+      <div class="field-label">Ceiling Color / Treatment</div>
+      <input type="text" data-field="r05_ceil_color" placeholder="e.g. SW Extra White flat ceiling">
+    </div>
+    <div class="room-field">
+      <div class="field-label">Trim / Door Color</div>
+      <input type="text" data-field="r05_trim_color" placeholder="e.g. SW Extra White semi-gloss">
+    </div>
+    <div class="room-field">
+      <div class="field-label">Special Conditions / Notes</div>
+      <textarea data-field="r05_notes" placeholder="Accent wall, stain, damage, cabinet painting, specialty finish, ceiling height" rows="2" style="min-height:44px;font-size:12px;"></textarea>
+    </div>
+  </div>
+</div><div class="room-card">
+  <div class="room-card-head">Bedroom 3</div>
+  <div class="room-card-body">
+    <div class="room-field">
+      <div class="field-label">Included?</div>
+      <select data-field="r06_included">
+        <option value="">-- Select --</option>
+        <option>Yes -- walls and ceiling</option>
+        <option>Yes -- walls only</option>
+        <option>Yes -- ceiling only</option>
+        <option>Yes -- full scope (walls, ceiling, trim)</option>
+        <option>No -- excluded</option>
+        <option>TBD</option>
+      </select>
+    </div>
+    <div class="room-field">
+      <div class="field-label">Wall Color (name / code)</div>
+      <input type="text" data-field="r06_wall_color" placeholder="e.g. SW Agreeable Gray SW 7029">
+    </div>
+    <div class="room-field">
+      <div class="field-label">Wall Sheen</div>
+      <select data-field="r06_wall_sheen">
+        <option value="">-- Select --</option>
+        <option>Flat</option>
+        <option>Eggshell</option>
+        <option>Satin</option>
+        <option>Semi-Gloss</option>
+      </select>
+    </div>
+    <div class="room-field">
+      <div class="field-label">Ceiling Color / Treatment</div>
+      <input type="text" data-field="r06_ceil_color" placeholder="e.g. SW Extra White flat ceiling">
+    </div>
+    <div class="room-field">
+      <div class="field-label">Trim / Door Color</div>
+      <input type="text" data-field="r06_trim_color" placeholder="e.g. SW Extra White semi-gloss">
+    </div>
+    <div class="room-field">
+      <div class="field-label">Special Conditions / Notes</div>
+      <textarea data-field="r06_notes" placeholder="Accent wall, stain, damage, cabinet painting, specialty finish, ceiling height" rows="2" style="min-height:44px;font-size:12px;"></textarea>
+    </div>
+  </div>
+</div><div class="room-card">
+  <div class="room-card-head">Bedroom 4</div>
+  <div class="room-card-body">
+    <div class="room-field">
+      <div class="field-label">Included?</div>
+      <select data-field="r07_included">
+        <option value="">-- Select --</option>
+        <option>Yes -- walls and ceiling</option>
+        <option>Yes -- walls only</option>
+        <option>Yes -- ceiling only</option>
+        <option>Yes -- full scope (walls, ceiling, trim)</option>
+        <option>No -- excluded</option>
+        <option>TBD</option>
+      </select>
+    </div>
+    <div class="room-field">
+      <div class="field-label">Wall Color (name / code)</div>
+      <input type="text" data-field="r07_wall_color" placeholder="e.g. SW Agreeable Gray SW 7029">
+    </div>
+    <div class="room-field">
+      <div class="field-label">Wall Sheen</div>
+      <select data-field="r07_wall_sheen">
+        <option value="">-- Select --</option>
+        <option>Flat</option>
+        <option>Eggshell</option>
+        <option>Satin</option>
+        <option>Semi-Gloss</option>
+      </select>
+    </div>
+    <div class="room-field">
+      <div class="field-label">Ceiling Color / Treatment</div>
+      <input type="text" data-field="r07_ceil_color" placeholder="e.g. SW Extra White flat ceiling">
+    </div>
+    <div class="room-field">
+      <div class="field-label">Trim / Door Color</div>
+      <input type="text" data-field="r07_trim_color" placeholder="e.g. SW Extra White semi-gloss">
+    </div>
+    <div class="room-field">
+      <div class="field-label">Special Conditions / Notes</div>
+      <textarea data-field="r07_notes" placeholder="Accent wall, stain, damage, cabinet painting, specialty finish, ceiling height" rows="2" style="min-height:44px;font-size:12px;"></textarea>
+    </div>
+  </div>
+</div><div class="room-card">
+  <div class="room-card-head">Primary Bathroom</div>
+  <div class="room-card-body">
+    <div class="room-field">
+      <div class="field-label">Included?</div>
+      <select data-field="r08_included">
+        <option value="">-- Select --</option>
+        <option>Yes -- walls and ceiling</option>
+        <option>Yes -- walls only</option>
+        <option>Yes -- ceiling only</option>
+        <option>Yes -- full scope (walls, ceiling, trim)</option>
+        <option>No -- excluded</option>
+        <option>TBD</option>
+      </select>
+    </div>
+    <div class="room-field">
+      <div class="field-label">Wall Color (name / code)</div>
+      <input type="text" data-field="r08_wall_color" placeholder="e.g. SW Agreeable Gray SW 7029">
+    </div>
+    <div class="room-field">
+      <div class="field-label">Wall Sheen</div>
+      <select data-field="r08_wall_sheen">
+        <option value="">-- Select --</option>
+        <option>Flat</option>
+        <option>Eggshell</option>
+        <option>Satin</option>
+        <option>Semi-Gloss</option>
+      </select>
+    </div>
+    <div class="room-field">
+      <div class="field-label">Ceiling Color / Treatment</div>
+      <input type="text" data-field="r08_ceil_color" placeholder="e.g. SW Extra White flat ceiling">
+    </div>
+    <div class="room-field">
+      <div class="field-label">Trim / Door Color</div>
+      <input type="text" data-field="r08_trim_color" placeholder="e.g. SW Extra White semi-gloss">
+    </div>
+    <div class="room-field">
+      <div class="field-label">Special Conditions / Notes</div>
+      <textarea data-field="r08_notes" placeholder="Accent wall, stain, damage, cabinet painting, specialty finish, ceiling height" rows="2" style="min-height:44px;font-size:12px;"></textarea>
+    </div>
+  </div>
+</div><div class="room-card">
+  <div class="room-card-head">Bathroom 2</div>
+  <div class="room-card-body">
+    <div class="room-field">
+      <div class="field-label">Included?</div>
+      <select data-field="r09_included">
+        <option value="">-- Select --</option>
+        <option>Yes -- walls and ceiling</option>
+        <option>Yes -- walls only</option>
+        <option>Yes -- ceiling only</option>
+        <option>Yes -- full scope (walls, ceiling, trim)</option>
+        <option>No -- excluded</option>
+        <option>TBD</option>
+      </select>
+    </div>
+    <div class="room-field">
+      <div class="field-label">Wall Color (name / code)</div>
+      <input type="text" data-field="r09_wall_color" placeholder="e.g. SW Agreeable Gray SW 7029">
+    </div>
+    <div class="room-field">
+      <div class="field-label">Wall Sheen</div>
+      <select data-field="r09_wall_sheen">
+        <option value="">-- Select --</option>
+        <option>Flat</option>
+        <option>Eggshell</option>
+        <option>Satin</option>
+        <option>Semi-Gloss</option>
+      </select>
+    </div>
+    <div class="room-field">
+      <div class="field-label">Ceiling Color / Treatment</div>
+      <input type="text" data-field="r09_ceil_color" placeholder="e.g. SW Extra White flat ceiling">
+    </div>
+    <div class="room-field">
+      <div class="field-label">Trim / Door Color</div>
+      <input type="text" data-field="r09_trim_color" placeholder="e.g. SW Extra White semi-gloss">
+    </div>
+    <div class="room-field">
+      <div class="field-label">Special Conditions / Notes</div>
+      <textarea data-field="r09_notes" placeholder="Accent wall, stain, damage, cabinet painting, specialty finish, ceiling height" rows="2" style="min-height:44px;font-size:12px;"></textarea>
+    </div>
+  </div>
+</div><div class="room-card">
+  <div class="room-card-head">Bathroom 3</div>
+  <div class="room-card-body">
+    <div class="room-field">
+      <div class="field-label">Included?</div>
+      <select data-field="r10_included">
+        <option value="">-- Select --</option>
+        <option>Yes -- walls and ceiling</option>
+        <option>Yes -- walls only</option>
+        <option>Yes -- ceiling only</option>
+        <option>Yes -- full scope (walls, ceiling, trim)</option>
+        <option>No -- excluded</option>
+        <option>TBD</option>
+      </select>
+    </div>
+    <div class="room-field">
+      <div class="field-label">Wall Color (name / code)</div>
+      <input type="text" data-field="r10_wall_color" placeholder="e.g. SW Agreeable Gray SW 7029">
+    </div>
+    <div class="room-field">
+      <div class="field-label">Wall Sheen</div>
+      <select data-field="r10_wall_sheen">
+        <option value="">-- Select --</option>
+        <option>Flat</option>
+        <option>Eggshell</option>
+        <option>Satin</option>
+        <option>Semi-Gloss</option>
+      </select>
+    </div>
+    <div class="room-field">
+      <div class="field-label">Ceiling Color / Treatment</div>
+      <input type="text" data-field="r10_ceil_color" placeholder="e.g. SW Extra White flat ceiling">
+    </div>
+    <div class="room-field">
+      <div class="field-label">Trim / Door Color</div>
+      <input type="text" data-field="r10_trim_color" placeholder="e.g. SW Extra White semi-gloss">
+    </div>
+    <div class="room-field">
+      <div class="field-label">Special Conditions / Notes</div>
+      <textarea data-field="r10_notes" placeholder="Accent wall, stain, damage, cabinet painting, specialty finish, ceiling height" rows="2" style="min-height:44px;font-size:12px;"></textarea>
+    </div>
+  </div>
+</div><div class="room-card">
+  <div class="room-card-head">Hallway / Entry</div>
+  <div class="room-card-body">
+    <div class="room-field">
+      <div class="field-label">Included?</div>
+      <select data-field="r11_included">
+        <option value="">-- Select --</option>
+        <option>Yes -- walls and ceiling</option>
+        <option>Yes -- walls only</option>
+        <option>Yes -- ceiling only</option>
+        <option>Yes -- full scope (walls, ceiling, trim)</option>
+        <option>No -- excluded</option>
+        <option>TBD</option>
+      </select>
+    </div>
+    <div class="room-field">
+      <div class="field-label">Wall Color (name / code)</div>
+      <input type="text" data-field="r11_wall_color" placeholder="e.g. SW Agreeable Gray SW 7029">
+    </div>
+    <div class="room-field">
+      <div class="field-label">Wall Sheen</div>
+      <select data-field="r11_wall_sheen">
+        <option value="">-- Select --</option>
+        <option>Flat</option>
+        <option>Eggshell</option>
+        <option>Satin</option>
+        <option>Semi-Gloss</option>
+      </select>
+    </div>
+    <div class="room-field">
+      <div class="field-label">Ceiling Color / Treatment</div>
+      <input type="text" data-field="r11_ceil_color" placeholder="e.g. SW Extra White flat ceiling">
+    </div>
+    <div class="room-field">
+      <div class="field-label">Trim / Door Color</div>
+      <input type="text" data-field="r11_trim_color" placeholder="e.g. SW Extra White semi-gloss">
+    </div>
+    <div class="room-field">
+      <div class="field-label">Special Conditions / Notes</div>
+      <textarea data-field="r11_notes" placeholder="Accent wall, stain, damage, cabinet painting, specialty finish, ceiling height" rows="2" style="min-height:44px;font-size:12px;"></textarea>
+    </div>
+  </div>
+</div><div class="room-card">
+  <div class="room-card-head">Stairwell</div>
+  <div class="room-card-body">
+    <div class="room-field">
+      <div class="field-label">Included?</div>
+      <select data-field="r12_included">
+        <option value="">-- Select --</option>
+        <option>Yes -- walls and ceiling</option>
+        <option>Yes -- walls only</option>
+        <option>Yes -- ceiling only</option>
+        <option>Yes -- full scope (walls, ceiling, trim)</option>
+        <option>No -- excluded</option>
+        <option>TBD</option>
+      </select>
+    </div>
+    <div class="room-field">
+      <div class="field-label">Wall Color (name / code)</div>
+      <input type="text" data-field="r12_wall_color" placeholder="e.g. SW Agreeable Gray SW 7029">
+    </div>
+    <div class="room-field">
+      <div class="field-label">Wall Sheen</div>
+      <select data-field="r12_wall_sheen">
+        <option value="">-- Select --</option>
+        <option>Flat</option>
+        <option>Eggshell</option>
+        <option>Satin</option>
+        <option>Semi-Gloss</option>
+      </select>
+    </div>
+    <div class="room-field">
+      <div class="field-label">Ceiling Color / Treatment</div>
+      <input type="text" data-field="r12_ceil_color" placeholder="e.g. SW Extra White flat ceiling">
+    </div>
+    <div class="room-field">
+      <div class="field-label">Trim / Door Color</div>
+      <input type="text" data-field="r12_trim_color" placeholder="e.g. SW Extra White semi-gloss">
+    </div>
+    <div class="room-field">
+      <div class="field-label">Special Conditions / Notes</div>
+      <textarea data-field="r12_notes" placeholder="Accent wall, stain, damage, cabinet painting, specialty finish, ceiling height" rows="2" style="min-height:44px;font-size:12px;"></textarea>
+    </div>
+  </div>
+</div><div class="room-card">
+  <div class="room-card-head">Home Office / Den</div>
+  <div class="room-card-body">
+    <div class="room-field">
+      <div class="field-label">Included?</div>
+      <select data-field="r13_included">
+        <option value="">-- Select --</option>
+        <option>Yes -- walls and ceiling</option>
+        <option>Yes -- walls only</option>
+        <option>Yes -- ceiling only</option>
+        <option>Yes -- full scope (walls, ceiling, trim)</option>
+        <option>No -- excluded</option>
+        <option>TBD</option>
+      </select>
+    </div>
+    <div class="room-field">
+      <div class="field-label">Wall Color (name / code)</div>
+      <input type="text" data-field="r13_wall_color" placeholder="e.g. SW Agreeable Gray SW 7029">
+    </div>
+    <div class="room-field">
+      <div class="field-label">Wall Sheen</div>
+      <select data-field="r13_wall_sheen">
+        <option value="">-- Select --</option>
+        <option>Flat</option>
+        <option>Eggshell</option>
+        <option>Satin</option>
+        <option>Semi-Gloss</option>
+      </select>
+    </div>
+    <div class="room-field">
+      <div class="field-label">Ceiling Color / Treatment</div>
+      <input type="text" data-field="r13_ceil_color" placeholder="e.g. SW Extra White flat ceiling">
+    </div>
+    <div class="room-field">
+      <div class="field-label">Trim / Door Color</div>
+      <input type="text" data-field="r13_trim_color" placeholder="e.g. SW Extra White semi-gloss">
+    </div>
+    <div class="room-field">
+      <div class="field-label">Special Conditions / Notes</div>
+      <textarea data-field="r13_notes" placeholder="Accent wall, stain, damage, cabinet painting, specialty finish, ceiling height" rows="2" style="min-height:44px;font-size:12px;"></textarea>
+    </div>
+  </div>
+</div><div class="room-card">
+  <div class="room-card-head">Laundry Room</div>
+  <div class="room-card-body">
+    <div class="room-field">
+      <div class="field-label">Included?</div>
+      <select data-field="r14_included">
+        <option value="">-- Select --</option>
+        <option>Yes -- walls and ceiling</option>
+        <option>Yes -- walls only</option>
+        <option>Yes -- ceiling only</option>
+        <option>Yes -- full scope (walls, ceiling, trim)</option>
+        <option>No -- excluded</option>
+        <option>TBD</option>
+      </select>
+    </div>
+    <div class="room-field">
+      <div class="field-label">Wall Color (name / code)</div>
+      <input type="text" data-field="r14_wall_color" placeholder="e.g. SW Agreeable Gray SW 7029">
+    </div>
+    <div class="room-field">
+      <div class="field-label">Wall Sheen</div>
+      <select data-field="r14_wall_sheen">
+        <option value="">-- Select --</option>
+        <option>Flat</option>
+        <option>Eggshell</option>
+        <option>Satin</option>
+        <option>Semi-Gloss</option>
+      </select>
+    </div>
+    <div class="room-field">
+      <div class="field-label">Ceiling Color / Treatment</div>
+      <input type="text" data-field="r14_ceil_color" placeholder="e.g. SW Extra White flat ceiling">
+    </div>
+    <div class="room-field">
+      <div class="field-label">Trim / Door Color</div>
+      <input type="text" data-field="r14_trim_color" placeholder="e.g. SW Extra White semi-gloss">
+    </div>
+    <div class="room-field">
+      <div class="field-label">Special Conditions / Notes</div>
+      <textarea data-field="r14_notes" placeholder="Accent wall, stain, damage, cabinet painting, specialty finish, ceiling height" rows="2" style="min-height:44px;font-size:12px;"></textarea>
+    </div>
+  </div>
+</div><div class="room-card">
+  <div class="room-card-head">Garage Interior</div>
+  <div class="room-card-body">
+    <div class="room-field">
+      <div class="field-label">Included?</div>
+      <select data-field="r15_included">
+        <option value="">-- Select --</option>
+        <option>Yes -- walls and ceiling</option>
+        <option>Yes -- walls only</option>
+        <option>Yes -- ceiling only</option>
+        <option>Yes -- full scope (walls, ceiling, trim)</option>
+        <option>No -- excluded</option>
+        <option>TBD</option>
+      </select>
+    </div>
+    <div class="room-field">
+      <div class="field-label">Wall Color (name / code)</div>
+      <input type="text" data-field="r15_wall_color" placeholder="e.g. SW Agreeable Gray SW 7029">
+    </div>
+    <div class="room-field">
+      <div class="field-label">Wall Sheen</div>
+      <select data-field="r15_wall_sheen">
+        <option value="">-- Select --</option>
+        <option>Flat</option>
+        <option>Eggshell</option>
+        <option>Satin</option>
+        <option>Semi-Gloss</option>
+      </select>
+    </div>
+    <div class="room-field">
+      <div class="field-label">Ceiling Color / Treatment</div>
+      <input type="text" data-field="r15_ceil_color" placeholder="e.g. SW Extra White flat ceiling">
+    </div>
+    <div class="room-field">
+      <div class="field-label">Trim / Door Color</div>
+      <input type="text" data-field="r15_trim_color" placeholder="e.g. SW Extra White semi-gloss">
+    </div>
+    <div class="room-field">
+      <div class="field-label">Special Conditions / Notes</div>
+      <textarea data-field="r15_notes" placeholder="Accent wall, stain, damage, cabinet painting, specialty finish, ceiling height" rows="2" style="min-height:44px;font-size:12px;"></textarea>
+    </div>
+  </div>
+</div><div class="room-card">
+  <div class="room-card-head">Basement / Lower Level</div>
+  <div class="room-card-body">
+    <div class="room-field">
+      <div class="field-label">Included?</div>
+      <select data-field="r16_included">
+        <option value="">-- Select --</option>
+        <option>Yes -- walls and ceiling</option>
+        <option>Yes -- walls only</option>
+        <option>Yes -- ceiling only</option>
+        <option>Yes -- full scope (walls, ceiling, trim)</option>
+        <option>No -- excluded</option>
+        <option>TBD</option>
+      </select>
+    </div>
+    <div class="room-field">
+      <div class="field-label">Wall Color (name / code)</div>
+      <input type="text" data-field="r16_wall_color" placeholder="e.g. SW Agreeable Gray SW 7029">
+    </div>
+    <div class="room-field">
+      <div class="field-label">Wall Sheen</div>
+      <select data-field="r16_wall_sheen">
+        <option value="">-- Select --</option>
+        <option>Flat</option>
+        <option>Eggshell</option>
+        <option>Satin</option>
+        <option>Semi-Gloss</option>
+      </select>
+    </div>
+    <div class="room-field">
+      <div class="field-label">Ceiling Color / Treatment</div>
+      <input type="text" data-field="r16_ceil_color" placeholder="e.g. SW Extra White flat ceiling">
+    </div>
+    <div class="room-field">
+      <div class="field-label">Trim / Door Color</div>
+      <input type="text" data-field="r16_trim_color" placeholder="e.g. SW Extra White semi-gloss">
+    </div>
+    <div class="room-field">
+      <div class="field-label">Special Conditions / Notes</div>
+      <textarea data-field="r16_notes" placeholder="Accent wall, stain, damage, cabinet painting, specialty finish, ceiling height" rows="2" style="min-height:44px;font-size:12px;"></textarea>
+    </div>
+  </div>
+</div></div><div id="s09_room_extras"></div><button class="add-item-btn" onclick="addItem('s09_room_extras','Add Room')"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add Room</button>
+</div></div>
+</div>
+<div class="section-block" id="s10"><div class="section-header"><div class="section-number">10</div><h2 class="section-title">Additional Notes &amp; Special Conditions</h2></div>
+<div class="field-group"><div class="field-group-header">Access and Scheduling</div><div class="field-group-body"><div class="field-row"><div class="field-unit"><div class="field-label">Access and Scheduling Notes</div><div class="helper-text">Key lockbox code, restricted painting hours (occupied home), room sequencing requirements, pet containment plan, specific rooms to do first or last.</div><textarea data-field="notes_access" placeholder="Access code, restricted hours, room sequence, pet plan, furniture staging notes" rows="3" style="min-height:66px;"></textarea></div></div>
+<div id="s10_access_extras"></div><button class="add-item-btn" onclick="addItem('s10_access_extras','Add Access Note')"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add Access Note</button>
+</div></div>
+<div class="field-group"><div class="field-group-header">Unusual Conditions</div><div class="field-group-body"><div class="field-row"><div class="field-unit"><div class="field-label">Non-Standard Conditions</div><div class="helper-text">Unusual ceiling heights, complex architectural details, wallpaper to paint over (not remove), stucco or textured wall types, exposed brick or concrete to paint.</div><textarea data-field="notes_conditions" placeholder="Non-standard surfaces, complex geometry, architectural features requiring special approach" rows="3" style="min-height:66px;"></textarea></div></div>
+<div id="s10_cond_extras"></div><button class="add-item-btn" onclick="addItem('s10_cond_extras','Add Condition Note')"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add Condition Note</button>
+</div></div>
+<div class="field-group"><div class="field-group-header">Trade Coordination</div><div class="field-group-body"><div class="field-row"><div class="field-unit"><div class="field-label">Coordination with Other Trades</div><div class="helper-text">Painting timing relative to flooring (paint before or after floor install), cabinet installation sequencing, electrician for fixture reinstallation, wallpaper hanger if separate trade.</div><textarea data-field="notes_coord" placeholder="Which trades, sequencing dependencies, timing requirements" rows="3" style="min-height:66px;"></textarea></div></div>
+<div id="s10_coord_extras"></div><button class="add-item-btn" onclick="addItem('s10_coord_extras','Add Coordination Note')"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add Coordination Note</button>
+</div></div>
+<div class="field-group"><div class="field-group-header">Open Questions and TBD Items</div><div class="field-group-body"><div class="field-row"><div class="field-unit"><div class="field-label">Unresolved Decisions</div><div class="helper-text">Colors not yet selected, rooms TBD, cabinet painting decision pending, specialty finish technique not yet confirmed.</div><textarea data-field="notes_tbd" placeholder="All unresolved decisions with follow-up owner. Colors not selected = TBD scope item." rows="3" style="min-height:66px;"></textarea></div></div>
+<div id="s10_tbd_extras"></div><button class="add-item-btn" onclick="addItem('s10_tbd_extras','Add Open Question')"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add Open Question</button>
+</div></div>
+<div class="field-group"><div class="field-group-header">General Observations</div><div class="field-group-body"><div class="field-row"><div class="field-unit"><div class="field-label">Additional Observations</div><div class="helper-text">Any other observations, homeowner concerns, or special instructions not captured above.</div><textarea data-field="notes_general" placeholder="Additional observations, owner concerns, special instructions" rows="3" style="min-height:66px;"></textarea></div></div>
+<div id="s10_general_extras"></div><button class="add-item-btn" onclick="addItem('s10_general_extras','Add General Note')"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add General Note</button>
+</div></div>
+<div class="ai-note"><strong>&#129302; AI Processing Note:</strong> Open questions become TBD flags. Colors not yet selected generate color-pending language with required follow-up. Cabinet painting TBD generates contingency scope language.</div>
+</div>
+<div class="section-block" id="s11"><div class="section-header"><div class="section-number">11</div><h2 class="section-title">Signatures &amp; Attestation</h2></div>
+<div class="field-group"><div class="field-group-header">Data Collector</div><div class="field-group-body"><div class="field-row"><div class="field-unit"><div class="field-label">Collector Full Name</div><div class="helper-text">Person who collected field data.</div><textarea data-field="sig_coll_name" placeholder="Full name" rows="1" style="min-height:34px;overflow:hidden;"></textarea></div><div class="field-unit"><div class="field-label">Company Name</div><div class="helper-text">Company they represent.</div><textarea data-field="sig_coll_company" placeholder="Company name" rows="1" style="min-height:34px;overflow:hidden;"></textarea></div></div>
+<div class="field-row"><div class="field-unit"><div class="field-label">DOPL License # (S300)</div><div class="helper-text">Active painting license number.</div><textarea data-field="sig_coll_dopl" placeholder="S300-XXXXX" rows="1" style="min-height:34px;overflow:hidden;"></textarea></div><div class="field-unit"><div class="field-label">Date of Collection</div><div class="helper-text">Date of on-site visit.</div><input type="date" data-field="sig_coll_date" placeholder=""></div></div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Collector Signature</div><div class="sig-line"></div><div class="sig-label">I attest this data was collected on-site at the property listed above.</div></div></div><div id="s11_coll_extras"></div><button class="add-item-btn" onclick="addItem('s11_coll_extras','Add Collector Note')"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add Collector Note</button>
+</div></div>
+<div class="field-group"><div class="field-group-header">Homeowner Acknowledgment</div><div class="field-group-body"><div class="field-row"><div class="field-unit"><div class="field-label">Homeowner Name</div><div class="helper-text">Homeowner confirming data accuracy.</div><textarea data-field="sig_ho_name" placeholder="Full name" rows="1" style="min-height:34px;overflow:hidden;"></textarea></div><div class="field-unit"><div class="field-label">Date</div><div class="helper-text">Date of acknowledgment.</div><input type="date" data-field="sig_ho_date" placeholder=""></div></div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Homeowner Notes or Corrections</div><div class="helper-text">Any items the homeowner wants corrected or added to this record.</div><textarea data-field="sig_ho_notes" placeholder="Homeowner corrections, additions, or concerns" rows="2" style="min-height:60px;"></textarea></div></div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Homeowner Signature</div><div class="sig-line"></div><div class="sig-label">I acknowledge this data was collected at my property and reflects my project accurately.</div></div></div><div id="s11_ho_extras"></div><button class="add-item-btn" onclick="addItem('s11_ho_extras','Add Homeowner Note')"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add Homeowner Note</button>
+</div></div>
+<div class="field-group"><div class="field-group-header">Document Notice</div><div class="field-group-body"><p style="font-size:12px;color:var(--text-secondary);line-height:1.6;">This document is a field data collection record -- <strong>not a contract, bid, or proposal</strong>. Data collected here generates a formal bid scope through the UtahBidScopes system. All scope items are subject to final contractor review and pricing. Colors listed here are preliminary selections -- final colors must be confirmed by homeowner in writing before paint is purchased. Hidden conditions (wallpaper damage, lead paint, structural issues discovered during prep) may result in change orders. GPS coordinates and timestamp captured automatically on save.</p><p style="font-size:11px;color:var(--text-helper);margin-top:8px;">QR Reference: utahbidscopes.com/field/interior-painting | Category K-02 v1.0</p></div></div>
+<div class="ai-note"><strong>&#129302; AI Processing Note:</strong> GPS and timestamp prove on-site data collection. Color selections documented here are preliminary -- AI generates color-pending language for any TBD colors. Missing signatures flagged in bid scope header.</div>
+</div>
+
+</div>
+
+<footer class="document-footer">
+  <span>Interior Painting Field Data &#8212; K-02 v1.0</span>
+  <span>UtahBidScopes.com</span>
+  <span>&#169; 2026 Utah Home and Garden Ltd Co. All rights reserved.</span>
+</footer>
+
+<div class="export-overlay" id="exportOverlay">
+  <div class="export-panel">
+    <div class="export-title">Save &amp; Export</div>
+    <div class="export-subtitle" id="exportSummary">Checking completeness...</div>
+    <div class="gap-list" id="gapList" style="display:none"></div>
+    <div class="export-option" onclick="saveJSON()">
+      <div class="export-icon json">&#123;&#125;</div>
+      <div class="export-text"><h3>Save Project Data (.ubsfield)</h3><p>Structured data file. Reload anytime to continue.</p></div>
+    </div>
+    <div class="export-option" onclick="exportPDF()">
+      <div class="export-icon pdf">PDF</div>
+      <div class="export-text"><h3>Export as PDF</h3><p>Print-ready PDF -- placeholder text hidden on print.</p></div>
+    </div>
+    <button class="export-cancel" onclick="closeExport()">Cancel</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+</div>
+<script>
+
+function autoGrow(e){var t=e.target||e;t.style.height='auto';t.style.height=t.scrollHeight+'px';}
+document.addEventListener('input',function(e){if(e.target.tagName==='TEXTAREA')autoGrow(e);});
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('textarea').forEach(function(ta){if(ta.value)autoGrow({target:ta});});
+});
+var helpersOn=false;
+function toggleHelpers(){
+  helpersOn=!helpersOn;
+  document.body.classList.toggle('helpers-visible',helpersOn);
+  var btn=document.getElementById('helperBtn');
+  btn.textContent=helpersOn?'Hide Helpers':'Show Helpers';
+  btn.classList.toggle('active',helpersOn);
+}
+function updateProgress(){
+  var sections=document.querySelectorAll('.section-block');
+  var bar=document.getElementById('progressBar');
+  bar.innerHTML='';
+  var total=0,filled=0;
+  sections.forEach(function(sec){
+    var inputs=sec.querySelectorAll('input[data-field],select[data-field],textarea[data-field]');
+    var secFilled=false;
+    inputs.forEach(function(el){
+      if(el.type==='checkbox'||el.type==='radio'){total++;if(el.checked){secFilled=true;filled++;}}
+      else if(el.tagName==='SELECT'){total++;if(el.selectedIndex>0){secFilled=true;filled++;}}
+      else{total++;if(el.value&&el.value.trim()){secFilled=true;filled++;}}
+    });
+    var pip=document.createElement('div');
+    pip.className='progress-pip'+(secFilled?' filled':'');
+    bar.appendChild(pip);
+  });
+  var pct=total?Math.round(filled/total*100):0;
+  document.getElementById('progressText').textContent=pct+'%';
+}
+document.addEventListener('input',updateProgress);
+document.addEventListener('change',updateProgress);
+setTimeout(updateProgress,500);
+function showToast(msg,type){
+  var t=document.getElementById('toast');
+  t.textContent=msg;t.className='toast '+type;
+  setTimeout(function(){t.className='toast';},3500);
+}
+function getBase(){
+  var addr=document.querySelector('[data-field="property_address"]');
+  var d=document.querySelector('[data-field="doc_date"]');
+  var a=(addr&&addr.value?addr.value:'property').replace(/[^a-zA-Z0-9]/g,'_').substring(0,30);
+  var dt=d&&d.value?d.value:new Date().toISOString().slice(0,10);
+  return 'UBS_K02_InteriorPainting_'+a+'_'+dt;
+}
+function buildGaps(){
+  var gaps=[];
+  function chk(fid,msg){
+    var el=document.querySelector('[data-field="'+fid+'"]');
+    if(!el)return;
+    if(el.tagName==='SELECT'){if(el.selectedIndex<=0)gaps.push(msg);}
+    else if(!el.value||!el.value.trim())gaps.push(msg);
+  }
+  chk('property_address','Property address not captured -- document cannot be linked to a property.');
+  chk('project_type','Project type not selected -- scope tier cannot be determined.');
+  chk('paint_quality','Paint quality level not selected -- product spec cannot be set.');
+  chk('year_built','Year built not captured -- lead paint flag (pre-1978) cannot be applied.');
+  var scopeIds=['sa','sb','sc','sd','se'];
+  var scopeNames=['Preparation','Walls and Ceilings','Trim Doors Cabinets','Specialty Finishes','Completion'];
+  scopeIds.forEach(function(sid,idx){
+    var checks=document.querySelectorAll('[data-field^="'+sid+'_"][data-field$="_chk"]:checked');
+    if(checks.length===0)gaps.push('No scope items checked in Scope '+scopeNames[idx]+'.');
+  });
+  return gaps;
+}
+function openExport(){
+  var gaps=buildGaps();
+  var el=document.getElementById('exportSummary');
+  var gl=document.getElementById('gapList');
+  if(gaps.length===0){
+    el.textContent='All key sections have data. Ready to export.';
+    gl.style.display='none';
+  }else{
+    el.textContent=gaps.length+' gap(s) detected. AI will mark these TBD.';
+    gl.innerHTML=gaps.map(function(g){return '<div>! '+g+'</div>';}).join('');
+    gl.style.display='block';
+  }
+  document.getElementById('exportOverlay').classList.add('show');
+}
+function closeExport(){document.getElementById('exportOverlay').classList.remove('show');}
+function saveJSON(){
+  var data={version:'1.0',trade:'K02-InteriorPainting',
+    timestamp:new Date().toISOString(),fields:{},radioGroups:{},addedItems:{}};
+  if(navigator.geolocation){
+    try{navigator.geolocation.getCurrentPosition(function(pos){
+      data.gps={lat:pos.coords.latitude,lng:pos.coords.longitude,accuracy:pos.coords.accuracy};
+    });}catch(e){}
+  }
+  document.querySelectorAll('input[data-field],select[data-field],textarea[data-field]').forEach(function(el){
+    var f=el.getAttribute('data-field');
+    if(el.type==='checkbox')data.fields[f]=el.checked;
+    else if(el.type==='radio'){if(el.checked)data.fields[f]=el.value;}
+    else if(el.tagName==='SELECT')data.fields[f]={selectedIndex:el.selectedIndex,value:el.value};
+    else data.fields[f]=el.value;
+  });
+  document.querySelectorAll('input[type="radio"]:checked').forEach(function(el){
+    if(el.name)data.radioGroups[el.name]=el.value;
+  });
+  document.querySelectorAll('[id$="_extras"]').forEach(function(c){
+    if(c.children.length>0){
+      var items=[];
+      c.querySelectorAll('.added-item').forEach(function(item){
+        var inputs={};
+        item.querySelectorAll('input,textarea,select').forEach(function(inp){
+          var f=inp.getAttribute('data-field')||inp.name||'';
+          if(inp.type==='checkbox')inputs[f]=inp.checked;
+          else if(inp.type==='radio'){if(inp.checked)inputs[f]=inp.value;}
+          else inputs[f]=inp.value;
+        });
+        items.push(inputs);
+      });
+      if(items.length)data.addedItems[c.id]=items;
+    }
+  });
+  var fn=getBase()+'.ubsfield';
+  var jsonStr=JSON.stringify(data,null,2);
+  closeExport();downloadFile(jsonStr,fn);
+}
+function downloadFile(jsonStr,fn){
+  var isMobile=/Android|iPhone|iPad|iPod|Samsung/i.test(navigator.userAgent)||window.innerWidth<768;
+  if(!isMobile){
+    try{
+      var blob=new Blob([jsonStr],{type:'application/json'});
+      var url=URL.createObjectURL(blob);
+      var a=document.createElement('a');a.href=url;a.download=fn;
+      document.body.appendChild(a);a.click();
+      setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url);},1000);
+      showToast('Saved: '+fn,'success');return;
+    }catch(e){}
+  }
+  mobileSave(jsonStr,fn);
+}
+function mobileSave(jsonStr,fn){
+  var w=window.open('','_blank');
+  if(w){
+    var safeJson=jsonStr.replace(/</g,'\x3C').replace(/>/g,'\x3E');
+    w.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8">'+
+      '<meta name="viewport" content="width=device-width,initial-scale=1">'+
+      '<title>'+fn+'</title>'+
+      '<style>*{margin:0;padding:0;box-sizing:border-box;}'+
+      'body{font-family:-apple-system,sans-serif;padding:20px;background:#f5f7f9;}'+
+      '.hdr{background:#3b82b6;color:#fff;padding:16px 20px;border-radius:8px 8px 0 0;font-weight:600;font-size:16px;}'+
+      '.actions{background:#fff;padding:16px 20px;border-bottom:1px solid #e0e0e0;display:flex;gap:10px;flex-wrap:wrap;}'+
+      '.btn{padding:12px 24px;border:none;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer;flex:1;min-width:140px;}'+
+      '.bc{background:#3b82b6;color:#fff;}.be{background:#4d5d6b;color:#fff;}'+
+      '.msg{padding:12px 20px;background:#e8f5e9;color:#2e7d32;font-size:14px;display:none;font-weight:500;}'+
+      '.inst{background:#fff;padding:16px 20px;font-size:13px;color:#666;border-bottom:1px solid #e0e0e0;}'+
+      '.data{background:#fff;padding:16px 20px;overflow:auto;max-height:50vh;}'+
+      'pre{font-size:11px;white-space:pre-wrap;word-break:break-all;}</style></head>'+
+      '<body><div class="hdr">Save: '+fn+'</div>'+
+      '<div class="actions">'+
+      '<button class="btn bc" onclick="copyData()">Copy to Clipboard</button>'+
+      '<button class="btn be" onclick="emailData()">Email to Myself</button>'+
+      '</div>'+
+      '<div class="msg" id="msg">Copied! Paste and save as .ubsfield</div>'+
+      '<div class="inst"><b>Samsung / Mobile:</b> Tap Copy, paste into Notes or Drive, save as .ubsfield</div>'+
+      '<div class="data"><pre id="jd">'+safeJson+'</pre></div>'+
+      '<'+'scr'+'ipt>'+
+      'function copyData(){var t=document.getElementById("jd").textContent;'+
+      'if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){'+
+      'document.getElementById("msg").style.display="block";'+
+      'setTimeout(function(){document.getElementById("msg").style.display="none";},3000);})'+
+      '.catch(function(){fallback(t);});}else{fallback(t);}}'+
+      'function fallback(t){var r=document.createRange();'+
+      'r.selectNode(document.getElementById("jd"));'+
+      'window.getSelection().removeAllRanges();window.getSelection().addRange(r);'+
+      'document.execCommand("copy");document.getElementById("msg").style.display="block";}'+
+      'function emailData(){var t=document.getElementById("jd").textContent;'+
+      'window.location.href="mailto:?subject=UtahBidScopes+K02+Interior+Painting&body="+encodeURIComponent(t);}'+
+      '<\/scr'+'ipt></body></html>');
+    w.document.close();
+    showToast('Save page opened','success');
+  }else{
+    navigator.clipboard.writeText(jsonStr).then(function(){
+      showToast('Data copied to clipboard -- paste and save as .ubsfield','success');
+    }).catch(function(){showToast('Allow popups and try again','error');});
+  }
+}
+function exportPDF(){
+  closeExport();
+  document.body.classList.add('helpers-visible');
+  setTimeout(function(){try{window.print();}catch(e){showToast('Use browser Print to save PDF','error');}},500);
+}
+function loadFromFile(ev){
+  var f=ev.target.files[0];if(!f)return;
+  var r=new FileReader();r.onload=function(e){
+    try{
+      var d=JSON.parse(e.target.result);
+      if(d.fields){
+        Object.keys(d.fields).forEach(function(fid){
+          var el=document.querySelector('[data-field="'+fid+'"]');
+          if(!el)return;
+          var v=d.fields[fid];
+          if(el.type==='checkbox')el.checked=!!v;
+          else if(el.type==='radio')el.checked=(el.value===v);
+          else if(el.tagName==='SELECT'){
+            if(typeof v==='object'&&v.selectedIndex!==undefined)el.selectedIndex=v.selectedIndex;
+            else el.value=v;
+          }else{el.value=v||'';autoGrow({target:el});}
+        });
+      }
+      if(d.radioGroups){
+        Object.keys(d.radioGroups).forEach(function(nm){
+          var rb=document.querySelector('input[type="radio"][name="'+nm+'"][value="'+d.radioGroups[nm]+'"]');
+          if(rb)rb.checked=true;
+        });
+      }
+      updateProgress();showToast('Loaded: '+f.name,'success');
+    }catch(err){showToast('Error: '+err.message,'error');}
+  };r.readAsText(f);ev.target.value='';
+}
+function clearAll(){
+  if(!confirm('Clear ALL data? This cannot be undone.'))return;
+  document.querySelectorAll('input[data-field],textarea[data-field]').forEach(function(el){
+    if(el.type==='checkbox'||el.type==='radio')el.checked=false;else el.value='';
+  });
+  document.querySelectorAll('select[data-field]').forEach(function(el){el.selectedIndex=0;});
+  document.querySelectorAll('input[type="radio"]').forEach(function(el){el.checked=false;});
+  document.querySelectorAll('[id$="_extras"]').forEach(function(c){c.innerHTML='';});
+  updateProgress();showToast('All data cleared','success');
+}
+var addedCount=0;
+function addItem(containerId,label){
+  addedCount++;
+  var c=document.getElementById(containerId);
+  var div=document.createElement('div');div.className='added-item';
+  var hdr=document.createElement('div');
+  hdr.style.cssText='display:flex;justify-content:space-between;align-items:start;gap:8px;margin-bottom:6px;';
+  var lbl=document.createElement('div');lbl.className='field-label';lbl.textContent=label+' (Added)';
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.textContent='x';
+  rm.onclick=function(){div.remove();updateProgress();};
+  hdr.appendChild(lbl);hdr.appendChild(rm);
+  var field=document.createElement('textarea');
+  field.setAttribute('data-field','added_'+addedCount);
+  field.placeholder='Enter details';field.rows=2;
+  field.style.cssText='resize:vertical;min-height:40px;width:100%;';
+  field.addEventListener('input',autoGrow);
+  div.appendChild(hdr);div.appendChild(field);
+  c.appendChild(div);updateProgress();
+}
+function addScopeRow(extrasId){
+  addedCount++;var id=addedCount;
+  var c=document.getElementById(extrasId);
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');
+  wrap.style.cssText='display:flex;gap:8px;align-items:start;';
+  var chk=document.createElement('input');chk.type='checkbox';
+  chk.setAttribute('data-field','added_scope_'+id+'_chk');
+  chk.style.cssText='width:auto;margin-top:10px;accent-color:#3b82b6;flex-shrink:0;';
+  var mid=document.createElement('div');mid.style.flex='1';
+  var lbl=document.createElement('div');lbl.className='field-label';lbl.textContent='Custom Scope Item';
+  var ta1=document.createElement('textarea');
+  ta1.setAttribute('data-field','added_scope_'+id+'_item');
+  ta1.placeholder='Scope item description';ta1.rows=2;
+  ta1.style.cssText='margin-bottom:6px;resize:vertical;min-height:40px;width:100%;';
+  ta1.addEventListener('input',autoGrow);
+  var ta2=document.createElement('textarea');
+  ta2.setAttribute('data-field','added_scope_'+id+'_note');
+  ta2.placeholder='Notes and specifications';ta2.rows=3;
+  ta2.style.cssText='resize:vertical;min-height:72px;width:100%;';
+  ta2.addEventListener('input',autoGrow);
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.textContent='x';
+  rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};
+  mid.appendChild(lbl);mid.appendChild(ta1);mid.appendChild(ta2);
+  wrap.appendChild(chk);wrap.appendChild(mid);wrap.appendChild(rm);
+  div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+function addRespRow(){
+  addedCount++;var nm='added_resp_'+addedCount;
+  var c=document.getElementById('s04_resp_extras');
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');
+  wrap.style.cssText='display:flex;gap:8px;align-items:start;flex-wrap:wrap;';
+  var ta=document.createElement('textarea');
+  ta.setAttribute('data-field',nm+'_item');ta.placeholder='Responsibility item';ta.rows=1;
+  ta.style.cssText='flex:1;min-width:200px;resize:vertical;min-height:34px;overflow:hidden;';
+  ta.addEventListener('input',autoGrow);
+  var rw=document.createElement('div');rw.style.cssText='display:flex;gap:8px;align-items:center;';
+  ['Contractor','Owner','Shared'].forEach(function(lbl){
+    var vals={Contractor:'contractor',Owner:'owner',Shared:'shared'};
+    var l=document.createElement('label');
+    l.style.cssText='font-size:12px;white-space:nowrap;display:flex;gap:4px;align-items:center;';
+    var rb=document.createElement('input');rb.type='radio';rb.name=nm;rb.value=vals[lbl];
+    rb.style.cssText='width:auto;accent-color:#3b82b6;';
+    l.appendChild(rb);l.appendChild(document.createTextNode(lbl));rw.appendChild(l);
+  });
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.textContent='x';
+  rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(ta);wrap.appendChild(rw);wrap.appendChild(rm);
+  div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+function addClarityRow(){
+  addedCount++;var id=addedCount;
+  var c=document.getElementById('s05_clarity_extras');
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');
+  wrap.style.cssText='display:flex;gap:8px;align-items:start;flex-wrap:wrap;';
+  var ta=document.createElement('textarea');
+  ta.setAttribute('data-field','added_cl_'+id+'_item');ta.placeholder='Scope clarity item';ta.rows=1;
+  ta.style.cssText='flex:3;min-width:200px;resize:vertical;min-height:34px;overflow:hidden;';
+  ta.addEventListener('input',autoGrow);
+  var cw=document.createElement('div');cw.style.cssText='display:flex;gap:12px;align-items:center;flex-shrink:0;';
+  ['Incl.','Excl.','Owner','C.O.'].forEach(function(lbl,idx){
+    var names=['incl','excl','own','co'];
+    var l=document.createElement('label');
+    l.style.cssText='font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;';
+    var cb=document.createElement('input');cb.type='checkbox';
+    cb.setAttribute('data-field','added_cl_'+id+'_'+names[idx]);
+    cb.style.cssText='width:auto;accent-color:#3b82b6;';
+    l.appendChild(cb);l.appendChild(document.createTextNode(lbl));cw.appendChild(l);
+  });
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.textContent='x';
+  rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(ta);wrap.appendChild(cw);wrap.appendChild(rm);
+  div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+function addPhotoItem(){
+  addedCount++;var id=addedCount;
+  var c=document.getElementById('s08_photo_extras');
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;';
+  var chk=document.createElement('input');chk.type='checkbox';
+  chk.setAttribute('data-field','added_photo_'+id+'_chk');
+  chk.style.cssText='width:auto;accent-color:#3b82b6;margin-top:8px;';
+  var ta=document.createElement('textarea');
+  ta.setAttribute('data-field','added_photo_'+id+'_desc');
+  ta.placeholder='Photo description';ta.rows=1;
+  ta.style.cssText='flex:1;resize:vertical;min-height:34px;overflow:hidden;';
+  ta.addEventListener('input',autoGrow);
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.textContent='x';
+  rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(chk);wrap.appendChild(ta);wrap.appendChild(rm);
+  div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+window.addEventListener('scroll',function(){
+  var sections=document.querySelectorAll('.section-block');
+  var links=document.querySelectorAll('.section-nav a');
+  var current='';
+  sections.forEach(function(s){if(window.scrollY>=s.offsetTop-120)current=s.id;});
+  links.forEach(function(l){l.classList.toggle('active',l.getAttribute('href')==='#'+current);});
+});
+
+</script>
+</body>
+</html>

@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Utah Bid Scopes — Carpet Installation (L-04) Field Data Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--copper:#3b82b6;--copper-light:#5a9fd4;--copper-glow:rgba(59,130,182,0.08);--charcoal:#4d5d6b;--cream:#f5f7f9;--warm-white:#ffffff;--sand:#e8ecf0;--sand-light:#f0f3f6;--stone:#b8c4ce;--text-primary:#2c3338;--text-secondary:#5f6b73;--text-helper:#8b959e;--field-bg:#ffffff;--field-border:#d1d7dd;--section-divider:#e8ecf0;--alert-bg:#f0f6fc;--alert-border:#3b82b6;}
+@media print{.no-print{display:none!important;}.helper-text{display:block!important;font-size:8pt;color:#666;}.document-header,.field-group-header,.ai-note,.photo-item,.document-footer{-webkit-print-color-adjust:exact;print-color-adjust:exact;}.add-item-btn,.remove-row-btn,.remove-item-btn{display:none!important;}.toast,.export-overlay{display:none!important;}input::placeholder,textarea::placeholder{color:transparent!important;}}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'IBM Plex Sans',sans-serif;font-weight:400;font-size:14px;line-height:1.55;color:var(--text-primary);background:var(--sand-light);}
+.document-container{max-width:900px;margin:0 auto;background:var(--warm-white);box-shadow:0 2px 40px rgba(0,0,0,0.08);}
+.document-header{background:var(--warm-white);padding:40px 48px 36px;position:relative;overflow:hidden;border-bottom:3px solid var(--copper);}
+.document-header::before{content:'';position:absolute;top:0;right:0;width:260px;height:100%;background:linear-gradient(135deg,transparent 40%,rgba(59,130,182,0.04));pointer-events:none;}
+.brand-line{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--copper);margin-bottom:14px;}
+.document-title{font-family:'DM Serif Display',serif;font-size:32px;font-weight:400;line-height:1.2;color:var(--copper);margin-bottom:8px;}
+.document-subtitle{font-size:14px;font-weight:300;color:var(--text-secondary);max-width:520px;}
+.doc-id-strip{display:flex;gap:24px;margin-top:20px;padding-top:16px;border-top:1px solid var(--section-divider);flex-wrap:wrap;}
+.doc-id-item{font-family:'IBM Plex Mono',monospace;font-size:11px;flex-shrink:0;}
+.doc-id-item:last-child{flex:1;}
+.doc-id-item label{color:var(--text-secondary);display:block;margin-bottom:2px;}
+.doc-id-item input{color:var(--text-primary);background:transparent;border:none;border-bottom:1px solid var(--field-border);font-family:inherit;font-size:inherit;padding:2px 0;width:140px;outline:none;}
+.doc-id-item:last-child input{width:100%;}
+.doc-id-item input::placeholder{color:var(--text-helper);}
+.doc-id-item input:focus{border-bottom-color:var(--copper);}
+.toolbar{position:sticky;top:0;z-index:100;background:var(--warm-white);border-bottom:1px solid var(--section-divider);padding:8px 24px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.tb{font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;padding:6px 14px;border:1px solid var(--field-border);border-radius:4px;background:var(--warm-white);color:var(--text-secondary);cursor:pointer;transition:all 0.15s;white-space:nowrap;}
+.tb:hover{border-color:var(--copper);color:var(--copper);}.tb.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.tb-save{background:var(--copper);color:#fff;border-color:var(--copper);}.tb-save:hover{background:#2d6da0;}
+.progress-bar{display:flex;gap:3px;align-items:center;margin-left:auto;}
+.progress-pip{width:8px;height:8px;border-radius:50%;background:var(--sand);transition:background 0.3s;}
+.progress-pip.filled{background:var(--copper);}
+.progress-text{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--stone);margin-left:6px;}
+.section-nav{position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:4px;max-height:80vh;overflow-y:auto;}
+.section-nav a{display:block;width:28px;height:28px;border-radius:50%;background:var(--warm-white);border:1px solid var(--section-divider);color:var(--text-secondary);font-size:10px;font-weight:600;text-align:center;line-height:28px;text-decoration:none;transition:all 0.15s;}
+.section-nav a:hover,.section-nav a.active{background:var(--copper);color:#fff;border-color:var(--copper);}
+.content-area{padding:0 48px 48px;}
+.section-block{padding-top:32px;}
+.section-header{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--copper);margin-bottom:20px;}
+.section-number{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--copper);background:var(--copper-glow);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.section-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--charcoal);}
+.field-group{margin-bottom:24px;border:1px solid var(--section-divider);border-radius:6px;overflow:hidden;}
+.field-group-header{background:var(--copper);color:#fff;padding:10px 16px;font-weight:600;font-size:13px;letter-spacing:0.3px;}
+.field-group-body{padding:16px;}
+.field-row{display:flex;gap:16px;margin-bottom:12px;}
+.field-unit{flex:1;min-width:140px;}
+.field-label{font-size:12px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:4px;}
+.helper-text{display:none;font-size:11px;color:var(--text-helper);margin-top:2px;font-style:italic;margin-bottom:4px;}
+.helpers-visible .helper-text{display:block;}
+input,select,textarea{width:100%;padding:8px 10px;font-family:'IBM Plex Sans',sans-serif;font-size:13px;border:1px solid var(--field-border);border-radius:4px;background:var(--field-bg);color:var(--text-primary);transition:border-color 0.15s,box-shadow 0.15s;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--copper);box-shadow:0 0 0 3px rgba(59,130,182,0.1);}
+textarea{resize:vertical;min-height:60px;overflow:auto;}
+.photo-checklist{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.photo-item{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;background:var(--cream);border-radius:5px;border:1px solid var(--section-divider);}
+.photo-item input[type=checkbox]{accent-color:var(--copper);margin-top:3px;width:auto;}
+.ai-note{background:var(--alert-bg);border-left:3px solid var(--alert-border);padding:10px 14px;margin:12px 0;border-radius:0 5px 5px 0;font-size:12px;color:var(--text-secondary);}
+.ai-note strong{color:var(--copper);font-size:11px;text-transform:uppercase;letter-spacing:0.5px;}
+.warn-box{background:#fff8e1;border-left:3px solid #f59e0b;padding:12px 16px;border-radius:0 6px 6px 0;font-size:12px;color:#78350f;margin:12px 0;}
+.warn-box strong{display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;color:#d97706;}
+.scope-table{width:100%;border-collapse:collapse;font-size:13px;}
+.scope-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.scope-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.scope-table tr:hover{background:var(--copper-glow);}
+.scope-table input[type=checkbox]{accent-color:var(--copper);width:auto;}
+.scope-table textarea{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;width:100%;min-height:60px;resize:vertical;overflow:auto;}
+.scope-table td:first-child{min-width:34px;width:34px;}.scope-table td:nth-child(2){min-width:240px;}.scope-table td:nth-child(3){min-width:220px;}
+.resp-table{width:100%;border-collapse:collapse;font-size:13px;}
+.resp-table th{text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.resp-table th:first-child{text-align:left;}.resp-table td{padding:8px 10px;border-bottom:1px solid var(--section-divider);vertical-align:middle;}
+.resp-table td:not(:first-child){text-align:center;}.resp-table input[type=radio]{accent-color:var(--copper);width:auto;}
+.clarity-card{border:1px solid var(--section-divider);border-radius:6px;margin-bottom:10px;overflow:hidden;}
+.clarity-card-title{background:var(--cream);padding:9px 14px;font-size:13px;font-weight:500;color:var(--charcoal);border-bottom:1px solid var(--section-divider);}
+.clarity-row{display:flex;flex-wrap:wrap;}
+.clarity-cell{flex:1;min-width:80px;padding:10px 14px;display:flex;flex-direction:column;align-items:center;gap:5px;border-right:1px solid var(--section-divider);}
+.clarity-cell:last-child{border-right:none;}
+.clarity-cell span{font-size:10px;color:var(--text-secondary);font-weight:600;text-transform:uppercase;letter-spacing:0.4px;}
+.clarity-cell input[type=checkbox]{accent-color:var(--copper);width:18px;height:18px;}
+.measure-table,.stair-table{width:100%;border-collapse:collapse;font-size:13px;}
+.measure-table th,.stair-table th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:#fff;padding:8px 10px;background:var(--copper);}
+.measure-table td,.stair-table td{padding:6px 10px;border-bottom:1px solid var(--section-divider);vertical-align:top;}
+.measure-table td:first-child,.stair-table td:first-child{min-width:130px;}
+.measure-table td:nth-child(2),.measure-table td:nth-child(3),.measure-table td:nth-child(4){min-width:70px;}
+.stair-table td:nth-child(2),.stair-table td:nth-child(3),.stair-table td:nth-child(4){min-width:70px;}
+.measure-table td:nth-child(5),.stair-table td:nth-child(5),.stair-table td:nth-child(6){min-width:120px;}
+.measure-table td:last-child,.stair-table td:last-child{min-width:170px;}
+.measure-table input[type=number],.stair-table input[type=number]{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;}
+.measure-table select,.stair-table select{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;}
+.measure-table textarea,.stair-table textarea{border:none;border-bottom:1px solid var(--field-border);border-radius:0;padding:4px 2px;font-size:12px;background:transparent;min-height:60px;resize:vertical;overflow:auto;}
+.add-item-btn{display:flex;align-items:center;gap:6px;margin-top:12px;padding:8px 16px;font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;color:var(--copper);background:transparent;border:1px dashed var(--copper);border-radius:5px;cursor:pointer;transition:all 0.15s;width:100%;justify-content:center;}
+.add-item-btn:hover{background:var(--copper-glow);border-style:solid;}
+.add-item-btn svg{width:14px;height:14px;stroke:var(--copper);fill:none;stroke-width:2;}
+.remove-row-btn,.remove-item-btn{background:none;border:none;color:#c0392b;cursor:pointer;font-size:16px;padding:2px 6px;opacity:0.4;transition:opacity 0.15s;line-height:1;}
+.remove-row-btn:hover,.remove-item-btn:hover{opacity:1;}
+.added-item{border:1px solid var(--section-divider);border-radius:5px;padding:14px 16px;margin-top:10px;background:var(--cream);animation:slideIn 0.2s ease;}
+@keyframes slideIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+.sig-line{border-bottom:1px solid var(--charcoal);min-height:36px;margin:8px 0 4px;width:100%;}
+.sig-label{font-size:10px;color:var(--text-helper);text-transform:uppercase;letter-spacing:0.5px;}
+.export-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;justify-content:center;align-items:center;}
+.export-overlay.show{display:flex;}
+.export-panel{background:#fff;border-radius:10px;padding:32px;max-width:480px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.3);max-height:90vh;overflow-y:auto;}
+.export-title{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:8px;}
+.export-subtitle{font-size:13px;color:var(--text-secondary);margin-bottom:20px;}
+.gap-list{max-height:200px;overflow-y:auto;font-size:12px;color:#c0392b;margin:8px 0 16px;padding:8px;background:#fef6f6;border-radius:5px;line-height:1.6;}
+.export-option{display:flex;gap:14px;padding:14px;border:1px solid var(--section-divider);border-radius:8px;cursor:pointer;transition:all 0.15s;margin-bottom:10px;}
+.export-option:hover{border-color:var(--copper);background:var(--copper-glow);}
+.export-icon{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0;}
+.export-icon.json{background:#e8f5e9;color:#2e7d32;}.export-icon.pdf{background:#fce4ec;color:#c62828;}
+.export-text h3{font-size:14px;margin-bottom:2px;}.export-text p{font-size:12px;color:var(--text-secondary);}
+.export-cancel{width:100%;padding:10px;border:1px solid var(--section-divider);border-radius:6px;background:transparent;color:var(--text-secondary);cursor:pointer;font-size:13px;margin-top:6px;}
+.toast{position:fixed;bottom:24px;right:24px;padding:12px 20px;border-radius:6px;color:#fff;font-size:13px;font-weight:500;z-index:300;animation:slideIn 0.3s ease;display:none;}
+.toast.success{background:#2e7d32;display:block;}.toast.error{background:#c62828;display:block;}
+.document-footer{padding:24px 48px;background:var(--cream);color:var(--text-secondary);font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:2px solid var(--copper);}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px;}
+select{min-width:0;max-width:100%;}td select,td input,td textarea{min-width:60px;}
+@media(max-width:768px){.document-header{padding:28px 24px 24px;}.document-title{font-size:24px;}.content-area{padding:0 16px 32px;}.field-row{flex-direction:column;}.photo-checklist{grid-template-columns:1fr;}.section-nav{display:none;}.document-footer{flex-direction:column;padding:20px 24px;}.doc-id-strip{gap:16px;}.doc-id-item input{width:120px;}.clarity-row{flex-direction:column;}.clarity-cell{flex-direction:row;justify-content:space-between;border-right:none;border-bottom:1px solid var(--section-divider);}}
+</style></head>
+<body><div class="document-container" id="docContainer">
+<header class="document-header">
+  <div class="brand-line">UtahBidScopes™ by UtahHomeandGarden.com</div>
+  <h1 class="document-title">Carpet Installation — Field Data Collection</h1>
+  <p class="document-subtitle">Category L-04 | Utah License: R100. Residential carpet, pad selection, seam planning, stair carpet, and basement carpet installation.</p>
+  <div class="doc-id-strip">
+    <div class="doc-id-item"><label>DOC ID</label><div class="helper-text">Auto-assigned or enter your tracking ID.</div><input type="text" data-field="doc_id" placeholder="UBS-L04-XXXX"></div>
+    <div class="doc-id-item"><label>DATE</label><div class="helper-text">Date of on-site data collection.</div><input type="date" data-field="doc_date"></div>
+    <div class="doc-id-item"><label>COLLECTOR</label><div class="helper-text">Full name of person collecting data on-site.</div><input type="text" data-field="collector_name" placeholder="Full name"></div>
+  </div>
+</header>
+<div class="toolbar no-print">
+  <button class="tb" onclick="toggleHelpers()" id="helperBtn">Show Helpers</button>
+  <button class="tb" onclick="document.getElementById('loadInput').click()">Load File</button>
+  <input type="file" id="loadInput" accept=".ubsfield" style="display:none" onchange="loadFromFile(event)">
+  <button class="tb tb-save" onclick="openExport()">&#x1F4BE; Save &amp; Export</button>
+  <button class="tb" onclick="clearAll()">Clear All</button>
+  <div class="progress-bar" id="progressBar"></div>
+  <span class="progress-text" id="progressText">0%</span>
+</div>
+<nav class="section-nav no-print">
+  <a href="#s01" title="1: Property">1</a><a href="#s02" title="2: Contact">2</a><a href="#s03" title="3: Utah Conditions">3</a>
+  <a href="#sA" title="A: Preparation">A</a><a href="#sB" title="B: Carpet &amp; Pad">B</a>
+  <a href="#sC" title="C: Installation">C</a><a href="#sD" title="D: Completion">D</a>
+  <a href="#s04" title="4: Responsibility">4</a><a href="#s05" title="5: Scope Clarity">5</a>
+  <a href="#s06" title="6: Measurements">6</a><a href="#s07" title="7: Stairs">7</a>
+  <a href="#s08" title="8: Photos">8</a><a href="#s09" title="9: Signatures">9</a>
+</nav>
+<div class="content-area">
+<!-- SECTION A: PREPARATION -->
+
+<div class="section-block" id="s01" data-section="s01">
+<div class="section-header"><div class="section-number">1</div><h2 class="section-title">Property &amp; Project Overview</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Fiber type, pad specification, and basement designation are the three foundational data points. Missing fiber type = AI cannot generate static or durability recommendations for Utah. Missing basement flag = moisture barrier pad requirement cannot be triggered. Missing pad spec = carpet warranty compatibility cannot be confirmed.</div>
+<div class="field-group"><div class="field-group-header">Property Information</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Property Address</div><div class="helper-text">Full street address. Used to flag elevation zone and basement moisture context.</div><textarea data-field="property_address" placeholder="Street address" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">City / Zip</div><div class="helper-text">City and ZIP. Elevation affects UV fading rate for south-facing rooms.</div><textarea data-field="property_city_zip" placeholder="City, UT  XXXXX" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Project Type</div><div class="helper-text">Replacement = remove existing carpet and pad. Basement = below-grade concrete slab, moisture barrier pad required. Stairs Only = stair carpet only. Partial = specific rooms.</div>
+<select data-field="project_type"><option value="">-- Select --</option><option>New Install (bare subfloor)</option><option>Replacement (remove and reinstall)</option><option>Basement Installation</option><option>Basement + Main Level</option><option>Stairs Only</option><option>Partial Replacement (select rooms)</option></select></div>
+<div class="field-unit"><div class="field-label">Rooms to be Carpeted</div><div class="helper-text">List every room, hallway, closet. Note adjacent rooms requiring seam planning. Include or exclude closets explicitly -- they are often excluded without being asked.</div>
+<textarea data-field="rooms_list" placeholder="e.g. Master bedroom, 3 bedrooms, bonus room, stairs, hallway. Closets: YES. Basement: YES." rows="2" oninput="autoGrow({target:this})"></textarea></div>
+</div>
+<div id="s01_prop_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_prop_extras','Property Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Property Detail</button>
+</div></div>
+
+<div class="field-group"><div class="field-group-header">Carpet Fiber, Style &amp; Product &#x2014; Utah Fiber Guide</div><div class="field-group-body">
+<div class="warn-box"><strong>&#x26A0; Utah Fiber Selection</strong>Nylon: best overall durability and resilience, choose with PERMANENT (not topical) static-control treatment. Triexta/SmartStrand: stain resistance built into fiber chemistry (cannot wash out), excellent for kids and pets. Polyester/PET: soft, good stain resistance, CRUSHES in traffic -- bedrooms only. Olefin/Polypropylene: solution-dyed colorfast, moisture-resistant for basements, oils soil it and it crushes. Wool: luxury, natural resilience, professional cleaning only.</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Fiber Type</div><div class="helper-text">Most important durability decision. For Utah families with kids and pets: Nylon with permanent static treatment or Triexta/SmartStrand. Never use Polyester in hallways or high-traffic areas -- it will crush flat in 2-3 years.</div>
+<select data-field="fiber_type"><option value="">-- Select Fiber --</option><option>Nylon (best durability -- permanent static treatment for Utah)</option><option>Triexta / SmartStrand (built-in stain resistance)</option><option>Polyester / PET (bedrooms only -- crushes in traffic)</option><option>Olefin / Polypropylene (basement, moisture-resistant)</option><option>Wool (luxury, professional cleaning only)</option><option>Blended (specify)</option><option>Unknown / TBD</option></select></div>
+<div class="field-unit"><div class="field-label">Carpet Style</div><div class="helper-text">Plush: luxurious, shows footprints, seams more visible. Textured/trackless: most popular residential, forgiving of footprints. Frieze: twisted casual, hides footprints well. Loop/Berber: durable, loop can snag (avoid with cats). Patterned: adds waste 15-20% for pattern match at seams.</div>
+<select data-field="carpet_style"><option value="">-- Select Style --</option><option>Plush / Velvet Cut Pile</option><option>Textured / Trackless Cut Pile (most popular)</option><option>Frieze (twisted, casual)</option><option>Berber / Level Loop</option><option>Cut and Loop (combination)</option><option>Patterned (pattern match at seams required)</option><option>Unknown / TBD</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Face Weight (oz/sq yd)</div><div class="helper-text">Face weight = oz of fiber per square yard. Under 28 oz: light-duty. 28-40 oz: standard residential. 40-60 oz: premium residential. For Utah high-traffic homes, 40 oz minimum recommended. Higher face weight = more durable.</div>
+<textarea data-field="face_weight" placeholder="e.g. 45 oz/sq yd (from product spec), or TBD" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Twist Level</div><div class="helper-text">Twist level = how many times per inch fiber strands are twisted. Higher twist = better resilience under traffic. 5+ twists/inch recommended for high traffic. Plush styles are untwisted (mat quickly). Ask supplier for this spec.</div>
+<textarea data-field="twist_level" placeholder="e.g. 6 twists/inch (from product spec), or TBD" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Static Control Treatment</div><div class="helper-text">At 15% RH (Utah winter), static shocks from carpet are frequent and aggressive. PERMANENT anti-static treatment woven into the fiber is far superior to topical sprays that wash out. Ask specifically: is the treatment permanent or topical? Maintaining 30%+ RH with a humidifier is the real fix.</div>
+<select data-field="static_treatment"><option value="">-- Select --</option><option>Yes - Permanent anti-static built into fiber</option><option>Yes - Topical treatment only (wears out)</option><option>No static treatment specified</option><option>Unknown (verify with supplier)</option></select></div>
+<div class="field-unit"><div class="field-label">Stain Treatment</div><div class="helper-text">Triexta/SmartStrand has stain resistance built into fiber chemistry -- cannot wear off. Nylon treatments can be built-in or topical. Polyester has inherent oil repellency. Document type: built-in vs. topical matters for long-term performance with Utah families.</div>
+<select data-field="stain_treatment"><option value="">-- Select --</option><option>Built-in / inherent to fiber (Triexta, solution-dyed)</option><option>Factory-applied topical (Scotchgard, Teflon)</option><option>No stain treatment</option><option>Unknown</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Carpet Brand / Product (if selected)</div><div class="helper-text">Brand, product line, color name, and dye lot if already purchased. Installers need this to verify pad specs, warranty requirements, and roll width (12-foot vs. 15-foot affects seam planning).</div>
+<textarea data-field="carpet_brand" placeholder="e.g. Shaw Caress, Mohawk SmartStrand Ultra, Stainmaster PetProtect -- color and style" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Roll Width</div><div class="helper-text">12-foot or 15-foot rolls. Directly determines seam locations. Rooms wider than the roll require at least one seam. 15-foot reduces seams in wide rooms but wastes more in narrow rooms. Critical for seam plan preparation.</div>
+<select data-field="carpet_width"><option value="">-- Select --</option><option>12-foot roll</option><option>15-foot roll</option><option>Unknown / Per installer recommendation</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Patterned Carpet?</div><div class="helper-text">Patterned carpet requires seam alignment at every seam -- adds 15-20% waste (depending on pattern repeat size) and significant labor. Seam plan is mandatory. Document pattern repeat size if known.</div>
+<select data-field="patterned_carpet"><option value="">-- Select --</option><option>Yes - Pattern repeat (document size)</option><option>No - Solid or subtle texture only</option></select></div>
+<div class="field-unit"><div class="field-label">Carpet Supplied By</div>
+<select data-field="carpet_supplied_by"><option value="">-- Select --</option><option>Installer (included in bid)</option><option>Homeowner furnished</option><option>Allowance (installer selects to budget)</option><option>TBD</option></select></div>
+</div>
+<div id="s01_fiber_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_fiber_extras','Fiber / Product Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Fiber / Product Detail</button>
+</div></div>
+
+<div class="field-group"><div class="field-group-header">Project Scope &amp; Budget</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Total Area (sq ft)</div><div class="helper-text">All rooms, hallways, stairs (if included), and closets. Add 10-15% waste for standard cut pile; 15-20% for patterned carpet (pattern repeat determines exact waste). Stairs typically bid per tread separately.</div>
+<textarea data-field="total_sqft" placeholder="Approximate total sq ft before waste factor" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Stairs Included?</div><div class="helper-text">Stairs require specialized installation priced per tread, not per sq ft. Waterfall: carpet flows continuously over tread nose (standard). Cap-and-tuck (Hollywood): individually tucked into each tread (cleaner appearance, more labor). Confirm which method before bidding.</div>
+<select data-field="stairs_included"><option value="">-- Select --</option><option>Yes - Waterfall method</option><option>Yes - Cap-and-tuck (Hollywood) method</option><option>Yes - Method TBD</option><option>No</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Budget Range</div><div class="helper-text">Budget carpet: $2-4/sq ft installed. Standard residential: $4-7/sq ft. Premium: $7-12/sq ft. Wool luxury: $12-20/sq ft. Basement applications add moisture-barrier pad cost. Stairs typically $8-15 per step additional.</div>
+<select data-field="budget_range"><option value="">-- Select --</option><option>Under $2,000</option><option>$2,000 - $5,000</option><option>$5,000 - $10,000</option><option>$10,000 - $20,000</option><option>$20,000+</option><option>TBD</option></select></div>
+<div class="field-unit"><div class="field-label">Desired Start Date</div><div class="helper-text">Large homes take 1-2 days. Basement installations may need moisture testing turnaround time. Note any move-in deadlines or coordination with other trades.</div>
+<input type="date" data-field="desired_start"></div>
+</div>
+<div id="s01_scope_extras"></div>
+<button class="add-item-btn" onclick="addItem('s01_scope_extras','Scope Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Detail</button>
+</div></div>
+</div>
+
+<!-- SECTION 2 -->
+<div class="section-block" id="s02" data-section="s02">
+<div class="section-header"><div class="section-number">2</div><h2 class="section-title">Homeowner Contact &amp; Preferences</h2></div>
+<div class="field-group"><div class="field-group-header">Contact Information</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Homeowner Name</div><div class="helper-text">Primary homeowner or decision-maker.</div><textarea data-field="ho_name" placeholder="Full name" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Phone</div><div class="helper-text">Best phone number. Seam plan approval often needs a quick call or text.</div><textarea data-field="ho_phone" placeholder="(801) 555-0000" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Email</div><div class="helper-text">Email for seam plan diagram approval before installation begins.</div><textarea data-field="ho_email" placeholder="email@example.com" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Preferred Contact</div>
+<select data-field="ho_contact_pref"><option value="">-- Select --</option><option>Phone call</option><option>Text message</option><option>Email</option><option>No preference</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Occupancy During Install?</div><div class="helper-text">Carpet is ready for furniture immediately after install -- no cure time. Large whole-home projects can be phased room-by-room if needed, though continuous installation produces better seam results.</div>
+<select data-field="ho_occupancy"><option value="">-- Select --</option><option>Home full-time</option><option>Home part-time</option><option>Vacating during project</option><option>Room-by-room (phased)</option></select></div>
+<div class="field-unit"><div class="field-label">Pets in Home?</div><div class="helper-text">Dogs need higher face weight and stain-resistant fiber. Cats = loop pile snag risk (cut pile safer). Document current pet-related subfloor damage (urine) -- must be treated before new carpet.</div>
+<select data-field="ho_pets"><option value="">-- Select --</option><option>No pets</option><option>Dogs (small)</option><option>Dogs (large / active)</option><option>Cats (loop pile snag risk)</option><option>Multiple pets</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Children in Home?</div><div class="helper-text">Kids increase stain risk. Triexta/SmartStrand with built-in stain resistance is the best choice. Cut pile hides spill stains better than loop pile.</div>
+<select data-field="ho_children"><option value="">-- Select --</option><option>Yes - Young children (under 10)</option><option>Yes - Older children / teens</option><option>No</option></select></div>
+<div class="field-unit"><div class="field-label">Allergy Concerns?</div><div class="helper-text">Low-pile carpet traps less allergen than high pile. Synthetic fibers resist mold and mildew better than wool. If allergy is a priority, the AI will recommend low-pile synthetic and a frequent vacuuming schedule.</div>
+<select data-field="ho_allergies"><option value="">-- Select --</option><option>Yes - Allergy concern (low-pile, hypoallergenic)</option><option>No specific allergy concern</option></select></div>
+</div>
+<div class="field-row"><div class="field-unit"><div class="field-label">Contact Notes</div><div class="helper-text">Secondary contact, access instructions, move-in deadline, coordination with other trades.</div>
+<textarea data-field="ho_contact_notes" placeholder="Secondary contact, move-in deadline, other trades coordinating, HOA restrictions" rows="2" oninput="autoGrow({target:this})"></textarea></div></div>
+<div id="s02_extras"></div>
+<button class="add-item-btn" onclick="addItem('s02_extras','Contact Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Contact Detail</button>
+</div></div>
+</div>
+<!-- SECTION 5 -->
+<div class="section-block" id="s03" data-section="s03">
+<div class="section-header"><div class="section-number">3</div><h2 class="section-title">Utah-Specific Site Conditions</h2></div>
+<div class="warn-box"><strong>&#x26A0; Utah's Two Carpet-Specific Challenges</strong>(1) Static electricity: Utah winter humidity drops to 8-15% RH. At 15% RH, static shocks from carpet are frequent and aggressive. Permanent anti-static fiber treatment helps, but maintaining 30%+ RH with a whole-house humidifier is the most effective fix. Topical anti-static sprays are temporary only. (2) Basement moisture: Below-grade carpet on concrete MUST use a moisture-barrier pad (closed-cell foam or pad with integrated barrier). Conventional foam pad on basement concrete traps moisture, growing mold beneath the carpet invisibly. Carpet tiles are the recommended basement flooring -- individually removable if a water event occurs.</div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Basement designation, indoor humidity, and subfloor type drive the most significant scope differences in carpet. Basement = moisture barrier pad required. Low humidity = static treatment and humidifier recommendation. These two Utah conditions affect the majority of carpet installation decisions in the state.</div>
+<div class="field-group"><div class="field-group-header">Humidity, Static &amp; Climate</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Current Indoor Humidity (winter)</div><div class="helper-text">Utah winter humidity without humidification typically runs 8-15% RH. At this level, static shocks from carpet are frequent. Document actual operating condition of this home for AI static management recommendations.</div>
+<select data-field="indoor_humidity"><option value="">-- Select --</option><option>High (35%+ RH -- humidifier present)</option><option>Moderate (20-35% RH)</option><option>Low (under 20% -- high static risk)</option><option>Very Low (under 15% -- severe static)</option><option>Unknown</option></select></div>
+<div class="field-unit"><div class="field-label">Whole-House Humidifier?</div><div class="helper-text">A whole-house humidifier maintaining 30-40% RH is the most effective carpet static management strategy in Utah. Permanent anti-static fiber helps but does not eliminate shocks at 10-15% RH. Document humidifier presence and type.</div>
+<select data-field="humidifier_present"><option value="">-- Select --</option><option>Yes - Whole-house (bypass or fan-powered)</option><option>Yes - Steam humidifier</option><option>Portable units only</option><option>No humidifier</option><option>Unknown</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Static Noted with Existing Carpet?</div><div class="helper-text">If the current carpet generates noticeable shocks, the new carpet needs permanent anti-static treatment. Topical sprays are a temporary re-application-dependent fix. Document the owner's current experience.</div>
+<select data-field="static_issue"><option value="">-- Select --</option><option>Yes - Frequent shocks, annoying</option><option>Yes - Occasional, tolerable</option><option>No static issue noted</option><option>No existing carpet to compare</option></select></div>
+<div class="field-unit"><div class="field-label">South-Facing Rooms?</div><div class="helper-text">Utah altitude (4,000-9,000 ft) accelerates UV fading. South-facing rooms with large windows fade carpet noticeably faster. Solution-dyed carpet (olefin, some nylons) is most colorfast. Document for AI product specification.</div>
+<select data-field="south_facing"><option value="">-- Select --</option><option>Yes - South-facing rooms included</option><option>No significant sun exposure</option><option>Unknown</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Radiant Floor Heat Present?</div><div class="helper-text">Carpet over radiant heat requires: carpet with low thermal resistance, pad within manufacturer maximum R-value (typically 2.0 Rn max), and gradual temperature ramp-up. Heavy wool and thick memory foam pad are incompatible. Verify BOTH carpet and pad manufacturer approval.</div>
+<select data-field="radiant_heat"><option value="">-- Select --</option><option>Yes - Verify carpet and pad R-value approval</option><option>No</option><option>Unknown</option></select></div>
+<div class="field-unit"><div class="field-label">Hard Water Spill Concern?</div><div class="helper-text">Utah hard water (15-25+ gpg) leaves white mineral deposits when water evaporates on carpet. Solution-dyed fiber resists mineral staining best. Spot cleaning spills before they dry is critical.</div>
+<select data-field="hard_water_concern"><option value="">-- Select --</option><option>Yes - Hard water spill history</option><option>No specific concern</option><option>Unknown</option></select></div>
+</div>
+<div id="s03_climate_extras"></div>
+<button class="add-item-btn" onclick="addItem('s03_climate_extras','Climate Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Climate Detail</button>
+</div></div>
+
+<div class="field-group"><div class="field-group-header">Subfloor &amp; Basement Assessment</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Subfloor Type</div><div class="helper-text">Plywood: pad stapled to subfloor. Concrete: pad glued to concrete. Below-grade concrete: moisture-barrier pad required without exception. Note any water damage, mold smell, or soft spots.</div>
+<select data-field="subfloor_type"><option value="">-- Select --</option><option>Plywood (above grade)</option><option>Concrete Slab (grade level)</option><option>Concrete Slab (below grade / basement)</option><option>Unknown</option></select></div>
+<div class="field-unit"><div class="field-label">Basement Installation?</div><div class="helper-text">Below-grade carpet on concrete = highest moisture risk. Moisture barrier pad (closed-cell foam, or pad with integrated barrier) is non-negotiable. Standard rebond pad on basement concrete traps moisture, leading to mold. Carpet tiles recommended for basements -- individually removable if water event occurs.</div>
+<select data-field="basement_install"><option value="">-- Select --</option><option>Yes - Below-grade basement (moisture barrier pad required)</option><option>No - Above grade only</option><option>Mixed (some basement, some above grade)</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Concrete Moisture Testing?</div><div class="helper-text">Dry-looking basement concrete still emits moisture vapor. Calcium chloride test (72 hr) or ASTM F2170 RH probe should be used before carpet in any basement or grade-level slab. Document result.</div>
+<select data-field="concrete_moisture_test"><option value="">-- Select --</option><option>Yes - Tested, result acceptable</option><option>Yes - Elevated reading (moisture barrier critical)</option><option>Not yet (recommended for basement)</option><option>N/A (plywood, above grade)</option></select></div>
+<div class="field-unit"><div class="field-label">Previous Water Events?</div><div class="helper-text">Any history of basement flooding or water intrusion. Installing carpet over an unresolved water source guarantees mold. Moisture-barrier pad and ideally carpet tiles required. Document water history and whether source is resolved.</div>
+<select data-field="water_history"><option value="">-- Select --</option><option>Yes - Water intrusion history</option><option>No water history</option><option>Unknown</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Pet Urine / Odor in Subfloor?</div><div class="helper-text">Existing pet urine contamination MUST be treated before new carpet. Odor permeates through new carpet and is permanent otherwise. Seal plywood with Kilz Premium or similar. Document affected areas and treatment plan.</div>
+<select data-field="pet_urine_subfloor"><option value="">-- Select --</option><option>Yes - Subfloor treatment required</option><option>No</option><option>Unknown (covered by existing carpet)</option></select></div>
+<div class="field-unit"><div class="field-label">Subfloor Condition Observed</div><div class="helper-text">Squeaks, soft spots, nail pops, holes, movement. All must be corrected before new carpet. A subfloor squeak cannot be fixed after carpet is installed. Walk every room, especially closets and hallway corners.</div>
+<textarea data-field="subfloor_condition" placeholder="e.g. Squeak near master bedroom door, nail pops in hallway, basement concrete in good condition" rows="2" oninput="autoGrow({target:this})"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Asbestos Risk (Pre-1980 Flooring)?</div><div class="helper-text">If pre-1980 vinyl or tile flooring exists beneath the carpet and must be disturbed, asbestos testing is required before any disturbance. Installing over or removing: document age of underlying flooring.</div>
+<select data-field="asbestos_risk"><option value="">-- Select --</option><option>Yes - Pre-1980 flooring beneath carpet</option><option>No / Post-1980</option><option>Unknown</option></select></div>
+<div class="field-unit"><div class="field-label">Jurisdiction / HOA</div><div class="helper-text">Carpet rarely requires permits. Some condos require acoustic-rated carpet and pad for impact noise control on upper floors. Document HOA status and any requirements.</div>
+<textarea data-field="jurisdiction" placeholder="e.g. Salt Lake City, Sandy, condo HOA (impact noise requirement?)" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;"></textarea></div>
+</div>
+<div id="s03_subfloor_extras"></div>
+<button class="add-item-btn" onclick="addItem('s03_subfloor_extras','Subfloor Detail')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Subfloor Detail</button>
+</div></div>
+</div>
+<div class="section-block" id="sA" data-section="sA">
+<div class="section-header"><div class="section-number">A</div><h2 class="section-title">A. Preparation</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Subfloor repairs and moisture protection are the two most commonly omitted items in carpet bids. Squeaks cannot be fixed after carpet is installed. Moisture barrier pad for basement installations is a health requirement, not a luxury. Unchecked items are excluded from the bid scope.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &#x2014; A. Preparation</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_a">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sa_0_c"></td><td>Remove existing carpet and pad</td><td><textarea data-field="sa_0_n" placeholder="Carpet and pad fully removed, rolled for disposal, disposal method documented" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_1_c"></td><td>Remove tack strip (if damaged, corroded, or needs replacement)</td><td><textarea data-field="sa_1_n" placeholder="Existing tack strip condition assessed, damaged sections removed, new tack strip locations" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_2_c"></td><td>Remove all staples and tack strip nails from subfloor (debris under pad causes bumps)</td><td><textarea data-field="sa_2_n" placeholder="Staples and nails pulled or pounded flush, subfloor surface clean before pad" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_3_c"></td><td>Subfloor inspection: concrete or plywood condition, moisture, damage</td><td><textarea data-field="sa_3_n" placeholder="Subfloor material confirmed, condition documented, moisture or damage areas noted" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_4_c"></td><td>Concrete: moisture testing (if basement or known moisture -- CaCl or RH probe)</td><td><textarea data-field="sa_4_n" placeholder="Test method, reading result, threshold verified per pad and carpet manufacturer" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_5_c"></td><td>Concrete: moisture barrier pad required for below-grade installation</td><td><textarea data-field="sa_5_n" placeholder="Moisture barrier pad type confirmed, closed-cell or built-in barrier, coverage confirmed" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_6_c"></td><td>Subfloor repair: fix nail pops, squeaks, soft spots, and holes before carpet</td><td><textarea data-field="sa_6_n" placeholder="Squeaks screwed down, nail pops set, holes patched, soft spot cause identified" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_7_c"></td><td>Pet urine / odor treatment: seal or replace contaminated subfloor areas</td><td><textarea data-field="sa_7_n" placeholder="Affected area size, treatment product (Kilz BIN, enzyme treatment), coats applied" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_8_c"></td><td>Install new tack strip around perimeter (nail to plywood or concrete at correct distance from wall)</td><td><textarea data-field="sa_8_n" placeholder="New tack strip brand, fastener type (nail vs. concrete nail), distance from wall (2/3 of pad thickness)" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_9_c"></td><td>Door undercuts for new carpet height (carpet + pad height change)</td><td><textarea data-field="sa_9_n" placeholder="Number of doors, new height calculated, method (jamb saw), depth confirmed" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_10_c"></td><td>Metal transition strips at hard surface connections (doorways to tile, LVP, hardwood)</td><td><textarea data-field="sa_10_n" placeholder="Transition type at each location, material (brass, aluminum, steel), attachment method" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_11_c"></td><td>Asbestos testing on existing flooring under carpet (pre-1980 homes)</td><td><textarea data-field="sa_11_n" placeholder="Testing lab, results, abatement required if positive, carpet removal may expose vinyl" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_12_c"></td><td>HVAC register locations mapped (adjust for new carpet height if registers are floor-level)</td><td><textarea data-field="sa_12_n" placeholder="Register locations documented, height change impact assessed, any extenders needed" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sa_13_c"></td><td>Closet shelving and rod access maintained during installation</td><td><textarea data-field="sa_13_n" placeholder="Closets accessible, shelving not removed, carpet installed wall to wall including under shelving" rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sA_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sA_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION B: CARPET & PAD SPEC SCOPE -->
+<div class="section-block" id="sB" data-section="sB">
+<div class="section-header"><div class="section-number">B</div><h2 class="section-title">B. Carpet &amp; Pad Specification</h2></div>
+<div class="warn-box"><strong>&#x26A0; The Seam Plan Must Be Provided and Approved Before Cutting</strong>Seams are the most visible carpet quality indicator. Once carpet is cut, seam placement cannot be changed. Seams should run: away from the primary light source (parallel to windows), away from high-traffic paths, and with pile direction toward the room entrance. A seam plan diagram submitted for owner approval before cutting is the single best protection against the most common carpet complaint.</div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Seam plan, power stretching confirmation, and pad specification are the three most important quality indicators in carpet bids. The AI flags any bid that does not explicitly specify all three as a potential low-quality installation. Carpet width selection directly determines seam count and locations.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &#x2014; B. Carpet &amp; Pad Specification</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_b">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sb_0_c"></td><td>Carpet fiber type and face weight specified and documented</td><td><textarea data-field="sb_0_n" placeholder="Fiber type, face weight (oz/sq yd), twist level, product name and color code" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_1_c"></td><td>Carpet style and color selected and confirmed</td><td><textarea data-field="sb_1_n" placeholder="Style (plush, textured, frieze, loop), color name and number, pile direction confirmed" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_2_c"></td><td>Carpet roll width selected (12-foot or 15-foot -- affects seam locations)</td><td><textarea data-field="sb_2_n" placeholder="Roll width chosen, rooms where this width minimizes or eliminates seams" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_3_c"></td><td>Pad type, density, and thickness specified and verified against carpet manufacturer requirements</td><td><textarea data-field="sb_3_n" placeholder="Pad brand, type (rebond, memory foam, rubber), density (lb/cu ft), thickness (inches)" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_4_c"></td><td>Pad for basement / slab on concrete: moisture barrier pad required</td><td><textarea data-field="sb_4_n" placeholder="Moisture barrier pad product name, closed-cell or built-in barrier type, confirmed" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_5_c"></td><td>Pad for stairs: thinner pad (3/8" maximum) for safety and nosing appearance</td><td><textarea data-field="sb_5_n" placeholder="Stair pad type and thickness, different from room pad if needed, safety confirmed" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_6_c"></td><td>Pad warranty verified against carpet manufacturer's published pad specifications</td><td><textarea data-field="sb_6_n" placeholder="Carpet manufacturer pad spec confirmed in writing, pad selected is within spec" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_7_c"></td><td>Seam plan: diagram showing seam locations submitted for owner approval before installation</td><td><textarea data-field="sb_7_n" placeholder="Seam plan provided, diagram shows all seam locations, approved by owner before cutting, date" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_8_c"></td><td>Seam placement: away from primary traffic paths, in low-light areas, parallel to main light source</td><td><textarea data-field="sb_8_n" placeholder="Seam direction documented, light source direction noted, traffic paths avoided" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_9_c"></td><td>Stain treatment type confirmed (built-in fiber vs. topical -- built-in is permanent)</td><td><textarea data-field="sb_9_n" placeholder="Treatment type confirmed: built into fiber OR topical (must be reapplied), owner notified" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_10_c"></td><td>Anti-static treatment specified (permanent treatment for Utah dry climate)</td><td><textarea data-field="sb_10_n" placeholder="Permanent anti-static built into fiber confirmed, or product's anti-static approach documented" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sb_11_c"></td><td>Pattern match verified (if patterned carpet -- seams must align with pattern repeat)</td><td><textarea data-field="sb_11_n" placeholder="Pattern repeat size documented, waste factor increased to 15-20%, seam alignment plan" rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sB_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sB_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION C: INSTALLATION -->
+<div class="section-block" id="sC" data-section="sC">
+<div class="section-header"><div class="section-number">C</div><h2 class="section-title">C. Installation</h2></div>
+<div class="warn-box"><strong>&#x26A0; Power Stretching Is Non-Negotiable</strong>A knee-kicker alone does NOT provide adequate stretch. Power stretching uses a mechanical lever tool that grips the carpet and stretches it with controlled force across the full room. CRI (Carpet and Rug Institute) requires power stretching. Without it, carpet relaxes and ripples within 1-3 years. A buckled or rippled carpet is both a warranty claim and a trip hazard. If the installer does not own a power stretcher, that is a disqualifying red flag.</div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Power stretching and seam method are the two primary installation quality indicators. The AI includes explicit power stretching requirements in every carpet bid scope and flags any bid that does not mention it. Stair installation method (waterfall, Hollywood, cap-and-tuck) must be specified because each has different appearance, wear, and cost.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &#x2014; C. Installation</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_c">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sc_0_c"></td><td>Pad installation: stapled to plywood or glued to concrete (method per subfloor type)</td><td><textarea data-field="sc_0_n" placeholder="Staple spacing (on plywood) or adhesive type and coverage (on concrete)" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_1_c"></td><td>Pad seams taped (prevents pad from shifting and creating bumps under carpet)</td><td><textarea data-field="sc_1_n" placeholder="Tape type, all pad seams taped, seams not aligned with carpet seams above" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_2_c"></td><td>Carpet roll-out and rough cut per seam plan</td><td><textarea data-field="sc_2_n" placeholder="Roll-out direction per seam plan, rough cut allowing for trimming, pile direction confirmed" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_3_c"></td><td>Seam cutting: straight-edge cut using row-cutting or straight-edge tool for tight seam fit</td><td><textarea data-field="sc_3_n" placeholder="Cutting method, row-cutter used for cut-pile, straight-edge for loop, both edges trimmed" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_4_c"></td><td>Seam sealer: applied to all seam edges before joining (prevents fraying)</td><td><textarea data-field="sc_4_n" placeholder="Seam sealer product applied to all cut edges, dried before seaming, fraying prevented" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_5_c"></td><td>Seam joining: hot-melt seam tape and seaming iron (industry standard method)</td><td><textarea data-field="sc_5_n" placeholder="Hot-melt tape width, iron temperature, seam pressed and cooled before stretching" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_6_c"></td><td>POWER STRETCHING used (not just knee-kicker) -- stretches carpet in both directions</td><td><textarea data-field="sc_6_n" placeholder="Power stretcher confirmed on site, stretched 1-2% elongation, both directions, all rooms" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_7_c"></td><td>Carpet stretched and attached to tack strip around full perimeter</td><td><textarea data-field="sc_7_n" placeholder="Full perimeter attached to tack strip, no lifted edges, tuck tool used at walls" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_8_c"></td><td>Excess carpet trimmed flush at walls with appropriate tool</td><td><textarea data-field="sc_8_n" placeholder="Trimming tool used, clean cut at wall, no fraying, uniform gap at wall" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_9_c"></td><td>Carpet tucked into gully between tack strip and wall (conceals edge)</td><td><textarea data-field="sc_9_n" placeholder="Tuck tool used, carpet fully tucked, no visible edge at wall" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_10_c"></td><td>Stair installation method specified: waterfall, Hollywood wrap, or cap-and-tuck</td><td><textarea data-field="sc_10_n" placeholder="Method chosen (waterfall/Hollywood/cap-and-tuck), reason for method, approved by owner" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_11_c"></td><td>Stair nosing: consistent overhang (typically 1-1.5 inches over tread nose)</td><td><textarea data-field="sc_11_n" placeholder="Overhang amount, consistent across all stairs, secured tightly at nose" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_12_c"></td><td>Metal transition strips installed at all doorways and material changes</td><td><textarea data-field="sc_12_n" placeholder="Transition type at each location, binder bar or Z-bar or T-molding, secured to subfloor" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_13_c"></td><td>Pile direction consistent throughout connected rooms (appears continuous)</td><td><textarea data-field="sc_13_n" placeholder="Pile direction confirmed from room to room, consistent appearance from doorways" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_14_c"></td><td>Closet carpet installed wall-to-wall (not just remnant piece -- affects warranty)</td><td><textarea data-field="sc_14_n" placeholder="Closets carpeted wall-to-wall from same roll as room, not remnant piece" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sc_15_c"></td><td>Pattern match at seams verified (if patterned carpet -- seams must align with repeat)</td><td><textarea data-field="sc_15_n" placeholder="Pattern repeat alignment at each seam verified, any repeat offset documented and approved" rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sC_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sC_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+
+<!-- SECTION D: COMPLETION -->
+<div class="section-block" id="sD" data-section="sD">
+<div class="section-header"><div class="section-number">D</div><h2 class="section-title">D. Completion &amp; Handoff</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Professional cleaning every 12-18 months is a warranty requirement -- not just a recommendation -- for most carpet manufacturers. Missing this from the care instructions voids the owner's warranty claim protection. Seam and stretch inspection are the final quality verification steps that separate professional work from amateur. Leftover carpet sample is needed for future color-matched repairs.</div>
+<div class="field-group"><div class="field-group-header">Scope Items &#x2014; D. Completion</div><div class="field-group-body">
+<div class="table-scroll"><table class="scope-table" id="scope_d">
+<thead><tr><th style="width:34px">&#x2713;</th><th>Scope Item</th><th>Notes / Specifications</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" data-field="sd_0_c"></td><td>Stretch inspection: no ripples, no buckles, no loose edges anywhere in room</td><td><textarea data-field="sd_0_n" placeholder="Full walkthrough, all areas checked, any loose edges re-stretched before acceptance" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_1_c"></td><td>Seam inspection: flat, tight, color-matched, invisible from standing height</td><td><textarea data-field="sd_1_n" placeholder="All seams checked at standing height, any raised or visible seams corrected" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_2_c"></td><td>Pile direction consistent room to room</td><td><textarea data-field="sd_2_n" placeholder="Pile direction confirmed consistent throughout connected spaces" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_3_c"></td><td>Thorough vacuum of all installed carpet (removes loose fiber and shows final appearance)</td><td><textarea data-field="sd_3_n" placeholder="Full vacuum completed, shedding from new carpet normal, owner notified" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_4_c"></td><td>Furniture placement pads installed under all legs before furniture returns</td><td><textarea data-field="sd_4_n" placeholder="Furniture coasters or cups provided, all heavy furniture legs protected before placement" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_5_c"></td><td>Written care instructions provided: vacuum frequency, spot clean protocol, professional cleaning schedule</td><td><textarea data-field="sd_5_n" placeholder="Care sheet: vacuum 2x/week, spot clean protocol, professional clean every 12-18 months for warranty" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_6_c"></td><td>Professional cleaning schedule documented: every 12-18 months required for warranty compliance</td><td><textarea data-field="sd_6_n" placeholder="Warranty requires documented professional cleaning, owner notified, recommended cleaner provided" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_7_c"></td><td>Warranty registration completed for carpet AND pad (both required)</td><td><textarea data-field="sd_7_n" placeholder="Carpet warranty registered, pad warranty registered, copies provided to owner" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_8_c"></td><td>Leftover carpet sample retained by owner for future color-matched repairs</td><td><textarea data-field="sd_8_n" placeholder="Sample square saved (minimum 12x12 inches), lot number recorded, storage location" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_9_c"></td><td>Static management recommendations provided (humidifier for Utah winters)</td><td><textarea data-field="sd_9_n" placeholder="Permanent anti-static confirmed in product, humidifier recommendation for 30%+ RH, anti-static spray option" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_10_c"></td><td>Owner walkthrough: seams, transitions, stairs reviewed together</td><td><textarea data-field="sd_10_n" placeholder="Walkthrough date, seam locations shown, stair installation reviewed, any issues noted" rows="3"></textarea></td></tr>
+<tr><td><input type="checkbox" data-field="sd_11_c"></td><td>Photo documentation of completed installation</td><td><textarea data-field="sd_11_n" placeholder="Photos of each room completed, seam locations documented, stair installation photographed" rows="3"></textarea></td></tr>
+</tbody></table></div>
+<div id="sD_extras"></div>
+<button class="add-item-btn" onclick="addScopeRow('sD_extras')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Scope Item</button>
+</div></div>
+</div>
+<!-- SECTION 4: RESPONSIBILITY -->
+<div class="section-block" id="s04" data-section="s04">
+<div class="section-header"><div class="section-number">4</div><h2 class="section-title">Responsibility Allocation Matrix</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Carpet responsibility gaps most commonly arise around furniture moving (especially heavy or specialty items like pianos), ongoing professional cleaning schedule compliance, and tack strip replacement cost. Seam plan approval is the one item most commonly assumed mutual but never documented. Blank items appear as TBD in the generated bid scope.</div>
+<div class="field-group"><div class="field-group-header">Who Is Responsible?</div><div class="field-group-body">
+<div class="table-scroll"><table class="resp-table" id="resp_table">
+<thead><tr><th style="min-width:260px;">Responsibility</th><th style="min-width:100px;">Contractor</th><th style="min-width:100px;">Owner</th><th style="min-width:100px;">Shared</th></tr></thead>
+<tbody>
+<tr><td>Carpet and pad selection</td><td><input type="radio" name="resp_0" value="contractor"></td><td><input type="radio" name="resp_0" value="owner"></td><td><input type="radio" name="resp_0" value="shared"></td></tr>
+<tr><td>Carpet and pad purchase</td><td><input type="radio" name="resp_1" value="contractor"></td><td><input type="radio" name="resp_1" value="owner"></td><td><input type="radio" name="resp_1" value="shared"></td></tr>
+<tr><td>Seam plan review and approval (before cutting)</td><td><input type="radio" name="resp_2" value="contractor"></td><td><input type="radio" name="resp_2" value="owner"></td><td><input type="radio" name="resp_2" value="shared"></td></tr>
+<tr><td>Furniture removal (standard items)</td><td><input type="radio" name="resp_3" value="contractor"></td><td><input type="radio" name="resp_3" value="owner"></td><td><input type="radio" name="resp_3" value="shared"></td></tr>
+<tr><td>Furniture removal (specialty/heavy: piano, pool table, large entertainment center)</td><td><input type="radio" name="resp_4" value="contractor"></td><td><input type="radio" name="resp_4" value="owner"></td><td><input type="radio" name="resp_4" value="shared"></td></tr>
+<tr><td>Furniture replacement and furniture pads</td><td><input type="radio" name="resp_5" value="contractor"></td><td><input type="radio" name="resp_5" value="owner"></td><td><input type="radio" name="resp_5" value="shared"></td></tr>
+<tr><td>Closet contents removal and replacement</td><td><input type="radio" name="resp_6" value="contractor"></td><td><input type="radio" name="resp_6" value="owner"></td><td><input type="radio" name="resp_6" value="shared"></td></tr>
+<tr><td>Existing carpet and pad disposal fees</td><td><input type="radio" name="resp_7" value="contractor"></td><td><input type="radio" name="resp_7" value="owner"></td><td><input type="radio" name="resp_7" value="shared"></td></tr>
+<tr><td>Tack strip replacement (if existing corroded or damaged)</td><td><input type="radio" name="resp_8" value="contractor"></td><td><input type="radio" name="resp_8" value="owner"></td><td><input type="radio" name="resp_8" value="shared"></td></tr>
+<tr><td>Regular vacuuming (minimum 2x/week for warranty)</td><td><input type="radio" name="resp_9" value="contractor"></td><td><input type="radio" name="resp_9" value="owner"></td><td><input type="radio" name="resp_9" value="shared"></td></tr>
+<tr><td>Professional carpet cleaning every 12-18 months (warranty requirement)</td><td><input type="radio" name="resp_10" value="contractor"></td><td><input type="radio" name="resp_10" value="owner"></td><td><input type="radio" name="resp_10" value="shared"></td></tr>
+<tr><td>Static management (humidifier installation and maintenance)</td><td><input type="radio" name="resp_11" value="contractor"></td><td><input type="radio" name="resp_11" value="owner"></td><td><input type="radio" name="resp_11" value="shared"></td></tr>
+<tr><td>Pet urine subfloor treatment (if applicable)</td><td><input type="radio" name="resp_12" value="contractor"></td><td><input type="radio" name="resp_12" value="owner"></td><td><input type="radio" name="resp_12" value="shared"></td></tr>
+</tbody></table></div>
+<div id="s04_resp_extras"></div>
+<button class="add-item-btn" onclick="addRespRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Responsibility Item</button>
+</div></div>
+</div>
+
+<!-- SECTION 1 -->
+<div class="section-block" id="s05" data-section="s05">
+<div class="section-header"><div class="section-number">5</div><h2 class="section-title">Scope Clarity Grid</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Carpet bids frequently omit subfloor repair, tack strip replacement, moisture barrier pad for basements, power stretching specification, and seam plan provision. These five items account for the majority of post-installation complaints and warranty disputes. This grid forces explicit Include / Exclude / Owner Furnished / Change Order decisions for all 22 scope items.</div>
+<div class="field-group"><div class="field-group-header">Item-by-Item Scope Clarification</div><div class="field-group-body">
+<div class="clarity-card"><div class="clarity-card-title">Carpet material (brand, style, fiber, face weight, color, sq ft + waste)</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_carpet_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_carpet_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_carpet_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_carpet_co"></div>
+</div></div>
+<div class="clarity-card"><div class="clarity-card-title">Pad (type, density, thickness, moisture barrier if basement)</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_pad_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_pad_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_pad_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_pad_co"></div>
+</div></div>
+<div class="clarity-card"><div class="clarity-card-title">Old carpet and pad removal and disposal</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_removal_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_removal_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_removal_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_removal_co"></div>
+</div></div>
+<div class="clarity-card"><div class="clarity-card-title">Tack strip (new installation or reuse existing)</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_tack_strip_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_tack_strip_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_tack_strip_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_tack_strip_co"></div>
+</div></div>
+<div class="clarity-card"><div class="clarity-card-title">Subfloor repair (squeaks, nail pops, soft spots)</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_subfloor_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_subfloor_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_subfloor_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_subfloor_co"></div>
+</div></div>
+<div class="clarity-card"><div class="clarity-card-title">Pet urine / odor subfloor treatment</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_pet_treatment_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_pet_treatment_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_pet_treatment_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_pet_treatment_co"></div>
+</div></div>
+<div class="clarity-card"><div class="clarity-card-title">Concrete moisture testing (if basement or slab-on-grade)</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_moisture_test_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_moisture_test_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_moisture_test_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_moisture_test_co"></div>
+</div></div>
+<div class="clarity-card"><div class="clarity-card-title">Moisture barrier pad (basement/slab -- non-negotiable below grade)</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_moisture_pad_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_moisture_pad_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_moisture_pad_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_moisture_pad_co"></div>
+</div></div>
+<div class="clarity-card"><div class="clarity-card-title">Installation labor</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_install_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_install_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_install_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_install_co"></div>
+</div></div>
+<div class="clarity-card"><div class="clarity-card-title">Power stretching (not just knee-kicker -- warranty-compliant)</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_power_stretch_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_power_stretch_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_power_stretch_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_power_stretch_co"></div>
+</div></div>
+<div class="clarity-card"><div class="clarity-card-title">Seam plan submitted and approved before cutting</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_seam_plan_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_seam_plan_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_seam_plan_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_seam_plan_co"></div>
+</div></div>
+<div class="clarity-card"><div class="clarity-card-title">Stair installation (method, count, separate pricing)</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_stairs_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_stairs_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_stairs_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_stairs_co"></div>
+</div></div>
+<div class="clarity-card"><div class="clarity-card-title">Transition strips and metals at all hard surface connections</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_transitions_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_transitions_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_transitions_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_transitions_co"></div>
+</div></div>
+<div class="clarity-card"><div class="clarity-card-title">Door undercuts</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_door_undercuts_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_door_undercuts_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_door_undercuts_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_door_undercuts_co"></div>
+</div></div>
+<div class="clarity-card"><div class="clarity-card-title">Furniture moving (standard items)</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_furniture_std_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_furniture_std_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_furniture_std_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_furniture_std_co"></div>
+</div></div>
+<div class="clarity-card"><div class="clarity-card-title">Furniture moving (specialty/heavy items: piano, pool table)</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_furniture_heavy_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_furniture_heavy_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_furniture_heavy_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_furniture_heavy_co"></div>
+</div></div>
+<div class="clarity-card"><div class="clarity-card-title">Closets (included or excluded)</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_closets_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_closets_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_closets_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_closets_co"></div>
+</div></div>
+<div class="clarity-card"><div class="clarity-card-title">Asbestos testing (pre-1980 homes)</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_asbestos_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_asbestos_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_asbestos_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_asbestos_co"></div>
+</div></div>
+<div class="clarity-card"><div class="clarity-card-title">Final vacuum</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_vacuum_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_vacuum_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_vacuum_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_vacuum_co"></div>
+</div></div>
+<div class="clarity-card"><div class="clarity-card-title">Carpet and pad warranty registration (both required)</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_warranty_reg_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_warranty_reg_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_warranty_reg_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_warranty_reg_co"></div>
+</div></div>
+<div class="clarity-card"><div class="clarity-card-title">Leftover carpet sample retained for future repairs</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_leftover_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_leftover_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_leftover_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_leftover_co"></div>
+</div></div>
+<div class="clarity-card"><div class="clarity-card-title">Professional cleaning schedule documentation (warranty requirement)</div><div class="clarity-row">
+<div class="clarity-cell"><span>Included</span><input type="checkbox" data-field="clar_cleaning_schedule_incl"></div>
+<div class="clarity-cell"><span>Excluded</span><input type="checkbox" data-field="clar_cleaning_schedule_excl"></div>
+<div class="clarity-cell"><span>Owner Furnished</span><input type="checkbox" data-field="clar_cleaning_schedule_owner"></div>
+<div class="clarity-cell"><span>Change Order</span><input type="checkbox" data-field="clar_cleaning_schedule_co"></div>
+</div></div>
+<div id="s05_clarity_extras"></div>
+<button class="add-item-btn" onclick="addClarityItem()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Clarity Item</button>
+</div></div>
+</div><!-- SECTION 6: ROOM MEASUREMENTS -->
+<div class="section-block" id="s06" data-section="s06">
+<div class="section-header"><div class="section-number">6</div><h2 class="section-title">Room-by-Room Measurements</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Room measurements allow the AI to calculate total material and identify rooms requiring different pad types (above-grade vs. basement). Closet measurements are frequently forgotten. Note which rooms are adjacent and will affect seam placement and pile direction continuity. Seam direction relative to primary window light is the key layout decision per room.</div>
+<div class="field-group"><div class="field-group-header">Room Measurement Log</div><div class="field-group-body">
+<div class="table-scroll"><table class="measure-table" id="room_table">
+<thead><tr><th style="min-width:140px;">Room / Area</th><th style="min-width:70px;">Length (ft)</th><th style="min-width:70px;">Width (ft)</th><th style="min-width:70px;">Sq Ft</th><th style="min-width:140px;">Grade Level</th><th style="min-width:200px;">Seam Notes / Special Conditions</th></tr></thead>
+<tbody id="room_tbody">
+<tr><td><textarea data-field="room_0_name" placeholder="Master Bedroom" rows="1" oninput="autoGrow({target:this})"></textarea></td><td><input type="number" data-field="room_0_len" placeholder="0"></td><td><input type="number" data-field="room_0_wid" placeholder="0"></td><td><input type="number" data-field="room_0_sqft" placeholder="0"></td><td><select data-field="room_0_level"><option value="">--</option><option>Above Grade</option><option>Grade Level</option><option>Below Grade</option></select></td><td><textarea data-field="room_0_notes" placeholder="South-facing windows (UV fading), seam away from light source" rows="3" oninput="autoGrow({target:this})"></textarea></td></tr>
+<tr><td><textarea data-field="room_1_name" placeholder="Bedroom 2" rows="1" oninput="autoGrow({target:this})"></textarea></td><td><input type="number" data-field="room_1_len" placeholder="0"></td><td><input type="number" data-field="room_1_wid" placeholder="0"></td><td><input type="number" data-field="room_1_sqft" placeholder="0"></td><td><select data-field="room_1_level"><option value="">--</option><option>Above Grade</option><option>Grade Level</option><option>Below Grade</option></select></td><td><textarea data-field="room_1_notes" placeholder="Adjacent to master, pile direction to match" rows="3" oninput="autoGrow({target:this})"></textarea></td></tr>
+<tr><td><textarea data-field="room_2_name" placeholder="Bonus Room" rows="1" oninput="autoGrow({target:this})"></textarea></td><td><input type="number" data-field="room_2_len" placeholder="0"></td><td><input type="number" data-field="room_2_wid" placeholder="0"></td><td><input type="number" data-field="room_2_sqft" placeholder="0"></td><td><select data-field="room_2_level"><option value="">--</option><option>Above Grade</option><option>Grade Level</option><option>Below Grade</option></select></td><td><textarea data-field="room_2_notes" placeholder="High traffic area, durable fiber priority" rows="3" oninput="autoGrow({target:this})"></textarea></td></tr>
+<tr><td><textarea data-field="room_3_name" placeholder="Basement Main Room" rows="1" oninput="autoGrow({target:this})"></textarea></td><td><input type="number" data-field="room_3_len" placeholder="0"></td><td><input type="number" data-field="room_3_wid" placeholder="0"></td><td><input type="number" data-field="room_3_sqft" placeholder="0"></td><td><select data-field="room_3_level"><option value="">--</option><option>Above Grade</option><option>Grade Level</option><option>Below Grade</option></select></td><td><textarea data-field="room_3_notes" placeholder="BELOW GRADE -- moisture barrier pad required, olefin fiber consideration" rows="3" oninput="autoGrow({target:this})"></textarea></td></tr>
+<tr><td><textarea data-field="room_4_name" placeholder="Hallway" rows="1" oninput="autoGrow({target:this})"></textarea></td><td><input type="number" data-field="room_4_len" placeholder="0"></td><td><input type="number" data-field="room_4_wid" placeholder="0"></td><td><input type="number" data-field="room_4_sqft" placeholder="0"></td><td><select data-field="room_4_level"><option value="">--</option><option>Above Grade</option><option>Grade Level</option><option>Below Grade</option></select></td><td><textarea data-field="room_4_notes" placeholder="High traffic corridor, connects rooms -- pile direction critical" rows="3" oninput="autoGrow({target:this})"></textarea></td></tr>
+</tbody></table></div>
+<div id="room_extras"></div>
+<button class="add-item-btn" onclick="addRoomRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Room</button>
+<div class="field-row" style="margin-top:16px;">
+<div class="field-unit"><div class="field-label">Total Measured Sq Ft</div><div class="helper-text">Sum of all rooms and closets. Closets are frequently forgotten -- confirm inclusion.</div><textarea data-field="total_measured_sqft" placeholder="Sum of all rooms and closets" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Waste Factor (%)</div><div class="helper-text">Standard rooms: 10%. Patterned carpet with repeat matching: 15-20% (pattern repeat size determines exact waste). Odd-shaped rooms or heavy cut-up areas: 12-15%.</div><textarea data-field="waste_factor" placeholder="e.g. 10% (standard), 18% (patterned with 18-inch repeat)" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Total Material to Order (sq ft)</div><div class="helper-text">Measured sq ft + waste factor. All contractors should bid against this same figure for comparable quotes.</div><textarea data-field="total_order_sqft" placeholder="e.g. 1,400 sq ft measured + 10% = 1,540 sq ft to order" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Pile Direction Notes</div><div class="helper-text">Note primary light sources and traffic paths in each room. Seams should run parallel to the main light source (toward and away from windows, not across them). Pile should run away from the room entrance.</div><textarea data-field="pile_direction_notes" placeholder="Living room: seams parallel to east-facing windows. Hallway: run lengthwise." rows="1" oninput="autoGrow({target:this})" style="min-height:34px;"></textarea></div>
+</div>
+</div></div>
+</div>
+
+<!-- SECTION 7: STAIRS -->
+<div class="section-block" id="s07" data-section="s07">
+<div class="section-header"><div class="section-number">7</div><h2 class="section-title">Stair Details</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Stair installation method (waterfall, Hollywood, cap-and-tuck) must be specified because each has different appearance, wear, and cost. Waterfall is the most common and economical -- carpet drapes over the nose and falls to the riser. Hollywood/cap-and-tuck wraps each tread individually and looks cleaner but uses more material and labor. Stairs use a thinner pad (3/8" max) for safety.</div>
+<div class="field-group"><div class="field-group-header">Stair Configuration</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Stairs Included in Scope?</div><div class="helper-text">Confirm explicitly. Stairs are priced per tread, not per square foot. Specify method (waterfall, Hollywood, cap-and-tuck) before bidding. Each method has different material use, appearance, and labor cost.</div>
+<select data-field="stair_scope"><option value="">-- Select --</option><option>Yes - Include stairs in scope</option><option>No - Stairs excluded</option><option>TBD</option></select></div>
+<div class="field-unit"><div class="field-label">Preferred Stair Installation Method</div><div class="helper-text">Waterfall: carpet drapes over the nose and falls vertically to the riser below. Easiest and most common. Requires less material. Hollywood Wrap (Cap-and-Tuck): each tread is cut separately and wrapped tightly under the nose, then tucked to the riser. Cleaner look, more material, more labor. Shows seams more. Cap-and-Tuck with Separate Riser: premium look, tread and riser each get their own piece. Most labor-intensive.</div>
+<select data-field="stair_method"><option value="">-- Select Method --</option><option>Waterfall (drapes over nose, most common)</option><option>Hollywood Wrap / Cap-and-Tuck (individual tread pieces)</option><option>Cap-and-Tuck with Separate Riser (premium)</option><option>TBD / Per installer recommendation</option></select></div>
+</div>
+<div class="table-scroll"><table class="stair-table" id="stair_table">
+<thead><tr><th style="min-width:120px;">Stair / Flight</th><th style="min-width:70px;">Treads</th><th style="min-width:70px;">Risers</th><th style="min-width:140px;">Stair Type</th><th style="min-width:140px;">Existing Covering</th><th style="min-width:180px;">Notes / Special Conditions</th></tr></thead>
+<tbody id="stair_tbody">
+<tr><td><textarea data-field="stair_0_name" placeholder="Main staircase" rows="1" oninput="autoGrow({target:this})"></textarea></td><td><input type="number" data-field="stair_0_treads" placeholder="0"></td><td><input type="number" data-field="stair_0_risers" placeholder="0"></td><td><select data-field="stair_0_type"><option value="">--</option><option>Straight (standard)</option><option>Curved / Winder</option><option>Open-Riser</option><option>L-shaped with Landing</option></select></td><td><select data-field="stair_0_existing"><option value="">--</option><option>Carpet (remove)</option><option>Bare Wood</option><option>Hardwood (cover)</option><option>New Construction</option></select></td><td><textarea data-field="stair_0_notes" placeholder="Width, any curves, landing size if applicable, safety nosing strips needed" rows="3" oninput="autoGrow({target:this})"></textarea></td></tr>
+</tbody></table></div>
+<div id="stair_extras"></div>
+<button class="add-item-btn" onclick="addStairRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Stair Flight</button>
+<div class="field-row" style="margin-top:16px;"><div class="field-unit"><div class="field-label">Stair Notes</div><div class="helper-text">Winder stairs, curved sections, open-riser requirements, landing areas, width variations, or any safety nosing strip requirements.</div>
+<textarea data-field="stair_notes" placeholder="3 winder stairs at bottom require custom cuts, landing gets same carpet as main room, safety strips at top required" rows="3" oninput="autoGrow({target:this})"></textarea></div></div>
+</div></div>
+</div>
+
+<!-- SECTION 8: PHOTOS -->
+<div class="section-block" id="s08" data-section="s08">
+<div class="section-header"><div class="section-number">8</div><h2 class="section-title">Photo Documentation</h2></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> Photos document pre-existing subfloor conditions and odor issues critical for warranty and liability. Existing tack strip condition photos determine whether replacement is needed. Pet urine staining documentation protects the installer from post-installation odor complaints. The power stretcher on-site photo is the single most useful quality verification photo.</div>
+<div class="field-group"><div class="field-group-header">Required Photos</div><div class="field-group-body">
+<div class="photo-checklist">
+<div class="photo-item"><input type="checkbox" data-field="photo_0"><span>Existing carpet in each room (condition and age)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_1"><span>Existing tack strip condition (new vs. reuse decision)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_2"><span>Subfloor after carpet removal (staining, damage, odor issues)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_3"><span>Pet urine staining or contamination areas documented</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_4"><span>Subfloor squeaks / soft spots identified before repair</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_5"><span>Basement slab moisture test setup and reading</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_6"><span>Moisture barrier pad installation (basement / slab-on-grade)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_7"><span>Pad installation (staple pattern on plywood or glue on concrete)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_8"><span>Power stretcher on-site (quality verification photo)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_9"><span>Seam plan diagram (approved by owner before cutting)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_10"><span>Seams in completed rooms (from standing height)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_11"><span>Stair installation completed (each flight)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_12"><span>All transitions and metal strips installed</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_13"><span>Completed carpet in every room</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_14"><span>Carpet sample saved for future repairs (labeled with lot number)</span></div>
+<div class="photo-item"><input type="checkbox" data-field="photo_15"><span>Any pre-existing damage documented before work begins</span></div>
+</div>
+<div id="s08_photo_extras"></div>
+<button class="add-item-btn" onclick="addPhotoItem()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Photo Item</button>
+<div class="field-row" style="margin-top:16px;"><div class="field-unit"><div class="field-label">Photo Notes</div><div class="helper-text">Pre-existing conditions to document, specific areas needing coverage, or warranty-protection documentation.</div>
+<textarea data-field="photo_notes" placeholder="Pet damage in two bedrooms documented, water stain at basement wall documented, existing tack strip corroded in entry" rows="2" oninput="autoGrow({target:this})"></textarea></div></div>
+</div></div>
+</div>
+
+<!-- SECTION 9: SIGNATURES -->
+<div class="section-block" id="s09" data-section="s09">
+<div class="section-header"><div class="section-number">9</div><h2 class="section-title">Signatures &amp; Verification</h2></div>
+<div class="field-group"><div class="field-group-header">Data Collector</div><div class="field-group-body">
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Collector Name</div><div class="helper-text">Full name of person collecting this data on-site.</div><textarea data-field="sig_collector_name" placeholder="Full name" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">Company</div><div class="helper-text">Company or organization the collector represents.</div><textarea data-field="sig_collector_company" placeholder="Company name" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;"></textarea></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Utah DOPL License (R100)</div><div class="helper-text">Carpet installation falls under R100. No specific carpet license in Utah. Verify at dopl.utah.gov.</div><textarea data-field="sig_collector_dopl" placeholder="e.g. R100-XXXXXX" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;"></textarea></div>
+<div class="field-unit"><div class="field-label">CRI Certified Installer?</div><div class="helper-text">CRI certification means the installer is trained on power stretching, seam execution, and pad installation to CRI standard. Not required by Utah law but is the industry quality credential. Ask every bidding contractor.</div>
+<select data-field="sig_cri_cert"><option value="">-- Select --</option><option>Yes - CRI Certified Installer</option><option>No CRI certification</option></select></div>
+</div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Data Collector Signature</div></div>
+<div class="field-unit"><div class="field-label">Date</div><input type="date" data-field="sig_collector_date"></div>
+</div>
+<div id="s09_coll_extras"></div>
+<button class="add-item-btn" onclick="addItem('s09_coll_extras','Collector Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Collector Note</button>
+</div></div>
+<div class="field-group"><div class="field-group-header">Homeowner Acknowledgment</div><div class="field-group-body">
+<div class="field-row"><div class="field-unit"><div class="field-label">Homeowner Name</div><textarea data-field="sig_ho_name" placeholder="Homeowner full name" rows="1" oninput="autoGrow({target:this})" style="min-height:34px;"></textarea></div></div>
+<div class="field-row">
+<div class="field-unit"><div class="field-label">Signature</div><div class="sig-line"></div><div class="sig-label">Homeowner Signature</div></div>
+<div class="field-unit"><div class="field-label">Date</div><input type="date" data-field="sig_ho_date"></div>
+</div>
+<div id="s09_ho_extras"></div>
+<button class="add-item-btn" onclick="addItem('s09_ho_extras','Acknowledgment Note')"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Acknowledgment Note</button>
+</div></div>
+<div class="ai-note"><strong>&#x1F916; AI Processing Note:</strong> GPS and timestamp auto-captured on Save. Basement moisture test results, seam plan approval date, and power stretching confirmation are the three most critical data points for carpet warranty protection.</div>
+</div>
+</div><!-- /content-area -->
+<footer class="document-footer">
+  <span>Carpet Installation (L-04) Field Data Collection v1.0</span>
+  <span>UtahBidScopes.com</span>
+  <span>&copy; 2026 Utah Home and Garden Ltd Co. All rights reserved.</span>
+</footer>
+<div class="export-overlay" id="exportOverlay">
+  <div class="export-panel">
+    <div class="export-title">Save &amp; Export</div>
+    <div class="export-subtitle" id="exportSummary">Completeness summary loading...</div>
+    <div class="gap-list" id="gapList" style="display:none"></div>
+    <div class="export-option" onclick="saveJSON()"><div class="export-icon json">{ }</div><div class="export-text"><h3>Save Project Data (.ubsfield)</h3><p>Structured data file. Reload anytime to continue or send to AI processing.</p></div></div>
+    <div class="export-option" onclick="exportPDF()"><div class="export-icon pdf">PDF</div><div class="export-text"><h3>Export as PDF</h3><p>Clean, print-ready PDF with all fields and helper text visible.</p></div></div>
+    <button class="export-cancel" onclick="closeExport()">Cancel</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+function autoGrow(e){var t=e.target||e;t.style.height='auto';t.style.height=t.scrollHeight+'px';}
+document.addEventListener('input',function(e){if(e.target.tagName==='TEXTAREA')autoGrow(e);});
+document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('textarea').forEach(function(ta){if(ta.value){autoGrow({target:ta});}else if(ta.placeholder){ta.value=ta.placeholder;autoGrow({target:ta});ta.value='';}});});
+var helpersOn=false;
+function toggleHelpers(){helpersOn=!helpersOn;document.body.classList.toggle('helpers-visible',helpersOn);var b=document.getElementById('helperBtn');b.textContent=helpersOn?'Hide Helpers':'Show Helpers';b.classList.toggle('active',helpersOn);}
+function updateProgress(){
+  var sections=document.querySelectorAll('.section-block');var bar=document.getElementById('progressBar');bar.innerHTML='';
+  var total=0,filled=0;
+  sections.forEach(function(sec){
+    var inputs=sec.querySelectorAll('input[data-field],select[data-field],textarea[data-field]');var secFilled=false;
+    inputs.forEach(function(i){
+      if(i.type==='checkbox'||i.type==='radio'){if(i.checked){secFilled=true;filled++;}total++;}
+      else if(i.tagName==='SELECT'){total++;if(i.selectedIndex>0){secFilled=true;filled++;}}
+      else{total++;if(i.value&&i.value.trim()){secFilled=true;filled++;}}
+    });
+    var pip=document.createElement('div');pip.className='progress-pip'+(secFilled?' filled':'');bar.appendChild(pip);
+  });
+  var pct=total?Math.round(filled/total*100):0;document.getElementById('progressText').textContent=pct+'%';
+}
+document.addEventListener('input',updateProgress);document.addEventListener('change',updateProgress);setTimeout(updateProgress,500);
+function showToast(msg,type){var t=document.getElementById('toast');t.textContent=msg;t.className='toast '+type;setTimeout(function(){t.className='toast';},4000);}
+function openExport(){
+  var gaps=[];
+  function chk(field,msg){var el=document.querySelector('[data-field="'+field+'"]');if(!el||!(el.tagName==='SELECT'?el.selectedIndex>0:el.value.trim()))gaps.push(msg);}
+  chk('project_type','Project type not captured -- basement moisture barrier requirement cannot be triggered. Marked TBD.');
+  chk('fiber_type','Fiber type not captured -- Utah static and durability recommendations cannot be generated. Marked TBD.');
+  chk('carpet_style','Carpet style not captured -- seam visibility risk cannot be assessed. Marked TBD.');
+  chk('subfloor_type','Subfloor type not captured -- pad attachment method and moisture barrier requirement cannot be determined. Marked TBD.');
+  chk('basement_install','Basement designation not captured -- moisture barrier pad requirement cannot be triggered. Marked TBD.');
+  chk('total_sqft','Total square footage not captured -- material quantity cannot be calculated. Marked TBD.');
+  chk('static_treatment','Static control treatment not captured -- Utah dry-climate anti-static recommendation cannot be generated. Marked TBD.');
+  var allInputs=document.querySelectorAll('input[data-field],select[data-field],textarea[data-field]');
+  var total=allInputs.length,filled=0;
+  allInputs.forEach(function(el){if(el.type==='checkbox'||el.type==='radio'){if(el.checked)filled++;}else if(el.tagName==='SELECT'){if(el.selectedIndex>0)filled++;}else{if(el.value&&el.value.trim())filled++;}});
+  var pct=total?Math.round(filled/total*100):0;
+  var summary=pct+'% complete -- '+filled+' of '+total+' fields captured.';
+  if(gaps.length)summary+=' '+gaps.length+' critical gap'+(gaps.length>1?'s':'')+' identified.';
+  document.getElementById('exportSummary').textContent=summary;
+  var gl=document.getElementById('gapList');
+  if(gaps.length){gl.innerHTML=gaps.map(function(g){return '<div style="margin-bottom:5px;">'+g+'</div>';}).join('');gl.style.display='block';}
+  else{gl.innerHTML='';gl.style.display='none';}
+  document.getElementById('exportOverlay').classList.add('show');
+}
+function closeExport(){document.getElementById('exportOverlay').classList.remove('show');}
+function collectData(){
+  var fields={},radioGroups={};
+  document.querySelectorAll('[data-field]').forEach(function(el){
+    var f=el.getAttribute('data-field');
+    if(el.type==='checkbox')fields[f]=el.checked;
+    else if(el.type==='radio'){if(el.checked)radioGroups[el.name]=el.value;}
+    else if(el.tagName==='SELECT')fields[f]={value:el.value,selectedIndex:el.selectedIndex};
+    else fields[f]=el.value;
+  });
+  return{meta:{doc:'UBS-L04 Carpet Installation Field Data',version:'1.0',timestamp:new Date().toISOString(),gps:{lat:null,lon:null}},fields:fields,radioGroups:radioGroups};
+}
+function saveJSON(){
+  closeExport();var data=collectData();
+  var addr=document.querySelector('[data-field="property_address"]');
+  var slug=addr&&addr.value.trim()?addr.value.trim().replace(/[^a-zA-Z0-9]/g,'-').substring(0,30):'L04';
+  var fn='UBS-L04-'+slug+'-'+new Date().toISOString().slice(0,10)+'.ubsfield';
+  var str=JSON.stringify(data,null,2);
+  if(navigator.geolocation){navigator.geolocation.getCurrentPosition(function(pos){data.meta.gps={lat:pos.coords.latitude,lon:pos.coords.longitude};str=JSON.stringify(data,null,2);doSave(str,fn);},function(){doSave(str,fn);},{timeout:5000});}
+  else{doSave(str,fn);}
+}
+function doSave(str,fn){
+  if(navigator.share&&navigator.canShare){try{var file=new File([str],fn,{type:'application/json'});if(navigator.canShare({files:[file]})){navigator.share({files:[file],title:fn});showToast('Share menu opened','success');return;}}catch(e){}}
+  if(!(/Android|iPhone|iPad/i.test(navigator.userAgent))||window.innerWidth>=768){
+    try{var blob=new Blob([str],{type:'application/json'});var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url);},1000);showToast('Saved: '+fn,'success');return;}catch(e){}
+  }
+  mobileSave(str,fn);
+}
+function mobileSave(str,fn){
+  var escaped=str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  var html='<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+fn+'</title>'
+    +'<style>*{margin:0;padding:0;box-sizing:border-box;}body{font-family:-apple-system,sans-serif;padding:20px;background:#f5f7f9;}'
+    +'.hdr{background:#3b82b6;color:#fff;padding:16px 20px;border-radius:8px 8px 0 0;font-weight:600;}'
+    +'.acts{background:#fff;padding:16px;display:flex;gap:10px;flex-wrap:wrap;border-bottom:1px solid #e0e0e0;}'
+    +'.btn{padding:12px 20px;border:none;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer;flex:1;min-width:130px;}'
+    +'.bc{background:#3b82b6;color:#fff;}.be{background:#4d5d6b;color:#fff;}'
+    +'.msg{padding:12px 16px;background:#e8f5e9;color:#2e7d32;font-size:14px;display:none;}'
+    +'.inst{background:#fff;padding:12px 16px;font-size:13px;color:#666;border-bottom:1px solid #e0e0e0;}'
+    +'.data{background:#fff;padding:16px;border-radius:0 0 8px 8px;overflow:auto;max-height:50vh;}'
+    +'pre{font-size:11px;white-space:pre-wrap;word-break:break-all;user-select:all;-webkit-user-select:all;}</style></head>'
+    +'<body><div class="hdr">'+fn+'</div>'
+    +'<div class="acts"><button class="btn bc" onclick="cp()">Copy</button><button class="btn be" onclick="em()">Email</button></div>'
+    +'<div class="msg" id="m">Copied! Save as .ubsfield</div>'
+    +'<div class="inst"><b>Samsung:</b> Tap Copy, paste into Drive or email. Save with .ubsfield extension.</div>'
+    +'<div class="data"><pre id="d">'+escaped+'</pre></div>'
+    +'</body></html>';
+  var w=window.open('','_blank');
+  if(w){
+    w.document.write(html);
+    w.document.close();
+    var scr=w.document.createElement('script');
+    scr.textContent='function cp(){navigator.clipboard.writeText(document.getElementById("d").textContent).then(function(){var m=document.getElementById("m");m.style.display="block";setTimeout(function(){m.style.display="none";},3000);}).catch(function(){var r=document.createRange();r.selectNode(document.getElementById("d"));window.getSelection().removeAllRanges();window.getSelection().addRange(r);document.execCommand("copy");});}function em(){window.location.href="mailto:?subject="+encodeURIComponent("UBS-L04 Carpet Field Data")+"&body="+encodeURIComponent(document.getElementById("d").textContent);}';
+    w.document.body.appendChild(scr);
+    showToast('Save page opened','success');
+  }else{
+    navigator.clipboard.writeText(str).then(function(){showToast('Copied to clipboard','success');}).catch(function(){showToast('Allow popups and try again','error');});
+  }
+}
+function exportPDF(){closeExport();document.body.classList.add('helpers-visible');setTimeout(function(){try{window.print();}catch(e){showToast('Use browser Print to save as PDF','error');}},500);}
+function loadFromFile(ev){
+  var f=ev.target.files[0];if(!f)return;
+  var r=new FileReader();r.onload=function(e){
+    try{
+      var d=JSON.parse(e.target.result);
+      if(d.fields)Object.keys(d.fields).forEach(function(fid){var el=document.querySelector('[data-field="'+fid+'"]');if(!el)return;var v=d.fields[fid];if(el.type==='checkbox')el.checked=!!v;else if(el.type==='radio')el.checked=(el.value===v);else if(el.tagName==='SELECT'){if(typeof v==='object'&&v.selectedIndex!==undefined)el.selectedIndex=v.selectedIndex;else el.value=v;}else el.value=v||'';});
+      if(d.radioGroups)Object.keys(d.radioGroups).forEach(function(name){var radio=document.querySelector('input[type="radio"][name="'+name+'"][value="'+d.radioGroups[name]+'"]');if(radio)radio.checked=true;});
+      document.querySelectorAll('textarea').forEach(function(ta){if(ta.value)autoGrow({target:ta});});
+      updateProgress();showToast('Loaded: '+f.name,'success');
+    }catch(err){showToast('Error: '+err.message,'error');}
+  };r.readAsText(f);ev.target.value='';
+}
+function clearAll(){
+  if(!confirm('Clear ALL data? This cannot be undone.'))return;
+  document.querySelectorAll('input[data-field],textarea[data-field]').forEach(function(el){if(el.type==='checkbox'||el.type==='radio')el.checked=false;else el.value='';});
+  document.querySelectorAll('select[data-field]').forEach(function(el){el.selectedIndex=0;});
+  document.querySelectorAll('input[type="radio"]').forEach(function(el){el.checked=false;});
+  document.querySelectorAll('[id$="_extras"]').forEach(function(c){c.innerHTML='';});
+  updateProgress();showToast('All data cleared','success');
+}
+var addedCount=0;
+function addItem(cId,label){
+  addedCount++;var c=document.getElementById(cId);if(!c)return;
+  var div=document.createElement('div');div.className='added-item';
+  var hdr=document.createElement('div');hdr.style.cssText='display:flex;justify-content:space-between;align-items:start;gap:8px;margin-bottom:8px;';
+  var lbl=document.createElement('div');lbl.className='field-label';lbl.textContent=label+' (Added)';
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.onclick=function(){div.remove();updateProgress();};
+  hdr.appendChild(lbl);hdr.appendChild(rm);
+  var ta=document.createElement('textarea');ta.setAttribute('data-field','added_item_'+addedCount);ta.placeholder='Enter details';ta.rows=2;ta.style.cssText='resize:vertical;min-height:40px;width:100%;';ta.addEventListener('input',autoGrow);
+  div.appendChild(hdr);div.appendChild(ta);c.appendChild(div);updateProgress();
+}
+function addScopeRow(extrasId){
+  addedCount++;var id=addedCount;var c=document.getElementById(extrasId);if(!c)return;
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;';
+  var chk=document.createElement('input');chk.type='checkbox';chk.setAttribute('data-field','added_scope_'+id+'_chk');chk.style.cssText='width:auto;margin-top:10px;accent-color:var(--copper);flex-shrink:0;';
+  var mid=document.createElement('div');mid.style.flex='1';
+  var lbl=document.createElement('div');lbl.className='field-label';lbl.textContent='Custom Scope Item';
+  var ta1=document.createElement('textarea');ta1.setAttribute('data-field','added_scope_'+id+'_item');ta1.placeholder='Scope item description';ta1.rows=2;ta1.style.cssText='margin-bottom:6px;resize:vertical;min-height:40px;width:100%;';ta1.addEventListener('input',autoGrow);
+  var ta2=document.createElement('textarea');ta2.setAttribute('data-field','added_scope_'+id+'_note');ta2.placeholder='Notes / specifications';ta2.rows=3;ta2.style.cssText='resize:vertical;min-height:60px;width:100%;overflow:auto;';ta2.addEventListener('input',autoGrow);
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};
+  mid.appendChild(lbl);mid.appendChild(ta1);mid.appendChild(ta2);wrap.appendChild(chk);wrap.appendChild(mid);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+function addRespRow(){
+  addedCount++;var name='added_resp_'+addedCount;var c=document.getElementById('s04_resp_extras');if(!c)return;
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;flex-wrap:wrap;';
+  var ta=document.createElement('textarea');ta.setAttribute('data-field',name+'_item');ta.placeholder='Responsibility item';ta.rows=1;ta.style.cssText='flex:1;min-width:200px;resize:vertical;min-height:34px;';ta.addEventListener('input',autoGrow);
+  var rw=document.createElement('div');rw.style.cssText='display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-top:4px;';
+  ['contractor','owner','shared'].forEach(function(v){
+    var lbl=document.createElement('label');lbl.style.cssText='font-size:12px;white-space:nowrap;';
+    var rb=document.createElement('input');rb.type='radio';rb.name=name;rb.value=v;rb.style.cssText='width:auto;accent-color:var(--copper);margin-right:3px;';
+    lbl.appendChild(rb);lbl.appendChild(document.createTextNode(v.charAt(0).toUpperCase()+v.slice(1)));rw.appendChild(lbl);
+  });
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(ta);wrap.appendChild(rw);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+function addClarityItem(){
+  addedCount++;var id=addedCount;var c=document.getElementById('s05_clarity_extras');if(!c)return;
+  var div=document.createElement('div');div.className='clarity-card added-item';div.style.marginTop='10px';
+  var hdr=document.createElement('div');hdr.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 14px;background:var(--cream);border-bottom:1px solid var(--section-divider);';
+  var ta=document.createElement('textarea');ta.setAttribute('data-field','added_clar_'+id+'_title');ta.placeholder='Scope item to clarify';ta.rows=1;ta.style.cssText='flex:1;resize:vertical;min-height:30px;border:none;background:transparent;font-size:13px;';ta.addEventListener('input',autoGrow);
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.onclick=function(){div.remove();updateProgress();};
+  hdr.appendChild(ta);hdr.appendChild(rm);
+  var row=document.createElement('div');row.className='clarity-row';
+  ['Included','Excluded','Owner Furnished','Change Order'].forEach(function(lbl,i){
+    var cell=document.createElement('div');cell.className='clarity-cell';
+    var sp=document.createElement('span');sp.textContent=lbl;
+    var chk=document.createElement('input');chk.type='checkbox';chk.setAttribute('data-field','added_clar_'+id+'_'+i);chk.style.cssText='accent-color:var(--copper);width:18px;height:18px;';
+    cell.appendChild(sp);cell.appendChild(chk);row.appendChild(cell);
+  });
+  div.appendChild(hdr);div.appendChild(row);c.appendChild(div);updateProgress();
+}
+function addRoomRow(){
+  addedCount++;var id=addedCount;var tb=document.getElementById('room_tbody');if(!tb)return;var tr=document.createElement('tr');
+  var defs=[
+    ['textarea','room_'+id+'_name','Room name','',true],
+    ['number','room_'+id+'_len','0','',false],
+    ['number','room_'+id+'_wid','0','',false],
+    ['number','room_'+id+'_sqft','0','',false],
+  ];
+  defs.forEach(function(d){var td=document.createElement('td');var el=document.createElement(d[4]?'textarea':'input');if(!d[4])el.type=d[0];el.setAttribute('data-field',d[1]);el.placeholder=d[2];if(d[4]){el.rows=1;el.oninput=function(){autoGrow(this);};}td.appendChild(el);tr.appendChild(td);});
+  var td5=document.createElement('td');var sel=document.createElement('select');sel.setAttribute('data-field','room_'+id+'_sub');[['','--'],['Plywood (above grade)','Plywood (above grade)'],['Concrete (grade level)','Concrete (grade level)'],['Concrete (basement)','Concrete (basement)']].forEach(function(o){var op=document.createElement('option');op.value=o[0];op.textContent=o[1];sel.appendChild(op);});td5.appendChild(sel);tr.appendChild(td5);
+  var td6=document.createElement('td');var ta=document.createElement('textarea');ta.setAttribute('data-field','room_'+id+'_notes');ta.placeholder='Conditions, notes';ta.rows=3;ta.oninput=function(){autoGrow(this);};td6.appendChild(ta);tr.appendChild(td6);
+  var tdr=document.createElement('td');var rm=document.createElement('button');rm.className='remove-row-btn';rm.innerHTML='&times;';rm.onclick=function(){tr.remove();updateProgress();};tdr.appendChild(rm);tr.appendChild(tdr);
+  tb.appendChild(tr);updateProgress();
+}
+function addStairRow(){
+  addedCount++;var id=addedCount;var tb=document.getElementById('stair_tbody');if(!tb)return;var tr=document.createElement('tr');
+  [['textarea','stair_'+id+'_name','Flight name',true],['number','stair_'+id+'_treads','0',false],['number','stair_'+id+'_risers','0',false],['number','stair_'+id+'_width','36',false]].forEach(function(d){
+    var td=document.createElement('td');var el=document.createElement(d[3]?'textarea':'input');if(!d[3])el.type=d[0];el.setAttribute('data-field',d[1]);el.placeholder=d[2];if(d[3]){el.rows=1;el.oninput=function(){autoGrow(this);};}td.appendChild(el);tr.appendChild(td);
+  });
+  var td5=document.createElement('td');var s1=document.createElement('select');s1.setAttribute('data-field','stair_'+id+'_riser');[['','--'],['Matching carpet','Matching carpet'],['Painted riser','Painted riser'],['Keep existing','Keep existing'],['TBD','TBD']].forEach(function(o){var op=document.createElement('option');op.value=o[0];op.textContent=o[1];s1.appendChild(op);});td5.appendChild(s1);tr.appendChild(td5);
+  var td6=document.createElement('td');var s2=document.createElement('select');s2.setAttribute('data-field','stair_'+id+'_landing');[['','--'],['Yes - carpet landing','Yes - carpet landing'],['No landing','No landing']].forEach(function(o){var op=document.createElement('option');op.value=o[0];op.textContent=o[1];s2.appendChild(op);});td6.appendChild(s2);tr.appendChild(td6);
+  var td7=document.createElement('td');var ta=document.createElement('textarea');ta.setAttribute('data-field','stair_'+id+'_notes');ta.placeholder='Notes';ta.rows=3;ta.oninput=function(){autoGrow(this);};td7.appendChild(ta);tr.appendChild(td7);
+  var tdr=document.createElement('td');var rm=document.createElement('button');rm.className='remove-row-btn';rm.innerHTML='&times;';rm.onclick=function(){tr.remove();updateProgress();};tdr.appendChild(rm);tr.appendChild(tdr);
+  tb.appendChild(tr);updateProgress();
+}
+function addPhotoItem(){
+  addedCount++;var id=addedCount;var c=document.getElementById('s08_photo_extras');if(!c)return;
+  var div=document.createElement('div');div.className='added-item';
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:8px;align-items:start;';
+  var chk=document.createElement('input');chk.type='checkbox';chk.setAttribute('data-field','added_photo_'+id+'_chk');chk.style.cssText='width:auto;accent-color:var(--copper);margin-top:8px;flex-shrink:0;';
+  var ta=document.createElement('textarea');ta.setAttribute('data-field','added_photo_'+id+'_desc');ta.placeholder='Photo description';ta.rows=1;ta.style.cssText='flex:1;resize:vertical;min-height:34px;';ta.addEventListener('input',autoGrow);
+  var rm=document.createElement('button');rm.className='remove-item-btn';rm.innerHTML='&times;';rm.style.flexShrink='0';rm.onclick=function(){div.remove();updateProgress();};
+  wrap.appendChild(chk);wrap.appendChild(ta);wrap.appendChild(rm);div.appendChild(wrap);c.appendChild(div);updateProgress();
+}
+window.addEventListener('scroll',function(){
+  var sections=document.querySelectorAll('.section-block');var links=document.querySelectorAll('.section-nav a');var current='';
+  sections.forEach(function(s){if(window.scrollY>=s.offsetTop-120)current=s.id;});
+  links.forEach(function(l){l.classList.toggle('active',l.getAttribute('href')==='#'+current);});
+});
+</script>
+</body></html>
